@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""Upload one Short to the LITMUS channel through the YouTube Data API v3, always PRIVATE.
+
+Max, 2026-12-04: the first few weeks go up "as drafts or private so i can approve and tune". The API has no Studio
+draft, so this script hard-codes privacyStatus=private and refuses any other value. Going public is Max's call.
+
+Usage: upload_youtube.py <video.mp4> <package.json> [thumbnail.jpg|png]
+  package.json = {"title": "...", "description": "...", "tags": ["..."], "category_id": "25"}
+Env (routine secrets, never printed): YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN
+Prints one JSON line: {"video_id", "privacy", "url", "thumbnail"}. Stdlib only.
+"""
+import json, os, sys, urllib.error, urllib.parse, urllib.request
+
+PRIVACY = "private"  # never changed by this script; see docstring
+MAX_SHORT_SECONDS = 180
+
+
+def die(msg):
+    sys.exit(f"upload_youtube: {msg}")
+
+
+def access_token():
+    need = [k for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN") if not os.environ.get(k)]
+    if need:
+        die(f"missing env {', '.join(need)}")
+    body = urllib.parse.urlencode(dict(client_id=os.environ["YT_CLIENT_ID"], client_secret=os.environ["YT_CLIENT_SECRET"],
+                                       refresh_token=os.environ["YT_REFRESH_TOKEN"], grant_type="refresh_token")).encode()
+    try:
+        with urllib.request.urlopen(urllib.request.Request("https://oauth2.googleapis.com/token", data=body), timeout=30) as r:
+            return json.load(r)["access_token"]
+    except urllib.error.HTTPError as e:
+        die(f"token refresh failed: HTTP {e.code} {e.read()[:200]!r}")
+
+
+def main():
+    if len(sys.argv) < 3:
+        die(__doc__)
+    video, pkg_f = sys.argv[1], sys.argv[2]
+    thumb = sys.argv[3] if len(sys.argv) > 3 else None
+    pkg = json.load(open(pkg_f))
+    title, desc, tags = pkg.get("title", ""), pkg.get("description", ""), pkg.get("tags", [])
+    if not title or len(title) > 100:
+        die("title must be 1-100 characters")
+    if len(desc.encode()) > 5000:
+        die("description over 5000 bytes")
+    if len(",".join(tags)) > 500:
+        die("tags over 500 characters")
+    if not desc.splitlines()[0].strip().startswith("https://litmustimes.com"):
+        die("line 1 of the description must be the litmustimes.com homepage link (Max, 2026-12-03)")
+    size = os.path.getsize(video)
+    tok = access_token()
+    meta = dict(snippet=dict(title=title, description=desc, tags=tags, categoryId=str(pkg.get("category_id", "25"))),
+                status=dict(privacyStatus=PRIVACY, selfDeclaredMadeForKids=False, embeddable=True))
+    init = urllib.request.Request(
+        "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
+        data=json.dumps(meta).encode(), method="POST",
+        headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json; charset=UTF-8",
+                 "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(size)})
+    try:
+        with urllib.request.urlopen(init, timeout=60) as r:
+            loc = r.headers["Location"]
+    except urllib.error.HTTPError as e:
+        die(f"upload init failed: HTTP {e.code} {e.read()[:300]!r}")
+    with open(video, "rb") as f:
+        put = urllib.request.Request(loc, data=f.read(), method="PUT",
+                                     headers={"Authorization": f"Bearer {tok}", "Content-Type": "video/mp4"})
+    try:
+        with urllib.request.urlopen(put, timeout=1800) as r:
+            res = json.load(r)
+    except urllib.error.HTTPError as e:
+        die(f"upload failed: HTTP {e.code} {e.read()[:300]!r}")
+    vid, privacy = res["id"], res.get("status", {}).get("privacyStatus")
+    if privacy != PRIVACY:
+        die(f"video {vid} came back {privacy!r}, not private: check it in Studio now")
+    tstate = None
+    if thumb:
+        ctype = "image/png" if thumb.lower().endswith(".png") else "image/jpeg"
+        with open(thumb, "rb") as f:
+            tr = urllib.request.Request(f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={vid}",
+                                        data=f.read(), method="POST",
+                                        headers={"Authorization": f"Bearer {tok}", "Content-Type": ctype})
+        try:
+            with urllib.request.urlopen(tr, timeout=120):
+                tstate = "set"
+        except urllib.error.HTTPError as e:
+            tstate = f"failed HTTP {e.code}"
+    print(json.dumps(dict(video_id=vid, privacy=privacy, url=f"https://youtube.com/shorts/{vid}", thumbnail=tstate)))
+
+
+if __name__ == "__main__":
+    main()
