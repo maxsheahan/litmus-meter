@@ -1,0 +1,79 @@
+
+== A: target, all claims grew, 14 claims
+  precheck checked 82.9s at 0.25s steps; card 121 words, still 17.8s
+  CARD (not judged) OUTSIDE SAFE BOX: "Selective answer" (96,1480)-(315,1513)  @ 61.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "· Answers a narrower question." (315,1483)-(646,1512)  @ 61.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "“about 7,000 employees in Israel”" (96,1515)-(452,1540)  @ 61.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "Selective answer" (96,1568)-(315,1601)  @ 61.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "· Answers a narrower question." (315,1571)-(646,1600)  @ 61.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "“we want to build that site there”" (96,1603)-(448,1628)  @ 61.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "Selective answer" (96,1474)-(315,1507)  @ 61.75s
+  CARD (not judged) OUTSIDE SAFE BOX: "· Answers a narrower question." (315,1477)-(646,1506)  @ 61.75s
+  CARD (not judged) OUTSIDE SAFE BOX: "“about 7,000 employees in Israel”" (96,1509)-(452,1534)  @ 61.75s
+  CARD (not judged) OUTSIDE SAFE BOX: "Selective answer" (96,1562)-(315,1595)  @ 61.75s
+  CARD (not judged) OUTSIDE SAFE BOX: "· Answers a narrower question." (315,1565)-(646,1594)  @ 61.75s
+  CARD (not judged) OUTSIDE SAFE BOX: "“we want to build that site there”" (96,1597)-(448,1622)  @ 61.75s
+  CARD (not judged) OUTSIDE SAFE BOX: "Selective answer" (96,1473)-(315,1506)  @ 62.00, 62.25, 62.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "· Answers a narrower question." (315,1476)-(646,1505)  @ 62.00, 62.25, 62.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "“about 7,000 employees in Israel”" (96,1508)-(452,1533)  @ 62.00, 62.25, 62.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "Selective answer" (96,1561)-(315,1594)  @ 62.00, 62.25, 62.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "· Answers a narrower question." (315,1564)-(646,1593)  @ 62.00, 62.25, 62.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "“we want to build that site there”" (96,1596)-(448,1621)  @ 62.00, 62.25, 62.50s
+  CARD (not judged) CARD TOO DENSE: 121 words needs ~34.6s at 3.5 words/s, holds still 17.8s  @ 61.86s
+  PANEL-TIME TAG TOO BRIEF (-25.9s < 0.8s): Selective answer on "They're really good at network"  @ 50.84s
+  panel PASS
+
+== B: target, every other claim grew, 14 claims
+  precheck checked 82.9s at 0.25s steps; card 121 words, still 17.8s
+  CARD (not judged) OUTSIDE SAFE BOX: "Selective answer" (96,1480)-(315,1513)  @ 61.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "· Answers a narrower question." (315,1483)-(646,1512)  @ 61.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "“about 7,000 employees in Israel”" (96,1515)-(452,1540)  @ 61.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "Selective answer" (96,1568)-(315,1601)  @ 61.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "· Answers a narrower question." (315,1571)-(646,1600)  @ 61.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "“we want to build that site there”" (96,1603)-(448,1628)  @ 61.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "Selective answer" (96,1474)-(315,1507)  @ 61.75s
+  CARD (not judged) OUTSIDE SAFE BOX: "· Answers a narrower question." (315,1477)-(646,1506)  @ 61.75s
+  CARD (not judged) OUTSIDE SAFE BOX: "“about 7,000 employees in Israel”" (96,1509)-(452,1534)  @ 61.75s
+  CARD (not judged) OUTSIDE SAFE BOX: "Selective answer" (96,1562)-(315,1595)  @ 61.75s
+  CARD (not judged) OUTSIDE SAFE BOX: "· Answers a narrower question." (315,1565)-(646,1594)  @ 61.75s
+  CARD (not judged) OUTSIDE SAFE BOX: "“we want to build that site there”" (96,1597)-(448,1622)  @ 61.75s
+  CARD (not judged) OUTSIDE SAFE BOX: "Selective answer" (96,1473)-(315,1506)  @ 62.00, 62.25, 62.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "· Answers a narrower question." (315,1476)-(646,1505)  @ 62.00, 62.25, 62.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "“about 7,000 employees in Israel”" (96,1508)-(452,1533)  @ 62.00, 62.25, 62.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "Selective answer" (96,1561)-(315,1594)  @ 62.00, 62.25, 62.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "· Answers a narrower question." (315,1564)-(646,1593)  @ 62.00, 62.25, 62.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "“we want to build that site there”" (96,1596)-(448,1621)  @ 62.00, 62.25, 62.50s
+  CARD (not judged) CARD TOO DENSE: 121 words needs ~34.6s at 3.5 words/s, holds still 17.8s  @ 61.86s
+  PANEL-TIME TAG TOO BRIEF (-25.9s < 0.8s): Selective answer on "They're really good at network"  @ 50.84s
+  panel PASS
+
+== C: no target, per-claim shrank+grew, 14 claims
+  precheck checked 82.9s at 0.25s steps; card 121 words, still 17.8s
+  CARD (not judged) OUTSIDE SAFE BOX: "Selective answer" (96,1480)-(315,1513)  @ 61.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "· Answers a narrower question." (315,1483)-(646,1512)  @ 61.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "“about 7,000 employees in Israel”" (96,1515)-(452,1540)  @ 61.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "Selective answer" (96,1568)-(315,1601)  @ 61.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "· Answers a narrower question." (315,1571)-(646,1600)  @ 61.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "“we want to build that site there”" (96,1603)-(448,1628)  @ 61.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "Selective answer" (96,1474)-(315,1507)  @ 61.75s
+  CARD (not judged) OUTSIDE SAFE BOX: "· Answers a narrower question." (315,1477)-(646,1506)  @ 61.75s
+  CARD (not judged) OUTSIDE SAFE BOX: "“about 7,000 employees in Israel”" (96,1509)-(452,1534)  @ 61.75s
+  CARD (not judged) OUTSIDE SAFE BOX: "Selective answer" (96,1562)-(315,1595)  @ 61.75s
+  CARD (not judged) OUTSIDE SAFE BOX: "· Answers a narrower question." (315,1565)-(646,1594)  @ 61.75s
+  CARD (not judged) OUTSIDE SAFE BOX: "“we want to build that site there”" (96,1597)-(448,1622)  @ 61.75s
+  CARD (not judged) OUTSIDE SAFE BOX: "Selective answer" (96,1473)-(315,1506)  @ 62.00, 62.25, 62.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "· Answers a narrower question." (315,1476)-(646,1505)  @ 62.00, 62.25, 62.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "“about 7,000 employees in Israel”" (96,1508)-(452,1533)  @ 62.00, 62.25, 62.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "Selective answer" (96,1561)-(315,1594)  @ 62.00, 62.25, 62.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "· Answers a narrower question." (315,1564)-(646,1593)  @ 62.00, 62.25, 62.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "“we want to build that site there”" (96,1596)-(448,1621)  @ 62.00, 62.25, 62.50s
+  CARD (not judged) CARD TOO DENSE: 121 words needs ~34.6s at 3.5 words/s, holds still 17.8s  @ 61.86s
+  PANEL-TIME TAG TOO BRIEF (-25.9s < 0.8s): Selective answer on "They're really good at network"  @ 50.84s
+  panel PASS
+
+== D: no made-smaller text at all
+  precheck checked 82.9s at 0.25s steps; card 101 words, still 17.8s
+  CARD (not judged) CARD TOO DENSE: 101 words needs ~28.9s at 3.5 words/s, holds still 17.8s  @ 61.86s
+  panel PASS
+
+FAIL: worst-case panel check of template-meter19.html (lines marked CARD are the report card, printed but not judged)
