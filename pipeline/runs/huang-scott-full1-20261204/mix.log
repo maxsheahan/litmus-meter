@@ -1,0 +1,15 @@
+starts: 72.9 76.732 80.012 84.935 87.815 96.6
+mix exit 0
+mix GAIN=-0.5 exit 0
+GAIN=-0.2:  I: -15.0 LUFS  Peak: -1.4 dBFS 
+GAIN=-0.3:  I: -15.1 LUFS  Peak: -1.6 dBFS 
+GAIN=-0.25: 	"input_i" : "-15.16", 	"input_tp" : "-1.49", 
+GAIN=-0.27: 	"input_i" : "-15.18", 	"input_tp" : "-1.57", 
+BED=-32 GAIN=-0.3:  I: -15.1 LUFS  Peak: -1.6 dBFS 
+BED=-31 GAIN=-0.3:  I: -15.1 LUFS  Peak: -1.5 dBFS 
+limit=0.80:  I: -14.9 LUFS  Peak: -1.8 dBFS 
+limit=0.78:  I: -14.9 LUFS  Peak: -2.0 dBFS 
+v2 starts: 72.9 76.662 79.727 84.495 87.28 96.6
+v2 mix exit 0
+v2 mix GAIN=0:  I: -14.8 LUFS  Peak: -1.2 dBFS 
+final-v2:  I: -14.9 LUFS  LRA: 4.6 LU  Peak: -1.8 dBFS 

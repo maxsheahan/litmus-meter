@@ -1,0 +1,5 @@
+spec_diff: spec-v2.json against /home/user/litmus-meter/pipeline/reference/spec-reference-v1.json
+  justified  card.moves: true -> false  -- v1 audit FAIL (items 5, 9): the moves tile lists one row per tagged line; 5 rows overflowed the safe box (precheck) and cutting to 2 rows understated the data (4-5 tagged, 6 of 7 narrower). The tile is replaced by the use tile below.
+  justified  card.noUse: true -> false  -- Shows the use tile instead: '6 of 7 answered a narrower question' (report.use.narrower, the dial's own move per claim), the count the data supports, in one row that fits the safe box.
+  window     target.scope 'answer': the label reads the whole answer, and every line passed the window check above
+PASS: 0 unjustified or failing, 2 justified

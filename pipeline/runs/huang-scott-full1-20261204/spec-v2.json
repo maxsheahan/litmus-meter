@@ -1,0 +1,238 @@
+{
+ "template": "template-meter19.html",
+ "speaker": "Jensen Huang",
+ "occasion": "Senate Banking Committee \u00b7 Dec. 3, 2026",
+ "tagDelay": 0.1,
+ "card": {
+  "moves": false,
+  "lean": true,
+  "noUse": false,
+  "gap": 28
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmustimes.com",
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered"
+ },
+ "reference_note": "Approved reference for new Shorts (2026-12-03): huang/spec-v10c.json, the public Huang Short, plus target.scope. Copy this file to start a Short.",
+ "voice": {
+  "file": "clip.mp4",
+  "video": "clip.mp4",
+  "start": 0.35,
+  "end": 69.65,
+  "fade_out": 0.04,
+  "cut_note": "clip.mp4 = hearing 2298.80-2368.60 s (src.mp4 = hearing 2260-2405, yt-dlp --download-sections); voice in 0.35 s clip (hearing 2299.15, silence 2298.80-2299.44 before Scott's 'Do' onset 0.67 clip), out 69.65 s clip (hearing 2368.45, silence after 'laws.' ends 69.47; next onset 69.84 clip = Huang 'It's extremely complex', outside). Re-measured this run with rms.py, matches quick run 1."
+ },
+ "source_line": "Video and audio: U.S. Senate Committee on Banking, Housing, and Urban Affairs, December 3, 2026. Scored by the LITMUS meter on December 4.",
+ "lines": [
+  {
+   "speaker": "Tim Scott",
+   "text": "Do you believe that there's Megaspeed or someone else that chip smuggling is taking place?",
+   "at": 0.67,
+   "until": 7.63
+  },
+  {
+   "speaker": "Jensen Huang",
+   "text": "Regretfully, I do believe that computers are being smuggled with our chips in it.",
+   "at": 11.47,
+   "until": 18.54,
+   "claim": true,
+   "heat": 1.3,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain"
+  },
+  {
+   "speaker": "Jensen Huang",
+   "text": "The important thing is to realize that the supply chain is very complicated.",
+   "at": 19.75,
+   "until": 23.34,
+   "claim": true,
+   "heat": 1.6,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "smuggling of NVIDIA chips he just acknowledged",
+   "grew": null,
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "the supply chain is very complicated"
+   },
+   "appeal": "logos",
+   "use": "narrower"
+  },
+  {
+   "speaker": "Jensen Huang",
+   "text": "We sell chips to computer companies who assemble chips from our company among other companies, which is then sold to data centers or clouds.",
+   "at": 24.26,
+   "until": 35.06,
+   "claim": true,
+   "heat": 1.2,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "NVIDIA's responsibility for its chips being smuggled",
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "narrower"
+  },
+  {
+   "speaker": "Jensen Huang",
+   "text": "That supply chain is complicated and vast.",
+   "at": 36.1,
+   "until": 38.86,
+   "claim": true,
+   "heat": 1.4,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "the chip smuggling to China concern he was asked about",
+   "grew": null,
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "supply chain is complicated and vast"
+   },
+   "appeal": "logos",
+   "use": "narrower"
+  },
+  {
+   "speaker": "Jensen Huang",
+   "text": "Along the path, there are sources of leakages.",
+   "at": 39.81,
+   "until": 43.79,
+   "claim": true,
+   "heat": 1.6,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "chip smuggling to China, recast as leakage",
+   "grew": null,
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "Along the path, there are sources"
+   },
+   "appeal": "logos",
+   "use": "narrower"
+  },
+  {
+   "speaker": "Jensen Huang",
+   "text": "It is my understanding now that even though we can fully comply with export control laws, it is important for us to partner with the U.S. government so that we can help the U.S. government achieve your goals, which is ultimately protecting our national security",
+   "at": 44.84,
+   "until": 62.54,
+   "claim": true,
+   "heat": 1.8,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "chip smuggling charge against NVIDIA's supply chain",
+   "grew": null,
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "even though we can fully comply"
+   },
+   "appeal": "ethos",
+   "use": "narrower"
+  },
+  {
+   "speaker": "Jensen Huang",
+   "text": "across the entire supply chain of many companies that all have to comply with export control laws.",
+   "at": 62.95,
+   "until": 69.47,
+   "claim": true,
+   "heat": 1.6,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "the chip smuggling charge, by spreading blame across many companies",
+   "grew": null,
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "many companies that all have to comply"
+   },
+   "appeal": "logos",
+   "use": "narrower"
+  }
+ ],
+ "target": {
+  "smaller": "NVIDIA's responsibility for chips smuggled to China",
+  "source": "calls-3run.json / readings runs 1-3 shrinks_what (wording from readings-3 huang-scott-3); the public Short's Opus label-key run is not in this pipeline",
+  "scope": "answer"
+ },
+ "hold": {
+  "secs": 24.0
+ },
+ "asked": "Do you believe chip smuggling is taking place, by Megaspeed or someone else?",
+ "report": {
+  "style": "Concedes, then explains the supply chain",
+  "heat": 1.3,
+  "band": "Proportionate",
+  "dims": [
+   [
+    "framing",
+    "How he framed it",
+    1.5,
+    false
+   ],
+   [
+    "language",
+    "Loaded words",
+    1.2,
+    false
+   ],
+   [
+    "sourcing",
+    "One-sided",
+    1.2,
+    false
+   ],
+   [
+    "fallacies",
+    "Faulty reasoning",
+    1.2,
+    false
+   ],
+   [
+    "structure",
+    "Built for effect",
+    1.4,
+    false
+   ]
+  ],
+  "fallacies": [],
+  "moves": [
+   {
+    "label": "Selective answer",
+    "n": 5
+   }
+  ],
+  "appeals": {
+   "facts": 6,
+   "trust": 1,
+   "emotion": 0
+  },
+  "hottest": {
+   "score": 1.8,
+   "text": "It is my understanding now that even though we can fully comply with export control laws, it is important for us to partner with the U.S. government so that we can help the U.S. government achieve your goals, which is ultimately protecting our national security"
+  },
+  "use": {
+   "numbers": 6,
+   "narrower": 6,
+   "credit": 0,
+   "bigger": 0,
+   "plain": 1
+  },
+  "run": {
+   "dial": "video-dial.json",
+   "readings": "video-readings.json",
+   "verdict": "verdict.json"
+  }
+ },
+ "deviations": {
+  "card.moves": "v1 audit FAIL (items 5, 9): the moves tile lists one row per tagged line; 5 rows overflowed the safe box (precheck) and cutting to 2 rows understated the data (4-5 tagged, 6 of 7 narrower). The tile is replaced by the use tile below.",
+  "card.noUse": "Shows the use tile instead: '6 of 7 answered a narrower question' (report.use.narrower, the dial's own move per claim), the count the data supports, in one row that fits the safe box."
+ }
+}

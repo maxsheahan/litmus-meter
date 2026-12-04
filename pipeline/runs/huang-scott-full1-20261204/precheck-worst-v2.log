@@ -1,0 +1,34 @@
+
+== A: target, all claims grew, 14 claims
+  precheck checked 97.2s at 0.25s steps; card 97 words, still 17.8s
+  CARD (not judged) OUTSIDE SAFE BOX: "6 answered a narrower question" (102,1558)-(454,1587)  @ 77.00s
+  CARD (not judged) OUTSIDE SAFE BOX: "1 plain" (494,1558)-(562,1587)  @ 77.00s
+  CARD (not judged) OUTSIDE SAFE BOX: "6 answered a narrower question" (102,1554)-(454,1583)  @ 77.25, 77.50, 77.75s
+  CARD (not judged) OUTSIDE SAFE BOX: "1 plain" (494,1554)-(562,1583)  @ 77.25, 77.50, 77.75s
+  CARD (not judged) CARD TOO DENSE: 97 words needs ~27.7s at 3.5 words/s, holds still 17.8s  @ 76.20s
+  panel PASS
+
+== B: target, every other claim grew, 14 claims
+  precheck checked 97.2s at 0.25s steps; card 97 words, still 17.8s
+  CARD (not judged) OUTSIDE SAFE BOX: "6 answered a narrower question" (102,1558)-(454,1587)  @ 77.00s
+  CARD (not judged) OUTSIDE SAFE BOX: "1 plain" (494,1558)-(562,1587)  @ 77.00s
+  CARD (not judged) OUTSIDE SAFE BOX: "6 answered a narrower question" (102,1554)-(454,1583)  @ 77.25, 77.50, 77.75s
+  CARD (not judged) OUTSIDE SAFE BOX: "1 plain" (494,1554)-(562,1583)  @ 77.25, 77.50, 77.75s
+  CARD (not judged) CARD TOO DENSE: 97 words needs ~27.7s at 3.5 words/s, holds still 17.8s  @ 76.20s
+  panel PASS
+
+== C: no target, per-claim shrank+grew, 14 claims
+  precheck checked 97.2s at 0.25s steps; card 97 words, still 17.8s
+  CARD (not judged) OUTSIDE SAFE BOX: "6 answered a narrower question" (102,1558)-(454,1587)  @ 77.00s
+  CARD (not judged) OUTSIDE SAFE BOX: "1 plain" (494,1558)-(562,1587)  @ 77.00s
+  CARD (not judged) OUTSIDE SAFE BOX: "6 answered a narrower question" (102,1554)-(454,1583)  @ 77.25, 77.50, 77.75s
+  CARD (not judged) OUTSIDE SAFE BOX: "1 plain" (494,1554)-(562,1583)  @ 77.25, 77.50, 77.75s
+  CARD (not judged) CARD TOO DENSE: 97 words needs ~27.7s at 3.5 words/s, holds still 17.8s  @ 76.20s
+  panel PASS
+
+== D: no made-smaller text at all
+  precheck checked 97.2s at 0.25s steps; card 77 words, still 17.8s
+  CARD (not judged) CARD TOO DENSE: 77 words needs ~22.0s at 3.5 words/s, holds still 17.8s  @ 76.20s
+  panel PASS
+
+PASS: worst-case panel check of template-meter19.html (lines marked CARD are the report card, printed but not judged)

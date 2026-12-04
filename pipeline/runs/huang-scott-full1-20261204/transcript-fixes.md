@@ -1,0 +1,5 @@
+# Transcript fixes (Whisper small.en: a machine transcript, not the record)
+- lead-in: "Mr. Wong" -> "Mr. Huang" (speaker named in the pitch; nameplate "MR. JENSEN HUANG").
+- lead-in and question: "mega speed" / "MegaSpeed" -> "Megaspeed" (company name, pitch spelling).
+- question: Whisper (clip pass and name-prompted pass) heard "Do you believe, rather as mega speed or someone else, that chips smuggling is taking place?". Caption and brief use the Deepgram nova-3 transcript reading given in the pitch: "Do you believe that there's Megaspeed or someone else that chip smuggling is taking place?" (what the public Short shows). A human listen is still owed.
+- line 3: every Whisper pass this run (clip, word-level, segment) heard "assemble chips from our company among other companies"; the public Short's caption reads "from ours... From our company". Captioned as heard this run. The audio has a pause after "from" and another after "our" (RMS 29.33-29.53, 29.87-30.03 clip s), consistent with either; human listen owed.

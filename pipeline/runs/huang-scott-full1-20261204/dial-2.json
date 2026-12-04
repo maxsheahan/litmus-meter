@@ -1,0 +1,130 @@
+{
+ "scored_at": "2026-12-04T17:09:22.487Z",
+ "cost_usd": 0,
+ "lines": {
+  "huang-scott-1": {
+   "status": "scored",
+   "score": 1.3,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "Answers the smuggling question directly with an admission, \"I do believe,\" without shrinking or enlarging it.",
+   "reason": "A plain admission with the neutral verb \"are being smuggled\"; \"Regretfully\" adds only a mild note of tone.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "Regretfully, I do believe that computers are being smuggled with our chips in it."
+  },
+  "huang-scott-4": {
+   "status": "scored",
+   "score": 1.4,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Asked whether chip smuggling is taking place, he answers \"complicated and vast\" about the supply chain instead of saying yes or no.",
+   "reason": "A plain description of the supply chain as \"complicated and vast\", with no charged words.",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "supply chain is complicated and vast"
+    }
+   ],
+   "appeal": "logos",
+   "text": "That supply chain is complicated and vast."
+  },
+  "huang-scott-2": {
+   "status": "scored",
+   "score": 1.6,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "On the question of chip smuggling, the line points to a complicated supply chain as a cause and moves away from NVIDIA's own role.",
+   "reason": "Plain wording, with a mild steer in \"the important thing is to realize\" pointing toward complexity.",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "the supply chain is very complicated"
+    }
+   ],
+   "appeal": "logos",
+   "text": "The important thing is to realize that the supply chain is very complicated."
+  },
+  "huang-scott-6": {
+   "status": "scored",
+   "score": 1.8,
+   "dial": "downplaying",
+   "move": "both",
+   "dial_reason": "Asked whether chip smuggling is taking place, he answers with \"fully comply\" and a pledge to partner with the government rather than addressing the diversion.",
+   "reason": "Measured corporate wording, with a mild self-favoring tilt in \"fully comply\" and \"protecting our national security\".",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "we can fully comply with export control laws"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "It is my understanding now that even though we can fully comply with export control laws, it is important for us to partner with the U.S. government so that we can help the U.S. government achieve your goals, which is ultimately protecting our national security"
+  },
+  "huang-scott-3": {
+   "status": "scored",
+   "score": 1.2,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "After admitting to smuggling, he describes NVIDIA selling to \"computer companies\" who then resell, which puts distance between the company and the diversion charge.",
+   "reason": "A plain, neutral description of how the chips are sold, with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "We sell chips to computer companies who assemble chips from our company among other companies, which is then sold to data centers or clouds."
+  },
+  "huang-scott-5": {
+   "status": "scored",
+   "score": 1.7,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Asked whether smuggling is happening, he says \"sources of leakages\" along a vast supply chain, which makes diversion sound passive and leaves out Megaspeed.",
+   "reason": "Calm and brief, but \"leakages\" is a soft, passive word for what the question called smuggling.",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "there are sources of leakages"
+    }
+   ],
+   "appeal": "logos",
+   "text": "Along the path, there are sources of leakages."
+  },
+  "huang-scott-7": {
+   "status": "scored",
+   "score": 1.6,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Asked whether chips are being smuggled, he answers that compliance falls on \"many companies\" across \"the entire supply chain,\" which spreads out the charge about Megaspeed.",
+   "reason": "Plain description of a supply chain, though \"many companies that all have to comply\" quietly spreads the responsibility around.",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "many companies that all have to comply"
+    }
+   ],
+   "appeal": "logos",
+   "text": "across the entire supply chain of many companies that all have to comply with export control laws."
+  }
+ }
+}
