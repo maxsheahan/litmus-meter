@@ -16,6 +16,7 @@ import json, os, sys, urllib.error, urllib.parse, urllib.request
 
 PRIVACY = "private"  # never changed by this script; see docstring
 MAX_SHORT_SECONDS = 180
+AUTO_TAG = "litmus-auto"
 
 
 def die(msg):
@@ -44,6 +45,9 @@ def main():
     thumb = sys.argv[3] if len(sys.argv) > 3 else None
     pkg = json.load(open(pkg_f))
     title, desc, tags = pkg.get("title", ""), pkg.get("description", ""), pkg.get("tags", [])
+    # Marker for the cross-post watcher (Max 2026-12-04: cross-post only after he makes the Short Public). Tags are
+    # visible only to the channel owner and the API; Shorts uploaded any other way never carry it, so never double-post.
+    tags = [t for t in tags if t != AUTO_TAG] + [AUTO_TAG]
     if not title or len(title) > 100:
         die("title must be 1-100 characters")
     if len(desc.encode()) > 5000:
