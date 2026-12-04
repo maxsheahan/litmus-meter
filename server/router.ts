@@ -5,13 +5,16 @@
 import { checkPasscode, hasValidSession, issueSessionCookie } from "./auth.ts";
 import { DEEPGRAM_TOKEN_TTL_SECONDS, grantDeepgramToken, type DeepgramToken } from "./deepgram.ts";
 import { anthropicCostUsd, deepgramCostUsd, DEEPGRAM_USD_PER_MIN, SPEND_CAP_USD, SPEND_WARN_USD } from "./prices.ts";
-import { acceptCorrection, buildRequest, parseContext, MAX_SENTENCE_CHARS, realAnthropic, validateToolOutput, type CallAnthropic } from "./score.ts";
+import { acceptCorrection, buildRequest, parseBrief, parseContext, MAX_SENTENCE_CHARS, realAnthropic, SCORER_MODEL, validateToolOutput, type CallAnthropic } from "./score.ts";
+import { buildReviewRequest } from "./review.ts";
+import { buildReadingsRequest, parseReadings } from "./readings.ts";
+import { assessmentProblem, buildAssessmentRequest, parseAssessLines, WHY_PARTS } from "./assessment.ts";
 import { ledgerFor, spendState, type SpendLedger, type SpendStore } from "./spend.ts";
 import { isLocalHost, stubAnthropic } from "./stub.ts";
 import { validateMarks } from "./marks.ts";
 import { parseAppeal, validateDevices } from "./labels.ts";
 import { buildVerdictRequest, parseLines, parseTranscript, summarize, verdictInput, whyQuotesALine } from "./synopsis.ts";
-import { computeVerdict, parseVerdict, type Verdict } from "./verdict.ts";
+import { computeVerdict, parseVerdict, type NamedFallacy, type Verdict } from "./verdict.ts";
 
 export interface Env {
   METER_KV: SpendStore;
@@ -129,7 +132,7 @@ export async function handle(request: Request, env: Env, deps: Deps): Promise<Re
 
       let response;
       try {
-        response = await deps.anthropic(buildRequest(text, parseContext(body?.context)));
+        response = await deps.anthropic(buildRequest(text, parseContext(body?.context), parseBrief(body?.brief)));
       } catch (err) {
         deps.log({ event: "score_call_failed", text, error: String(err) });
         return json({ error: "scorer unavailable", dropped: true }, 502);
@@ -164,9 +167,85 @@ export async function handle(request: Request, env: Env, deps: Deps): Promise<Re
         appeal: valid.claim ? parseAppeal(valid.appeal) : null,
         score: valid.score,
         reason: valid.reason,
+        dial: valid.dial,
+        move: valid.move,
+        dial_reason: valid.dial_reason,
         cost_usd: cost,
         ...after,
       });
+    }
+
+    // Candidate second look for the dial (2026-11-21): see review.ts. Not called by the page yet.
+    if (path === "/api/review" && request.method === "POST") {
+      const body = await readJson(request);
+      const text = typeof body?.text === "string" ? body.text.trim() : "";
+      const brief = parseBrief(body?.brief);
+      if (text === "" || text.length > MAX_SENTENCE_CHARS || brief === "") return json({ error: "text and brief required" }, 400);
+      const before = await deps.ledger.total();
+      if (before >= SPEND_CAP_USD) return json({ error: "budget", message: BUDGET_MESSAGE, ...spendState(before) }, 402);
+      let response;
+      try {
+        response = await deps.anthropic(buildReviewRequest(SCORER_MODEL, text, parseContext(body?.context), brief));
+      } catch (err) {
+        deps.log({ event: "review_call_failed", text, error: String(err) });
+        return json({ error: "reviewer unavailable", dropped: true }, 502);
+      }
+      const cost = anthropicCostUsd(response.usage);
+      deps.waitUntil(deps.ledger.charge(cost));
+      const input = response.content?.find((c) => c.type === "tool_use")?.input as Record<string, unknown> | undefined;
+      if (!input || typeof input.shrinks !== "boolean") return json({ error: "malformed model output", dropped: true, cost_usd: cost }, 422);
+      return json({ shrinks: input.shrinks && input.how !== "none", how: input.how, criticism: input.criticism, cost_usd: cost, ...spendState(before + cost) });
+    }
+
+    // Candidate whole-answer assessment (2026-11-22): see assessment.ts. Proposed, not accepted; not called by the page.
+    if (path === "/api/assessment" && request.method === "POST") {
+      const body = await readJson(request);
+      const lines = parseAssessLines(body?.lines);
+      if (lines.length < 3) return json({ error: "at least three read lines required" }, 400);
+      const before = await deps.ledger.total();
+      if (before >= SPEND_CAP_USD) return json({ error: "budget", message: BUDGET_MESSAGE, ...spendState(before) }, 402);
+      let cost = 0;
+      let problem: string | null = null;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        let response;
+        try {
+          response = await deps.anthropic(buildAssessmentRequest(SCORER_MODEL, parseBrief(body?.brief), lines, problem));
+        } catch (err) {
+          deps.log({ event: "assessment_call_failed", error: String(err) });
+          return json({ error: "assessor unavailable", dropped: true, cost_usd: cost }, 502);
+        }
+        cost += anthropicCostUsd(response.usage);
+        const input = response.content?.find((c) => c.type === "tool_use")?.input;
+        problem = assessmentProblem(input, lines.map((l) => l.text));
+        if (!problem) {
+          deps.waitUntil(deps.ledger.charge(cost));
+          const a = input as Record<string, string>;
+          return json({ style_name: a.style_name, what: a.what, why: WHY_PARTS.map((k) => a[k]!.trim()).join(" "), one_line: a.one_line, attempts: attempt + 1, cost_usd: cost, ...spendState(before + cost) });
+        }
+      }
+      deps.waitUntil(deps.ledger.charge(cost));
+      return json({ error: "assessment refused", problem, dropped: true, cost_usd: cost }, 422);
+    }
+
+    // Second reading per line: see readings.ts. Called by the page beside /api/score (Max, 2026-11-30, "Yes, wire it in").
+    if (path === "/api/readings" && request.method === "POST") {
+      const body = await readJson(request);
+      const text = typeof body?.text === "string" ? body.text.trim() : "";
+      if (text === "" || text.length > MAX_SENTENCE_CHARS) return json({ error: "text required" }, 400);
+      const before = await deps.ledger.total();
+      if (before >= SPEND_CAP_USD) return json({ error: "budget", message: BUDGET_MESSAGE, ...spendState(before) }, 402);
+      let response;
+      try {
+        response = await deps.anthropic(buildReadingsRequest(SCORER_MODEL, text, parseContext(body?.context), parseBrief(body?.brief)));
+      } catch (err) {
+        deps.log({ event: "readings_call_failed", text, error: String(err) });
+        return json({ error: "reader unavailable", dropped: true }, 502);
+      }
+      const cost = anthropicCostUsd(response.usage);
+      deps.waitUntil(deps.ledger.charge(cost));
+      const readings = parseReadings(response.content?.find((c) => c.type === "tool_use")?.input);
+      if (!readings) return json({ error: "malformed model output", dropped: true, cost_usd: cost }, 422);
+      return json({ ...readings, cost_usd: cost, cached_tokens: response.usage?.cache_read_input_tokens ?? 0, ...spendState(before + cost) });
     }
 
     if (path === "/api/synopsis" && request.method === "POST") {
@@ -181,7 +260,7 @@ export async function handle(request: Request, env: Env, deps: Deps): Promise<Re
         return json({ summary, verdict: null, why: null, summary_text: null, budget: before >= SPEND_CAP_USD, ...spendState(before) });
       }
 
-      let verdict: (Verdict & { dims: unknown }) | null = null;
+      let verdict: (Verdict & { fallacies: NamedFallacy[] }) | null = null;
       let why: string | null = null;
       let summaryText: string | null = null;
       let styleName: string | null = null;
@@ -190,20 +269,22 @@ export async function handle(request: Request, env: Env, deps: Deps): Promise<Re
       for (let attempt = 0; attempt < 2 && !(verdict && why); attempt++) {
         let response;
         try {
-          response = await deps.anthropic(buildVerdictRequest(transcript, problem));
+          response = await deps.anthropic(buildVerdictRequest(transcript, problem, parseBrief(body?.brief)));
         } catch (err) {
           deps.log({ event: "verdict_call_failed", error: String(err) });
           break;
         }
         cost += anthropicCostUsd(response.usage);
-        const parsed = parseVerdict(verdictInput(response));
+        const parsed = parseVerdict(verdictInput(response), transcript);
         if (!parsed.ok) {
           problem = parsed.problem;
           deps.log({ event: "verdict_refused", attempt, problem, stop_reason: response.stop_reason ?? null, output_tokens: response.usage?.output_tokens ?? null });
           continue;
         }
+        const rawNamed = (verdictInput(response) as { fallacies_named?: unknown } | null)?.fallacies_named;
+        if (Array.isArray(rawNamed) && rawNamed.length !== parsed.value.fallacies.length) deps.log({ event: "fallacy_dropped", raw: rawNamed, kept: parsed.value.fallacies.map((f) => f.name) });
         // A good verdict from an earlier try is kept; a retry only improves the Why.
-        if (!verdict) verdict = { ...computeVerdict(parsed.value.dims, parsed.value.flags), dims: parsed.value.dims };
+        if (!verdict) verdict = { ...computeVerdict(parsed.value.dims, parsed.value.flags), fallacies: parsed.value.fallacies };
         summaryText = summaryText ?? parsed.value.summary;
         styleName = styleName ?? parsed.value.styleName;
         if (!parsed.value.styleName) deps.log({ event: "style_name_dropped", raw: (verdictInput(response) as { style_name?: unknown } | null)?.style_name ?? null });

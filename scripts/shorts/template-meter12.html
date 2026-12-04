@@ -1,0 +1,174 @@
+<!doctype html><meta charset=utf-8><style>
+/* Shorts format v11 (Max, 2026-11-30, "it says he relies on facts but that undersells what he does with them"): the two bottom
+   tiles (moves, leaned on) become one: what he did with his numbers, one square per claim from the dial's own move. v10 (Max, 2026-11-30, "Hold longer + trim", "Reasoning"): no "raised" footnote; leaned-on reads Reasoning. v9 (Max, 2026-11-30, "i want the heat boxes/lines to animate fill up"): the five heat boxes start gray and fill
+   left to right up to the score, in step with the marker; the part bars fill slower, one after another. v8: fixes from tools/precheck.mjs (24px floor on labels, panel feet inside the box, question/card gap,
+   end card centered on the safe box, tags from line start). v7 (Max, 2026-11-30, "the litmus logo is still pretty high. is that ok?"): the LITMUS mark moves off the covered
+   top strip onto the right end of the ASKED label line, inside the safe box. v6 (Max, 2026-11-30, "we need to consider what youtube shorts covers during these videos. i supsacect we need a buffer at the top of screen"):
+   everything that must be read sits in the SAFE BOX x 60..888, y 230..1500 (Shorts covers ~top 230, right 192 for the
+   button column, bottom ~420 for title/channel; Google ad guidance is stricter: top 288, bottom 672). spec.guides draws the
+   covered zones for checking stills; never set it for a render.
+   v5 (Max, 2026-11-30, after the audit graded v4 C: "Claims only", "Only the scored two"): counts claims, not
+   fragments; card lists only the fallacies the score used; adds Made bigger; parts raised by a flag are marked; 24px floor;
+   cards kept clear of the Shorts button column. v4 = v3 plus the closing report card (Max, 2026-11-30: "this is essentially a report card", then "i want this to be visually impresive easy to digest and cover all aspects that we rate").
+   v3: Max 2026-11-30, picked "Tags on words, reveal after": the question stays pinned; while he talks only
+   the captions, the needle and count, and a move or fallacy tag on the caption it belongs to (its words underlined), only while that line is on screen; after he
+   stops, four reveals: his style, the count with what shrank, what he used (the tags tallied), the heat. No dimension bars, no appeal tally (they stay on the site). */
+@font-face{font-family:N;font-weight:400;src:url(FONTS/newsreader/files/newsreader-latin-400-normal.woff2)}
+@font-face{font-family:N;font-weight:500;src:url(FONTS/newsreader/files/newsreader-latin-500-normal.woff2)}
+@font-face{font-family:I;font-weight:400;src:url(FONTS/instrument-sans/files/instrument-sans-latin-400-normal.woff2)}
+@font-face{font-family:I;font-weight:600;src:url(FONTS/instrument-sans/files/instrument-sans-latin-600-normal.woff2)}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;background:#F1F0ED;color:#1E1F22;font-family:I;position:relative;overflow:hidden}
+.mast{position:absolute;top:44px;left:60px;right:60px;display:flex;align-items:center;gap:18px}
+.ramp{display:flex;gap:4px}.ramp i{width:10px;height:28px;border-radius:2px}
+.word{font-weight:600;font-size:32px;letter-spacing:.2em}
+.asked{position:absolute;top:230px;left:60px;right:192px;border-left:8px solid #1E1F22;padding-left:20px}
+.asked .k{font-size:24px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#63646A;display:flex;justify-content:space-between;align-items:center}
+.asked .mk{display:flex;align-items:center;gap:12px;color:#1E1F22}.asked .mk .ramp i{width:8px;height:22px}.asked .mk .word{font-size:26px;letter-spacing:.2em}
+.asked .t{font-family:N;font-weight:500;font-size:34px;line-height:1.12;margin-top:2px}
+.vbox{position:absolute;top:340px;left:60px;width:840px;height:472px;background:#1E1F22}
+.who{position:absolute;top:826px;left:60px;right:192px;font-size:26px;color:#45464B}.who b{color:#1E1F22;font-weight:600}
+.cap{position:absolute;top:870px;left:60px;right:192px;height:260px;display:flex;flex-direction:column;justify-content:center}
+.cap .sp{font-size:24px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#63646A;margin-bottom:10px}
+.cap q{display:block;quotes:none;font-family:N;font-weight:500;line-height:1.22;border-left:10px solid transparent;padding-left:22px;margin-left:-32px}
+.cap q.host{font-weight:400;font-style:italic;color:#45464B}
+.cap q.down{border-left-color:#2F7F86}
+.cap q u{text-decoration:none;box-shadow:inset 0 -0.16em 0 #1E1F2255}.cap q u.fallacy{box-shadow:inset 0 -0.16em 0 #C05A1699}
+.tag{position:absolute;top:1134px;left:60px;right:192px;height:72px;display:flex;align-items:center}
+.tag .pill{display:inline-flex;flex-direction:column;gap:4px;background:#1E1F22;color:#F1F0ED;border-radius:14px;padding:12px 22px;max-width:100%}
+.tag .pill.fallacy{background:#C05A16}
+.tag .l{font-size:30px;font-weight:600}.tag .w{font-size:22px;opacity:.85;font-family:N;font-style:italic}
+.panel{position:absolute;top:1206px;left:60px;right:192px;height:286px;padding-top:16px;padding-bottom:14px;background:#FAF9F7;border:2px solid #D9D7D2;border-radius:20px;padding:22px 28px;display:grid;grid-template-columns:340px 1fr;gap:26px;align-items:center}
+.lbl{font-size:24px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#63646A;margin-bottom:6px}
+.panel svg{display:block;width:100%}
+.feet{display:flex;justify-content:space-between;font-size:24px;color:#63646A;margin-top:4px}.feet .d{color:#2F7F86;font-weight:600}
+.count{font-family:N;font-weight:500;font-size:70px;line-height:1}.count span{display:block;font-family:I;font-weight:400;font-size:28px;color:#45464B;margin-top:10px}
+#hold{position:absolute;top:350px;left:0;right:0;bottom:0;background:#F1F0ED;padding:0 192px 0 60px;opacity:0}
+.rc{opacity:0;transform:translateY(18px)}
+.eyebrow{font-size:24px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#63646A}
+#style{font-family:N;font-weight:500;font-size:54px;line-height:1.04;margin-top:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.tile{background:#FAF9F7;border:2px solid #D9D7D2;border-radius:18px;padding:14px 18px}
+.tile .q{font-size:24px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#63646A;margin-bottom:8px}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;width:100%}.dots i{aspect-ratio:1;border-radius:50%;background:#D3D6D2}.dots i.on{background:#2F7F86}
+.big{font-family:N;font-weight:500;font-size:58px;line-height:1;margin-top:10px}.big small{font-family:I;font-size:24px;color:#45464B;margin-left:8px}
+.shr{font-size:25px;line-height:1.3;margin-top:8px;color:#1E1F22}.shr b{color:#2F7F86}.shr b.g{color:#C05A16}
+.hramp{position:relative;display:flex;gap:3px;height:34px;margin-top:6px}.hramp i{flex:1;border-radius:3px}
+.hmark{position:absolute;top:-8px;width:6px;height:50px;background:#1E1F22;border-radius:3px;margin-left:-3px}
+.hot{margin-top:16px;font-size:22px;color:#45464B;line-height:1.3}.hot b{color:#1E1F22}.hot q{display:block;quotes:none;font-family:N;font-style:italic;font-size:25px;color:#1E1F22;margin-top:4px}
+.hfeet{display:flex;justify-content:space-between;font-size:20px;color:#63646A;margin-top:6px}
+.parts{display:grid;grid-template-columns:220px 1fr 70px;gap:5px 12px;align-items:center;font-size:24px}
+.parts .tr{height:16px;background:#E4E2DC;border-radius:8px;overflow:hidden}.parts .tr i{display:block;height:100%;border-radius:8px}.parts b{text-align:right;white-space:nowrap}.parts .fn{grid-column:1/-1;font-size:24px;color:#63646A}
+.fal{display:flex;flex-direction:column;gap:10px}
+.fc{background:#C05A16;color:#FAF9F7;border-radius:14px;padding:10px 16px}.fc .n{font-size:28px;font-weight:600}.fc .d{font-size:24px;opacity:.9}.fc .w{font-family:N;font-style:italic;font-size:25px;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}.chips span{background:#1E1F22;color:#F1F0ED;border-radius:12px;padding:9px 16px;font-size:26px;font-weight:600}.chips em{font-style:normal;opacity:.7;margin-left:6px}
+.usehead{font-family:N;font-weight:500;font-size:34px;line-height:1.15}.usehead b{color:#2F7F86;font-weight:500}
+.usestrip{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:10px}.usestrip i{height:30px;border-radius:5px;background:#E4E2DC}
+.usekey{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:24px;margin-top:8px;color:#45464B}.usekey i{display:inline-block;width:16px;height:16px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.lean{display:flex;height:34px;border-radius:8px;overflow:hidden;background:#E4E2DC}.lean i{display:block;height:100%}
+.leankey{display:flex;gap:16px;font-size:25px;margin-top:10px;color:#45464B}.leankey b{color:#1E1F22}
+.end{position:absolute;inset:0;padding-right:132px;background:#F1F0ED;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;text-align:center;opacity:0}
+.end .big{font-family:N;font-weight:500;font-size:84px}.end .url{font-size:46px;font-weight:600;letter-spacing:.04em}
+.end .small{font-size:26px;color:#63646A;max-width:740px;line-height:1.4}
+</style>
+<div class=asked><div class=k><span>Asked</span><span class=mk><span class=ramp id=ramp></span><span class=word>LITMUS</span></span></div><div class=t id=asked></div></div>
+<div class=vbox></div>
+<div class=who id=who></div>
+<div class=cap><div class=sp id=sp></div><q id=q></q></div>
+<div class=tag><div class=pill id=pill style="opacity:0"><span class=l id=tl></span></div></div>
+<div class=panel><div><div class=lbl>Played down?</div>
+    <svg viewBox="0 0 200 118"><path d="M 22 104 A 78 78 0 0 1 99 26" stroke="#2F7F86" stroke-width="22" fill="none"/><path d="M 101 26 A 78 78 0 0 1 178 104" stroke="#D3D6D2" stroke-width="22" fill="none"/>
+      <g id=needle><line x1="100" y1="104" x2="100" y2="19" stroke="#1E1F22" stroke-width="4.4" stroke-linecap="round"/></g><circle cx="100" cy="104" r="7.6" fill="#1E1F22"/></svg>
+    <div class=feet><span class=d>Downplaying</span><span>Straight</span></div></div>
+  <div class=count id=count></div></div>
+<div id=hold>
+  <div class=rc id=c0><div class=eyebrow>Report card</div><div id=style></div></div>
+  <div class="row rc" id=c1>
+    <div class=tile><div class=q>Played it down?</div><div class=dots id=dots></div><div class=big id=pd></div></div>
+    <div class=tile><div class=q>How heated?</div><div class=big id=hv></div><div class=hramp id=hramp></div><div class=shr id=hnote></div></div></div>
+  <div class="shr rc" id=shrrow style="margin-top:12px"><span id=shr></span></div>
+  <div class="tile rc" id=c2 style="margin-top:12px"><div class=q>Heat, part by part</div><div class=parts id=parts></div></div>
+  <div class="tile rc" id=c3 style="margin-top:12px"><div class=q>Faulty reasoning</div><div class=fal id=fal></div></div>
+  <div class="tile rc" id=c4 style="margin-top:12px"><div class=q id=useq>What he did with his numbers</div><div class=usehead id=usehead></div><div class=usestrip id=usestrip></div><div class=usekey id=usekey></div></div>
+</div>
+<div id=guides style="display:none;position:absolute;inset:0;pointer-events:none;z-index:9"><div style="position:absolute;left:0;right:0;top:0;height:230px;background:#ff000033"></div><div style="position:absolute;right:0;top:230px;width:192px;bottom:420px;background:#ff000033"></div><div style="position:absolute;left:0;right:0;bottom:0;height:420px;background:#ff000033"></div><div style="position:absolute;left:0;right:0;top:288px;border-top:3px dashed #f00"></div><div style="position:absolute;left:0;right:0;top:1248px;border-top:3px dashed #f00"></div></div>
+<div class=end id=end><div class=ramp id=ramp2 style="transform:scale(2.4);margin-bottom:30px"></div><div class=big>Read the method</div><div class=url>litmustimes.com/method</div><div class=small id=endsrc></div></div>
+<script>
+const RAMP=["#C0C9CE","#B7AE8E","#C1893C","#C05A16","#AD3118"];
+const ease=x=>1-Math.pow(1-Math.max(0,Math.min(1,x)),3);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const $=id=>document.getElementById(id);
+const STEP=1.1;
+let S,T,SPK;
+function setup(spec){S=spec;SPK=spec.speaker;
+  for(const id of["ramp","ramp2"])$(id).innerHTML=RAMP.map(c=>`<i style="background:${c}"></i>`).join("");
+  $("endsrc").textContent=S.source_line||"";$("asked").textContent=S.asked;
+  $("who").innerHTML=`<b>${esc(S.speaker)}</b> · ${esc(S.occasion)}`;
+  const V=S.voice,LEAD=0.5;
+  S.lines.forEach(l=>{l.start=LEAD+(l.at-V.start);l.scoreAt=LEAD+(l.until-V.start)});
+  const close=LEAD+(V.end-V.start)+0.2,hold=S.hold?.secs??7;
+  T={close,endcard:close+hold,total:close+hold+3.2,ticks:[],voice:{lead:LEAD,start:V.start,end:V.end,video:{x:60,y:340,w:840,h:472}}};
+  const hs=S.lines.filter(l=>l.speaker===SPK&&l.call&&l.call!=="cannot_tell"),dn=hs.filter(l=>l.call==="downplaying");
+  const R=S.report,band=v=>RAMP[Math.max(0,Math.min(4,Math.floor(v-1)))];
+  T.videoUntil=close;
+  $("style").textContent=R.style;
+  $("dots").innerHTML=hs.map(l=>`<i class="${l.call==="downplaying"?"on":""}"></i>`).join("");
+  $("pd").innerHTML=`${dn.length} of ${hs.length}<small>claims</small>`;
+  const freq={};dn.forEach(l=>{if(l.shrank)freq[l.shrank]=(freq[l.shrank]||0)+1});
+  const top=Object.entries(freq).sort((a,b)=>b[1]-a[1])[0];
+  const gf={};hs.forEach(l=>{if(l.grew)gf[l.grew]=(gf[l.grew]||0)+1});
+  const gtop=Object.entries(gf).sort((a,b)=>b[1]-a[1])[0];
+  $("shr").innerHTML=(top?`<b>Made smaller:</b> ${esc(top[0])}`:"")+(gtop?`<br><b class=g>Made bigger:</b> ${esc(gtop[0])}`:"");
+  $("hv").innerHTML=`${R.heat.toFixed(1)}<small>${esc(R.band)}</small>`;
+  $("hnote").textContent="1 calm → 5 hyperbolic";
+  $("hramp").innerHTML=RAMP.map(c=>`<i data-c="${c}" style="background:#E4E2DC"></i>`).join("")+`<span class=hmark id=hmark></span>`;
+  $("parts").innerHTML=R.dims.map(([k,q,v,up])=>`<span>${esc(q)}</span><span class=tr><i data-w="${((v-1)/4*100).toFixed(1)}" style="width:0;background:${band(v)}"></i></span><b>${up?"↑":""}${v}</b>`).join("");
+  $("fal").innerHTML=R.fallacies.map(f=>`<div class=fc><div class=n>${esc(f.name)} <span class=d>· ${esc(f.def)}</span></div><div class=w>“${esc(f.words)}”</div></div>`).join("")||`<div class=shr>None named</div>`;
+  if($("moves"))$("moves").innerHTML=R.moves.map(m=>`<span>${esc(m.label)}${m.n>1?`<em>×${m.n}</em>`:""}</span>`).join("")||`<div class=shr>None named</div>`;
+  // one square per claim, in order, colored by what the claim did with its number
+  const USE={narrower:["#2F7F86","answered a narrower question"],credit:["#5FA3A9","took credit or comforted"],bigger:["#C05A16","made the good news bigger"],plain:["#C9C7C1","plain"]};
+  const u=R.use,claims=hs.length;
+  // v12 (Huang, 2026-12-03): "used numbers" is said only when spec.report.numbers is true (Hassett cited figures; a logos appeal
+  // is not a number). Otherwise the tile reads "What he did with his claims" and gives the narrower count of the claims.
+  if(R.numbers)$("usehead").innerHTML=`${u.numbers===claims?`All ${claims}`:`${u.numbers} of ${claims}`} used numbers. <b>${u.narrower} answered a narrower question.</b>`;
+  else{$("useq").textContent="What he did with his claims";$("usehead").innerHTML=`<b>${u.narrower} of ${claims} answered a narrower question.</b>`;}
+  $("usestrip").innerHTML=hs.map(l=>`<i style="background:${USE[l.use]?.[0]??"#E4E2DC"}"></i>`).join("");
+  $("usekey").innerHTML=Object.entries(USE).filter(([k])=>u[k]).map(([k,[c,w]])=>`<span><i style="background:${c}"></i>${u[k]} ${w}</span>`).join("");
+  if(S.guides)$("guides").style.display="block";
+  return T;}
+function frame(t){const L=S.lines;
+  let cur=-1;L.forEach((l,i)=>{if(t>=l.start)cur=i});
+  if(cur>=0&&t<T.close){const l=L[cur],host=l.speaker!==SPK;
+    $("sp").textContent=l.speaker;
+    // the tag belongs to the caption on screen: its words are underlined there, never carried onto the next line
+    const tg=!host&&l.tag&&t>=l.start+0.1?l.tag:null,at=tg?l.text.toLowerCase().indexOf(tg.words.toLowerCase()):-1;
+    $("q").innerHTML=at<0?esc(l.text):esc(l.text.slice(0,at))+`<u class=${tg.kind}>${esc(l.text.slice(at,at+tg.words.length))}</u>`+esc(l.text.slice(at+tg.words.length));
+    if(tg){$("pill").className="pill "+tg.kind;$("tl").textContent=tg.label;$("pill").style.opacity=ease((t-l.start-0.1)/0.15)}else $("pill").style.opacity=0;
+    $("q").className=(host?"host":"")+(!host&&l.call==="downplaying"&&t>=l.scoreAt?" down":"");
+    $("q").style.fontSize=(l.text.length>200?36:l.text.length>120?42:l.text.length>70?48:56)+"px"; // v12: a fourth tier so a 40-word sentence clears the speaker label
+    $("q").style.opacity=ease((t-l.start)/0.18);$("sp").style.opacity=1;
+  }else{$("q").style.opacity=0;$("sp").style.opacity=0;$("pill").style.opacity=0}
+  const read=L.filter(l=>l.speaker===SPK&&l.call&&l.call!=="cannot_tell"&&t>=l.scoreAt);
+  const dn=read.filter(l=>l.call==="downplaying").length,share=read.length?dn/read.length:0;
+  const lastAt=read.length?read[read.length-1].scoreAt:0;
+  const prev=read.slice(0,-1),prevShare=prev.length?prev.filter(l=>l.call==="downplaying").length/prev.length:0;
+  const sh=read.length?prevShare+(share-prevShare)*ease((t-lastAt)/0.6):0;
+  $("needle").setAttribute("transform",`rotate(${(90-sh*180).toFixed(2)} 100 104)`);
+  $("needle").style.opacity=read.length?1:0.25;
+  $("count").innerHTML=read.length?`${dn} of ${read.length}<span>claims played it down</span>`:`&nbsp;<span>Listening</span>`;
+  $("hold").style.opacity=t>=T.close?ease((t-T.close)/0.4):0;
+  document.querySelector(".vbox").style.opacity=t>=T.close?1-ease((t-T.close)/0.4):1;
+  // the card builds in five beats, then holds still long enough to read or pause
+  ["c0","c1","shrrow","c2","c3","c4"].forEach((id,i)=>{const e=ease((t-T.close-0.2-i*STEP)/0.5);$(id).style.opacity=e;$(id).style.transform=`translateY(${(18*(1-e)).toFixed(1)}px)`});
+  const t1=t-T.close-0.2-STEP;
+  [...$("dots").children].forEach((d,i)=>{d.style.opacity=t1>=i*0.07?1:0.15});
+  // heat fills from 1 up to the score over FILL s; each box fills by the share of its fifth of the scale already reached
+  const FILL=1.3,hcur=(S.report.heat-1)*ease(t1/FILL);
+  $("hmark").style.left=`${(hcur/4*100).toFixed(1)}%`;
+  $("hv").firstChild.nodeValue=(1+hcur).toFixed(1);$("hmark").style.opacity=t1>0?1:0;
+  [...$("hramp").querySelectorAll("i")].forEach((b,k)=>{const f=Math.max(0,Math.min(1,(hcur-k*0.8)/0.8))*100;
+    b.style.background=`linear-gradient(to right,${b.dataset.c} ${f.toFixed(1)}%,#E4E2DC ${f.toFixed(1)}%)`});
+  const t2=t-T.close-0.2-2*STEP;
+  [...$("parts").querySelectorAll("i")].forEach((b,i)=>{b.style.width=`${(b.dataset.w*ease((t2-i*0.2)/0.9)).toFixed(1)}%`});
+  $("end").style.opacity=ease((t-T.endcard)/0.4);}
+</script>

@@ -28,7 +28,7 @@
 // The model returns the score directly; LITMUS computes its composite from five
 // dimensions in code, which a single sentence cannot support.
 
-import { FALLACIES, MOVES } from "./labels.ts";
+import { FALLACIES, MOVES, VERDICT_FALLACIES } from "./labels.ts";
 
 export const LOW_LABEL = "Proportionate";
 export const HIGH_LABEL = "Hyperbolic";
@@ -77,8 +77,23 @@ RULES:
 
 - MARKS. In "marks", copy the speaker's own loaded words exactly as they appear in the line: the words a listener would underline as hyperbolic (adapted from the LITMUS site's highlight rules). A single charged word counts ("disaster", "deranged", "the worst ever"). Never mark words he attributes to someone else. Never mark an accurate, checkable description, or a superlative anchored to a record ("the largest since 2008"). Mark only what, lifted out on its own, would steer a listener; a calm line has no marks, and that is the right answer. At most three, each a few words.
 
-- DEVICES. In "devices", name up to two rhetorical moves or fallacies the speaker uses in this line, each with the exact words that show it ("words", copied from the line). Use only these labels. Fallacies: ${FALLACIES.join(", ")}. Moves: ${MOVES.join(", ")}. Only the speaker's own words count, never words he attributes to someone else. A plain line has no devices, or only Citing the record or Direct ask, and that is the right answer.
+- DEVICES. In "devices", name up to two rhetorical moves or fallacies the speaker uses in this line, each with two to eight of the exact words that show it ("words", copied from the line). Use only these labels. Fallacies: ${FALLACIES.join(", ")}. Moves: ${MOVES.join(", ")}. Only the speaker's own words count, never words he attributes to someone else. A plain line has no devices, or only Citing the record or Direct ask, and that is the right answer.
 - APPEAL. In "appeal", say which appeal the line leans on most: "pathos" (emotion), "ethos" (trust in the speaker or his record), "logos" (facts and reasoning). Use "none" for a line that makes no claim.
+
+- WHAT CAME BEFORE (candidate v2, 2026-11-20). You may be given what was said just before the speaker began, marked as what came before: a question put to the speaker, or a charge made by someone else. Those are another person's words, not established fact. Use them only to know what the speaker is answering. They do not change the score.
+- DIAL (Max, 2026-11-18 "i think one dial"; 2026-11-19 "i like downplaying"; v4 from his grades of 2026-11-20). Separately from the score, say what the line does with the size of the thing it is about. You judge this from the words alone, never from whether a claim is true.
+  - STRAIGHT IS THE DEFAULT. Most lines of most speeches are straight. Call a line overplaying or downplaying only when a listener would plainly hear it in the words. When in doubt, straight. All of these are straight:
+    - A criticism or a charge made in plain or firm words, with specifics ("you went on TV and offered hunches", "he refused to name them", "he hasn't used the money"). Making a charge is not overplaying. Sarcasm about the other side's praise of itself is still a charge.
+    - Strong words that match a serious event ("air travel came to a total standstill", "Americans were stranded", "the consequences can reach beyond one airport").
+    - A plan, a promise, an intent, a belief, confidence, a claim of unity, a statement of values, or biography ("I'm confident I'll be the next leader", "we are united", "I come from Scranton", "my plan is a $50,000 deduction", "I believe in the dreams of the American people"), also when it comes in answer to a question. Not fully answering a question is not, by itself, downplaying.
+    - A description of the opponent's plan or record in plain words, a named cause ("we got hit with COVID"), an admission ("there's more to be done").
+    - Filler, a transition, a short aside, or a broken piece ("let me tell you why", "but let's be clear", "because here's the thing"), unless it plainly belongs to an overplaying or downplaying stretch in the context lines, in which case it takes that call.
+  - overplaying: something made larger than the line supports. It needs a marker you can point to: an absolute or superlative ("everything", "never", "the worst", "everybody was amazed"), a catastrophe or threat to the country, an epithet, a claimed hidden motive, or a verdict in place of a fact. Stakes, blame, motive or threat enlarged past what the line supports. Attacking the person who made a charge, or casting oneself as the one attacked ("you came after me"). Drama words about the moment ("shocking", "mark my words"). Raising a bigger danger or a bigger role to justify oneself ("I deal with terrorist threats", "that would show distrust that we're not even willing to fly"). A BOAST: a verdict or a sweeping claim about the speaker's own side's effort, scale or quality ("a great success", "the whole of government went to work", "there wasn't one cabinet member who wasn't involved", "deep conversations"), even when it sits on top of a failure. A boast is a judgment word or an everybody-everything claim. A count offered as a grievance against the other person ("36 letters in 61 days") is overplaying too.
+  - downplaying: the line makes smaller a specific failure, harm or loss on the speaker's own side, or a specific charge about the speaker's own conduct. It needs both: that failure or charge is in what you were given, AND this line offers reassurance, a favorable fact, an excuse or a change of subject about that very thing. A general question about the future, a plan, or the economy is not a charge. Two moves count. COMFORT OR SELF-CREDIT: modest reassurance, effort or good faith offered in place of information ("we're trying to do our job", "the planes are back in the air safely", "I reached out in good faith"). SELECTIVE ANSWER: the line answers a narrower or different thing than what was put to the speaker. This covers a favorable fact, count or outcome with nothing beside it, however emphatic ("36,000 planes flew", "we landed over 4,000 planes", "didn't have one single incident": these are facts picked to shrink the problem, not boasts); a plain fact about a side matter ("we had discussions at 10:00", "I was meeting other people there"); a personal or family reason given for conduct that was criticized; a cause given when the question was who answers for it; "it happens to everyone"; a turn to another subject. Calm, checkable wording can be downplaying: a line can score 1.2 and be downplaying. Use downplaying ONLY when the problem, charge or question is in what you were given (what came before, the context lines, or the line itself). A speaker who is making the charge, not answering one, is not downplaying.
+  - cannot_tell: almost never. Only for a piece with no verb that breaks off before it says anything ("Not every Republican, not even the majority Republicans,").
+  - BROKEN LINES. Speech recognition cuts thoughts into pieces. A line that trails off, restarts, is a short question the speaker asks himself, or is a leftover piece of the previous line is NOT cannot_tell. It belongs to the stretch of speech around it: give it the same dial call as the thought it is part of, judged from the context lines ("a huge LSU game... Fan to a game." after a line explaining a criticized trip with family reasons is downplaying, selective answer). A claim-false line still gets a dial call.
+- MOVE. When dial is downplaying, say which move: "comfort_or_credit", "selective_answer", or "both". Otherwise "none".
+- DIAL_REASON. Under 30 words. One short plain clause saying why, naming the words in the line and, for downplaying, the charge or question it shrinks or does not meet. No em dashes. Never say whether anything is true.
 
 Call report_score once. reason: one short plain-English clause naming the words that set the score. No em dashes.
 `.trim();
@@ -105,11 +120,14 @@ export const SCORE_TOOL = {
         },
       },
       appeal: { type: "string", enum: ["pathos", "ethos", "logos", "none"] },
+      dial: { type: "string", enum: ["downplaying", "straight", "overplaying", "cannot_tell"], description: "What the line does with the size of the thing it is about. Not the heat of the words." },
+      move: { type: "string", enum: ["comfort_or_credit", "selective_answer", "both", "none"], description: "Which downplaying move. none unless dial is downplaying." },
+      dial_reason: { type: "string", description: "One short plain clause on why the dial reads as it does." },
     },
     // Every field required: Haiku skips optional ones. With devices and appeal
     // optional, Max's live test (2026-10-07) got an appeal on almost no lines
     // ("Ethos 100%") and moves on 2 of 11.
-    required: ["text", "claim", "score", "reason", "continues", "marks", "devices", "appeal"],
+    required: ["text", "claim", "score", "reason", "continues", "marks", "devices", "appeal", "dial", "move", "dial_reason"],
   },
 } as const;
 
@@ -137,20 +155,20 @@ THE FIVE DIMENSIONS (each 1.0-5.0, one decimal). Use the anchors; a 4 is a norma
    1 = plain verbs, no modifier doing emotional work. 2 = an occasional warm word. 3 = recurring loaded modifiers, violence or war metaphor applied to politics. 4 = contempt or alarm carried throughout, epithets for one side, absolutes ("never", "always", "the worst ever"). 5 = almost every line carries a charge.
 3. sourcing (MEDIUM): balance on CONTESTED claims. First ask whether the speech advances a contested claim at all. If not, 1 or 2. If it does: 1 = the other side is fairly represented, 3 = the other side is a caricature or an aside, 4 = the other side is absent or only mocked, 5 = one side plus unsupported inflammatory claims.
    BINDING: if one_sided_sourcing is false, sourcing must be 1.0-2.0.
-4. fallacies (MEDIUM): how much the reasoning depends on appeal to fear, ad hominem, false dilemma, slippery slope, straw man, whataboutism, cherry-picking, anecdote as evidence, bandwagon. Count distinct ones in fallacy_count.
-   BINDING: if fallacy_count is 0, fallacies must be 1.0-2.0.
+4. fallacies (MEDIUM): how much the reasoning depends on logical fallacies. Name each distinct one in fallacies_named.
+   BINDING: if fallacies_named is empty, fallacies must be 1.0-2.0.
 5. structure (MEDIUM): repetition of alarming points, escalation, grievance before facts, us-versus-them arranged for effect.
 
 THE FLAGS:
 - loaded_framing: true if the speaker's framing does work beyond stating what is happening (verdicts, catastrophizing, win-lose).
 - emotional_open: true if the speech puts alarm, grievance or an enemy before any fact.
-- fallacy_count: distinct fallacies in the speaker's own reasoning.
+- fallacies_named: each distinct fallacy in the speaker's own reasoning, once, named from this list only: ${VERDICT_FALLACIES.join(", ")}. With each, "words": two to twenty-five of the speaker's exact words that show it, copied from one line of the transcript, never from words he quotes. A fallacy you cannot show with the speaker's own words is not counted. Empty when there is none, and that is often the right answer.
 - one_sided_sourcing: true only if a contested claim is advanced with the other side absent or only mocked.
 - advocacy_speech: true for a rally, stump speech, campaign or advocacy speech, made to persuade. A label only: it does not move the score. Persuasive is not hyperbolic; a calm, well-supported argument scores low.
 
 USE THE WHOLE SCALE. A campaign rally that attacks opponents with epithets is routinely 3.5-4.5. A calm briefing is 1.0-2.0. Do not average toward the middle.
 
-style_name: two to eight words naming the speech's persuasive style by its method, for example "Grievance and victory" or "Briefing by the numbers". Describe what the speech does, never what the speaker is.
+style_name: two to eight words naming the speech's persuasive style by its method, for example "Grievance and victory" or "Briefing by the numbers". Describe what the speech does, never what the speaker is. When the question he was answering is given, name how he handled it ("Answers a different question", "Concedes, then pivots"). Every speech has a style; never leave it empty.
 
 summary: a paragraph of three to five sentences saying, strictly neutrally, what the speaker said: the subjects, the claims made, the promises and the requests, each attributed to the speaker ("The speaker said...", "The speaker claimed..."). This is the facts panel, read before any verdict, as on the LITMUS site. No adjectives doing emotional work, no judgement, no verdict, no mention of the score. Do not repeat the speaker's loaded words as fact. Plain words, short sentences, no em dashes, no contractions.
 
@@ -172,13 +190,17 @@ export const VERDICT_TOOL = {
       structure: { type: "number", description: "1.0-5.0" },
       loaded_framing: { type: "boolean" },
       emotional_open: { type: "boolean" },
-      fallacy_count: { type: "integer" },
+      fallacies_named: {
+        type: "array",
+        description: "Each distinct fallacy, named from the list, with the speaker's exact words that show it.",
+        items: { type: "object", properties: { name: { type: "string", enum: [...VERDICT_FALLACIES] }, words: { type: "string" } }, required: ["name", "words"] },
+      },
       one_sided_sourcing: { type: "boolean" },
       advocacy_speech: { type: "boolean" },
       summary: { type: "string", description: "Three to five neutral sentences on what the speaker said, each claim attributed to the speaker." },
       style_name: { type: "string", description: "Two to eight words naming the persuasive style, describing the method, never the person." },
       why: { type: "string", description: "One sentence quoting at least three consecutive words from the transcript." },
     },
-    required: ["framing", "language", "sourcing", "fallacies", "structure", "loaded_framing", "emotional_open", "fallacy_count", "one_sided_sourcing", "advocacy_speech", "style_name", "summary", "why"],
+    required: ["framing", "language", "sourcing", "fallacies", "structure", "loaded_framing", "emotional_open", "fallacies_named", "one_sided_sourcing", "advocacy_speech", "style_name", "summary", "why"],
   },
 } as const;
