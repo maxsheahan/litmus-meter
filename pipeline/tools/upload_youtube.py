@@ -6,7 +6,10 @@ draft, so this script hard-codes privacyStatus=private and refuses any other val
 
 Usage: upload_youtube.py <video.mp4> <package.json> [thumbnail.jpg|png]
   package.json = {"title": "...", "description": "...", "tags": ["..."], "category_id": "25"}
-Env (routine secrets, never printed): YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN
+Env (never printed): YT_CLIENT_ID, YT_REFRESH_TOKEN, and YT_CLIENT_SECRET only when running outside the cloud.
+In the "LITMUS Shorts" cloud environment the client secret is a network secret: the proxy adds HTTP Basic client
+auth to requests for oauth2.googleapis.com, so the run's box never holds it (Google accepts Basic auth for a refresh,
+measured 2026-12-04: 200; no auth at all: 400).
 Prints one JSON line: {"video_id", "privacy", "url", "thumbnail"}. Stdlib only.
 """
 import json, os, sys, urllib.error, urllib.parse, urllib.request
@@ -20,11 +23,13 @@ def die(msg):
 
 
 def access_token():
-    need = [k for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN") if not os.environ.get(k)]
+    need = [k for k in ("YT_CLIENT_ID", "YT_REFRESH_TOKEN") if not os.environ.get(k)]
     if need:
         die(f"missing env {', '.join(need)}")
-    body = urllib.parse.urlencode(dict(client_id=os.environ["YT_CLIENT_ID"], client_secret=os.environ["YT_CLIENT_SECRET"],
-                                       refresh_token=os.environ["YT_REFRESH_TOKEN"], grant_type="refresh_token")).encode()
+    fields = dict(client_id=os.environ["YT_CLIENT_ID"], refresh_token=os.environ["YT_REFRESH_TOKEN"], grant_type="refresh_token")
+    if os.environ.get("YT_CLIENT_SECRET"):  # local runs; in the cloud the proxy adds Basic client auth instead
+        fields["client_secret"] = os.environ["YT_CLIENT_SECRET"]
+    body = urllib.parse.urlencode(fields).encode()
     try:
         with urllib.request.urlopen(urllib.request.Request("https://oauth2.googleapis.com/token", data=body), timeout=30) as r:
             return json.load(r)["access_token"]

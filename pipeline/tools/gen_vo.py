@@ -1,11 +1,12 @@
 # All six lines, chained like vo-v3/vo-v4 (previous_text = earlier lines, next_text = the following line). Key never printed.
 import json, os, subprocess, urllib.request
 import sys
-# Usage: python3 gen_vo.py <vo-dir with lines.md>. Key from ELEVENLABS_API_KEY (the routine env), never printed.
+# Usage: python3 gen_vo.py <vo-dir with lines.md>. Key from ELEVENLABS_API_KEY, never printed. In the "LITMUS Shorts"
+# cloud environment the key is a network secret: leave ELEVENLABS_API_KEY unset and the proxy adds xi-api-key.
 here = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.getcwd()
 lines = [l.strip() for l in open(os.path.join(here, "lines.md")) if l.strip() and not l.startswith("#")]
 assert len(lines) == 6
-key = os.environ.get("ELEVENLABS_API_KEY") or sys.exit("ELEVENLABS_API_KEY is not set")
+key = os.environ.get("ELEVENLABS_API_KEY")  # None in the cloud: the network-secret proxy supplies the header
 trim = "silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.03,areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.08,areverse"
 total = 0
 for i, text in enumerate(lines):
@@ -15,7 +16,7 @@ for i, text in enumerate(lines):
     if i: body["previous_text"] = " ".join(lines[:i])
     if i < 5: body["next_text"] = lines[i + 1]
     req = urllib.request.Request("https://api.elevenlabs.io/v1/text-to-speech/hbl1ApCfXrFbjNowsAUZ?output_format=mp3_44100_128", data=json.dumps(body).encode(),
-                                 headers={"xi-api-key": key, "Content-Type": "application/json", "Accept": "audio/mpeg"})
+                                 headers={**({"xi-api-key": key} if key else {}), "Content-Type": "application/json", "Accept": "audio/mpeg"})
     with urllib.request.urlopen(req, timeout=120) as r:
         billed = r.headers.get("x-character-count") or r.headers.get("character-cost")
         open(mp3, "wb").write(r.read())

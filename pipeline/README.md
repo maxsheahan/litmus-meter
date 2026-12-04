@@ -24,4 +24,10 @@ Here, not in a separate repo, because `tools/local-meter.mjs` runs this repo's `
 | `music/` | Straight bed (bd9a4700), Downplaying (ff94f64e), Overplaying (d91b119f) |
 | `examples/` | good one-shots and bad examples for picks and narration |
 
-Secrets live in the routine environment, never in git: `ELEVENLABS_API_KEY` (monthly cap set on the key), `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`.
+Secrets live in the claude.ai cloud environment "LITMUS Shorts", never in git, and the two that can spend or authenticate never enter the run's box:
+
+- ElevenLabs key: a **network secret** on `api.elevenlabs.io` (header `xi-api-key`); the proxy adds it. Text to Speech only, 50,000 credits a month. Leave `ELEVENLABS_API_KEY` unset in the cloud.
+- YouTube client secret: a **network secret** on `oauth2.googleapis.com` (HTTP Basic, client ID + secret); the proxy adds it to the token refresh. Leave `YT_CLIENT_SECRET` unset in the cloud.
+- Environment variables: `YT_CLIENT_ID` and `YT_REFRESH_TOKEN` (LITMUS channel; scopes youtube.upload + youtube.readonly; useless without the client secret).
+
+Outside the cloud, set all four as plain environment variables.
