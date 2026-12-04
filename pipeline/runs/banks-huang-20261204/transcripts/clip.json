@@ -1,0 +1,142 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | AMX_INT8 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": false,
+		"vocab": 51864,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/root/shorts-env/models/ggml-small.en.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:06,600"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 6600
+			},
+			"text": " banks. Mr. Wong, yesterday your general counsel who you've just defended moments"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,600",
+				"to": "00:00:13,600"
+			},
+			"offsets": {
+				"from": 6600,
+				"to": 13600
+			},
+			"text": " ago revealed that Nvidia made a secret agreement with the Chinese Communist"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:13,600",
+				"to": "00:00:20,360"
+			},
+			"offsets": {
+				"from": 13600,
+				"to": 20360
+			},
+			"text": " Party not to onshore critical technology to the United States as a condition of"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:20,360",
+				"to": "00:00:26,360"
+			},
+			"offsets": {
+				"from": 20360,
+				"to": 26360
+			},
+			"text": " its acquisition of Mellanox. What does that mean? It wasn't a secret, it's a"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:26,360",
+				"to": "00:00:33,720"
+			},
+			"offsets": {
+				"from": 26360,
+				"to": 33720
+			},
+			"text": " non-public agreement. The Mellanox is a company based in Israel and their"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:33,720",
+				"to": "00:00:39,400"
+			},
+			"offsets": {
+				"from": 33720,
+				"to": 39400
+			},
+			"text": " engineers were based in Israel. We wanted, when we purchased Mellanox, we wanted to"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:39,400",
+				"to": "00:00:44,420"
+			},
+			"offsets": {
+				"from": 39400,
+				"to": 44420
+			},
+			"text": " keep the engineers in Israel. We now have some 70, when we purchased Mellanox we"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:44,420",
+				"to": "00:00:49,120"
+			},
+			"offsets": {
+				"from": 44420,
+				"to": 49120
+			},
+			"text": " had 2,500 people. We now have about 7,000 employees in Israel and they're"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:49,120",
+				"to": "00:00:52,440"
+			},
+			"offsets": {
+				"from": 49120,
+				"to": 52440
+			},
+			"text": " excellent engineers. They're really good at networking, they're really good at"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:52,440",
+				"to": "00:00:57,000"
+			},
+			"offsets": {
+				"from": 52440,
+				"to": 57000
+			},
+			"text": " cybersecurity and we want to build that site there not a secret"
+		}
+	]
+}
