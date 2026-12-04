@@ -1,0 +1,101 @@
+{
+ "huang-scott": {
+  "lines": [
+   {
+    "index": 0,
+    "text": "Regretfully, I do believe that computers are being smuggled with our chips in it.",
+    "score": 1.2,
+    "dial": "straight",
+    "shrinks": false,
+    "inflates": false,
+    "call_or": "straight",
+    "call": "straight",
+    "runs_agree": 0,
+    "shrinks_what": "",
+    "move": null
+   },
+   {
+    "index": 1,
+    "text": "The important thing is to realize that the supply chain is very complicated.",
+    "score": 1.8,
+    "dial": "downplaying",
+    "shrinks": true,
+    "inflates": false,
+    "call_or": "smaller",
+    "call": "smaller",
+    "runs_agree": 3,
+    "shrinks_what": "smuggling of NVIDIA chips to China",
+    "move": "selective_answer"
+   },
+   {
+    "index": 2,
+    "text": "We sell chips to computer companies who assemble chips from ours... From our company among other companies, which is then sold to data centers or clouds.",
+    "score": 1.2,
+    "dial": "downplaying",
+    "shrinks": true,
+    "inflates": false,
+    "call_or": "smaller",
+    "call": "smaller",
+    "runs_agree": 3,
+    "shrinks_what": "NVIDIA's link to the smuggled chips",
+    "move": "selective_answer"
+   },
+   {
+    "index": 3,
+    "text": "That supply chain is complicated and vast.",
+    "score": 1.4,
+    "dial": "downplaying",
+    "shrinks": true,
+    "inflates": false,
+    "call_or": "smaller",
+    "call": "smaller",
+    "runs_agree": 3,
+    "shrinks_what": "the charge that NVIDIA chips are being smuggled or diverted to China",
+    "move": "selective_answer"
+   },
+   {
+    "index": 4,
+    "text": "Along the path, there are sources of leakages.",
+    "score": 1.6,
+    "dial": "downplaying",
+    "shrinks": true,
+    "inflates": false,
+    "call_or": "smaller",
+    "call": "smaller",
+    "runs_agree": 3,
+    "shrinks_what": "smuggling of NVIDIA chips to China",
+    "move": "selective_answer"
+   },
+   {
+    "index": 5,
+    "text": "It is my understanding now that even though we can fully comply with export control laws, it is important for us to partner with the U.S. government so that we can help the U.S. government achieve your goals, which is ultimately protecting our national security",
+    "score": 1.9,
+    "dial": "downplaying",
+    "shrinks": true,
+    "inflates": false,
+    "call_or": "smaller",
+    "call": "smaller",
+    "runs_agree": 3,
+    "shrinks_what": "the chip smuggling charge against NVIDIA's supply chain",
+    "move": "both"
+   },
+   {
+    "index": 6,
+    "text": "across the entire supply chain of many companies that all have to comply with export control laws.",
+    "score": 1.5,
+    "dial": "downplaying",
+    "shrinks": true,
+    "inflates": false,
+    "call_or": "smaller",
+    "call": "smaller",
+    "runs_agree": 3,
+    "shrinks_what": "NVIDIA's responsibility for chip diversion to China",
+    "move": "selective_answer"
+   }
+  ],
+  "claims": 7,
+  "made_smaller": 6,
+  "made_bigger": 0,
+  "unanimous_smaller": 6
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "verdict": {
+  "score": 1.3,
+  "band": "Proportionate",
+  "base": 1.27,
+  "raised": [],
+  "dims": {
+   "framing": 1.5,
+   "language": 1.2,
+   "sourcing": 1.2,
+   "fallacies": 1,
+   "structure": 1.3
+  },
+  "fallacies": []
+ },
+ "style_name": "Concedes, then explains the supply chain",
+ "summary_text": "The speaker said he believes that computers containing his company's chips are being smuggled. He said the supply chain is complicated, with chips sold to computer makers that then sell to data centers or cloud providers. He said there are sources of leakage along that path. He said that although the company can fully comply with export control laws, it should partner with the U.S. government to help protect national security across the many companies in the supply chain.",
+ "why": "The answer opens with a direct concession, \"Regretfully, I do believe\", then describes the supply chain in plain terms with no loaded modifiers, no named opponent and no fallacy.",
+ "line_stats": {
+  "lines": 7,
+  "score": 1.5,
+  "band": "Grounded",
+  "counts": {
+   "Proportionate": 3,
+   "Grounded": 4,
+   "Mixed Signals": 0,
+   "Running Hot": 0,
+   "Hyperbolic": 0
+  },
+  "hottest": [
+   {
+    "seq": 5,
+    "text": "It is my understanding now that even though we can fully comply with export control laws, it is important for us to partner with the U.S. government so that we can help the U.S. government achieve your goals, which is ultimately protecting our national security",
+    "score": 1.9,
+    "reason": "Measured corporate wording; \"fully comply\" and the appeal to national security tilt toward reassurance without heat."
+   },
+   {
+    "seq": 1,
+    "text": "The important thing is to realize that the supply chain is very complicated.",
+    "score": 1.8,
+    "reason": "A plain, measured statement; \"the important thing is to realize\" mildly steers the listener toward complexity."
+   },
+   {
+    "seq": 4,
+    "text": "Along the path, there are sources of leakages.",
+    "score": 1.6,
+    "reason": "Calm, impersonal wording; the soft word \"leakages\" tilts it slightly where a blunter word was available."
+   }
+  ],
+  "calmest": [
+   {
+    "seq": 0,
+    "text": "Regretfully, I do believe that computers are being smuggled with our chips in it.",
+    "score": 1.2,
+    "reason": "A plain admission with the neutral verb \"being smuggled\" and only the mild hedge \"Regretfully\"."
+   },
+   {
+    "seq": 2,
+    "text": "We sell chips to computer companies who assemble chips from ours... From our company among other companies, which is then sold to data centers or clouds.",
+    "score": 1.2,
+    "reason": "Plain, neutral walk through the sales chain, with no loaded words."
+   }
+  ]
+ },
+ "cost_usd": 0
+}

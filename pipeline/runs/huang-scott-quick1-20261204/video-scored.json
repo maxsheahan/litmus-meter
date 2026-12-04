@@ -1,0 +1,73 @@
+{
+ "lines": [
+  {
+   "seq": 0,
+   "text": "Regretfully, I do believe that computers are being smuggled with our chips in it.",
+   "score": 1.2,
+   "reason": "A plain admission with the neutral verb \"being smuggled\" and only the mild hedge \"Regretfully\".",
+   "status": "scored",
+   "devices": [],
+   "appeal": "logos"
+  },
+  {
+   "seq": 1,
+   "text": "The important thing is to realize that the supply chain is very complicated.",
+   "score": 1.8,
+   "reason": "A plain, measured statement; \"the important thing is to realize\" mildly steers the listener toward complexity.",
+   "status": "scored",
+   "devices": [
+    "Selective answer"
+   ],
+   "appeal": "logos"
+  },
+  {
+   "seq": 2,
+   "text": "We sell chips to computer companies who assemble chips from ours... From our company among other companies, which is then sold to data centers or clouds.",
+   "score": 1.2,
+   "reason": "Plain, neutral walk through the sales chain, with no loaded words.",
+   "status": "scored",
+   "devices": [],
+   "appeal": "logos"
+  },
+  {
+   "seq": 3,
+   "text": "That supply chain is complicated and vast.",
+   "score": 1.4,
+   "reason": "Plain description of the supply chain as \"complicated and vast\" with no charged language.",
+   "status": "scored",
+   "devices": [
+    "Selective answer"
+   ],
+   "appeal": "logos"
+  },
+  {
+   "seq": 4,
+   "text": "Along the path, there are sources of leakages.",
+   "score": 1.6,
+   "reason": "Calm, impersonal wording; the soft word \"leakages\" tilts it slightly where a blunter word was available.",
+   "status": "scored",
+   "devices": [],
+   "appeal": "logos"
+  },
+  {
+   "seq": 5,
+   "text": "It is my understanding now that even though we can fully comply with export control laws, it is important for us to partner with the U.S. government so that we can help the U.S. government achieve your goals, which is ultimately protecting our national security",
+   "score": 1.9,
+   "reason": "Measured corporate wording; \"fully comply\" and the appeal to national security tilt toward reassurance without heat.",
+   "status": "scored",
+   "devices": [
+    "Selective answer"
+   ],
+   "appeal": "ethos"
+  },
+  {
+   "seq": 6,
+   "text": "across the entire supply chain of many companies that all have to comply with export control laws.",
+   "score": 1.5,
+   "reason": "Plain description of leakage spread across many companies' supply chains, with a mild tilt toward shared responsibility.",
+   "status": "scored",
+   "devices": [],
+   "appeal": "logos"
+  }
+ ]
+}
