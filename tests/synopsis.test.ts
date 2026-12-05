@@ -74,12 +74,12 @@ describe("whole-speech verdict, the site's composite", () => {
     expect(computeVerdict(calm, flags).score).toBe(1.0);
   });
   it("refuses answers that break the binding rules, like the site", () => {
-    const base = { framing: 3, language: 3, sourcing: 2, fallacies: 2, structure: 2, loaded_framing: false, emotional_open: false, fallacy_count: 0, one_sided_sourcing: false, advocacy_speech: true, why: "x" };
+    const base = { framing: 3, language: 3, sourcing: 2, fallacies: 2, structure: 2, loaded_framing: false, emotional_open: false, fallacies_named: [], one_sided_sourcing: false, advocacy_speech: true, why: "x" };
     expect(parseVerdict(base).ok).toBe(true);
     expect(parseVerdict({ ...base, sourcing: 3 }).ok).toBe(false);
     expect(parseVerdict({ ...base, fallacies: 2.5 }).ok).toBe(false);
     expect(parseVerdict({ ...base, framing: 6 }).ok).toBe(false);
-    expect(parseVerdict({ ...base, fallacy_count: 1.5 }).ok).toBe(false);
+    expect(parseVerdict({ ...base, fallacies_named: "x" }).ok).toBe(false);
   });
 });
 
@@ -93,7 +93,7 @@ describe("synopsis route", () => {
   const transcript = ["Line number 0 says a thing.", "They are destroying this great country of ours.", "Line number 2 says a thing."];
   const body = JSON.stringify({ lines, transcript });
   const verdict = (over: Record<string, unknown> = {}): AnthropicResponse => ({
-    content: [{ type: "tool_use", name: "report_verdict", input: { framing: 4, language: 4, sourcing: 2, fallacies: 2.5, structure: 3, loaded_framing: true, emotional_open: false, fallacy_count: 1, one_sided_sourcing: false, advocacy_speech: true, why: 'Words like "destroying this great country" set it.', summary: "The speaker said the country is being destroyed.", ...over } }],
+    content: [{ type: "tool_use", name: "report_verdict", input: { framing: 4, language: 4, sourcing: 2, fallacies: 2.5, structure: 3, loaded_framing: true, emotional_open: false, fallacies_named: [{ name: "Appeal to fear", words: "destroying this great country" }], one_sided_sourcing: false, advocacy_speech: true, why: 'Words like "destroying this great country" set it.', summary: "The speaker said the country is being destroyed.", ...over } }],
     usage: { input_tokens: 2000, output_tokens: 120 },
   });
   type R = { summary: { score: number } | null; verdict: { score: number; band: string } | null; why: string | null };
@@ -208,7 +208,7 @@ describe("mark validation", () => {
 });
 
 describe("paragraph summary", () => {
-  const base = { framing: 3, language: 3, sourcing: 2, fallacies: 2, structure: 2, loaded_framing: false, emotional_open: false, fallacy_count: 0, one_sided_sourcing: false, advocacy_speech: true, why: "x" };
+  const base = { framing: 3, language: 3, sourcing: 2, fallacies: 2, structure: 2, loaded_framing: false, emotional_open: false, fallacies_named: [], one_sided_sourcing: false, advocacy_speech: true, why: "x" };
   it("is returned, with em dashes removed", () => {
     const r = parseVerdict({ ...base, summary: "The speaker said a bill passed \u2014 then praised it." });
     expect(r.ok && r.value.summary).toBe("The speaker said a bill passed, then praised it.");
@@ -244,7 +244,7 @@ describe("move and fallacy labels", () => {
 });
 
 describe("style name", () => {
-  const base = { framing: 3, language: 3, sourcing: 2, fallacies: 2, structure: 2, loaded_framing: false, emotional_open: false, fallacy_count: 0, one_sided_sourcing: false, advocacy_speech: true, why: "x" };
+  const base = { framing: 3, language: 3, sourcing: 2, fallacies: 2, structure: 2, loaded_framing: false, emotional_open: false, fallacies_named: [], one_sided_sourcing: false, advocacy_speech: true, why: "x" };
   it("keeps two to six words, drops a trailing period", () => {
     const r = parseVerdict({ ...base, style_name: "Grievance and victory." });
     expect(r.ok && r.value.styleName).toBe("Grievance and victory");
@@ -267,5 +267,76 @@ describe("tool schemas require every field (live test 2026-10-07)", () => {
     for (const tool of [SCORE_TOOL, VERDICT_TOOL]) {
       expect([...tool.input_schema.required].sort()).toEqual(Object.keys(tool.input_schema.properties).sort());
     }
+  });
+});
+
+describe("the verdict names every fallacy it counts (Max, 2026-11-30)", () => {
+  const transcript = ["Inflation has come way down.", "And so whatever inflation is, when you have growth that high, it's a suggestion that policies are working."];
+  const base = { framing: 2, language: 1.5, sourcing: 2, fallacies: 2.5, structure: 2, loaded_framing: false, emotional_open: false, one_sided_sourcing: false, advocacy_speech: true, why: "x" };
+
+  it("refuses a verdict with no fallacies_named list at all", () => {
+    expect(parseVerdict({ ...base, fallacy_count: 1 }, transcript)).toMatchObject({ ok: false, problem: "fallacies_named" });
+  });
+
+  it("does not count a name off the list, or words the speaker never said", () => {
+    const r = parseVerdict({ ...base, fallacies: 1.5, fallacies_named: [{ name: "Gish gallop", words: "inflation has come way down" }, { name: "Cherry-picking", words: "prices are falling everywhere" }] }, transcript);
+    expect(r.ok && r.value.flags.fallacyCount).toBe(0);
+  });
+
+  it("refuses a high fallacies score when nothing named survives the words check", () => {
+    const r = parseVerdict({ ...base, fallacies_named: [{ name: "Cherry-picking", words: "prices are falling everywhere" }] }, transcript);
+    expect(r).toMatchObject({ ok: false });
+  });
+
+  it("keeps a named fallacy with verbatim words, once per name, and names it in the raised reasons", () => {
+    const r = parseVerdict({ ...base, fallacies: 1.5, fallacies_named: [{ name: "Cherry-picking", words: "whatever inflation is" }, { name: "Cherry-picking", words: "growth that high" }] }, transcript);
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.value.fallacies).toEqual([{ name: "Cherry-picking", words: "whatever inflation is", def: "Picks the numbers that help and leaves out the ones that do not." }]);
+    expect(r.value.flags.fallacyCount).toBe(1);
+    expect(computeVerdict(r.value.dims, r.value.flags).raised).toContain("1 distinct logical fallacy: Cherry-picking");
+  });
+});
+
+describe("every speaker has a rhetorical style (Max, 2026-11-30)", () => {
+  it("keeps Selective answer, the move the scorer names for a dodge", async () => {
+    const { validateDevices } = await import("../server/labels.ts");
+    const line = "And so whatever inflation is, when you have growth that high, it's a suggestion.";
+    expect(validateDevices(line, [{ label: "Selective answer", words: "whatever inflation is" }])).toHaveLength(1);
+  });
+  it("gives the verdict the question, fenced off as context", async () => {
+    const { buildVerdictRequest } = await import("../server/synopsis.ts");
+    const c = buildVerdictRequest(["He said a thing."], null, "Will tariffs worsen inflation?").messages[0]!.content;
+    expect(c).toContain("<question>\nWill tariffs worsen inflation?\n</question>");
+    expect(buildVerdictRequest(["He said a thing."], null).messages[0]!.content).not.toContain("<question>");
+  });
+});
+
+describe("a named fallacy's evidence may be a full clause (Max, 2026-11-30)", () => {
+  const transcript = ["If you look at the latest numbers, so there there were three numbers before this that were a little bit higher, but then they've come down again."];
+  const base = { framing: 2, language: 1.5, sourcing: 2, fallacies: 2.5, structure: 2, loaded_framing: false, emotional_open: false, one_sided_sourcing: false, advocacy_speech: true, why: "x" };
+  it("keeps an 18-word verbatim quote and refuses one over 25 words or not said", () => {
+    const words = "there were three numbers before this that were a little bit higher, but then they've come down again";
+    const ok = parseVerdict({ ...base, fallacies_named: [{ name: "Cherry-picking", words }] }, transcript);
+    expect(ok.ok && ok.value.fallacies.map((f) => f.name)).toEqual(["Cherry-picking"]);
+    const long = parseVerdict({ ...base, fallacies: 1.5, fallacies_named: [{ name: "Cherry-picking", words: transcript[0] + " and more words here to pass twenty five" }] }, transcript);
+    expect(long.ok && long.value.fallacies).toEqual([]);
+  });
+});
+
+describe("a fallacy quote that spans two lines keeps its first verbatim sentence", () => {
+  it("keeps Cherry-picking with the first sentence when the whole quote is too long", () => {
+    const transcript = ["It's it's it's... No. If you look at the core, it's been coming down.", "If you look at the the latest numbers, so there there were three numbers before this that were a little bit higher, but then they've come down again."];
+    const words = "If you look at the core, it's been coming down. If you look at the the latest numbers, so there there were three numbers before this that were a little bit higher, but then they've come down again.";
+    const r = parseVerdict({ framing: 2, language: 2, sourcing: 2, fallacies: 2.5, structure: 2, loaded_framing: false, emotional_open: false, one_sided_sourcing: false, advocacy_speech: true, why: "x", fallacies_named: [{ name: "Cherry-picking", words }] }, transcript);
+    expect(r.ok && r.value.fallacies[0]?.words).toBe("If you look at the core, it's been coming down.");
+  });
+});
+
+describe("the verdict reports the parts its score was computed from (2026-11-30)", () => {
+  it("returns sourcing and fallacies after their floors", () => {
+    const v = computeVerdict({ framing: 3.5, language: 2.5, sourcing: 2, fallacies: 3, structure: 3 }, { loadedFraming: false, emotionalOpen: false, fallacyCount: 2, oneSidedSourcing: true, advocacySpeech: true });
+    expect(v.dims).toEqual({ framing: 3.5, language: 2.5, sourcing: 3, fallacies: 3.2, structure: 3 });
+    expect(v.score).toBe(3);
   });
 });

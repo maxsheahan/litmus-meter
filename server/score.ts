@@ -30,6 +30,10 @@ export interface ValidScore {
   appeal: unknown;
   score: number;
   reason: string;
+  // Candidate one-dial fields (2026-11-19). Null when the model gave none.
+  dial: string | null;
+  move: string | null;
+  dial_reason: string;
 }
 
 // "No claim" is honoured only when the scorer also rates the line calm.
@@ -87,11 +91,18 @@ const MAX_CONTEXT_CHARS = 500;
 // The previous lines ride along as context only (Max, 2026-10-07, reversing
 // the v1 "one sentence only" rule); the line to score is always last and
 // labelled, so the model cannot mistake which words it is judging.
-export function buildRequest(sentence: string, context: string[] = []) {
+export const MAX_BRIEF_CHARS = 2000;
+
+export function parseBrief(raw: unknown): string {
+  return typeof raw === "string" ? raw.trim().slice(0, MAX_BRIEF_CHARS) : "";
+}
+
+export function buildRequest(sentence: string, context: string[] = [], brief = "") {
   const ctx = context.slice(-MAX_CONTEXT_LINES).map((c) => c.slice(0, MAX_CONTEXT_CHARS));
+  const head = brief ? `What came before (another person's words, not established fact):\n${brief}\n\n` : "";
   const content = ctx.length
-    ? `Context, the speaker's previous lines (do not score):\n${ctx.map((c) => `- ${c}`).join("\n")}\n\nScore this line:\n${sentence}`
-    : sentence;
+    ? `${head}Context, the speaker's previous lines (do not score):\n${ctx.map((c) => `- ${c}`).join("\n")}\n\nScore this line:\n${sentence}`
+    : brief ? `${head}Score this line:\n${sentence}` : sentence;
   return {
     model: SCORER_MODEL,
     max_tokens: MAX_OUTPUT_TOKENS,
@@ -132,7 +143,7 @@ export function validateToolOutput(response: AnthropicResponse): ValidScore | nu
   const block = response.content?.find((c) => c.type === "tool_use" && c.name === SCORE_TOOL.name);
   const input = block?.input;
   if (!input || typeof input !== "object") return null;
-  const { text, claim, score, reason, continues, marks, devices, appeal } = input as Record<string, unknown>;
+  const { text, claim, score, reason, continues, marks, devices, appeal, dial, move, dial_reason } = input as Record<string, unknown>;
   if (typeof text !== "string" || text.trim() === "") return null;
   if (typeof claim !== "boolean") return null;
   if (typeof reason !== "string" || reason.trim() === "") return null;
@@ -150,5 +161,8 @@ export function validateToolOutput(response: AnthropicResponse): ValidScore | nu
     appeal,
     score: Math.round(score * 10) / 10,
     reason: reason.trim().slice(0, MAX_REASON_CHARS),
+    dial: typeof dial === "string" && ["downplaying", "straight", "overplaying", "cannot_tell"].includes(dial) ? dial : null,
+    move: dial === "downplaying" && typeof move === "string" && ["comfort_or_credit", "selective_answer", "both"].includes(move) ? move : null,
+    dial_reason: typeof dial_reason === "string" ? dial_reason.replace(/\s*\u2014\s*/g, ", ").slice(0, 400) : "",
   };
 }

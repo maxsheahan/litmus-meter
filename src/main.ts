@@ -1,7 +1,8 @@
 import "./styles.css";
 import * as api from "./lib/api.ts";
 import { CaptureError, getMicStream, getTabStream, startPcm, SAMPLE_RATE, type Capture } from "./lib/audio.ts";
-import { BAND_EDGES, bandColor, bandLabel, needleDegrees } from "./lib/bands.ts";
+import { BAND_EDGES, bandColor, bandLabel } from "./lib/bands.ts";
+import { countLine, heatWord, heatX, meterDegrees, meterReading } from "./lib/playedDownMeter.ts";
 import { openDeepgram, type TranscriptSocket } from "./lib/deepgramSocket.ts";
 import { openFakeDeepgram } from "./lib/fakeDeepgram.ts";
 import type { Entry } from "./lib/meterStore.ts";
@@ -9,7 +10,7 @@ import { Pipeline } from "./lib/pipeline.ts";
 import { writeMarked } from "./lib/dom.ts";
 import { Report } from "./lib/report.ts";
 import * as saved from "./lib/saved.ts";
-import type { MeterStore } from "./lib/meterStore.ts";
+import { MeterStore } from "./lib/meterStore.ts";
 
 const TICK_MS = 10_000;
 const BYTES_PER_SAMPLE = 2;
@@ -28,8 +29,12 @@ const el = {
   hint: $("hint"),
   error: $("error"),
   interim: $("interim"),
-  needle: $("needle"),
-  gaugeValue: $("gauge-value"),
+  meterNeedle: $("meter-needle"),
+  meterVerdict: $("meter-verdict"),
+  meterCount: $("meter-count"),
+  brief: $("brief") as HTMLTextAreaElement,
+  heatValue: $("heat-value"),
+  heatTick: $("heat-tick"),
   showing: $("showing"),
   hottest: $("hottest"),
   synopsis: $("synopsis"),
@@ -76,17 +81,45 @@ const report = new Report(
 );
 let budgetReached = false;
 
-// ── gauge ────────────────────────────────────────────────────────────────────
-function drawArcs(): void {
-  const g = document.getElementById("arcs")!;
-  const r = 78;
-  const point = (s: number) => {
-    const theta = Math.PI - ((s - 1) / 4) * Math.PI;
-    return `${(100 + r * Math.cos(theta)).toFixed(2)} ${(100 - r * Math.sin(theta)).toFixed(2)}`;
-  };
-  g.innerHTML = BAND_EDGES.map(
-    (b) => `<path d="M ${point(b.from)} A ${r} ${r} 0 0 1 ${point(b.to)}" stroke="${b.color}" />`,
-  ).join("");
+// ── the live answer: meter and heat line ─────────────────────────────────────
+const HEAT_W = 400;
+function drawHeatSteps(): void {
+  const g = document.getElementById("heat-steps")!;
+  const seg = HEAT_W / BAND_EDGES.length;
+  g.innerHTML = BAND_EDGES.map((b, i) => `<rect x="${(i * seg).toFixed(1)}" y="8" width="${(seg - 2).toFixed(1)}" height="24" fill="${b.color}" />`).join("");
+}
+
+function renderAnswer(store: Pipeline["store"]): void {
+  const m = meterReading(store.dialReadings());
+  if (m.read === 0) {
+    el.meterNeedle.classList.add("idle");
+    el.meterNeedle.style.transform = "";
+    el.meterVerdict.className = "mverdict idle";
+    el.meterVerdict.textContent = "Listening";
+    el.meterCount.textContent = "No lines read yet";
+  } else {
+    el.meterNeedle.classList.remove("idle");
+    // The needle is drawn pointing up (90 degrees); rotate to the share.
+    el.meterNeedle.style.transform = `rotate(${(90 - meterDegrees(m.share)).toFixed(2)}deg)`;
+    // A count, never a verdict word (Max, 2026-11-30, "Count, no cutoff").
+    el.meterVerdict.className = m.downplaying > 0 ? "mverdict" : "mverdict straight";
+    el.meterVerdict.textContent = countLine(m);
+    // The reader words the same thing a new way on nearly every line ("the
+    // charge that he called Putin a friend", "the charge of calling Putin a
+    // friend"), so only the latest is shown, never a list.
+    el.meterCount.textContent = m.shrank.length ? `Made smaller: ${m.shrank[m.shrank.length - 1]}` : m.downplaying > 0 ? "Played down" : "Nothing made smaller";
+  }
+  const heat = store.answerHeat();
+  if (heat === null) {
+    el.heatValue.className = "hval idle";
+    el.heatValue.textContent = "Waiting for the first line";
+    el.heatTick.classList.add("idle");
+  } else {
+    el.heatValue.className = "hval";
+    el.heatValue.innerHTML = `<b>${heat.toFixed(1)}</b> ${heatWord(heat)}`;
+    el.heatTick.classList.remove("idle");
+    el.heatTick.style.transform = `translateX(${(heatX(heat) * HEAT_W).toFixed(1)}px)`;
+  }
 }
 
 // ── rendering ────────────────────────────────────────────────────────────────
@@ -145,11 +178,7 @@ function insertListItem(e: Entry): void {
 function renderAfterScore(pipeline: Pipeline, seq: number | null): void {
   const store = pipeline.store;
   const value = store.needle();
-  if (value !== null) {
-    el.needle.classList.remove("idle");
-    el.needle.style.transform = `rotate(${needleDegrees(value).toFixed(2)}deg)`;
-    el.gaugeValue.textContent = `${value.toFixed(1)} ${bandLabel(value)}`;
-  }
+  renderAnswer(store);
   const showing = store.needleSentence();
   writeMarked(el.showing, showing?.text ?? "", showing?.marks);
   if (value !== null && reportPipeline === pipeline && !el.report.dataset.ended) {
@@ -199,9 +228,7 @@ function resetDisplay(): void {
   el.hottest.innerHTML = '<p class="sentence">Nothing scored yet.</p>';
   setText(el.showing, "");
   setText(el.interim, "");
-  el.needle.classList.add("idle");
-  el.needle.style.transform = "";
-  el.gaugeValue.textContent = "Waiting for the first sentence";
+  renderAnswer(new MeterStore());
   el.synopsis.hidden = true;
   report.reset();
   el.report.hidden = false;
@@ -261,11 +288,11 @@ async function fetchReport(pipeline: Speech): Promise<api.Synopsis | null> {
   // One retry: a dropped connection (venue wifi, or the local dev proxy, seen
   // 2026-10-07) should not cost the listener the verdict.
   try {
-    result = await api.synopsis(lines, pipeline.store.transcript());
+    result = await api.synopsis(lines, pipeline.store.transcript(), el.brief.value);
   } catch (first) {
     console.warn("synopsis failed, retrying once", first);
     try {
-      result = await api.synopsis(lines, pipeline.store.transcript());
+      result = await api.synopsis(lines, pipeline.store.transcript(), el.brief.value);
     } catch (err) {
       console.warn(err);
       return null;
@@ -409,7 +436,7 @@ async function startSession(source: "tab" | "mic"): Promise<void> {
   resetDisplay();
   // Created inside the click so mobile Safari allows audio to run.
   const ctx = session?.stub ? null : new AudioContext();
-  const pipeline: Pipeline = new Pipeline(api.scoreSentence, {
+  const pipeline: Pipeline = new Pipeline((t, c) => api.scoreSentence(t, c, el.brief.value), {
     interim: (t) => setText(el.interim, t),
     changed: (seq, mergedSeq) => {
       // The folded-in line leaves the list; the merged line takes its place.
@@ -514,6 +541,8 @@ function showSaved(listen: saved.SavedListen): void {
   const store = saved.restore(listen);
   const speech: Speech = { store, startedAt: 0 };
   reportPipeline = speech;
+  // The meter and heat line show the saved answer's reading, not an idle dial.
+  renderAnswer(store);
   report.reset();
   el.report.hidden = false;
   beginRecap(`Your last listen, saved ${new Date(listen.savedAt).toLocaleString([], { weekday: "short", hour: "numeric", minute: "2-digit" })}`);
@@ -534,7 +563,7 @@ async function rescoreSaved(): Promise<void> {
   el.rescore.disabled = true;
   el.rescore.textContent = "Re-scoring\u2026";
   let clock = 0;
-  const pipeline: Pipeline = new Pipeline(api.scoreSentence, {
+  const pipeline: Pipeline = new Pipeline((t, c) => api.scoreSentence(t, c, el.brief.value), {
     interim: () => {},
     changed: () => report.render(),
     cost: () => {},
@@ -588,8 +617,7 @@ el.gateForm.addEventListener("submit", async (ev) => {
   }
 });
 
-drawArcs();
-el.needle.classList.add("idle");
+drawHeatSteps();
 showMeter().catch((err) => {
   showGate();
   el.gateError.hidden = false;

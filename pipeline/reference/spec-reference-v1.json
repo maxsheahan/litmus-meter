@@ -1,0 +1,222 @@
+{
+ "template": "template-meter19.html",
+ "speaker": "Jensen Huang",
+ "occasion": "Senate Banking Committee \u00b7 Dec. 3, 2026",
+ "voice": {
+  "file": "scott-smuggling-clip-v2.mp4",
+  "video": "scott-smuggling-clip-v2.mp4",
+  "start": 0.47,
+  "end": 68.53,
+  "fade_out": 0.04,
+  "cut_note": "footage ends 68.53 s (clip time), audio fade-out 0.04 s; dropped: Jensen Huang: There are a number of... It's like extremely complex.... | Tim Scott: Very much."
+ },
+ "source_line": "Video and audio: U.S. Senate Committee on Banking, Housing, and Urban Affairs, December 3, 2026. Scored by the LITMUS meter on December 3.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "Tim Scott",
+   "text": "Do you believe that there's Megaspeed or someone else that chip smuggling is taking place?",
+   "at": 0.72,
+   "until": 6.25
+  },
+  {
+   "speaker": "Jensen Huang",
+   "text": "Regretfully, I do believe that computers are being smuggled with our chips in it.",
+   "at": 10.23,
+   "until": 17.72,
+   "claim": true,
+   "heat": 2.1,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "his previous disbelief in chip diversion to China",
+   "grew": null,
+   "tag": null,
+   "appeal": "ethos",
+   "use": "plain"
+  },
+  {
+   "speaker": "Jensen Huang",
+   "text": "The important thing is to realize that the supply chain is very complicated.",
+   "at": 18.44,
+   "until": 22.37,
+   "claim": true,
+   "heat": 2.8,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "his earlier disbelief about chip diversion",
+   "grew": null,
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "the supply chain is very complicated"
+   },
+   "appeal": "logos",
+   "use": "narrower"
+  },
+  {
+   "speaker": "Jensen Huang",
+   "text": "We sell chips to computer companies who assemble chips from ours... From our company among other companies, which is then sold to data centers or clouds.",
+   "at": 23.09,
+   "until": 34.13,
+   "claim": true,
+   "heat": 1.3,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "the charge that Megaspeed diverted chips to China",
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain"
+  },
+  {
+   "speaker": "Jensen Huang",
+   "text": "That supply chain is complicated and vast.",
+   "at": 34.85,
+   "until": 37.49,
+   "claim": true,
+   "heat": 1.3,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "the charge that Megaspeed diverted chips to China",
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain"
+  },
+  {
+   "speaker": "Jensen Huang",
+   "text": "Along the path, there are sources of leakages.",
+   "at": 38.75,
+   "until": 42.51,
+   "claim": true,
+   "heat": 2.1,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "the charge that Megaspeed is diverting chips to China",
+   "grew": null,
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "sources of leakages"
+   },
+   "appeal": "logos",
+   "use": "narrower"
+  },
+  {
+   "speaker": "Jensen Huang",
+   "text": "It is my understanding now that even though we can fully comply with export control laws, It is important for us to partner with the US government so that we can help the US government achieve your goals which is ultimately protecting our national security",
+   "at": 43.53,
+   "until": 61.23,
+   "claim": true,
+   "heat": 2.8,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "the charge that Megaspeed was diverting chips to China",
+   "grew": null,
+   "tag": null,
+   "appeal": "ethos",
+   "use": "narrower"
+  },
+  {
+   "speaker": "Jensen Huang",
+   "text": "across the entire supply chain of many companies that all have to comply with export control laws.",
+   "at": 61.69,
+   "until": 68.49,
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": null,
+   "use": null
+  }
+ ],
+ "card": {
+  "moves": true,
+  "lean": true,
+  "noUse": true,
+  "gap": 28
+ },
+ "target": {
+  "smaller": "NVIDIA's responsibility for its chips smuggled to China",
+  "source": "Opus 5.5 label, label-key/model-test-heldout.json (frozen label prompt, run 2026-12-03); Max 2026-12-03: \"opus lable\" (Shorts-only exception to Haiku and Jev only)",
+  "scope": "answer"
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmustimes.com",
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered"
+ },
+ "asked": "Do you believe chip smuggling is taking place, by Megaspeed or someone else?",
+ "report": {
+  "style": "Concedes, then pivots to complexity",
+  "heat": 1.9,
+  "band": "Grounded",
+  "dims": [
+   [
+    "framing",
+    "How he framed it",
+    2,
+    false
+   ],
+   [
+    "language",
+    "Loaded words",
+    1.5,
+    false
+   ],
+   [
+    "sourcing",
+    "One-sided",
+    2,
+    false
+   ],
+   [
+    "fallacies",
+    "Faulty reasoning",
+    2,
+    false
+   ],
+   [
+    "structure",
+    "Built for effect",
+    2.5,
+    false
+   ]
+  ],
+  "fallacies": [],
+  "moves": [
+   {
+    "label": "Selective answer",
+    "n": 2
+   }
+  ],
+  "appeals": {
+   "facts": 4,
+   "trust": 2,
+   "emotion": 0
+  },
+  "hottest": {
+   "score": 2.8,
+   "text": "The important thing is to realize that the supply chain is very complicated."
+  },
+  "use": {
+   "numbers": 4,
+   "narrower": 3,
+   "credit": 0,
+   "bigger": 0,
+   "plain": 3
+  },
+  "run": {
+   "dial": "video-dial.json",
+   "readings": "video-readings.json",
+   "verdict": "verdict.json"
+  }
+ },
+ "hold": {
+  "secs": 24.0
+ },
+ "reference_note": "Approved reference for new Shorts (2026-12-03): huang/spec-v10c.json, the public Huang Short, plus target.scope. Copy this file to start a Short."
+}
