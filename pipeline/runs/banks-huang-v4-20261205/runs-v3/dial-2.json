@@ -1,0 +1,118 @@
+{
+ "scored_at": "2026-12-04T18:22:45.861Z",
+ "cost_usd": 0,
+ "lines": {
+  "banks-6": {
+   "status": "scored",
+   "score": 1.7,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Praises the Israeli engineers' networking and cybersecurity skills and states a site plan, which does not meet the charge of a secret agreement not to onshore technology.",
+   "reason": "Mild praise in \"really good\" plus a plain statement of intent about the site.",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "we want to build that site there"
+    }
+   ],
+   "appeal": "logos",
+   "text": "They're really good at networking, they're really good at cybersecurity, and we want to build that site there."
+  },
+  "banks-2": {
+   "status": "scored",
+   "score": 1.2,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Answers the charge of an agreement not to onshore technology with a side fact, that the engineers were in Israel, which shrinks the charge without addressing the agreement.",
+   "reason": "Plain factual statement about where Mellanox and its engineers were based, with no loaded words.",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "their engineers were based in Israel"
+    }
+   ],
+   "appeal": "logos",
+   "text": "The Mellanox is a company based in Israel, and their engineers were based in Israel."
+  },
+  "banks-4": {
+   "status": "scored",
+   "score": 1.2,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Gives Mellanox headcount figures in reply to the question about a secret agreement not to onshore technology, and does not address the agreement itself.",
+   "reason": "A plain headcount, \"we had 2,500 people,\" with no loaded words.",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "when we purchased Mellanox, we had 2,500"
+    }
+   ],
+   "appeal": "logos",
+   "text": "We now have some 70... when we purchased Mellanox, we had 2,500 people."
+  },
+  "banks-1": {
+   "status": "scored",
+   "score": 1.7,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Answers only the word \"secret\" by calling it \"non-public\" and doesn't address what the agreement means, which is what was asked.",
+   "reason": "Calm wording that swaps the senator's word \"secret\" for the milder label \"non-public agreement\".",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "it's a non-public agreement"
+    }
+   ],
+   "appeal": "logos",
+   "text": "It wasn't a secret, it's a non-public agreement."
+  },
+  "banks-5": {
+   "status": "scored",
+   "score": 1.6,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Gives a favorable count of Israel staff, \"about 7,000 employees\", in place of answering the charge about a secret agreement not to onshore technology to the US.",
+   "reason": "Plain headcount growth from 2,500 to about 7,000, with one warm word, \"excellent engineers\", about his own staff.",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "about 7,000 employees in Israel"
+    }
+   ],
+   "appeal": "logos",
+   "text": "We now have about 7,000 employees in Israel, and they're excellent engineers."
+  },
+  "banks-3": {
+   "status": "scored",
+   "score": 1.3,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Answers the charge of an agreement with the CCP not to onshore technology by giving a mild business reason, keeping engineers in Israel, instead.",
+   "reason": "A plain statement of company intent, \"we wanted to keep the engineers in Israel,\" with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "We wanted, when we purchased Mellanox, we wanted to keep the engineers in Israel."
+  }
+ }
+}

@@ -1,0 +1,49 @@
+
+== A: target, all claims grew, 14 claims
+  precheck checked 80.4s at 0.25s steps; card 107 words, still 17.8s
+  CARD (not judged) OUTSIDE SAFE BOX: "Selective answer" (96,1480)-(315,1513)  @ 59.00s
+  CARD (not judged) OUTSIDE SAFE BOX: "· Answers a narrower question." (315,1483)-(646,1512)  @ 59.00s
+  CARD (not judged) OUTSIDE SAFE BOX: "“about 7,000 employees in Israel”" (96,1515)-(452,1540)  @ 59.00s
+  CARD (not judged) OUTSIDE SAFE BOX: "Selective answer" (96,1474)-(315,1507)  @ 59.25s
+  CARD (not judged) OUTSIDE SAFE BOX: "· Answers a narrower question." (315,1477)-(646,1506)  @ 59.25s
+  CARD (not judged) OUTSIDE SAFE BOX: "“about 7,000 employees in Israel”" (96,1509)-(452,1534)  @ 59.25s
+  CARD (not judged) OUTSIDE SAFE BOX: "Selective answer" (96,1473)-(315,1506)  @ 59.50, 59.75, 60.00s
+  CARD (not judged) OUTSIDE SAFE BOX: "· Answers a narrower question." (315,1476)-(646,1505)  @ 59.50, 59.75, 60.00s
+  CARD (not judged) OUTSIDE SAFE BOX: "“about 7,000 employees in Israel”" (96,1508)-(452,1533)  @ 59.50, 59.75, 60.00s
+  CARD (not judged) CARD TOO DENSE: 107 words needs ~30.6s at 3.5 words/s, holds still 17.8s  @ 59.36s
+  panel PASS
+
+== B: target, every other claim grew, 14 claims
+  precheck checked 80.4s at 0.25s steps; card 107 words, still 17.8s
+  CARD (not judged) OUTSIDE SAFE BOX: "Selective answer" (96,1480)-(315,1513)  @ 59.00s
+  CARD (not judged) OUTSIDE SAFE BOX: "· Answers a narrower question." (315,1483)-(646,1512)  @ 59.00s
+  CARD (not judged) OUTSIDE SAFE BOX: "“about 7,000 employees in Israel”" (96,1515)-(452,1540)  @ 59.00s
+  CARD (not judged) OUTSIDE SAFE BOX: "Selective answer" (96,1474)-(315,1507)  @ 59.25s
+  CARD (not judged) OUTSIDE SAFE BOX: "· Answers a narrower question." (315,1477)-(646,1506)  @ 59.25s
+  CARD (not judged) OUTSIDE SAFE BOX: "“about 7,000 employees in Israel”" (96,1509)-(452,1534)  @ 59.25s
+  CARD (not judged) OUTSIDE SAFE BOX: "Selective answer" (96,1473)-(315,1506)  @ 59.50, 59.75, 60.00s
+  CARD (not judged) OUTSIDE SAFE BOX: "· Answers a narrower question." (315,1476)-(646,1505)  @ 59.50, 59.75, 60.00s
+  CARD (not judged) OUTSIDE SAFE BOX: "“about 7,000 employees in Israel”" (96,1508)-(452,1533)  @ 59.50, 59.75, 60.00s
+  CARD (not judged) CARD TOO DENSE: 107 words needs ~30.6s at 3.5 words/s, holds still 17.8s  @ 59.36s
+  panel PASS
+
+== C: no target, per-claim shrank+grew, 14 claims
+  precheck checked 80.4s at 0.25s steps; card 107 words, still 17.8s
+  CARD (not judged) OUTSIDE SAFE BOX: "Selective answer" (96,1480)-(315,1513)  @ 59.00s
+  CARD (not judged) OUTSIDE SAFE BOX: "· Answers a narrower question." (315,1483)-(646,1512)  @ 59.00s
+  CARD (not judged) OUTSIDE SAFE BOX: "“about 7,000 employees in Israel”" (96,1515)-(452,1540)  @ 59.00s
+  CARD (not judged) OUTSIDE SAFE BOX: "Selective answer" (96,1474)-(315,1507)  @ 59.25s
+  CARD (not judged) OUTSIDE SAFE BOX: "· Answers a narrower question." (315,1477)-(646,1506)  @ 59.25s
+  CARD (not judged) OUTSIDE SAFE BOX: "“about 7,000 employees in Israel”" (96,1509)-(452,1534)  @ 59.25s
+  CARD (not judged) OUTSIDE SAFE BOX: "Selective answer" (96,1473)-(315,1506)  @ 59.50, 59.75, 60.00s
+  CARD (not judged) OUTSIDE SAFE BOX: "· Answers a narrower question." (315,1476)-(646,1505)  @ 59.50, 59.75, 60.00s
+  CARD (not judged) OUTSIDE SAFE BOX: "“about 7,000 employees in Israel”" (96,1508)-(452,1533)  @ 59.50, 59.75, 60.00s
+  CARD (not judged) CARD TOO DENSE: 107 words needs ~30.6s at 3.5 words/s, holds still 17.8s  @ 59.36s
+  panel PASS
+
+== D: no made-smaller text at all
+  precheck checked 80.4s at 0.25s steps; card 87 words, still 17.8s
+  CARD (not judged) CARD TOO DENSE: 87 words needs ~24.9s at 3.5 words/s, holds still 17.8s  @ 59.36s
+  panel PASS
+
+PASS: worst-case panel check of template-meter19.html (lines marked CARD are the report card, printed but not judged)

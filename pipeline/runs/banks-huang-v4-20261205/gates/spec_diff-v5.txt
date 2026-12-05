@@ -1,0 +1,4 @@
+spec_diff: spec-v5.json against /home/user/litmus-meter/pipeline/reference/spec-reference-v1.json
+  justified  card.lean: true -> false  -- v1 precheck gate FAIL: with four Selective-answer chips (one per tagged line, all four kept) and a two-line style title, the 'What he leaned on' row sat 60-190 px under the safe box for the whole hold. That tile only repeats 6 Reasoning / 0 Trust / 0 Emotion (every claim logos); dropping it keeps every meter finding on the card. v5 keeps it off (four chips again, as in v3).
+  window     target.scope 'answer': the label reads the whole answer, and every line passed the window check above
+PASS: 0 unjustified or failing, 1 justified

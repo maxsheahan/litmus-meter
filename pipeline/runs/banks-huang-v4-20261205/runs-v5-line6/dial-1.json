@@ -1,0 +1,110 @@
+{
+ "scored_at": "2026-12-05T20:24:49.635Z",
+ "cost_usd": 0,
+ "lines": {
+  "banks-3": {
+   "status": "scored",
+   "score": 1.3,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Recasts the charge of agreeing not to onshore technology to the US as a benign wish to \"keep the engineers in Israel\".",
+   "reason": "Plain statement of the company's intent at purchase, with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "We wanted, when we purchased Mellanox, we wanted to keep the engineers in Israel."
+  },
+  "banks-4": {
+   "status": "scored",
+   "score": 1.3,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Answers the question about a secret agreement not to onshore technology with Israeli headcount figures, which is a side matter.",
+   "reason": "A plain headcount, \"we had 2,500 people\", given in neutral words with no loaded language.",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "when we purchased Mellanox, we had 2,500 people"
+    }
+   ],
+   "appeal": "logos",
+   "text": "We now have some 70... when we purchased Mellanox, we had 2,500 people."
+  },
+  "banks-1": {
+   "status": "scored",
+   "score": 1.9,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Answers the \"secret\" charge by renaming it \"non-public\" and does not answer the question of what the agreement means.",
+   "reason": "Plain wording, but \"non-public\" swaps in a softer label for the senator's \"secret\" without saying what the agreement does.",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "it's a non-public agreement"
+    }
+   ],
+   "appeal": "logos",
+   "text": "It wasn't a secret, it's a non-public agreement."
+  },
+  "banks-2": {
+   "status": "scored",
+   "score": 1.1,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "\"Engineers were based in Israel\" recasts the charge of a deal not to onshore critical technology to the US as a matter of where staff were located.",
+   "reason": "A plain, checkable statement of where the company and its engineers were based, with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "The Mellanox is a company based in Israel, and their engineers were based in Israel."
+  },
+  "banks-5": {
+   "status": "scored",
+   "score": 1.6,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "He was asked about an agreement with the Chinese Communist Party not to onshore technology, and he answers with Israel headcount growth and praise for his engineers.",
+   "reason": "A plain headcount with one warm phrase, \"excellent engineers\", praising his own staff.",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "about 7,000 employees in Israel"
+    }
+   ],
+   "appeal": "logos",
+   "text": "We now have about 7,000 employees in Israel, and they're excellent engineers."
+  },
+  "banks-6": {
+   "status": "scored",
+   "score": 1.6,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Asked about a secret agreement with the Chinese Communist Party, he praises the Israel engineers as \"really good at networking\" and does not address the agreement.",
+   "reason": "Plain, warm praise of the Israel staff with a repeated \"really good\" and no charged words.",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "really good at networking"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "They're really good at networking, they're really good at cybersecurity."
+  }
+ }
+}

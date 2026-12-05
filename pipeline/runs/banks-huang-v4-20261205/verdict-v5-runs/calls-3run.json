@@ -1,0 +1,88 @@
+{
+ "banks": {
+  "lines": [
+   {
+    "index": 0,
+    "text": "It wasn't a secret, it's a non-public agreement.",
+    "score": 1.8,
+    "dial": "downplaying",
+    "shrinks": true,
+    "inflates": false,
+    "call_or": "smaller",
+    "call": "smaller",
+    "runs_agree": 3,
+    "shrinks_what": "the charge of a secret agreement with the CCP",
+    "move": "selective_answer"
+   },
+   {
+    "index": 1,
+    "text": "The Mellanox is a company based in Israel, and their engineers were based in Israel.",
+    "score": 1.1,
+    "dial": "downplaying",
+    "shrinks": true,
+    "inflates": false,
+    "call_or": "smaller",
+    "call": "smaller",
+    "runs_agree": 3,
+    "shrinks_what": "the charge of a secret deal with China not to onshore technology",
+    "move": "selective_answer"
+   },
+   {
+    "index": 2,
+    "text": "We wanted, when we purchased Mellanox, we wanted to keep the engineers in Israel.",
+    "score": 1.3,
+    "dial": "downplaying",
+    "shrinks": true,
+    "inflates": false,
+    "call_or": "smaller",
+    "call": "smaller",
+    "runs_agree": 3,
+    "shrinks_what": "the agreement with China not to onshore technology",
+    "move": "selective_answer"
+   },
+   {
+    "index": 3,
+    "text": "We now have some 70... when we purchased Mellanox, we had 2,500 people.",
+    "score": 1.2,
+    "dial": "downplaying",
+    "shrinks": true,
+    "inflates": false,
+    "call_or": "smaller",
+    "call": "smaller",
+    "runs_agree": 2,
+    "shrinks_what": "the secret agreement with China over Mellanox, recast as keeping engineers in Israel",
+    "move": "selective_answer"
+   },
+   {
+    "index": 4,
+    "text": "We now have about 7,000 employees in Israel, and they're excellent engineers.",
+    "score": 1.6,
+    "dial": "downplaying",
+    "shrinks": true,
+    "inflates": true,
+    "call_or": "smaller",
+    "call": "smaller",
+    "runs_agree": 3,
+    "shrinks_what": "the secret agreement with the CCP not to onshore technology",
+    "move": "selective_answer"
+   },
+   {
+    "index": 5,
+    "text": "They're really good at networking, they're really good at cybersecurity.",
+    "score": 1.6,
+    "dial": "downplaying",
+    "shrinks": true,
+    "inflates": false,
+    "call_or": "smaller",
+    "call": "smaller",
+    "runs_agree": 3,
+    "shrinks_what": "the charge of a secret agreement with China over Mellanox",
+    "move": "selective_answer"
+   }
+  ],
+  "claims": 6,
+  "made_smaller": 6,
+  "made_bigger": 0,
+  "unanimous_smaller": 5
+ }
+}

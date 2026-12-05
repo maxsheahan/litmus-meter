@@ -1,0 +1,230 @@
+{
+ "template": "template-meter19.html",
+ "speaker": "Jensen Huang",
+ "occasion": "Senate Banking Committee \u00b7 Dec. 3, 2026",
+ "voice": {
+  "file": "clip.mp4",
+  "video": "clip.mp4",
+  "start": 0.99,
+  "end": 53.45,
+  "fade_out": 0.04,
+  "cut_note": "clip.mp4 = hearing banking120326 9703.0-9760.0 s (clip time 0 = hearing 9703.0; v4 re-pulled from ISVP format 712 and aligned to v3's final.mp4 by cross-correlation, final_v3 = clip + 2.020). Footage in 9703.99 s (5 ms RMS gap -63 dB before Banks's 'Mr.' onset 9704.05). v4 out (Max 2026-12-05: talk under Huang's last sentence): the footage ends on '...they're really good at cybersecurity.' 'cybersecurity' decays by clip 53.215; the gap runs 53.22-53.56 at -57 to -69 dB; Huang's 'and we want to build that site there' starts 53.565. render19's two-pass linear loudnorm trims a variable tail, so voice.end was set by replicating its chain (gates/vtrack.py): end 53.45 -> last audible clip 53.400, mid-gap, 165 ms before 'and'. Not shown: 'and we want to build that site there' (clip 53.565-55.84) with the talk under it, Banks's follow-up, Huang's 'That's the way they describe it' and an interrupted fragment, and the CNBC/Iran thread after it."
+ },
+ "source_line": "Video and audio: U.S. Senate Committee on Banking, Housing, and Urban Affairs, December 3, 2026. Scored by the LITMUS meter on December 4.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "Jim Banks",
+   "text": "Mr. Huang, yesterday your general counsel, who you've just [defended?] moments ago,",
+   "at": 1.05,
+   "until": 7.02
+  },
+  {
+   "speaker": "Jim Banks",
+   "text": "revealed that Nvidia made a secret agreement with the Chinese Communist Party",
+   "at": 7.84,
+   "until": 14.1
+  },
+  {
+   "speaker": "Jim Banks",
+   "text": "not to onshore critical technology to the United States as a condition of its acquisition of Mellanox. What does that mean?",
+   "at": 14.635,
+   "until": 23.56
+  },
+  {
+   "speaker": "Jensen Huang",
+   "text": "It wasn't a secret, it's a non-public agreement.",
+   "at": 25.42,
+   "until": 28.87,
+   "claim": true,
+   "heat": 1.8,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "the charge of a secret agreement with the CCP",
+   "grew": null,
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "it's a non-public agreement"
+   },
+   "appeal": "logos",
+   "use": "narrower"
+  },
+  {
+   "speaker": "Jensen Huang",
+   "text": "The Mellanox is a company based in Israel, and their engineers were based in Israel.",
+   "at": 29.14,
+   "until": 35.02,
+   "claim": true,
+   "heat": 1.1,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "the charge of a secret deal with China not to onshore technology",
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "narrower"
+  },
+  {
+   "speaker": "Jensen Huang",
+   "text": "We wanted, when we purchased Mellanox, we wanted to keep the engineers in Israel.",
+   "at": 35.895,
+   "until": 41.015,
+   "claim": true,
+   "heat": 1.3,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "the agreement with China not to onshore technology",
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "narrower"
+  },
+  {
+   "speaker": "Jensen Huang",
+   "text": "We now have some 70... when we purchased Mellanox, we had 2,500 people.",
+   "at": 41.2,
+   "until": 46.33,
+   "claim": true,
+   "heat": 1.2,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "the secret agreement with China over Mellanox, recast as keeping engineers in Israel",
+   "grew": null,
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "when we purchased Mellanox, we had 2,500 people"
+   },
+   "appeal": "logos",
+   "use": "narrower"
+  },
+  {
+   "speaker": "Jensen Huang",
+   "text": "We now have about 7,000 employees in Israel, and they're excellent engineers.",
+   "at": 46.445,
+   "until": 50.78,
+   "claim": true,
+   "heat": 1.6,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "the secret agreement with the CCP not to onshore technology",
+   "grew": "the quality of NVIDIA's Israel engineers",
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "about 7,000 employees in Israel"
+   },
+   "appeal": "logos",
+   "use": "narrower"
+  },
+  {
+   "speaker": "Jensen Huang",
+   "text": "They're really good at networking, they're really good at cybersecurity.",
+   "at": 51.235,
+   "until": 53.2,
+   "claim": true,
+   "heat": 1.6,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "the charge of a secret agreement with China over Mellanox",
+   "grew": null,
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "really good at networking"
+   },
+   "appeal": "ethos",
+   "use": "narrower"
+  }
+ ],
+ "card": {
+  "moves": true,
+  "lean": false,
+  "noUse": true,
+  "gap": 28
+ },
+ "target": {
+  "smaller": "the charge of a secret deal with the CCP",
+  "source": "calls-3run.json shrinks_what (readings-1..3.json): 17 of 18 readings say the line shrinks the senator's charge; 14 of them name China or the CCP explicitly, the rest 'a secret agreement/deal' or 'the agreement'. Wording by the Producer, attributed as Banks's charge (no label-key tooling in the cloud run); shortened to one card line, 'CCP' spelled out in Asked.",
+  "scope": "answer"
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmustimes.com",
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered"
+ },
+ "hold": {
+  "secs": 24.0
+ },
+ "reference_note": "Built from pipeline/reference/spec-reference-v1.json (Producer run banks-huang-20261204).",
+ "deviations": {
+  "card.lean": "v1 precheck gate FAIL: with four Selective-answer chips (one per tagged line, all four kept) and a two-line style title, the 'What he leaned on' row sat 60-190 px under the safe box for the whole hold. That tile only repeats 6 Reasoning / 0 Trust / 0 Emotion (every claim logos); dropping it keeps every meter finding on the card. v5 keeps it off (four chips again, as in v3)."
+ },
+ "asked": "A secret agreement with the Chinese Communist Party over Mellanox: what does that mean?",
+ "report": {
+  "style": "Relabels the term, then pivots",
+  "heat": 1.5,
+  "band": "Grounded",
+  "dims": [
+   [
+    "framing",
+    "How he framed it",
+    2,
+    false
+   ],
+   [
+    "language",
+    "Loaded words",
+    1.3,
+    false
+   ],
+   [
+    "sourcing",
+    "One-sided",
+    1.2,
+    false
+   ],
+   [
+    "fallacies",
+    "Faulty reasoning",
+    1.3,
+    false
+   ],
+   [
+    "structure",
+    "Built for effect",
+    1.3,
+    false
+   ]
+  ],
+  "fallacies": [],
+  "moves": [
+   {
+    "label": "Selective answer",
+    "n": 4
+   }
+  ],
+  "appeals": {
+   "facts": 5,
+   "trust": 1,
+   "emotion": 0
+  },
+  "hottest": {
+   "score": 1.8,
+   "text": "It wasn't a secret, it's a non-public agreement."
+  },
+  "use": {
+   "numbers": 5,
+   "narrower": 6,
+   "credit": 0,
+   "bigger": 0,
+   "plain": 0
+  },
+  "run": {
+   "dial": "video-dial-v5.json",
+   "readings": "video-readings-3run-v5.json",
+   "verdict": "verdict-v5.json"
+  }
+ }
+}
