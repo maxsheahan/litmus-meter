@@ -62,7 +62,7 @@ mkdir -p ~/run && cd ~/run
 
 ## Outputs and report
 
-- Commit to a branch named `claude/producer-<slug>-<yyyymmdd>` in this repo, under `pipeline/runs/<slug>-<yyyymmdd>/`: the spec, plan, transcripts, dial/readings/verdict runs, calls-3run.json, the audit report, the contact sheet, package.json, vo lines, a `REPORT.md`, and the final mp4 only if under 50 MB. Never commit `.dev.vars`. Never open a PR.
+- Commit to a branch named `claude/producer-<slug>-<yyyymmdd>` in this repo, under `pipeline/runs/<slug>-<yyyymmdd>/`: the spec, plan, transcripts, dial/readings/verdict runs, calls-3run.json, the audit report, the contact sheet, package.json, vo lines AND the narration audio files (so a re-cut reuses them at no ElevenLabs cost; the Banks v4 re-cut had to re-voice because they were missing), a `REPORT.md`, and the final mp4 only if under 50 MB. Never commit `.dev.vars`. Never open a PR.
 - `REPORT.md`: mode; the source URL and window; every gate with its exit code or finding; the count and style; the attack-only lines; the audit verdict; billed ElevenLabs characters; the private video id (FULL); and what you could not do, plainly.
 - If a pitch issue number was given, comment the report summary and the private link on the issue and close it with label `produced` (or `failed`, with the reason).
 - Stop every process you started (meter, renders) before you finish.
