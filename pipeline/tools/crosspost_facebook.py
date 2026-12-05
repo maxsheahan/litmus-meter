@@ -6,7 +6,7 @@ Flow (developers.facebook.com/docs/video-api/guides/reels-publishing): POST /{pa
 upload the bytes to rupload.facebook.com, POST /{page}/video_reels upload_phase=finish video_state=PUBLISHED.
 Meta caps API Reels at 30 per Page per rolling 24 h.
 
-Usage: crosspost_facebook.py <final.mp4> <caption.txt>
+Usage: crosspost_facebook.py <final.mp4> <caption.txt>   (caption = package.json social_text, checked by social_text.py)
 Token: in the "LITMUS Shorts" cloud environment the Page token is a network secret (the proxy adds it), so leave
 FB_PAGE_TOKEN unset there; set it locally. FB_PAGE_ID defaults to the Litmus News Page.
 Prints one JSON line: {"platform": "facebook", "video_id", "url"}. Stdlib only.
@@ -40,6 +40,9 @@ def main():
     if len(sys.argv) != 3:
         die("usage: crosspost_facebook.py <final.mp4> <caption.txt>")
     video, caption = sys.argv[1], open(sys.argv[2]).read().strip()
+    problems = check(caption)
+    if problems:
+        die("refusing to post without proper words: " + "; ".join(problems))
     size = os.path.getsize(video)
     start = call(GRAPH + f"{PAGE}/video_reels", {"upload_phase": "start"}, graph_auth())
     vid = start.get("video_id") or die(f"no video_id in start response: {start}")
