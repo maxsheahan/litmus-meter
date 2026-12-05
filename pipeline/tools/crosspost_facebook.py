@@ -13,6 +13,9 @@ Prints one JSON line: {"platform": "facebook", "video_id", "url"}. Stdlib only.
 """
 import json, os, sys, urllib.error, urllib.parse, urllib.request
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from social_text import check  # noqa: E402  (Max 2026-12-05: never post a video without words)
+
 GRAPH = "https://graph.facebook.com/v25.0/"
 PAGE = os.environ.get("FB_PAGE_ID", "61597014879342")
 TOKEN = os.environ.get("FB_PAGE_TOKEN")  # None in the cloud: the proxy supplies it
