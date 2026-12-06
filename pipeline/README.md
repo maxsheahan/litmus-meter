@@ -5,7 +5,7 @@ Two Claude Code cloud routines run from this folder (Max, 2026-12-03/04; rulings
 - **Scout** (`prompts/scout.md`): finds one filmed exchange from today's or yesterday's news (hearings, briefings, TV news interviews) on the source's own player, writes one pitch as a GitHub issue with the label `pitch`.
 - **Producer** (`prompts/producer.md`): turns a pitch into a Short with the written Shorts workflow (kind A), gates it, and uploads it PRIVATE.
 
-Here, not in a separate repo, because `tools/local-meter.mjs` runs this repo's `server/router.ts` and the render uses `scripts/shorts/render19.mjs` and `template-meter19.html`: one checkout per routine.
+Here, not in a separate repo, because `tools/local-meter.mjs` runs this repo's `server/router.ts` and the render uses `scripts/shorts/render19.mjs` and `template-meter20.html`: one checkout per routine.
 
 | Path | What |
 |---|---|
