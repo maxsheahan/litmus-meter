@@ -8,9 +8,10 @@ import { MeterStore } from "./meterStore.ts";
 import { SentenceAssembler } from "./sentences.ts";
 import { validateMarks } from "../../server/marks.ts";
 import { validateDevices, type Appeal, type Device } from "../../server/labels.ts";
+import type { DialCall } from "./playedDownMeter.ts";
 
 export type ScoreResult =
-  | { kind: "scored"; score: number; reason: string; claim: boolean; text: string; continues: boolean; marks: string[]; marksRaw: string[]; devices: Device[]; devicesRaw: unknown[]; appeal: Appeal | null; costUsd: number; warn: boolean }
+  | { kind: "scored"; score: number; reason: string; claim: boolean; text: string; continues: boolean; marks: string[]; marksRaw: string[]; devices: Device[]; devicesRaw: unknown[]; appeal: Appeal | null; dial: DialCall | null; shrink: { shrinks: boolean; what: string } | null; costUsd: number; warn: boolean }
   | { kind: "dropped"; costUsd: number; warn: boolean }
   | { kind: "budget" };
 
@@ -129,7 +130,7 @@ export class Pipeline {
     // against the whole thought; otherwise the server already checked them.
     const marks = mergedSeq === undefined ? result.marks : validateMarks(shown, result.marksRaw);
     const devices = mergedSeq === undefined ? result.devices : validateDevices(shown, result.devicesRaw);
-    this.store.resolve(seq, result.score, result.reason, result.claim, shown, marks, devices, result.appeal);
+    this.store.resolve(seq, result.score, result.reason, result.claim, shown, marks, devices, result.appeal, result.dial, result.shrink);
     this.hooks.changed(seq, mergedSeq);
   }
 }

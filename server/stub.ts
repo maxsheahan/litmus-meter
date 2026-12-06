@@ -52,7 +52,7 @@ export function stubAnthropic(sleep: (ms: number) => Promise<void> = (ms) => new
           name: VERDICT_TOOL.name,
           input: {
             framing: heat, language: heat, sourcing: 2.0, fallacies: hot.length ? 2.5 : 1.5, structure: heat - 0.5,
-            loaded_framing: hot.length > 2, emotional_open: false, fallacy_count: hot.length ? 1 : 0,
+            loaded_framing: hot.length > 2, emotional_open: false, fallacies_named: hot.length ? [{ name: "Unsupported superlative", words: quote }] : [],
             one_sided_sourcing: false, advocacy_speech: false,
             why: `The heat came from lines like "${quote}".`,
             style_name: hot.length > 2 ? "Grievance and victory" : "Briefing by the numbers",

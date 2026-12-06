@@ -2,6 +2,7 @@
 // automatically (same origin, HttpOnly).
 
 import type { ScoreResult } from "./pipeline.ts";
+import { parseDial } from "./playedDownMeter.ts";
 import type { Appeal, Device } from "../../server/labels.ts";
 
 export interface SpendFields {
@@ -50,8 +51,30 @@ export async function listenTick(seconds: number): Promise<SpendFields & { cost_
   return res.json();
 }
 
-export async function scoreSentence(text: string, context: string[] = []): Promise<ScoreResult> {
-  const res = await post("/api/score", { text, context });
+// The second reading (server/readings.ts), asked in parallel with the score so
+// it adds no wait. Its failure never drops the line: the dial call stands
+// alone and the line is marked as read without it (shrink null).
+async function readShrink(text: string, context: string[], brief: string): Promise<{ shrink: { shrinks: boolean; what: string } | null; costUsd: number }> {
+  try {
+    const res = await post("/api/readings", { text, context, brief });
+    const body = (await res.json().catch(() => ({}))) as Record<string, unknown>;
+    const costUsd = Number(body.cost_usd) || 0;
+    if (!res.ok || typeof body.shrinks !== "boolean") {
+      console.warn("second reading unavailable; dial call stands alone", { status: res.status, text });
+      return { shrink: null, costUsd };
+    }
+    return { shrink: { shrinks: body.shrinks, what: typeof body.shrinks_what === "string" ? body.shrinks_what : "" }, costUsd };
+  } catch (err) {
+    console.warn("second reading failed; dial call stands alone", { text, err });
+    return { shrink: null, costUsd: 0 };
+  }
+}
+
+// `brief` is the question or charge put to the speaker, typed by the listener.
+// The rubric calls a line downplaying only when that charge is in what it was
+// given, so without it the meter can rarely say played down.
+export async function scoreSentence(text: string, context: string[] = [], brief = ""): Promise<ScoreResult> {
+  const [res, second] = await Promise.all([post("/api/score", { text, context, brief }), readShrink(text, context, brief)]);
   if (res.status === 402) return { kind: "budget" };
   const body = (await res.json().catch(() => ({}))) as Record<string, unknown>;
   if (res.ok) {
@@ -67,12 +90,14 @@ export async function scoreSentence(text: string, context: string[] = []): Promi
       devices: Array.isArray(body.devices) ? (body.devices as Device[]) : [],
       devicesRaw: Array.isArray(body.devices_raw) ? (body.devices_raw as unknown[]) : [],
       appeal: typeof body.appeal === "string" ? (body.appeal as Appeal) : null,
-      costUsd: Number(body.cost_usd) || 0,
+      dial: parseDial(body.dial),
+      shrink: second.shrink,
+      costUsd: (Number(body.cost_usd) || 0) + second.costUsd,
       warn: body.warn === true,
     };
   }
   // 422 malformed model output, 502 scorer down: the sentence is dropped.
-  return { kind: "dropped", costUsd: Number(body.cost_usd) || 0, warn: body.warn === true };
+  return { kind: "dropped", costUsd: (Number(body.cost_usd) || 0) + second.costUsd, warn: body.warn === true };
 }
 
 export interface SynopsisLine {
@@ -97,8 +122,8 @@ export interface Synopsis {
   style_name: string | null;
 }
 
-export async function synopsis(lines: SynopsisLine[], transcript: string[]): Promise<Synopsis> {
-  const res = await post("/api/synopsis", { lines, transcript });
+export async function synopsis(lines: SynopsisLine[], transcript: string[], brief = ""): Promise<Synopsis> {
+  const res = await post("/api/synopsis", { lines, transcript, brief });
   if (!res.ok) throw new Error(`synopsis failed (${res.status})`);
   return res.json();
 }

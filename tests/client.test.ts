@@ -31,7 +31,7 @@ function harness() {
   return { p, calls, interims, changed };
 }
 
-const scored = (score: number, reason = "r", claim = true, text = "", continues = false, marks: string[] = []): ScoreResult => ({ kind: "scored", score, reason, claim, text, continues, marks, marksRaw: marks, devices: [], devicesRaw: [], appeal: null, costUsd: 0.002, warn: false });
+const scored = (score: number, reason = "r", claim = true, text = "", continues = false, marks: string[] = []): ScoreResult => ({ kind: "scored", score, reason, claim, text, continues, marks, marksRaw: marks, devices: [], devicesRaw: [], appeal: null, dial: null, shrink: null, costUsd: 0.002, warn: false });
 
 describe("one scoring call per final sentence, none for interims", () => {
   it("interims update the live line and never score", () => {

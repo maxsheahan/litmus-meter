@@ -87,7 +87,7 @@ export function parseTranscript(raw: unknown): string[] {
   return out;
 }
 
-export function buildVerdictRequest(transcript: string[], retryProblem: string | null) {
+export function buildVerdictRequest(transcript: string[], retryProblem: string | null, brief = "") {
   const note = retryProblem
     ? `\n\nYour last answer was refused: ${retryProblem}. Answer again, following the binding rules and quoting the transcript exactly in why.`
     : "";
@@ -100,7 +100,7 @@ export function buildVerdictRequest(transcript: string[], retryProblem: string |
     system: VERDICT_PROMPT,
     tools: [VERDICT_TOOL],
     tool_choice: { type: "tool", name: VERDICT_TOOL.name },
-    messages: [{ role: "user", content: `Transcript, one line per recognized sentence:\n${transcript.join("\n")}${note}` }],
+    messages: [{ role: "user", content: `${brief ? `The question or charge the speaker was answering, for context only (not his words; never quote it or score it):\n<question>\n${brief}\n</question>\n\n` : ""}Transcript, one line per recognized sentence:\n${transcript.join("\n")}${note}` }],
   };
 }
 

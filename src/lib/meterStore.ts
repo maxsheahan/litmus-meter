@@ -7,6 +7,7 @@
 // synopsis. Before 2026-10-07 such lines scored 1.0 and held the needle flat.
 
 import type { Appeal, Device } from "../../server/labels.ts";
+import type { DialCall, LineReading } from "./playedDownMeter.ts";
 
 export interface Entry {
   seq: number;
@@ -19,6 +20,9 @@ export interface Entry {
   marks?: string[]; // the speaker's own hyperbolic words in `text`, verbatim
   devices?: Device[]; // moves and fallacies, each with the words that show it
   appeal?: Appeal | null;
+  dial?: DialCall | null; // the scorer's per-line dial call (playedDownMeter.ts)
+  shrinks?: boolean; // the second reading (server/readings.ts); undefined if not run
+  shrinksWhat?: string;
   lagMs?: number;
 }
 
@@ -44,11 +48,18 @@ export class MeterStore {
     marks: string[] = [],
     devices: Device[] = [],
     appeal: Appeal | null = null,
+    dial: DialCall | null = null,
+    shrink: { shrinks: boolean; what: string } | null = null,
   ): Entry | null {
     const e = this.entries.get(seq);
     if (!e || e.status !== "pending") return null;
     if (shownText) e.text = shownText;
     e.reason = reason;
+    // A line with no claim still gets a dial call (rubric: "A claim-false line
+    // still gets a dial call"), so the dial is kept on both.
+    e.dial = dial;
+    e.shrinks = shrink?.shrinks;
+    e.shrinksWhat = shrink?.shrinks ? shrink.what : undefined;
     e.marks = claim ? marks : [];
     e.devices = claim ? devices : [];
     e.appeal = claim ? appeal : null;
@@ -101,6 +112,23 @@ export class MeterStore {
   // Lines that make a claim and were scored, newest spoken first.
   scored(): Entry[] {
     return [...this.entries.values()].filter((e) => e.status === "scored").sort((a, b) => b.seq - a.seq);
+  }
+
+  // Every line's dial call and second reading, in speech order, from lines
+  // that were judged (scored or no claim). Dropped and merged lines carry none.
+  dialReadings(): LineReading[] {
+    return [...this.entries.values()]
+      .filter((e) => e.status === "scored" || e.status === "noclaim")
+      .sort((a, b) => a.seq - b.seq)
+      .map((e) => ({ dial: e.dial ?? null, shrinks: e.shrinks, shrinksWhat: e.shrinksWhat }));
+  }
+
+  // The whole answer's heat: the mean of every scored line, the same number
+  // the report's verdict gives (server/synopsis.ts). Null before the first.
+  answerHeat(): number | null {
+    const s = this.scored();
+    if (s.length === 0) return null;
+    return Math.round((s.reduce((t, e) => t + e.score!, 0) / s.length) * 10) / 10;
   }
 
   // Average of the two latest-spoken scored sentences; null before the first.

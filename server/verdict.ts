@@ -18,6 +18,7 @@
 //   register        -> always "news": political speech gets no exemption.
 
 import { bandOf } from "./synopsis.ts";
+import { FALLACY_DEF, VERDICT_FALLACIES } from "./labels.ts";
 
 export interface VerdictDimensions {
   framing: number;
@@ -30,7 +31,8 @@ export interface VerdictDimensions {
 export interface VerdictFlags {
   loadedFraming: boolean;
   emotionalOpen: boolean;
-  fallacyCount: number;
+  fallacyCount: number; // always the number of named fallacies that passed the words check
+  fallacyNames?: string[];
   oneSidedSourcing: boolean;
   advocacySpeech: boolean;
 }
@@ -40,6 +42,7 @@ export interface Verdict {
   band: string;
   base: number;
   raised: string[];
+  dims: VerdictDimensions; // after the flag floors: the parts the score was computed from
 }
 
 const LANGUAGE_WEIGHT = 2; // news register, as on the site
@@ -67,7 +70,8 @@ export function computeVerdict(d: VerdictDimensions, f: VerdictFlags): Verdict {
   if (f.loadedFraming) raise("framing", FLAG_FLOOR, "loaded framing");
   if (f.emotionalOpen) raise("structure", FLAG_FLOOR, "alarm before facts");
   const ff = fallacyFloor(f.fallacyCount);
-  if (ff > 0) raise("fallacies", ff, `${f.fallacyCount} distinct logical fallac${f.fallacyCount === 1 ? "y" : "ies"}`);
+  const named = f.fallacyNames?.length ? `: ${f.fallacyNames.join(", ")}` : "";
+  if (ff > 0) raise("fallacies", ff, `${f.fallacyCount} distinct logical fallac${f.fallacyCount === 1 ? "y" : "ies"}${named}`);
   if (f.oneSidedSourcing) raise("sourcing", FLAG_FLOOR, "one-sided on a contested claim");
 
   const base =
@@ -92,14 +96,58 @@ export function computeVerdict(d: VerdictDimensions, f: VerdictFlags): Verdict {
   // answers that read 1.8 to 2.5 on their language. advocacySpeech stays on
   // the record as a label; it no longer moves the score.
   const score = Math.max(1, Math.min(5, Math.round(value * 10) / 10));
-  return { score, band: bandOf(score), base: Math.round(base * 100) / 100, raised };
+  return { score, band: bandOf(score), base: Math.round(base * 100) / 100, raised, dims };
 }
 
 function dim(v: unknown): number | null {
   return typeof v === "number" && Number.isFinite(v) && v >= 1 && v <= 5 ? Math.round(v * 10) / 10 : null;
 }
 
+export interface NamedFallacy {
+  name: string;
+  words: string; // verbatim from one transcript line
+  def: string;
+}
+
+const VERDICT_FALLACY_SET = new Set<string>(VERDICT_FALLACIES);
+const MAX_FALLACY_WORDS = 25;
+
+// Keeps a named fallacy only when its name is on the list and its words are
+// verbatim text of a transcript line (the same check as the underlines). One
+// entry per name. What is dropped is not counted (Max, 2026-11-30, "mtere
+// needs to name fallacies": a count with no name is not shown).
+export function validateFallacies(raw: unknown, transcript: string[]): NamedFallacy[] {
+  if (!Array.isArray(raw)) return [];
+  const out: NamedFallacy[] = [];
+  for (const f of raw.slice(0, 12)) {
+    if (!f || typeof f !== "object") continue;
+    const { name, words } = f as Record<string, unknown>;
+    if (typeof name !== "string" || typeof words !== "string" || !VERDICT_FALLACY_SET.has(name)) continue;
+    if (out.some((o) => o.name === name)) continue;
+    // Evidence, not an underline: up to MAX_FALLACY_WORDS words, verbatim in one line (case aside).
+    // The eight-word underline cap dropped Hassett's Cherry-picking quote (18 words) on 2026-11-30.
+    // A quote that runs across two lines is tried whole, then sentence by sentence; the first
+    // verbatim piece wins (Hassett's Cherry-picking quote spanned two lines, 34 words, 2026-11-30).
+    const w = words.trim().replace(/^["\u201C]|["\u201D]$/g, "");
+    const pieces = [w, ...w.split(/(?<=[.!?])\s+/)];
+    let verbatim: string | undefined;
+    for (const piece of pieces) {
+      const n = piece.split(/\s+/).length;
+      if (n < 2 || n > MAX_FALLACY_WORDS) continue;
+      for (const line of transcript) {
+        const at = line.toLowerCase().indexOf(piece.toLowerCase());
+        if (at !== -1) { verbatim = line.slice(at, at + piece.length); break; }
+      }
+      if (verbatim) break;
+    }
+    if (!verbatim) continue;
+    out.push({ name, words: verbatim, def: FALLACY_DEF[name] ?? "" });
+  }
+  return out;
+}
+
 export interface ParsedVerdict {
+  fallacies: NamedFallacy[];
   dims: VerdictDimensions;
   flags: VerdictFlags;
   why: string;
@@ -129,7 +177,7 @@ function cleanSummary(v: unknown): string | null {
 // The site's binding rules: "no side suppressed" with sourcing above 2.0, or
 // "no fallacy found" with fallacies above 2.0, contradicts itself. Such an
 // answer is refused, not smoothed over; the caller retries once.
-export function parseVerdict(input: unknown): { ok: true; value: ParsedVerdict } | { ok: false; problem: string } {
+export function parseVerdict(input: unknown, transcript: string[] = []): { ok: true; value: ParsedVerdict } | { ok: false; problem: string } {
   if (!input || typeof input !== "object") return { ok: false, problem: "no tool input" };
   const i = input as Record<string, unknown>;
   const dims = {
@@ -140,22 +188,25 @@ export function parseVerdict(input: unknown): { ok: true; value: ParsedVerdict }
     structure: dim(i.structure),
   };
   if (Object.values(dims).some((v) => v === null)) return { ok: false, problem: "a dimension is missing or out of range" };
-  const fallacyCount = i.fallacy_count;
-  if (typeof fallacyCount !== "number" || !Number.isInteger(fallacyCount) || fallacyCount < 0) return { ok: false, problem: "fallacy_count" };
+  if (!Array.isArray(i.fallacies_named)) return { ok: false, problem: "fallacies_named" };
+  const fallacies = validateFallacies(i.fallacies_named, transcript);
+  const fallacyCount = fallacies.length;
   for (const k of ["loaded_framing", "emotional_open", "one_sided_sourcing", "advocacy_speech"]) {
     if (typeof i[k] !== "boolean") return { ok: false, problem: k };
   }
   if (typeof i.why !== "string" || i.why.trim() === "") return { ok: false, problem: "why" };
   if (i.one_sided_sourcing === false && dims.sourcing! > 2.0) return { ok: false, problem: "sourcing above 2.0 with one_sided_sourcing false" };
-  if (fallacyCount === 0 && dims.fallacies! > 2.0) return { ok: false, problem: "fallacies above 2.0 with fallacy_count 0" };
+  if (fallacyCount === 0 && dims.fallacies! > 2.0) return { ok: false, problem: "fallacies above 2.0 with no fallacy named in the speaker's exact words" };
   return {
     ok: true,
     value: {
+      fallacies,
       dims: dims as VerdictDimensions,
       flags: {
         loadedFraming: i.loaded_framing as boolean,
         emotionalOpen: i.emotional_open as boolean,
         fallacyCount,
+        fallacyNames: fallacies.map((f) => f.name),
         oneSidedSourcing: i.one_sided_sourcing as boolean,
         advocacySpeech: i.advocacy_speech as boolean,
       },
