@@ -24,6 +24,7 @@ MARK_MAX_WORDS = 4      # the countdown's underlines ran 2-3 words; short-check 
 WORD_SLACK = 1.5        # whisper -ml 1 word offsets run up to ~1 s off the caption times on a hearing clip; fix_marks.py corrects them
 SHARE_MAX = 0.25        # short-check item 6: at most 25% of the answer's words underlined
 CALL_EARLY = 1.0        # a call lands at least this long before the close, so the box and the needle settle on the full count
+CHIP_AFTER = 0.3        # short-check item 40: chips >= 0.3 s apart from anything landing on the same words
 ENV_FPS = 15  # the countdown's spec.env: RMS per 1/15 s of the voice file, (dB + 45) / 25 * 9 clipped 0-9
 
 
@@ -153,10 +154,16 @@ def main():
                 found += 1
                 o["marks"] = [{"words": tag["words"], "at0": hit[0], "at1": hit[1], "kind": "note",
                                "source": "whisper word onsets " + os.path.basename(a.words)}]
-                chip["at"] = hit[0]
+                chip["at"] = round(hit[0] + CHIP_AFTER, 3)   # short-check items 7/40: a chip never lands in the note's frame
             elif tag.get("words") and tag["words"].lower() in l["text"].lower():
                 missed.append(tag["words"])
-                o["marks"] = [{"words": tag["words"], "kind": "note", "source": "character position (no word onsets found)"}]
+                # the template's own character-position timing, written into the spec so short-check measures the same time the
+                # template draws (template: t0 = start + 0.1 + dur * a / len, dur = until - at - 0.2)
+                pos = l["text"].lower().index(tag["words"].lower()); dur = max(0.5, l["until"] - l["at"] - 0.2); n = len(l["text"])
+                at0 = round(l["at"] + 0.1 + dur * pos / n, 3); at1 = round(l["at"] + 0.1 + dur * (pos + len(tag["words"])) / n, 3)
+                o["marks"] = [{"words": tag["words"], "at0": at0, "at1": at1, "kind": "note",
+                               "source": "character position (whisper did not hear these words; a transcript question for the report)"}]
+                chip["at"] = round(at0 + CHIP_AFTER, 3)
             o["chips"].append(chip)
             o["note"] = f"{tag['label']}: “{tag['words']}”" if tag.get("words") else tag["label"]
         if i in notes:
