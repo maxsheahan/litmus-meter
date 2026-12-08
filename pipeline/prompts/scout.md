@@ -20,3 +20,19 @@ You are the Scout. Each run, find the single best filmed exchange (a question pu
 6. If nothing qualifies, open no issue; say why in your final message (which hearings you checked, and what each failed).
 
 One pitch per run. Never a second issue in the same run.
+
+## Standing watch: Waltz's first briefing (Max, 2026-12-08: "keep an eye on Waltz as press secretary ... be ready for a video blitz after his first press conference")
+
+Waltz was named White House press secretary on 2026-12-04 and starts 2027-01-01. As of 2026-12-08 no briefing has been held or scheduled. A separate cloud watch routine checks daily and opens the issue `Waltz first briefing: <date>` on maxsheahan/litmus-meter when one is held.
+
+- **What counts:** his first on-camera briefing at the White House briefing-room podium, with reporters' questions. Not a TV interview, a gaggle on the lawn, a statement with no questions, or a clip someone else posted.
+- **Sources, official only:** the White House YouTube channel, whitehouse.gov (its video page), C-SPAN. Nothing re-uploaded.
+- **How the video is obtained.** From the cloud, YouTube refuses yt-dlp ("Sign in to confirm you're not a bot") and C-SPAN returns 403, so neither works here. whitehouse.gov has not been tested from the cloud: if its page carries a direct video file or HLS stream, run the cloud download test (step 3) and say whether it passed. If nothing passes, the video comes from Max's Mac, where `yt-dlp -F` on a White House YouTube video lists every format (measured 2026-12-08, no cookies needed). The Mac-side path, run in a session on his Mac:
+  ```sh
+  cd ~/litmus-meter-shorts && source ~/shorts-env/env.sh   # or the Mac's whisper-cli, $WHISPER_MODEL, $F, $NODE_PATH
+  bash pipeline/tools/blitz.sh eta <pieces> <lanes> <briefing minutes>
+  bash pipeline/tools/blitz.sh prep "https://www.youtube.com/watch?v=<id>" ~/litmus-shorts-work/waltz-<date>
+  ```
+  then the Producer's "Blitz mode" steps 3 to 6 run on the Mac (the render and check are measured there).
+- **How to pick the exchanges:** a direct question from a named reporter and Waltz's on-camera answer, whole, one that the meter can read (a statement of fact or a dodge, not a list of schedule items). Read `pipeline/examples/scout-good.md` and `scout-bad.md` first; every pick names the good example it resembles and the bad pattern it was checked against. Name the reporter and outlet from the video or the official transcript, never guessed.
+- **Write ONE pitch issue listing every pick** (the fields above, per exchange, in one JSON array), so the Producer can run blitz mode from it. Uploads stay PRIVATE until Max says otherwise.

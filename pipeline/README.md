@@ -5,7 +5,7 @@ Two Claude Code cloud routines run from this folder (Max, 2026-12-03/04; rulings
 - **Scout** (`prompts/scout.md`): finds one filmed exchange from today's or yesterday's news on an official player, writes one pitch as a GitHub issue with the label `pitch`.
 - **Producer** (`prompts/producer.md`): turns a pitch into a Short with the written Shorts workflow (kind A), gates it, and uploads it PRIVATE.
 
-Here, not in a separate repo, because `tools/local-meter.mjs` runs this repo's `server/router.ts` and the render uses `scripts/shorts/render19.mjs` and `template-meter19.html`: one checkout per routine.
+Here, not in a separate repo, because `tools/local-meter.mjs` runs this repo's `server/router.ts` and the render uses `scripts/shorts/render23.mjs` and `template-meter64.html` (the new dashboard, from 2026-12-08; `DASH=old` keeps `render19.mjs` and `template-meter19.html`): one checkout per routine.
 
 | Path | What |
 |---|---|
@@ -19,6 +19,11 @@ Here, not in a separate repo, because `tools/local-meter.mjs` runs this repo's `
 | `tools/rms.py`, `levels.py` | measured cut points |
 | `tools/gen_vo.py` | six narration lines, Anchorman voice, key from `ELEVENLABS_API_KEY` |
 | `tools/mix-throughout.sh` | music bed throughout, rating variant at the card |
+| `tools/dash_spec.py` | a Producer spec to the new dashboard's spec: one segment, one answerer, people with party and state, marks on whisper word offsets, speech envelope |
+| `tools/fix_marks.py` | moves each underline onto its words as short-check measured them (the countdown's gate_b method) |
+| `tools/dash_build.sh` | convert, stills check, fix marks, stills GATE, render23, full check; every step timed in STEPS.tsv |
+| `tools/short_check/` | the litmus-video plugin's check (0.1.12: check_short.py md5 176f2a1c, av.py e6c5860d, dom_timeline.mjs ec04e7dd), copied unchanged |
+| `tools/blitz.sh` | blitz mode: several exchanges from ONE long video, each shipped the moment it is ready (prompts/producer.md, "Blitz mode") |
 | `tools/upload_youtube.py` | YouTube Data API upload, hard-coded PRIVATE |
 | `reference/` | the public Huang spec (`spec-reference-v1.json`) and its narration lines |
 | `music/` | Straight bed (bd9a4700), Downplaying (ff94f64e), Overplaying (d91b119f) |
