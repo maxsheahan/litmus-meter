@@ -16,11 +16,18 @@ command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get instal
 command -v claude >/dev/null || { echo "claude CLI missing: the local meter scores through claude -p" >&2; exit 1; }
 
 [ -f package.json ] || npm init -y >/dev/null
-npm install --no-audit --no-fund --save-exact playwright@1.49.1 @fontsource/newsreader@5.3.0 @fontsource/instrument-sans@5.3.0 tsx@4.19.2 >/dev/null
+# archivo + jetbrains-mono: the new dashboard (template-meter63/64) sets its call box, numbers and labels in them; 5.2.6 is what
+# rendered the countdown (43KQipUa_Cc) on the Mac.
+npm install --no-audit --no-fund --save-exact playwright@1.49.1 @fontsource/newsreader@5.3.0 @fontsource/instrument-sans@5.3.0 \
+  @fontsource/archivo@5.2.6 @fontsource/jetbrains-mono@5.2.6 tsx@4.19.2 >/dev/null
 npx playwright install --with-deps chromium >/dev/null
 
 python3 -m pip install --quiet --user --break-system-packages "yt-dlp==2026.10.21" 2>/dev/null \
   || python3 -m pip install --quiet --user "yt-dlp==2026.10.21"
+# short_check/ (the litmus-video plugin's check) needs numpy, scipy and Pillow; faster-whisper is optional (its onset
+# cross-check falls back to the RMS onset when it cannot load).
+python3 -m pip install --quiet --user --break-system-packages numpy==2.2.6 scipy==1.15.3 pillow==11.2.1 2>/dev/null \
+  || python3 -m pip install --quiet --user numpy==2.2.6 scipy==1.15.3 pillow==11.2.1
 
 if [ ! -x whisper.cpp/build/bin/whisper-cli ]; then
   git clone --quiet --depth 1 https://github.com/ggml-org/whisper.cpp
@@ -43,6 +50,9 @@ export F="$E/node_modules/@fontsource"
 export WHISPER="$E/whisper.cpp/build/bin/whisper-cli"
 export WHISPER_MODEL="$E/models/ggml-small.en.bin"
 export TSX="$E/node_modules/.bin/tsx"
-export PATH="\$HOME/.local/bin:\$PATH"
+export PATH="$E/whisper.cpp/build/bin:\$HOME/.local/bin:\$PATH"
+export SHORT_CHECK_CACHE="$E/short-check-whisper.sqlite"
+export SHORT_CHECK_WHISPER_MODEL="$E/models/ggml-small.en.bin"
+export SHORT_CHECK_NODE_PATH="$E/node_modules"
 EOF
 echo "setup done; run: source $E/env.sh"

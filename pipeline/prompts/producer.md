@@ -12,6 +12,18 @@ You are the Producer. You turn one pitch (a filmed exchange: a question and the 
 - Tagline: "LITMUS scores the language, whatever the side." "Played it down" is allowed. Never write "accurate", "calibrated" or "unproven".
 - No paid model call: scoring is the meter's own code through `claude -p` (local-meter.mjs). Never the Anthropic API, never Deepgram. ElevenLabs is the only paid call, under its key's monthly cap.
 
+## The new dashboard (Max, 2026-12-08: "Tell always on agent to adapt new dashboard")
+
+Every Short renders on the dashboard the countdown published (YouTube 43KQipUa_Cc): `scripts/shorts/template-meter64.html` (template 63 plus a one-column report card, no empty Answers row, and the needle settling before the close; `scripts/shorts/make64.py` says each edit) through `scripts/shorts/render23.mjs`. The rulings that came with it:
+- The needle of a called answer rests inside its call's colored arc, never in the gray straight band (Max 2026-12-07 15:21, "Fix all three"): template 63/64 does this; short-check item 9 measures it.
+- Elected speakers carry party and state on screen, with a source line (Max 2026-12-07 ~15:10, "Label all three"): `people.json` (below) refuses an elected speaker with no `party_state` or no `source`.
+- Every caption sits under its own speaker's name line, an interjection included (template 50 (13); short-check item 45).
+- No one-circle display (Max 2026-12-06: "circle's super weak for both. Let's ditch it."): the meters stay; do not add a merged shape.
+- The call box under the gauge carries the running "N of M played it down/up" and the call; ONE chip row per answer (the countdown's one-call model; `dash_spec.py --chips key`). That chip choice is the build's, not a ruling; `--chips line` restores a badge and chips on every line.
+- The check is big-picture and short (Max 2026-12-07 ~19:58: "There's got to be like a way you can make it go for like 2 minutes"): `pipeline/tools/short_check/` is the litmus-video plugin's check (0.1.12, copied unchanged). Measured on the Mac on the Banks/Huang proof: stills pass 10 s, full check on the render 13 s. Its first cloud run is untested; if it cannot run, say which part failed and why in REPORT.md, never skip it silently.
+
+The old look stays selectable: `DASH=old` uses `template-meter19.html` + `render19.mjs` + `precheck.mjs` exactly as before (steps 5 to 7 marked "old").
+
 ## Mode
 
 The run's input names a MODE:
@@ -22,7 +34,8 @@ The run's input names a MODE:
 
 ```sh
 bash pipeline/setup.sh && source ~/shorts-env/env.sh
-R=$PWD; T=$R/scripts/shorts/template-meter19.html; X=$R/pipeline/tools; MUSIC=$R/pipeline/music
+R=$PWD; X=$R/pipeline/tools; MUSIC=$R/pipeline/music
+if [ "${DASH:-new}" = old ]; then T=$R/scripts/shorts/template-meter19.html; else T=$R/scripts/shorts/template-meter64.html; fi
 mkdir -p ~/run && cd ~/run
 ```
 
@@ -37,8 +50,11 @@ mkdir -p ~/run && cd ~/run
    Combine: `python3 $X/combine3.py video-plan.json dial-{1,2,3}.json readings-{1,2,3}.json .` (strict rule). Verdict: `python3 $X/verdict3.py video-plan.json video-scored.json .`. Stop the meter (`kill $(cat meter.pid)`).
    Spot-read every reason against the transcript. List every line counted as made smaller that only attacks the other side ("Biden did X"): this is a known flaw; report it, do not change the prompt.
 5. **Spec.** base-spec (captions and timings, template-meter19.html), then `python3 $X/build_spec.py base-spec.json video-dial.json video-readings.json verdict.json spec-v1.json --asked "<question as shown>" --key <group>- --hold-still <s>`. Copy every non-content field from `pipeline/reference/spec-reference-v1.json` (endcard included: "Read the full story" / "litmustimes.com"). GATE: `python3 $X/spec_diff.py $R/pipeline/reference/spec-reference-v1.json spec-v1.json` exits 0. Every deviation listed with its reason, or no render.
-6. **Precheck.** GATE: `node $X/precheck.mjs spec-v1.json $T $F` and `node $X/precheck-worst.mjs spec-v1.json $T $F` show no PANEL-TIME finding and no OUTSIDE SAFE BOX finding at or after the card's full hold ("CARD TOO DENSE" is accepted; OUTSIDE SAFE BOX only while the card is still building in is accepted). Quick run 1 shipped a report card whose "What he leaned on" row sat 25 to 59 px under the safe box for the whole hold because three move chips made the card taller: that is a FAIL. Fix it inside the content (fewer or shorter chips, a shorter made-smaller line) and rerun the gate; never edit the template in a run.
-7. **Render.** `node $R/scripts/shorts/render19.mjs spec-v1.json v1-voice.mp4 $F` (log to a file; about 10 min here). Opening card: `node $X/open_card.mjs card.json $F open.png` (GATE: exit 0, all text inside the safe box). The card is the speaker's most damning line in their own words, ONE word highlighted, a turn line under it. Prepend 2.5 s of card:
+5b. **New dashboard (default).** Write `people.json` (one entry per speaker on screen: `name` as shown, `role`, `elected`, `party_state` for an elected speaker, `source` = the official page you checked; dash_spec.py's docstring has the shape). Optional `notes.json` {line index: one plain-words note}; without it each tagged line's note is "<move>: “<words>”". Then:
+   `bash $X/dash_build.sh spec-v1.json people.json clip-words.json "<venue, e.g. Senate Banking>" "<Mon. D>" dash --page2-at <s after close when narration line 5 starts>`
+   (`clip-words.json` = `$WHISPER -m $WHISPER_MODEL -f clip.wav -ml 1 -sow -oj -of clip-words`, the clip's word offsets). It converts (one segment, one answerer), runs short-check's stills pass, moves every underline onto its measured words (`fix_marks.py`), runs the stills pass again as the GATE, renders with render23 and runs the full check, each step timed in `dash/STEPS.tsv`. GATE: the second stills pass has no FAIL except item 11; fix anything else inside the content and rerun, never edit the template in a run. Item 11 ("live HEAT equals card heat") reads FAIL on every one-exchange Short on this dashboard because the live readout shows the current line's heat and the card shows the whole-answer verdict; report it, do not stop on it, until Max rules. The render is `dash/dash-voice.mp4`; carry it into step 7's card prepend in place of v1-voice.mp4, and skip steps 6 and 7's render line.
+6. **Precheck (old).** GATE: `node $X/precheck.mjs spec-v1.json $T $F` and `node $X/precheck-worst.mjs spec-v1.json $T $F` show no PANEL-TIME finding and no OUTSIDE SAFE BOX finding at or after the card's full hold ("CARD TOO DENSE" is accepted; OUTSIDE SAFE BOX only while the card is still building in is accepted). Quick run 1 shipped a report card whose "What he leaned on" row sat 25 to 59 px under the safe box for the whole hold because three move chips made the card taller: that is a FAIL. Fix it inside the content (fewer or shorter chips, a shorter made-smaller line) and rerun the gate; never edit the template in a run.
+7. **Render (old: render19; new: done in 5b).** `node $R/scripts/shorts/render19.mjs spec-v1.json v1-voice.mp4 $F` (log to a file; about 10 min here). Opening card: `node $X/open_card.mjs card.json $F open.png` (GATE: exit 0, all text inside the safe box). The card is the speaker's most damning line in their own words, ONE word highlighted, a turn line under it. Prepend 2.5 s of card:
    ```sh
    ffmpeg -v error -y -loop 1 -framerate 30 -t 2.5 -i open.png -f lavfi -t 2.5 -i anullsrc=r=48000:cl=stereo -i v1-voice.mp4 \
      -filter_complex "[0:v]format=yuv420p,setsar=1[c];[2:v]setsar=1[m];[c][1:a][m][2:a]concat=n=2:v=1:a=1[v][a]" \

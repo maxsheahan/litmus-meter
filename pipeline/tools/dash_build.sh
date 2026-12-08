@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# One exchange on the NEW dashboard (template-meter64), from a Producer spec to a checked voice render.
+# usage: dash_build.sh <spec-vN.json> <people.json> <words.json> "<venue>" "<date>" <outdir> [--notes notes.json] [--page2-at s]
+# Needs (setup.sh + env.sh): node + Playwright on NODE_PATH, $F fonts, whisper-cli on PATH, $WHISPER_MODEL, ffmpeg.
+# Steps, each timed into <outdir>/STEPS.tsv: convert, stills check, fix marks, stills check (GATE), render, full check.
+# The spec's voice.file must sit beside the spec (spec dir). Nothing here is scored or uploaded.
+set -euo pipefail
+X="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; R="$(cd "$X/../.." && pwd)"
+SPEC="$1"; PEOPLE="$2"; WORDS="$3"; VENUE="$4"; DATE="$5"; OUT="$6"; shift 6
+SD="$(cd "$(dirname "$SPEC")" && pwd)"
+mkdir -p "$OUT"; LOG="$OUT/STEPS.tsv"; : > "$LOG"
+CHECK=(python3 "$X/short_check/check_short.py" "$SD" --template "$R/scripts/shorts/template-meter64.html" --fonts "${F:?source env.sh}" --whisper-model "${WHISPER_MODEL:?}" --node-path "${NODE_PATH:?}")
+step() { local name="$1"; shift; local t0; t0=$(python3 -c 'import time;print(time.time())'); set +e; "$@"; local rc=$?; set -e
+  local t1; t1=$(python3 -c 'import time;print(time.time())')
+  printf '%s\t%s\t%.1f\n' "$name" "$rc" "$(python3 -c "print($t1-$t0)")" | tee -a "$LOG"; return $rc; }
+VOICE="$SD/$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['voice']['file'])" "$SPEC")"
+B="$SD/$(basename "$SPEC" .json)-dash"
+step convert python3 "$X/dash_spec.py" "$SPEC" "$PEOPLE" "$B-0.json" --words "$WORDS" --venue "$VENUE" --date "$DATE" "$@"
+step stills-1 "${CHECK[@]}" --stills --spec "$B-0.json" --source-audio "$VOICE" --out "$OUT/stills-1" > "$OUT/stills-1.log" 2>&1 || true
+step fix-marks python3 "$X/fix_marks.py" "$B-0.json" "$(ls "$OUT"/stills-1/*.json | head -1)" "$B-1.json"
+# GATE: the second stills pass. Item 11 (live heat vs card heat) is reported, not a stop, until Max rules (producer.md).
+step stills-2 "${CHECK[@]}" --stills --spec "$B-1.json" --source-audio "$VOICE" --out "$OUT/stills-2" > "$OUT/stills-2.log" 2>&1 || true
+FAILS=$(python3 -c "import json,glob;d=json.load(open(glob.glob('$OUT/stills-2/*.json')[0]));print(' '.join(str(r['item']) for r in d['rows'] if r['status']=='FAIL' and r['item']!=11))")
+if [ -n "$FAILS" ]; then echo "STILLS GATE FAIL on items: $FAILS (see $OUT/stills-2); fix inside the content, never the template" >&2; exit 1; fi
+step render env NODE_PATH="$NODE_PATH" node "$R/scripts/shorts/render23.mjs" "$B-1.json" "$OUT/dash-voice.mp4" "$F" > "$OUT/render.log" 2>&1
+step full-check "${CHECK[@]}" --spec "$B-1.json" --video "$OUT/dash-voice.mp4" --out "$OUT/full-check" > "$OUT/full-check.log" 2>&1 || true
+tail -1 "$OUT/full-check.log"
+echo "spec: $B-1.json  render: $OUT/dash-voice.mp4  steps: $LOG"
