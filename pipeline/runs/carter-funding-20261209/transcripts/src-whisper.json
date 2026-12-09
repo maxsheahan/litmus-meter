@@ -1,0 +1,582 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | AMX_INT8 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": false,
+		"vocab": 51864,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/root/shorts-env/models/ggml-small.en.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:02,360"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 2360
+			},
+			"text": " We appreciate having you with us today."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,360",
+				"to": "00:00:03,360"
+			},
+			"offsets": {
+				"from": 2360,
+				"to": 3360
+			},
+			"text": " Thank you very much."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,360",
+				"to": "00:00:04,920"
+			},
+			"offsets": {
+				"from": 3360,
+				"to": 4920
+			},
+			"text": " Happy to be with you."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,920",
+				"to": "00:00:08,960"
+			},
+			"offsets": {
+				"from": 4920,
+				"to": 8960
+			},
+			"text": " Let's start with the funding deadline, and House Republicans, as you know, have released"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:08,960",
+				"to": "00:00:12,760"
+			},
+			"offsets": {
+				"from": 8960,
+				"to": 12760
+			},
+			"text": " a short-term proposal that funds the government through March 19th."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:12,760",
+				"to": "00:00:17,480"
+			},
+			"offsets": {
+				"from": 12760,
+				"to": 17480
+			},
+			"text": " But some of your Democratic colleagues say they would not support that funding bill unless"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:17,480",
+				"to": "00:00:20,760"
+			},
+			"offsets": {
+				"from": 17480,
+				"to": 20760
+			},
+			"text": " it includes restrictions on the war in Iran."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:20,760",
+				"to": "00:00:22,600"
+			},
+			"offsets": {
+				"from": 20760,
+				"to": 22600
+			},
+			"text": " So where do you stand, sir?"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:22,600",
+				"to": "00:00:28,720"
+			},
+			"offsets": {
+				"from": 22600,
+				"to": 28720
+			},
+			"text": " Well, I think, first of all, we should avoid always having to address these last-minute"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:28,720",
+				"to": "00:00:30,600"
+			},
+			"offsets": {
+				"from": 28720,
+				"to": 30600
+			},
+			"text": " budget crises."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:30,600",
+				"to": "00:00:34,800"
+			},
+			"offsets": {
+				"from": 30600,
+				"to": 34800
+			},
+			"text": " We know and we knew what the deadline was a long time ago."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:34,800",
+				"to": "00:00:40,880"
+			},
+			"offsets": {
+				"from": 34800,
+				"to": 40880
+			},
+			"text": " The American people deserve that we are much more diligent and responsible in how we address"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:40,880",
+				"to": "00:00:42,280"
+			},
+			"offsets": {
+				"from": 40880,
+				"to": 42280
+			},
+			"text": " our budgeting."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:42,280",
+				"to": "00:00:44,240"
+			},
+			"offsets": {
+				"from": 42280,
+				"to": 44240
+			},
+			"text": " Having said that, we are what we are."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:44,240",
+				"to": "00:00:45,240"
+			},
+			"offsets": {
+				"from": 44240,
+				"to": 45240
+			},
+			"text": " And I agree."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:45,240",
+				"to": "00:00:51,360"
+			},
+			"offsets": {
+				"from": 45240,
+				"to": 51360
+			},
+			"text": " We should have relief for SNAP recipients who, like in my home state, the state will"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:51,360",
+				"to": "00:00:57,040"
+			},
+			"offsets": {
+				"from": 51360,
+				"to": 57040
+			},
+			"text": " have to come up with $160 million to continue their cost-sharing to provide SNAP benefits"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:57,040",
+				"to": "00:01:02,680"
+			},
+			"offsets": {
+				"from": 57040,
+				"to": 62680
+			},
+			"text": " for hundreds of thousands of people who will go without food, absent SNAP benefits."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:02,680",
+				"to": "00:01:05,120"
+			},
+			"offsets": {
+				"from": 62680,
+				"to": 65120
+			},
+			"text": " We've seen the atrocities of this war."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:05,120",
+				"to": "00:01:06,400"
+			},
+			"offsets": {
+				"from": 65120,
+				"to": 66400
+			},
+			"text": " It has to end."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:06,400",
+				"to": "00:01:10,840"
+			},
+			"offsets": {
+				"from": 66400,
+				"to": 70840
+			},
+			"text": " It's a war that we never planned for, was never duly sanctioned by the Congress per"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:10,840",
+				"to": "00:01:12,320"
+			},
+			"offsets": {
+				"from": 70840,
+				"to": 72320
+			},
+			"text": " the Constitution."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:12,320",
+				"to": "00:01:17,680"
+			},
+			"offsets": {
+				"from": 72320,
+				"to": 77680
+			},
+			"text": " We've seen how it's affected the lives of soldiers, how it's affected our prices at"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:17,680",
+				"to": "00:01:19,320"
+			},
+			"offsets": {
+				"from": 77680,
+				"to": 79320
+			},
+			"text": " the gas tanks."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:19,320",
+				"to": "00:01:23,240"
+			},
+			"offsets": {
+				"from": 79320,
+				"to": 83240
+			},
+			"text": " I think there are measures that should be in place, and those are certainly, too, that"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:23,240",
+				"to": "00:01:29,040"
+			},
+			"offsets": {
+				"from": 83240,
+				"to": 89040
+			},
+			"text": " are critical to gain the kind of support to advance this spending measure."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:29,040",
+				"to": "00:01:34,520"
+			},
+			"offsets": {
+				"from": 89040,
+				"to": 94520
+			},
+			"text": " Having said that, we must do everything in our power to avoid a government shutdown."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:34,520",
+				"to": "00:01:38,120"
+			},
+			"offsets": {
+				"from": 94520,
+				"to": 98120
+			},
+			"text": " The American people have figured out it doesn't work for them."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:38,120",
+				"to": "00:01:40,880"
+			},
+			"offsets": {
+				"from": 98120,
+				"to": 100880
+			},
+			"text": " Every party that's tried it, it hasn't worked for them."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:40,880",
+				"to": "00:01:45,600"
+			},
+			"offsets": {
+				"from": 100880,
+				"to": 105600
+			},
+			"text": " Each time the Republicans have attempted to have a government shutdown, it's backfired."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:45,600",
+				"to": "00:01:48,600"
+			},
+			"offsets": {
+				"from": 105600,
+				"to": 108600
+			},
+			"text": " It is not a responsible way to govern."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:48,600",
+				"to": "00:01:53,800"
+			},
+			"offsets": {
+				"from": 108600,
+				"to": 113800
+			},
+			"text": " Here is what two of your House colleagues have said, and let me show this to our audience."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:53,800",
+				"to": "00:01:58,880"
+			},
+			"offsets": {
+				"from": 113800,
+				"to": 118880
+			},
+			"text": " We will oppose any funding package that does not explicitly prohibit funds from being used"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:58,880",
+				"to": "00:02:01,480"
+			},
+			"offsets": {
+				"from": 118880,
+				"to": 121480
+			},
+			"text": " for offensive operations in Iran."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:01,480",
+				"to": "00:02:07,280"
+			},
+			"offsets": {
+				"from": 121480,
+				"to": 127280
+			},
+			"text": " Now I heard your sense of not wanting a shutdown, also wanting to continue necessary programs"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:07,280",
+				"to": "00:02:09,800"
+			},
+			"offsets": {
+				"from": 127280,
+				"to": 129800
+			},
+			"text": " that make people's lives better."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:09,800",
+				"to": "00:02:13,320"
+			},
+			"offsets": {
+				"from": 129800,
+				"to": 133320
+			},
+			"text": " Are you in a place where you have a hard position on this?"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:13,320",
+				"to": "00:02:19,920"
+			},
+			"offsets": {
+				"from": 133320,
+				"to": 139920
+			},
+			"text": " I'm not hearing an absolute on whether you would include a yes vote if there was ongoing"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:19,920",
+				"to": "00:02:21,520"
+			},
+			"offsets": {
+				"from": 139920,
+				"to": 141520
+			},
+			"text": " funding for the Iran war."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:21,520",
+				"to": "00:02:25,320"
+			},
+			"offsets": {
+				"from": 141520,
+				"to": 145320
+			},
+			"text": " Well, and that's because everything is still a moving part."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:25,320",
+				"to": "00:02:26,320"
+			},
+			"offsets": {
+				"from": 145320,
+				"to": 146320
+			},
+			"text": " The parts are moving."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:26,320",
+				"to": "00:02:28,160"
+			},
+			"offsets": {
+				"from": 146320,
+				"to": 148160
+			},
+			"text": " We haven't seen a final product."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:28,160",
+				"to": "00:02:32,520"
+			},
+			"offsets": {
+				"from": 148160,
+				"to": 152520
+			},
+			"text": " We know that even as we speak, although the text has been released, there are lots of"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:32,520",
+				"to": "00:02:33,720"
+			},
+			"offsets": {
+				"from": 152520,
+				"to": 153720
+			},
+			"text": " changes."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:33,720",
+				"to": "00:02:39,640"
+			},
+			"offsets": {
+				"from": 153720,
+				"to": 159640
+			},
+			"text": " So it's prudent to wait until we have something in front of us to be able to make that decision,"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:39,640",
+				"to": "00:02:44,120"
+			},
+			"offsets": {
+				"from": 159640,
+				"to": 164120
+			},
+			"text": " giving you top line, hard items that are very important to me, but also understand that"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:44,120",
+				"to": "00:02:49,080"
+			},
+			"offsets": {
+				"from": 164120,
+				"to": 169080
+			},
+			"text": " because this is a moving mosaic, wisdom dictates that we wait until we have something that"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:49,080",
+				"to": "00:02:53,920"
+			},
+			"offsets": {
+				"from": 169080,
+				"to": 173920
+			},
+			"text": " is in front of us ready to vote and then we can make a proper analysis."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:53,920",
+				"to": "00:02:59,240"
+			},
+			"offsets": {
+				"from": 173920,
+				"to": 179240
+			},
+			"text": " Let me ask about some of the big picture issues that Democrats are confronting and how the"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:59,240",
+				"to": "00:03:00,070"
+			},
+			"offsets": {
+				"from": 179240,
+				"to": 180070
+			},
+			"text": " party needs to put"
+		}
+	]
+}

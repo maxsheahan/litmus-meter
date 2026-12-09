@@ -1,0 +1,208 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | AMX_INT8 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": false,
+		"vocab": 51864,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/root/shorts-env/models/ggml-small.en.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:04,860"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 4860
+			},
+			"text": " it is not a responsible way to govern here is what two of your house"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,860",
+				"to": "00:00:09,480"
+			},
+			"offsets": {
+				"from": 4860,
+				"to": 9480
+			},
+			"text": " colleagues have said and let me show this to our audience we will oppose any"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:09,480",
+				"to": "00:00:14,080"
+			},
+			"offsets": {
+				"from": 9480,
+				"to": 14080
+			},
+			"text": " funding package that does not explicitly prohibit funds from being used for"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:14,080",
+				"to": "00:00:18,960"
+			},
+			"offsets": {
+				"from": 14080,
+				"to": 18960
+			},
+			"text": " offensive operations in Iran now I heard your sense of not wanting a shutdown"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:18,960",
+				"to": "00:00:24,120"
+			},
+			"offsets": {
+				"from": 18960,
+				"to": 24120
+			},
+			"text": " also wanting to continue necessary programs that make people's lives better"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:24,120",
+				"to": "00:00:28,960"
+			},
+			"offsets": {
+				"from": 24120,
+				"to": 28960
+			},
+			"text": " are you in a place where you have a hard position on this because I'm not hearing"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:28,960",
+				"to": "00:00:35,220"
+			},
+			"offsets": {
+				"from": 28960,
+				"to": 35220
+			},
+			"text": " an absolute on whether you would include a yes vote if there was ongoing funding"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:35,220",
+				"to": "00:00:40,300"
+			},
+			"offsets": {
+				"from": 35220,
+				"to": 40300
+			},
+			"text": " for the Iran war well and that's because everything is still a moving part the"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:40,300",
+				"to": "00:00:44,440"
+			},
+			"offsets": {
+				"from": 40300,
+				"to": 44440
+			},
+			"text": " parts are moving we haven't seen a final product we know that even as we speak"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:44,440",
+				"to": "00:00:49,560"
+			},
+			"offsets": {
+				"from": 44440,
+				"to": 49560
+			},
+			"text": " although the text has been released there are lots of changes so it's prudent"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:49,560",
+				"to": "00:00:53,240"
+			},
+			"offsets": {
+				"from": 49560,
+				"to": 53240
+			},
+			"text": " to wait until we have something in front of us to be able to make that"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:53,240",
+				"to": "00:00:57,720"
+			},
+			"offsets": {
+				"from": 53240,
+				"to": 57720
+			},
+			"text": " decision I've given you top line hard items that are very important to me but"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:57,720",
+				"to": "00:01:02,520"
+			},
+			"offsets": {
+				"from": 57720,
+				"to": 62520
+			},
+			"text": " also understand that because this is a moving mosaic wisdom dictates that we"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:02,520",
+				"to": "00:01:06,340"
+			},
+			"offsets": {
+				"from": 62520,
+				"to": 66340
+			},
+			"text": " wait until we have something that is in front of us ready to vote and then we"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:06,340",
+				"to": "00:01:11,400"
+			},
+			"offsets": {
+				"from": 66340,
+				"to": 71400
+			},
+			"text": " can make a proper analysis let me ask about some of the big-picture issues"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:11,400",
+				"to": "00:01:12,040"
+			},
+			"offsets": {
+				"from": 71400,
+				"to": 72040
+			},
+			"text": " that Democrats"
+		}
+	]
+}

@@ -1,0 +1,90 @@
+{
+ "scored_at": "2026-12-09T16:25:06.304Z",
+ "cost_usd": 0,
+ "lines": {
+  "carter-3": {
+   "status": "scored",
+   "score": 1.1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"haven't seen a final product\" is a plain status remark on the bill. Not committing to a position is not, by itself, downplaying.",
+   "reason": "A plain process statement that the bill is not final, with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "We haven't seen a final product."
+  },
+  "carter-5": {
+   "status": "scored",
+   "score": 1.3,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "States an intent to wait for the final bill. Holding off on a firm position is not by itself downplaying.",
+   "reason": "Calls waiting for the final text \"prudent\" in measured words, with no charged language.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "So it's prudent to wait until we have something in front of us to be able to make that decision."
+  },
+  "carter-2": {
+   "status": "noclaim",
+   "score": 1.1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"The parts are moving\" plainly repeats that talks are ongoing. A question about his position is not a charge, so not giving a full answer is not downplaying.",
+   "reason": "A short, plain restatement that things are still in motion, with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "The parts are moving."
+  },
+  "carter-1": {
+   "status": "scored",
+   "score": 1.3,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "Asked whether he has a hard position, he says directly why he does not yet have one: \"everything is still a moving part.\"",
+   "reason": "Plain explanation that the situation is unsettled, using the common idiom \"still a moving part\" with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "Well, and that's because everything is still a moving part."
+  },
+  "carter-4": {
+   "status": "scored",
+   "score": 1.3,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "States plainly that the bill text has lots of changes. Not fully answering whether he has a hard position is not downplaying by itself.",
+   "reason": "A plain process update that the released text is still changing, with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "We know that even as we speak, although the text has been released, there are lots of changes."
+  },
+  "carter-6": {
+   "status": "scored",
+   "score": 1.4,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "States his own priorities, \"hard items that are very important to me\", which is a statement of values and not a shrinking of any failure.",
+   "reason": "Plain statement of the speaker's priorities, with only mild emphasis in \"very important to me\".",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "ethos",
+   "text": "I've given you top line hard items that are very important to me,"
+  },
+  "carter-7": {
+   "status": "scored",
+   "score": 1.7,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "He gives a stated plan to wait for a final bill. That is a position, not a shrinking of any failure, and not fully answering is not downplaying on its own.",
+   "reason": "A measured case for waiting to see the bill, with a mild self-flattering touch in \"wisdom dictates\" and \"moving mosaic\".",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "but also understand that because this is a moving mosaic, wisdom dictates that we wait until we have something that is in front of us ready to vote, and then we can make a proper analysis."
+  }
+ }
+}
