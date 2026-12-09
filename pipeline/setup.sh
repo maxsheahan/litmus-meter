@@ -16,7 +16,10 @@ command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get instal
 command -v claude >/dev/null || { echo "claude CLI missing: the local meter scores through claude -p" >&2; exit 1; }
 
 [ -f package.json ] || npm init -y >/dev/null
-npm install --no-audit --no-fund --save-exact playwright@1.49.1 @fontsource/newsreader@5.3.0 @fontsource/instrument-sans@5.3.0 tsx@4.19.2 >/dev/null
+npm install --no-audit --no-fund --save-exact playwright@1.49.1 @fontsource/newsreader@5.3.0 @fontsource/instrument-sans@5.3.0 @fontsource-variable/archivo@5.3.0 @fontsource/jetbrains-mono@5.3.0 tsx@4.19.2 >/dev/null
+# template-meter56+ draws the dashboard and card in Archivo (variable width) and JetBrains Mono; without them every stills and
+# layout check measures fallback fonts (2026-12-09: three runs passed and failed layout items on the wrong fonts).
+[ -e node_modules/@fontsource/archivo ] || ln -s ../@fontsource-variable/archivo node_modules/@fontsource/archivo
 npx playwright install --with-deps chromium >/dev/null
 
 python3 -m pip install --quiet --user --break-system-packages "yt-dlp==2026.10.21" 2>/dev/null \
