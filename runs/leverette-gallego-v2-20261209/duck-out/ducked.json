@@ -1,0 +1,134 @@
+[
+ {
+  "id": "gallego-1",
+  "said": "aside",
+  "asked": true,
+  "voided": null,
+  "answered_at": null,
+  "answer_problem": null,
+  "how": null,
+  "label": null,
+  "carried_from": null
+ },
+ {
+  "id": "gallego-2",
+  "said": "ducks",
+  "asked": true,
+  "voided": null,
+  "answered_at": "gallego-3",
+  "answer_problem": null,
+  "how": "answers a different question",
+  "label": null,
+  "carried_from": null
+ },
+ {
+  "id": "gallego-3",
+  "said": "answers",
+  "asked": true,
+  "voided": null,
+  "answered_at": null,
+  "answer_problem": null,
+  "how": null,
+  "label": null,
+  "carried_from": null
+ },
+ {
+  "id": "gallego-4",
+  "said": "ducks",
+  "asked": true,
+  "voided": null,
+  "answered_at": "gallego-3",
+  "answer_problem": null,
+  "how": "says does not know",
+  "label": null,
+  "carried_from": null
+ },
+ {
+  "id": "gallego-5",
+  "said": "ducks",
+  "asked": true,
+  "voided": null,
+  "answered_at": null,
+  "answer_problem": null,
+  "how": "says undecided",
+  "label": "Ducked",
+  "carried_from": null
+ },
+ {
+  "id": "gallego-6",
+  "said": "ducks",
+  "asked": true,
+  "voided": null,
+  "answered_at": null,
+  "answer_problem": null,
+  "how": "says undecided",
+  "label": "Ducked",
+  "carried_from": null
+ },
+ {
+  "id": "gallego-7",
+  "said": "ducks",
+  "asked": true,
+  "voided": null,
+  "answered_at": null,
+  "answer_problem": null,
+  "how": "says does not know",
+  "label": "Ducked",
+  "carried_from": null
+ },
+ {
+  "id": "gallego-8",
+  "said": "ducks",
+  "asked": true,
+  "voided": null,
+  "answered_at": null,
+  "answer_problem": null,
+  "how": "says undecided",
+  "label": "Ducked",
+  "carried_from": null
+ },
+ {
+  "id": "gallego-9",
+  "said": "ducks",
+  "asked": true,
+  "voided": null,
+  "answered_at": null,
+  "answer_problem": null,
+  "how": "says undecided",
+  "label": "Ducked",
+  "carried_from": null
+ },
+ {
+  "id": "gallego-10",
+  "said": "ducks",
+  "asked": true,
+  "voided": null,
+  "answered_at": null,
+  "answer_problem": null,
+  "how": "answers a different question",
+  "label": "Ducked",
+  "carried_from": null
+ },
+ {
+  "id": "gallego-11",
+  "said": "ducks",
+  "asked": true,
+  "voided": null,
+  "answered_at": "gallego-12",
+  "answer_problem": null,
+  "how": "changes the subject",
+  "label": "Ducked",
+  "carried_from": "gallego-10"
+ },
+ {
+  "id": "gallego-12",
+  "said": "answers",
+  "asked": true,
+  "voided": null,
+  "answered_at": null,
+  "answer_problem": null,
+  "how": null,
+  "label": null,
+  "carried_from": null
+ }
+]
