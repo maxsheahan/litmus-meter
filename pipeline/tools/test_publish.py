@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+"""Tests for the unlisted-then-public-at-6-PM rule (Max, 2026-12-09). Run: python3 pipeline/tools/test_publish.py"""
+import os, sys, unittest
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from publish_due import due_ids, pacific_date, public_status  # noqa: E402
+from upload_youtube import upload_privacy  # noqa: E402
+
+
+def video(vid, privacy, published, tags=("litmus-auto",)):
+    return {"id": vid, "snippet": {"tags": list(tags), "publishedAt": published}, "status": {"privacyStatus": privacy}}
+
+
+class UploadPrivacy(unittest.TestCase):
+    def test_default_is_private(self):
+        self.assertEqual(upload_privacy({}), "private")
+
+    def test_unlisted_allowed(self):
+        self.assertEqual(upload_privacy({"LITMUS_UPLOAD_PRIVACY": " Unlisted "}), "unlisted")
+
+    def test_public_refused(self):
+        with self.assertRaises(SystemExit):
+            upload_privacy({"LITMUS_UPLOAD_PRIVACY": "public"})
+
+
+class DueIds(unittest.TestCase):
+    def test_pacific_date_crosses_midnight_utc(self):
+        # 2026-12-10 03:00 UTC is 2026-12-09 19:00 Pacific.
+        self.assertEqual(pacific_date("2026-12-10T03:00:00Z"), "2026-12-09")
+
+    def test_only_unlisted_auto_tagged_from_today(self):
+        vids = [
+            video("today_unlisted", "unlisted", "2026-12-09T10:20:00Z"),
+            video("today_private", "private", "2026-12-09T18:00:00Z"),       # waiting on Max's review
+            video("yesterday_unlisted", "unlisted", "2026-12-08T20:00:00Z"),
+            video("already_public", "public", "2026-12-09T11:00:00Z"),
+            video("not_ours", "unlisted", "2026-12-09T11:00:00Z", tags=("other",)),
+        ]
+        self.assertEqual(due_ids(vids, "2026-12-09"), ["today_unlisted"])
+
+    def test_public_status_keeps_other_fields(self):
+        body = public_status({"privacyStatus": "unlisted", "embeddable": True, "containsSyntheticMedia": True,
+                              "uploadStatus": "processed"})
+        self.assertEqual(body, {"privacyStatus": "public", "embeddable": True, "containsSyntheticMedia": True,
+                                "selfDeclaredMadeForKids": False})
+
+
+if __name__ == "__main__":
+    unittest.main()

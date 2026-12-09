@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
-"""Upload one Short to the LITMUS channel through the YouTube Data API v3, always PRIVATE.
+"""Upload one Short to the LITMUS channel through the YouTube Data API v3, PRIVATE or UNLISTED, never public.
 
 Max, 2026-12-04: the first few weeks go up "as drafts or private so i can approve and tune". The API has no Studio
-draft, so this script hard-codes privacyStatus=private and refuses any other value. Going public is Max's call.
+draft, so the default is privacyStatus=private.
+Max, 2026-12-09 (answer "B. Switch short to public at 6pm pacific"): the scheduled daily Shorts upload UNLISTED so the
+morning paper's story page can play them, and publish_due.py makes them public at 6 PM Pacific the same day. A run
+asks for that with LITMUS_UPLOAD_PRIVACY=unlisted. Any other value, "public" included, is refused: this script never
+makes a video public.
 
 Usage: upload_youtube.py <video.mp4> <package.json> [thumbnail.jpg|png]
+Env LITMUS_UPLOAD_PRIVACY: "private" (default) or "unlisted".
   package.json = {"title": "...", "description": "...", "tags": ["..."], "category_id": "25"}
 Env (never printed): YT_CLIENT_ID, YT_REFRESH_TOKEN, and YT_CLIENT_SECRET only when running outside the cloud.
 In the "LITMUS Shorts" cloud environment the client secret is a network secret: the proxy adds HTTP Basic client
@@ -14,13 +19,22 @@ Prints one JSON line: {"video_id", "privacy", "url", "thumbnail"}. Stdlib only.
 """
 import json, os, sys, urllib.error, urllib.parse, urllib.request
 
-PRIVACY = "private"  # never changed by this script; see docstring
+ALLOWED_PRIVACY = ("private", "unlisted")  # never "public"; see docstring
 MAX_SHORT_SECONDS = 180
 AUTO_TAG = "litmus-auto"
 
 
 def die(msg):
     sys.exit(f"upload_youtube: {msg}")
+
+
+def upload_privacy(env=None):
+    """The privacy to upload with: LITMUS_UPLOAD_PRIVACY if it is private or unlisted, else private when unset."""
+    env = os.environ if env is None else env
+    value = (env.get("LITMUS_UPLOAD_PRIVACY") or "private").strip().lower()
+    if value not in ALLOWED_PRIVACY:
+        die(f"LITMUS_UPLOAD_PRIVACY={value!r} refused: only private or unlisted (going public is publish_due.py at 6 PM PT)")
+    return value
 
 
 def access_token():
@@ -43,6 +57,7 @@ def main():
         die(__doc__)
     video, pkg_f = sys.argv[1], sys.argv[2]
     thumb = sys.argv[3] if len(sys.argv) > 3 else None
+    privacy_wanted = upload_privacy()
     pkg = json.load(open(pkg_f))
     title, desc, tags = pkg.get("title", ""), pkg.get("description", ""), pkg.get("tags", [])
     # Marker for the cross-post watcher (Max 2026-12-04: cross-post only after he makes the Short Public). Tags are
@@ -59,7 +74,7 @@ def main():
     size = os.path.getsize(video)
     tok = access_token()
     meta = dict(snippet=dict(title=title, description=desc, tags=tags, categoryId=str(pkg.get("category_id", "25"))),
-                status=dict(privacyStatus=PRIVACY, selfDeclaredMadeForKids=False, embeddable=True))
+                status=dict(privacyStatus=privacy_wanted, selfDeclaredMadeForKids=False, embeddable=True))
     init = urllib.request.Request(
         "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
         data=json.dumps(meta).encode(), method="POST",
@@ -79,8 +94,8 @@ def main():
     except urllib.error.HTTPError as e:
         die(f"upload failed: HTTP {e.code} {e.read()[:300]!r}")
     vid, privacy = res["id"], res.get("status", {}).get("privacyStatus")
-    if privacy != PRIVACY:
-        die(f"video {vid} came back {privacy!r}, not private: check it in Studio now")
+    if privacy != privacy_wanted:
+        die(f"video {vid} came back {privacy!r}, not {privacy_wanted}: check it in Studio now")
     tstate = None
     if thumb:
         ctype = "image/png" if thumb.lower().endswith(".png") else "image/jpeg"
