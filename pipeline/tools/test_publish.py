@@ -38,6 +38,11 @@ class DueIds(unittest.TestCase):
         ]
         self.assertEqual(due_ids(vids, "2026-12-09"), ["today_unlisted"])
 
+    def test_ids_limit_the_run(self):
+        vids = [video("slot1", "unlisted", "2026-12-09T10:20:00Z"), video("slot2", "unlisted", "2026-12-09T11:20:00Z"),
+                video("old", "unlisted", "2026-12-01T11:20:00Z")]
+        self.assertEqual(due_ids(vids, "2026-12-09", {"slot1", "old"}), ["slot1"])
+
     def test_public_status_keeps_other_fields(self):
         body = public_status({"privacyStatus": "unlisted", "embeddable": True, "containsSyntheticMedia": True,
                               "uploadStatus": "processed"})
