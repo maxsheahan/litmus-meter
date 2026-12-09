@@ -1,0 +1,383 @@
+{
+ "template": "template-meter63.html",
+ "speaker": "Troy Carter",
+ "occasion": "NBC News, Meet the Press NOW \u00b7 Dec. 8, 2026",
+ "voice": {
+  "file": "clip.mp4",
+  "video": "clip.mp4",
+  "start": 0.3,
+  "end": 67.0,
+  "fade_out": 0.04,
+  "cut_note": "clip.mp4 = NBC News clip 274897989634 (Meet the Press NOW, Dec. 8, 2026) 143.0-212.0 s, cut from the one 180 s pull (source 35-215, 1080p HLS); clip time 0 = source 143.0. Footage in 0.30 (5 ms RMS: gap 0.18-0.42 at -43 to -50 dB, O'Donnell's 'Here' onset 0.47). Out 65.30 (gap 64.80-65.80 at -40 to -49 dB after Carter's 'analysis'; O'Donnell's 'Let me ask' onset 65.82). Not shown: the first question and Carter's first answer (source 39.9-143.4), given to the meter in the brief (video-plan.json)."
+ },
+ "source_line": "Video and audio: NBC News, Meet the Press NOW, December 8, 2026. Scored by the LITMUS meter on December 9.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "Kelly O'Donnell",
+   "text": "Here is what two of your House colleagues have said, and let me show this to our audience.",
+   "at": 0.47,
+   "until": 5.55,
+   "who": "<b>Kelly O'Donnell</b> NBC News"
+  },
+  {
+   "speaker": "Kelly O'Donnell",
+   "text": "\u201cWe will oppose any funding package that does not explicitly prohibit funds from being used for offensive operations in Iran.\u201d",
+   "at": 5.7,
+   "until": 13.3,
+   "who": "<b>Kelly O'Donnell</b> NBC News"
+  },
+  {
+   "speaker": "Kelly O'Donnell",
+   "text": "Now, I heard your sense of not wanting a shutdown, also wanting to continue necessary programs that make people's lives better.",
+   "at": 13.42,
+   "until": 21.22,
+   "who": "<b>Kelly O'Donnell</b> NBC News"
+  },
+  {
+   "speaker": "Kelly O'Donnell",
+   "text": "Are you in a place where you have a hard position on this?",
+   "at": 21.6,
+   "until": 24.95,
+   "who": "<b>Kelly O'Donnell</b> NBC News"
+  },
+  {
+   "speaker": "Kelly O'Donnell",
+   "text": "Because I'm not hearing an absolute on whether you would include a yes vote if there was ongoing funding for the Iran war.",
+   "at": 25.04,
+   "until": 33.12,
+   "who": "<b>Kelly O'Donnell</b> NBC News"
+  },
+  {
+   "speaker": "Troy Carter",
+   "text": "Well, and that's because everything is still a moving part.",
+   "at": 33.9,
+   "until": 36.56,
+   "claim": true,
+   "heat": 1.3,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain",
+   "chips": [],
+   "short": "Well, and that's because everything is still a\u2026",
+   "who": "<b>Rep. Troy Carter</b> (D-La.)"
+  },
+  {
+   "speaker": "Troy Carter",
+   "text": "The parts are moving.",
+   "at": 37.05,
+   "until": 38.25,
+   "claim": false,
+   "heat": 1.1,
+   "status": "noclaim",
+   "call": null,
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": null,
+   "use": null,
+   "who": "<b>Rep. Troy Carter</b> (D-La.)"
+  },
+  {
+   "speaker": "Troy Carter",
+   "text": "We haven't seen a final product.",
+   "at": 38.36,
+   "until": 40.05,
+   "claim": true,
+   "heat": 1.1,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain",
+   "chips": [],
+   "short": "We haven't seen a final product",
+   "who": "<b>Rep. Troy Carter</b> (D-La.)"
+  },
+  {
+   "speaker": "Troy Carter",
+   "text": "We know that even as we speak, although the text has been released, there are lots of changes.",
+   "at": 40.12,
+   "until": 45.2,
+   "claim": true,
+   "heat": 1.3,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain",
+   "chips": [],
+   "short": "We know that even as we speak, although\u2026",
+   "who": "<b>Rep. Troy Carter</b> (D-La.)"
+  },
+  {
+   "speaker": "Troy Carter",
+   "text": "So it's prudent to wait until we have something in front of us to be able to make that decision.",
+   "at": 45.55,
+   "until": 50.95,
+   "claim": true,
+   "heat": 1.3,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain",
+   "chips": [],
+   "short": "So it's prudent to wait until we have\u2026",
+   "who": "<b>Rep. Troy Carter</b> (D-La.)"
+  },
+  {
+   "speaker": "Troy Carter",
+   "text": "I've given you top line hard items that are very important to me, but I also understand that because this is a moving mosaic,",
+   "at": 51.2,
+   "until": 58.15,
+   "claim": true,
+   "heat": 1.5,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain",
+   "chips": [],
+   "short": "I've given you top line hard items that\u2026",
+   "who": "<b>Rep. Troy Carter</b> (D-La.)"
+  },
+  {
+   "speaker": "Troy Carter",
+   "text": "wisdom dictates that we wait until we have something that is in front of us ready to vote, and then we can make a proper analysis.",
+   "at": 58.2,
+   "until": 64.8,
+   "claim": true,
+   "heat": 1.5,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain",
+   "chips": [],
+   "short": "wisdom dictates that we wait until we have\u2026",
+   "who": "<b>Rep. Troy Carter</b> (D-La.)"
+  }
+ ],
+ "card": {
+  "pages": [
+   {
+    "id": "lines",
+    "title": "Line by line"
+   },
+   {
+    "id": "how",
+    "title": "How he spoke"
+   },
+   {
+    "id": "used",
+    "title": "What he used"
+   }
+  ],
+  "columns": [
+   {
+    "speaker": "Troy Carter",
+    "name": "Rep. Troy Carter",
+    "role": "(D-La.)",
+    "answers": {
+     "ducked": 0,
+     "asked": 6
+    }
+   }
+  ],
+  "verdict": {
+   "Troy Carter": {
+    "c": "s",
+    "stamp": "Straight",
+    "line": "All six claims played straight."
+   }
+  },
+  "receipts": {
+   "Troy Carter": []
+  },
+  "header": {
+   "label": "NBC News",
+   "text": "Are you in a place where you have a hard position on this? I'm not hearing an absolute on whether you would include a yes vote if there was ongoing funding for the Iran war."
+  },
+  "answers_page": "how",
+  "parts": false,
+  "moves": true,
+  "lean": true,
+  "noUse": true,
+  "gap": 28
+ },
+ "target": {
+  "smaller": null,
+  "source": "calls-3run.json: 0 of 6 claims made smaller and 0 made bigger in all three runs; no made-smaller target exists, so none is shown.",
+  "scope": "answer"
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmustimes.com",
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered"
+ },
+ "hold": {
+  "secs": 18.2
+ },
+ "reference_note": "Approved reference for new Shorts (2026-12-03): huang/spec-v10c.json, the public Huang Short, plus target.scope. Copy this file to start a Short.",
+ "asked": "Are you in a place where you have a hard position on this? I'm not hearing an absolute on whether you would include a yes vote if there was ongoing funding for the Iran war.",
+ "report": {
+  "style": "Defers commitment until final text",
+  "heat": 1.1,
+  "band": "Proportionate",
+  "dims": [
+   [
+    "framing",
+    "How he framed it",
+    1.2,
+    false
+   ],
+   [
+    "language",
+    "Loaded words",
+    1.1,
+    false
+   ],
+   [
+    "sourcing",
+    "One-sided",
+    1,
+    false
+   ],
+   [
+    "fallacies",
+    "Faulty reasoning",
+    1,
+    false
+   ],
+   [
+    "structure",
+    "Built for effect",
+    1.1,
+    false
+   ]
+  ],
+  "fallacies": [],
+  "moves": [],
+  "appeals": {
+   "facts": 6,
+   "trust": 0,
+   "emotion": 0
+  },
+  "hottest": {
+   "score": 1.5,
+   "text": "I've given you top line hard items that are very important to me, but I also understand that because this is a moving mosaic,",
+   "short": "I've given you top line hard items that\u2026"
+  },
+  "use": {
+   "numbers": 6,
+   "narrower": 0,
+   "credit": 0,
+   "bigger": 0,
+   "plain": 6
+  },
+  "run": {
+   "dial": "video-dial.json",
+   "readings": "video-readings.json",
+   "verdict": "verdict.json"
+  },
+  "speakers": {
+   "Troy Carter": {
+    "style": "Defers commitment until final text",
+    "heat": 1.1,
+    "band": "Proportionate",
+    "dims": [
+     [
+      "framing",
+      "How he framed it",
+      1.2,
+      false
+     ],
+     [
+      "language",
+      "Loaded words",
+      1.1,
+      false
+     ],
+     [
+      "sourcing",
+      "One-sided",
+      1,
+      false
+     ],
+     [
+      "fallacies",
+      "Faulty reasoning",
+      1,
+      false
+     ],
+     [
+      "structure",
+      "Built for effect",
+      1.1,
+      false
+     ]
+    ],
+    "fallacies": [],
+    "moves": [],
+    "appeals": {
+     "facts": 6,
+     "trust": 0,
+     "emotion": 0
+    },
+    "hottest": {
+     "score": 1.5,
+     "text": "I've given you top line hard items that are very important to me, but I also understand that because this is a moving mosaic,",
+     "short": "I've given you top line hard items that\u2026"
+    },
+    "use": {
+     "numbers": 6,
+     "narrower": 0,
+     "credit": 0,
+     "bigger": 0,
+     "plain": 6
+    }
+   }
+  }
+ },
+ "answer_row": {
+  "ducked": 0,
+  "answered": []
+ },
+ "deviations": {
+  "answer_row": "v63 duck reading: 0 ducked, 6 answered (D1 duck-read.mjs found no ducks)",
+  "hold.secs": "build_spec.py computed 18.2 s for this content length; shorter than 24 s reference (Huang had more lines)",
+  "clips": "v63 clips array: question (O'Donnell 0.47) + answer (Carter 33.90)"
+ },
+ "clips": [
+  {
+   "speaker": "Kelly O'Donnell",
+   "at": 0.47,
+   "question": true,
+   "label": "NBC News",
+   "who": "<b>Kelly O'Donnell</b> NBC News",
+   "asked": "Hard position on the funding bill if it keeps paying for the Iran war?",
+   "answerer": "Troy Carter"
+  },
+  {
+   "speaker": "Troy Carter",
+   "at": 33.9,
+   "label": "(D-La.)",
+   "who": "<b>Rep. Troy Carter</b> (D-La.)"
+  }
+ ]
+}
