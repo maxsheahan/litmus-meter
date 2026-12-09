@@ -1,0 +1,307 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | AMX_INT8 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": false,
+		"vocab": 51864,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/root/shorts-env/models/ggml-small.en.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:05,640"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 5640
+			},
+			"text": " tribal sovereignty. So, Director Leverette, is it the interior's position that the Container"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,640",
+				"to": "00:00:12,660"
+			},
+			"offsets": {
+				"from": 5640,
+				"to": 12660
+			},
+			"text": " Act would allow states to put structures on tribal land without consultation?"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:12,660",
+				"to": "00:00:21,240"
+			},
+			"offsets": {
+				"from": 12660,
+				"to": 21240
+			},
+			"text": " Thank you for your question. In answering your question, this bill will allow temporary"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:21,240",
+				"to": "00:00:31,120"
+			},
+			"offsets": {
+				"from": 21240,
+				"to": 31120
+			},
+			"text": " containers to go on BLM lands that are adjacent to the borders without special use permits."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:31,120",
+				"to": "00:00:38,400"
+			},
+			"offsets": {
+				"from": 31120,
+				"to": 38400
+			},
+			"text": " Specifically to tribal land, not BLM land. What is your opinion of that?"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:38,400",
+				"to": "00:00:46,920"
+			},
+			"offsets": {
+				"from": 38400,
+				"to": 46920
+			},
+			"text": " I think it would apply to tribal lands as well, but I can go back and ask that question"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:46,920",
+				"to": "00:00:52,240"
+			},
+			"offsets": {
+				"from": 46920,
+				"to": 52240
+			},
+			"text": " and get back to use. If it does apply to tribal land, do you believe the tribal consultation"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:52,240",
+				"to": "00:00:58,040"
+			},
+			"offsets": {
+				"from": 52240,
+				"to": 58040
+			},
+			"text": " would be needed before you put these types of barriers up?"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:58,040",
+				"to": "00:01:05,160"
+			},
+			"offsets": {
+				"from": 58040,
+				"to": 65160
+			},
+			"text": " I will. I am not sure about that because no special use permit is going to be required"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:05,160",
+				"to": "00:01:10,360"
+			},
+			"offsets": {
+				"from": 65160,
+				"to": 70360
+			},
+			"text": " for these containers, so I'm not sure that it would be required for tribal lands as well,"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:10,360",
+				"to": "00:01:15,640"
+			},
+			"offsets": {
+				"from": 70360,
+				"to": 75640
+			},
+			"text": " but I can get more clarification. That's one thing that we're trying to -- we would like"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:15,640",
+				"to": "00:01:21,440"
+			},
+			"offsets": {
+				"from": 75640,
+				"to": 81440
+			},
+			"text": " to work with the sponsor of this to get more clarification on the scope, implementation"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:21,440",
+				"to": "00:01:25,920"
+			},
+			"offsets": {
+				"from": 81440,
+				"to": 85920
+			},
+			"text": " and coordination on this bill, so we still have some questions as well."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:25,920",
+				"to": "00:01:30,720"
+			},
+			"offsets": {
+				"from": 85920,
+				"to": 90720
+			},
+			"text": " Since you have a lot of questions, are you recommending that this bill be held past?"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:30,720",
+				"to": "00:01:33,080"
+			},
+			"offsets": {
+				"from": 90720,
+				"to": 93080
+			},
+			"text": " What is the administrative position on this bill then?"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:33,080",
+				"to": "00:01:35,400"
+			},
+			"offsets": {
+				"from": 93080,
+				"to": 95400
+			},
+			"text": " We support the intent of the bill, but we would like to --"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:35,400",
+				"to": "00:01:39,440"
+			},
+			"offsets": {
+				"from": 95400,
+				"to": 99440
+			},
+			"text": " You support the intent of the bill, but you don't know the scope and fallout potentially"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:39,440",
+				"to": "00:01:43,120"
+			},
+			"offsets": {
+				"from": 99440,
+				"to": 103120
+			},
+			"text": " of the whole bill, including where it could go, including tribal lands, which you're dealing"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:43,120",
+				"to": "00:01:48,240"
+			},
+			"offsets": {
+				"from": 103120,
+				"to": 108240
+			},
+			"text": " with years and years of consultation you're just going to potentially just ignore."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:48,240",
+				"to": "00:01:50,040"
+			},
+			"offsets": {
+				"from": 108240,
+				"to": 110040
+			},
+			"text": " So then why are you supporting this bill?"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:50,040",
+				"to": "00:01:55,080"
+			},
+			"offsets": {
+				"from": 110040,
+				"to": 115080
+			},
+			"text": " We would like to talk to the sponsors of this bill to get more information on the scope."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:55,080",
+				"to": "00:02:00,240"
+			},
+			"offsets": {
+				"from": 115080,
+				"to": 120240
+			},
+			"text": " Shouldn't you have talked to the sponsor before you actually recommended, in favor of this"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:00,240",
+				"to": "00:02:01,760"
+			},
+			"offsets": {
+				"from": 120240,
+				"to": 121760
+			},
+			"text": " bill?"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:01,760",
+				"to": "00:02:05,320"
+			},
+			"offsets": {
+				"from": 121760,
+				"to": 125320
+			},
+			"text": " We support the intent of this bill because we support border security."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:05,320",
+				"to": "00:02:06,560"
+			},
+			"offsets": {
+				"from": 125320,
+				"to": 126560
+			},
+			"text": " Mr. Lebbe, have you ever seen what actually"
+		}
+	]
+}

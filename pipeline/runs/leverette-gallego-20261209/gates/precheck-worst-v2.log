@@ -1,0 +1,58 @@
+
+== A: target, all claims grew, 14 claims
+  precheck checked 152.0s at 0.25s steps; card 98 words, still 17.8s
+  CARD (not judged) OUTSIDE SAFE BOX: "11" (80,1484)-(100,1514)  @ 131.75s
+  CARD (not judged) OUTSIDE SAFE BOX: "Reasoning" (100,1484)-(225,1514)  @ 131.75s
+  CARD (not judged) OUTSIDE SAFE BOX: "0" (241,1484)-(258,1514)  @ 131.75s
+  CARD (not judged) OUTSIDE SAFE BOX: "Trust" (258,1484)-(321,1514)  @ 131.75s
+  CARD (not judged) OUTSIDE SAFE BOX: "0" (337,1484)-(354,1514)  @ 131.75s
+  CARD (not judged) OUTSIDE SAFE BOX: "Emotion" (354,1484)-(458,1514)  @ 131.75s
+  CARD (not judged) OUTSIDE SAFE BOX: "11" (80,1479)-(100,1509)  @ 132.00, 132.25, 132.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "Reasoning" (100,1479)-(225,1509)  @ 132.00, 132.25, 132.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "0" (241,1479)-(258,1509)  @ 132.00, 132.25, 132.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "Trust" (258,1479)-(321,1509)  @ 132.00, 132.25, 132.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "0" (337,1479)-(354,1509)  @ 132.00, 132.25, 132.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "Emotion" (354,1479)-(458,1509)  @ 132.00, 132.25, 132.50s
+  CARD (not judged) CARD TOO DENSE: 98 words needs ~28.0s at 3.5 words/s, holds still 17.8s  @ 130.97s
+  panel PASS
+
+== B: target, every other claim grew, 14 claims
+  precheck checked 152.0s at 0.25s steps; card 98 words, still 17.8s
+  CARD (not judged) OUTSIDE SAFE BOX: "11" (80,1484)-(100,1514)  @ 131.75s
+  CARD (not judged) OUTSIDE SAFE BOX: "Reasoning" (100,1484)-(225,1514)  @ 131.75s
+  CARD (not judged) OUTSIDE SAFE BOX: "0" (241,1484)-(258,1514)  @ 131.75s
+  CARD (not judged) OUTSIDE SAFE BOX: "Trust" (258,1484)-(321,1514)  @ 131.75s
+  CARD (not judged) OUTSIDE SAFE BOX: "0" (337,1484)-(354,1514)  @ 131.75s
+  CARD (not judged) OUTSIDE SAFE BOX: "Emotion" (354,1484)-(458,1514)  @ 131.75s
+  CARD (not judged) OUTSIDE SAFE BOX: "11" (80,1479)-(100,1509)  @ 132.00, 132.25, 132.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "Reasoning" (100,1479)-(225,1509)  @ 132.00, 132.25, 132.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "0" (241,1479)-(258,1509)  @ 132.00, 132.25, 132.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "Trust" (258,1479)-(321,1509)  @ 132.00, 132.25, 132.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "0" (337,1479)-(354,1509)  @ 132.00, 132.25, 132.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "Emotion" (354,1479)-(458,1509)  @ 132.00, 132.25, 132.50s
+  CARD (not judged) CARD TOO DENSE: 98 words needs ~28.0s at 3.5 words/s, holds still 17.8s  @ 130.97s
+  panel PASS
+
+== C: no target, per-claim shrank+grew, 14 claims
+  precheck checked 152.0s at 0.25s steps; card 98 words, still 17.8s
+  CARD (not judged) OUTSIDE SAFE BOX: "11" (80,1484)-(100,1514)  @ 131.75s
+  CARD (not judged) OUTSIDE SAFE BOX: "Reasoning" (100,1484)-(225,1514)  @ 131.75s
+  CARD (not judged) OUTSIDE SAFE BOX: "0" (241,1484)-(258,1514)  @ 131.75s
+  CARD (not judged) OUTSIDE SAFE BOX: "Trust" (258,1484)-(321,1514)  @ 131.75s
+  CARD (not judged) OUTSIDE SAFE BOX: "0" (337,1484)-(354,1514)  @ 131.75s
+  CARD (not judged) OUTSIDE SAFE BOX: "Emotion" (354,1484)-(458,1514)  @ 131.75s
+  CARD (not judged) OUTSIDE SAFE BOX: "11" (80,1479)-(100,1509)  @ 132.00, 132.25, 132.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "Reasoning" (100,1479)-(225,1509)  @ 132.00, 132.25, 132.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "0" (241,1479)-(258,1509)  @ 132.00, 132.25, 132.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "Trust" (258,1479)-(321,1509)  @ 132.00, 132.25, 132.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "0" (337,1479)-(354,1509)  @ 132.00, 132.25, 132.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "Emotion" (354,1479)-(458,1509)  @ 132.00, 132.25, 132.50s
+  CARD (not judged) CARD TOO DENSE: 98 words needs ~28.0s at 3.5 words/s, holds still 17.8s  @ 130.97s
+  panel PASS
+
+== D: no made-smaller text at all
+  precheck checked 152.0s at 0.25s steps; card 78 words, still 17.8s
+  CARD (not judged) CARD TOO DENSE: 78 words needs ~22.3s at 3.5 words/s, holds still 17.8s  @ 130.97s
+  panel PASS
+
+PASS: worst-case panel check of template-meter20.html (lines marked CARD are the report card, printed but not judged)

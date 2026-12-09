@@ -1,0 +1,158 @@
+{
+ "scored_at": "2026-12-09T16:18:27.553Z",
+ "cost_usd": 0,
+ "lines": {
+  "gallego-1": {
+   "status": "noclaim",
+   "score": 1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "The courtesy \"Thank you for your question\" says nothing about the consultation question yet.",
+   "reason": "A polite opener that asserts nothing.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "Thank you for your question."
+  },
+  "gallego-2": {
+   "status": "scored",
+   "score": 1.2,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "He was asked about tribal land and consultation, and he answers only that containers go on \"BLM lands\" without permits, which is a narrower question.",
+   "reason": "Plain description of what the bill permits on BLM lands, with neutral verbs and no loaded words.",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "go on BLM lands that are adjacent"
+    }
+   ],
+   "appeal": "logos",
+   "text": "In answering your question, this bill will allow temporary containers to go on BLM lands that are adjacent to the borders without special use permits."
+  },
+  "gallego-3": {
+   "status": "scored",
+   "score": 1.1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "The words \"apply to tribal lands as well\" plainly answer the scope question and admit the bill would reach tribal land.",
+   "reason": "A plain, hedged statement of the bill's scope (\"I think it would apply\") with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "I think it would apply to tribal lands as well,"
+  },
+  "gallego-4": {
+   "status": "scored",
+   "score": 1.1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "The thought admits the bill may apply to tribal land and offers to follow up. A deferral like this neither shrinks nor inflates the consultation question.",
+   "reason": "A plain hedge, \"I think it would apply,\" followed by an offer to check and report back, with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "but I can go back and ask that question and get back to you."
+  },
+  "gallego-6": {
+   "status": "scored",
+   "score": 1.2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"I'm not sure\" answers the tribal land question with stated uncertainty and offers no reassurance or favorable fact.",
+   "reason": "A plain, hedged statement of uncertainty, \"I'm not sure,\" with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "So I'm not sure that it would be required for tribal lands as well."
+  },
+  "gallego-5": {
+   "status": "scored",
+   "score": 1.2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"I am not sure about that\" admits uncertainty on consultation, and the permit point explains it rather than shrinking the sovereignty concern.",
+   "reason": "A plain statement of uncertainty, with a factual reason about the bill's permit terms and no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "I am not sure about that, because no special use permit is going to be required for these containers."
+  },
+  "gallego-9": {
+   "status": "scored",
+   "score": 1.2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "The words still have some questions openly admit uncertainty about the bill's scope and do not shrink the tribal consultation concern.",
+   "reason": "A plain admission that the Department still has questions, with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "So we still have some questions as well."
+  },
+  "gallego-7": {
+   "status": "scored",
+   "score": 1.1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "The line \"I can get more clarification\" is a plain promise to follow up after admitting he is not sure.",
+   "reason": "A plain offer to follow up, with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "But I can get more clarification."
+  },
+  "gallego-8": {
+   "status": "scored",
+   "score": 1.2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "States an intent to seek clarification on scope, which openly admits the open question instead of shrinking it.",
+   "reason": "Plain bureaucratic wording about wanting to work with the sponsor on scope, with nothing loaded in it.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "And that's one thing that we're trying to, we would like to work with the sponsor of this to get more clarification on the scope, implementation and coordination on this bill."
+  },
+  "gallego-10": {
+   "status": "scored",
+   "score": 1.2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"We support the intent of the bill\" states the position Gallego asked for, in plain words.",
+   "reason": "A plain statement of the Department's position, with no loaded words, that breaks off partway.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "We support the intent of the bill, but we would like to..."
+  },
+  "gallego-11": {
+   "status": "scored",
+   "score": 1.1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "States an intent, \"talk to the sponsors\", in plain words; not fully answering the position question is not downplaying on its own.",
+   "reason": "Plain statement of support for the intent plus a wish to talk to sponsors about scope, with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "We would like to talk to the sponsors of this bill to get more information on the scope."
+  },
+  "gallego-12": {
+   "status": "scored",
+   "score": 1.3,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A statement of position and values, \"we support border security\", with nothing enlarged or shrunk.",
+   "reason": "A plain statement of the Department's position and its reason, with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "We support the intent of this bill because we support border security."
+  }
+ }
+}
