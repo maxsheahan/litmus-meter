@@ -1,0 +1,3 @@
+spec_diff: spec-v2.json against /home/user/litmus-meter/pipeline/reference/spec-reference-v1.json
+  window     target.scope 'answer': the label reads the whole answer, and every line passed the window check above
+PASS: 0 unjustified or failing, 0 justified
