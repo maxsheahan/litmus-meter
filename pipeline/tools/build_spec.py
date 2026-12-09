@@ -73,6 +73,17 @@ s["hold"] = {"secs": round(0.2 + 5 * 1.1 + 0.5 + a.hold_still, 2)}
 # floored dims check: the five parts must reproduce the score
 b = (2 * dn["framing"] + 2 * dn["language"] + dn["sourcing"] + dn["fallacies"] + dn["structure"]) / 7
 if abs(round(b, 1) - v["score"]) > 0.05: problems.append(f"parts give {b:.2f}, score {v['score']}: dims are pre-floor?")
+# Cap per-sentence underline at 50% (Max, 2026-12-09: "71 percent is way too high. we have rules for a reason.")
+UL_MAX = 0.50
+for l in s["lines"]:
+    ms = l.get("marks") or ([l["mark"]] if l.get("mark") else [])
+    wc = len(l["text"].split())
+    if not wc: continue
+    for m in ms:
+        mw = m["words"].split()
+        if len(mw) / wc > UL_MAX:
+            keep = max(1, int(wc * UL_MAX))
+            m["words"] = " ".join(mw[-keep:])
 json.dump(s, open(a.out, "w"), indent=1)
 d = sum(l["call"] == "downplaying" for l in spk)
 print(f"count {d} of {len(spk)} claims; heat {v['score']} {v['band']}; fallacies {[f['name'] for f in v['fallacies']]}; moves {moves}; hottest {hot['heat']}")
