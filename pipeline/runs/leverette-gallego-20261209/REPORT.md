@@ -62,5 +62,5 @@ Rebuilds: 1 of the 2 allowed (v2). v2 changed one asker caption ("So since" to "
 - Scout: every TV network host was refused by the proxy (listed in the pitch, issue #7), so only Senate archives could be tested. gizmodo.com did not resolve for a news read.
 - No first-slot pitch issue existed for today at scouting time.
 
-## Wall-clock (Pacific, approx.)
-08:05 start; setup and scouting to 08:40; pitch #7; clip, transcripts, three scoring runs to 08:55; spec, gates, render v1 (5.6 min), narration, mix to 09:10; audit v1 (11 min); v2 fixes and render (5.6 min); audit v2 (5 min); upload.
+## Wall-clock
+About 53 minutes in all, 08:05 to 08:58 Pacific (setup, scouting and pitch; clip, transcripts and three scoring runs; two renders of about 5.6 min each; two independent audits; upload). Per-step times were not logged.
