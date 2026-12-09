@@ -1,0 +1,20 @@
+
+== A: target, all claims grew, 14 claims
+  precheck checked 91.8s at 0.25s steps; card 218 words, still 17.8s
+  CARD (not judged) CARD TOO DENSE: 218 words needs ~62.3s at 3.5 words/s, holds still 17.8s  @ 70.80s
+  PANEL-TIME CLIPPED: "CALM"  @ 33.75, 34.00, 34.25s
+  PANEL-TIME CLIPPED: "HOT"  @ 33.75, 34.00, 34.25s
+  PANEL-TIME OUTSIDE SAFE BOX: "Ducked the question" (720,920)-(996,948)  @ 38.00, 38.25, 38.50s
+  PANEL-TIME OUTSIDE SAFE BOX: "● Straight" (1028,920)-(1168,948)  @ 38.25, 38.50, 38.75s
+  PANEL-TIME OUTSIDE SAFE BOX: "Ducked the question" (1200,920)-(1476,948)  @ 38.75, 39.00, 39.25s
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.evaluate: TypeError: Cannot read properties of null (reading 'closest')
+    at eval (eval at evaluate (:234:30), <anonymous>:4:25)
+    at UtilityScript.evaluate (<anonymous>:236:17)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /home/user/litmus-meter/pipeline/tools/precheck-worst.mjs:71:23
+
+Node.js v22.23.5

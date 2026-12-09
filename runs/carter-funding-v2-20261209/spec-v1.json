@@ -1,12 +1,12 @@
 {
- "template": "template-meter63.html",
+ "template": "template-meter64.html",
  "speaker": "Troy Carter",
  "occasion": "NBC News, Meet the Press NOW \u00b7 Dec. 8, 2026",
  "voice": {
   "file": "clip.mp4",
   "video": "clip.mp4",
   "start": 0.3,
-  "end": 67.0,
+  "end": 65.3,
   "fade_out": 0.04,
   "cut_note": "clip.mp4 = NBC News clip 274897989634 (Meet the Press NOW, Dec. 8, 2026) 143.0-212.0 s, cut from the one 180 s pull (source 35-215, 1080p HLS); clip time 0 = source 143.0. Footage in 0.30 (5 ms RMS: gap 0.18-0.42 at -43 to -50 dB, O'Donnell's 'Here' onset 0.47). Out 65.30 (gap 64.80-65.80 at -40 to -49 dB after Carter's 'analysis'; O'Donnell's 'Let me ask' onset 65.82). Not shown: the first question and Carter's first answer (source 39.9-143.4), given to the meter in the brief (video-plan.json)."
  },
@@ -62,9 +62,16 @@
    "tag": null,
    "appeal": "logos",
    "use": "plain",
-   "chips": [],
-   "short": "Well, and that's because everything is still a\u2026",
-   "who": "<b>Rep. Troy Carter</b> (D-La.)"
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "Still a moving part",
+   "who": "<b>Rep. Troy Carter</b> (D-La.)",
+   "id": "carter-c1"
   },
   {
    "speaker": "Troy Carter",
@@ -97,8 +104,10 @@
    "appeal": "logos",
    "use": "plain",
    "chips": [],
-   "short": "We haven't seen a final product",
-   "who": "<b>Rep. Troy Carter</b> (D-La.)"
+   "short": "We haven't seen\u2026",
+   "who": "<b>Rep. Troy Carter</b> (D-La.)",
+   "id": "carter-c2",
+   "badge": false
   },
   {
    "speaker": "Troy Carter",
@@ -115,8 +124,10 @@
    "appeal": "logos",
    "use": "plain",
    "chips": [],
-   "short": "We know that even as we speak, although\u2026",
-   "who": "<b>Rep. Troy Carter</b> (D-La.)"
+   "short": "Lots of changes",
+   "who": "<b>Rep. Troy Carter</b> (D-La.)",
+   "id": "carter-c3",
+   "badge": false
   },
   {
    "speaker": "Troy Carter",
@@ -133,14 +144,16 @@
    "appeal": "logos",
    "use": "plain",
    "chips": [],
-   "short": "So it's prudent to wait until we have\u2026",
-   "who": "<b>Rep. Troy Carter</b> (D-La.)"
+   "short": "Prudent to wait",
+   "who": "<b>Rep. Troy Carter</b> (D-La.)",
+   "id": "carter-c4",
+   "badge": false
   },
   {
    "speaker": "Troy Carter",
-   "text": "I've given you top line hard items that are very important to me, but I also understand that because this is a moving mosaic,",
+   "text": "I've given you top line hard items that are very important to me,",
    "at": 51.2,
-   "until": 58.15,
+   "until": 54.45,
    "claim": true,
    "heat": 1.5,
    "status": "scored",
@@ -151,14 +164,25 @@
    "appeal": "logos",
    "use": "plain",
    "chips": [],
-   "short": "I've given you top line hard items that\u2026",
+   "short": "Top line hard items",
+   "who": "<b>Rep. Troy Carter</b> (D-La.)",
+   "id": "carter-c5",
+   "badge": false
+  },
+  {
+   "speaker": "Troy Carter",
+   "id": "carter-c5",
+   "cont": true,
+   "text": "but I also understand that because this is a moving mosaic,",
+   "at": 54.53,
+   "until": 58.15,
    "who": "<b>Rep. Troy Carter</b> (D-La.)"
   },
   {
    "speaker": "Troy Carter",
-   "text": "wisdom dictates that we wait until we have something that is in front of us ready to vote, and then we can make a proper analysis.",
+   "text": "wisdom dictates that we wait until we have something that is in front of us",
    "at": 58.2,
-   "until": 64.8,
+   "until": 62.0,
    "claim": true,
    "heat": 1.5,
    "status": "scored",
@@ -169,7 +193,18 @@
    "appeal": "logos",
    "use": "plain",
    "chips": [],
-   "short": "wisdom dictates that we wait until we have\u2026",
+   "short": "Wisdom dictates",
+   "who": "<b>Rep. Troy Carter</b> (D-La.)",
+   "id": "carter-c6",
+   "badge": false
+  },
+  {
+   "speaker": "Troy Carter",
+   "id": "carter-c6",
+   "cont": true,
+   "text": "ready to vote, and then we can make a proper analysis.",
+   "at": 62.08,
+   "until": 64.8,
    "who": "<b>Rep. Troy Carter</b> (D-La.)"
   }
  ],
@@ -177,15 +212,13 @@
   "pages": [
    {
     "id": "lines",
-    "title": "Line by line"
+    "title": "Line by line",
+    "at": 0.0
    },
    {
     "id": "how",
-    "title": "How he spoke"
-   },
-   {
-    "id": "used",
-    "title": "What he used"
+    "title": "How he spoke",
+    "at": 7.4
    }
   ],
   "columns": [
@@ -194,7 +227,7 @@
     "name": "Rep. Troy Carter",
     "role": "(D-La.)",
     "answers": {
-     "ducked": 0,
+     "ducked": 6,
      "asked": 6
     }
    }
@@ -211,7 +244,7 @@
   },
   "header": {
    "label": "NBC News",
-   "text": "Are you in a place where you have a hard position on this? I'm not hearing an absolute on whether you would include a yes vote if there was ongoing funding for the Iran war."
+   "text": "Hard position on the funding bill if it keeps paying for the Iran war?"
   },
   "answers_page": "how",
   "parts": false,
@@ -228,10 +261,11 @@
  "endcard": {
   "lead": "Read the full story",
   "url": "litmustimes.com",
-  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered"
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered",
+  "secs": 4.45
  },
  "hold": {
-  "secs": 18.2
+  "secs": 24.0
  },
  "reference_note": "Approved reference for new Shorts (2026-12-03): huang/spec-v10c.json, the public Huang Short, plus target.scope. Copy this file to start a Short.",
  "asked": "Are you in a place where you have a hard position on this? I'm not hearing an absolute on whether you would include a yes vote if there was ongoing funding for the Iran war.",
@@ -280,7 +314,7 @@
   },
   "hottest": {
    "score": 1.5,
-   "text": "I've given you top line hard items that are very important to me, but I also understand that because this is a moving mosaic,",
+   "text": "I've given you top line hard items that are very important to me,",
    "short": "I've given you top line hard items that\u2026"
   },
   "use": {
@@ -341,7 +375,7 @@
     },
     "hottest": {
      "score": 1.5,
-     "text": "I've given you top line hard items that are very important to me, but I also understand that because this is a moving mosaic,",
+     "text": "I've given you top line hard items that are very important to me,",
      "short": "I've given you top line hard items that\u2026"
     },
     "use": {
@@ -355,13 +389,27 @@
   }
  },
  "answer_row": {
-  "ducked": 0,
+  "ducked": 6,
   "answered": []
  },
  "deviations": {
-  "answer_row": "v63 duck reading: 0 ducked, 6 answered (D1 duck-read.mjs found no ducks)",
-  "hold.secs": "build_spec.py computed 18.2 s for this content length; shorter than 24 s reference (Huang had more lines)",
-  "clips": "v63 clips array: question (O'Donnell 0.47) + answer (Carter 33.90)"
+  "answer_row": "D1 duck reading (duck-read.mjs, line ids added): 6 of 6 claims ducked",
+  "clips": "v63 clips array (question + one answer clip)",
+  "card.answers_page": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.columns": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.header": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.pages": "v63/v64 card pages, at = seconds after close; 'What he used' dropped (no moves, no fallacies, 6 plain: the page was 42% blank, item 19)",
+  "card.parts": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.receipts": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.verdict": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].chips": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].short": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].who": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "report.speakers": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].id": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].cont": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].badge": "one call per answer on screen: v64 stacks every claim's chips in a single clip and the 828 px row holds one badge + duck pair; later claims keep their call in the heat graph, count and card (Ducked: 6 of 6)",
+  "endcard.secs": "3.2 -> 4.45: end-card music tail (Max 2026-12-08), last narration line ends ~1.5 s before the file ends"
  },
  "clips": [
   {
@@ -376,8 +424,9 @@
   {
    "speaker": "Troy Carter",
    "at": 33.9,
-   "label": "(D-La.)",
-   "who": "<b>Rep. Troy Carter</b> (D-La.)"
+   "label": "NBC News",
+   "who": "<b>Rep. Troy Carter</b> (D-La.)",
+   "asked": "Hard position on the funding bill if it keeps paying for the Iran war?"
   }
  ]
 }

@@ -39,3 +39,22 @@ Template not edited (per the run's instruction).
 ### Duck reading: the earlier "0 ducks" was an input bug
 
 `duck-read.mjs` expects plan lines as `{id, text}`; the v1 `video-plan.json` has plain strings, so the model saw `undefined: undefined` and returned no readings (exit 0, 0 raw). Re-run with ids added (`duck-out/video-plan-ids.json`, `carter-1..7`): **7 of 7 lines Ducked** (carter-1, -5, -7 direct; -2, -3, -4 carried from carter-1; -6 carried from carter-5). The spec's `answer_row` and chips do not reflect this, so the spec needs rebuilding with the duck merge before any render.
+
+## Re-run 2 on template-meter64 (2026-12-09, yosemite branch b14aab2)
+
+**Status: STOPPED AT STILLS GATE, item 11.** No upload, no ElevenLabs spend. (A render was made to look at; it is not committed: it was built before the card fix below.)
+
+`check_short.py --stills --template template-meter64.html`: exit 1, **1 FAIL**:
+- **Item 11**: `Troy Carter: live HEAT 1.5, card heat 1.1`. The live readout is the last claim's own heat (his last two claims score 1.5); the card shows the verdict heat 1.1. The two numbers come from different meter outputs (dial per line vs verdict3), so the viewer sees 1.5 then 1.1. Not changed: changing either number would be editing the scores.
+
+`spec_diff`: exit 0. `precheck`: only CARD TOO DENSE (accepted). `precheck-worst`: crashes on the v64 page after variant A (TypeError reading 'closest'); variant A's chip findings are its own clones of claim 1's chips.
+
+Fixed in the spec (`spec-v1.json`):
+- **The report card was blank in every earlier v2 spec**: `card.pages[]` had no `at`, so every page's opacity was NaN. Pages now at 0 / 7.4 s after close; "What he used" dropped (nothing on it for Carter; 42% blank, item 19).
+- Header: the answer clip carries the short question (it showed only "(D-LA.)"), and the card header uses the short question (the long one was cut off mid-sentence).
+- Duck merge: 6 of 6 claims ducked (card "Ducked: 6 of 6", answer box "DUCKED"). v64 stacks every claim's chips in one clip and the 828 px row holds one badge + duck pair, so claim 1 shows "Straight" + "Ducked the question" and holds; claims 2-6 have `badge: false` and keep their calls in the graph, count and card.
+- Captions for claims 5 and 6 split into `cont` chunks at "but" (54.53) and "ready" (62.08): the 3-line captions touched the name line (item 17).
+- `voice.end` back to 65.3 (67.0 ran into O'Donnell's next question at 65.82); `hold.secs` 24 (18.2 cut the narration); `endcard.secs` 4.45 for the music tail; card row labels shortened to one line each.
+- Fonts: Archivo and JetBrains Mono were not installed by setup.sh, so all earlier stills results were measured in fallback fonts. Installed at 5.3.0.
+
+Ready once item 11 is resolved: final mix from the committed vo-v1 wavs measured -14.5 LUFS / -1.9 dBTP, end_tail PASS (tail 1.53 s); starts 67.5 71.02 74.66 77.52 82.2 91.2; package.json and social_text (exit 0) are in this folder.

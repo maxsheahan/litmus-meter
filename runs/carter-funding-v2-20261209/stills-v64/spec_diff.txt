@@ -1,0 +1,20 @@
+spec_diff: /tmp/claude-0/s/359477686497/scratchpad/w/carter-funding/v2/spec-v1.json against pipeline/reference/spec-reference-v1.json
+  justified  answer_row: added: {"ducked": 6, "answered": []}  -- D1 duck reading (duck-read.mjs, line ids added): 6 of 6 claims ducked
+  justified  card.answers_page: added: "how"  -- template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  card.columns: added: [{"speaker": "Troy Carter", "name": "Rep. Troy Carter", "role": "(D-La.)", "answ  -- template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  card.header: added: {"label": "NBC News", "text": "Hard position on the funding bill if it keeps pay  -- template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  card.pages: added: [{"id": "lines", "title": "Line by line", "at": 0.0}, {"id": "how", "title": "Ho  -- v63/v64 card pages, at = seconds after close; 'What he used' dropped (no moves, no fallacies, 6 plain: the page was 42% blank, item 19)
+  justified  card.parts: added: false  -- template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  card.receipts: added: {"Troy Carter": []}  -- template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  card.verdict: added: {"Troy Carter": {"c": "s", "stamp": "Straight", "line": "All six claims played s  -- template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  clips: added: [{"speaker": "Kelly O'Donnell", "at": 0.47, "question": true, "label": "NBC News  -- v63 clips array (question + one answer clip)
+  justified  endcard.secs: added: 4.45  -- 3.2 -> 4.45: end-card music tail (Max 2026-12-08), last narration line ends ~1.5 s before the file ends
+  justified  lines[].badge: line key the reference does not carry  -- one call per answer on screen: v64 stacks every claim's chips in a single clip and the 828 px row holds one badge + duck pair; later claims keep their call in the heat graph, count and card (Ducked: 6 of 6)
+  justified  lines[].chips: line key the reference does not carry  -- template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  lines[].cont: line key the reference does not carry  -- template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  lines[].id: line key the reference does not carry  -- template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  lines[].short: line key the reference does not carry  -- template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  lines[].who: line key the reference does not carry  -- template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  report.speakers: added  -- template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  window     target.scope 'answer': the label reads the whole answer, and every line passed the window check above
+PASS: 0 unjustified or failing, 17 justified
