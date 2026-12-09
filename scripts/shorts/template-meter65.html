@@ -1,7 +1,7 @@
 <!doctype html><meta charset=utf-8><style>
 /* Shorts format v65 = v64 + (9) needle divides by every head of the speaker (main meter63's fix: no 90 deg snap when the first
    scored call is up or down) with the p^2 verdict floor; (11) the live HEAT readout lands on the card heat as the needle settles; (17) one speaker with more than 6 claims: the
-   line-by-line page spans the card, rows in two columns; a speaker with no call up or down reads "0 of N played it up or down" in ink, not "played it down". 2026-12-09.
+   line-by-line page spans the card, rows in two columns; a speaker with no call up or down reads "0 of N played it up or down" in ink, not "played it down"; (33) chips of the last clip fade only with the close fade. 2026-12-09.
    Shorts format v64 = v63 + single-clip fixes: (7) claim badges stack and hold without SEGS; (9) needle-settle works without SEGS/S.env; (17) "Reasoning" label fits safe box x≤888 at 37 px floor. 2026-12-09.
    Shorts format v63 = v62 with (28) redone: v61's needle path scaled per segment by 0.76 x share^-0.6 (share = the segment's final call share), capped at 0.76; rest 1 of 3 = 44 deg, 2 of 3 = 59, all = 68.4. 2026-12-07.
    Shorts format v62 = v61 + (28) a called segment rests inside its call's arc: rest = 0.76 x |share|^0.4 (1 of 3 = 44 deg, 2 of 3 = 59, all = 68.4; up arc from 30.7 deg), continuous from 0 so the swing never jumps; (29) end-card headline max 828 px wide, two balanced lines, word spacing .18em (Max: "Fix all three"). 2026-12-07.
@@ -454,7 +454,7 @@ function setup(spec){S=spec;
   S.lines.forEach((l,i)=>{if(l.cont){for(let k=i-1;k>=0;k--){const h=S.lines[k];if(h.id===l.id&&h.call&&!h.cont){l.head=h;break}}}else if(l.call)l.head=l;});
   HEADS.forEach(h=>{h.chunks=S.lines.filter(l=>l.head===h);h.lastOff=Math.max(...h.chunks.map(c=>c.off));h.scoreAt=Math.max(...h.chunks.map(c=>c.scoreAt));});   /* v26: the call lands at his last word on the claim */
   /* v27: spec call_at moves the landing onto the scored words; clearAt = the next clip's start (picture cut) or the footage end */
-  HEADS.forEach(h=>{if(h.call_at!=null)h.scoreAt=LEAD+(h.call_at-V.start);const nx=S.clips.find(c=>c.start>h.start+1e-6);h.clearAt=nx?nx.start:LEAD+(V.end-V.start);
+  HEADS.forEach(h=>{if(h.call_at!=null)h.scoreAt=LEAD+(h.call_at-V.start);const nx=S.clips.find(c=>c.start>h.start+1e-6);h.clearAt=nx?nx.start:Infinity;   /* v65 (33): no next clip: the chips leave with the close fade (--ov), not a 0.25 s fade of their own on top of it */
     if(h.key){const hs_=h.seg!=null?h.seg:(S.clips.filter(c=>c.start<=h.start+1e-6).pop()||{}).seg;   /* v54 (20) */const ny=S.clips.find(c=>c.start>h.start+1e-6&&(c.question||c.speaker!==h.speaker||c.seg!==hs_));h.keyClear=ny?ny.start:LEAD+(V.end-V.start);h.clearAt=h.keyClear;}});   /* v45 (6) */
   // mark timing: when the marked words begin and end, by character position inside the chunk's on-screen span
   S.lines.forEach(l=>{if(!l.mark&&l.marks)l.mark=l.marks[0];if(!l.mark)return;if(!l.marks)l.marks=[l.mark];
