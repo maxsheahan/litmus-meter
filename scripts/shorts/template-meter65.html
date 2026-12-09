@@ -1,7 +1,7 @@
 <!doctype html><meta charset=utf-8><style>
 /* Shorts format v65 = v64 + (9) needle divides by every head of the speaker (main meter63's fix: no 90 deg snap when the first
    scored call is up or down) with the p^2 verdict floor; (11) the live HEAT readout lands on the card heat as the needle settles; (17) one speaker with more than 6 claims: the
-   line-by-line page spans the card, rows in two columns. 2026-12-09.
+   line-by-line page spans the card, rows in two columns; a speaker with no call up or down reads "0 of N played it up or down" in ink, not "played it down". 2026-12-09.
    Shorts format v64 = v63 + single-clip fixes: (7) claim badges stack and hold without SEGS; (9) needle-settle works without SEGS/S.env; (17) "Reasoning" label fits safe box x≤888 at 37 px floor. 2026-12-09.
    Shorts format v63 = v62 with (28) redone: v61's needle path scaled per segment by 0.76 x share^-0.6 (share = the segment's final call share), capped at 0.76; rest 1 of 3 = 44 deg, 2 of 3 = 59, all = 68.4. 2026-12-07.
    Shorts format v62 = v61 + (28) a called segment rests inside its call's arc: rest = 0.76 x |share|^0.4 (1 of 3 = 44 deg, 2 of 3 = 59, all = 68.4; up arc from 30.7 deg), continuous from 0 so the swing never jumps; (29) end-card headline max 828 px wide, two balanced lines, word spacing .18em (Max: "Fix all three"). 2026-12-07.
@@ -558,7 +558,7 @@ function pageCol(id,col){const R=S.report.speakers[col.speaker],hs=HEADS.filter(
       if(ANSW[h.answer])bits.push(ANSW[h.answer]);/* lines[].flag stays in the spec as provenance only: Max 2026-12-06 "We're not showing our work, we're just showing our answers." */
       return`<div class=lrow><div class=a><span class="g ${c}">${g}</span><span class=nm2>${esc(h.short)}</span></div>
         <div class=b><span class=tr><i style="width:${w}%;background:${CALLC[h.call]}"></i></span><b>${h.heat.toFixed(1)}</b></div><div class=c>${bits.join(" · ")}</div>${h.why?`<div class=wy>${esc(h.why)}</div>`:""}</div>`}).join("");
-    return head+`<div class=big>${lead[0]} of ${hs.length}</div><div class="bw ${lead[2]}">played it ${lead[1]}${rest?`<small>${rest}</small>`:""}</div><div class=lrows style="grid-template-rows:repeat(${Math.ceil(hs.length/2)},auto)">${rows}</div>${S.card.answers_page==="lines"?answersRow(col.answers):""}`;}
+    return head+`<div class=big>${lead[0]} of ${hs.length}</div><div class="bw ${dn||up?lead[2]:"s"}">${dn||up?`played it ${lead[1]}`:"played it up or down"}${rest?`<small>${rest}</small>`:""}</div><div class=lrows style="grid-template-rows:repeat(${Math.ceil(hs.length/2)},auto)">${rows}</div>${S.card.answers_page==="lines"?answersRow(col.answers):""}`;}
   if(id==="verdict"){const V=S.card.verdict[col.speaker];return head+`<div class=vd><span class="st ${V.c}">${esc(V.stamp)}</span><div class=ln>${esc(V.line)}</div></div>`;}
   if(id==="receipts"){return head+S.card.receipts[col.speaker].map(r=>`<div class=rc><div class=q>Asked: ${esc(r.q)}</div><div class=w>${r.w.map(x=>`“${esc(x)}”`).join(" … ")}</div><div class="k ${r.c}">${esc(r.k)}</div></div>`).join("");}
   if(id==="how"){const band=v=>RAMP[Math.max(0,Math.min(4,Math.floor(v-1)))];
