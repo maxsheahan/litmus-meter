@@ -314,7 +314,7 @@ body.opening{background:transparent}body.opening>*{display:none!important}body.o
 .rd{border-top:3px solid var(--ink)}.rd+.rd{border-left:3px solid var(--ink)}
 .rd .k{font-family:A;font-weight:800;font-stretch:78%;text-transform:uppercase;color:var(--ink)}
 .rd .v{font-family:M;font-weight:800;font-size:58px;letter-spacing:-.03em}
-.rd .v.sm{font-family:A;font-weight:900;font-stretch:78%;font-size:46px;text-transform:uppercase;letter-spacing:0}
+.rd .v.sm{font-family:A;font-weight:900;font-stretch:78%;font-size:40px;text-transform:uppercase;letter-spacing:0}
 .rd .v .hb{border-radius:0;height:12px}.sq i{border-radius:0}
 .reads{grid-template-columns:170px 1fr}
 .ptitle{font-family:A;font-weight:900;font-stretch:80%;font-size:28px;color:var(--ink);border-top:8px solid var(--ink);padding-top:8px}
@@ -399,7 +399,7 @@ body.slated,body.slated .slate{background:var(--gap)}   /* v50 (14) */   /* v45 
 
 /* v56 (22) */
 .dash .count{display:none}
-.vbx{position:absolute;left:0;top:214px;width:344px;height:146px;box-sizing:border-box;border-radius:6px;border:3px solid #D5D4CF;background:transparent}
+.vbx{position:absolute;left:6px;top:214px;width:344px;height:146px;box-sizing:border-box;border-radius:6px;border:3px solid #D5D4CF;background:transparent}
 .vbx .lit{position:absolute;inset:-3px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;background:#1E1F22;border-radius:6px;padding:10px 14px 12px;font-family:A;font-weight:900;font-stretch:76%;text-transform:uppercase;font-size:40px;line-height:1;white-space:nowrap;opacity:0}
 .vbx .vct{display:block;font-family:M;font-weight:800;font-size:40px;letter-spacing:-.03em;color:#F1F0ED;text-transform:none;margin-bottom:7px}
 .vbx .fl,.lp .fl{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
@@ -602,7 +602,8 @@ function frame(t0){const L=S.lines,t=t0;
   // the previous claim's chips stay up until the new claim shows one of its own (at most 3 s), so a call never flashes by
   if(t<T.cut&&!stale){const vis=x=>x&&(t>=x.scoreAt||x.chips.some(c=>t>=c.t0));
     if(hostNow&&!ck.question){const cur=HEADS.filter(x=>x.speaker===ck.speaker&&x.start>=ck.start-1e-6&&x.scoreAt<=t).pop();if(cur)h=cur;}   /* v37 audit F3: a host cutting in mid-answer keeps the man on camera's chips up */
-    else if(!vis(h)&&!ck.question&&!hostNow){const prev=HEADS.filter(x=>x.speaker===SPK&&x.start>=ck.start-1e-6&&x.scoreAt<=t&&t-x.scoreAt<3).pop();if(prev&&prev!==h)h=prev;}}
+    else if(!vis(h)&&!ck.question&&!hostNow){const prev=HEADS.filter(x=>x.speaker===SPK&&x.start>=ck.start-1e-6&&x.scoreAt<=t&&t-x.scoreAt<3).pop();if(prev&&prev!==h)h=prev;}
+    if(h&&!vis(h)&&!ck.question&&!hostNow){const prev=HEADS.filter(x=>x.speaker===SPK&&x.start>=ck.start-1e-6&&x.badgeAt<=t&&x.call===h.call&&(!SEGS||x.seg===h.seg)).pop();if(prev&&prev!==h){h._carry=prev;}}}
   // v26: the last answer's call, chips and tag linger dimmed over the first 1.2 s of the next question, then fade by 1.5 s
   let dim=1;
   // v27: no linger; a question clip shows no call, and a call fades out over the 0.25 s before its clip's picture cut
@@ -610,7 +611,7 @@ function frame(t0){const L=S.lines,t=t0;
   if(ck.question)h=null;
   if(h&&h.clearAt!=null)dim=Math.max(0,Math.min(1,(h.clearAt-t)/0.25));if(h&&t>=h.clearAt)h=null;
   if(h&&t<T.cut){
-    if(h.badge!==false&&(t>=h.badgeAt||h.chips.some(c=>t>=c.t0))){const [g,c,w]=GL[h.call];   /* v45 (5) */chips+=`<span class="chip call ${c}" style="opacity:${t>=h.badgeAt?ease((t-h.badgeAt)/0.25):0}">${g} ${w}</span>`;}
+    if(h.badge!==false&&(t>=h.badgeAt||h._carry||h.chips.some(c=>t>=c.t0))){const [g,c,w]=GL[h.call],eb=HEADS.filter(x=>x.speaker===h.speaker&&x.call===h.call&&x.badge!==false&&x.badgeAt<=t&&(!SEGS||x.seg===h.seg)).reduce((a,x)=>Math.min(a,x.badgeAt),h.badgeAt);   /* v64: continuous badge */chips+=`<span class="chip call ${c}" style="opacity:${t>=eb?ease((t-eb)/0.25):0}">${g} ${w}</span>`;}
     h.chips.forEach(c=>{if(t>=c.t0)chips+=`<span class="chip ${c.kind}" style="opacity:${ease((t-c.t0)/0.2)}">${esc(c.label)}</span>`;});
     for(const x of h.chunks)if(x.fallacy&&t>=x.fallacy.t0&&t<x.fallacy.t0+FAL_SECS)fal=x.fallacy;}
   $("chips").innerHTML=chips;
@@ -640,10 +641,12 @@ function frame(t0){const L=S.lines,t=t0;
      A claim starts to count at its first marked words, swings ~60% of the way within 0.4 s, reaches full at its call; bounces while he talks. */
   const sgn=x=>x.call==="overplaying"?1:x.call==="downplaying"?-1:0;
   const live=HEADS.filter(x=>x.speaker===SPK&&inSeg(x)).map(x=>{const ms=S.lines.filter(l=>l.marks&&headFor(l)===x).flatMap(l=>l.marks).map(m=>m.t0).filter(v=>v!=null);
-      const t1=SEGS&&!ms.length?x.scoreAt-1.2:Math.min(x.scoreAt,...ms);   /* v48 (10b) */let p=0;if(td>=x.scoreAt)p=1;else if(td>=t1)p=0.6*ease((td-t1)/0.4)+0.4*Math.max(0,(td-t1-0.4)/Math.max(0.01,x.scoreAt-t1-0.4));return {x,p};}).filter(o=>o.p>0);
-  let nb=live.length?live.reduce((a,o)=>a+sgn(o.x)*o.p,0)/live.length:0;
+      const t1=!ms.length?x.scoreAt-1.2:Math.min(x.scoreAt,...ms);   /* v48 (10b); v64: no-marks ramp for non-SEGS too */let p=0;if(td>=x.scoreAt)p=1;else if(td>=t1)p=0.6*ease((td-t1)/0.4)+0.4*Math.max(0,(td-t1-0.4)/Math.max(0.01,x.scoreAt-t1-0.4));return {x,p};}).filter(o=>o.p>0);
+  const allH=HEADS.filter(x=>x.speaker===SPK&&inSeg(x));
+  let nb=allH.length?live.reduce((a,o)=>a+sgn(o.x)*o.p,0)/allH.length:0;   /* v64: divide by total heads (not just live) so the denominator stays constant and no step when a new claim enters */
+  if(!SEGS&&nb!==0){const ns=live.filter(o=>sgn(o.x)!==0&&o.p>0);if(ns.length){const bp=Math.max(...ns.map(o=>o.p)),mn=0.36*Math.sign(nb)*bp*bp;if(Math.abs(nb)<Math.abs(mn))nb=mn;}}   /* v64: verdict boost ramps with p² so no step when a claim crosses p=1 */
   if(SEGS){const w=live.reduce((a,o)=>a+o.p,0);nb=live.reduce((a,o)=>a+sgn(o.x)*o.p,0)/Math.max(1,w);}   /* v45 (7) */
-  if(t<T.cut&&ck&&!ck.question&&ck.speaker===SPK&&live.length&&(!SEGS||live.some(o=>sgn(o.x)!==0))&&!(SEGS&&S.env)){const f=Math.floor(t*15);nb+=0.06*Math.sin(f*12.9898)*Math.sin(f*4.1414);}
+  if(t<T.cut&&ck&&!ck.question&&ck.speaker===SPK&&live.length&&(!SEGS||live.some(o=>sgn(o.x)!==0))&&!(SEGS&&S.env)){const f=Math.floor(t*15),gs=1-ease(clamp((t-(T.close-2.3))/1.5));nb+=gs*0.06*Math.sin(f*12.9898)*Math.sin(f*4.1414);}
   const nbB=nb;   /* v51 (16) */
   if(SEGS&&S.env&&t<T.cut&&ck&&!ck.question&&ck.speaker===SPK&&live.length){   /* v48 (10): bounce with the talk, every segment */
     const nx=S.clips[S.clips.indexOf(ck)+1],c1=nx?nx.start:T.close,m0=Math.min(...S.lines.filter(l=>l.speaker===SPK&&l.marks).flatMap(l=>l.marks).map(m=>m.t0).filter(v=>v!=null&&v>=ck.start-1e-6&&v<c1),...HEADS.filter(x=>x.speaker===SPK&&x.start>=ck.start-1e-6&&x.start<c1&&!S.lines.some(l=>l.marks&&headFor(l)===x)).map(x=>Math.max(ck.start,x.scoreAt-1.2)));   /* v51 (17) */
