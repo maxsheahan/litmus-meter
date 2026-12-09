@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Cut a built meter-Short spec's footage early (2026-12-03, Huang v10, Max "cut both"): drop every line that starts at or
-after the cut, end voice.end at the cut and set the render19 fade-out. Refuses if a dropped line is scored, tagged or read.
+after the cut, end voice.end at the cut and set the render fade-out. Refuses if a dropped line is scored, tagged or read.
 Usage: cut_spec.py <in-spec.json> <out-spec.json> <cut_s> <fade_out_s> [drop_from_s]
 drop_from (default cut): lines starting at or after it are dropped; Deepgram may start the next word before the audible cut."""
 import json, sys, os
