@@ -16,6 +16,12 @@ export const FALLACIES = [
   "Poisoning the well",
 ] as const;
 
+// The whole-answer verdict names its fallacies from this list (Max, 2026-11-30,
+// "mtere needs to name fallacies"): the line list plus the two the verdict
+// rubric already counted but no list carried, so every counted fallacy has a
+// name and nothing new is invented.
+export const VERDICT_FALLACIES = [...FALLACIES, "Cherry-picking", "Anecdote as evidence", "Red herring"] as const;
+
 export const MOVES = [
   "Us vs. them",
   "Threat to the listener",
@@ -27,6 +33,9 @@ export const MOVES = [
   "Repetition",
   "Citing the record",
   "Direct ask",
+  // Max, 2026-11-30, "every speaker has a rhetorical style": the scorer already
+  // named this move (the dial's own term) and the checker dropped it as off-list.
+  "Selective answer",
 ] as const;
 
 export const APPEALS = ["ethos", "pathos", "logos"] as const;
@@ -42,6 +51,9 @@ export const FALLACY_DEF: Record<string, string> = {
   "Bandwagon": "True because everyone believes it.",
   "Unsupported superlative": "A 'most ever' with nothing to check it against.",
   "Poisoning the well": "Discredits a source before you hear it.",
+  "Cherry-picking": "Picks the numbers that help and leaves out the ones that do not.",
+  "Anecdote as evidence": "One story offered as proof of a general claim.",
+  "Red herring": "Swaps the question for an easier one to answer.",
 };
 
 export const MOVE_DEF: Record<string, string> = {
@@ -55,6 +67,7 @@ export const MOVE_DEF: Record<string, string> = {
   "Repetition": "The same point hammered again.",
   "Citing the record": "A checkable figure or fact.",
   "Direct ask": "A plain request to act.",
+  "Selective answer": "Answers part of the question, or a different one.",
 };
 
 export const MAX_DEVICES = 2;

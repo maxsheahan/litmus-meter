@@ -22,6 +22,9 @@ export interface SavedEntry {
   marks?: string[];
   devices?: Entry["devices"];
   appeal?: Entry["appeal"];
+  dial?: Entry["dial"];
+  shrinks?: boolean;
+  shrinksWhat?: string;
 }
 
 export interface SavedListen {
@@ -49,6 +52,9 @@ export function snapshot(store: MeterStore, startedAt: number, durationMs: numbe
       marks: e.marks,
       devices: e.devices,
       appeal: e.appeal,
+      dial: e.dial,
+      shrinks: e.shrinks,
+      shrinksWhat: e.shrinksWhat,
     })),
   };
 }
@@ -82,7 +88,7 @@ export function restore(listen: SavedListen): MeterStore {
     const e = store.add(s.text, s.tMs, s.seq);
     e.heard = s.heard;
     if (s.status === "scored" || s.status === "noclaim") {
-      store.resolve(e.seq, s.score ?? 1, s.reason ?? "", s.status === "scored", s.text, s.marks ?? [], s.devices ?? [], s.appeal ?? null);
+      store.resolve(e.seq, s.score ?? 1, s.reason ?? "", s.status === "scored", s.text, s.marks ?? [], s.devices ?? [], s.appeal ?? null, s.dial ?? null, typeof s.shrinks === "boolean" ? { shrinks: s.shrinks, what: s.shrinksWhat ?? "" } : null);
     } else {
       store.drop(e.seq);
     }

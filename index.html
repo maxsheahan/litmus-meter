@@ -39,6 +39,10 @@
           <button id="btn-mic" type="button" class="secondary">Use microphone</button>
           <button id="btn-stop" type="button" class="stop" hidden>Stop</button>
         </div>
+        <label class="brief">
+          <span class="label">The question or charge put to the speaker</span>
+          <textarea id="brief" rows="2" maxlength="1500" placeholder="Paste the question first. The meter can only say a line played something down when it knows what was asked."></textarea>
+        </label>
         <p id="hint" class="hint" hidden>Pick the tab in the dialog and tick &ldquo;Share tab audio&rdquo;.</p>
         <p id="error" class="error" role="alert" hidden></p>
 
@@ -52,23 +56,44 @@
           <p id="interim" class="interim" aria-live="off">&nbsp;</p>
         </div>
 
-        <figure class="gauge" aria-label="P/H needle">
-          <svg viewBox="0 0 200 116" role="img" aria-labelledby="gauge-value">
-            <g id="arcs" fill="none" stroke-width="18"></g>
-            <g id="needle" class="needle">
-              <line x1="100" y1="100" x2="100" y2="22" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" />
-            </g>
-            <circle cx="100" cy="100" r="6" fill="var(--ink)" />
-          </svg>
-          <figcaption>
-            <span class="end">Proportionate</span>
-            <span id="gauge-value" class="value">Waiting for the first sentence</span>
-            <span class="end">Hyperbolic</span>
-          </figcaption>
-        </figure>
+        <!-- The live answer (Max, 2026-11-22): the Downplaying meter and the heat
+             line side by side at equal size, per still v4. Made bigger is on the
+             heat line. Lean is not read for speech. -->
+        <section class="answer" aria-labelledby="answer-h">
+          <h2 class="label" id="answer-h">The answer so far</h2>
+          <p id="meter-verdict" class="mverdict idle">Listening</p>
+          <div class="twin">
+            <figure class="mpanel" aria-labelledby="meter-h">
+              <h3 class="label" id="meter-h">Played down? &middot; The meter</h3>
+              <svg class="dial" viewBox="0 0 200 118" role="img" aria-labelledby="meter-count">
+                <path d="M 22 104 A 78 78 0 0 1 99 26" stroke="var(--teal)" stroke-width="22" fill="none" />
+                <path d="M 101 26 A 78 78 0 0 1 178 104" stroke="var(--pale)" stroke-width="22" fill="none" />
+                <g id="meter-needle" class="mneedle idle">
+                  <line x1="100" y1="104" x2="100" y2="19" stroke="var(--ink)" stroke-width="4.4" stroke-linecap="round" />
+                </g>
+                <circle cx="100" cy="104" r="7.6" fill="var(--ink)" />
+              </svg>
+              <figcaption class="feet"><span class="down">Downplaying</span><span>Straight</span></figcaption>
+              <p id="meter-count" class="mcount">No lines read yet</p>
+            </figure>
+            <figure class="mpanel" aria-labelledby="heat-h">
+              <h3 class="label" id="heat-h">How heated?</h3>
+              <div class="heatbig">
+                <p id="heat-value" class="hval">Waiting for the first line</p>
+                <svg class="heatline" viewBox="0 0 400 44" role="img" aria-labelledby="heat-value">
+                  <g id="heat-steps"></g>
+                  <line id="heat-tick" class="htick idle" x1="0" y1="2" x2="0" y2="38" stroke="var(--ink)" stroke-width="4" />
+                </svg>
+                <div class="feet"><span>Cool</span><span>Boiling</span></div>
+              </div>
+            </figure>
+          </div>
+          <p id="meter-say" class="msay" hidden></p>
+          <p class="mnote">Readings are the meter's own. A line counts as played down when it makes the question or charge smaller, even if it also makes something else bigger. The answer is a count, not a verdict; the needle shows the share. Made bigger shows on the heat line. Lean is not read for speech.</p>
+        </section>
 
         <div class="showing">
-          <h2 class="label">Needle is showing</h2>
+          <h2 class="label">Latest scored line</h2>
           <p id="showing" class="sentence">&nbsp;</p>
         </div>
 
