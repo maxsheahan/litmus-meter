@@ -1,0 +1,17 @@
+spec_diff: /tmp/claude-0/s/359477686497/scratchpad/wt-lev/runs/leverette-gallego-v2-20261209/spec-v1.json against pipeline/reference/spec-reference-v1.json
+  justified  answer_row: added: {"ducked": 7, "answered": []}  -- D1 duck reading (duck-read.mjs, line ids added): 7 of 11 claims ducked
+  justified  card.answers_page: added: "how"  -- template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  card.columns: added: [{"speaker": "Mitchell Leverette", "name": "Mitchell Leverette", "role": "Interi  -- template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  card.header: added: {"label": "Sen. Gallego", "text": "Would the CONTAINER Act let states put struct  -- template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  card.pages: added: [{"id": "lines", "title": "Line by line"}, {"id": "how", "title": "How he spoke"  -- template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  card.parts: added: false  -- template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  card.receipts: added: {"Mitchell Leverette": []}  -- template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  card.verdict: added: {"Mitchell Leverette": {"c": "d", "stamp": "Played it down", "line": "1 of 11 pl  -- template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  clips: added: [{"speaker": "Ruben Gallego", "at": 1.0, "question": true, "label": "Sen. Galleg  -- v63 clips array (question + one answer clip)
+  justified  lines[].badge: line key the reference does not carry  -- one call pair on screen at a time: v64 stacks every claim's chips in a single clip and the 828 px row cannot hold eleven; claim 1 shows its call and move, claim 4 (first duck) its duck chip; every claim keeps its call in the heat graph, count and card (Ducked: 7 of 11)
+  justified  lines[].chips: line key the reference does not carry  -- template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  lines[].id: line key the reference does not carry  -- template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  lines[].short: line key the reference does not carry  -- template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  lines[].who: line key the reference does not carry  -- template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  report.speakers: added  -- template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it
+PASS: 0 unjustified or failing, 15 justified

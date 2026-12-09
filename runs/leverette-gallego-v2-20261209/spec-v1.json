@@ -1,12 +1,12 @@
 {
- "template": "template-meter63.html",
+ "template": "template-meter64.html",
  "speaker": "Mitchell Leverette",
  "occasion": "Senate Energy Committee \u00b7 Dec. 9, 2026",
  "voice": {
   "file": "clip.mp4",
   "video": "clip.mp4",
   "start": 1.0,
-  "end": 128.0,
+  "end": 125.07,
   "fade_out": 0.04,
   "cut_note": "clip.mp4 = hearing energy120926 (Senate ISVP, format 712) about 4035.95-4162.6 s (clip time 0 = about hearing 4035.95; yt-dlp section pull *4010-4185, then ffmpeg -ss 25.95 -to 152.60). Footage in clip 1.00 (5 ms RMS: silence clip 0.70-1.20 at -49 to -70 dB, Gallego's 'So' onset 1.22). Footage out clip 125.07 (5 ms RMS: 'security' decays by clip 125.00, gap 125.03-125.13 at -50 to -61 dB, Gallego's 'Mr.' onset 125.15), audio fade-out 0.04 s. No internal cut. Dropped after the out point: Ruben Gallego: Mr. Leverette, have you ever seen what actually happens when you put containers on the border..."
  },
@@ -41,7 +41,7 @@
    "tag": null,
    "appeal": null,
    "use": null,
-   "who": "<b>Mitchell Leverette</b> Nat'l Congress of American Indians"
+   "who": "<b>Mitchell Leverette</b> Interior Department"
   },
   {
    "speaker": "Mitchell Leverette",
@@ -63,7 +63,8 @@
    "use": "narrower",
    "chips": [],
    "short": "In answering your question, this bill will allow\u2026",
-   "who": "<b>Mitchell Leverette</b> Nat'l Congress of American Indians"
+   "who": "<b>Mitchell Leverette</b> Interior Department",
+   "id": "gallego-c1"
   },
   {
    "speaker": "Ruben Gallego",
@@ -88,7 +89,9 @@
    "use": "plain",
    "chips": [],
    "short": "I think it would apply to tribal lands\u2026",
-   "who": "<b>Mitchell Leverette</b> Nat'l Congress of American Indians"
+   "who": "<b>Mitchell Leverette</b> Interior Department",
+   "id": "gallego-c2",
+   "badge": false
   },
   {
    "speaker": "Mitchell Leverette",
@@ -106,7 +109,9 @@
    "use": "plain",
    "chips": [],
    "short": "but I can go back and ask that\u2026",
-   "who": "<b>Mitchell Leverette</b> Nat'l Congress of American Indians"
+   "who": "<b>Mitchell Leverette</b> Interior Department",
+   "id": "gallego-c3",
+   "badge": false
   },
   {
    "speaker": "Ruben Gallego",
@@ -129,9 +134,17 @@
    "tag": null,
    "appeal": "logos",
    "use": "plain",
-   "chips": [],
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
    "short": "I am not sure about that, because no\u2026",
-   "who": "<b>Mitchell Leverette</b> Nat'l Congress of American Indians"
+   "who": "<b>Mitchell Leverette</b> Interior Department",
+   "id": "gallego-c4",
+   "badge": false
   },
   {
    "speaker": "Mitchell Leverette",
@@ -149,7 +162,9 @@
    "use": "plain",
    "chips": [],
    "short": "So I'm not sure that it would be\u2026",
-   "who": "<b>Mitchell Leverette</b> Nat'l Congress of American Indians"
+   "who": "<b>Mitchell Leverette</b> Interior Department",
+   "id": "gallego-c5",
+   "badge": false
   },
   {
    "speaker": "Mitchell Leverette",
@@ -167,7 +182,9 @@
    "use": "plain",
    "chips": [],
    "short": "But I can get more clarification",
-   "who": "<b>Mitchell Leverette</b> Nat'l Congress of American Indians"
+   "who": "<b>Mitchell Leverette</b> Interior Department",
+   "id": "gallego-c6",
+   "badge": false
   },
   {
    "speaker": "Mitchell Leverette",
@@ -185,7 +202,9 @@
    "use": "plain",
    "chips": [],
    "short": "And that's one thing that we're trying to\u2026",
-   "who": "<b>Mitchell Leverette</b> Nat'l Congress of American Indians"
+   "who": "<b>Mitchell Leverette</b> Interior Department",
+   "id": "gallego-c7",
+   "badge": false
   },
   {
    "speaker": "Mitchell Leverette",
@@ -203,7 +222,9 @@
    "use": "plain",
    "chips": [],
    "short": "So we still have some questions as well",
-   "who": "<b>Mitchell Leverette</b> Nat'l Congress of American Indians"
+   "who": "<b>Mitchell Leverette</b> Interior Department",
+   "id": "gallego-c8",
+   "badge": false
   },
   {
    "speaker": "Ruben Gallego",
@@ -228,7 +249,9 @@
    "use": "plain",
    "chips": [],
    "short": "We support the intent of the bill, but\u2026",
-   "who": "<b>Mitchell Leverette</b> Nat'l Congress of American Indians"
+   "who": "<b>Mitchell Leverette</b> Interior Department",
+   "id": "gallego-c9",
+   "badge": false
   },
   {
    "speaker": "Ruben Gallego",
@@ -260,7 +283,9 @@
    "use": "plain",
    "chips": [],
    "short": "We would like to talk to the sponsors\u2026",
-   "who": "<b>Mitchell Leverette</b> Nat'l Congress of American Indians"
+   "who": "<b>Mitchell Leverette</b> Interior Department",
+   "id": "gallego-c10",
+   "badge": false
   },
   {
    "speaker": "Ruben Gallego",
@@ -285,7 +310,9 @@
    "use": "plain",
    "chips": [],
    "short": "We support the intent of this bill because\u2026",
-   "who": "<b>Mitchell Leverette</b> Nat'l Congress of American Indians"
+   "who": "<b>Mitchell Leverette</b> Interior Department",
+   "id": "gallego-c11",
+   "badge": false
   }
  ],
  "card": {
@@ -307,9 +334,9 @@
    {
     "speaker": "Mitchell Leverette",
     "name": "Mitchell Leverette",
-    "role": "Nat'l Congress of American Indians",
+    "role": "Interior Department",
     "answers": {
-     "ducked": 0,
+     "ducked": 7,
      "asked": 11
     }
    }
@@ -494,11 +521,28 @@
    "speaker": "Mitchell Leverette",
    "at": 12.57,
    "label": "Leverette",
-   "who": "<b>Mitchell Leverette</b> Nat'l Congress of American Indians"
+   "who": "<b>Mitchell Leverette</b> Interior Department"
   }
  ],
  "answer_row": {
-  "ducked": 0,
+  "ducked": 7,
   "answered": []
+ },
+ "deviations": {
+  "card.answers_page": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.columns": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.header": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.pages": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.parts": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.receipts": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.verdict": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].chips": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].short": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].who": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "report.speakers": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "clips": "v63 clips array (question + one answer clip)",
+  "lines[].id": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "answer_row": "D1 duck reading (duck-read.mjs, line ids added): 7 of 11 claims ducked",
+  "lines[].badge": "one call pair on screen at a time: v64 stacks every claim's chips in a single clip and the 828 px row cannot hold eleven; claim 1 shows its call and move, claim 4 (first duck) its duck chip; every claim keeps its call in the heat graph, count and card (Ducked: 7 of 11)"
  }
 }
