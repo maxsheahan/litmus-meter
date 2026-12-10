@@ -1,0 +1,92 @@
+{
+ "name": "Kevin Warsh",
+ "role": "Fed chairman",
+ "outlet": "Associated Press",
+ "asked": "Does Trump's email undercut you?",
+ "heads": [
+  {
+   "call": "straight",
+   "heat": 1.4,
+   "text": "You might be disappointed to hear I did not receive one of those emails."
+  },
+  {
+   "call": "straight",
+   "heat": 1.3,
+   "text": "My judgment is that I, for myself, periodically have discussions with the president."
+  },
+  {
+   "call": "downplaying",
+   "heat": 1.6,
+   "text": "I have a good relationship with the president, very good one."
+  },
+  {
+   "call": "downplaying",
+   "heat": 1.3,
+   "text": "I personally am happy to engage with him."
+  },
+  {
+   "call": "downplaying",
+   "heat": 1.3,
+   "text": "His remit is different, but in some sense broader than ours."
+  },
+  {
+   "call": "downplaying",
+   "heat": 1.3,
+   "text": "I'm always interested in his views."
+  },
+  {
+   "call": "downplaying",
+   "heat": 1.6,
+   "text": "And I'm quite secure speaking for myself, communicating with the president, communicating with the Treasury secretary, as I do frequently, and communicating with oversight committees in the Congress."
+  },
+  {
+   "call": "straight",
+   "heat": 1.1,
+   "text": "As to emails that he sent to my fellow governors, I will say I heard about it from them."
+  },
+  {
+   "call": "straight",
+   "heat": 1.1,
+   "text": "And they expressed to me what they received in their emails."
+  },
+  {
+   "call": "downplaying",
+   "heat": 1.3,
+   "text": "Most of what I heard from them is what the email said is what the president has said repeatedly publicly."
+  },
+  {
+   "call": "downplaying",
+   "heat": 1.7,
+   "text": "So none of them took it as that consequential of news."
+  }
+ ],
+ "heat": 1.3,
+ "band": "Proportionate",
+ "style": "Calm reassurance, sidesteps the removal question",
+ "use": {
+  "plain": 4,
+  "bigger": 0,
+  "narrower": 7
+ },
+ "appeals": {
+  "facts": 7,
+  "trust": 4,
+  "emotion": 0
+ },
+ "ducked": 6,
+ "questions": 11,
+ "sub": "Ducked 6 of 11 claims",
+ "end": {
+  "lead": "Read the full story",
+  "url": "litmustimes.com"
+ },
+ "source": "Video and audio: Federal Reserve Board, news conference of December 9, 2026. Scored by the LITMUS meter on December 10.",
+ "payoff": "7 claims made smaller. 6 ducked the question.",
+ "t": {
+  "B": 10.1,
+  "C": 13.7,
+  "D": 21.4,
+  "E": 27.3,
+  "end": 32.0
+ }
+}
