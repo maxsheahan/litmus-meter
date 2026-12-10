@@ -1153,6 +1153,10 @@ def main():
         if words_count(l["text"]) and lw_ / words_count(l["text"]) > UL_SENTENCE_MAX:
             R.add(6, "FAIL", "sentence %.0f%% underlined (max %.0f%%): '%s...'" % (100 * lw_ / words_count(l["text"]), 100 * UL_SENTENCE_MAX, l["text"][:60]))
     R.add(6, "FAIL" if tot and ul / tot > UL_SHARE_MAX else "PASS", "underlined %d of %d answer words = %.0f%% (max %.0f%%)" % (ul, tot, 100 * ul / max(1, tot), 100 * UL_SHARE_MAX))
+    # Max, 2026-12-10: "Nothing looks underlined in those videos": the cloud Shorts shipped with 0 marks and this item passed.
+    moved_ = [l for l in ans if l.get("call") in ("downplaying", "overplaying")]
+    if moved_ and not ul:
+        R.add(6, "FAIL", "nothing is underlined, and %d line(s) are called played down or played up: run add_marks.py on the spec" % len(moved_))
     miss = sorted(set(m["words"] for l in L_ for m in marks_of(l)) - set(k[1] for k in tracks if k[0] == "u"))
     if miss:
         R.add(6, "FAIL", "spec marks never drawn as an underline: %s" % ", ".join(miss))
