@@ -27,3 +27,8 @@ Still open, not blocking: the three disputed machine-transcript words from v2 (t
 - Narration vo-v1 reused and re-ordered to the beats (no spend): starts by take 1-6 = v4/starts.txt (94.1 99.2 115.4 104.2 107.7 121.3); end_tail PASS 1.52 s; -14.8 LUFS, -2.2 dBTP.
 - Intro lengthened to 5.4 s (v4/intro-warsh-5.4s.html). Title names the people. The first upload 8mllyfjqISw (v3) is superseded: Max to delete or privatize it in Studio (our key cannot).
 - check_short was not re-run on v4 (its spec model has no new end screen); frames and narration order checked by eye and Whisper.
+
+## v4b (19:25Z): Max "Revoice" (14 s after tapping Upload): uploaded UNLISTED KyJLjYeFB9c, the Short of record
+- Narration line 3 re-voiced as "Made smaller: the concern that Trump's email undercuts his authority." (vo-v2/03, ElevenLabs, header-reported billed 30). Other five lines are the vo-v1 takes. Description finding line says "Trump's email" too.
+- Same picture as v4; same starts; end_tail PASS 1.52 s; -14.8 LUFS, -2.2 dBTP. Whisper on the narration confirms the order and the new wording.
+- Superseded uploads, both unlisted, for Max to delete or privatize in Studio: 8mllyfjqISw (v3), gZdQyzxEc7c (v4 before the re-voice).
