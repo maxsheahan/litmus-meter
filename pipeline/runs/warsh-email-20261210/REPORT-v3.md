@@ -1,6 +1,6 @@
 # warsh-email-20261210: v3 (2026-12-10, session thread "Build today's Short with new intro")
 
-**Result: BUILT, NOT UPLOADED.** Waiting for Max's OK to upload unlisted. final.mp4 replaced with v3 (md5 aab5045bf5d02fe2806bef11e9c06e73, 1080x1920, 125.4 s, 19.4 MB).
+**Result: UPLOADED UNLISTED** on Max's OK (decision card, 18:56Z): video 8mllyfjqISw, https://youtube.com/shorts/8mllyfjqISw. publish_due.py makes it public at 6 PM PT. final.mp4 replaced with v3 (md5 aab5045bf5d02fe2806bef11e9c06e73, 1080x1920, 125.4 s, 19.4 MB).
 
 What changed from v2 (held at the audit gate this morning):
 - Template: `template-meter67.html` = v66 (PR #13, branch claude/daily-runs-cloudflare-token-rmff34: live call badge, page 2 headline = page 1 count, CALM/HOT unclipped) + v67: in a single answer clip the duck chip, the gray "Ducked" box and the gray gauge are live, shown only while the claim scored last is ducked; every ducked line (captions c2 to c7 = plan rugaber-3 to -8) carries its duck chip. Clears audit v2 items A and G.
