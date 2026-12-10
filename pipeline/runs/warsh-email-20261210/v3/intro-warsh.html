@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html><head><meta charset=utf-8>
+<style>
+@font-face{font-family:A;src:url(file:///root/shorts-env/node_modules/@fontsource/archivo/files/archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:N;font-weight:500;src:url(file:///root/shorts-env/node_modules/@fontsource/newsreader/files/newsreader-latin-500-normal.woff2)}
+@font-face{font-family:I;font-weight:600;src:url(file:///root/shorts-env/node_modules/@fontsource/instrument-sans/files/instrument-sans-latin-600-normal.woff2)}
+:root{--ink:#1E1F22;--paper:#F1F0ED;--down:#2F7F86;--up:#C05A16}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#2a2d33}
+/* stand-in for the blurred hearing footage */
+#bg{position:absolute;inset:-60px;filter:blur(30px) brightness(.72)}
+#bg i{position:absolute;border-radius:50%;filter:blur(40px);opacity:.55}
+#wrap{position:absolute;inset:0;padding:250px 192px 420px 60px}
+.ob{position:absolute;left:60px;background:var(--paper);border-top:10px solid var(--ink);font-family:A;font-weight:900;font-stretch:76%;text-transform:uppercase;font-size:86px;line-height:.94;padding:16px 24px 20px;color:var(--ink);transform-origin:0 0}
+#top{top:250px}#bot{bottom:420px}
+.mk{display:flex;align-items:center;gap:12px;font-family:A;font-weight:900;font-size:26px;letter-spacing:.2em;margin-bottom:10px;height:28px}
+.ramp{display:flex;gap:4px;align-items:flex-end}.ramp i{width:8px;height:22px;border-radius:2px;transform-origin:50% 100%}
+.ln{display:block;white-space:nowrap;transform-origin:0 60%}
+.w{display:inline-block;transform-origin:50% 70%}
+em{font-style:normal}
+.d{color:var(--down)}.u{color:var(--up)}
+#ul1,#ul2{position:absolute;height:10px;bottom:-4px;left:0;transform-origin:0 50%}
+#ul1{background:var(--down)}#ul2{background:var(--up)}
+#g{position:absolute;left:50%;top:860px;width:520px;margin-left:-306px;transform-origin:50% 90%}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+</style></head>
+<style>
+.q{font-family:N;font-weight:500;text-transform:none;font-size:58px;line-height:1.12;margin-top:6px;white-space:normal;width:760px}
+.q .w{opacity:0;margin-right:.24em}
+.lab{font-size:40px;letter-spacing:.06em;color:#63646A}
+#slot{display:inline-block;min-width:10px;padding:0 14px;color:#F1F0ED;background:var(--ink);transform-origin:0 60%}
+#frz{position:absolute;left:60px;top:860px;font-family:A;font-weight:900;font-stretch:80%;font-size:40px;letter-spacing:.2em;color:#F1F0ED;opacity:0;display:flex;align-items:center;gap:14px}
+#frz b{display:inline-block;width:14px;height:44px;background:#F1F0ED;margin-right:6px}
+#arr{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none}
+</style><body>
+<div id=bg><img src="bg.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>
+<div class=ob id=top><div class=mk><span class=ramp id=ramp></span><span id=lit></span></div><span class="ln lab" id=t1>AP asked the Fed chairman:</span><div class=q id=qq></div></div>
+<div class=ob id=bot><span class=ln id=b1>Did they</span><span class=ln id=b2><span id=slot>answer?</span></span></div>
+<div id=flash></div><script>
+const RAMP=["#C0C9CE","#B7AE8E","#C1893C","#C05A16","#AD3118"];const $=id=>document.getElementById(id);
+$("ramp").innerHTML=RAMP.map(c=>`<i style="background:${c}"></i>`).join("");
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));const easeOut=x=>1-Math.pow(1-clamp(x),3);
+const back=(x,s=2.2)=>{x=clamp(x)-1;return 1+x*x*((s+1)*x+s)};
+function slam(el,t,t0,dur=0.22,from=1.55){const k=(t-t0)/dur;if(k<0){el.style.opacity=0;return}el.style.opacity=clamp(k*3);const s=from+(1-from)*back(k,1.6);el.style.transform=`scale(${s.toFixed(4)})`;}
+function box(t,el,t0,dx,dy){const k=back((t-t0)/0.32,1.4);el.style.opacity=t>=t0?1:0;el.style.transform=`translate(${(dx*(1-k)).toFixed(1)}px,${(dy*(1-k)).toFixed(1)}px)`;}
+function head(t){[...$("ramp").children].forEach((b,i)=>{const k=back((t-0.18-i*0.05)/0.18,2.6);b.style.transform=`scaleY(${Math.max(0,k).toFixed(3)})`;});const L="LITMUS",n=Math.floor(clamp((t-0.30)/0.22)*L.length+1e-6);$("lit").textContent=L.slice(0,n);}
+function words(t,id,t0,gap){[...$(id).children].forEach((w,i)=>{const k=(t-t0-i*gap)/0.16;w.style.opacity=clamp(k*3);w.style.transform=`translateY(${(18*(1-back(k,2))).toFixed(1)}px)`;});}
+function kick(t,t0){const ks=t-t0,sh=ks>0&&ks<0.3?Math.sin(ks*70)*10*(1-ks/0.3):0;document.body.style.transform=`translate(${sh.toFixed(1)}px,${(sh*0.4).toFixed(1)}px)`;$("flash").style.opacity=ks>0&&ks<0.12?(0.18*(1-ks/0.12)).toFixed(3):0;}
+const Q="So I just have to ask about the president’s email to governors over the weekend.";
+document.querySelectorAll(".q").forEach(e=>e.innerHTML=Q.split(" ").map(w=>`<span class=w>${w}</span>`).join(""));
+</script><script>
+const STAMPS=[["answer?","#2F7F86"],["dodge?","#C05A16"],["change the subject?","#45464B"]];
+window.frame=function(t){$("bg").style.transform=`scale(${(1+0.035*t/4.4).toFixed(4)})`;
+ box(t,$("top"),0.10,-900,0);head(t);slam($("t1"),t,0.48,0.2,1.3);words(t,"qq",0.75,0.09);
+ box(t,$("bot"),1.95,0,500);slam($("b1"),t,2.05,0.2,1.4);
+ const s=$("slot");if(t<2.35){s.parentNode.style.opacity=0}else{s.parentNode.style.opacity=1;
+  if(t<3.05){const i=Math.floor((t-2.35)/0.115)%3;s.textContent=STAMPS[i][0];s.style.background=STAMPS[i][1];s.style.fontSize=STAMPS[i][0].length>12?"44px":"";s.style.transform=`scale(${(1+0.06*Math.sin((t-2.35)*55)).toFixed(3)})`;}
+  else{s.textContent="answer?";s.style.fontSize="";s.style.background="#AD3118";const k=(t-3.05)/0.25;s.style.transform=`scale(${(1.5-0.5*back(k,1.8)).toFixed(3)})`;}}
+ kick(t,3.08);};frame(0);</script></body></html>

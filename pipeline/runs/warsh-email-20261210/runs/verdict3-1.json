@@ -1,0 +1,66 @@
+{
+ "verdict": {
+  "score": 1.3,
+  "band": "Proportionate",
+  "base": 1.31,
+  "raised": [],
+  "dims": {
+   "framing": 1.6,
+   "language": 1.3,
+   "sourcing": 1.2,
+   "fallacies": 1,
+   "structure": 1.2
+  },
+  "fallacies": []
+ },
+ "style_name": "Downplays the email, skips the removal question",
+ "summary_text": "The speaker said he did not receive one of the emails sent to Fed governors. He said he talks with the president from time to time, has a very good relationship with him, and is interested in his views. He said he also communicates often with the Treasury secretary and with oversight committees in Congress. He said he learned about the emails from his fellow governors. He said they told him the content matched what the president has said in public, so none of them saw it as very consequential news. He did not address the question about possible future efforts to remove governors.",
+ "why": "The speaker answered in plain, measured terms, saying \"none of them took it as that consequential of news,\" and he did not use loaded framing, intense language or fallacies.",
+ "line_stats": {
+  "lines": 11,
+  "score": 1.4,
+  "band": "Proportionate",
+  "counts": {
+   "Proportionate": 8,
+   "Grounded": 3,
+   "Mixed Signals": 0,
+   "Running Hot": 0,
+   "Hyperbolic": 0
+  },
+  "hottest": [
+   {
+    "seq": 11,
+    "text": "So none of them took it as that consequential of news.",
+    "score": 1.7,
+    "reason": "Calm wording; \"not that consequential of news\" gently shrinks the email's weight."
+   },
+   {
+    "seq": 3,
+    "text": "I have a good relationship with the president, very good one.",
+    "score": 1.6,
+    "reason": "A plain personal statement, with mild emphasis added by repeating it as \"very good one\"."
+   },
+   {
+    "seq": 7,
+    "text": "And I'm quite secure speaking for myself, communicating with the president, communicating with the Treasury secretary, as I do frequently, and communicating with oversight committees in the Congress.",
+    "score": 1.6,
+    "reason": "Calm, measured self-description; \"quite secure\" is a mild note of self-assurance with no loaded terms."
+   }
+  ],
+  "calmest": [
+   {
+    "seq": 8,
+    "text": "As to emails that he sent to my fellow governors, I heard about it from them.",
+    "score": 1.1,
+    "reason": "A plain, neutral account of how he learned of the emails, with no loaded words."
+   },
+   {
+    "seq": 9,
+    "text": "And they expressed to me what they received in their emails.",
+    "score": 1.1,
+    "reason": "Plain account of how the governors told him about the emails, with neutral verbs and no loaded words."
+   }
+  ]
+ },
+ "cost_usd": 0
+}

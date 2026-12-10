@@ -1,0 +1,600 @@
+{
+ "template": "template-meter65.html",
+ "speaker": "Kevin Warsh",
+ "occasion": "Federal Reserve news conference \u00b7 Dec. 9, 2026",
+ "voice": {
+  "file": "clip.mp4",
+  "video": "clip.mp4",
+  "start": 1.0,
+  "end": 89.7,
+  "fade_out": 0.04,
+  "cut_note": "clip.mp4 = the Federal Reserve's own video of the Dec. 9, 2026 FOMC press conference (federalreserve.gov/monetarypolicy/fomcpresconf20261209.htm, Brightcove video 6409483368112, 1280x720) video seconds 792.0-882.2 (yt-dlp section pull *770-910 saved as src.mp4, then ffmpeg -ss 22.0 -to 112.2; clip time 0 = video 792.0). Footage in clip 1.00 (50 ms RMS on src48.wav: silence src 21.55-23.15 at -55 to -65 dB, Rugaber's 'Thank you' onset src 23.20 = clip 1.20). Footage out clip 89.70 (Warsh's 'news' decays by src 111.40 = clip 89.40; silence src 111.40-113.05 at -55 to -63 dB; the moderator's next call starts about src 113.1), audio fade-out 0.04 s. No internal cut. Dropped before the in point: the moderator's 'Chris'. Dropped after the out point: the next question (ABC News)."
+ },
+ "source_line": "Video and audio: Federal Reserve Board, news conference of December 9, 2026. Scored by the LITMUS meter on December 10.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "Chris Rugaber",
+   "text": "Thank you. Chris Rugaber, Associated Press.",
+   "at": 1.24,
+   "until": 4.16,
+   "who": "<b>Chris Rugaber</b> Associated Press"
+  },
+  {
+   "speaker": "Chris Rugaber",
+   "text": "So I just have to ask about the president's email to governors over the weekend.",
+   "at": 4.58,
+   "until": 9.16,
+   "who": "<b>Chris Rugaber</b> Associated Press"
+  },
+  {
+   "speaker": "Chris Rugaber",
+   "text": "Can you speak to this, confirm it, and are you worried it undercuts your authority as chairman?",
+   "at": 10.1,
+   "until": 14.14,
+   "who": "<b>Chris Rugaber</b> Associated Press"
+  },
+  {
+   "speaker": "Chris Rugaber",
+   "text": "And also, are you worried about the focus on the Board of Governors and what that might mean for his next steps,",
+   "at": 14.6,
+   "until": 19.68,
+   "who": "<b>Chris Rugaber</b> Associated Press"
+  },
+  {
+   "speaker": "Chris Rugaber",
+   "text": "such as potential future efforts to remove governors?",
+   "at": 20.3,
+   "until": 23.92,
+   "who": "<b>Chris Rugaber</b> Associated Press"
+  },
+  {
+   "speaker": "Chris Rugaber",
+   "text": "Thank you.",
+   "at": 24.58,
+   "until": 25.1,
+   "who": "<b>Chris Rugaber</b> Associated Press"
+  },
+  {
+   "speaker": "Kevin Warsh",
+   "text": "So I'm not going to have a ton for you on that.",
+   "at": 25.42,
+   "until": 27.75,
+   "who": "<b>Kevin Warsh</b> Fed chairman",
+   "claim": false,
+   "heat": 1.1,
+   "status": "noclaim",
+   "call": null,
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": null,
+   "use": null
+  },
+  {
+   "speaker": "Kevin Warsh",
+   "text": "You might be disappointed to hear I did not receive one of those emails.",
+   "at": 27.84,
+   "until": 32.36,
+   "who": "<b>Kevin Warsh</b> Fed chairman",
+   "chips": [],
+   "short": "Did not receive one",
+   "id": "rugaber-c1",
+   "claim": true,
+   "heat": 1.4,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "I did not receive one of those emails"
+   },
+   "appeal": "logos",
+   "use": "plain"
+  },
+  {
+   "speaker": "Kevin Warsh",
+   "text": "My judgment is that I, for myself, periodically have discussions with the president.",
+   "at": 32.8,
+   "until": 41.4,
+   "who": "<b>Kevin Warsh</b> Fed chairman",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "Talks with the president",
+   "id": "rugaber-c2",
+   "claim": true,
+   "heat": 1.3,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "I, for myself, periodically have discussions"
+   },
+   "appeal": "logos",
+   "use": "plain",
+   "badge": false
+  },
+  {
+   "speaker": "Kevin Warsh",
+   "text": "I have a good relationship with the president, very good one.",
+   "at": 42.24,
+   "until": 45.18,
+   "who": "<b>Kevin Warsh</b> Fed chairman",
+   "chips": [],
+   "short": "A good relationship",
+   "id": "rugaber-c3",
+   "badge": false,
+   "claim": true,
+   "heat": 1.6,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "concern that White House pressure undercuts his authority",
+   "grew": null,
+   "tag": null,
+   "appeal": "ethos",
+   "use": "credit"
+  },
+  {
+   "speaker": "Kevin Warsh",
+   "text": "I personally am happy to engage with him.",
+   "at": 45.9,
+   "until": 48.24,
+   "who": "<b>Kevin Warsh</b> Fed chairman",
+   "chips": [],
+   "short": "Happy to engage",
+   "id": "rugaber-c4",
+   "badge": false,
+   "claim": true,
+   "heat": 1.3,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "concern that the president's pressure undercuts his authority",
+   "grew": null,
+   "tag": null,
+   "appeal": "ethos",
+   "use": "credit"
+  },
+  {
+   "speaker": "Kevin Warsh",
+   "text": "His remit is different, but in some sense broader than ours.",
+   "at": 48.92,
+   "until": 52.5,
+   "who": "<b>Kevin Warsh</b> Fed chairman",
+   "chips": [],
+   "short": "His remit is broader",
+   "id": "rugaber-c5",
+   "badge": false,
+   "claim": true,
+   "heat": 1.3,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "concern the White House email undercuts his authority",
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "narrower"
+  },
+  {
+   "speaker": "Kevin Warsh",
+   "text": "I'm always interested in his views.",
+   "at": 52.68,
+   "until": 54.36,
+   "who": "<b>Kevin Warsh</b> Fed chairman",
+   "chips": [],
+   "short": "Interested in his views",
+   "id": "rugaber-c6",
+   "badge": false,
+   "claim": true,
+   "heat": 1.3,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "the concern that the president's email undercuts his authority",
+   "grew": null,
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "always interested in his views"
+   },
+   "appeal": "ethos",
+   "use": "credit"
+  },
+  {
+   "speaker": "Kevin Warsh",
+   "text": "And I'm quite secure speaking for myself, communicating with the president,",
+   "at": 55.18,
+   "until": 59.18,
+   "who": "<b>Kevin Warsh</b> Fed chairman",
+   "chips": [],
+   "short": "Quite secure",
+   "id": "rugaber-c7",
+   "badge": false,
+   "claim": true,
+   "heat": 1.6,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "concern the email undercuts his authority",
+   "grew": null,
+   "tag": null,
+   "appeal": "ethos",
+   "use": "narrower",
+   "full_text": "And I'm quite secure speaking for myself, communicating with the president, communicating with the Treasury secretary, as I do frequently, and communicating with oversight committees in the Congress."
+  },
+  {
+   "speaker": "Kevin Warsh",
+   "text": "communicating with the Treasury secretary, as I do frequently, and communicating with oversight committees in the Congress.",
+   "at": 59.54,
+   "until": 66.48,
+   "who": "<b>Kevin Warsh</b> Fed chairman",
+   "chips": [],
+   "short": "Quite secure",
+   "id": "rugaber-c7",
+   "badge": false,
+   "claim": true,
+   "heat": 1.6,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "concern the email undercuts his authority",
+   "grew": null,
+   "tag": null,
+   "appeal": "ethos",
+   "use": "narrower",
+   "cont": true
+  },
+  {
+   "speaker": "Kevin Warsh",
+   "text": "As to emails that he sent to my fellow governors, I will say I heard about it from them.",
+   "at": 67.1,
+   "until": 72.16,
+   "who": "<b>Kevin Warsh</b> Fed chairman",
+   "chips": [],
+   "short": "Heard from governors",
+   "id": "rugaber-c8",
+   "badge": false,
+   "claim": true,
+   "heat": 1.1,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain"
+  },
+  {
+   "speaker": "Kevin Warsh",
+   "text": "And they expressed to me what they received in their emails.",
+   "at": 72.82,
+   "until": 78.38,
+   "who": "<b>Kevin Warsh</b> Fed chairman",
+   "chips": [],
+   "short": "They told me",
+   "id": "rugaber-c9",
+   "badge": false,
+   "claim": true,
+   "heat": 1.1,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain"
+  },
+  {
+   "speaker": "Kevin Warsh",
+   "text": "Most of what I heard from them is what the email said is what the president has said repeatedly publicly.",
+   "at": 78.82,
+   "until": 85.5,
+   "who": "<b>Kevin Warsh</b> Fed chairman",
+   "chips": [],
+   "short": "Said publicly before",
+   "id": "rugaber-c10",
+   "badge": false,
+   "claim": true,
+   "heat": 1.3,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "the significance of the White House email to governors",
+   "grew": null,
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "what the president has said repeatedly publicly"
+   },
+   "appeal": "logos",
+   "use": "narrower"
+  },
+  {
+   "speaker": "Kevin Warsh",
+   "text": "So none of them took it as that consequential of news.",
+   "at": 85.9,
+   "until": 89.4,
+   "who": "<b>Kevin Warsh</b> Fed chairman",
+   "chips": [],
+   "short": "Not that consequential",
+   "id": "rugaber-c11",
+   "badge": false,
+   "claim": true,
+   "heat": 1.7,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "the email's impact on his authority",
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "credit"
+  }
+ ],
+ "card": {
+  "pages": [
+   {
+    "id": "lines",
+    "title": "Line by line",
+    "at": 0.0
+   },
+   {
+    "id": "used",
+    "title": "What he used",
+    "at": 10.7
+   },
+   {
+    "id": "how",
+    "title": "How he spoke",
+    "at": 20.1
+   }
+  ],
+  "columns": [
+   {
+    "speaker": "Kevin Warsh",
+    "name": "Kevin Warsh",
+    "role": "Fed chairman",
+    "answers": {
+     "ducked": 6,
+     "asked": 11
+    }
+   }
+  ],
+  "verdict": {
+   "Kevin Warsh": {
+    "c": "d",
+    "stamp": "Played it down",
+    "line": "7 of 11 played it down."
+   }
+  },
+  "receipts": {
+   "Kevin Warsh": []
+  },
+  "header": {
+   "label": "Chris Rugaber",
+   "text": "Does the president's email undercut you?"
+  },
+  "answers_page": "how",
+  "parts": false,
+  "moves": true,
+  "lean": true,
+  "noUse": true,
+  "gap": 28
+ },
+ "target": {
+  "smaller": "the concern that the president's email undercuts his authority",
+  "source": "calls-3run.json shrinks_what for rugaber-4 to rugaber-8 (readings-1..3.json), five of the seven lines counted as made smaller: 'concern that White House pressure undercuts his authority', 'concern the White House email undercuts his authority', 'the concern that the president's email undercuts his authority'. Wording by the Producer in the asker's terms (no label-key tooling in the cloud).",
+  "scope": "line",
+  "from_at": 42.24
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmustimes.com",
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered",
+  "secs": 4.53
+ },
+ "hold": {
+  "secs": 28.2
+ },
+ "reference_note": "Built from pipeline/reference/spec-reference-v1.json (Producer run warsh-email-20261210, v2 after the audit).",
+ "clips": [
+  {
+   "speaker": "Chris Rugaber",
+   "at": 1.0,
+   "question": true,
+   "label": "Chris Rugaber",
+   "who": "<b>Chris Rugaber</b> Associated Press",
+   "answerer": "Kevin Warsh",
+   "asked": "Does the president's email undercut you?"
+  },
+  {
+   "speaker": "Kevin Warsh",
+   "at": 25.42,
+   "label": "Chris Rugaber",
+   "who": "<b>Kevin Warsh</b> Fed chairman",
+   "asked": "Does the president's email undercut you?"
+  }
+ ],
+ "answer_row": {
+  "ducked": 6,
+  "answered": []
+ },
+ "deviations": {
+  "card.answers_page": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.columns": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.header": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.pages": "v63/v64 card pages; at = seconds after close, ordered and paced to the narration (style+count / made smaller+move / heat)",
+  "card.parts": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.receipts": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.verdict": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].chips": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].short": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].who": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "report.speakers": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "clips": "v63 clips array: one question clip (the reporter) and one answer clip",
+  "lines[].id": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "answer_row": "D1 duck reading (duck-read.mjs, line ids added): 6 of 11 claims ducked",
+  "lines[].badge": "one call pair for the single answer clip: v64/v65 hold every claim's chips through a clip and the 828 px row holds about one pair; the first claim shows its call and the first ducked claim its duck chip, the rest keep their calls in the graph, count and card (Ducked: 6 of 11)",
+  "endcard.secs": "3.2 -> 4.5: end-card music tail (Max 2026-12-08)",
+  "hold.secs": "24 -> 28.2: the six narration lines with each card page held after its line; producer.md: hold the card longer rather than cut",
+  "narration": "narration takes and their starts, for check_short items 13/14",
+  "lines[].full_text": "the whole scored sentence, kept on the head line of the split caption",
+  "lines[].text": "rugaber-9 caption carries the spoken \"I will say\" that the scored plan line left out (audit v1, item 2); the reading is of the sentence without those three words",
+  "lines[].cont": "caption layout only: the scored sentence rugaber-8 ('And I'm quite secure ... in the Congress.') is shown as two caption lines because 31 words overran the chip row (check item 17); the second half is a continuation line (cont: true, same id; the template's own v26 chunk mechanism) so it is one claim with one call, landing at its last word. The count is unchanged (11 claims)."
+ },
+ "asked": "Are you worried the president's email undercuts your authority as chairman?",
+ "report": {
+  "style": "Calm reassurance, sidesteps the removal question",
+  "heat": 1.3,
+  "band": "Proportionate",
+  "dims": [
+   [
+    "framing",
+    "How he framed it",
+    1.6,
+    false
+   ],
+   [
+    "language",
+    "Loaded words",
+    1.3,
+    false
+   ],
+   [
+    "sourcing",
+    "One-sided",
+    1.2,
+    false
+   ],
+   [
+    "fallacies",
+    "Faulty reasoning",
+    1.1,
+    false
+   ],
+   [
+    "structure",
+    "Built for effect",
+    1.3,
+    false
+   ]
+  ],
+  "fallacies": [],
+  "moves": [
+   {
+    "label": "Selective answer",
+    "n": 4,
+    "def": "Answers a narrower question."
+   }
+  ],
+  "appeals": {
+   "facts": 7,
+   "trust": 4,
+   "emotion": 0
+  },
+  "hottest": {
+   "score": 1.7,
+   "text": "So none of them took it as that consequential of news.",
+   "short": "None of them took it as that consequential\u2026"
+  },
+  "use": {
+   "numbers": 7,
+   "narrower": 3,
+   "credit": 4,
+   "bigger": 0,
+   "plain": 4
+  },
+  "run": {
+   "dial": "video-dial-majority.json",
+   "readings": "video-readings.json",
+   "verdict": "verdict.json"
+  },
+  "speakers": {
+   "Kevin Warsh": {
+    "style": "Calm reassurance, sidesteps the removal question",
+    "heat": 1.3,
+    "band": "Proportionate",
+    "dims": [
+     [
+      "framing",
+      "How he framed it",
+      1.6,
+      false
+     ],
+     [
+      "language",
+      "Loaded words",
+      1.3,
+      false
+     ],
+     [
+      "sourcing",
+      "One-sided",
+      1.2,
+      false
+     ],
+     [
+      "fallacies",
+      "Faulty reasoning",
+      1.1,
+      false
+     ],
+     [
+      "structure",
+      "Built for effect",
+      1.3,
+      false
+     ]
+    ],
+    "fallacies": [],
+    "moves": [
+     {
+      "label": "Selective answer",
+      "n": 4,
+      "def": "Answers a narrower question."
+     }
+    ],
+    "appeals": {
+     "facts": 7,
+     "trust": 4,
+     "emotion": 0
+    },
+    "hottest": {
+     "score": 1.7,
+     "text": "So none of them took it as that consequential of news.",
+     "short": "None of them took it as that consequential\u2026"
+    },
+    "use": {
+     "numbers": 7,
+     "narrower": 3,
+     "credit": 4,
+     "bigger": 0,
+     "plain": 4
+    }
+   }
+  }
+ },
+ "narration": {
+  "files": [
+   "vo-v1/01.wav",
+   "vo-v1/02.wav",
+   "vo-v1/03.wav",
+   "vo-v1/04.wav",
+   "vo-v1/05.wav",
+   "vo-v1/06.wav"
+  ],
+  "starts_after_close": [
+   0.4,
+   5.4,
+   10.8,
+   16.3,
+   20.2,
+   28.3
+  ],
+  "note": "vo-v1 takes; starts measured from the close"
+ }
+}

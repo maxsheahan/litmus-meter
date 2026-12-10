@@ -1,0 +1,643 @@
+{
+ "video": "/root/run/final.mp4",
+ "video_md5": "aab5045bf5d02fe2806bef11e9c06e73",
+ "spec": "/root/run/spec-check.json",
+ "spec_md5": "5d0d41dc63361e9c5f95ca2743b6fe56",
+ "template": "/home/user/litmus-meter/scripts/shorts/template-meter67.html",
+ "mode": "video",
+ "mix": null,
+ "checked_at": "2026-12-10 18:30:48",
+ "runtime_s": 51.2,
+ "whisper_runs": 0,
+ "whisper_cache_hits": 156,
+ "item_secs": {
+  "1": 38.5,
+  "28": 0.0,
+  "20": 5.1,
+  "14": 0.4,
+  "36": 0.0,
+  "37": 0.0,
+  "31": 0.0,
+  "5": 3.5,
+  "6": 0.0,
+  "4": 0.0,
+  "40": 0.0,
+  "7": 0.0,
+  "8": 0.0,
+  "25": 0.0,
+  "26": 0.0,
+  "33": 0.1,
+  "41": 0.0,
+  "48": 0.0,
+  "43": 0.0,
+  "45": 0.0,
+  "42": 0.0,
+  "9": 0.0,
+  "10": 0.0,
+  "11": 0.0,
+  "13": 0.3,
+  "17": 3.2,
+  "18": 0.0,
+  "35": 0.0,
+  "38": 0.0,
+  "29": 0.0,
+  "19": 0.0,
+  "34": 0.0,
+  "30": 0.0,
+  "23": 0.0,
+  "22": 0.0,
+  "39": 0.0
+ },
+ "timing": [
+  "onsets: 16 words in 3.1 s, 4 parallel"
+ ],
+ "overall": "INCOMPLETE",
+ "exit_code": 3,
+ "fails": 0,
+ "not_measured": 7,
+ "not_applicable": 0,
+ "rows": [
+  {
+   "item": 1,
+   "title": "Clip joins: flash/foreign frames, clicks, words cut at edits, sync",
+   "status": "NOT-MEASURED",
+   "evidence": [
+    "no cut-away-and-back under 0.5 s in the footage (steps over 10 checked 4.400-93.100)",
+    "no shot of <= 2 frames within 3 frames of a join (joins 4.400)",
+    "footage frames 132-2780 each match source clip.mp4 frame n-132+30 (no slip over 1.0 luma)",
+    "click scan at 14 edit points: 4.40 0.05x, 93.10 0.05x, 93.11 0.07x, 97.87 0.05x, 98.11 0.28x, 102.45 0.05x, 103.51 0.22x, 108.79 0.36x, 109.01 0.10x, 111.77 0.08x, 112.91 0.41x, 119.95 0.30x, 121.01 0.46x, 123.93 0.11x",
+    "NOT-MEASURED: no speech stem: words cut at audio edits not measured (needs --stems)",
+    "sync against the source: tape audio -26.0 ms from the spec mapping, picture +0 frame(s); apart by 0.78 frames (max 1)"
+   ],
+   "fails": [],
+   "partial": "left to the judgment audit: whole thought at every in/out (judgment-items.md)"
+  },
+  {
+   "item": 4,
+   "title": "Word onsets measured (sliding whisper + RMS)",
+   "status": "PASS",
+   "evidence": [
+    "14 word onsets on the video's audio (RMS on the mix) (latest 2.2 s whisper window start that still hears the word first or second, 0.05 s steps, then the RMS rise): 'did' 32.670 (w 32.690); 'good' 45.860 (w 45.880); 'relationship' 46.040 (w 46.205); 'happy' 50.000 (w 50.030); 'engage' 50.780 (w 50.780); 'broader' 55.180 (w 55.220); 'ours' 55.640 (w 55.640); 'always' 56.240 (w 56.380); 'interested' 56.720 (w 56.705); 'secure' 59.350 (w 59.390); 'what' 86.650 (w 86.670); 'publicly' 88.450 (w 88.460); 'took' 89.980 (w 89.960); 'consequential' 91.830 (w 91.835); 0 whisper runs"
+   ],
+   "fails": []
+  },
+  {
+   "item": 5,
+   "title": "Nothing lands before its words",
+   "status": "NOT-MEASURED",
+   "evidence": [
+    "u 'did not receive one of those emails' first visible 32.667 vs 'did not receive one of those emails' (its own words) onset 32.670 (whisper 32.690, RMS 32.67): EARLY by 0.00 s",
+    "NOT-MEASURED: badge '\u25cf Straight' lands 35.767: 'emails.' not heard near 35.76",
+    "chip 'Ducked the question' first visible 45.433 vs 'did not receive one of those emails' (the dodge it names (first underlined words of the answer)) onset 32.670 (whisper 32.690, RMS 32.67): after by 12.76 s",
+    "u 'a good relationship' first visible 45.700 vs 'a good relationship' (its own words) onset 45.860 measured on 'good', allowing 0.2 s for untimed 'a' (whisper 45.880, RMS 45.86): EARLY by 0.16 s",
+    "NOT-MEASURED: badge '\u25bc Played down' lands 48.600: 'emails.' not heard near 35.76",
+    "u 'happy to engage' first visible 50.000 vs 'happy to engage' (its own words) onset 50.000 (whisper 50.030, RMS 50.0): after by 0.00 s",
+    "u 'broader than ours' first visible 55.233 vs 'broader than ours' (its own words) onset 55.180 (whisper 55.220, RMS 55.18): after by 0.05 s",
+    "u 'always interested' first visible 56.367 vs 'always interested' (its own words) onset 56.240 (whisper 56.380, RMS 56.24): after by 0.13 s",
+    "NOT-MEASURED: u 'quite secure' lands 58.967: 'quite secure' not heard near 58.95",
+    "NOT-MEASURED: badge '\u25cf Straight' lands 75.567: 'emails.' not heard near 35.76",
+    "u 'what the president has said repeatedly p' first visible 86.733 vs 'what the president has said repeatedly p' (its own words) onset 86.650 (whisper 86.670, RMS 86.65): after by 0.08 s",
+    "NOT-MEASURED: badge '\u25bc Played down' lands 88.900: 'emails.' not heard near 35.76",
+    "u 'took it as that consequential' first visible 90.000 vs 'took it as that consequential' (its own words) onset 89.980 (whisper 89.960, RMS 89.98): after by 0.02 s"
+   ],
+   "fails": []
+  },
+  {
+   "item": 6,
+   "title": "Underlines: right words, start/end on them, share",
+   "status": "PASS",
+   "evidence": [
+    "underline 'a good relationship' 45.700 -> complete 46.933; words 45.860 -> last word 46.040",
+    "underline 'happy to engage' 50.000 -> complete 51.533; words 50.000 -> last word 50.780",
+    "underline 'always interested' 56.367 -> complete 57.667; words 56.240 -> last word 56.720",
+    "underline 'took it as that consequential' 90.000 -> complete 92.200; words 89.980 -> last word 91.830",
+    "underlined 32 of 234 answer words = 14% (max 25%)"
+   ],
+   "fails": []
+  },
+  {
+   "item": 7,
+   "title": "Chip-row: no same frame, no hiding, no covering",
+   "status": "PASS",
+   "evidence": [
+    "no two chip-row/note items land in one frame, none hidden and re-shown on camera, no overlay box overlaps another"
+   ],
+   "fails": []
+  },
+  {
+   "item": 8,
+   "title": "Calls with their man, clear before the cut",
+   "status": "PASS",
+   "evidence": [
+    "call '\u25cf Straight' up 35.767-48.600 with Kevin Warsh; his clip ends 93.100",
+    "call '\u25cf Straight' up 75.567-88.900 with Kevin Warsh; his clip ends 93.100",
+    "call '\u25bc Played down' up 48.600-75.567 with Kevin Warsh; his clip ends 93.100",
+    "call '\u25bc Played down' up 88.900-93.100 with Kevin Warsh; his clip ends 93.100"
+   ],
+   "fails": []
+  },
+  {
+   "item": 9,
+   "title": "Needle",
+   "status": "PASS",
+   "evidence": [
+    "Warsh 28.82-93.10: needle swings 45.1 deg (10th to 90th percentile, min 4) while he talks",
+    "needle before it hides at 92.77: still over the last 0.8 s (largest move 0.05 deg, rests at -57.2)",
+    "needle before it hides at 92.77 rests at -57.2 deg under 'Played it down': inside the down arc (it starts at -30.7 deg)",
+    "largest needle step inside a clip 10.3 deg at 45.800 (max 20)",
+    "Warsh: needle within 0.0 deg of center before his first marked words at 32.640 (max 2)"
+   ],
+   "fails": [],
+   "partial": "only center-before-first-mark and step size; bounce and settle are judgment"
+  },
+  {
+   "item": 10,
+   "title": "Heat bars",
+   "status": "PASS",
+   "evidence": [
+    "WARSH peak box within 1 segment of the top lit segment in 96% of 1916 frames (min 60%)"
+   ],
+   "fails": [],
+   "partial": "only peak-box riding and mark-heat ceilings; 'driven by rhetoric' is judgment"
+  },
+  {
+   "item": 11,
+   "title": "Live heat equals card heat",
+   "status": "PASS",
+   "evidence": [
+    "Kevin Warsh: live HEAT 1.3, card heat 1.3"
+   ],
+   "fails": []
+  },
+  {
+   "item": 13,
+   "title": "Spoken numbers equal the screen",
+   "status": "PASS",
+   "evidence": [
+    "spoken 'eleven' (int) at 98.13; on screen then: 4, 7, 11",
+    "spoken 'seven' (int) at 99.70; on screen then: 4, 7, 11",
+    "spoken 'four' (int) at 109.12; on screen then: 3, 4, 7, 11",
+    "spoken '1.3' (dec) at 115.09; on screen then: 1.3",
+    "spoken '5' (int) at 116.35; on screen then: 0, 1, 4, 5, 6, 7, 11",
+    "parsed: decimals (two point two, 2.2), percentages (forty percent, 40%), 'N of M' / 'N out of M', and cardinals spelled to the billions or in digits; not parsed: ordinals (first, 1st), fractions (half, a third, quarter), 'dozen', 'a couple', ranges, and spoken years (twenty twenty-six is read as 20 and 26)"
+   ],
+   "fails": [],
+   "partial": "decimals, percentages and 'N of M' must be on screen; plain counting numbers are listed, not failed; see the row for what is not parsed"
+  },
+  {
+   "item": 14,
+   "title": "Narration on its page, holds",
+   "status": "PASS",
+   "evidence": [
+    "take vo-v1/01.wav words 93.140-97.790 on 'Line by line' (up 92.933-103.300, until below half opacity): hold after the last word 5.51 s (min 0.9)",
+    "take vo-v1/02.wav words 98.130-102.350 on 'Line by line' (up 92.933-103.300, until below half opacity): hold after the last word 0.95 s (min 0.9)",
+    "take vo-v1/03.wav words 103.530-108.420 on 'What he used' (up 103.500-112.700, until below half opacity): hold after the last word 4.28 s (min 0.9)",
+    "take vo-v1/04.wav words 109.060-111.700 on 'What he used' (up 103.500-112.700, until below half opacity): hold after the last word 1.00 s (min 0.9)",
+    "take vo-v1/05.wav words 112.910-119.950 on 'How he spoke' (up 112.900-121.000, until below half opacity): hold after the last word 1.05 s (min 0.9)"
+   ],
+   "fails": []
+  },
+  {
+   "item": 17,
+   "title": "Layout: safe box, clipping, overlap, touching (1080 and 320)",
+   "status": "PASS",
+   "evidence": [
+    "no text outside the safe box, clipped, overlapping, or touching (ink < 6 px; painted overlay boxes < 6 px) in 243 half-second frames at 1080 and on the 320 px phone render; text floor 24 px",
+    "phone render: 243 half-second frames rasterized at 320 px wide (device scale 320/1080); smallest text there '3 answered narrower' 5 px tall (24 px at 1080) at 103.90; '3 answered narrower' 5 px tall (24 px at 1080) at 104.40; '3 answered narrower' 5 px tall (24 px at 1080) at 104.90. Checklist 17 sets no size floor at 320, so these heights are listed for the audit; clipping, wash-out and touching at 320 are failed above when found"
+   ],
+   "fails": []
+  },
+  {
+   "item": 18,
+   "title": "Dashboard text >= 37 px",
+   "status": "PASS",
+   "evidence": [
+    "every dashboard text run >= 37 px"
+   ],
+   "fails": []
+  },
+  {
+   "item": 19,
+   "title": "Header clear of footage; no half-empty page",
+   "status": "PASS",
+   "evidence": [
+    "page 'Line by line' text ends y 1416: 7% of y 344-1500 blank for 10.4 s (max 40%)",
+    "page 'What he used' text ends y 1120: 33% of y 344-1500 blank for 9.2 s (max 40%)",
+    "page 'How he spoke' text ends y 1128: 32% of y 344-1500 blank for 8.1 s (max 40%)"
+   ],
+   "fails": []
+  },
+  {
+   "item": 20,
+   "title": "Loudness, true peak, bed per section, ending",
+   "status": "NOT-MEASURED",
+   "evidence": [
+    "integrated -14.7 LUFS (range -15.5 to -13.5), LRA 4.4 LU",
+    "true peak -2.1 dBTP (limit -2.0)",
+    "after the last word (123.830) the mix is audible (>= -45 dBFS, 50 ms RMS) until 125.330: 0.07 s quiet before the end (max 0.5)",
+    "NOT-MEASURED: question Rugaber 4.40-28.82: no speech stem that matches the mix here (needs --stems)",
+    "NOT-MEASURED: answer Warsh 28.82-92.70: no speech stem that matches the mix here (needs --stems)"
+   ],
+   "fails": []
+  },
+  {
+   "item": 22,
+   "title": "Package and social lints",
+   "status": "NOT-MEASURED",
+   "evidence": [
+    "NOT-MEASURED: no --social given"
+   ],
+   "fails": [],
+   "partial": "only dashes, banned words, spelling, scoring line, X length; quote exactness stays with the audit"
+  },
+  {
+   "item": 23,
+   "title": "Description numbers equal the video",
+   "status": "PASS",
+   "evidence": [
+    "package number 1.3 is on screen"
+   ],
+   "fails": []
+  },
+  {
+   "item": 25,
+   "title": "Nothing on screen under its read time",
+   "status": "PASS",
+   "evidence": [
+    "every chip, call, tag, note and header readable for its words / 3.5 wps (min 0.8 s)"
+   ],
+   "fails": []
+  },
+  {
+   "item": 26,
+   "title": "No element shifts when another arrives",
+   "status": "PASS",
+   "evidence": [
+    "no chip, call, tag, note or underline moves more than 1.5 px while it is up"
+   ],
+   "fails": []
+  },
+  {
+   "item": 28,
+   "title": "No frozen or held frames",
+   "status": "PASS",
+   "evidence": [
+    "footage frame repeated 1 time(s): output frames 1169-1170 (38.967-39.000 s), frame-to-frame diff under 0.03 (the source is near-still here: steps 0.040 under 0.2, and each output frame matches its own source frame, so the encoder flattened motion, not the edit); inherited from the broadcast, not made by the edit, listed for the audit"
+   ],
+   "fails": []
+  },
+  {
+   "item": 29,
+   "title": "Card columns line up",
+   "status": "PASS",
+   "evidence": [
+    "matching card rows start within 8 px across the columns"
+   ],
+   "fails": [],
+   "partial": "only row alignment; 'fits two men' wording is judgment"
+  },
+  {
+   "item": 30,
+   "title": "Package names the version",
+   "status": "PASS",
+   "evidence": [
+    "package names final.mp4",
+    "left to the judgment audit, every tag names something in this cut: no '## Tags' section found in the package"
+   ],
+   "fails": [],
+   "partial": "left to the judgment audit: every tag names something in this cut (judgment-items.md); tags not word-for-word in the cut are listed in this row"
+  },
+  {
+   "item": 31,
+   "title": "Bed per card page",
+   "status": "NOT-MEASURED",
+   "evidence": [
+    "NOT-MEASURED: page window 'Line by line' 92.93-103.30: no speech stem that matches the mix here (needs --stems)",
+    "NOT-MEASURED: page window 'What he used' 103.50-112.70: no speech stem that matches the mix here (needs --stems)",
+    "NOT-MEASURED: page window 'How he spoke' 112.90-121.00: no speech stem that matches the mix here (needs --stems)",
+    "NOT-MEASURED: page window 'end card' 121.00-125.40: no speech stem that matches the mix here (needs --stems)"
+   ],
+   "fails": []
+  },
+  {
+   "item": 33,
+   "title": "Footage-to-card switch",
+   "status": "PASS",
+   "evidence": [
+    "last chip-row item of the last clip, badge '\u25bc Played down', at full opacity from 48.600: 44.10 s before the fade starts at 92.700 (min 1.2)",
+    "no dark or empty box: footage box luma goes from ~81 to paper ~217 without dipping 30 under either",
+    "fade together: worst at 92.800 footage 0.73 (measured from the video) vs overlays 0.75, dashboard 0.75 (max gap 0.20); per frame t/footage/overlays/dashboard: 92.700 1.00/1.00/1.00, 92.800 0.73/0.75/0.75, 92.833 0.67/0.67/0.67, 92.867 0.59/0.58/0.58, 92.900 0.50/0.50/0.50, 92.933 0.42/0.42/0.42, 92.967 0.33/0.33/0.33, 93.000 0.25/0.25/0.25, 93.033 0.17/0.17/0.17, 93.067 0.09/0.08/0.08"
+   ],
+   "fails": []
+  },
+  {
+   "item": 34,
+   "title": "Dated notes no later than write time",
+   "status": "PASS",
+   "evidence": [
+    "package: 0 clock stamps, none later than its write time 2026-12-10 17:35",
+    "spec: 0 clock stamps, none later than its write time 2026-12-10 18:25"
+   ],
+   "fails": []
+  },
+  {
+   "item": 35,
+   "title": "Card scale labels >= 26 px; card text >= 24 px",
+   "status": "PASS",
+   "evidence": [
+    "card scale labels >= 26 px, card text >= 24 px"
+   ],
+   "fails": []
+  },
+  {
+   "item": 36,
+   "title": "End card hold, music audible, fade <= 0.5 s",
+   "status": "PASS",
+   "evidence": [
+    "take vo-v1/06.wav words 121.010-123.830 on 'end card' (up 121.000-125.400, file end): hold after the last word 1.57 s (min 0.9)",
+    "after the last word (123.830) the mix is audible (>= -45 dBFS, 50 ms RMS) until 125.330: 0.07 s quiet before the end (max 0.5)",
+    "music over the end hold: median -21.3 dBFS; final fade 0.27 s (125.130 to the end; max 0.5)"
+   ],
+   "fails": []
+  },
+  {
+   "item": 37,
+   "title": "Bed under the voice; gap swell",
+   "status": "NOT-MEASURED",
+   "evidence": [
+    "NOT-MEASURED: under the voice, take 01.wav 93.14-97.79: no speech stem that matches the mix here (needs --stems)",
+    "NOT-MEASURED: under the voice, take 02.wav 98.13-102.35: no speech stem that matches the mix here (needs --stems)",
+    "NOT-MEASURED: under the voice, take 03.wav 103.53-108.42: no speech stem that matches the mix here (needs --stems)",
+    "NOT-MEASURED: under the voice, take 04.wav 109.06-111.70: no speech stem that matches the mix here (needs --stems)",
+    "NOT-MEASURED: under the voice, take 05.wav 112.91-119.95: no speech stem that matches the mix here (needs --stems)",
+    "NOT-MEASURED: under the voice, take 06.wav 121.01-123.83: no speech stem that matches the mix here (needs --stems)"
+   ],
+   "fails": []
+  },
+  {
+   "item": 38,
+   "title": "Card column gutter >= 24 px",
+   "status": "PASS",
+   "evidence": [
+    "card column text >= 24 px apart"
+   ],
+   "fails": []
+  },
+  {
+   "item": 39,
+   "title": "Item 34 on RULINGS.md",
+   "status": "NOT-MEASURED",
+   "evidence": [
+    "NOT-MEASURED: no RULINGS.md"
+   ],
+   "fails": []
+  },
+  {
+   "item": 40,
+   "title": "Chips >= 0.3 s apart on their words",
+   "status": "PASS",
+   "evidence": [
+    "Warsh chip row lands \u25cf Straight 35.767, Ducked the question 45.433, \u25bc Played down 48.600, \u25cf Straight 75.567, \u25bc Played down 88.900"
+   ],
+   "fails": []
+  },
+  {
+   "item": 41,
+   "title": "Header stays until its footage is gone",
+   "status": "PASS",
+   "evidence": [
+    "the question header stays until the footage is gone (92.500-93.267 checked; footage opacity measured from the video where it could be, else the DOM's)"
+   ],
+   "fails": []
+  },
+  {
+   "item": 42,
+   "title": "",
+   "status": "PASS",
+   "evidence": [
+    "no initials on screen outside 25 known ones and spec.plain_words_ok [] (captions and quoted words not judged; the wording itself is still the audit's)"
+   ],
+   "fails": []
+  },
+  {
+   "item": 43,
+   "title": "",
+   "status": "PASS",
+   "evidence": [
+    "a header label is up whenever footage plays (4.40-93.10)"
+   ],
+   "fails": []
+  },
+  {
+   "item": 45,
+   "title": "",
+   "status": "PASS",
+   "evidence": [
+    "every caption sits under its own speaker's name line (unnamed speakers such as 'Reporter' not judged)"
+   ],
+   "fails": []
+  },
+  {
+   "item": 48,
+   "title": "",
+   "status": "PASS",
+   "evidence": [
+    "name lines carry no web address and no initials outside the known list"
+   ],
+   "fails": []
+  }
+ ],
+ "notes": [
+  "video 1080x1920 30.00 fps 125.400 s; template template-meter67.html; opening 4.400 s = 132 frames; footage fade starts 92.700, cut 93.100, end card 120.900; page timeline 125.430 s",
+  "inputs: page drawn from the spec vs the video outside the footage box, mean abs luma diff at 6 frames: 0.5, 0.5, 1.2, 1.1, 1.0, 0.3 (max 12)",
+  "no stems given",
+  "take vo-v1/01.wav placed at 93.110 (spec 93.100, envelope r 0.97): words 93.140-97.790",
+  "take vo-v1/02.wav placed at 98.110 (spec 98.100, envelope r 0.96): words 98.130-102.350",
+  "take vo-v1/03.wav placed at 103.510 (spec 103.500, envelope r 0.97): words 103.530-108.420",
+  "take vo-v1/04.wav placed at 109.010 (spec 109.000, envelope r 0.93): words 109.060-111.700",
+  "take vo-v1/05.wav placed at 112.910 (spec 112.900, envelope r 0.92): words 112.910-119.950",
+  "take vo-v1/06.wav placed at 121.010 (spec 121.000, envelope r 0.98): words 121.010-123.830",
+  "spelling list /root/.claude/hooks/american_spelling.py not found: British-spelling lint skipped"
+ ],
+ "not_covered": {
+  "2": "questions on screen vs tape (wording judgment)",
+  "3": "real parallel (judgment)",
+  "12": "narration true to tape, sources (judgment)",
+  "15": "card shows only what the Short shows (judgment + rulings)",
+  "16": "style lines plain and not disprovable (judgment)",
+  "21": "thumbnail claims (judgment)",
+  "24": "graphics self-explanatory (judgment)",
+  "27": "captions clean verbatim (needs the source captions)",
+  "32": "every factual claim sourced (judgment)",
+  "44": "no empty footage box on slates (video)",
+  "46": "running count settles >= 1 s before the slate (audit)",
+  "47": "headers add no unsourced fact (judgment)"
+ },
+ "thresholds": {
+  "FPS": 30,
+  "OPEN_DEFAULT_S": 0.0,
+  "SAFE_BOX": [
+   60,
+   888,
+   230,
+   1500
+  ],
+  "TEXT_MIN_PX": 24,
+  "DASH_MIN_PX": 37,
+  "CARD_SCALE_MIN_PX": 26,
+  "OVERLAP_MIN_PX": 2,
+  "INK_GAP_MIN_PX": 6,
+  "INK_DELTA": 60,
+  "CLIP_BAND_PX": 2,
+  "NEAR_PX": 24,
+  "ELEM_GAP_MIN_PX": 6,
+  "PHONE_W": 320,
+  "PHONE_INK_GAP_MIN_PX": 1,
+  "PHONE_CLIP_BAND_PX": 1,
+  "COL_GAP_MIN_PX": 24,
+  "ROW_ALIGN_PX": 8,
+  "HEADER_GAP_MIN_PX": 6,
+  "PAGE_BLANK_MAX": 0.4,
+  "PAGE_BLANK_MIN_S": 5.0,
+  "EARLY_TOL_S": 0.1,
+  "UL_LATE_TOL_S": 0.25,
+  "UL_SHARE_MAX": 0.25,
+  "UL_SENTENCE_MAX": 0.5,
+  "CHIP_GAP_S": 0.3,
+  "VIS_OP": 0.05,
+  "READ_OP": 0.5,
+  "FULL_OP": 0.95,
+  "READ_WPS": 3.5,
+  "READ_MIN_S": 0.8,
+  "LAST_FULL_MIN_S": 1.2,
+  "FADE_SYNC_MAX": 0.2,
+  "ALPHA_MIN_CONTRAST": 20.0,
+  "DARK_MARGIN": 30,
+  "SHIFT_MAX_PX": 1.5,
+  "HOLD_MIN_S": 0.9,
+  "FADE_MAX_S": 0.5,
+  "FADE_REF_DB": 3.0,
+  "TAIL_SILENT_MAX_S": 0.5,
+  "BED_AUDIBLE_LUFS": -40.0,
+  "AUDIBLE_DBFS": -45.0,
+  "LUFS_MIN": -15.5,
+  "LUFS_MAX": -13.5,
+  "TP_MAX": -2.0,
+  "BED_MIN_LU": 17.0,
+  "BED_MAX_LU": 22.0,
+  "GAP_SWELL_MAX_LU": 8.0,
+  "STEM_MATCH_R": 0.8,
+  "FLASH_MAX_FRAMES": 2,
+  "CUT_DIFF": 20.0,
+  "INITIALS_OK": [
+   "ABC",
+   "AI",
+   "CALM",
+   "CBS",
+   "CEO",
+   "CIA",
+   "CNN",
+   "EU",
+   "FBI",
+   "GOP",
+   "HOT",
+   "ICE",
+   "LITMUS",
+   "NATO",
+   "NBA",
+   "NBC",
+   "NFL",
+   "NPR",
+   "OK",
+   "PBS",
+   "TV",
+   "UK",
+   "UN",
+   "US",
+   "USA"
+  ],
+  "NEEDLE_SWING_MIN_DEG": 4.0,
+  "NEEDLE_CENTER_DEG": 10.0,
+  "NEEDLE_SETTLE_S": 0.8,
+  "NEEDLE_STILL_DEG": 0.5,
+  "ABA_STEP": 10.0,
+  "ABA_MAX_S": 0.5,
+  "ABA_BACK_FRAC": 0.5,
+  "JOIN_WIN_FRAMES": 3,
+  "WORD_CLOSE": 0.75,
+  "NEAR_STATIC_SRC": 0.2,
+  "EDGE_QUIET_DBFS": -50.0,
+  "FREEZE_DIFF": 0.03,
+  "SYNC_MAX_FRAMES": 1,
+  "SRC_MATCH_MARGIN": 1.0,
+  "CLICK_RATIO": 2.0,
+  "CLICK_EDIT_WIN_S": 0.03,
+  "EDGE_SPEECH_DBFS": -30.0,
+  "NEEDLE_STEP_MAX_DEG": 20.0,
+  "NEEDLE_ARC_DEG": 30.7,
+  "NEEDLE_REST_DEG": 2.0,
+  "PEAK_RIDE_MIN": 0.6,
+  "MARK_HEAT_SLACK_SEG": 1,
+  "WHISPER_JOBS": 4,
+  "ONSET_WIN_S": 2.2,
+  "ONSET_SEARCH_S": 0.8,
+  "ONSET_STEP_S": 0.05,
+  "ONSET_RMS_BACK_S": 0.45,
+  "ONSET_RMS_FWD_S": 0.03,
+  "ONSET_FW_CHECK_S": 0.15,
+  "ONSET_FW_TOL_S": 0.1,
+  "ONSET_FW_MODEL": "medium.en",
+  "ONSET_STOP": [
+   "a",
+   "an",
+   "and",
+   "at",
+   "i",
+   "in",
+   "is",
+   "it",
+   "of",
+   "on",
+   "or",
+   "so",
+   "that",
+   "the",
+   "to",
+   "was",
+   "we",
+   "which"
+  ],
+  "ONSET_SKIP_ALLOW_S": 0.2,
+  "ONSET_SCAN_S": 0.1,
+  "ONSET_DIP_DB": 6.0,
+  "NUM_TOL": 0.05,
+  "DOM_MATCH_MAX": 12.0,
+  "BANNED": [
+   "spy",
+   "lied",
+   "accurate",
+   "calibrated",
+   "unproven"
+  ],
+  "SPELLING_MODULE": "/root/.claude/hooks/american_spelling.py",
+  "GENERIC_TAGS": [
+   "how to spot spin",
+   "litmus",
+   "litmus meter",
+   "litmustimes",
+   "media literacy",
+   "news",
+   "news analysis",
+   "played down",
+   "played up",
+   "political language",
+   "politics",
+   "shorts"
+  ],
+  "SCORING_LINE": "better than it was, but not perfect",
+  "X_MAX_CHARS": 280,
+  "X_URL_CHARS": 23,
+  "CHECKLIST_ITEMS": 48,
+  "NUM_UNPARSED": "not parsed: ordinals (first, 1st), fractions (half, a third, quarter), 'dozen', 'a couple', ranges, and spoken years (twenty twenty-six is read as 20 and 26)"
+ }
+}
