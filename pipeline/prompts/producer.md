@@ -24,6 +24,40 @@ Every Short renders on the dashboard the countdown published (YouTube 43KQipUa_C
 
 The old look stays selectable: `DASH=old` uses `template-meter19.html` + `render19.mjs` + `precheck.mjs` exactly as before (steps 5 to 7 marked "old").
 
+## Fast path: one version, about 30 minutes (Max, 2026-12-08: "it's just one version, good to go")
+
+This is the default order for one Short on the Mac. It replaces the old-template steps 6 and 7 and the agent audit in step 11
+(Max 2026-12-07: his own watch is the gate; the check is big-picture, about 2 minutes, on the real file). Say each wait's
+length and reason before it starts, and one status line per step (step, exit code, seconds).
+
+Measured on the Trump / Ukraine aid Short (5ET0LdDk2m0, 2026-12-08, 77.6 s): download, transcribe and cut points 2 min;
+three scoring runs 40 s ($0); spec and reference gate under 1 min; each stills check 15 s; render 97 s; full check 24 s;
+six narration lines about 20 s (134 characters); card, mix, limiter and file checks 10 s; upload and read-back about 3 min.
+
+1. Clip, transcript, plan, three scoring runs, spec, reference gate (steps 1 to 5 below, unchanged).
+2. **In parallel with step 3, start what needs no render:** opening card (`open_card.mjs`), the six narration lines
+   (`gen_vo.py`), and `package.json` (`social_text.py` passes). None of them reads the render.
+3. **New dashboard only.** `bash $X/dash_build.sh ...` (template-meter65). Never fall back to template-meter19: Max
+   rejected an old-meter render on 2026-12-08 ("That render has the old meter"). If the stills gate fails, fix the
+   content and rerun the 15 s stills check until only item 11 is left; do not render before that.
+4. **Known content fixes, apply before the first stills check** (each cost a round on 2026-12-08):
+   - An unnamed asker's name line is `<b>Reporter</b> · <pool or outlet>` only; venue and date pushed it past the safe box.
+   - The chip row holds the call badge plus at most two chips; drop repeats first. Notes stay.
+   - Drop a chip or note whose words start less than 2 s before the close; it cannot be read.
+   - A mark the check calls EARLY or late moves to the check's measured onset; one move, then recheck.
+   - Camera flashes in the source (a red carpet, a press line) fail item 1 as "picture flash"; they are the footage.
+     Report them, do not cut around them.
+5. **One render** (`render23.mjs`, about 100 s for 75 s), then the full check (24 s). A full-check failure that changes
+   what the viewer reads (a mistimed underline) earns one more render; nothing else does.
+6. Prepend the card, `mix-throughout.sh`, limiter (`alimiter=limit=0.74`), then the big-picture check on the final file:
+   size, length, loudness -14 to -15 LUFS, true peak at or under -2 dBTP, no black or silence, Whisper reads the
+   narration back, and a 12-frame contact sheet that someone looks at.
+7. Upload PRIVATE, read title, description, thumbnail and visibility back from Studio, then tell Max.
+
+Not in the fast path: an agent audit, precheck on the old template, a second opinion on a transcript word that two
+caption tracks agree on. Still open: item 11 (live heat against card heat) fails on every single-exchange Short and is
+reported, not a stop, until Max rules.
+
 ## Mode
 
 The run's input names a MODE:

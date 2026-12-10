@@ -101,7 +101,7 @@ def main():
     ap.add_argument("spec"); ap.add_argument("people"); ap.add_argument("out")
     ap.add_argument("--words", required=True); ap.add_argument("--venue", required=True); ap.add_argument("--date", required=True)
     ap.add_argument("--page2-at", type=float, default=None, help="seconds after close when the card's second page comes up (default: half the hold)")
-    ap.add_argument("--template", default="template-meter64.html")
+    ap.add_argument("--template", default="template-meter65.html")
     ap.add_argument("--chips", choices=["key", "line"], default="key", help="key: one chip row per answer (countdown model); line: each line its own badge and chips")
     ap.add_argument("--notes", help="optional JSON {line index: note} in plain words, written by the Producer; overrides the tag-label note")
     a = ap.parse_args()

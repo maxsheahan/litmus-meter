@@ -9,13 +9,14 @@ X="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; R="$(cd "$X/../.." && pwd)"
 SPEC="$1"; PEOPLE="$2"; WORDS="$3"; VENUE="$4"; DATE="$5"; OUT="$6"; shift 6
 SD="$(cd "$(dirname "$SPEC")" && pwd)"
 mkdir -p "$OUT"; rm -rf "$OUT"/stills-* "$OUT"/full-check; LOG="$OUT/STEPS.tsv"; : > "$LOG"
-CHECK=(python3 "$X/short_check/check_short.py" "$SD" --template "$R/scripts/shorts/template-meter64.html" --fonts "${F:?source env.sh}" --whisper-model "${WHISPER_MODEL:?}" --node-path "${NODE_PATH:?}")
+TEMPLATE="${TEMPLATE:-template-meter65.html}"   # 65 = 64 + mixed-call needle rest + one-row card lines over 7 rows (2026-12-08)
+CHECK=(python3 "$X/short_check/check_short.py" "$SD" --template "$R/scripts/shorts/$TEMPLATE" --fonts "${F:?source env.sh}" --whisper-model "${WHISPER_MODEL:?}" --node-path "${NODE_PATH:?}")
 step() { local name="$1"; shift; local t0; t0=$(python3 -c 'import time;print(time.time())'); set +e; "$@"; local rc=$?; set -e
   local t1; t1=$(python3 -c 'import time;print(time.time())')
   printf '%s\t%s\t%.1f\n' "$name" "$rc" "$(python3 -c "print($t1-$t0)")" | tee -a "$LOG"; return $rc; }
 VOICE="$SD/$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['voice']['file'])" "$SPEC")"
 B="$SD/$(basename "$SPEC" .json)-dash"
-step convert python3 "$X/dash_spec.py" "$SPEC" "$PEOPLE" "$B-0.json" --words "$WORDS" --venue "$VENUE" --date "$DATE" "$@"
+step convert python3 "$X/dash_spec.py" "$SPEC" "$PEOPLE" "$B-0.json" --words "$WORDS" --venue "$VENUE" --date "$DATE" --template "$TEMPLATE" "$@"
 step stills-1 "${CHECK[@]}" --stills --spec "$B-0.json" --source-audio "$VOICE" --out "$OUT/stills-1" > "$OUT/stills-1.log" 2>&1 || true
 # Up to FIX_PASSES rounds of measure-then-move (the countdown's gate_d loop), stopping once items 5 and 6 are clean.
 FIX_PASSES=${FIX_PASSES:-3}; k=1
