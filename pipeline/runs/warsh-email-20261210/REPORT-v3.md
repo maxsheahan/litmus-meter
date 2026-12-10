@@ -21,3 +21,9 @@ Gates on v3:
 | Independent audit v3 (audit-v3.md) | all PASS except item 7 (intro stamp overflow, ~0.1 s), fixed after; both v2 FAILs confirmed fixed |
 
 Still open, not blocking: the three disputed machine-transcript words from v2 (transcript-fixes.md); c11 scores 0.1 s after the close fade starts; "Selective answer x4" beside "3 answered narrower" (different counts, both correct).
+
+## v4 (19:18Z, Max's OK on the decision card): uploaded UNLISTED gZdQyzxEc7c
+- New end screens (v4/endscreen-warsh.html = shorts-endscreen/endscreen-v1.html copy: blurred last footage frame as backdrop, D.sub override; data v4/d-warsh.json), crossfaded in at body 88.0-88.3, replacing the old card pages and end card.
+- Narration vo-v1 reused and re-ordered to the beats (no spend): starts by take 1-6 = v4/starts.txt (94.1 99.2 115.4 104.2 107.7 121.3); end_tail PASS 1.52 s; -14.8 LUFS, -2.2 dBTP.
+- Intro lengthened to 5.4 s (v4/intro-warsh-5.4s.html). Title names the people. The first upload 8mllyfjqISw (v3) is superseded: Max to delete or privatize it in Studio (our key cannot).
+- check_short was not re-run on v4 (its spec model has no new end screen); frames and narration order checked by eye and Whisper.
