@@ -1180,8 +1180,9 @@ def main():
         keys = {}
         for e in evs:
             keys.setdefault((e["kind"], e["text"]), []).append(e)
+        live_badge = not any(x.get("seg") is not None for x in spec.get("clips", []))   # template v66: in a single answer clip the badge follows the claim scored last, so a call may return
         for k, es in keys.items():
-            if len(es) > 1:
+            if len(es) > 1 and not (k[0] == "badge" and live_badge):
                 R.add(7, "FAIL", "%s '%s' hidden and shown again while %s is on camera: up %s" % (k[0], k[1][:30], c["speaker"], ", ".join("%.3f-%.3f" % (e["t"], e["end"]) for e in es)))
     cover = {}
     for f in frames:

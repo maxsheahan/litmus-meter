@@ -16,6 +16,7 @@ Here, not in a separate repo, because `tools/local-meter.mjs` runs this repo's `
 | `tools/combine3.py` | three runs into one, strict counting rule (the Huang long-form's method) |
 | `tools/verdict3.py` | three whole-answer verdicts, median kept |
 | `tools/build_spec.py`, `cut_spec.py`, `spec_diff.py` | spec from the scores; the reference-diff gate (exit 0 or no render) |
+| `scripts/shorts/template-meter66.html` | The Shorts template from 2026-12-10 (v65 stays for older specs): live call badge in a single answer clip, card page 2 headline equal to page 1's count, CALM / HOT unclipped; `check_short.py` item 7 lets a live badge return |
 | `tools/add_marks.py`, `test_add_marks.py` | The underlines: writes `lines[].marks` (the meter's quoted words or the Producer's picks) timed from whisper word times; refuses a played down or played up line with none, words not in the caption, a sentence over half, over 25% in all (producer.md step 5a; Max, 2026-12-10: "Nothing looks underlined in those videos") |
 | `tools/compile_spec.py`, `test_compile_spec.py` | N kind A specs and a manifest into one kind C spec (`clips[].seg`, `slates`, one `key` call per segment, `count_segs`, `env`) and `tape.mp4`; refuses a call the segment's readings do not carry |
 | `tools/mix-compilation.sh` | one bed under a compilation, no narration; gate: music on the end card |
