@@ -1,0 +1,148 @@
+{
+ "template": "template-meter67.html",
+ "speaker": "Donald Trump",
+ "occasion": "FBI National Academy graduation \u00b7 Dec. 10, 2026",
+ "voice": {
+  "file": "clip.mp4",
+  "video": "clip.mp4",
+  "start": 1.0,
+  "end": 25.1,
+  "fade_out": 0.04,
+  "cut_note": "clip.mp4 = Fox News's own video 6409519565112 ('Trump says juvenile suspect in NYC subway beating of Jacky Liang is a sick kid', foxnews.com/video/6409519565112, 1280x720) video seconds 74.9-99.0 (yt-dlp full pull saved as fox-sickkid.mp4, then ffmpeg -ss 73.9 -to 100.0; clip 0 = video 73.9). Footage in clip 1.00 (10 ms RMS: silence 74.58-75.40 at -76 dB after 'when he was unconscious.'; 'I'll' onset 75.40 = clip 1.50). Footage out clip 25.10 (silence 98.92-99.11 at -59 dB after 'right room.'; 'You want to know the truth' starts 99.11), fade 0.04. Dropped before: Trump's account of the attack. Dropped after: 'You want to know the truth. Get the hell out of here if you think he's --' and the room's laughter."
+ },
+ "source_line": "Video and audio: Fox News, President Trump at the FBI National Academy graduation (Dec. 10, 2026). Scored by the LITMUS meter on December 10, 2026.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "Donald Trump",
+   "text": "I'll tell you what, this law is, because of his age, he's going to go to a school for a year and be out.",
+   "at": 1.5,
+   "until": 10.46,
+   "who": "<b>Donald Trump</b> President",
+   "short": "A year and out",
+   "id": "quantico-c1",
+   "chips": []
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "He's a bad guy, bad guy.",
+   "at": 11.84,
+   "until": 13.47,
+   "who": "<b>Donald Trump</b> President",
+   "short": "A bad guy",
+   "id": "quantico-c2",
+   "chips": [],
+   "badge": false
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "I don't care if he's 12 years old or if he's 100 years old.",
+   "at": 13.71,
+   "until": 16.26,
+   "who": "<b>Donald Trump</b> President",
+   "short": "12 or 100",
+   "id": "quantico-c3",
+   "chips": [],
+   "badge": false
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "He's a sick, sick kid.",
+   "at": 16.76,
+   "until": 18.54,
+   "who": "<b>Donald Trump</b> President",
+   "short": "A sick kid",
+   "id": "quantico-c4",
+   "chips": [],
+   "badge": false
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "And then he's not going to change either.",
+   "at": 19.5,
+   "until": 20.95,
+   "who": "<b>Donald Trump</b> President",
+   "short": "Won't change",
+   "id": "quantico-c5",
+   "chips": [],
+   "badge": false
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "You think he's going to change?",
+   "at": 21.22,
+   "until": 22.37,
+   "who": "<b>Donald Trump</b> President",
+   "short": "Going to change?",
+   "id": "quantico-c6",
+   "chips": [],
+   "badge": false
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "You're probably not in the right room.",
+   "at": 22.87,
+   "until": 25.02,
+   "who": "<b>Donald Trump</b> President",
+   "short": "Wrong room",
+   "id": "quantico-c7",
+   "chips": [],
+   "badge": false
+  }
+ ],
+ "card": {
+  "pages": [
+   {
+    "id": "lines",
+    "title": "Line by line",
+    "at": 0.0
+   }
+  ],
+  "columns": [
+   {
+    "speaker": "Donald Trump",
+    "name": "Donald Trump",
+    "role": "President"
+   }
+  ],
+  "verdict": {},
+  "receipts": {
+   "Donald Trump": []
+  },
+  "header": {
+   "label": "Donald Trump",
+   "text": "Second chances"
+  },
+  "parts": false,
+  "moves": true,
+  "lean": true,
+  "noUse": true,
+  "gap": 28
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmustimes.com",
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered"
+ },
+ "hold": {
+  "secs": 24.0
+ },
+ "reference_note": "Built from pipeline/reference/spec-reference-v1.json for a then-vs-now compilation segment (no question clip: a speech passage).",
+ "clips": [
+  {
+   "speaker": "Donald Trump",
+   "at": 1.0,
+   "label": "Donald Trump",
+   "who": "<b>Donald Trump</b> President",
+   "asked": "Second chances"
+  }
+ ],
+ "answer_row": {
+  "ducked": 0,
+  "answered": []
+ },
+ "deviations": {
+  "clips": "one answer-only clip: a speech passage, nobody asked a question; the compilation header carries the shared topic",
+  "answer_row": "no question, so no duck reading counts"
+ }
+}

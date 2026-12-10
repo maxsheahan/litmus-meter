@@ -1,0 +1,61 @@
+{
+ "format": "then-vs-now",
+ "segments": [
+  {
+   "seg": 1,
+   "num": "1",
+   "speaker": "Donald Trump",
+   "call": "played up",
+   "claims": 3,
+   "down": 0,
+   "up": 3,
+   "ducked": 0,
+   "key_line": "Our roaring economy has, for the first time ever, given many former prisoners the ability to get a great job and a fresh start.",
+   "chips_not_shown": 0,
+   "credit": "PBS NewsHour, 2020 State of the Union",
+   "window": [
+    1.0,
+    26.7
+   ],
+   "offset": 0.0
+  },
+  {
+   "seg": 2,
+   "num": "2",
+   "speaker": "Donald Trump",
+   "call": "played up",
+   "claims": 7,
+   "down": 0,
+   "up": 5,
+   "ducked": 0,
+   "key_line": "He's a bad guy, bad guy.",
+   "chips_not_shown": 0,
+   "credit": "Fox News, FBI National Academy graduation",
+   "window": [
+    1.0,
+    25.1
+   ],
+   "offset": 28.7
+  }
+ ],
+ "tape_seconds": 55.8,
+ "total_seconds": 61.5,
+ "numbering": "up",
+ "plan": [
+  {
+   "seg": 1,
+   "a": 1.0,
+   "dur": 25.7,
+   "offset": 0.0,
+   "gap": 3.0
+  },
+  {
+   "seg": 2,
+   "a": 1.0,
+   "dur": 24.1,
+   "offset": 28.7,
+   "gap": 3.0
+  }
+ ],
+ "note": "calls, counts and words come from each segment's own spec; nothing was scored here"
+}

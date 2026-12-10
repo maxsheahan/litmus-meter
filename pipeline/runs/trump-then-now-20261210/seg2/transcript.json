@@ -1,0 +1,120 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | AMX_INT8 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": false,
+		"vocab": 51864,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/root/shorts-env/models/ggml-small.en.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:05,980"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 5980
+			},
+			"text": " unconscious. I'll tell you what. This this laws because"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,980",
+				"to": "00:00:10,020"
+			},
+			"offsets": {
+				"from": 5980,
+				"to": 10020
+			},
+			"text": " of his age, he's gonna go to a school for a year and"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:10,020",
+				"to": "00:00:14,180"
+			},
+			"offsets": {
+				"from": 10020,
+				"to": 14180
+			},
+			"text": " be out. There's a bad guy, bad guy. I don't care if"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:14,180",
+				"to": "00:00:16,920"
+			},
+			"offsets": {
+				"from": 14180,
+				"to": 16920
+			},
+			"text": " he's 12 years old or if he's 100 years old. He's a"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:16,920",
+				"to": "00:00:20,660"
+			},
+			"offsets": {
+				"from": 16920,
+				"to": 20660
+			},
+			"text": " sick, sick kid. And then he's not going to change"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:20,660",
+				"to": "00:00:23,060"
+			},
+			"offsets": {
+				"from": 20660,
+				"to": 23060
+			},
+			"text": " either. You think he's going to change. You're"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:23,060",
+				"to": "00:00:25,800"
+			},
+			"offsets": {
+				"from": 23060,
+				"to": 25800
+			},
+			"text": " probably not in the right room. You want to know the"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:25,800",
+				"to": "00:00:26,100"
+			},
+			"offsets": {
+				"from": 25800,
+				"to": 26100
+			},
+			"text": " truth."
+		}
+	]
+}

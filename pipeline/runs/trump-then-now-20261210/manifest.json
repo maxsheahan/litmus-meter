@@ -1,0 +1,24 @@
+{
+ "format": "then-vs-now",
+ "question": "Do people who commit crimes deserve a second chance?",
+ "scored_on": "December 10, 2026",
+ "slate_secs": 3.0,
+ "segments": [
+  {
+   "spec": "seg1/spec-v1.json",
+   "credit": "PBS NewsHour, 2020 State of the Union",
+   "when": "Feb. 2020",
+   "name": "Donald Trump",
+   "role": "President, State of the Union",
+   "why": "On former prisoners who served their time: “I got it done.”"
+  },
+  {
+   "spec": "seg2/spec-v1.json",
+   "credit": "Fox News, FBI National Academy graduation",
+   "when": "Dec. 2026",
+   "name": "Donald Trump",
+   "role": "President, FBI National Academy graduation",
+   "why": "On a 12-year-old charged in a fatal subway beating: “He's not going to change either.”"
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | AMX_INT8 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": false,
+		"vocab": 51864,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/root/shorts-env/models/ggml-small.en.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:06,960"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 6960
+			},
+			"text": " Our roaring economy has, for the first time ever, given many former prisoners the ability"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,960",
+				"to": "00:00:11,160"
+			},
+			"offsets": {
+				"from": 6960,
+				"to": 11160
+			},
+			"text": " to get a great job and a fresh start."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:11,160",
+				"to": "00:00:15,960"
+			},
+			"offsets": {
+				"from": 11160,
+				"to": 15960
+			},
+			"text": " This second chance at life is made possible because we passed landmark criminal justice"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:15,960",
+				"to": "00:00:18,480"
+			},
+			"offsets": {
+				"from": 15960,
+				"to": 18480
+			},
+			"text": " reform into law."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:18,480",
+				"to": "00:00:23,600"
+			},
+			"offsets": {
+				"from": 18480,
+				"to": 23600
+			},
+			"text": " Everybody said that criminal justice reform couldn't be done, but I got it done and the"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:23,600",
+				"to": "00:00:25,960"
+			},
+			"offsets": {
+				"from": 23600,
+				"to": 25960
+			},
+			"text": " people in this room got it done."
+		}
+	]
+}

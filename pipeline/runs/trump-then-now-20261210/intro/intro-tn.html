@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html><head><meta charset=utf-8>
+<style>
+@font-face{font-family:A;src:url(file:///root/shorts-env/node_modules/@fontsource/archivo/files/archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:N;font-weight:500;src:url(file:///root/shorts-env/node_modules/@fontsource/newsreader/files/newsreader-latin-500-normal.woff2)}
+@font-face{font-family:I;font-weight:600;src:url(file:///root/shorts-env/node_modules/@fontsource/instrument-sans/files/instrument-sans-latin-600-normal.woff2)}
+:root{--ink:#1E1F22;--paper:#F1F0ED;--down:#2F7F86;--up:#C05A16}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#2a2d33}
+/* stand-in for the blurred hearing footage */
+#bg{position:absolute;inset:-60px;background:radial-gradient(ellipse at 30% 35%,#6d6a63 0,#3c3e44 45%,#23252a 100%);filter:blur(30px)}
+#bg i{position:absolute;border-radius:50%;filter:blur(40px);opacity:.55}
+#wrap{position:absolute;inset:0;padding:250px 192px 420px 60px}
+.ob{position:absolute;left:60px;background:var(--paper);border-top:10px solid var(--ink);font-family:A;font-weight:900;font-stretch:76%;text-transform:uppercase;font-size:86px;line-height:.94;padding:16px 24px 20px;color:var(--ink);transform-origin:0 0}
+#top{top:250px}#bot{bottom:420px}
+.mk{display:flex;align-items:center;gap:12px;font-family:A;font-weight:900;font-size:26px;letter-spacing:.2em;margin-bottom:10px;height:28px}
+.ramp{display:flex;gap:4px;align-items:flex-end}.ramp i{width:8px;height:22px;border-radius:2px;transform-origin:50% 100%}
+.ln{display:block;white-space:nowrap;transform-origin:0 60%}
+.w{display:inline-block;transform-origin:50% 70%}
+em{font-style:normal}
+.d{color:var(--down)}.u{color:var(--up)}
+#ul1,#ul2{position:absolute;height:10px;bottom:-4px;left:0;transform-origin:0 50%}
+#ul1{background:var(--down)}#ul2{background:var(--up)}
+#g{position:absolute;left:50%;top:860px;width:520px;margin-left:-306px;transform-origin:50% 90%}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+</style></head>
+<style>
+.q{font-family:N;font-weight:500;text-transform:none;font-size:58px;line-height:1.12;margin-top:6px;white-space:normal;width:760px}
+.q .w{opacity:0;margin-right:.24em}
+.lab{font-size:40px;letter-spacing:.06em;color:#63646A}
+#slot{display:inline-block;min-width:10px;padding:0 14px;color:#F1F0ED;background:var(--ink);transform-origin:0 60%}
+#frz{position:absolute;left:60px;top:860px;font-family:A;font-weight:900;font-stretch:80%;font-size:40px;letter-spacing:.2em;color:#F1F0ED;opacity:0;display:flex;align-items:center;gap:14px}
+#frz b{display:inline-block;width:14px;height:44px;background:#F1F0ED;margin-right:6px}
+#arr{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none}
+</style><body>
+<div id=bg style="display:none"><i style="left:120px;top:500px;width:420px;height:520px;background:#8b7f6c"></i><i style="left:600px;top:700px;width:380px;height:460px;background:#4b5560"></i><i style="left:300px;top:1250px;width:520px;height:300px;background:#5a4c40"></i></div>
+<style>
+.big{position:absolute;left:0;right:132px;text-align:center;font-family:A;font-weight:900;font-stretch:76%;color:#F1F0ED;text-transform:uppercase}
+.cp{position:absolute;left:90px;font-family:N;font-style:italic;font-weight:500;font-size:54px;background:#F1F0ED;color:#1E1F22;padding:12px 22px;border-left:10px solid #C05A16;white-space:nowrap}
+.cp small{font-family:A;font-style:normal;font-weight:900;font-stretch:80%;font-size:22px;letter-spacing:.16em;color:#63646A;margin-left:16px}
+.row{position:absolute;left:60px;display:flex;align-items:center;gap:22px}
+.row .tg{background:#1E1F22;color:#F1F0ED;font-family:A;font-weight:900;font-stretch:80%;font-size:44px;padding:10px 20px;letter-spacing:.06em}
+.half{position:absolute;left:0;right:0;height:960px;overflow:hidden}
+.yr{position:absolute;left:60px;font-family:A;font-weight:900;font-stretch:76%;font-size:170px;color:#F1F0ED;line-height:1;transform-origin:0 50%}
+</style><div class=half id=h1 style="top:0;background:#2e3035"><img src="then.jpg" style="position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:sepia(.45) blur(10px) brightness(.62)"></div><div class=half id=h2 style="top:960px;background:#24262b"><img src="now.jpg" style="position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(10px) brightness(.62)"></div>
+<div class=yr id=y1 style="top:600px">2020</div><div class=yr id=y2 style="top:1110px">2026</div>
+<div class=ob id=top><div class=mk><span class=ramp id=ramp></span><span id=lit></span></div><span class=ln id=t1>Trump on</span><span class=ln id=t2>second chances</span></div>
+<div style="position:absolute;left:640px;top:880px"><svg id=g0 width="260" viewBox="0 0 200 112"><path d="M 22 104 A 78 78 0 0 1 60.1 36.9" stroke="#2F7F86" stroke-width="22" fill="none"/><path d="M 62.7 35.5 A 78 78 0 0 1 137.3 35.5" stroke="#D3D6D2" stroke-width="22" fill="none"/><path d="M 139.9 36.9 A 78 78 0 0 1 178 104" stroke="#C05A16" stroke-width="22" fill="none"/><g id=n0><line x1="100" y1="104" x2="100" y2="19" stroke="#F1F0ED" stroke-width="6" stroke-linecap="round"/></g><circle cx="100" cy="104" r="9" fill="#F1F0ED"/></svg></div><div class=cp id=c1 style="top:790px;opacity:0">“This second chance at life”</div><div class=cp id=c2 style="top:1300px;opacity:0">“He's not going to change”</div><div id=flash></div><script>
+const RAMP=["#C0C9CE","#B7AE8E","#C1893C","#C05A16","#AD3118"];const $=id=>document.getElementById(id);
+$("ramp").innerHTML=RAMP.map(c=>`<i style="background:${c}"></i>`).join("");
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));const easeOut=x=>1-Math.pow(1-clamp(x),3);
+const back=(x,s=2.2)=>{x=clamp(x)-1;return 1+x*x*((s+1)*x+s)};
+function slam(el,t,t0,dur=0.22,from=1.55){const k=(t-t0)/dur;if(k<0){el.style.opacity=0;return}el.style.opacity=clamp(k*3);const s=from+(1-from)*back(k,1.6);el.style.transform=`scale(${s.toFixed(4)})`;}
+function box(t,el,t0,dx,dy){const k=back((t-t0)/0.32,1.4);el.style.opacity=t>=t0?1:0;el.style.transform=`translate(${(dx*(1-k)).toFixed(1)}px,${(dy*(1-k)).toFixed(1)}px)`;}
+function head(t){[...$("ramp").children].forEach((b,i)=>{const k=back((t-0.18-i*0.05)/0.18,2.6);b.style.transform=`scaleY(${Math.max(0,k).toFixed(3)})`;});const L="LITMUS",n=Math.floor(clamp((t-0.30)/0.22)*L.length+1e-6);$("lit").textContent=L.slice(0,n);}
+function words(t,id,t0,gap){[...$(id).children].forEach((w,i)=>{const k=(t-t0-i*gap)/0.16;w.style.opacity=clamp(k*3);w.style.transform=`translateY(${(18*(1-back(k,2))).toFixed(1)}px)`;});}
+function kick(t,t0){const ks=t-t0,sh=ks>0&&ks<0.3?Math.sin(ks*70)*10*(1-ks/0.3):0;document.body.style.transform=`translate(${sh.toFixed(1)}px,${(sh*0.4).toFixed(1)}px)`;$("flash").style.opacity=ks>0&&ks<0.12?(0.18*(1-ks/0.12)).toFixed(3):0;}
+const Q="Will you commit, today, to releasing the full report?";
+document.querySelectorAll(".q").forEach(e=>e.innerHTML=Q.split(" ").map(w=>`<span class=w>${w}</span>`).join(""));
+</script><script>const spring=(x,f=2.6,z=8)=>x<=0?0:1-Math.exp(-z*x)*Math.cos(f*Math.PI*x);const needle=(i,a)=>$('n'+i).setAttribute('transform',`rotate(${a.toFixed(2)} 100 104)`);
+window.frame=function(t){const k1=back((t-0.05)/0.3,1.2),k2=back((t-0.25)/0.3,1.2);$("h1").style.transform=`translateX(${(-1100*(1-k1)).toFixed(0)}px)`;$("h2").style.transform=`translateX(${(1100*(1-k2)).toFixed(0)}px)`;
+ box(t,$("top"),1.0,-900,0);head(t-0.85);slam($("y1"),t,0.5,0.22,1.7);slam($("y2"),t,1.3,0.22,1.7);slam($("t1"),t,1.75,0.2,1.4);slam($("t2"),t,2.15,0.2,1.4);
+ let a=-62*spring((t-0.55)/0.8);if(t>=2.75)a=-62+124*spring((t-2.75)/0.8);needle(0,a);$("g0").style.opacity=t>0.5?1:0;
+ $("y1").style.opacity=t>=2.75?Math.max(0.35,1-(t-2.75)*2):$("y1").style.opacity;kick(t,2.78);box(t,$("c1"),1.05,-700,0);box(t,$("c2"),3.0,700,0);};frame(0);</script></body></html>
