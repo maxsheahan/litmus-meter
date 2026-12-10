@@ -1,0 +1,58 @@
+{
+ "_from": "claude/producer-rubio-chips-20261210 pipeline/runs/rubio-chips-20261210/spec-v2.json (trimmed to the fields pick_focus.py reads)",
+ "speaker": "Marco Rubio",
+ "lines": [
+  {
+   "speaker": "Marco Rubio",
+   "call": "downplaying",
+   "heat": 1.7,
+   "text": "Well, let me just back up and say that, again, the issue of protecting access to things that are important to America is an ongoing challenge."
+  },
+  {
+   "speaker": "Marco Rubio",
+   "call": "downplaying",
+   "heat": 1.8,
+   "text": "Because just as we work hard to block things from getting there, there are companies and individuals around the world that work hard to evade it."
+  },
+  {
+   "speaker": "Marco Rubio",
+   "call": "downplaying",
+   "heat": 1.6,
+   "text": "And so it's a constant challenge, not just to have the right rules, but to stay on top of them and enforce them."
+  }
+ ],
+ "answer_row": {
+  "ducked": 0,
+  "answered": []
+ },
+ "card": {
+  "columns": [
+   {
+    "speaker": "Marco Rubio",
+    "answers": {
+     "ducked": 0,
+     "asked": 0
+    }
+   }
+  ]
+ },
+ "report": {
+  "heat": 1.4,
+  "appeals": {
+   "facts": 3,
+   "trust": 0,
+   "emotion": 0
+  },
+  "moves": [
+   {
+    "label": "Selective answer",
+    "n": 2,
+    "def": "Answers a narrower question."
+   }
+  ],
+  "fallacies": []
+ },
+ "target": {
+  "smaller": "the charge that China having the chips is a failure"
+ }
+}
