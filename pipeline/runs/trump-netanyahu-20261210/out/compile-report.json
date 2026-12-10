@@ -1,0 +1,61 @@
+{
+ "format": "then-vs-now",
+ "segments": [
+  {
+   "seg": 1,
+   "num": null,
+   "speaker": "Donald Trump",
+   "call": "played up",
+   "claims": 7,
+   "down": 0,
+   "up": 5,
+   "ducked": 5,
+   "key_line": "He's done a phenomenal job.",
+   "chips_not_shown": 5,
+   "credit": "MS NOW, Chris Jansing Reports",
+   "window": [
+    0.0,
+    42.25
+   ],
+   "offset": 0.0
+  },
+  {
+   "seg": 2,
+   "num": null,
+   "speaker": "Donald Trump",
+   "call": "straight",
+   "claims": 6,
+   "down": 0,
+   "up": 0,
+   "ducked": 0,
+   "key_line": "I think he'll do a great job.",
+   "chips_not_shown": 0,
+   "credit": "Fox News",
+   "window": [
+    0.0,
+    20.29
+   ],
+   "offset": 45.2667
+  }
+ ],
+ "tape_seconds": 68.567,
+ "total_seconds": 74.27,
+ "numbering": "none",
+ "plan": [
+  {
+   "seg": 1,
+   "a": 0.0,
+   "dur": 42.2667,
+   "offset": 0.0,
+   "gap": 3.0
+  },
+  {
+   "seg": 2,
+   "a": 0.0,
+   "dur": 20.3,
+   "offset": 45.2667,
+   "gap": 3.0
+  }
+ ],
+ "note": "calls, counts and words come from each segment's own spec; nothing was scored here"
+}

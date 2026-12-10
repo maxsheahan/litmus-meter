@@ -1,0 +1,101 @@
+{
+ "then": {
+  "lines": [
+   {
+    "index": 0,
+    "text": "Look, he's a wartime prime minister.",
+    "score": 1.7,
+    "dial": "straight",
+    "shrinks": true,
+    "inflates": true,
+    "call_or": "smaller",
+    "call": "straight",
+    "runs_agree": 1,
+    "shrinks_what": "Netanyahu's corruption trial and pardon request",
+    "move": "selective_answer"
+   },
+   {
+    "index": 1,
+    "text": "He's done a phenomenal job.",
+    "score": 2.7,
+    "dial": "overplaying",
+    "shrinks": true,
+    "inflates": true,
+    "call_or": "smaller",
+    "call": "bigger",
+    "runs_agree": 0,
+    "shrinks_what": "the corruption case against his ally Netanyahu",
+    "move": null
+   },
+   {
+    "index": 2,
+    "text": "He's taken Israel through a very dangerous period of trauma.",
+    "score": 2,
+    "dial": "straight",
+    "shrinks": true,
+    "inflates": true,
+    "call_or": "smaller",
+    "call": "straight",
+    "runs_agree": 0,
+    "shrinks_what": "Netanyahu's corruption case behind the pardon question",
+    "move": null
+   },
+   {
+    "index": 3,
+    "text": "Israel, with other people, might not exist right now, if you want to know the truth.",
+    "score": 3.4,
+    "dial": "overplaying",
+    "shrinks": false,
+    "inflates": true,
+    "call_or": "bigger",
+    "call": "bigger",
+    "runs_agree": 0,
+    "shrinks_what": "",
+    "move": null
+   },
+   {
+    "index": 4,
+    "text": "That's a pretty big statement, but it's true. I feel that.",
+    "score": 2.2,
+    "dial": "overplaying",
+    "shrinks": false,
+    "inflates": true,
+    "call_or": "bigger",
+    "call": "bigger",
+    "runs_agree": 0,
+    "shrinks_what": "",
+    "move": null
+   },
+   {
+    "index": 5,
+    "text": "You had the wrong prime minister, Israel right now would not exist, because they were met with a force, the likes of which very few countries could have handled.",
+    "score": 3.7,
+    "dial": "overplaying",
+    "shrinks": false,
+    "inflates": true,
+    "call_or": "bigger",
+    "call": "bigger",
+    "runs_agree": 0,
+    "shrinks_what": "",
+    "move": null
+   },
+   {
+    "index": 6,
+    "text": "And we worked together, and we were extremely victorious, to put it mildly.",
+    "score": 3.2,
+    "dial": "overplaying",
+    "shrinks": false,
+    "inflates": true,
+    "call_or": "bigger",
+    "call": "bigger",
+    "runs_agree": 0,
+    "shrinks_what": "",
+    "move": null
+   }
+  ],
+  "claims": 7,
+  "made_smaller": 0,
+  "made_bigger": 5,
+  "unanimous_smaller": 0
+ }
+}

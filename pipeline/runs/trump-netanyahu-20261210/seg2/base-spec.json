@@ -1,0 +1,152 @@
+{
+ "template": "template-meter66.html",
+ "speaker": "Donald Trump",
+ "occasion": "Remarks to reporters \u00b7 Dec. 10, 2026",
+ "voice": {
+  "file": "clip.mp4",
+  "video": "clip.mp4",
+  "start": 0.0,
+  "end": 20.29,
+  "fade_out": 0.04,
+  "cut_note": "clip.mp4 = the whole Fox News clip (20.29 s), as published; it opens and closes in the room-noise floor (RMS -31 to -40 dB at 0.05-0.6 s and 19.3-20.28 s). No cut."
+ },
+ "source_line": "Video and audio: Fox News (Washington, December 10, 2026). Scored by the LITMUS meter on December 10.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "Donald Trump",
+   "text": "Well, I guess it's taking place.",
+   "at": 0.05,
+   "until": 1.92,
+   "who": "<b>Donald Trump</b> President",
+   "id": "now-c1",
+   "chips": [],
+   "short": "Taking place"
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "Has it been officially announced yet?",
+   "at": 1.92,
+   "until": 5.04,
+   "who": "<b>Donald Trump</b> President",
+   "id": "now-c2",
+   "chips": [],
+   "short": "Announced yet?"
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "I think it'll do a great job.",
+   "at": 5.04,
+   "until": 6.88,
+   "who": "<b>Donald Trump</b> President",
+   "id": "now-c3",
+   "chips": [],
+   "short": "Great job"
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "I've spoken to him.",
+   "at": 6.88,
+   "until": 7.8,
+   "who": "<b>Donald Trump</b> President",
+   "id": "now-c4",
+   "chips": [],
+   "short": "Spoke to him"
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "I think your new possible prime minister, you know, looks like it's right at the final, the final stage of it.",
+   "at": 7.8,
+   "until": 16.04,
+   "who": "<b>Donald Trump</b> President",
+   "id": "now-c5",
+   "chips": [],
+   "short": "Final stage"
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "I think, look, I've had numerous conversations with him.",
+   "at": 16.04,
+   "until": 19.08,
+   "who": "<b>Donald Trump</b> President",
+   "id": "now-c6",
+   "chips": [],
+   "short": "Many conversations"
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "I think he'll be excellent.",
+   "at": 19.08,
+   "until": 20.25,
+   "who": "<b>Donald Trump</b> President",
+   "id": "now-c7",
+   "chips": [],
+   "short": "Excellent"
+  }
+ ],
+ "card": {
+  "pages": [
+   {
+    "id": "lines",
+    "title": "Line by line",
+    "at": 0.0
+   }
+  ],
+  "columns": [
+   {
+    "speaker": "Donald Trump",
+    "name": "Donald Trump",
+    "role": "President",
+    "answers": {
+     "ducked": 0,
+     "asked": 7
+    }
+   }
+  ],
+  "verdict": {},
+  "receipts": {
+   "Donald Trump": []
+  },
+  "header": {
+   "label": "Donald Trump",
+   "text": "What does Trump say about Israel's prime minister?"
+  },
+  "answers_page": "lines",
+  "parts": false,
+  "moves": false,
+  "lean": false,
+  "noUse": true,
+  "gap": 28
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmustimes.com",
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered"
+ },
+ "hold": {
+  "secs": 24.0
+ },
+ "reference_note": "Built from pipeline/reference/spec-reference-v1.json for a kind C segment (trump-netanyahu-20261210).",
+ "clips": [
+  {
+   "speaker": "Donald Trump",
+   "at": 0.05,
+   "label": "Donald Trump",
+   "who": "<b>Donald Trump</b> President",
+   "asked": "What does Trump say about Israel's prime minister?"
+  }
+ ],
+ "answer_row": {
+  "ducked": 0,
+  "answered": []
+ },
+ "deviations": {
+  "clips": "one clip per speaking turn",
+  "card": "segment of a kind C compilation: no report card is shown; compile_spec.py draws the verdict card",
+  "lines[].who": "v63+ structure",
+  "lines[].id": "v63+ structure",
+  "lines[].short": "v63+ structure",
+  "answer_row": "D1 duck reading",
+  "template": "template-meter66.html (yosemite branch tip)"
+ }
+}

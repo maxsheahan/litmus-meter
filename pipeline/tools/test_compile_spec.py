@@ -59,6 +59,21 @@ class Compile(unittest.TestCase):
         self.assertEqual(spec["slates"][0]["rows"], [{"stamp": "Played it down", "c": "d", "k": "2 of 3 claims"}])
         self.assertEqual(spec["slates"][2]["rows"], [{"stamp": "Ducked", "c": ""}])
 
+    def test_key_line_puts_the_answered_call_on_the_named_line(self):
+        # popular-vote 2026-12-10, audit v1 item 1: "answered" sat on the first head, an aside the meter scored
+        specs = SPECS(); specs[2] = seg_spec("Cy Gamma", ["straight", "straight"], start=3.0)
+        m = manifest(); m["segments"][2]["call"] = "answered"
+        spec, _, problems = compile_spec(m, copy.deepcopy(specs))
+        self.assertEqual(problems, [])
+        self.assertEqual(next(l for l in spec["lines"] if l.get("key") and l["speaker"] == "Cy Gamma")["id"], "s3-a0")
+        m["segments"][2]["key_line"] = "a1"
+        spec, _, problems = compile_spec(m, copy.deepcopy(specs))
+        self.assertEqual(problems, [])
+        key = next(l for l in spec["lines"] if l.get("key") and l["speaker"] == "Cy Gamma")
+        self.assertEqual(key["id"], "s3-a1"); self.assertEqual([c["kind"] for c in key["chips"]], ["answered"])
+        m["segments"][2]["key_line"] = "nope"
+        self.assertTrue(any("key_line" in p for p in compile_spec(m, copy.deepcopy(specs))[2]))
+
     def test_a_call_the_readings_do_not_carry_is_refused(self):
         m = manifest(); m["segments"][0]["call"] = "ducked"   # Ann has no duck
         spec, _, problems = compile_spec(m, SPECS())
@@ -109,6 +124,19 @@ class Compile(unittest.TestCase):
         self.assertEqual(problems, []); self.assertEqual([c["label"] for c in spec["clips"]], ["2019", "2019", "2026", "2026"])
         tvn["segments"][1]["when"] = "2019"
         self.assertTrue(any("different `when`" in p for p in compile_spec(tvn, pair)[2]))
+
+    def test_then_vs_now_is_not_numbered_by_default(self):
+        # Max 2026-12-10: "We don't need to number the Trump then and now." The dates label the two halves.
+        tvn = {"format": "then-vs-now", "question": "Should the filibuster go?", "segments": [{"spec": "a", "credit": "C-SPAN", "when": "2019"}, {"spec": "b", "credit": "NBC", "when": "2026"}]}
+        pair = [seg_spec("Ann Alpha", ["straight"]), seg_spec("Ann Alpha", ["downplaying"])]
+        spec, rep, problems = compile_spec(tvn, pair)
+        self.assertEqual(problems, [])
+        self.assertTrue(all("num" not in c for c in spec["clips"]))
+        self.assertEqual([s["num"] for s in spec["slates"]], ["", ""])
+        self.assertEqual(rep["numbering"], "none")
+        tvn["numbering"] = "up"
+        self.assertEqual([c["num"] for c in compile_spec(tvn, pair)[0]["clips"] if c.get("question")], ["1", "2"])
+        self.assertEqual([c.get("num") for c in compile_spec(manifest(numbering="none"), SPECS())[0]["clips"]], [None] * 6)
 
     def test_refuses_over_the_shorts_cap_mixed_templates_and_two_answerers(self):
         long = [seg_spec(n, ["straight"] * 12) for n in ("Ann Alpha", "Bo Beta", "Cy Gamma")]

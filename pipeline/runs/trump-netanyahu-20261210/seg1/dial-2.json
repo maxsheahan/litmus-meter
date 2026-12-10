@@ -1,0 +1,120 @@
+{
+ "scored_at": "2026-12-10T22:30:24.082Z",
+ "cost_usd": 0,
+ "lines": {
+  "then-3": {
+   "status": "scored",
+   "score": 2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"very dangerous period of trauma\" is strong wording that matches a serious wartime event, said as plain praise of the prime minister.",
+   "reason": "Praise framed as leadership credit, with \"very dangerous period of trauma\" adding mild emotional weight to a serious event.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "pathos",
+   "text": "He's taken Israel through a very dangerous period of trauma."
+  },
+  "then-1": {
+   "status": "scored",
+   "score": 1.7,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"wartime prime minister\" is a plain description of Netanyahu's role, not an enlargement or a reply to a charge about the speaker's own conduct",
+   "reason": "plain description \"wartime prime minister\" offered as framing for the pardon question, with a mild tilt",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "ethos",
+   "text": "Look, he's a wartime prime minister."
+  },
+  "then-4": {
+   "status": "scored",
+   "score": 3.4,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "\"might not exist right now\" raises the stakes to the country's survival to inflate Netanyahu's role, as a case for the pardon.",
+   "reason": "An unproven counterfactual that Israel might not exist without him, framed with \"if you want to know the truth\".",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "pathos",
+   "text": "Israel, with other people, might not exist right now, if you want to know the truth."
+  },
+  "then-2": {
+   "status": "scored",
+   "score": 2.6,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "\"phenomenal job\" is a sweeping verdict of praise offered in place of facts about the relationship or the pardon.",
+   "reason": "the verdict \"phenomenal job\" is glowing praise stated as fact with nothing behind it",
+   "devices": [
+    "Unsupported superlative"
+   ],
+   "device_detail": [
+    {
+     "label": "Unsupported superlative",
+     "kind": "fallacy",
+     "words": "done a phenomenal job"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "He's done a phenomenal job."
+  },
+  "then-5": {
+   "status": "scored",
+   "score": 2.2,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "\"it's true\" doubles down on the previous line's claim that Israel might not exist, keeping the stakes enlarged.",
+   "reason": "Plainly worded, but \"it's true\" and \"I feel that\" vouch for a sweeping claim on personal feeling alone.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "ethos",
+   "text": "That's a pretty big statement, but it's true. I feel that."
+  },
+  "then-6": {
+   "status": "scored",
+   "score": 3.8,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "Enlarges Netanyahu's role to the survival of Israel with \"would not exist\" and an unanchored \"very few countries could have handled\".",
+   "reason": "the counterfactual \"Israel right now would not exist\" and the sweeping \"the likes of which very few countries could have handled\" state speculation as fact and catastrophize",
+   "devices": [
+    "Raising the stakes"
+   ],
+   "device_detail": [
+    {
+     "label": "Raising the stakes",
+     "kind": "move",
+     "words": "Israel right now would not exist"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "You had the wrong prime minister, Israel right now would not exist, because they were met with a force, the likes of which very few countries could have handled."
+  },
+  "then-7": {
+   "status": "scored",
+   "score": 3.1,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "A boast: \"extremely victorious, to put it mildly\" is a sweeping verdict on his own side's success, enlarged further by the tag.",
+   "reason": "\"extremely victorious, to put it mildly\" is an unearned victory verdict amplified by a false-modesty tag",
+   "devices": [
+    "Victory framing",
+    "Self-praise"
+   ],
+   "device_detail": [
+    {
+     "label": "Victory framing",
+     "kind": "move",
+     "words": "we were extremely victorious"
+    },
+    {
+     "label": "Self-praise",
+     "kind": "move",
+     "words": "extremely victorious, to put it mildly"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "And we worked together, and we were extremely victorious, to put it mildly."
+  }
+ }
+}

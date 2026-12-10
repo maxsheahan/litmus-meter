@@ -1,0 +1,72 @@
+<!DOCTYPE html><html><head><meta charset=utf-8>
+<!-- End screen for the then-vs-now Short "Trump on Israel's prime minister": tally scene + animated end card.
+     Motion and styles from /mnt/project-files/shorts-endscreen/endscreen-v1.html (scene E) and the intro previews. -->
+<style>
+@font-face{font-family:A;src:url(file:///root/shorts-env/node_modules/@fontsource/archivo/files/archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:M;font-weight:800;src:url(file:///root/shorts-env/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-800-normal.woff2)}
+@font-face{font-family:N;font-weight:500;src:url(file:///root/shorts-env/node_modules/@fontsource/newsreader/files/newsreader-latin-500-normal.woff2)}
+@font-face{font-family:I;font-weight:400;src:url(file:///root/shorts-env/node_modules/@fontsource/instrument-sans/files/instrument-sans-latin-400-normal.woff2)}
+:root{--ink:#1E1F22;--paper:#F1F0ED;--down:#2F7F86;--up:#C05A16;--hot:#AD3118}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#18191C;color:var(--paper)}
+#stage{position:absolute;inset:0}
+#bg{position:absolute;inset:-80px;filter:blur(30px) brightness(.55)}
+#tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,21,24,.35),rgba(20,21,24,.8))}
+.scene{position:absolute;inset:0;opacity:0}
+.ob{position:absolute;left:60px;background:var(--paper);border-top:10px solid var(--ink);color:var(--ink);font-family:A;font-weight:900;font-stretch:76%;text-transform:uppercase;line-height:.94;padding:14px 24px 18px;transform-origin:0 0}
+.mk{display:flex;align-items:center;gap:12px;font-family:A;font-weight:900;font-size:26px;letter-spacing:.2em;height:30px;margin-bottom:8px}
+.ramp{display:flex;gap:4px;align-items:flex-end}.ramp i{width:8px;height:22px;border-radius:2px;transform-origin:50% 100%}
+#t-top{top:250px;font-size:78px;width:828px}
+#t-top .q{font-family:N;font-weight:500;text-transform:none;font-size:54px;line-height:1.1;margin-top:8px}
+.tr{position:absolute;left:60px;width:828px;height:130px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid rgba(241,240,237,.25)}
+.tr .nm{font-family:A;font-weight:900;font-stretch:80%;font-size:56px;text-transform:uppercase;letter-spacing:.02em}
+.tr .rl{display:block;font-family:I;font-size:26px;color:#B9B7B0;text-transform:none;letter-spacing:0;margin-top:2px}
+.st{font-family:A;font-weight:900;font-stretch:72%;text-transform:uppercase;font-size:56px;padding:6px 18px 8px;border:7px solid currentColor;border-radius:10px;transform-origin:50% 50%}
+.st.up{color:#fff;background:var(--up);border-color:var(--up)}.st.dk{color:#F1F0ED;background:var(--ink)}.st.an{color:var(--ink);background:var(--paper)}
+#pay{position:absolute;left:60px;width:828px;top:1330px;font-family:A;font-weight:900;font-stretch:76%;text-transform:uppercase;font-size:84px;line-height:.95;background:var(--paper);color:var(--ink);padding:18px 26px 22px;border-top:10px solid var(--hot);transform-origin:0 0}
+#e-ramp{position:absolute;left:50%;top:700px;transform:translateX(-50%);display:flex;gap:14px;align-items:flex-end}
+#e-ramp i{width:34px;height:110px;border-radius:6px;transform-origin:50% 100%}
+#e-lead{position:absolute;left:60px;width:828px;top:870px;text-align:center;font-family:A;font-weight:900;font-stretch:72%;text-transform:uppercase;font-size:150px;line-height:.88;color:var(--paper)}
+#e-lead .w{display:inline-block;transform-origin:50% 70%}
+#e-url{position:absolute;left:60px;width:828px;top:1170px;text-align:center;font-family:M;font-weight:800;font-size:72px;color:var(--paper)}
+#e-url u{text-decoration:none;border-bottom:8px solid var(--up);padding-bottom:4px}
+#e-src{position:absolute;left:120px;width:708px;top:1300px;text-align:center;font-family:I;font-size:28px;line-height:1.35;color:#A9A7A0}
+#ctx{position:absolute;left:60px;width:828px;top:1560px;font-family:N;font-weight:500;font-size:44px;line-height:1.2;color:#F1F0ED;opacity:0}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+</style></head><body><div id=stage>
+<div id=bg><img src="bg.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div><div id=tint></div>
+<section class=scene id=T>
+ <div class=ob id=t-top><div class=mk><span class=ramp id=r1></span><span id=lit></span></div><span>Same Trump.</span><div class=q>What he says about Israel’s prime minister</div></div>
+ <div id=rows></div>
+ <div id=pay>Big praise then.<br>Plain words now.</div>
+ <div id=ctx>Eisenkot ousted Netanyahu on Dec. 10, 2026, in a 58-50 Knesset vote.</div>
+</section>
+<section class=scene id=E><div id=e-ramp></div><div id=e-lead></div><div id=e-url></div><div id=e-src></div></section>
+<div id=flash></div></div>
+<script>
+const $=id=>document.getElementById(id);const RAMP=["#C0C9CE","#B7AE8E","#C1893C","#C05A16","#AD3118"];
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));const easeOut=x=>1-Math.pow(1-clamp(x),3);
+const back=(x,s=2.2)=>{x=clamp(x)-1;return 1+x*x*((s+1)*x+s)};
+function slam(el,t,t0,dur=0.22,from=1.55){const k=(t-t0)/dur;if(k<0){el.style.opacity=0;return}el.style.opacity=clamp(k*3);const s=from+(1-from)*back(k,1.6);el.style.transform=`scale(${s.toFixed(4)})`;}
+function box(t,el,t0,dx,dy){const k=back((t-t0)/0.32,1.4);el.style.opacity=t>=t0?1:0;el.style.transform=`translate(${(dx*(1-k)).toFixed(1)}px,${(dy*(1-k)).toFixed(1)}px)`;}
+const P=[["On Netanyahu","Dec. 29, 2025 · 5 of 7 lines","Played up","up"],["On Eisenkot","Dec. 10, 2026 · 6 of 6 lines","Straight","an"]];
+$("rows").innerHTML=P.map((p,i)=>`<div class=tr id=row${i} style="top:${700+i*170}px"><span class=nm>${p[0]}<span class=rl>${p[1]}</span></span><span class="st ${p[3]}" id=st${i}>${p[2]}</span></div>`).join("");
+$("r1").innerHTML=RAMP.map(c=>`<i style="background:${c}"></i>`).join("");
+$("e-ramp").innerHTML=RAMP.map(c=>`<i style="background:${c}"></i>`).join("");
+$("e-lead").innerHTML="Read the full story".split(" ").map(w=>`<span class=w>${w}</span>`).join(" ");
+$("e-src").textContent="Video: MS NOW, Chris Jansing Reports (Dec. 29, 2025); Fox News (Dec. 10, 2026). Scored by the LITMUS meter on Dec. 10.";
+const S={T:0,E:5.0,end:8.5};const KICK=[[1.4,8],[2.4,10],[S.E+0.95,8]];
+function alpha(t,a,b){return Math.min(clamp((t-a)/0.2),clamp((b-t)/0.2));}
+window.frame=function(t){$("T").style.opacity=alpha(t,S.T-1,S.E).toFixed(3);$("E").style.opacity=alpha(t,S.E,S.end+1).toFixed(3);
+ $("bg").style.transform=`scale(${(1.02+0.04*t/S.end).toFixed(4)})`;
+ box(t,$("t-top"),0.05,-900,0);[...$("r1").children].forEach((b,i)=>{b.style.transform=`scaleY(${Math.max(0,back((t-0.15-i*0.05)/0.18,2.6)).toFixed(3)})`;});
+ const L="LITMUS",n=Math.floor(clamp((t-0.25)/0.22)*L.length+1e-6);$("lit").textContent=L.slice(0,n);
+ for(let i=0;i<2;i++){box(t,$("row"+i),0.55+i*0.3,-900,0);slam($("st"+i),t,1.05+i*0.3,0.2,1.8);}
+ box(t,$("pay"),2.1,0,500);$("ctx").style.opacity=clamp((t-2.45)/0.3);
+ {const a=t-S.E;[...$("e-ramp").children].forEach((b,i)=>{b.style.transform=`scaleY(${Math.max(0,back((a-0.1-i*0.07)/0.22,2.6)).toFixed(3)})`;});
+  [...$("e-lead").children].forEach((w,i)=>slam(w,a,0.45+i*0.17,0.2,1.7));
+  const s="litmustimes.com",m=Math.floor(clamp((a-1.25)/0.45)*s.length+1e-6);$("e-url").innerHTML=a<1.25?"&nbsp;":`<u style="border-bottom-color:${a>1.7?"var(--up)":"transparent"}">${s.slice(0,m)}</u>`;
+  $("e-src").style.opacity=clamp((a-1.8)/0.4);}
+ let sh=0,fl=0;for(const [k0,st] of KICK){const ks=t-k0;if(ks>0&&ks<0.3)sh+=Math.sin(ks*70)*st*(1-ks/0.3);if(ks>0&&ks<0.12)fl=Math.max(fl,0.16*(1-ks/0.12));}
+ $("stage").style.transform=`translate(${sh.toFixed(1)}px,${(sh*0.4).toFixed(1)}px)`;$("flash").style.opacity=fl.toFixed(3);};frame(0);
+</script></body></html>

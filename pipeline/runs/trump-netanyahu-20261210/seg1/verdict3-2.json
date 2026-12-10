@@ -1,0 +1,79 @@
+{
+ "verdict": {
+  "score": 3.2,
+  "band": "Mixed Signals",
+  "base": 3.17,
+  "raised": [
+   "2 distinct logical fallacies: Unsupported superlative, Red herring"
+  ],
+  "dims": {
+   "framing": 3.5,
+   "language": 3,
+   "sourcing": 3.5,
+   "fallacies": 3.2,
+   "structure": 2.5
+  },
+  "fallacies": [
+   {
+    "name": "Unsupported superlative",
+    "words": "they were met with a force, the likes of which very few countries could have handled",
+    "def": "A 'most ever' with nothing to check it against."
+   },
+   {
+    "name": "Red herring",
+    "words": "Look, he's a wartime prime minister.",
+    "def": "Swaps the question for an easier one to answer."
+   }
+  ]
+ },
+ "style_name": "Answers a different question with praise",
+ "summary_text": "The speaker described Prime Minister Netanyahu as a wartime prime minister and said he had done a phenomenal job. The speaker said Netanyahu had taken Israel through a dangerous period. The speaker claimed that with a different prime minister Israel might not exist today, and said Israel had faced a force few countries could have handled. The speaker said the two countries worked together and were extremely victorious. The speaker did not address the question of a pardon.",
+ "why": "The speaker answered a pardon question with unqualified praise and a counterfactual claim that Israel \"right now would not exist\", with no other view offered, while the language stayed fairly measured.",
+ "line_stats": {
+  "lines": 7,
+  "score": 2.7,
+  "band": "Mixed Signals",
+  "counts": {
+   "Proportionate": 0,
+   "Grounded": 3,
+   "Mixed Signals": 3,
+   "Running Hot": 1,
+   "Hyperbolic": 0
+  },
+  "hottest": [
+   {
+    "seq": 5,
+    "text": "You had the wrong prime minister, Israel right now would not exist, because they were met with a force, the likes of which very few countries could have handled.",
+    "score": 3.7,
+    "reason": "An unverifiable counterfactual of national extinction, \"would not exist\", plus an unanchored superlative about the force faced."
+   },
+   {
+    "seq": 3,
+    "text": "Israel, with other people, might not exist right now, if you want to know the truth.",
+    "score": 3.4,
+    "reason": "An unproven counterfactual that Israel might not exist without him, framed as hidden truth, inflates his role."
+   },
+   {
+    "seq": 6,
+    "text": "And we worked together, and we were extremely victorious, to put it mildly.",
+    "score": 3.2,
+    "reason": "\"extremely victorious, to put it mildly\" is unquantified victory framing and self-praise in the speaker's own voice"
+   }
+  ],
+  "calmest": [
+   {
+    "seq": 0,
+    "text": "Look, he's a wartime prime minister.",
+    "score": 1.7,
+    "reason": "Plain description of his role, with the framing 'wartime' offered as quiet justification."
+   },
+   {
+    "seq": 2,
+    "text": "He's taken Israel through a very dangerous period of trauma.",
+    "score": 2,
+    "reason": "Warm credit verb \"taken Israel through\" with \"very dangerous period of trauma\" tilting toward praise of Netanyahu."
+   }
+  ]
+ },
+ "cost_usd": 0
+}

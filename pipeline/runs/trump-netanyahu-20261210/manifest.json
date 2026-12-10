@@ -1,0 +1,26 @@
+{
+ "format": "then-vs-now",
+ "question": "What does Trump say about Israel's prime minister?",
+ "slate_secs": 3.0,
+ "scored_on": "December 10",
+ "segments": [
+  {
+   "spec": "seg1/spec-v1.json",
+   "credit": "MS NOW, Chris Jansing Reports",
+   "when": "Dec. 29, 2025",
+   "why": "On Netanyahu: 5 of 7 lines played it up.",
+   "name": "Donald Trump",
+   "role": "President"
+  },
+  {
+   "spec": "seg2/spec-v1.json",
+   "credit": "Fox News",
+   "when": "Dec. 10, 2026",
+   "call": "straight",
+   "why": "On Eisenkot: 6 of 6 lines straight.",
+   "name": "Donald Trump",
+   "role": "President",
+   "key_line": "now-c3"
+  }
+ ]
+}

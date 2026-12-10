@@ -1,0 +1,168 @@
+{
+ "template": "template-meter66.html",
+ "speaker": "Donald Trump",
+ "occasion": "Mar-a-Lago remarks \u00b7 Dec. 29, 2025",
+ "voice": {
+  "file": "clip.mp4",
+  "video": "clip.mp4",
+  "start": 0.0,
+  "end": 42.25,
+  "fade_out": 0.04,
+  "cut_note": "clip.mp4 = MS NOW source seconds 200.05-242.30. In point in the room-noise floor (RMS -30 to -35 dB, 5.0-5.2 s of the 195 s margin cut) after Trump's 'Sure, yes.'; out point in the floor after 'to put it mildly.' (RMS -30 to -38 dB at 47.0-47.37 of the margin cut; 'Now I hear that Iran' onset 47.38, left out). 20 ms fade in, 40 ms fade out. No internal cut."
+ },
+ "source_line": "Video and audio: MS NOW, Chris Jansing Reports (Mar-a-Lago, December 29, 2025). Scored by the LITMUS meter on December 10.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "Reporter",
+   "text": "Can you tell me a little bit about your relationship with Prime Minister Netanyahu and how important it is for you to see him be pardoned by the Israeli President?",
+   "at": 0.05,
+   "until": 8.16,
+   "who": "<b>Reporter</b> at Mar-a-Lago"
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "Look, he's a wartime prime minister.",
+   "at": 8.16,
+   "until": 10.36,
+   "who": "<b>Donald Trump</b> President",
+   "id": "then-c1",
+   "chips": [],
+   "short": "Wartime PM"
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "He's done a phenomenal job.",
+   "at": 10.36,
+   "until": 12.28,
+   "who": "<b>Donald Trump</b> President",
+   "id": "then-c2",
+   "chips": [],
+   "short": "Phenomenal job"
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "He's taken Israel through a very dangerous period of trauma.",
+   "at": 12.28,
+   "until": 17.95,
+   "who": "<b>Donald Trump</b> President",
+   "id": "then-c3",
+   "chips": [],
+   "short": "Took Israel through it"
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "Israel, with other people, might not exist right now, if you want to know the truth.",
+   "at": 18.0,
+   "until": 23.16,
+   "who": "<b>Donald Trump</b> President",
+   "id": "then-c4",
+   "chips": [],
+   "short": "Might not exist"
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "That's a pretty big statement, but it's true. I feel that.",
+   "at": 23.16,
+   "until": 26.04,
+   "who": "<b>Donald Trump</b> President",
+   "id": "then-c5",
+   "chips": [],
+   "short": "Big statement"
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "You had the wrong prime minister, Israel right now would not exist, because they were met with a force, the likes of which very few countries could have handled.",
+   "at": 26.04,
+   "until": 37.12,
+   "who": "<b>Donald Trump</b> President",
+   "id": "then-c6",
+   "chips": [],
+   "short": "Wrong PM"
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "And we worked together, and we were extremely victorious, to put it mildly.",
+   "at": 37.12,
+   "until": 42.2,
+   "who": "<b>Donald Trump</b> President",
+   "id": "then-c7",
+   "chips": [],
+   "short": "Extremely victorious"
+  }
+ ],
+ "card": {
+  "pages": [
+   {
+    "id": "lines",
+    "title": "Line by line",
+    "at": 0.0
+   }
+  ],
+  "columns": [
+   {
+    "speaker": "Donald Trump",
+    "name": "Donald Trump",
+    "role": "President",
+    "answers": {
+     "ducked": 0,
+     "asked": 7
+    }
+   }
+  ],
+  "verdict": {},
+  "receipts": {
+   "Donald Trump": []
+  },
+  "header": {
+   "label": "Reporter",
+   "text": "What does Trump say about Israel's prime minister?"
+  },
+  "answers_page": "lines",
+  "parts": false,
+  "moves": false,
+  "lean": false,
+  "noUse": true,
+  "gap": 28
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmustimes.com",
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered"
+ },
+ "hold": {
+  "secs": 24.0
+ },
+ "reference_note": "Built from pipeline/reference/spec-reference-v1.json for a kind C segment (trump-netanyahu-20261210).",
+ "clips": [
+  {
+   "speaker": "Reporter",
+   "at": 0.0,
+   "label": "Reporter",
+   "who": "<b>Reporter</b> at Mar-a-Lago",
+   "asked": "What does Trump say about Israel's prime minister?",
+   "question": true,
+   "answerer": "Donald Trump"
+  },
+  {
+   "speaker": "Donald Trump",
+   "at": 8.16,
+   "label": "Reporter",
+   "who": "<b>Donald Trump</b> President",
+   "asked": "What does Trump say about Israel's prime minister?"
+  }
+ ],
+ "answer_row": {
+  "ducked": 0,
+  "answered": []
+ },
+ "deviations": {
+  "clips": "one clip per speaking turn",
+  "card": "segment of a kind C compilation: no report card is shown; compile_spec.py draws the verdict card",
+  "lines[].who": "v63+ structure",
+  "lines[].id": "v63+ structure",
+  "lines[].short": "v63+ structure",
+  "answer_row": "D1 duck reading",
+  "template": "template-meter66.html (yosemite branch tip)"
+ }
+}

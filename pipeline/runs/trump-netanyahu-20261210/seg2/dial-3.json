@@ -1,0 +1,90 @@
+{
+ "scored_at": "2026-12-10T22:30:25.511Z",
+ "cost_usd": 0,
+ "lines": {
+  "now-2": {
+   "status": "noclaim",
+   "score": 1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "a neutral question asking if it was officially announced; nothing is enlarged or shrunk",
+   "reason": "a plain question about whether the change was announced, with no loaded words",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "Has it been officially announced yet?"
+  },
+  "now-3": {
+   "status": "scored",
+   "score": 1.4,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"I think he'll do a great job\" states a belief about the new leader and answers the question asked.",
+   "reason": "A brief, hedged personal prediction with one mild word of praise, \"great job,\" and no loaded framing.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "ethos",
+   "text": "I think he'll do a great job."
+  },
+  "now-4": {
+   "status": "scored",
+   "score": 1.1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"I've spoken to him\" plainly states contact with Eisenkot, with nothing enlarged or shrunk.",
+   "reason": "A plain factual statement with a neutral verb and no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "ethos",
+   "text": "I've spoken to him."
+  },
+  "now-5": {
+   "status": "scored",
+   "score": 1.2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A plain hedged remark that the new prime minister is at the final stage, neither enlarged nor shrunk.",
+   "reason": "Plain hedged description, \"looks like he's right at the final stage,\" with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "I think your new possible prime minister, you know, looks like he's right at the final, the final stage of it."
+  },
+  "now-6": {
+   "status": "scored",
+   "score": 1.3,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "'numerous conversations with him' plainly states contact with the incoming leader and enlarges nothing; the question carries no specific charge for it to shrink.",
+   "reason": "Plain statement of contact with him, with only the mild hedge 'I think, look' and the modest 'numerous'.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "ethos",
+   "text": "I think, look, I've had numerous conversations with him."
+  },
+  "now-7": {
+   "status": "scored",
+   "score": 1.6,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "I think he'll be excellent is a stated belief about the incoming prime minister, not a sweeping claim or an answer to a charge.",
+   "reason": "a hedged prediction with one warm word, excellent, offered as his own opinion",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "ethos",
+   "text": "I think he'll be excellent."
+  },
+  "now-1": {
+   "status": "scored",
+   "score": 1.2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"I guess it's taking place\" is a plain, hedged acknowledgment of the event; a brief answer is not by itself downplaying.",
+   "reason": "Plain, hedged acknowledgment \"I guess it's taking place\" with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "Well, I guess it's taking place."
+  }
+ }
+}

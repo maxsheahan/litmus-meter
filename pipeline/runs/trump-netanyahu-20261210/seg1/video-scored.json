@@ -1,0 +1,78 @@
+{
+ "lines": [
+  {
+   "seq": 0,
+   "text": "Look, he's a wartime prime minister.",
+   "score": 1.7,
+   "reason": "Plain description of his role, with the framing 'wartime' offered as quiet justification.",
+   "status": "scored",
+   "devices": [
+    "Selective answer"
+   ],
+   "appeal": "ethos"
+  },
+  {
+   "seq": 1,
+   "text": "He's done a phenomenal job.",
+   "score": 2.7,
+   "reason": "The speaker's own verdict \"phenomenal job\" praises Netanyahu without any supporting fact.",
+   "status": "scored",
+   "devices": [
+    "Unsupported superlative"
+   ],
+   "appeal": "ethos"
+  },
+  {
+   "seq": 2,
+   "text": "He's taken Israel through a very dangerous period of trauma.",
+   "score": 2,
+   "reason": "Warm credit verb \"taken Israel through\" with \"very dangerous period of trauma\" tilting toward praise of Netanyahu.",
+   "status": "scored",
+   "devices": [],
+   "appeal": "pathos"
+  },
+  {
+   "seq": 3,
+   "text": "Israel, with other people, might not exist right now, if you want to know the truth.",
+   "score": 3.4,
+   "reason": "An unproven counterfactual that Israel might not exist without him, framed as hidden truth, inflates his role.",
+   "status": "scored",
+   "devices": [],
+   "appeal": "pathos"
+  },
+  {
+   "seq": 4,
+   "text": "That's a pretty big statement, but it's true. I feel that.",
+   "score": 2.2,
+   "reason": "Vouches for the prior sweeping claim with a bare \"it's true\" and \"I feel that\", a verdict resting on personal feeling rather than facts.",
+   "status": "scored",
+   "devices": [
+    "Raising the stakes"
+   ],
+   "appeal": "ethos"
+  },
+  {
+   "seq": 5,
+   "text": "You had the wrong prime minister, Israel right now would not exist, because they were met with a force, the likes of which very few countries could have handled.",
+   "score": 3.7,
+   "reason": "An unverifiable counterfactual of national extinction, \"would not exist\", plus an unanchored superlative about the force faced.",
+   "status": "scored",
+   "devices": [
+    "Raising the stakes"
+   ],
+   "appeal": "pathos"
+  },
+  {
+   "seq": 6,
+   "text": "And we worked together, and we were extremely victorious, to put it mildly.",
+   "score": 3.2,
+   "reason": "\"extremely victorious, to put it mildly\" is unquantified victory framing and self-praise in the speaker's own voice",
+   "status": "scored",
+   "devices": [
+    "Victory framing",
+    "Self-praise"
+   ],
+   "appeal": "ethos"
+  }
+ ]
+}

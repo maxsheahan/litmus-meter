@@ -1,0 +1,422 @@
+{
+ "template": "template-meter66.html",
+ "speaker": "Donald Trump",
+ "occasion": "Mar-a-Lago remarks · Dec. 29, 2025",
+ "voice": {
+  "file": "clip.mp4",
+  "video": "clip.mp4",
+  "start": 0.0,
+  "end": 42.25,
+  "fade_out": 0.04,
+  "cut_note": "clip.mp4 = MS NOW source seconds 200.05-242.30. In point in the room-noise floor (RMS -30 to -35 dB, 5.0-5.2 s of the 195 s margin cut) after Trump's 'Sure, yes.'; out point in the floor after 'to put it mildly.' (RMS -30 to -38 dB at 47.0-47.37 of the margin cut; 'Now I hear that Iran' onset 47.38, left out). 20 ms fade in, 40 ms fade out. No internal cut."
+ },
+ "source_line": "Video and audio: MS NOW, Chris Jansing Reports (Mar-a-Lago, December 29, 2025). Scored by the LITMUS meter on December 10.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "Reporter",
+   "text": "Can you tell me a little bit about your relationship with Prime Minister Netanyahu and how important it is for you to see him be pardoned by the Israeli President?",
+   "at": 0.05,
+   "until": 8.16,
+   "who": "<b>Reporter</b> at Mar-a-Lago"
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "Look, he's a wartime prime minister.",
+   "at": 8.16,
+   "until": 10.36,
+   "who": "<b>Donald Trump</b> President",
+   "id": "then-c1",
+   "chips": [],
+   "short": "Wartime PM",
+   "claim": true,
+   "heat": 1.7,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": "Netanyahu's wartime role as justification",
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "he's a wartime prime minister"
+   },
+   "appeal": "ethos",
+   "use": "plain",
+   "marks": [
+    {
+     "words": "wartime prime minister",
+     "at0": 8.89,
+     "at1": 10.36
+    }
+   ]
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "He's done a phenomenal job.",
+   "at": 10.36,
+   "until": 12.28,
+   "who": "<b>Donald Trump</b> President",
+   "id": "then-c2",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "Phenomenal job",
+   "claim": true,
+   "heat": 2.7,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": "Netanyahu's record as prime minister",
+   "tag": {
+    "label": "Unsupported superlative",
+    "kind": "fallacy",
+    "words": "done a phenomenal job"
+   },
+   "appeal": "ethos",
+   "use": "bigger",
+   "marks": [
+    {
+     "words": "phenomenal job",
+     "at0": 11.03,
+     "at1": 12.28
+    }
+   ]
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "He's taken Israel through a very dangerous period of trauma.",
+   "at": 12.28,
+   "until": 17.95,
+   "who": "<b>Donald Trump</b> President",
+   "id": "then-c3",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "Took Israel through it",
+   "claim": true,
+   "heat": 2,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": "the danger Israel faced and Netanyahu's role in it",
+   "tag": null,
+   "appeal": "pathos",
+   "use": "plain"
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "Israel, with other people, might not exist right now, if you want to know the truth.",
+   "at": 18.0,
+   "until": 23.16,
+   "who": "<b>Donald Trump</b> President",
+   "id": "then-c4",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "Might not exist",
+   "claim": true,
+   "heat": 3.4,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": "Netanyahu's role in keeping Israel in existence",
+   "tag": null,
+   "appeal": "pathos",
+   "use": "bigger",
+   "marks": [
+    {
+     "words": "might not exist right now",
+     "at0": 20.44,
+     "at1": 21.68
+    }
+   ]
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "That's a pretty big statement, but it's true. I feel that.",
+   "at": 23.16,
+   "until": 26.04,
+   "who": "<b>Donald Trump</b> President",
+   "id": "then-c5",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "Big statement",
+   "claim": true,
+   "heat": 2.2,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": "Netanyahu's role in Israel's survival",
+   "tag": {
+    "label": "Raising the stakes",
+    "kind": "move",
+    "words": "pretty big statement, but it's true"
+   },
+   "appeal": "ethos",
+   "use": "bigger",
+   "marks": [
+    {
+     "words": "it's true",
+     "at0": 24.48,
+     "at1": 24.92
+    }
+   ]
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "You had the wrong prime minister, Israel right now would not exist, because they were met with a force, the likes of which very few countries could have handled.",
+   "at": 26.04,
+   "until": 37.12,
+   "who": "<b>Donald Trump</b> President",
+   "id": "then-c6",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "Wrong PM",
+   "claim": true,
+   "heat": 3.7,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": "Netanyahu's role in Israel's survival",
+   "tag": {
+    "label": "Raising the stakes",
+    "kind": "move",
+    "words": "Israel right now would not exist"
+   },
+   "appeal": "pathos",
+   "use": "bigger",
+   "marks": [
+    {
+     "words": "Israel right now would not exist",
+     "at0": 27.33,
+     "at1": 30.24
+    }
+   ]
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "And we worked together, and we were extremely victorious, to put it mildly.",
+   "at": 37.12,
+   "until": 42.2,
+   "who": "<b>Donald Trump</b> President",
+   "id": "then-c7",
+   "chips": [],
+   "short": "Extremely victorious",
+   "claim": true,
+   "heat": 3.2,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": "the joint US-Israel military effort",
+   "tag": {
+    "label": "Victory framing",
+    "kind": "move",
+    "words": "we were extremely victorious"
+   },
+   "appeal": "ethos",
+   "use": "bigger",
+   "marks": [
+    {
+     "words": "extremely victorious",
+     "at0": 39.25,
+     "at1": 40.44
+    }
+   ]
+  }
+ ],
+ "card": {
+  "pages": [
+   {
+    "id": "lines",
+    "title": "Line by line",
+    "at": 0.0
+   }
+  ],
+  "columns": [
+   {
+    "speaker": "Donald Trump",
+    "name": "Donald Trump",
+    "role": "President",
+    "answers": {
+     "ducked": 5,
+     "asked": 7
+    }
+   }
+  ],
+  "verdict": {},
+  "receipts": {
+   "Donald Trump": []
+  },
+  "header": {
+   "label": "Reporter",
+   "text": "What does Trump say about Israel's prime minister?"
+  },
+  "answers_page": "lines",
+  "parts": false,
+  "moves": false,
+  "lean": false,
+  "noUse": true,
+  "gap": 28
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmustimes.com",
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered"
+ },
+ "hold": {
+  "secs": 18.2
+ },
+ "reference_note": "Built from pipeline/reference/spec-reference-v1.json for a kind C segment (trump-netanyahu-20261210).",
+ "clips": [
+  {
+   "speaker": "Reporter",
+   "at": 0.0,
+   "label": "Reporter",
+   "who": "<b>Reporter</b> at Mar-a-Lago",
+   "asked": "What does Trump say about Israel's prime minister?",
+   "question": true,
+   "answerer": "Donald Trump"
+  },
+  {
+   "speaker": "Donald Trump",
+   "at": 8.16,
+   "label": "Reporter",
+   "who": "<b>Donald Trump</b> President",
+   "asked": "What does Trump say about Israel's prime minister?"
+  }
+ ],
+ "answer_row": {
+  "ducked": 5,
+  "answered": []
+ },
+ "deviations": {
+  "clips": "one clip per speaking turn",
+  "lines[].who": "v63+ structure",
+  "lines[].id": "v63+ structure",
+  "lines[].short": "v63+ structure",
+  "answer_row": "D1 duck reading",
+  "template": "template-meter66.html (yosemite branch tip)",
+  "card.answers_page": "template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)",
+  "card.columns": "template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)",
+  "card.header": "template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)",
+  "card.pages": "template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)",
+  "card.parts": "template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)",
+  "card.receipts": "template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)",
+  "card.verdict": "template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)",
+  "card.lean": "kind C segment: no report card",
+  "card.moves": "kind C segment: no report card",
+  "hold.secs": "kind C segment: no report card hold; compile_spec.py sets the slate",
+  "lines[].chips": "D1 duck reading: every Ducked line carries its duck chip",
+  "lines[].marks": "step 5a underlines (add_marks.py, picks.json)",
+  "report.speakers": "template-meter63+ structure",
+  "target": "no played-down line, so nothing was made smaller; the source names the run file"
+ },
+ "asked": "What does Trump say about Israel's prime minister?",
+ "report": {
+  "style": "Praise in place of an answer",
+  "heat": 3,
+  "band": "Mixed Signals",
+  "dims": [
+   [
+    "framing",
+    "How he framed it",
+    3.2,
+    false
+   ],
+   [
+    "language",
+    "Loaded words",
+    3,
+    false
+   ],
+   [
+    "sourcing",
+    "One-sided",
+    3.5,
+    false
+   ],
+   [
+    "fallacies",
+    "Faulty reasoning",
+    2.6,
+    false
+   ],
+   [
+    "structure",
+    "Built for effect",
+    2.6,
+    false
+   ]
+  ],
+  "fallacies": [
+   {
+    "name": "Unsupported superlative",
+    "words": "they were met with a force, the likes of which very few countries could have handled",
+    "def": "A 'most ever' left unchecked."
+   }
+  ],
+  "moves": [
+   {
+    "label": "Raising the stakes",
+    "n": 2
+   },
+   {
+    "label": "Selective answer",
+    "n": 1
+   },
+   {
+    "label": "Victory framing",
+    "n": 1
+   }
+  ],
+  "appeals": {
+   "facts": 0,
+   "trust": 4,
+   "emotion": 3
+  },
+  "hottest": {
+   "score": 3.7,
+   "text": "You had the wrong prime minister, Israel right now would not exist, because they were met with a force, the likes of which very few countries could have handled."
+  },
+  "use": {
+   "numbers": 0,
+   "narrower": 0,
+   "credit": 0,
+   "bigger": 5,
+   "plain": 2
+  },
+  "run": {
+   "dial": "video-dial.json",
+   "readings": "video-readings.json",
+   "verdict": "verdict.json"
+  }
+ },
+ "target": {
+  "smaller": "",
+  "source": "calls-3run.json: no line called played down (build_spec.py), so no 'made smaller' text",
+  "scope": "line",
+  "from_at": 8.16
+ }
+}

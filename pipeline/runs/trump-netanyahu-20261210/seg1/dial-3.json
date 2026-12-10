@@ -1,0 +1,126 @@
+{
+ "scored_at": "2026-12-10T22:30:25.627Z",
+ "cost_usd": 0,
+ "lines": {
+  "then-3": {
+   "status": "scored",
+   "score": 2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "Strong words, \"very dangerous period of trauma\", fit a serious wartime stretch and credit the leader without a sweeping claim.",
+   "reason": "Credits Netanyahu with a warm verb, and \"very dangerous period of trauma\" adds mild emotional weight to a serious period.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "ethos",
+   "text": "He's taken Israel through a very dangerous period of trauma."
+  },
+  "then-4": {
+   "status": "scored",
+   "score": 3.6,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "Says Israel might not exist under other leaders, enlarging Netanyahu's role into a matter of national survival.",
+   "reason": "Claims Israel might not exist without Netanyahu, an existential counterfactual offered as truth to elevate him.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "pathos",
+   "text": "Israel, with other people, might not exist right now, if you want to know the truth."
+  },
+  "then-1": {
+   "status": "scored",
+   "score": 1.8,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "Calling him a wartime prime minister plainly describes his role and does not inflate or shrink anything.",
+   "reason": "Plain description of his role, offered as a mild framing that leans toward the pardon.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "ethos",
+   "text": "Look, he's a wartime prime minister."
+  },
+  "then-2": {
+   "status": "scored",
+   "score": 2.7,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "\"phenomenal job\" is a sweeping verdict of praise put in place of any specifics about the record or the pardon question.",
+   "reason": "\"phenomenal job\" is an unearned verdict of praise stated as the speaker's own judgment",
+   "devices": [
+    "Unsupported superlative"
+   ],
+   "device_detail": [
+    {
+     "label": "Unsupported superlative",
+     "kind": "fallacy",
+     "words": "done a phenomenal job"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "He's done a phenomenal job."
+  },
+  "then-7": {
+   "status": "scored",
+   "score": 3.3,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "A boast about his own side's result, \"extremely victorious, to put it mildly\", enlarged by the intensifier.",
+   "reason": "\"extremely victorious, to put it mildly\" is an unsourced verdict of triumph with an intensifier stacked on top.",
+   "devices": [
+    "Victory framing",
+    "Self-praise"
+   ],
+   "device_detail": [
+    {
+     "label": "Victory framing",
+     "kind": "move",
+     "words": "we were extremely victorious"
+    },
+    {
+     "label": "Self-praise",
+     "kind": "move",
+     "words": "extremely victorious, to put it mildly"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "And we worked together, and we were extremely victorious, to put it mildly."
+  },
+  "then-5": {
+   "status": "scored",
+   "score": 2,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "\"it's true\" doubles down on the previous line's claim that Israel might not exist, keeping that catastrophe framing large.",
+   "reason": "Plain words vouching for his prior claim with \"but it's true\" and \"I feel that\", a mild personal assertion.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "ethos",
+   "text": "That's a pretty big statement, but it's true. I feel that."
+  },
+  "then-6": {
+   "status": "scored",
+   "score": 3.7,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "Claims national extinction under a different leader and an outsized threat, enlarging the stakes past what the line supports.",
+   "reason": "a counterfactual stated as fact, \"would not exist\", plus an unanchored superlative about the force faced",
+   "devices": [
+    "Raising the stakes",
+    "Unsupported superlative"
+   ],
+   "device_detail": [
+    {
+     "label": "Raising the stakes",
+     "kind": "move",
+     "words": "Israel right now would not exist"
+    },
+    {
+     "label": "Unsupported superlative",
+     "kind": "fallacy",
+     "words": "the likes of which very few countries"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "You had the wrong prime minister, Israel right now would not exist, because they were met with a force, the likes of which very few countries could have handled."
+  }
+ }
+}

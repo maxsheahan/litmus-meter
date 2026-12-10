@@ -1,0 +1,66 @@
+{
+ "verdict": {
+  "score": 1.3,
+  "band": "Proportionate",
+  "base": 1.27,
+  "raised": [],
+  "dims": {
+   "framing": 1.4,
+   "language": 1.5,
+   "sourcing": 1,
+   "fallacies": 1,
+   "structure": 1.1
+  },
+  "fallacies": []
+ },
+ "style_name": "Brief warm endorsement of successor",
+ "summary_text": "The speaker said the change of government in Israel appeared to be taking place. The speaker said the new possible prime minister seemed to be at the final stage of the process. The speaker said he had spoken with him and had numerous conversations with him. The speaker said he expected him to do a great job and to be excellent.",
+ "why": "The speaker gives short, plain remarks of good will, such as \"I think he'll be excellent,\" with no attacks, alarm, or contested claims.",
+ "line_stats": {
+  "lines": 6,
+  "score": 1.3,
+  "band": "Proportionate",
+  "counts": {
+   "Proportionate": 5,
+   "Grounded": 1,
+   "Mixed Signals": 0,
+   "Running Hot": 0,
+   "Hyperbolic": 0
+  },
+  "hottest": [
+   {
+    "seq": 6,
+    "text": "I think he'll be excellent.",
+    "score": 1.6,
+    "reason": "A hedged \"I think\" prediction with one warm word, \"excellent\", and nothing else."
+   },
+   {
+    "seq": 2,
+    "text": "I think he'll do a great job.",
+    "score": 1.4,
+    "reason": "A hedged personal prediction, 'I think he'll do a great job', with one mild warm phrase and no loaded framing."
+   },
+   {
+    "seq": 5,
+    "text": "I think, look, I've had numerous conversations with him.",
+    "score": 1.3,
+    "reason": "plain statement of contact, with only the mild emphasis of numerous conversations"
+   }
+  ],
+  "calmest": [
+   {
+    "seq": 3,
+    "text": "I've spoken to him.",
+    "score": 1.1,
+    "reason": "Plain statement of a contact with a neutral verb and no loaded words."
+   },
+   {
+    "seq": 0,
+    "text": "Well, I guess it's taking place.",
+    "score": 1.2,
+    "reason": "A flat, hedged acknowledgment with \"I guess it's taking place\" and no loaded words."
+   }
+  ]
+ },
+ "cost_usd": 0
+}

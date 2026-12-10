@@ -1,0 +1,219 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | AMX_INT8 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": false,
+		"vocab": 51864,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/root/shorts-env/models/ggml-small.en.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:03,380"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 3380
+			},
+			"text": " -Is this only a little bit about your relationship"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,380",
+				"to": "00:00:04,480"
+			},
+			"offsets": {
+				"from": 3380,
+				"to": 4480
+			},
+			"text": " with Prime Minister Netanyahu"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,480",
+				"to": "00:00:06,440"
+			},
+			"offsets": {
+				"from": 4480,
+				"to": 6440
+			},
+			"text": " and how important it is for you to see him"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,440",
+				"to": "00:00:08,160"
+			},
+			"offsets": {
+				"from": 6440,
+				"to": 8160
+			},
+			"text": " be part of the Israeli presence?"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:08,160",
+				"to": "00:00:10,360"
+			},
+			"offsets": {
+				"from": 8160,
+				"to": 10360
+			},
+			"text": " -Look, he's a wartime Prime Minister."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:10,360",
+				"to": "00:00:12,280"
+			},
+			"offsets": {
+				"from": 10360,
+				"to": 12280
+			},
+			"text": " He's done a phenomenal job."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:12,280",
+				"to": "00:00:18,000"
+			},
+			"offsets": {
+				"from": 12280,
+				"to": 18000
+			},
+			"text": " He's taken Israel through a very dangerous period of trauma."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:18,000",
+				"to": "00:00:21,680"
+			},
+			"offsets": {
+				"from": 18000,
+				"to": 21680
+			},
+			"text": " Israel, with other people, might not exist right now,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:21,680",
+				"to": "00:00:23,160"
+			},
+			"offsets": {
+				"from": 21680,
+				"to": 23160
+			},
+			"text": " if you want to know the truth."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:23,160",
+				"to": "00:00:24,920"
+			},
+			"offsets": {
+				"from": 23160,
+				"to": 24920
+			},
+			"text": " That's a pretty big statement, but it's true."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:24,920",
+				"to": "00:00:26,040"
+			},
+			"offsets": {
+				"from": 24920,
+				"to": 26040
+			},
+			"text": " I feel that."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:26,040",
+				"to": "00:00:27,320"
+			},
+			"offsets": {
+				"from": 26040,
+				"to": 27320
+			},
+			"text": " You had the wrong Prime Minister."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:27,320",
+				"to": "00:00:30,240"
+			},
+			"offsets": {
+				"from": 27320,
+				"to": 30240
+			},
+			"text": " Israel right now would not exist,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:30,240",
+				"to": "00:00:33,560"
+			},
+			"offsets": {
+				"from": 30240,
+				"to": 33560
+			},
+			"text": " because they were met with a force,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:33,560",
+				"to": "00:00:37,120"
+			},
+			"offsets": {
+				"from": 33560,
+				"to": 37120
+			},
+			"text": " the likes of which very few countries could have handled."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:37,120",
+				"to": "00:00:38,760"
+			},
+			"offsets": {
+				"from": 37120,
+				"to": 38760
+			},
+			"text": " And we worked together,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:38,760",
+				"to": "00:00:42,240"
+			},
+			"offsets": {
+				"from": 38760,
+				"to": 42240
+			},
+			"text": " and we were extremely victorious, to put it mildly."
+		}
+	]
+}

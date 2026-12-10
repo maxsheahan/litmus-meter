@@ -1,0 +1,23 @@
+spec_diff: spec-v1.json against /home/user/litmus-meter/pipeline/reference/spec-reference-v1.json
+  justified  answer_row: added: {"ducked": 0, "answered": []}  -- D1 duck reading
+  justified  card.answers_page: added: "lines"  -- template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)
+  justified  card.columns: added: [{"speaker": "Donald Trump", "name": "Donald Trump", "role": "President", "answe  -- template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)
+  justified  card.header: added: {"label": "Donald Trump", "text": "What does Trump say about Israel's prime mini  -- template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)
+  justified  card.lean: true -> false  -- kind C segment: no report card
+  justified  card.moves: true -> false  -- kind C segment: no report card
+  justified  card.pages: added: [{"id": "lines", "title": "Line by line", "at": 0.0}]  -- template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)
+  justified  card.parts: added: false  -- template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)
+  justified  card.receipts: added: {"Donald Trump": []}  -- template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)
+  justified  card.verdict: added: {}  -- template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)
+  justified  clips: added: [{"speaker": "Donald Trump", "at": 0.05, "label": "Donald Trump", "who": "<b>Don  -- one clip per speaking turn
+  justified  hold.secs: 24.0 -> 18.2  -- kind C segment: no report card hold; compile_spec.py sets the slate
+  justified  template: "template-meter65.html" -> "template-meter66.html"  -- template-meter66.html (yosemite branch tip)
+  justified  lines[].chips: line key the reference does not carry  -- D1 duck reading: every Ducked line carries its duck chip
+  justified  lines[].id: line key the reference does not carry  -- v63+ structure
+  justified  lines[].marks: line key the reference does not carry  -- step 5a underlines (add_marks.py, picks.json)
+  justified  lines[].short: line key the reference does not carry  -- v63+ structure
+  justified  lines[].who: line key the reference does not carry  -- v63+ structure
+  unused     deviations['lines[].text'] (nothing differs there; remove it)
+  unused     deviations['report.speakers'] (nothing differs there; remove it)
+  unused     deviations['target'] (nothing differs there; remove it)
+PASS: 0 unjustified or failing, 18 justified
