@@ -1,0 +1,76 @@
+{
+ "verdict": {
+  "score": 3.8,
+  "band": "Running Hot",
+  "base": 3.8,
+  "raised": [],
+  "dims": {
+   "framing": 4,
+   "language": 4.3,
+   "sourcing": 3.5,
+   "fallacies": 3,
+   "structure": 3.5
+  },
+  "fallacies": [
+   {
+    "name": "Ad hominem",
+    "words": "This kid is an animal, okay?",
+    "def": "Attacks the person, not the argument."
+   }
+  ]
+ },
+ "style_name": "Epithet first, punishment demand",
+ "summary_text": "The speaker answered a question about the 12-year-old suspect in the Brooklyn subway beating case. The speaker twice called the boy an animal. The speaker said the boy's age did not matter to him. The speaker said the boy should pay a much bigger price.",
+ "why": "The speaker twice calls a child an animal and says \"I don't care if he's 12 years old\", with no facts beside the epithet.",
+ "line_stats": {
+  "lines": 4,
+  "score": 3.7,
+  "band": "Running Hot",
+  "counts": {
+   "Proportionate": 0,
+   "Grounded": 0,
+   "Mixed Signals": 2,
+   "Running Hot": 1,
+   "Hyperbolic": 1
+  },
+  "hottest": [
+   {
+    "seq": 0,
+    "text": "This kid is an animal, okay?",
+    "score": 4.5,
+    "reason": "Calls a 12-year-old \"an animal\", a dehumanizing epithet meant to provoke."
+   },
+   {
+    "seq": 2,
+    "text": "He's an animal, what he did.",
+    "score": 4.4,
+    "reason": "Calls the child \"an animal\", a dehumanizing epithet in the speaker's own voice."
+   },
+   {
+    "seq": 1,
+    "text": "I don't care if he's 12 years old or if he's 100 years old.",
+    "score": 3.2,
+    "reason": "\"I don't care\" and the 12-or-100 contrast dismiss age outright as a factor."
+   }
+  ],
+  "calmest": [
+   {
+    "seq": 3,
+    "text": "And he should pay a much bigger price.",
+    "score": 2.7,
+    "reason": "\"pay a much bigger price\" is a punitive verdict without specifics."
+   }
+  ]
+ },
+ "cost_usd": 0,
+ "verdict_runs": [
+  3.8,
+  3.8,
+  3.8
+ ],
+ "style_runs": [
+  "Epithet first, punishment demand",
+  "Epithet first, punishment demand",
+  "Epithet first, punishment demand"
+ ]
+}

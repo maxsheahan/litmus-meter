@@ -1,0 +1,87 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | AMX_INT8 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": false,
+		"vocab": 51864,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/root/shorts-env/models/ggml-small.en.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:05,480"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 5480
+			},
+			"text": " I mean, how is there accountability if it's not, they're not getting the most serious"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,480",
+				"to": "00:00:06,480"
+			},
+			"offsets": {
+				"from": 5480,
+				"to": 6480
+			},
+			"text": " consequences?"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,480",
+				"to": "00:00:09,660"
+			},
+			"offsets": {
+				"from": 6480,
+				"to": 9660
+			},
+			"text": " I think as New Yorkers, we have to look at the law."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:09,660",
+				"to": "00:00:16,280"
+			},
+			"offsets": {
+				"from": 9660,
+				"to": 16280
+			},
+			"text": " It's very rare to find a 12-year-old being accused of murdering someone, but we need"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:16,280",
+				"to": "00:00:22,720"
+			},
+			"offsets": {
+				"from": 16280,
+				"to": 22720
+			},
+			"text": " to take a look at our family court laws and to see whether or not that is sufficient accountability."
+		}
+	]
+}

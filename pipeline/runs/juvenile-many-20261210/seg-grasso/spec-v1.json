@@ -1,0 +1,271 @@
+{
+ "template": "template-meter66.html",
+ "speaker": "George Grasso",
+ "occasion": "CNN, Anderson Cooper 360 \u00b7 Dec. 9, 2026",
+ "voice": {
+  "file": "clip.mp4",
+  "video": "clip.mp4",
+  "start": 0.0,
+  "end": 32.2,
+  "fade_out": 0.04,
+  "cut_note": "clip.mp4 = CNN video 'Former NYC judge on teen suspect in subway attack facing possible 18-month sentence' (cnn.com/2026/12/09/us/video/ac360-former-nyc-judge-..., CNN's own player, 1920x1080), video seconds 14.79-46.985. In point inside the pause before Cooper's 'How' (5 ms RMS -41 dB, studio floor); out point inside the pause after 'adult court.' (-39 dB) before Grasso continues ('I think society...it should not be the rule. It should be the exception to the rule'). 40 ms fades. No internal cut."
+ },
+ "source_line": "Video and audio: CNN, Anderson Cooper 360, December 9, 2026. Scored by the LITMUS meter on December 10.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "Anderson Cooper",
+   "text": "How is it acceptable this 13-year-old will serve 18 months?",
+   "at": 0.1,
+   "until": 5.12,
+   "who": "<b>Anderson Cooper</b> CNN"
+  },
+  {
+   "speaker": "Anderson Cooper",
+   "text": "I mean, it could be extended, I guess, until he turns 18, but what do you think?",
+   "at": 5.12,
+   "until": 10.0,
+   "who": "<b>Anderson Cooper</b> CNN"
+  },
+  {
+   "speaker": "George Grasso",
+   "text": "I don't think it is acceptable.",
+   "at": 10.0,
+   "until": 11.76,
+   "who": "<b>George Grasso</b> Former New York City judge",
+   "id": "grasso-c1",
+   "chips": [],
+   "short": "Not acceptable",
+   "claim": true,
+   "heat": 1.3,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain",
+   "marks": [
+    {
+     "words": "acceptable",
+     "at0": 10.96,
+     "at1": 11.76
+    }
+   ]
+  },
+  {
+   "speaker": "George Grasso",
+   "text": "I think that the law should be amended to give",
+   "at": 11.76,
+   "until": 18.08,
+   "who": "<b>George Grasso</b> Former New York City judge",
+   "id": "grasso-c2",
+   "chips": [],
+   "short": "Let a judge send it to adult court",
+   "claim": true,
+   "heat": 1.5,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain",
+   "marks": [],
+   "full_text": "I think that the law should be amended to give it an extraordinary circumstances, and I think a case like this is from what we've seen in red, could certainly fit in that category, where a judge could be given the opportunity to waive the law and send this individual to adult court."
+  },
+  {
+   "speaker": "George Grasso",
+   "who": "<b>George Grasso</b> Former New York City judge",
+   "id": "grasso-c2",
+   "text": "it an extraordinary circumstances, and I think a case like this is from what we've seen in red,",
+   "at": 18.08,
+   "until": 22.6,
+   "cont": true,
+   "chips": [],
+   "marks": []
+  },
+  {
+   "speaker": "George Grasso",
+   "who": "<b>George Grasso</b> Former New York City judge",
+   "id": "grasso-c2",
+   "text": "could certainly fit in that category, where a judge could be given the opportunity to waive the law",
+   "at": 22.6,
+   "until": 28.67,
+   "cont": true,
+   "chips": [],
+   "marks": []
+  },
+  {
+   "speaker": "George Grasso",
+   "who": "<b>George Grasso</b> Former New York City judge",
+   "id": "grasso-c2",
+   "text": "and send this individual to adult court.",
+   "at": 28.67,
+   "until": 32.18,
+   "cont": true,
+   "chips": [],
+   "marks": [
+    {
+     "words": "adult court",
+     "at0": 30.91,
+     "at1": 32.18
+    }
+   ]
+  }
+ ],
+ "card": {
+  "pages": [
+   {
+    "id": "lines",
+    "title": "Line by line",
+    "at": 0.0
+   }
+  ],
+  "columns": [
+   {
+    "speaker": "George Grasso",
+    "name": "George Grasso",
+    "role": "Former New York City judge",
+    "answers": {
+     "ducked": 0,
+     "asked": 2
+    }
+   }
+  ],
+  "verdict": {},
+  "receipts": {
+   "George Grasso": []
+  },
+  "header": {
+   "label": "Anderson Cooper",
+   "text": "Should the 12-year-old get adult punishment?"
+  },
+  "answers_page": "lines",
+  "parts": false,
+  "moves": false,
+  "lean": false,
+  "noUse": true,
+  "gap": 28
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmustimes.com",
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered"
+ },
+ "hold": {
+  "secs": 9.2
+ },
+ "reference_note": "Built from pipeline/reference/spec-reference-v1.json for a kind C segment (juvenile-sentences-many-20261210).",
+ "clips": [
+  {
+   "speaker": "Anderson Cooper",
+   "at": 0.0,
+   "label": "Anderson Cooper",
+   "who": "<b>Anderson Cooper</b> CNN",
+   "asked": "Should the 12-year-old get adult punishment?",
+   "question": true,
+   "answerer": "George Grasso"
+  },
+  {
+   "speaker": "George Grasso",
+   "at": 10.0,
+   "label": "Anderson Cooper",
+   "who": "<b>George Grasso</b> Former New York City judge",
+   "asked": "Should the 12-year-old get adult punishment?"
+  }
+ ],
+ "answer_row": {
+  "ducked": 0,
+  "answered": []
+ },
+ "deviations": {
+  "clips": "one clip per speaking turn; a segment with no audible question has a single answer clip",
+  "lines[].who": "v63+ structure",
+  "lines[].id": "v63+ structure",
+  "lines[].short": "v63+ structure",
+  "answer_row": "D1 duck reading",
+  "template": "template-meter66.html (yosemite branch tip)",
+  "card.answers_page": "template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)",
+  "card.columns": "template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)",
+  "card.header": "template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)",
+  "card.pages": "template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)",
+  "card.parts": "template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)",
+  "card.receipts": "template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)",
+  "card.verdict": "template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)",
+  "card.lean": "kind C segment: no report card",
+  "card.moves": "kind C segment: no report card",
+  "hold.secs": "kind C segment: no report card hold; compile_spec.py sets the slate",
+  "lines[].marks": "step 5a underlines (add_marks.py, picks.json)",
+  "lines[].cont": "a claim longer than about 6 s is shown as continuation captions (template cont lines: same id, cont: true), cut at word times from words.json; the claim and its call are unchanged",
+  "report.speakers": "template-meter63+ structure",
+  "lines[].full_text": "the whole claim, kept on the first caption of a split claim (the meter scored this text)",
+  "lines[].chips": "D1 duck reading: no line Ducked, so every chips list is empty"
+ },
+ "asked": "Should the 12-year-old get adult punishment?",
+ "report": {
+  "style": "not scored",
+  "heat": 1.4,
+  "band": "Proportionate",
+  "dims": [
+   [
+    "framing",
+    "How he framed it",
+    1.4,
+    false
+   ],
+   [
+    "language",
+    "Loaded words",
+    1.4,
+    false
+   ],
+   [
+    "sourcing",
+    "One-sided",
+    1.4,
+    false
+   ],
+   [
+    "fallacies",
+    "Faulty reasoning",
+    1.4,
+    false
+   ],
+   [
+    "structure",
+    "Built for effect",
+    1.4,
+    false
+   ]
+  ],
+  "fallacies": [],
+  "moves": [],
+  "appeals": {
+   "facts": 2,
+   "trust": 0,
+   "emotion": 0
+  },
+  "hottest": {
+   "score": 1.5,
+   "text": "I think that the law should be amended to give"
+  },
+  "use": {
+   "numbers": 2,
+   "narrower": 0,
+   "credit": 0,
+   "bigger": 0,
+   "plain": 2
+  },
+  "run": {
+   "dial": "video-dial.json",
+   "readings": "video-readings.json",
+   "verdict": "verdict.json"
+  }
+ },
+ "target": {
+  "smaller": null,
+  "source": "calls-3run.json and video-readings.json: no line shrinks in 3 of 3 runs, so there is no 'made smaller' text",
+  "scope": "answer"
+ }
+}

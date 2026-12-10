@@ -1,0 +1,32 @@
+# Subway Short: same question, many answers (juvenile-many-20261210)
+
+**Format:** `same-question` (kind C). **Result:** built, checked and audited. Uploaded UNLISTED as https://youtube.com/shorts/Uy7izn24tSg. Max gave the go to post it public (12-10 23:05Z); the token cannot set public (403 scopes), so Max flips it in Studio.
+Final: `out/final-v2.mp4`, 132.27 s, 1080x1920, -14.6 LUFS, -1.54 dBTP.
+
+Question: "Should the 12-year-old get adult punishment?" The suspect was 12 at the attack (Nov. 25) and is 13 now, per CNN on tape. The family-court rules turn on his age at the offense.
+
+| Seg | Person | Source | Window (pre.mov s) | Call | Count |
+|---|---|---|---|---|---|
+| 1 | Donald Trump, President | Fox News, red carpet Dec. 7 (aired Dec. 8) | 1.015–9.335 | played up | 4 of 4 |
+| 2 | Ari Fleischer, former Bush press secretary | Fox News, Dec. 8 | 32.93–43.125 | played up | 2 of 2 |
+| 3 | George Grasso, former NYC judge | CNN, AC360, Dec. 9 | 1.79–33.985 | answered | 2 straight |
+| 4 | Eric Gonzalez, Brooklyn DA | FOX 5 NY, news conference, Dec. 7 | 0.62–23.44 | ducked | 1 duck |
+| 5 | Dante Mills, criminal defense attorney | FOX 5 NY, Dec. 3 | 4.27–35.855 | answered | 8 straight |
+
+- Trump and Fleischer are not shown being asked. Audit item 5 ruled it a close variant, with the copy saying "said", never "asked".
+- Dropped candidates: The View (abc.com 503), Elie Honig (CNN), and Mamdani. None could be fetched from the cloud, where YouTube's bot wall blocks downloads.
+- Balance: 4 of 5 clips are Fox-owned (Fox News ×2, FOX 5 ×2) and 1 is CNN. Trump and Fleischer are Republicans, Gonzalez is a Democrat, and Grasso and Mills hold no party role. Report this to Max.
+- No narration was voiced, and there was no paid voice spend.
+- Scoring was done in a thread box: `claude -p` is not signed in there, so 119 meter calls were answered via the queue shim and a subagent.
+- Intro: `intro/intro.html` (5.4 s, five gauges). End screen: `end/end.html` (7.0 s tally + end card). Both were prepended/appended by ffmpeg. Music: mix-compilation.sh, Straight bed, -33, GAIN -0.5, end_card_music PASS.
+- v1 audit (`out/audit-v1.md`) FAILED 2 items:
+  - Mills's "right?" was missing from the caption.
+  - The bed looped back in after its own ending.
+- v2 fixes:
+  - Added the missing "right?".
+  - Shortened the end screen to 7.0 s, so the video (132.27 s) ends before the bed (132.38 s).
+  - Removed the segment numbers (Max) and replaced them with source and date labels on the cards.
+  - Fixed Mills's card role.
+- v2 audit (`out/audit-v2.md`): PASS.
+- Stills check: 1 FAIL, item 10. In the Trump and Fleischer frames, the heat-bar peak box sits near the top lit segment in only 39% and 58% of frames, against a 60% minimum. This is the template's peak-hold behavior.
+- Known caption doubt: Grasso's "from what we've seen in red" is probably "seen and read"; not verified.

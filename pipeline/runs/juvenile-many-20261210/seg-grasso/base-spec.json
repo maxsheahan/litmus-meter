@@ -1,0 +1,125 @@
+{
+ "template": "template-meter66.html",
+ "speaker": "George Grasso",
+ "occasion": "CNN, Anderson Cooper 360 \u00b7 Dec. 9, 2026",
+ "voice": {
+  "file": "clip.mp4",
+  "video": "clip.mp4",
+  "start": 0.0,
+  "end": 32.2,
+  "fade_out": 0.04,
+  "cut_note": "clip.mp4 = CNN video 'Former NYC judge on teen suspect in subway attack facing possible 18-month sentence' (cnn.com/2026/12/09/us/video/ac360-former-nyc-judge-..., CNN's own player, 1920x1080), video seconds 14.79-46.985. In point inside the pause before Cooper's 'How' (5 ms RMS -41 dB, studio floor); out point inside the pause after 'adult court.' (-39 dB) before Grasso continues ('I think society...it should not be the rule. It should be the exception to the rule'). 40 ms fades. No internal cut."
+ },
+ "source_line": "Video and audio: CNN, Anderson Cooper 360, December 9, 2026. Scored by the LITMUS meter on December 10.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "Anderson Cooper",
+   "text": "How is it acceptable this 13-year-old will serve 18 months?",
+   "at": 0.1,
+   "until": 5.12,
+   "who": "<b>Anderson Cooper</b> CNN"
+  },
+  {
+   "speaker": "Anderson Cooper",
+   "text": "I mean, it could be extended, I guess, until he turns 18, but what do you think?",
+   "at": 5.12,
+   "until": 10.0,
+   "who": "<b>Anderson Cooper</b> CNN"
+  },
+  {
+   "speaker": "George Grasso",
+   "text": "I don't think it is acceptable.",
+   "at": 10.0,
+   "until": 11.76,
+   "who": "<b>George Grasso</b> Former New York City judge",
+   "id": "grasso-c1",
+   "chips": [],
+   "short": "Not acceptable"
+  },
+  {
+   "speaker": "George Grasso",
+   "text": "I think that the law should be amended to give it an extraordinary circumstances, and I think a case like this is from what we've seen in red, could certainly fit in that category, where a judge could be given the opportunity to waive the law and send this individual to adult court.",
+   "at": 11.76,
+   "until": 32.18,
+   "who": "<b>George Grasso</b> Former New York City judge",
+   "id": "grasso-c2",
+   "chips": [],
+   "short": "Let a judge send it to adult court"
+  }
+ ],
+ "card": {
+  "pages": [
+   {
+    "id": "lines",
+    "title": "Line by line",
+    "at": 0.0
+   }
+  ],
+  "columns": [
+   {
+    "speaker": "George Grasso",
+    "name": "George Grasso",
+    "role": "Former New York City judge",
+    "answers": {
+     "ducked": 0,
+     "asked": 2
+    }
+   }
+  ],
+  "verdict": {},
+  "receipts": {
+   "George Grasso": []
+  },
+  "header": {
+   "label": "Anderson Cooper",
+   "text": "Should the 12-year-old get adult punishment?"
+  },
+  "answers_page": "lines",
+  "parts": false,
+  "moves": false,
+  "lean": false,
+  "noUse": true,
+  "gap": 28
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmustimes.com",
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered"
+ },
+ "hold": {
+  "secs": 24.0
+ },
+ "reference_note": "Built from pipeline/reference/spec-reference-v1.json for a kind C segment (juvenile-sentences-many-20261210).",
+ "clips": [
+  {
+   "speaker": "Anderson Cooper",
+   "at": 0.0,
+   "label": "Anderson Cooper",
+   "who": "<b>Anderson Cooper</b> CNN",
+   "asked": "Should the 12-year-old get adult punishment?",
+   "question": true,
+   "answerer": "George Grasso"
+  },
+  {
+   "speaker": "George Grasso",
+   "at": 10.0,
+   "label": "Anderson Cooper",
+   "who": "<b>George Grasso</b> Former New York City judge",
+   "asked": "Should the 12-year-old get adult punishment?"
+  }
+ ],
+ "answer_row": {
+  "ducked": 0,
+  "answered": []
+ },
+ "deviations": {
+  "clips": "one clip per speaking turn; a segment with no audible question has a single answer clip",
+  "card": "segment of a kind C compilation: no report card is shown; compile_spec.py draws the verdict card",
+  "lines[].who": "v63+ structure",
+  "lines[].id": "v63+ structure",
+  "lines[].short": "v63+ structure",
+  "answer_row": "D1 duck reading",
+  "template": "template-meter66.html (yosemite branch tip)"
+ }
+}

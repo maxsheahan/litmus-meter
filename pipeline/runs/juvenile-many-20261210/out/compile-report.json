@@ -1,0 +1,136 @@
+{
+ "format": "same-question",
+ "segments": [
+  {
+   "seg": 1,
+   "num": "1",
+   "speaker": "Donald Trump",
+   "call": "played up",
+   "claims": 4,
+   "down": 0,
+   "up": 4,
+   "ducked": 0,
+   "key_line": "This kid is an animal, okay?",
+   "chips_not_shown": 0,
+   "credit": "Fox News",
+   "window": [
+    0.0,
+    8.367
+   ],
+   "offset": 0.0
+  },
+  {
+   "seg": 2,
+   "num": "2",
+   "speaker": "Ari Fleischer",
+   "call": "played up",
+   "claims": 2,
+   "down": 0,
+   "up": 2,
+   "ducked": 0,
+   "key_line": "This hope for reform, it's a pipe dream in almost all cases.",
+   "chips_not_shown": 0,
+   "credit": "Fox News",
+   "window": [
+    0.0,
+    10.2
+   ],
+   "offset": 11.3667
+  },
+  {
+   "seg": 3,
+   "num": "3",
+   "speaker": "George Grasso",
+   "call": "answered",
+   "claims": 2,
+   "down": 0,
+   "up": 0,
+   "ducked": 0,
+   "key_line": "I don't think it is acceptable.",
+   "chips_not_shown": 0,
+   "credit": "CNN, Anderson Cooper 360",
+   "window": [
+    0.0,
+    32.2
+   ],
+   "offset": 24.5667
+  },
+  {
+   "seg": 4,
+   "num": "4",
+   "speaker": "Eric Gonzalez",
+   "call": "ducked",
+   "claims": 2,
+   "down": 0,
+   "up": 0,
+   "ducked": 1,
+   "key_line": "It's very rare to find a 12-year-old being accused of murdering someone,",
+   "chips_not_shown": 0,
+   "credit": "FOX 5 New York",
+   "window": [
+    0.0,
+    22.833
+   ],
+   "offset": 59.7667
+  },
+  {
+   "seg": 5,
+   "num": "5",
+   "speaker": "Dante Mills",
+   "call": "answered",
+   "claims": 8,
+   "down": 0,
+   "up": 0,
+   "ducked": 0,
+   "key_line": "There is no benefit to charging a 12-year-old as an adult.",
+   "chips_not_shown": 0,
+   "credit": "FOX 5 New York",
+   "window": [
+    0.0,
+    31.633
+   ],
+   "offset": 85.6
+  }
+ ],
+ "tape_seconds": 120.233,
+ "total_seconds": 125.93,
+ "numbering": "up",
+ "plan": [
+  {
+   "seg": 1,
+   "a": 0.0,
+   "dur": 8.3667,
+   "offset": 0.0,
+   "gap": 3.0
+  },
+  {
+   "seg": 2,
+   "a": 0.0,
+   "dur": 10.2,
+   "offset": 11.3667,
+   "gap": 3.0
+  },
+  {
+   "seg": 3,
+   "a": 0.0,
+   "dur": 32.2,
+   "offset": 24.5667,
+   "gap": 3.0
+  },
+  {
+   "seg": 4,
+   "a": 0.0,
+   "dur": 22.8333,
+   "offset": 59.7667,
+   "gap": 3.0
+  },
+  {
+   "seg": 5,
+   "a": 0.0,
+   "dur": 31.6333,
+   "offset": 85.6,
+   "gap": 3.0
+  }
+ ],
+ "note": "calls, counts and words come from each segment's own spec; nothing was scored here"
+}

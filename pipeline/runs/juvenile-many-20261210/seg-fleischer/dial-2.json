@@ -1,0 +1,38 @@
+{
+ "scored_at": "2026-12-10T22:36:40.229Z",
+ "cost_usd": 0,
+ "lines": {
+  "fleischer-1": {
+   "status": "scored",
+   "score": 2.9,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "\"a pipe dream in almost all cases\" is a sweeping verdict on reform in place of a fact.",
+   "reason": "\"pipe dream\" dismisses reform as a verdict, softened slightly by \"almost all cases\".",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "pathos",
+   "text": "This hope for reform, it's a pipe dream in almost all cases."
+  },
+  "fleischer-2": {
+   "status": "scored",
+   "score": 3.1,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "\"as brutal as this child\" is an epithet used as a verdict to justify a life sentence.",
+   "reason": "\"as brutal as this child\" labels the boy and grounds a life-sentence verdict in it.",
+   "devices": [
+    "Name-calling"
+   ],
+   "device_detail": [
+    {
+     "label": "Name-calling",
+     "kind": "move",
+     "words": "somebody as brutal as this child"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "I don't rule it out entirely, but for somebody as brutal as this child, yeah, it deserves a life sentence."
+  }
+ }
+}

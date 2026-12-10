@@ -1,0 +1,89 @@
+{
+ "scored_at": "2026-12-10T22:35:26.864Z",
+ "cost_usd": 0,
+ "lines": {
+  "trump-1": {
+   "status": "scored",
+   "score": 4.5,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "\"an animal\" is an epithet in place of a fact about the suspect.",
+   "reason": "Calls a 12-year-old \"an animal\", a dehumanizing epithet meant to provoke.",
+   "devices": [
+    "Name-calling"
+   ],
+   "device_detail": [
+    {
+     "label": "Name-calling",
+     "kind": "move",
+     "words": "This kid is an animal"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "This kid is an animal, okay?"
+  },
+  "trump-3": {
+   "status": "scored",
+   "score": 4.4,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "\"He's an animal\" is an epithet in place of a description of the act.",
+   "reason": "Calls the child \"an animal\", a dehumanizing epithet in the speaker's own voice.",
+   "devices": [
+    "Name-calling",
+    "Repetition"
+   ],
+   "device_detail": [
+    {
+     "label": "Name-calling",
+     "kind": "move",
+     "words": "He's an animal"
+    },
+    {
+     "label": "Repetition",
+     "kind": "move",
+     "words": "He's an animal, what he did"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "He's an animal, what he did."
+  },
+  "trump-2": {
+   "status": "scored",
+   "score": 3.2,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "\"12 years old or 100 years old\" is an absolute that waves away age, continuing the \"animal\" stretch.",
+   "reason": "\"I don't care\" and the 12-or-100 contrast dismiss age outright as a factor.",
+   "devices": [
+    "Raising the stakes"
+   ],
+   "device_detail": [
+    {
+     "label": "Raising the stakes",
+     "kind": "move",
+     "words": "12 years old or if he's 100"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "I don't care if he's 12 years old or if he's 100 years old."
+  },
+  "trump-4": {
+   "status": "scored",
+   "score": 2.7,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "\"a much bigger price\" continues the \"animal\" stretch, raising the punishment stakes without specifics.",
+   "reason": "\"pay a much bigger price\" is a punitive verdict without specifics.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "pathos",
+   "text": "And he should pay a much bigger price."
+  }
+ },
+ "combined_from": [
+  "dial-1.json",
+  "dial-2.json",
+  "dial-3.json"
+ ]
+}

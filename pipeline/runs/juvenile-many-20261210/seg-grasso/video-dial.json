@@ -1,0 +1,35 @@
+{
+ "scored_at": "2026-12-10T22:35:26.856Z",
+ "cost_usd": 0,
+ "lines": {
+  "grasso-1": {
+   "status": "scored",
+   "score": 1.3,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A plain answer of belief to Cooper's question, with no enlarging marker.",
+   "reason": "A plain statement of opinion, \"I don't think it is acceptable\".",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "I don't think it is acceptable."
+  },
+  "grasso-2": {
+   "status": "scored",
+   "score": 1.5,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A plain proposal to amend the law for extraordinary circumstances, with no enlarging marker.",
+   "reason": "A measured policy proposal with hedged wording, \"could certainly fit\" and \"could be given the opportunity\".",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "I think that the law should be amended to give it an extraordinary circumstances, and I think a case like this is from what we've seen in red, could certainly fit in that category, where a judge could be given the opportunity to waive the law and send this individual to adult court."
+  }
+ },
+ "combined_from": [
+  "dial-1.json",
+  "dial-2.json",
+  "dial-3.json"
+ ]
+}

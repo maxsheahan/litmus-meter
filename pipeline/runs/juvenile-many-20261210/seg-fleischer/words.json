@@ -1,0 +1,395 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | AMX_INT8 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": false,
+		"vocab": 51864,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/root/shorts-env/models/ggml-small.en.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:00,360"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 360
+			},
+			"text": ""
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,360",
+				"to": "00:00:00,470"
+			},
+			"offsets": {
+				"from": 360,
+				"to": 470
+			},
+			"text": " This"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,470",
+				"to": "00:00:00,950"
+			},
+			"offsets": {
+				"from": 470,
+				"to": 950
+			},
+			"text": " hope"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,950",
+				"to": "00:00:01,290"
+			},
+			"offsets": {
+				"from": 950,
+				"to": 1290
+			},
+			"text": " for"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,290",
+				"to": "00:00:02,320"
+			},
+			"offsets": {
+				"from": 1290,
+				"to": 2320
+			},
+			"text": " reform,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,320",
+				"to": "00:00:02,500"
+			},
+			"offsets": {
+				"from": 2320,
+				"to": 2500
+			},
+			"text": " it's"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,500",
+				"to": "00:00:02,980"
+			},
+			"offsets": {
+				"from": 2500,
+				"to": 2980
+			},
+			"text": " a"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,980",
+				"to": "00:00:03,310"
+			},
+			"offsets": {
+				"from": 2980,
+				"to": 3310
+			},
+			"text": " pipe"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,310",
+				"to": "00:00:03,520"
+			},
+			"offsets": {
+				"from": 3310,
+				"to": 3520
+			},
+			"text": " dream"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,520",
+				"to": "00:00:03,600"
+			},
+			"offsets": {
+				"from": 3520,
+				"to": 3600
+			},
+			"text": " in"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,600",
+				"to": "00:00:03,930"
+			},
+			"offsets": {
+				"from": 3600,
+				"to": 3930
+			},
+			"text": " almost"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,930",
+				"to": "00:00:04,000"
+			},
+			"offsets": {
+				"from": 3930,
+				"to": 4000
+			},
+			"text": " all"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,000",
+				"to": "00:00:04,720"
+			},
+			"offsets": {
+				"from": 4000,
+				"to": 4720
+			},
+			"text": " cases."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,720",
+				"to": "00:00:05,000"
+			},
+			"offsets": {
+				"from": 4720,
+				"to": 5000
+			},
+			"text": " I"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,000",
+				"to": "00:00:05,140"
+			},
+			"offsets": {
+				"from": 5000,
+				"to": 5140
+			},
+			"text": " don't"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,140",
+				"to": "00:00:05,420"
+			},
+			"offsets": {
+				"from": 5140,
+				"to": 5420
+			},
+			"text": " rule"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,420",
+				"to": "00:00:05,670"
+			},
+			"offsets": {
+				"from": 5420,
+				"to": 5670
+			},
+			"text": " it"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,670",
+				"to": "00:00:05,770"
+			},
+			"offsets": {
+				"from": 5670,
+				"to": 5770
+			},
+			"text": " out"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,770",
+				"to": "00:00:06,460"
+			},
+			"offsets": {
+				"from": 5770,
+				"to": 6460
+			},
+			"text": " entirely,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,460",
+				"to": "00:00:06,470"
+			},
+			"offsets": {
+				"from": 6460,
+				"to": 6470
+			},
+			"text": " but"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,470",
+				"to": "00:00:07,050"
+			},
+			"offsets": {
+				"from": 6470,
+				"to": 7050
+			},
+			"text": " for"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,050",
+				"to": "00:00:07,200"
+			},
+			"offsets": {
+				"from": 7050,
+				"to": 7200
+			},
+			"text": " somebody"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,200",
+				"to": "00:00:07,320"
+			},
+			"offsets": {
+				"from": 7200,
+				"to": 7320
+			},
+			"text": " as"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,320",
+				"to": "00:00:07,790"
+			},
+			"offsets": {
+				"from": 7320,
+				"to": 7790
+			},
+			"text": " brutal"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,790",
+				"to": "00:00:07,800"
+			},
+			"offsets": {
+				"from": 7790,
+				"to": 7800
+			},
+			"text": " as"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,800",
+				"to": "00:00:08,030"
+			},
+			"offsets": {
+				"from": 7800,
+				"to": 8030
+			},
+			"text": " this"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:08,030",
+				"to": "00:00:09,050"
+			},
+			"offsets": {
+				"from": 8030,
+				"to": 9050
+			},
+			"text": " child,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:09,050",
+				"to": "00:00:09,210"
+			},
+			"offsets": {
+				"from": 9050,
+				"to": 9210
+			},
+			"text": " yeah,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:09,210",
+				"to": "00:00:09,260"
+			},
+			"offsets": {
+				"from": 9210,
+				"to": 9260
+			},
+			"text": " it"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:09,260",
+				"to": "00:00:09,520"
+			},
+			"offsets": {
+				"from": 9260,
+				"to": 9520
+			},
+			"text": " deserves"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:09,520",
+				"to": "00:00:09,560"
+			},
+			"offsets": {
+				"from": 9520,
+				"to": 9560
+			},
+			"text": " a"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:09,560",
+				"to": "00:00:09,880"
+			},
+			"offsets": {
+				"from": 9560,
+				"to": 9880
+			},
+			"text": " life"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:09,880",
+				"to": "00:00:10,160"
+			},
+			"offsets": {
+				"from": 9880,
+				"to": 10160
+			},
+			"text": " sentence."
+		}
+	]
+}

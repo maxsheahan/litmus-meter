@@ -1,0 +1,223 @@
+{
+ "template": "template-meter66.html",
+ "speaker": "Ari Fleischer",
+ "occasion": "Fox News \u00b7 Dec. 8, 2026",
+ "voice": {
+  "file": "clip.mp4",
+  "video": "clip.mp4",
+  "start": 0.0,
+  "end": 10.2,
+  "fade_out": 0.04,
+  "cut_note": "clip.mp4 = Fox News video 6409441047112 ('Ari Fleischer: New York has to change its juvenile punishment laws', foxnews.com, Fox's own player, 1280x720), video seconds 32.93-43.125. In point inside the pause after '...how they treat juveniles.' (5 ms RMS -60 dB); out point inside silence after 'sentence.' at the end of Fox's clip (-59 dB). Dropped before the in point: the first 33 s of his answer (children who stomp heads 'cannot be improved', 'New York's got to ... change its laws'). 40 ms fades. No internal cut."
+ },
+ "source_line": "Video and audio: Fox News, December 8, 2026. Scored by the LITMUS meter on December 10.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "Ari Fleischer",
+   "text": "This hope for reform, it's a pipe dream in almost all cases.",
+   "at": 0.36,
+   "until": 4.72,
+   "who": "<b>Ari Fleischer</b> Former Bush press secretary",
+   "id": "fleischer-c1",
+   "chips": [],
+   "short": "Reform is a pipe dream",
+   "claim": true,
+   "heat": 2.8,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": "the hopelessness of reform",
+   "tag": null,
+   "appeal": "pathos",
+   "use": "bigger",
+   "marks": [
+    {
+     "words": "a pipe dream",
+     "at0": 2.5,
+     "at1": 3.52
+    }
+   ]
+  },
+  {
+   "speaker": "Ari Fleischer",
+   "text": "I don't rule it out entirely, but for somebody as brutal as this child, yeah, it deserves a life sentence.",
+   "at": 4.72,
+   "until": 10.16,
+   "who": "<b>Ari Fleischer</b> Former Bush press secretary",
+   "id": "fleischer-c2",
+   "chips": [],
+   "short": "Deserves a life sentence",
+   "claim": true,
+   "heat": 3.1,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": "the child's brutality and the punishment he deserves",
+   "tag": {
+    "label": "Name-calling",
+    "kind": "move",
+    "words": "somebody as brutal as this child"
+   },
+   "appeal": "pathos",
+   "use": "bigger",
+   "marks": [
+    {
+     "words": "it deserves a life sentence",
+     "at0": 9.21,
+     "at1": 10.16
+    }
+   ]
+  }
+ ],
+ "card": {
+  "pages": [
+   {
+    "id": "lines",
+    "title": "Line by line",
+    "at": 0.0
+   }
+  ],
+  "columns": [
+   {
+    "speaker": "Ari Fleischer",
+    "name": "Ari Fleischer",
+    "role": "Former Bush press secretary",
+    "answers": {
+     "ducked": 0,
+     "asked": 2
+    }
+   }
+  ],
+  "verdict": {},
+  "receipts": {
+   "Ari Fleischer": []
+  },
+  "header": {
+   "label": "Ari Fleischer",
+   "text": "Should the 12-year-old get adult punishment?"
+  },
+  "answers_page": "lines",
+  "parts": false,
+  "moves": false,
+  "lean": false,
+  "noUse": true,
+  "gap": 28
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmustimes.com",
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered"
+ },
+ "hold": {
+  "secs": 9.2
+ },
+ "reference_note": "Built from pipeline/reference/spec-reference-v1.json for a kind C segment (juvenile-sentences-many-20261210).",
+ "clips": [
+  {
+   "speaker": "Ari Fleischer",
+   "at": 0.0,
+   "label": "Ari Fleischer",
+   "who": "<b>Ari Fleischer</b> Former Bush press secretary",
+   "asked": "Should the 12-year-old get adult punishment?"
+  }
+ ],
+ "answer_row": {
+  "ducked": 0,
+  "answered": []
+ },
+ "deviations": {
+  "clips": "one clip per speaking turn; a segment with no audible question has a single answer clip",
+  "lines[].who": "v63+ structure",
+  "lines[].id": "v63+ structure",
+  "lines[].short": "v63+ structure",
+  "answer_row": "D1 duck reading",
+  "template": "template-meter66.html (yosemite branch tip)",
+  "card.answers_page": "template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)",
+  "card.columns": "template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)",
+  "card.header": "template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)",
+  "card.pages": "template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)",
+  "card.parts": "template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)",
+  "card.receipts": "template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)",
+  "card.verdict": "template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)",
+  "card.lean": "kind C segment: no report card",
+  "card.moves": "kind C segment: no report card",
+  "hold.secs": "kind C segment: no report card hold; compile_spec.py sets the slate",
+  "lines[].marks": "step 5a underlines (add_marks.py, picks.json)",
+  "lines[].cont": "a claim longer than about 6 s is shown as continuation captions (template cont lines: same id, cont: true), cut at word times from words.json; the claim and its call are unchanged",
+  "report.speakers": "template-meter63+ structure",
+  "lines[].full_text": "the whole claim, kept on the first caption of a split claim (the meter scored this text)",
+  "lines[].chips": "D1 duck reading: no line Ducked, so every chips list is empty"
+ },
+ "asked": "Should the 12-year-old get adult punishment?",
+ "report": {
+  "style": "not scored",
+  "heat": 3.0,
+  "band": "Running Hot",
+  "dims": [
+   [
+    "framing",
+    "How he framed it",
+    3.0,
+    false
+   ],
+   [
+    "language",
+    "Loaded words",
+    3.0,
+    false
+   ],
+   [
+    "sourcing",
+    "One-sided",
+    3.0,
+    false
+   ],
+   [
+    "fallacies",
+    "Faulty reasoning",
+    3.0,
+    false
+   ],
+   [
+    "structure",
+    "Built for effect",
+    3.0,
+    false
+   ]
+  ],
+  "fallacies": [],
+  "moves": [
+   {
+    "label": "Name-calling",
+    "n": 1
+   }
+  ],
+  "appeals": {
+   "facts": 0,
+   "trust": 0,
+   "emotion": 2
+  },
+  "hottest": {
+   "score": 3.1,
+   "text": "I don't rule it out entirely, but for somebody as brutal as this child, yeah, it deserves a life sentence."
+  },
+  "use": {
+   "numbers": 0,
+   "narrower": 0,
+   "credit": 0,
+   "bigger": 2,
+   "plain": 0
+  },
+  "run": {
+   "dial": "video-dial.json",
+   "readings": "video-readings.json",
+   "verdict": "verdict.json"
+  }
+ },
+ "target": {
+  "smaller": null,
+  "source": "calls-3run.json and video-readings.json: no line shrinks in 3 of 3 runs, so there is no 'made smaller' text",
+  "scope": "answer"
+ }
+}

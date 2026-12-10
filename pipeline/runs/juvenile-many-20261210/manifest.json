@@ -1,0 +1,51 @@
+{
+ "format": "same-question",
+ "question": "Should the 12-year-old get adult punishment?",
+ "numbering": "up",
+ "slate_secs": 3.0,
+ "scored_on": "December 10",
+ "segments": [
+  {
+   "spec": "seg-trump/spec-v1.json",
+   "credit": "Fox News",
+   "call": "played up",
+   "why": "Calls him an animal: pay a much bigger price.",
+   "name": "Donald Trump",
+   "role": "President"
+  },
+  {
+   "spec": "seg-fleischer/spec-v1.json",
+   "credit": "Fox News",
+   "call": "played up",
+   "why": "Reform is a pipe dream. A life sentence.",
+   "name": "Ari Fleischer",
+   "role": "Former Bush press secretary"
+  },
+  {
+   "spec": "seg-grasso/spec-v1.json",
+   "credit": "CNN, Anderson Cooper 360",
+   "call": "answered",
+   "why": "Yes: let a judge send it to adult court.",
+   "name": "George Grasso",
+   "role": "Former New York City judge",
+   "key_line": "grasso-c1"
+  },
+  {
+   "spec": "seg-gonzalez/spec-v1.json",
+   "credit": "FOX 5 New York",
+   "call": "ducked",
+   "why": "Says the law needs a look. No yes or no.",
+   "name": "Eric Gonzalez",
+   "role": "Brooklyn District Attorney"
+  },
+  {
+   "spec": "seg-mills/spec-v1.json",
+   "credit": "FOX 5 New York",
+   "call": "answered",
+   "why": "No: adult charges don't help a child.",
+   "name": "Dante Mills",
+   "role": "Defense attorney",
+   "key_line": "mills-c8"
+  }
+ ]
+}

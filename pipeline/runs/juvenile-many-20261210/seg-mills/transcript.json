@@ -1,0 +1,164 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | AMX_INT8 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": false,
+		"vocab": 51864,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/root/shorts-env/models/ggml-small.en.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:02,640"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 2640
+			},
+			"text": " But it's easy for us to then jump in here and say,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,640",
+				"to": "00:00:05,400"
+			},
+			"offsets": {
+				"from": 2640,
+				"to": 5400
+			},
+			"text": " oh, wait, we have to throw these kids in jail and do that."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,400",
+				"to": "00:00:08,240"
+			},
+			"offsets": {
+				"from": 5400,
+				"to": 8240
+			},
+			"text": " But let's take a breath and acknowledge"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:08,240",
+				"to": "00:00:11,400"
+			},
+			"offsets": {
+				"from": 8240,
+				"to": 11400
+			},
+			"text": " that children do childish things."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:11,400",
+				"to": "00:00:15,400"
+			},
+			"offsets": {
+				"from": 11400,
+				"to": 15400
+			},
+			"text": " And this law came about when the study happened"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:15,400",
+				"to": "00:00:19,360"
+			},
+			"offsets": {
+				"from": 15400,
+				"to": 19360
+			},
+			"text": " and it was discovered that charging children as adults"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:19,360",
+				"to": "00:00:20,960"
+			},
+			"offsets": {
+				"from": 19360,
+				"to": 20960
+			},
+			"text": " does not help anything."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:20,960",
+				"to": "00:00:22,800"
+			},
+			"offsets": {
+				"from": 20960,
+				"to": 22800
+			},
+			"text": " It is not effective at all."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:22,800",
+				"to": "00:00:24,200"
+			},
+			"offsets": {
+				"from": 22800,
+				"to": 24200
+			},
+			"text": " It does not help the child."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:24,200",
+				"to": "00:00:25,800"
+			},
+			"offsets": {
+				"from": 24200,
+				"to": 25800
+			},
+			"text": " It does not help the system."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:25,800",
+				"to": "00:00:27,520"
+			},
+			"offsets": {
+				"from": 25800,
+				"to": 27520
+			},
+			"text": " It does not rehabilitate them."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:27,520",
+				"to": "00:00:31,540"
+			},
+			"offsets": {
+				"from": 27520,
+				"to": 31540
+			},
+			"text": " There is no benefit to charging a 12-year-old as an adult."
+		}
+	]
+}

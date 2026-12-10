@@ -1,0 +1,102 @@
+{
+ "template": "template-meter66.html",
+ "speaker": "Ari Fleischer",
+ "occasion": "Fox News \u00b7 Dec. 8, 2026",
+ "voice": {
+  "file": "clip.mp4",
+  "video": "clip.mp4",
+  "start": 0.0,
+  "end": 10.2,
+  "fade_out": 0.04,
+  "cut_note": "clip.mp4 = Fox News video 6409441047112 ('Ari Fleischer: New York has to change its juvenile punishment laws', foxnews.com, Fox's own player, 1280x720), video seconds 32.93-43.125. In point inside the pause after '...how they treat juveniles.' (5 ms RMS -60 dB); out point inside silence after 'sentence.' at the end of Fox's clip (-59 dB). Dropped before the in point: the first 33 s of his answer (children who stomp heads 'cannot be improved', 'New York's got to ... change its laws'). 40 ms fades. No internal cut."
+ },
+ "source_line": "Video and audio: Fox News, December 8, 2026. Scored by the LITMUS meter on December 10.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "Ari Fleischer",
+   "text": "This hope for reform, it's a pipe dream in almost all cases.",
+   "at": 0.36,
+   "until": 4.72,
+   "who": "<b>Ari Fleischer</b> Former Bush press secretary",
+   "id": "fleischer-c1",
+   "chips": [],
+   "short": "Reform is a pipe dream"
+  },
+  {
+   "speaker": "Ari Fleischer",
+   "text": "I don't rule it out entirely, but for somebody as brutal as this child, yeah, it deserves a life sentence.",
+   "at": 4.72,
+   "until": 10.16,
+   "who": "<b>Ari Fleischer</b> Former Bush press secretary",
+   "id": "fleischer-c2",
+   "chips": [],
+   "short": "Deserves a life sentence"
+  }
+ ],
+ "card": {
+  "pages": [
+   {
+    "id": "lines",
+    "title": "Line by line",
+    "at": 0.0
+   }
+  ],
+  "columns": [
+   {
+    "speaker": "Ari Fleischer",
+    "name": "Ari Fleischer",
+    "role": "Former Bush press secretary",
+    "answers": {
+     "ducked": 0,
+     "asked": 2
+    }
+   }
+  ],
+  "verdict": {},
+  "receipts": {
+   "Ari Fleischer": []
+  },
+  "header": {
+   "label": "Ari Fleischer",
+   "text": "Should the 12-year-old get adult punishment?"
+  },
+  "answers_page": "lines",
+  "parts": false,
+  "moves": false,
+  "lean": false,
+  "noUse": true,
+  "gap": 28
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmustimes.com",
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered"
+ },
+ "hold": {
+  "secs": 24.0
+ },
+ "reference_note": "Built from pipeline/reference/spec-reference-v1.json for a kind C segment (juvenile-sentences-many-20261210).",
+ "clips": [
+  {
+   "speaker": "Ari Fleischer",
+   "at": 0.0,
+   "label": "Ari Fleischer",
+   "who": "<b>Ari Fleischer</b> Former Bush press secretary",
+   "asked": "Should the 12-year-old get adult punishment?"
+  }
+ ],
+ "answer_row": {
+  "ducked": 0,
+  "answered": []
+ },
+ "deviations": {
+  "clips": "one clip per speaking turn; a segment with no audible question has a single answer clip",
+  "card": "segment of a kind C compilation: no report card is shown; compile_spec.py draws the verdict card",
+  "lines[].who": "v63+ structure",
+  "lines[].id": "v63+ structure",
+  "lines[].short": "v63+ structure",
+  "answer_row": "D1 duck reading",
+  "template": "template-meter66.html (yosemite branch tip)"
+ }
+}

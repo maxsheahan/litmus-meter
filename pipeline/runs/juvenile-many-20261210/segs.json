@@ -1,0 +1,200 @@
+{
+ "seg-trump": {
+  "name": "Donald Trump",
+  "role": "President",
+  "group": "trump",
+  "asker": null,
+  "claims": 4,
+  "ducked": 0,
+  "occasion": "Kennedy Center Honors red carpet \u00b7 Dec. 7, 2026",
+  "source_line": "Video and audio: Fox News, December 8, 2026 (Kennedy Center Honors red carpet, December 7). Scored by the LITMUS meter on December 10.",
+  "credit": "Fox News",
+  "shorts": [
+   "Calls him an animal",
+   "12 or 100, no matter",
+   "An animal, what he did",
+   "Pay a much bigger price"
+  ],
+  "lines": [
+   [
+    "A",
+    "This kid is an animal, okay?"
+   ],
+   [
+    "A",
+    "I don't care if he's 12 years old or if he's 100 years old."
+   ],
+   [
+    "A",
+    "He's an animal, what he did."
+   ],
+   [
+    "A",
+    "And he should pay a much bigger price."
+   ]
+  ],
+  "cut_note": "clip.mp4 = Fox News video 6409421420112 ('Trump calls for subway beating suspect to pay much bigger price', foxnews.com, Fox's own player, 1280x720), video seconds 30.015-38.335. Fox's segment plays two red-carpet bites; this is the second bite only, so no Fox edit falls inside the clip. In point inside silence after the anchor's lead-in ends and Fox's first bite ('...very little time in jail.') at about 29.9 (5 ms RMS -68 dB); out point inside silence after 'price.' (-72 dB) before the anchor resumes ('So that 13-year-old...', about 38.9). 40 ms fades. No internal cut by LITMUS.",
+  "start": 0.0,
+  "end": 8.366667
+ },
+ "seg-fleischer": {
+  "name": "Ari Fleischer",
+  "role": "Former Bush press secretary",
+  "group": "fleischer",
+  "asker": null,
+  "claims": 2,
+  "ducked": 0,
+  "occasion": "Fox News \u00b7 Dec. 8, 2026",
+  "source_line": "Video and audio: Fox News, December 8, 2026. Scored by the LITMUS meter on December 10.",
+  "credit": "Fox News",
+  "shorts": [
+   "Reform is a pipe dream",
+   "Deserves a life sentence"
+  ],
+  "lines": [
+   [
+    "A",
+    "This hope for reform, it's a pipe dream in almost all cases."
+   ],
+   [
+    "A",
+    "I don't rule it out entirely, but for somebody as brutal as this child, yeah, it deserves a life sentence."
+   ]
+  ],
+  "cut_note": "clip.mp4 = Fox News video 6409441047112 ('Ari Fleischer: New York has to change its juvenile punishment laws', foxnews.com, Fox's own player, 1280x720), video seconds 32.93-43.125. In point inside the pause after '...how they treat juveniles.' (5 ms RMS -60 dB); out point inside silence after 'sentence.' at the end of Fox's clip (-59 dB). Dropped before the in point: the first 33 s of his answer (children who stomp heads 'cannot be improved', 'New York's got to ... change its laws'). 40 ms fades. No internal cut.",
+  "start": 0.0,
+  "end": 10.2
+ },
+ "seg-grasso": {
+  "name": "George Grasso",
+  "role": "Former New York City judge",
+  "group": "grasso",
+  "asker": [
+   "Anderson Cooper",
+   "CNN"
+  ],
+  "claims": 2,
+  "ducked": 0,
+  "occasion": "CNN, Anderson Cooper 360 \u00b7 Dec. 9, 2026",
+  "source_line": "Video and audio: CNN, Anderson Cooper 360, December 9, 2026. Scored by the LITMUS meter on December 10.",
+  "credit": "CNN, Anderson Cooper 360",
+  "shorts": [
+   "Not acceptable",
+   "Let a judge send it to adult court"
+  ],
+  "lines": [
+   [
+    "B",
+    "How is it acceptable this 13-year-old will serve 18 months?"
+   ],
+   [
+    "B",
+    "I mean, it could be extended, I guess, until he turns 18, but what do you think?"
+   ],
+   [
+    "A",
+    "I don't think it is acceptable."
+   ],
+   [
+    "A",
+    "I think that the law should be amended to give it an extraordinary circumstances, and I think a case like this is from what we've seen in red, could certainly fit in that category, where a judge could be given the opportunity to waive the law and send this individual to adult court."
+   ]
+  ],
+  "cut_note": "clip.mp4 = CNN video 'Former NYC judge on teen suspect in subway attack facing possible 18-month sentence' (cnn.com/2026/12/09/us/video/ac360-former-nyc-judge-..., CNN's own player, 1920x1080), video seconds 14.79-46.985. In point inside the pause before Cooper's 'How' (5 ms RMS -41 dB, studio floor); out point inside the pause after 'adult court.' (-39 dB) before Grasso continues ('I think society...it should not be the rule. It should be the exception to the rule'). 40 ms fades. No internal cut.",
+  "start": 0.0,
+  "end": 32.2
+ },
+ "seg-gonzalez": {
+  "name": "Eric Gonzalez",
+  "role": "Brooklyn District Attorney",
+  "group": "gonzalez",
+  "asker": [
+   "Reporter",
+   "News conference"
+  ],
+  "claims": 2,
+  "ducked": 1,
+  "occasion": "Brooklyn DA news conference \u00b7 Dec. 7, 2026",
+  "source_line": "Video and audio: FOX 5 New York, Brooklyn District Attorney's news conference, December 7, 2026. Scored by the LITMUS meter on December 10.",
+  "credit": "FOX 5 New York",
+  "shorts": [
+   "Look at the law",
+   "Look at family court laws"
+  ],
+  "lines": [
+   [
+    "B",
+    "I mean, how is there accountability if it's not, they're not getting the most serious consequences?"
+   ],
+   [
+    "A",
+    "I think as New Yorkers, we have to look at the law."
+   ],
+   [
+    "A",
+    "It's very rare to find a 12-year-old being accused of murdering someone, but we need to take a look at our family court laws and to see whether or not that is sufficient accountability."
+   ]
+  ],
+  "cut_note": "clip.mp4 = FOX 5 New York video fmc-0apz7xf8c9w5xzte ('FULL: Brooklyn DA talks charges for Brooklyn subway attack', fox5ny.com, FOX 5's own player, 1280x720), video seconds 262.62-285.44. The room never falls silent (tone -35 to -39 dB); the in point is the quietest 30 ms before the reporter's 'how' (about -38 dB), so her 'I mean,' is partly heard and kept in the caption. Out point in the pause after 'accountability.' (-41 dB) before he goes on ('If he were a few days older ... nine years minimum up to life in jail ... a maximum of 18 months'). 40 ms fades. No internal cut.",
+  "start": 0.0,
+  "end": 22.833333
+ },
+ "seg-mills": {
+  "name": "Dante Mills",
+  "role": "Criminal defense attorney",
+  "group": "mills",
+  "asker": null,
+  "claims": 8,
+  "ducked": 0,
+  "occasion": "FOX 5 New York \u00b7 Dec. 3, 2026",
+  "source_line": "Video and audio: FOX 5 New York, December 3, 2026. Scored by the LITMUS meter on December 10.",
+  "credit": "FOX 5 New York",
+  "shorts": [
+   "Easy to say jail them",
+   "Children do childish things",
+   "Study: adult charges don't help",
+   "Not effective",
+   "Doesn't help the child",
+   "Doesn't help the system",
+   "Doesn't rehabilitate",
+   "No benefit to adult charges"
+  ],
+  "lines": [
+   [
+    "A",
+    "But it's easy for us to then jump in here and say, oh, wait, we have to throw these kids in jail and do that."
+   ],
+   [
+    "A",
+    "But let's take a breath and acknowledge that children do childish things."
+   ],
+   [
+    "A",
+    "And this law came about when the study happened and it was discovered that charging children as adults does not help anything."
+   ],
+   [
+    "A",
+    "It is not effective at all."
+   ],
+   [
+    "A",
+    "It does not help the child."
+   ],
+   [
+    "A",
+    "It does not help the system."
+   ],
+   [
+    "A",
+    "It does not rehabilitate them."
+   ],
+   [
+    "A",
+    "There is no benefit to charging a 12-year-old as an adult."
+   ]
+  ],
+  "cut_note": "clip.mp4 = FOX 5 New York video fmc-dwf9mrtjoy4vbz5m ('Criminal defense attorney on how New York law handles underage suspects in brutal subway attack', fox5ny.com, FOX 5's own player, 1280x720), video seconds 65.27-96.855. Recorded Dec. 3, when the victim was still alive and the charges were attempted murder. In point inside the pause after '...should not have happened.' (5 ms RMS -52 dB); out point inside the pause after 'as an adult.' (-47 dB) before 'A 12 year old is a child...'. Dropped before the in point: the anchor's question ('What do you make of it? ... as a criminal case?') and the first 18 s of his answer (sympathy for the victim). 40 ms fades. No internal cut.",
+  "start": 0.0,
+  "end": 31.633333
+ }
+}

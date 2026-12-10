@@ -1,0 +1,118 @@
+{
+ "template": "template-meter66.html",
+ "speaker": "Eric Gonzalez",
+ "occasion": "Brooklyn DA news conference \u00b7 Dec. 7, 2026",
+ "voice": {
+  "file": "clip.mp4",
+  "video": "clip.mp4",
+  "start": 0.0,
+  "end": 22.833,
+  "fade_out": 0.04,
+  "cut_note": "clip.mp4 = FOX 5 New York video fmc-0apz7xf8c9w5xzte ('FULL: Brooklyn DA talks charges for Brooklyn subway attack', fox5ny.com, FOX 5's own player, 1280x720), video seconds 262.62-285.44. The room never falls silent (tone -35 to -39 dB); the in point is the quietest 30 ms before the reporter's 'how' (about -38 dB), so her 'I mean,' is partly heard and kept in the caption. Out point in the pause after 'accountability.' (-41 dB) before he goes on ('If he were a few days older ... nine years minimum up to life in jail ... a maximum of 18 months'). 40 ms fades. No internal cut."
+ },
+ "source_line": "Video and audio: FOX 5 New York, Brooklyn District Attorney's news conference, December 7, 2026. Scored by the LITMUS meter on December 10.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "Reporter",
+   "text": "I mean, how is there accountability if it's not, they're not getting the most serious consequences?",
+   "at": 0.01,
+   "until": 6.48,
+   "who": "<b>Reporter</b> News conference"
+  },
+  {
+   "speaker": "Eric Gonzalez",
+   "text": "I think as New Yorkers, we have to look at the law.",
+   "at": 6.48,
+   "until": 9.66,
+   "who": "<b>Eric Gonzalez</b> Brooklyn District Attorney",
+   "id": "gonzalez-c1",
+   "chips": [],
+   "short": "Look at the law"
+  },
+  {
+   "speaker": "Eric Gonzalez",
+   "text": "It's very rare to find a 12-year-old being accused of murdering someone, but we need to take a look at our family court laws and to see whether or not that is sufficient accountability.",
+   "at": 9.66,
+   "until": 22.72,
+   "who": "<b>Eric Gonzalez</b> Brooklyn District Attorney",
+   "id": "gonzalez-c2",
+   "chips": [],
+   "short": "Look at family court laws"
+  }
+ ],
+ "card": {
+  "pages": [
+   {
+    "id": "lines",
+    "title": "Line by line",
+    "at": 0.0
+   }
+  ],
+  "columns": [
+   {
+    "speaker": "Eric Gonzalez",
+    "name": "Eric Gonzalez",
+    "role": "Brooklyn District Attorney",
+    "answers": {
+     "ducked": 1,
+     "asked": 2
+    }
+   }
+  ],
+  "verdict": {},
+  "receipts": {
+   "Eric Gonzalez": []
+  },
+  "header": {
+   "label": "Reporter",
+   "text": "Should the 12-year-old get adult punishment?"
+  },
+  "answers_page": "lines",
+  "parts": false,
+  "moves": false,
+  "lean": false,
+  "noUse": true,
+  "gap": 28
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmustimes.com",
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered"
+ },
+ "hold": {
+  "secs": 24.0
+ },
+ "reference_note": "Built from pipeline/reference/spec-reference-v1.json for a kind C segment (juvenile-sentences-many-20261210).",
+ "clips": [
+  {
+   "speaker": "Reporter",
+   "at": 0.0,
+   "label": "Reporter",
+   "who": "<b>Reporter</b> News conference",
+   "asked": "Should the 12-year-old get adult punishment?",
+   "question": true,
+   "answerer": "Eric Gonzalez"
+  },
+  {
+   "speaker": "Eric Gonzalez",
+   "at": 6.48,
+   "label": "Reporter",
+   "who": "<b>Eric Gonzalez</b> Brooklyn District Attorney",
+   "asked": "Should the 12-year-old get adult punishment?"
+  }
+ ],
+ "answer_row": {
+  "ducked": 1,
+  "answered": []
+ },
+ "deviations": {
+  "clips": "one clip per speaking turn; a segment with no audible question has a single answer clip",
+  "card": "segment of a kind C compilation: no report card is shown; compile_spec.py draws the verdict card",
+  "lines[].who": "v63+ structure",
+  "lines[].id": "v63+ structure",
+  "lines[].short": "v63+ structure",
+  "answer_row": "D1 duck reading",
+  "template": "template-meter66.html (yosemite branch tip)"
+ }
+}
