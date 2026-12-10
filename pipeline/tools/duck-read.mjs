@@ -12,6 +12,9 @@ const METHOD = readFileSync(join(__dirname, "../reference/method-D1.md"), "utf8"
 
 const [planPath, outDir, ...rest] = process.argv.slice(2);
 if (!planPath || !outDir) { console.error("Usage: duck-read.mjs <plan.json> <out-dir> [--model opus]"); process.exit(1); }
+// `claude -p` by default; where Claude Code is not signed in (project threads), LITMUS_CLAUDE_BIN=pipeline/tools/claude-queue.py
+// hands each call to the session (pipeline/reference/queue-scoring.md). The prompts and schemas are unchanged either way.
+const CLAUDE_BIN = process.env.LITMUS_CLAUDE_BIN || "claude";
 const MODEL = rest.includes("--model") ? rest[rest.indexOf("--model") + 1] : "opus";
 mkdirSync(outDir, { recursive: true });
 
@@ -20,7 +23,7 @@ const groups = Array.isArray(plan) ? plan : plan.groups ?? [];
 
 function claude(system, user, schema) {
   return new Promise((resolve, reject) => {
-    const p = spawn("claude", ["-p", "--model", MODEL, "--system-prompt", system, "--json-schema", JSON.stringify(schema),
+    const p = spawn(CLAUDE_BIN, ["-p", "--model", MODEL, "--system-prompt", system, "--json-schema", JSON.stringify(schema),
       "--output-format", "json", "--tools", "", "--setting-sources", "", "--strict-mcp-config", "--no-session-persistence"],
       { stdio: ["pipe", "pipe", "pipe"] });
     let out = "", err = "";
