@@ -1,0 +1,53 @@
+{
+ "verdict": {
+  "score": 1.3,
+  "band": "Proportionate",
+  "base": 1.31,
+  "raised": [],
+  "dims": {
+   "framing": 1.8,
+   "language": 1.2,
+   "sourcing": 1,
+   "fallacies": 1,
+   "structure": 1.2
+  },
+  "fallacies": []
+ },
+ "style_name": "Recasts a failure as ongoing challenge",
+ "summary_text": "The speaker said that protecting access to things important to America is an ongoing challenge. He said that while the government works to block such items from reaching other places, companies and individuals around the world work to evade those efforts. He said the task requires both having the right rules and keeping up with and enforcing them. He did not address directly whether China has the chips or whether there was a failure.",
+ "why": "The answer uses plain, measured words and recasts the challenge as \"an ongoing challenge\" and \"a constant challenge\" instead of answering the question about failure, with no charged language or fallacies.",
+ "line_stats": {
+  "lines": 3,
+  "score": 1.7,
+  "band": "Grounded",
+  "counts": {
+   "Proportionate": 0,
+   "Grounded": 3,
+   "Mixed Signals": 0,
+   "Running Hot": 0,
+   "Hyperbolic": 0
+  },
+  "hottest": [
+   {
+    "seq": 1,
+    "text": "Because just as we work hard to block things from getting there, there are companies and individuals around the world that work hard to evade it.",
+    "score": 1.8,
+    "reason": "The wording is calm and explanatory, with a mild tilt from \"we work hard\" set against evaders who also \"work hard\"."
+   },
+   {
+    "seq": 0,
+    "text": "Well, let me just back up and say that, again, the issue of protecting access to things that are important to America is an ongoing challenge.",
+    "score": 1.7,
+    "reason": "Calm, general wording; calling it \"an ongoing challenge\" gently softens the issue without loaded language."
+   },
+   {
+    "seq": 2,
+    "text": "And so it's a constant challenge, not just to have the right rules, but to stay on top of them and enforce them.",
+    "score": 1.6,
+    "reason": "Measured wording; \"constant challenge\" gently recasts a named failure as an ongoing difficulty."
+   }
+  ],
+  "calmest": []
+ },
+ "cost_usd": 0
+}

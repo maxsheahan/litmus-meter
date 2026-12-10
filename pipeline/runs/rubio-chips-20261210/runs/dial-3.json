@@ -1,0 +1,58 @@
+{
+ "scored_at": "2026-12-10T13:30:53.196Z",
+ "cost_usd": 0,
+ "lines": {
+  "mitchell-1": {
+   "status": "scored",
+   "score": 1.7,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Answers the charge that China got the chips with a general \"ongoing challenge\" instead of addressing that specific failure.",
+   "reason": "Calm, general wording; \"ongoing challenge\" softly reframes a specific failure as a routine difficulty.",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "is an ongoing challenge"
+    }
+   ],
+   "appeal": "logos",
+   "text": "Well, let me just back up and say that, again, the issue of protecting access to things that are important to America is an ongoing challenge."
+  },
+  "mitchell-3": {
+   "status": "scored",
+   "score": 1.5,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Mitchell said China having the chips is a failure. \"A constant challenge\" turns that specific failure into a general, ongoing difficulty.",
+   "reason": "Plain, measured description of enforcement as a \"constant challenge\" with no loaded adjectives.",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "it's a constant challenge"
+    }
+   ],
+   "appeal": "logos",
+   "text": "And so it's a constant challenge, not just to have the right rules, but to stay on top of them and enforce them."
+  },
+  "mitchell-2": {
+   "status": "scored",
+   "score": 1.8,
+   "dial": "downplaying",
+   "move": "both",
+   "dial_reason": "Answers the charge that China has the chips with \"we work hard\" and a cause, evaders abroad, not with who answers for the failure.",
+   "reason": "Plain wording, with a mild tilt from \"we work hard\" set against others who \"work hard to evade it\".",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "Because just as we work hard to block things from getting there, there are companies and individuals around the world that work hard to evade it."
+  }
+ }
+}

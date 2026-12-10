@@ -1,0 +1,58 @@
+{
+ "scored_at": "2026-12-10T13:30:52.981Z",
+ "cost_usd": 0,
+ "lines": {
+  "mitchell-3": {
+   "status": "scored",
+   "score": 1.6,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Answers Mitchell's charge that China has the chips with \"a constant challenge\" to set and enforce rules, which turns a specific failure into a general ongoing difficulty.",
+   "reason": "Calm, general wording; \"constant challenge\" frames the issue as ongoing work rather than naming the specific lapse.",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "it's a constant challenge"
+    }
+   ],
+   "appeal": "logos",
+   "text": "And so it's a constant challenge, not just to have the right rules, but to stay on top of them and enforce them."
+  },
+  "mitchell-1": {
+   "status": "scored",
+   "score": 1.6,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Mitchell called it a failure that China has the chips. \"Let me just back up\" and \"an ongoing challenge\" turn that into a general, never-ending problem.",
+   "reason": "Calm, general wording; \"ongoing challenge\" gently softens how the issue is framed.",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "is an ongoing challenge"
+    }
+   ],
+   "appeal": "logos",
+   "text": "Well, let me just back up and say that, again, the issue of protecting access to things that are important to America is an ongoing challenge."
+  },
+  "mitchell-2": {
+   "status": "scored",
+   "score": 1.8,
+   "dial": "downplaying",
+   "move": "both",
+   "dial_reason": "Mitchell said China has the chips. The line offers effort (\"we work hard to block\") and points to outside evaders, but does not say who answers for the failure.",
+   "reason": "Calm wording. \"We work hard\" is the only tilt: it credits the speaker's side and puts the blame on unnamed people who evade the controls.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "Because just as we work hard to block things from getting there, there are companies and individuals around the world that work hard to evade it."
+  }
+ }
+}

@@ -1,0 +1,186 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | AMX_INT8 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": false,
+		"vocab": 51864,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/root/shorts-env/models/ggml-small.en.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:01,000"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 1000
+			},
+			"text": " side."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,000",
+				"to": "00:00:05,680"
+			},
+			"offsets": {
+				"from": 1000,
+				"to": 5680
+			},
+			"text": " So I am 100% confident to the extent I have the National Security Council and the State"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,680",
+				"to": "00:00:09,960"
+			},
+			"offsets": {
+				"from": 5680,
+				"to": 9960
+			},
+			"text": " Department have fulfilled its obligations and informing our system accurately about"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:09,960",
+				"to": "00:00:15,840"
+			},
+			"offsets": {
+				"from": 9960,
+				"to": 15840
+			},
+			"text": " both the opportunities and the dangers involved in any commercial relations, both in respect"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:15,840",
+				"to": "00:00:19,280"
+			},
+			"offsets": {
+				"from": 15840,
+				"to": 19280
+			},
+			"text": " to chips, but also in respect to any other topic."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:19,280",
+				"to": "00:00:20,760"
+			},
+			"offsets": {
+				"from": 19280,
+				"to": 20760
+			},
+			"text": " I'm very confident about that."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:20,760",
+				"to": "00:00:29,760"
+			},
+			"offsets": {
+				"from": 20760,
+				"to": 29760
+			},
+			"text": " It's been judged a failure by the CIA director, and the failure is that China has those chips."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:29,760",
+				"to": "00:00:31,040"
+			},
+			"offsets": {
+				"from": 29760,
+				"to": 31040
+			},
+			"text": " We now know China has those chips."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:31,040",
+				"to": "00:00:35,880"
+			},
+			"offsets": {
+				"from": 31040,
+				"to": 35880
+			},
+			"text": " Well, let me just back up and say that, again, the issue of protecting access to things that"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:35,880",
+				"to": "00:00:40,080"
+			},
+			"offsets": {
+				"from": 35880,
+				"to": 40080
+			},
+			"text": " are important to America is an ongoing challenge, because just as we work hard to block things"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:40,080",
+				"to": "00:00:43,880"
+			},
+			"offsets": {
+				"from": 40080,
+				"to": 43880
+			},
+			"text": " from getting there, there are companies and individuals around the world that work hard"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:43,880",
+				"to": "00:00:45,000"
+			},
+			"offsets": {
+				"from": 43880,
+				"to": 45000
+			},
+			"text": " to evade it."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:45,000",
+				"to": "00:00:49,140"
+			},
+			"offsets": {
+				"from": 45000,
+				"to": 49140
+			},
+			"text": " And so it's a constant challenge, not just to have the right rules, but to stay on top"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:49,140",
+				"to": "00:00:50,120"
+			},
+			"offsets": {
+				"from": 49140,
+				"to": 50120
+			},
+			"text": " of them and enforce them."
+		}
+	]
+}

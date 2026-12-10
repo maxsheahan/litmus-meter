@@ -1,0 +1,142 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | AMX_INT8 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "medium",
+		"multilingual": false,
+		"vocab": 51864,
+		"audio": {
+			"ctx": 1500,
+			"state": 1024,
+			"head": 16,
+			"layer": 24
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1024,
+			"head": 16,
+			"layer": 24
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/root/shorts-env/models/ggml-medium.en.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:05,600"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 5600
+			},
+			"text": " side. So I am 100% confident to the extent I have the National Security Council and the State"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,600",
+				"to": "00:00:10,400"
+			},
+			"offsets": {
+				"from": 5600,
+				"to": 10400
+			},
+			"text": " Department have fulfilled its obligations and informing our system accurately about both the"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:10,400",
+				"to": "00:00:17,360"
+			},
+			"offsets": {
+				"from": 10400,
+				"to": 17360
+			},
+			"text": " opportunities and the dangers involved in any commercial relations, both in respect to chips,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:17,360",
+				"to": "00:00:22,160"
+			},
+			"offsets": {
+				"from": 17360,
+				"to": 22160
+			},
+			"text": " but also in respect to any other topic. I'm very confident about that. It's been judged a failure"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:23,280",
+				"to": "00:00:30,560"
+			},
+			"offsets": {
+				"from": 23280,
+				"to": 30560
+			},
+			"text": " by the CIA Director. The failure is that China has those chips. We now know China has those chips."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:30,560",
+				"to": "00:00:35,760"
+			},
+			"offsets": {
+				"from": 30560,
+				"to": 35760
+			},
+			"text": " Well, let me just back up and say that, again, the issue of protecting access to things that"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:35,760",
+				"to": "00:00:40,160"
+			},
+			"offsets": {
+				"from": 35760,
+				"to": 40160
+			},
+			"text": " are important to America is an ongoing challenge. Because just as we work hard to block things from"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:40,160",
+				"to": "00:00:44,960"
+			},
+			"offsets": {
+				"from": 40160,
+				"to": 44960
+			},
+			"text": " getting there, there are companies and individuals around the world that work hard to evade it. And"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:44,960",
+				"to": "00:00:49,440"
+			},
+			"offsets": {
+				"from": 44960,
+				"to": 49440
+			},
+			"text": " so it's a constant challenge, not just to have the right rules, but to stay on top of them and"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:49,440",
+				"to": "00:00:51,020"
+			},
+			"offsets": {
+				"from": 49440,
+				"to": 51020
+			},
+			"text": " and enforce them."
+		}
+	]
+}

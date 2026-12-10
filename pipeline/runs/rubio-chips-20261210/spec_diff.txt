@@ -1,0 +1,20 @@
+spec_diff: spec-v2.json against /home/user/litmus-meter/pipeline/reference/spec-reference-v1.json
+  justified  answer_row: added: {"ducked": 0, "answered": []}  -- D1 duck reading (duck-read.mjs, line ids added), three runs: every line read 'not asked' (Mitchell made a statement, not a question), so 0 Ducked and no duck chip
+  justified  card.answers_page: added: "none"  -- 'none': the duck reading is 'not asked' on every line (3 of 3 runs), so the card draws no Ducked row; a 'Ducked: 0 of 0' row would say nothing
+  justified  card.columns: added: [{"speaker": "Marco Rubio", "name": "Marco Rubio", "role": "Secretary of State",  -- template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  card.header: added: {"label": "Andrea Mitchell", "text": "\u201cThe failure is that China has those   -- template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  card.pages: added: [{"id": "lines", "title": "Line by line", "at": 0.0}, {"id": "used", "title": "W  -- v63/v64 card pages; at = seconds after close, ordered and paced to the narration (style+count / made smaller+move / heat)
+  justified  card.parts: added: false  -- template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  card.receipts: added: {"Marco Rubio": []}  -- template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  card.verdict: added: {"Marco Rubio": {"c": "d", "stamp": "Played it down", "line": "3 of 3 played it   -- template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  clips: added: [{"speaker": "Andrea Mitchell", "at": 0.83, "question": true, "label": "Andrea M  -- v63 clips array: one question clip (the reporter) and one answer clip
+  justified  endcard.secs: added: 4.53  -- 3.2 -> 4.5: end-card music tail (Max 2026-12-08)
+  justified  hold.secs: 24.0 -> 27.0  -- 24 -> 27.0: the six narration lines with each card page held after its line; producer.md: hold the card longer rather than cut
+  justified  narration: added: {"files": ["vo-v1/01.wav", "vo-v1/02.wav", "vo-v1/03.wav", "vo-v1/04.wav", "vo-v  -- narration takes and their starts, for check_short items 13/14
+  justified  lines[].badge: line key the reference does not carry  -- one call pair for the single answer clip: v64/v65 hold every claim's chips through a clip and the 828 px row holds about one pair; the first claim shows its call, the rest keep their calls in the graph, count and card (no duck chip: not asked)
+  justified  lines[].chips: line key the reference does not carry  -- template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  lines[].id: line key the reference does not carry  -- template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  lines[].short: line key the reference does not carry  -- template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  lines[].who: line key the reference does not carry  -- template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  report.speakers: added  -- template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it
+PASS: 0 unjustified or failing, 18 justified
