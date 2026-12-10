@@ -1,0 +1,50 @@
+{
+ "format": "same-question",
+ "question": "Who won the popular vote in 2020?",
+ "numbering": "up",
+ "slate_secs": 3.0,
+ "scored_on": "December 10",
+ "segments": [
+  {
+   "spec": "seg1/spec-v1.json",
+   "credit": "U.S. Senate Committee on Homeland Security and Governmental Affairs",
+   "call": "ducked",
+   "why": "Won't answer. Says he voted in 2020.",
+   "name": "Michael LoSapio",
+   "role": "Trump nominee, cyber defense agency"
+  },
+  {
+   "spec": "seg2/spec-v1.json",
+   "credit": "U.S. Senate Committee on Homeland Security and Governmental Affairs",
+   "call": "ducked",
+   "why": "Twice: Biden was president for four years.",
+   "name": "Michael Chamberlain",
+   "role": "Trump nominee, ethics office"
+  },
+  {
+   "spec": "seg3/spec-v1.json",
+   "credit": "U.S. Senate Committee on Homeland Security and Governmental Affairs",
+   "call": "answered",
+   "why": "Joe Biden won the popular vote.",
+   "name": "Mark Priebe",
+   "role": "Trump nominee, Education watchdog"
+  },
+  {
+   "spec": "seg5/spec-v1.json",
+   "credit": "U.S. Senate Committee on Homeland Security and Governmental Affairs",
+   "call": "played down",
+   "why": "Doesn't track it. Points to certification.",
+   "name": "Maria D'Avanzo",
+   "role": "Trump nominee, purchasing watchdog"
+  },
+  {
+   "spec": "seg6/spec-v1.json",
+   "credit": "U.S. Senate Committee on Homeland Security and Governmental Affairs",
+   "call": "answered",
+   "why": "\"I would say Joe Biden.\"",
+   "name": "Robert Steinau",
+   "role": "Trump nominee, space agency watchdog",
+   "key_line": "steinau-c1"
+  }
+ ]
+}

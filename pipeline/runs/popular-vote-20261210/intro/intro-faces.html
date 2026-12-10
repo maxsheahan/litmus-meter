@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html><head><meta charset=utf-8>
+<style>
+@font-face{font-family:A;src:url(file:///root/shorts-env/node_modules/@fontsource/archivo/files/archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:N;font-weight:500;src:url(file:///root/shorts-env/node_modules/@fontsource/newsreader/files/newsreader-latin-500-normal.woff2)}
+@font-face{font-family:I;font-weight:600;src:url(file:///root/shorts-env/node_modules/@fontsource/instrument-sans/files/instrument-sans-latin-600-normal.woff2)}
+:root{--ink:#1E1F22;--paper:#F1F0ED;--down:#2F7F86;--up:#C05A16}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#2a2d33}
+/* stand-in for the blurred hearing footage */
+#bg{position:absolute;inset:-60px;filter:blur(30px) brightness(.72)}
+#bg i{position:absolute;border-radius:50%;filter:blur(40px);opacity:.55}
+#wrap{position:absolute;inset:0;padding:250px 192px 420px 60px}
+.ob{position:absolute;left:60px;background:var(--paper);border-top:10px solid var(--ink);font-family:A;font-weight:900;font-stretch:76%;text-transform:uppercase;font-size:86px;line-height:.94;padding:16px 24px 20px;color:var(--ink);transform-origin:0 0}
+#top{top:250px}#bot{bottom:420px}
+.mk{display:flex;align-items:center;gap:12px;font-family:A;font-weight:900;font-size:26px;letter-spacing:.2em;margin-bottom:10px;height:28px}
+.ramp{display:flex;gap:4px;align-items:flex-end}.ramp i{width:8px;height:22px;border-radius:2px;transform-origin:50% 100%}
+.ln{display:block;white-space:nowrap;transform-origin:0 60%}
+.w{display:inline-block;transform-origin:50% 70%}
+em{font-style:normal}
+.d{color:var(--down)}.u{color:var(--up)}
+#ul1,#ul2{position:absolute;height:10px;bottom:-4px;left:0;transform-origin:0 50%}
+#ul1{background:var(--down)}#ul2{background:var(--up)}
+#g{position:absolute;left:50%;top:860px;width:520px;margin-left:-306px;transform-origin:50% 90%}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+</style><style>#old{position:absolute;left:470px;top:575px;white-space:nowrap;font-family:A;font-weight:900;font-stretch:76%;text-transform:uppercase;font-size:46px;line-height:1;color:#F1F0ED;background:#AD3118;padding:12px 20px 14px;border:6px solid #F1F0ED;border-radius:10px;transform-origin:50% 50%;text-align:center}#old small{display:block;font-size:28px;letter-spacing:.12em;margin-top:6px;font-stretch:90%}</style></head>
+<style>
+.q{font-family:N;font-weight:500;text-transform:none;font-size:58px;line-height:1.12;margin-top:6px;white-space:normal;width:760px}
+.q .w{opacity:0;margin-right:.24em}
+.lab{font-size:40px;letter-spacing:.06em;color:#63646A}
+#slot{display:inline-block;min-width:10px;padding:0 14px;color:#F1F0ED;background:var(--ink);transform-origin:0 60%}
+#frz{position:absolute;left:60px;top:860px;font-family:A;font-weight:900;font-stretch:80%;font-size:40px;letter-spacing:.2em;color:#F1F0ED;opacity:0;display:flex;align-items:center;gap:14px}
+#frz b{display:inline-block;width:14px;height:44px;background:#F1F0ED;margin-right:6px}
+#arr{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none}
+</style><style>
+.fc{position:absolute;width:240px;transform-origin:50% 60%}
+.fc img{display:block;width:240px;height:240px;object-fit:cover;border:7px solid #F1F0ED;border-radius:16px;box-shadow:0 14px 30px rgba(0,0,0,.45);filter:grayscale(.15)}
+.fc .nmf{display:block;margin-top:10px;font-family:A;font-weight:900;font-stretch:78%;font-size:38px;letter-spacing:.03em;text-transform:uppercase;color:#F1F0ED;text-align:center;white-space:nowrap;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.fc .qm{position:absolute;right:-16px;top:-18px;width:84px;height:84px;border-radius:50%;background:#1E1F22;color:#F1F0ED;border:6px solid #F1F0ED;font-family:A;font-weight:900;font-size:60px;line-height:70px;text-align:center;opacity:0}
+</style><body>
+<div id=bg><img src="bg.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>
+<div class=ob id=top><div class=mk><span class=ramp id=ramp></span><span id=lit></span></div><span class=ln id=t1>Same question.</span><div class=q id=qq></div></div>
+<div class=fc id=f0 style="left:60px;top:760px"><img src="../faces/losapio.jpg"><span class=qm id=q0>?</span><span class=nmf>LoSapio</span></div><div class=fc id=f1 style="left:354px;top:760px"><img src="../faces/chamberlain.jpg"><span class=qm id=q1>?</span><span class=nmf>Chamberlain</span></div><div class=fc id=f2 style="left:648px;top:760px"><img src="../faces/priebe.jpg"><span class=qm id=q2>?</span><span class=nmf>Priebe</span></div><div class=fc id=f3 style="left:207px;top:1075px"><img src="../faces/davanzo.jpg"><span class=qm id=q3>?</span><span class=nmf>D'Avanzo</span></div><div class=fc id=f4 style="left:501px;top:1075px"><img src="../faces/steinau.jpg"><span class=qm id=q4>?</span><span class=nmf>Steinau</span></div>
+<div class=ob id=bot style="bottom:330px"><span class=ln id=b1>Five <em class=u>answers.</em></span></div><div id=old>Oldie but goodie<small>Senate hearing · Nov. 19</small></div><div id=flash></div><script>
+const RAMP=["#C0C9CE","#B7AE8E","#C1893C","#C05A16","#AD3118"];const $=id=>document.getElementById(id);
+$("ramp").innerHTML=RAMP.map(c=>`<i style="background:${c}"></i>`).join("");
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));const easeOut=x=>1-Math.pow(1-clamp(x),3);
+const back=(x,s=2.2)=>{x=clamp(x)-1;return 1+x*x*((s+1)*x+s)};
+function slam(el,t,t0,dur=0.22,from=1.55){const k=(t-t0)/dur;if(k<0){el.style.opacity=0;return}el.style.opacity=clamp(k*3);const s=from+(1-from)*back(k,1.6);el.style.transform=`scale(${s.toFixed(4)})`;}
+function box(t,el,t0,dx,dy){const k=back((t-t0)/0.32,1.4);el.style.opacity=t>=t0?1:0;el.style.transform=`translate(${(dx*(1-k)).toFixed(1)}px,${(dy*(1-k)).toFixed(1)}px)`;}
+function head(t){[...$("ramp").children].forEach((b,i)=>{const k=back((t-0.18-i*0.05)/0.18,2.6);b.style.transform=`scaleY(${Math.max(0,k).toFixed(3)})`;});const L="LITMUS",n=Math.floor(clamp((t-0.30)/0.22)*L.length+1e-6);$("lit").textContent=L.slice(0,n);}
+function words(t,id,t0,gap){[...$(id).children].forEach((w,i)=>{const k=(t-t0-i*gap)/0.16;w.style.opacity=clamp(k*3);w.style.transform=`translateY(${(18*(1-back(k,2))).toFixed(1)}px)`;});}
+function kick(t,t0){const ks=t-t0,sh=ks>0&&ks<0.3?Math.sin(ks*70)*10*(1-ks/0.3):0;document.body.style.transform=`translate(${sh.toFixed(1)}px,${(sh*0.4).toFixed(1)}px)`;$("flash").style.opacity=ks>0&&ks<0.12?(0.18*(1-ks/0.12)).toFixed(3):0;}
+const Q="Who won the popular vote in 2020?";
+document.querySelectorAll(".q").forEach(e=>e.innerHTML=Q.split(" ").map(w=>`<span class=w>${w}</span>`).join(""));
+</script><script>
+window.frame=function(t){$("bg").style.transform=`scale(${(1+0.035*t/5.6).toFixed(4)})`;box(t,$("top"),0.10,-900,0);head(t);slam($("t1"),t,0.48,0.2,1.4);words(t,"qq",0.85,0.12);
+ for(let i=0;i<5;i++){const t0=2.0+i*0.22,f=$("f"+i),k=(t-t0)/0.34;if(k<0){f.style.opacity=0}else{f.style.opacity=clamp(k*3);const s=0.55+0.45*back(k,1.8),r=(i%2?4:-4)*(1-clamp(k));f.style.transform=`translateY(${(80*(1-back(k,1.3))).toFixed(1)}px) scale(${s.toFixed(4)}) rotate(${r.toFixed(2)}deg)`;}
+  const q=$("q"+i),t1=3.25+i*0.13,kq=(t-t1)/0.2;if(kq<0){q.style.opacity=0}else{q.style.opacity=clamp(kq*3);const wob=t>t1+0.2?Math.sin((t-t1)*7+i)*5:0;q.style.transform=`scale(${(1.9-0.9*back(kq,2.2)).toFixed(3)}) rotate(${(wob+(i%2?8:-8)).toFixed(2)}deg)`;}}
+ box(t,$("bot"),4.15,0,500);slam($("b1"),t,4.2,0.22,1.5);kick(t,4.22);{const o=$("old"),k=(t-1.55)/0.22;if(k<0){o.style.opacity=0}else{o.style.opacity=clamp(k*3);o.style.transform=`rotate(-6deg) scale(${(1.6-0.6*back(k,1.6)).toFixed(3)})`;}}};frame(0);</script></body></html>

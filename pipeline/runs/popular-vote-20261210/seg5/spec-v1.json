@@ -1,0 +1,437 @@
+{
+ "template": "template-meter66.html",
+ "speaker": "Maria D'Avanzo",
+ "occasion": "Senate Homeland Security Committee hearing \u00b7 Nov. 19, 2026",
+ "voice": {
+  "file": "clip.mp4",
+  "video": "clip.mp4",
+  "start": 0.0,
+  "end": 27.72,
+  "fade_out": 0.04,
+  "cut_note": "clip.mp4 = the same hearing (panel 2, Blumenthal to the two inspector general nominees), two pieces joined by one cut. Piece 1 video seconds 4155.10-4168.34: in point inside silence (RMS -66 to -69 dB, video 4154.40-4155.34; 'Who' onset 4155.40); out point in the 4168.26-4168.38 dip after 'the numbers are.' (the senator's 'I'm asking about the popular vote for president...' onset 4168.40, left out). Left out between the pieces (4168.34-4187.20, 18.9 s): the senator repeats the question four ways ('...in the contest between Joe Biden and Donald Trump', 'I'm just asking you who won', 'Who won the election?', 'Who won the popular vote?') and Ms. D'Avanzo says 'Yes, sir, I understand. I don't know what the numbers were. I can tell you that. I don't know what the numbers were.' Piece 2 video seconds 4187.20-4201.62: in point inside silence (RMS -61 to -66 dB, 4186.94-4187.60); out point in the dip after 'I honestly don't know the numbers.' (RMS -51 dB at 4201.64; her 'If you're telling me that...' follows, left out). 20 ms fade in, 40 ms fade out on each piece."
+ },
+ "source_line": "Video and audio: U.S. Senate Committee on Homeland Security and Governmental Affairs, hearing of November 19, 2026. Scored by the LITMUS meter on December 10.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "Who won the popular vote in 2020?",
+   "at": 0.03,
+   "until": 5.84,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Maria D'Avanzo",
+   "text": "Thank you for the question, Senator.",
+   "at": 5.84,
+   "until": 7.76,
+   "who": "<b>Maria D'Avanzo</b> Trump nominee, purchasing watchdog",
+   "id": "davanzo-c1",
+   "chips": [],
+   "short": "Thanks",
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": null,
+   "use": null
+  },
+  {
+   "speaker": "Maria D'Avanzo",
+   "text": "Honestly, I do not track popular vote, and I couldn't tell you what the numbers are.",
+   "at": 7.76,
+   "until": 12.86,
+   "who": "<b>Maria D'Avanzo</b> Trump nominee, purchasing watchdog",
+   "id": "davanzo-c2",
+   "chips": [],
+   "short": "Doesn't track it",
+   "claim": true,
+   "heat": 1.3,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "Trump's 2020 popular-vote loss she was asked about",
+   "grew": null,
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "I couldn't tell you what the numbers are"
+   },
+   "appeal": "ethos",
+   "use": "narrower",
+   "marks": [
+    {
+     "words": "do not track popular vote",
+     "at0": 8.97,
+     "at1": 11.32
+    }
+   ]
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "Who got the most votes?",
+   "at": 13.92,
+   "until": 15.94,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Maria D'Avanzo",
+   "text": "I don't know who had the most votes, but I do know that Joe Biden was certified as President of the United States in 2020.",
+   "at": 15.94,
+   "until": 21.76,
+   "who": "<b>Maria D'Avanzo</b> Trump nominee, purchasing watchdog",
+   "id": "davanzo-c3",
+   "chips": [],
+   "short": "Only certified",
+   "claim": true,
+   "heat": 1.3,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "who won the 2020 popular vote, turned to certification",
+   "grew": null,
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "I do know that Joe Biden was certified"
+   },
+   "appeal": "logos",
+   "use": "narrower",
+   "marks": [
+    {
+     "words": "Joe Biden was certified",
+     "at0": 18.49,
+     "at1": 19.64
+    }
+   ]
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "Okay, so why don't you just say, \"I won't answer that question\"?",
+   "at": 21.76,
+   "until": 24.96,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Maria D'Avanzo",
+   "text": "It's not that I won't answer it.",
+   "at": 25.32,
+   "until": 26.4,
+   "who": "<b>Maria D'Avanzo</b> Trump nominee, purchasing watchdog",
+   "id": "davanzo-c4",
+   "chips": [],
+   "short": "Not won't",
+   "claim": true,
+   "heat": 1.3,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "the charge that she won't answer",
+   "grew": null,
+   "tag": null,
+   "appeal": "ethos",
+   "use": "credit",
+   "marks": [
+    {
+     "words": "won't answer it",
+     "at0": 25.51,
+     "at1": 26.4
+    }
+   ]
+  },
+  {
+   "speaker": "Maria D'Avanzo",
+   "text": "I honestly don't know the numbers.",
+   "at": 26.4,
+   "until": 27.71,
+   "who": "<b>Maria D'Avanzo</b> Trump nominee, purchasing watchdog",
+   "id": "davanzo-c5",
+   "chips": [],
+   "short": "Doesn't know",
+   "claim": true,
+   "heat": 1.2,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "the charge that she is dodging the question",
+   "grew": null,
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "I honestly don't know the numbers"
+   },
+   "appeal": "ethos",
+   "use": "narrower",
+   "marks": [
+    {
+     "words": "don't know",
+     "at0": 26.98,
+     "at1": 27.35
+    }
+   ]
+  }
+ ],
+ "card": {
+  "pages": [
+   {
+    "id": "lines",
+    "title": "Line by line",
+    "at": 0.0
+   }
+  ],
+  "columns": [
+   {
+    "speaker": "Maria D'Avanzo",
+    "name": "Maria D'Avanzo",
+    "role": "Trump nominee, purchasing watchdog",
+    "answers": {
+     "ducked": 0,
+     "asked": 4
+    }
+   }
+  ],
+  "verdict": {
+   "Maria D'Avanzo": {
+    "c": "d",
+    "stamp": "Played it down",
+    "line": "4 of 4 played it down."
+   }
+  },
+  "receipts": {
+   "Maria D'Avanzo": []
+  },
+  "header": {
+   "label": "Richard Blumenthal",
+   "text": "Who won the popular vote in 2020?"
+  },
+  "answers_page": "lines",
+  "parts": false,
+  "moves": false,
+  "lean": false,
+  "noUse": true,
+  "gap": 28
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmustimes.com",
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered"
+ },
+ "hold": {
+  "secs": 9.2
+ },
+ "reference_note": "Built from pipeline/reference/spec-reference-v1.json for a kind C segment (popular-vote-20261210).",
+ "clips": [
+  {
+   "speaker": "Richard Blumenthal",
+   "at": 0.0,
+   "label": "Richard Blumenthal",
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)",
+   "asked": "Who won the popular vote in 2020?",
+   "question": true,
+   "answerer": "Maria D'Avanzo"
+  },
+  {
+   "speaker": "Maria D'Avanzo",
+   "at": 5.84,
+   "label": "Richard Blumenthal",
+   "who": "<b>Maria D'Avanzo</b> Trump nominee, purchasing watchdog",
+   "asked": "Who won the popular vote in 2020?"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "at": 13.92,
+   "label": "Richard Blumenthal",
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)",
+   "asked": "Who won the popular vote in 2020?",
+   "question": true,
+   "answerer": "Maria D'Avanzo"
+  },
+  {
+   "speaker": "Maria D'Avanzo",
+   "at": 15.94,
+   "label": "Richard Blumenthal",
+   "who": "<b>Maria D'Avanzo</b> Trump nominee, purchasing watchdog",
+   "asked": "Who won the popular vote in 2020?"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "at": 21.76,
+   "label": "Richard Blumenthal",
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)",
+   "asked": "Who won the popular vote in 2020?",
+   "question": true,
+   "answerer": "Maria D'Avanzo"
+  },
+  {
+   "speaker": "Maria D'Avanzo",
+   "at": 25.32,
+   "label": "Richard Blumenthal",
+   "who": "<b>Maria D'Avanzo</b> Trump nominee, purchasing watchdog",
+   "asked": "Who won the popular vote in 2020?"
+  }
+ ],
+ "answer_row": {
+  "ducked": 0,
+  "answered": []
+ },
+ "deviations": {
+  "clips": "one clip per speaking turn: the senator's interjections sit under his own name line",
+  "lines[].who": "v63+ structure",
+  "lines[].id": "v63+ structure",
+  "lines[].short": "v63+ structure",
+  "answer_row": "D1 duck reading",
+  "template": "template-meter66.html (yosemite branch tip)",
+  "card.answers_page": "template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)",
+  "card.columns": "template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)",
+  "card.header": "template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)",
+  "card.pages": "template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)",
+  "card.parts": "template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)",
+  "card.receipts": "template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)",
+  "card.verdict": "template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)",
+  "card.lean": "kind C segment: no report card",
+  "card.moves": "kind C segment: no report card",
+  "hold.secs": "kind C segment: no report card hold; compile_spec.py sets the slate",
+  "lines[].chips": "D1 duck reading: every Ducked line carries its duck chip",
+  "lines[].marks": "step 5a underlines (add_marks.py, picks.json)",
+  "report.speakers": "template-meter63+ structure",
+  "lines[].text": "priebe-c2 caption drops the 'and' Whisper inserted (audit v1 item 2: 4 of 6 Whisper passes and the waveform have no syllable between 'vote' and 'was'); the meter read the sentence with 'and'"
+ },
+ "asked": "Who won the popular vote in 2020?",
+ "report": {
+  "style": "not scored",
+  "heat": 1.3,
+  "band": "Proportionate",
+  "dims": [
+   [
+    "framing",
+    "How he framed it",
+    1.3,
+    false
+   ],
+   [
+    "language",
+    "Loaded words",
+    1.3,
+    false
+   ],
+   [
+    "sourcing",
+    "One-sided",
+    1.3,
+    false
+   ],
+   [
+    "fallacies",
+    "Faulty reasoning",
+    1.3,
+    false
+   ],
+   [
+    "structure",
+    "Built for effect",
+    1.3,
+    false
+   ]
+  ],
+  "fallacies": [],
+  "moves": [
+   {
+    "label": "Selective answer",
+    "n": 3
+   }
+  ],
+  "appeals": {
+   "facts": 1,
+   "trust": 3,
+   "emotion": 0
+  },
+  "hottest": {
+   "score": 1.3,
+   "text": "Honestly, I do not track popular vote, and I couldn't tell you what the numbers are."
+  },
+  "use": {
+   "numbers": 1,
+   "narrower": 3,
+   "credit": 1,
+   "bigger": 0,
+   "plain": 0
+  },
+  "run": {
+   "dial": "video-dial.json",
+   "readings": "video-readings.json",
+   "verdict": "verdict.json"
+  },
+  "speakers": {
+   "Maria D'Avanzo": {
+    "style": "not scored",
+    "heat": 1.3,
+    "band": "Proportionate",
+    "dims": [
+     [
+      "framing",
+      "How he framed it",
+      1.3,
+      false
+     ],
+     [
+      "language",
+      "Loaded words",
+      1.3,
+      false
+     ],
+     [
+      "sourcing",
+      "One-sided",
+      1.3,
+      false
+     ],
+     [
+      "fallacies",
+      "Faulty reasoning",
+      1.3,
+      false
+     ],
+     [
+      "structure",
+      "Built for effect",
+      1.3,
+      false
+     ]
+    ],
+    "fallacies": [],
+    "moves": [
+     {
+      "label": "Selective answer",
+      "n": 3
+     }
+    ],
+    "appeals": {
+     "facts": 1,
+     "trust": 3,
+     "emotion": 0
+    },
+    "hottest": {
+     "score": 1.3,
+     "text": "Honestly, I do not track popular vote, and I couldn't tell you what the numbers are."
+    },
+    "use": {
+     "numbers": 1,
+     "narrower": 3,
+     "credit": 1,
+     "bigger": 0,
+     "plain": 0
+    },
+    "run": {
+     "dial": "video-dial.json",
+     "readings": "video-readings.json",
+     "verdict": "verdict.json"
+    }
+   }
+  }
+ },
+ "target": {
+  "smaller": "Trump's 2020 popular-vote loss she was asked about",
+  "source": "calls-3run.json shrinks_what, davanzo line index 1",
+  "scope": "line",
+  "from_at": 7.76
+ }
+}

@@ -36,3 +36,18 @@ Open check findings (not fixed, judged): item 9 "Chamberlain: needle not at cent
 **Left out, for a human listen:** after LoSapio's cut, Blumenthal: "You're ducking the question?" LoSapio: "No, I'm not." After Kirk's cut, a voice that is probably Kirk adds "Joe Biden was the President for--" (an echo of Chamberlain); it does not change his answer.
 
 **Not done:** no upload (Max's word needed; the 6 PM PT task would make an unlisted upload public). No RULINGS.md. Not merged anywhere; branch `claude/producer-popular-vote-20261210`.
+
+## v4: five faces (2026-12-10, after Max's review)
+
+Max on v3: Kirk's ending felt unanswered (the cut landed 0.2 s after his answer); the played-down/up gauges did not suit a duck intro; he likes five and asked about countdowns. He picked "Five faces, no numbers" on a card. Kirk is out because his "I liked what he said" refers to Priebe and would read as backing Chamberlain once reordered; two nominees from panel 2 of the same hearing are in:
+
+| # | Nominee | Source seconds | Call |
+|---|---|---|---|
+| 4 | Maria D'Avanzo (GSA inspector general) | 4155.10-4168.34 + 4187.20-4201.62 (one internal cut, 18.9 s of repeated questions and "I don't know what the numbers were" left out, disclosed in the description) | Played it down, 4 of 4 claims; D1: no duck ("I don't know" about a matter outside her office counts as an answer under D1) |
+| 5 | Robert Steinau (NASA inspector general) | 4211.20-4227.00 | Answered, 2 of 2 straight |
+
+- Scoring: three runs + D1 per new segment through the queue shim. The subagent that answered the 44 calls reports it settled one reading per line and applied it to all three runs (small variations only), so the three runs are not independent for seg5/seg6.
+- New: intro/intro-faces.html (five faces with question marks, 5.6 s), end/endscreen-faces.html (five stamped faces, "Three didn't say it. Two said Biden won."), scripts/shorts/template-meter66f.html (v66 + spec.faces scoreboard on each slate; no number box when num is empty), tools/post5.py (template, faces, numbers off on the compiled spec).
+- Full check (out-v4/full-check-v4.md): 3 FAIL, the same checker limits as v3 (item 9 multi-turn needle, item 20 body before the limiter: final -2.3 dBTP, item 25 LoSapio chip). With --package: item 30 wants the body file named (the package names the final, by design).
+- Audit v4 (audit-v4.md): pass; fixed after it: the senator caption trimmed to "...the most votes. Absolutely correct." (the words before it could not be confirmed), Steinau's left-out "Joe Biden was president, elected president." disclosed in the description, end line and title say "Biden won".
+- Upload: GT1HrEnoluk, unlisted, thumbnail set. publish_due.py --ids GT1HrEnoluk returned HTTP 403 insufficient scopes (token has youtube.upload + readonly), so the video is still unlisted.

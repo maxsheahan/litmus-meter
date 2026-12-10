@@ -1,0 +1,314 @@
+{
+ "template": "template-meter66.html",
+ "speaker": "Robert Steinau",
+ "occasion": "Senate Homeland Security Committee hearing \u00b7 Nov. 19, 2026",
+ "voice": {
+  "file": "clip.mp4",
+  "video": "clip.mp4",
+  "start": 0.0,
+  "end": 15.8,
+  "fade_out": 0.04,
+  "cut_note": "clip.mp4 = the same hearing, video seconds 4211.20-4227.00. In point inside silence (RMS under -50 dB, 4210.98-4211.46; the senator's 'And who won' onset 4211.4). Before it (left out): Ms. D'Avanzo's 'I don't know who won the most votes. I know that... I know.' and a voice whose pitch matches Mr. Steinau (about 122 Hz against his 134 Hz and the senator's 84 Hz) saying 'Joe Biden was president, elected president.' Out point inside silence after 'Thank you for answering it.' (RMS under -50 dB, 4226.52-4227.80; the senator's praise of his record follows). Speaker split inside the clip from pitch: Mr. Steinau's 'but I would say...' ends about 4221.7, the senator's 'Joe Biden won the most votes' (84-87 Hz) begins about 4221.8, overlapping slightly. 20 ms fade in, 40 ms fade out. No internal cut."
+ },
+ "source_line": "Video and audio: U.S. Senate Committee on Homeland Security and Governmental Affairs, hearing of November 19, 2026. Scored by the LITMUS meter on December 10.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "And who won the most votes in the 2020 presidential election?",
+   "at": 0.25,
+   "until": 5.2,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Robert Steinau",
+   "text": "Listen, no one would call me an election expert, but I would say Joe Biden.",
+   "at": 5.45,
+   "until": 8.2,
+   "who": "<b>Robert Steinau</b> Trump nominee, space agency watchdog",
+   "id": "steinau-c1",
+   "chips": [],
+   "short": "Would say Biden",
+   "claim": true,
+   "heat": 1.4,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "ethos",
+   "use": "plain",
+   "marks": [
+    {
+     "words": "I would say Joe Biden",
+     "at0": 7.25,
+     "at1": 8.2
+    }
+   ]
+  },
+  {
+   "speaker": "Robert Steinau",
+   "text": "Like I said, I don't know the numbers, but I would say...",
+   "at": 8.2,
+   "until": 10.54,
+   "who": "<b>Robert Steinau</b> Trump nominee, space agency watchdog",
+   "id": "steinau-c2",
+   "chips": [],
+   "short": "Would say",
+   "claim": true,
+   "heat": 1.2,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "...the most votes. Absolutely correct.",
+   "at": 10.72,
+   "until": 12.48,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "Not a difficult question. Thank you for answering it.",
+   "at": 12.48,
+   "until": 15.38,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  }
+ ],
+ "card": {
+  "pages": [
+   {
+    "id": "lines",
+    "title": "Line by line",
+    "at": 0.0
+   }
+  ],
+  "columns": [
+   {
+    "speaker": "Robert Steinau",
+    "name": "Robert Steinau",
+    "role": "Trump nominee, space agency watchdog",
+    "answers": {
+     "ducked": 0,
+     "asked": 2
+    }
+   }
+  ],
+  "verdict": {
+   "Robert Steinau": {
+    "c": "s",
+    "stamp": "Straight",
+    "line": "2 of 2 straight."
+   }
+  },
+  "receipts": {
+   "Robert Steinau": []
+  },
+  "header": {
+   "label": "Richard Blumenthal",
+   "text": "Who won the popular vote in 2020?"
+  },
+  "answers_page": "lines",
+  "parts": false,
+  "moves": false,
+  "lean": false,
+  "noUse": true,
+  "gap": 28
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmustimes.com",
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered"
+ },
+ "hold": {
+  "secs": 9.2
+ },
+ "reference_note": "Built from pipeline/reference/spec-reference-v1.json for a kind C segment (popular-vote-20261210).",
+ "clips": [
+  {
+   "speaker": "Richard Blumenthal",
+   "at": 0.0,
+   "label": "Richard Blumenthal",
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)",
+   "asked": "Who won the popular vote in 2020?",
+   "question": true,
+   "answerer": "Robert Steinau"
+  },
+  {
+   "speaker": "Robert Steinau",
+   "at": 5.45,
+   "label": "Richard Blumenthal",
+   "who": "<b>Robert Steinau</b> Trump nominee, space agency watchdog",
+   "asked": "Who won the popular vote in 2020?"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "at": 10.72,
+   "label": "Richard Blumenthal",
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)",
+   "asked": "Who won the popular vote in 2020?",
+   "question": true,
+   "answerer": "Robert Steinau"
+  }
+ ],
+ "answer_row": {
+  "ducked": 0,
+  "answered": []
+ },
+ "deviations": {
+  "clips": "one clip per speaking turn: the senator's interjections sit under his own name line",
+  "lines[].who": "v63+ structure",
+  "lines[].id": "v63+ structure",
+  "lines[].short": "v63+ structure",
+  "answer_row": "D1 duck reading",
+  "template": "template-meter66.html (yosemite branch tip)",
+  "card.answers_page": "template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)",
+  "card.columns": "template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)",
+  "card.header": "template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)",
+  "card.pages": "template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)",
+  "card.parts": "template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)",
+  "card.receipts": "template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)",
+  "card.verdict": "template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)",
+  "card.lean": "kind C segment: no report card",
+  "card.moves": "kind C segment: no report card",
+  "hold.secs": "kind C segment: no report card hold; compile_spec.py sets the slate",
+  "lines[].chips": "D1 duck reading: every Ducked line carries its duck chip",
+  "lines[].marks": "step 5a underlines (add_marks.py, picks.json)",
+  "report.speakers": "template-meter63+ structure",
+  "lines[].text": "priebe-c2 caption drops the 'and' Whisper inserted (audit v1 item 2: 4 of 6 Whisper passes and the waveform have no syllable between 'vote' and 'was'); the meter read the sentence with 'and'"
+ },
+ "asked": "Who won the popular vote in 2020?",
+ "report": {
+  "style": "not scored",
+  "heat": 1.3,
+  "band": "Proportionate",
+  "dims": [
+   [
+    "framing",
+    "How he framed it",
+    1.3,
+    false
+   ],
+   [
+    "language",
+    "Loaded words",
+    1.3,
+    false
+   ],
+   [
+    "sourcing",
+    "One-sided",
+    1.3,
+    false
+   ],
+   [
+    "fallacies",
+    "Faulty reasoning",
+    1.3,
+    false
+   ],
+   [
+    "structure",
+    "Built for effect",
+    1.3,
+    false
+   ]
+  ],
+  "fallacies": [],
+  "moves": [],
+  "appeals": {
+   "facts": 1,
+   "trust": 1,
+   "emotion": 0
+  },
+  "hottest": {
+   "score": 1.4,
+   "text": "Listen, no one would call me an election expert, but I would say Joe Biden."
+  },
+  "use": {
+   "numbers": 1,
+   "narrower": 0,
+   "credit": 0,
+   "bigger": 0,
+   "plain": 2
+  },
+  "run": {
+   "dial": "video-dial.json",
+   "readings": "video-readings.json",
+   "verdict": "verdict.json"
+  },
+  "speakers": {
+   "Robert Steinau": {
+    "style": "not scored",
+    "heat": 1.3,
+    "band": "Proportionate",
+    "dims": [
+     [
+      "framing",
+      "How he framed it",
+      1.3,
+      false
+     ],
+     [
+      "language",
+      "Loaded words",
+      1.3,
+      false
+     ],
+     [
+      "sourcing",
+      "One-sided",
+      1.3,
+      false
+     ],
+     [
+      "fallacies",
+      "Faulty reasoning",
+      1.3,
+      false
+     ],
+     [
+      "structure",
+      "Built for effect",
+      1.3,
+      false
+     ]
+    ],
+    "fallacies": [],
+    "moves": [],
+    "appeals": {
+     "facts": 1,
+     "trust": 1,
+     "emotion": 0
+    },
+    "hottest": {
+     "score": 1.4,
+     "text": "Listen, no one would call me an election expert, but I would say Joe Biden."
+    },
+    "use": {
+     "numbers": 1,
+     "narrower": 0,
+     "credit": 0,
+     "bigger": 0,
+     "plain": 2
+    },
+    "run": {
+     "dial": "video-dial.json",
+     "readings": "video-readings.json",
+     "verdict": "verdict.json"
+    }
+   }
+  }
+ },
+ "target": {
+  "smaller": "",
+  "source": "calls-3run.json: no line made smaller in any run",
+  "scope": "line",
+  "from_at": 5.45
+ }
+}

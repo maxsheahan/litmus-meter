@@ -1,0 +1,90 @@
+{
+ "scored_at": "2026-12-10T22:20:27.877Z",
+ "cost_usd": 0,
+ "lines": {
+  "davanzo-1": {
+   "status": "noclaim",
+   "score": 1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "a thank-you that says nothing about the question's size",
+   "reason": "a courtesy to the senator with no claim",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "Thank you for the question, Senator."
+  },
+  "davanzo-2": {
+   "status": "scored",
+   "score": 1.4,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "asked who won the popular vote, she speaks of not tracking it and not knowing the numbers instead of naming who won",
+   "reason": "plain first-person words, 'Honestly' adds a mild personal frame",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "I couldn't tell you what the numbers are"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "Honestly, I do not track popular vote, and I couldn't tell you what the numbers are."
+  },
+  "davanzo-3": {
+   "status": "scored",
+   "score": 1.3,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "asked who got the most votes, she offers the certification instead, a narrower fact than the popular vote",
+   "reason": "neutral verbs, 'was certified' stated plainly",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "I do know that Joe Biden was certified"
+    }
+   ],
+   "appeal": "logos",
+   "text": "I don't know who had the most votes, but I do know that Joe Biden was certified as President of the United States in 2020."
+  },
+  "davanzo-4": {
+   "status": "scored",
+   "score": 1.3,
+   "dial": "downplaying",
+   "move": "comfort_or_credit",
+   "dial_reason": "answers the senator's suggestion she won't answer with good faith, 'It's not that I won't', and still names no winner",
+   "reason": "a short plain denial with no loaded words",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "ethos",
+   "text": "It's not that I won't answer it."
+  },
+  "davanzo-5": {
+   "status": "scored",
+   "score": 1.2,
+   "dial": "downplaying",
+   "move": "both",
+   "dial_reason": "asked who got the most votes, she answers about not knowing the numbers instead of naming the winner",
+   "reason": "plain statement, 'honestly' is a mild personal frame",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "I honestly don't know the numbers"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "I honestly don't know the numbers."
+  }
+ }
+}

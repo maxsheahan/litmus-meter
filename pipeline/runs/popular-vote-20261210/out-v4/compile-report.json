@@ -1,0 +1,136 @@
+{
+ "format": "same-question",
+ "segments": [
+  {
+   "seg": 1,
+   "num": "1",
+   "speaker": "Michael LoSapio",
+   "call": "ducked",
+   "claims": 2,
+   "down": 2,
+   "up": 0,
+   "ducked": 2,
+   "key_line": "I'm not going to answer the question about an election six years ago.",
+   "chips_not_shown": 1,
+   "credit": "U.S. Senate Committee on Homeland Security and Governmental Affairs",
+   "window": [
+    0.0,
+    26.66
+   ],
+   "offset": 0.0
+  },
+  {
+   "seg": 2,
+   "num": "2",
+   "speaker": "Michael Chamberlain",
+   "call": "ducked",
+   "claims": 2,
+   "down": 2,
+   "up": 0,
+   "ducked": 2,
+   "key_line": "Joe Biden was the president for four years.",
+   "chips_not_shown": 1,
+   "credit": "U.S. Senate Committee on Homeland Security and Governmental Affairs",
+   "window": [
+    0.0,
+    29.6
+   ],
+   "offset": 29.6667
+  },
+  {
+   "seg": 3,
+   "num": "3",
+   "speaker": "Mark Priebe",
+   "call": "answered",
+   "claims": 2,
+   "down": 0,
+   "up": 0,
+   "ducked": 0,
+   "key_line": "Joe Biden won the popular vote, was certified to be the President.",
+   "chips_not_shown": 0,
+   "credit": "U.S. Senate Committee on Homeland Security and Governmental Affairs",
+   "window": [
+    0.0,
+    17.18
+   ],
+   "offset": 62.2667
+  },
+  {
+   "seg": 4,
+   "num": "4",
+   "speaker": "Maria D'Avanzo",
+   "call": "played down",
+   "claims": 4,
+   "down": 4,
+   "up": 0,
+   "ducked": 0,
+   "key_line": "Honestly, I do not track popular vote, and I couldn't tell you what the numbers are.",
+   "chips_not_shown": 0,
+   "credit": "U.S. Senate Committee on Homeland Security and Governmental Affairs",
+   "window": [
+    0.0,
+    27.72
+   ],
+   "offset": 82.4333
+  },
+  {
+   "seg": 5,
+   "num": "5",
+   "speaker": "Robert Steinau",
+   "call": "answered",
+   "claims": 2,
+   "down": 0,
+   "up": 0,
+   "ducked": 0,
+   "key_line": "Listen, no one would call me an election expert, but I would say Joe Biden.",
+   "chips_not_shown": 0,
+   "credit": "U.S. Senate Committee on Homeland Security and Governmental Affairs",
+   "window": [
+    0.0,
+    15.8
+   ],
+   "offset": 113.1667
+  }
+ ],
+ "tape_seconds": 131.967,
+ "total_seconds": 137.67,
+ "numbering": "up",
+ "plan": [
+  {
+   "seg": 1,
+   "a": 0.0,
+   "dur": 26.6667,
+   "offset": 0.0,
+   "gap": 3.0
+  },
+  {
+   "seg": 2,
+   "a": 0.0,
+   "dur": 29.6,
+   "offset": 29.6667,
+   "gap": 3.0
+  },
+  {
+   "seg": 3,
+   "a": 0.0,
+   "dur": 17.1667,
+   "offset": 62.2667,
+   "gap": 3.0
+  },
+  {
+   "seg": 4,
+   "a": 0.0,
+   "dur": 27.7333,
+   "offset": 82.4333,
+   "gap": 3.0
+  },
+  {
+   "seg": 5,
+   "a": 0.0,
+   "dur": 15.8,
+   "offset": 113.1667,
+   "gap": 3.0
+  }
+ ],
+ "note": "calls, counts and words come from each segment's own spec; nothing was scored here"
+}

@@ -1,0 +1,51 @@
+{
+ "scored_at": "2026-12-10T22:20:27.908Z",
+ "cost_usd": 0,
+ "lines": {
+  "davanzo-1": {
+   "shrinks": false,
+   "shrinks_what": "",
+   "inflates": false,
+   "inflates_what": "",
+   "cached": 0,
+   "text": "Thank you for the question, Senator."
+  },
+  "davanzo-4": {
+   "shrinks": true,
+   "shrinks_what": "the charge that she won't answer",
+   "inflates": false,
+   "inflates_what": "",
+   "cached": 0,
+   "text": "It's not that I won't answer it."
+  },
+  "davanzo-5": {
+   "shrinks": true,
+   "shrinks_what": "the charge that she is dodging the question",
+   "inflates": false,
+   "inflates_what": "",
+   "cached": 0,
+   "text": "I honestly don't know the numbers."
+  },
+  "davanzo-3": {
+   "shrinks": true,
+   "shrinks_what": "who won the 2020 popular vote, turned to certification",
+   "inflates": false,
+   "inflates_what": "",
+   "cached": 0,
+   "text": "I don't know who had the most votes, but I do know that Joe Biden was certified as President of the United States in 2020."
+  },
+  "davanzo-2": {
+   "shrinks": true,
+   "shrinks_what": "Trump's 2020 popular-vote loss she was asked about",
+   "inflates": false,
+   "inflates_what": "",
+   "cached": 0,
+   "text": "Honestly, I do not track popular vote, and I couldn't tell you what the numbers are."
+  }
+ },
+ "combined_from": [
+  "readings-1.json",
+  "readings-2.json",
+  "readings-3.json"
+ ]
+}

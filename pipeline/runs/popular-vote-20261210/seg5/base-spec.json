@@ -1,0 +1,194 @@
+{
+ "template": "template-meter66.html",
+ "speaker": "Maria D'Avanzo",
+ "occasion": "Senate Homeland Security Committee hearing \u00b7 Nov. 19, 2026",
+ "voice": {
+  "file": "clip.mp4",
+  "video": "clip.mp4",
+  "start": 0.0,
+  "end": 27.72,
+  "fade_out": 0.04,
+  "cut_note": "clip.mp4 = the same hearing (panel 2, Blumenthal to the two inspector general nominees), two pieces joined by one cut. Piece 1 video seconds 4155.10-4168.34: in point inside silence (RMS -66 to -69 dB, video 4154.40-4155.34; 'Who' onset 4155.40); out point in the 4168.26-4168.38 dip after 'the numbers are.' (the senator's 'I'm asking about the popular vote for president...' onset 4168.40, left out). Left out between the pieces (4168.34-4187.20, 18.9 s): the senator repeats the question four ways ('...in the contest between Joe Biden and Donald Trump', 'I'm just asking you who won', 'Who won the election?', 'Who won the popular vote?') and Ms. D'Avanzo says 'Yes, sir, I understand. I don't know what the numbers were. I can tell you that. I don't know what the numbers were.' Piece 2 video seconds 4187.20-4201.62: in point inside silence (RMS -61 to -66 dB, 4186.94-4187.60); out point in the dip after 'I honestly don't know the numbers.' (RMS -51 dB at 4201.64; her 'If you're telling me that...' follows, left out). 20 ms fade in, 40 ms fade out on each piece."
+ },
+ "source_line": "Video and audio: U.S. Senate Committee on Homeland Security and Governmental Affairs, hearing of November 19, 2026. Scored by the LITMUS meter on December 10.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "Who won the popular vote in 2020?",
+   "at": 0.03,
+   "until": 5.84,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Maria D'Avanzo",
+   "text": "Thank you for the question, Senator.",
+   "at": 5.84,
+   "until": 7.76,
+   "who": "<b>Maria D'Avanzo</b> Trump nominee, purchasing watchdog",
+   "id": "davanzo-c1",
+   "chips": [],
+   "short": "Thanks"
+  },
+  {
+   "speaker": "Maria D'Avanzo",
+   "text": "Honestly, I do not track popular vote, and I couldn't tell you what the numbers are.",
+   "at": 7.76,
+   "until": 12.86,
+   "who": "<b>Maria D'Avanzo</b> Trump nominee, purchasing watchdog",
+   "id": "davanzo-c2",
+   "chips": [],
+   "short": "Doesn't track it"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "Who got the most votes?",
+   "at": 13.92,
+   "until": 15.94,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Maria D'Avanzo",
+   "text": "I don't know who had the most votes, but I do know that Joe Biden was certified as President of the United States in 2020.",
+   "at": 15.94,
+   "until": 21.76,
+   "who": "<b>Maria D'Avanzo</b> Trump nominee, purchasing watchdog",
+   "id": "davanzo-c3",
+   "chips": [],
+   "short": "Only certified"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "Okay, so why don't you just say, \"I won't answer that question\"?",
+   "at": 21.76,
+   "until": 24.96,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Maria D'Avanzo",
+   "text": "It's not that I won't answer it.",
+   "at": 25.32,
+   "until": 26.4,
+   "who": "<b>Maria D'Avanzo</b> Trump nominee, purchasing watchdog",
+   "id": "davanzo-c4",
+   "chips": [],
+   "short": "Not won't"
+  },
+  {
+   "speaker": "Maria D'Avanzo",
+   "text": "I honestly don't know the numbers.",
+   "at": 26.4,
+   "until": 27.71,
+   "who": "<b>Maria D'Avanzo</b> Trump nominee, purchasing watchdog",
+   "id": "davanzo-c5",
+   "chips": [],
+   "short": "Doesn't know"
+  }
+ ],
+ "card": {
+  "pages": [
+   {
+    "id": "lines",
+    "title": "Line by line",
+    "at": 0.0
+   }
+  ],
+  "columns": [
+   {
+    "speaker": "Maria D'Avanzo",
+    "name": "Maria D'Avanzo",
+    "role": "Trump nominee, purchasing watchdog",
+    "answers": {
+     "ducked": 0,
+     "asked": 4
+    }
+   }
+  ],
+  "verdict": {},
+  "receipts": {
+   "Maria D'Avanzo": []
+  },
+  "header": {
+   "label": "Richard Blumenthal",
+   "text": "Who won the popular vote in 2020?"
+  },
+  "answers_page": "lines",
+  "parts": false,
+  "moves": false,
+  "lean": false,
+  "noUse": true,
+  "gap": 28
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmustimes.com",
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered"
+ },
+ "hold": {
+  "secs": 24.0
+ },
+ "reference_note": "Built from pipeline/reference/spec-reference-v1.json for a kind C segment (popular-vote-20261210).",
+ "clips": [
+  {
+   "speaker": "Richard Blumenthal",
+   "at": 0.0,
+   "label": "Richard Blumenthal",
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)",
+   "asked": "Who won the popular vote in 2020?",
+   "question": true,
+   "answerer": "Maria D'Avanzo"
+  },
+  {
+   "speaker": "Maria D'Avanzo",
+   "at": 5.84,
+   "label": "Richard Blumenthal",
+   "who": "<b>Maria D'Avanzo</b> Trump nominee, purchasing watchdog",
+   "asked": "Who won the popular vote in 2020?"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "at": 13.92,
+   "label": "Richard Blumenthal",
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)",
+   "asked": "Who won the popular vote in 2020?",
+   "question": true,
+   "answerer": "Maria D'Avanzo"
+  },
+  {
+   "speaker": "Maria D'Avanzo",
+   "at": 15.94,
+   "label": "Richard Blumenthal",
+   "who": "<b>Maria D'Avanzo</b> Trump nominee, purchasing watchdog",
+   "asked": "Who won the popular vote in 2020?"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "at": 21.76,
+   "label": "Richard Blumenthal",
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)",
+   "asked": "Who won the popular vote in 2020?",
+   "question": true,
+   "answerer": "Maria D'Avanzo"
+  },
+  {
+   "speaker": "Maria D'Avanzo",
+   "at": 25.32,
+   "label": "Richard Blumenthal",
+   "who": "<b>Maria D'Avanzo</b> Trump nominee, purchasing watchdog",
+   "asked": "Who won the popular vote in 2020?"
+  }
+ ],
+ "answer_row": {
+  "ducked": 0,
+  "answered": []
+ },
+ "deviations": {
+  "clips": "one clip per speaking turn: the senator's interjections sit under his own name line",
+  "card": "segment of a kind C compilation: no report card is shown; compile_spec.py draws the verdict card",
+  "lines[].who": "v63+ structure",
+  "lines[].id": "v63+ structure",
+  "lines[].short": "v63+ structure",
+  "answer_row": "D1 duck reading",
+  "template": "template-meter66.html (yosemite branch tip)"
+ }
+}

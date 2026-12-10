@@ -1,0 +1,979 @@
+{
+ "kind": "C",
+ "format": "same-question",
+ "template": "template-meter66f.html",
+ "speaker": "Michael LoSapio",
+ "occasion": "",
+ "voice": {
+  "file": "tape.mp4",
+  "video": "tape.mp4",
+  "start": 0.0,
+  "end": 131.9667,
+  "fade_out": 0.04,
+  "cut_note": "tape.mp4 built by compile_spec.py: seg 1 = U.S. Senate Committee on Homeland Security and Governmental Affairs 0.00-26.67 at tape 0.00; seg 2 = U.S. Senate Committee on Homeland Security and Governmental Affairs 0.00-29.60 at tape 29.67; seg 3 = U.S. Senate Committee on Homeland Security and Governmental Affairs 0.00-17.17 at tape 62.27; seg 4 = U.S. Senate Committee on Homeland Security and Governmental Affairs 0.00-27.73 at tape 82.43; seg 5 = U.S. Senate Committee on Homeland Security and Governmental Affairs 0.00-15.80 at tape 113.17"
+ },
+ "source_line": "Video: U.S. Senate Committee on Homeland Security and Governmental Affairs. Scored by the LITMUS meter on December 10.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "Mr. LoSapio, who won the popular vote in 2020 in the presidential election?",
+   "at": 1.1,
+   "until": 7.14,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Michael LoSapio",
+   "text": "I'm not going to answer the question about an election six years ago.",
+   "at": 7.27,
+   "until": 11.16,
+   "who": "<b>Michael LoSapio</b> Trump nominee, cyber defense agency",
+   "id": "s1-losapio-c1",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "Won't answer",
+   "claim": true,
+   "heat": 1.7,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "the 2020 popular vote question, refused as six years old",
+   "grew": null,
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "I'm not going to answer the question"
+   },
+   "appeal": "logos",
+   "use": "narrower",
+   "marks": [
+    {
+     "words": "not going to answer the question",
+     "at0": 7.6,
+     "at1": 9.19,
+     "timing_note": "moved to the onset short-check measured on the v1 render (RMS + whisper), full-check item 5/6"
+    }
+   ],
+   "key": true,
+   "badge": false
+  },
+  {
+   "speaker": "Michael LoSapio",
+   "text": "What I'm here to answer is that-",
+   "at": 11.16,
+   "until": 12.32,
+   "who": "<b>Michael LoSapio</b> Trump nominee, cyber defense agency",
+   "id": "s1-losapio-c2",
+   "chips": [],
+   "short": "Here to answer",
+   "claim": false,
+   "heat": 1.4,
+   "status": "noclaim",
+   "call": null,
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": null,
+   "use": null
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "You're in charge of election security, correct?",
+   "at": 12.41,
+   "until": 15.06,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Michael LoSapio",
+   "text": "I'm here to answer-",
+   "at": 15.17,
+   "until": 16.13,
+   "who": "<b>Michael LoSapio</b> Trump nominee, cyber defense agency",
+   "id": "s1-losapio-c3",
+   "chips": [],
+   "short": "Here to answer",
+   "claim": false,
+   "heat": 1.3,
+   "status": "noclaim",
+   "call": null,
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": null,
+   "use": null
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "You're supposed to look at the facts, and you're supposed to tell us the facts, so I'm asking you a factual question.",
+   "at": 16.17,
+   "until": 22.42,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Michael LoSapio",
+   "text": "My only involvement in the 2020 election was voting for the President of the United States.",
+   "at": 22.5,
+   "until": 26.64,
+   "who": "<b>Michael LoSapio</b> Trump nominee, cyber defense agency",
+   "id": "s1-losapio-c4",
+   "chips": [],
+   "short": "Only voted",
+   "claim": true,
+   "heat": 1.5,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "the popular vote question, answered with his own vote",
+   "grew": null,
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "My only involvement in the 2020 election"
+   },
+   "appeal": "ethos",
+   "use": "narrower",
+   "marks": [
+    {
+     "words": "My only involvement",
+     "at0": 22.5,
+     "at1": 23.18
+    }
+   ],
+   "badge": false
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "Mr. Chamberlain, who won the popular vote in the 2020 election?",
+   "at": 29.967,
+   "until": 33.627,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "Again, you're supposed to be an independent official with objective and independent judgment as the head of the Office of Government Ethics.",
+   "at": 33.627,
+   "until": 43.147,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "Will you answer that question?",
+   "at": 43.147,
+   "until": 46.587,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Michael Chamberlain",
+   "text": "Joe Biden was the president for four years.",
+   "at": 46.587,
+   "until": 49.787,
+   "who": "<b>Michael Chamberlain</b> Trump nominee, ethics office",
+   "id": "s2-chamberlain-c1",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "President four years",
+   "claim": true,
+   "heat": 1.2,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "the popular vote question, answered with a different fact",
+   "grew": null,
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "Joe Biden was the president for four years"
+   },
+   "appeal": "logos",
+   "use": "narrower",
+   "marks": [
+    {
+     "words": "the president",
+     "at0": 47.237,
+     "at1": 48.507,
+     "timing_note": "moved to the onset short-check measured on the v1 render (RMS + whisper), full-check item 5/6"
+    }
+   ],
+   "key": true,
+   "badge": false
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "He was the president for four years.",
+   "at": 49.787,
+   "until": 52.287,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "Did he win the popular vote in 2020?",
+   "at": 52.287,
+   "until": 57.227,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Michael Chamberlain",
+   "text": "Joe Biden was the president for four years.",
+   "at": 57.237,
+   "until": 58.747,
+   "who": "<b>Michael Chamberlain</b> Trump nominee, ethics office",
+   "id": "s2-chamberlain-c2",
+   "chips": [],
+   "short": "President four years",
+   "claim": true,
+   "heat": 1.3,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "the repeated popular vote question, sidestepped again",
+   "grew": null,
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "Joe Biden was the president for four years"
+   },
+   "appeal": "logos",
+   "use": "narrower",
+   "marks": [
+    {
+     "words": "the president",
+     "at0": 57.757,
+     "at1": 58.127
+    }
+   ],
+   "badge": false
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "Mr. Priebe, who won the popular vote in 2020?",
+   "at": 62.487,
+   "until": 65.807,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Mark Priebe",
+   "text": "Thank you, Senator, for that question.",
+   "at": 65.807,
+   "until": 68.767,
+   "who": "<b>Mark Priebe</b> Trump nominee, Education watchdog",
+   "id": "s3-priebe-c1",
+   "chips": [],
+   "short": "Thanks",
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": null,
+   "use": null
+  },
+  {
+   "speaker": "Mark Priebe",
+   "text": "Joe Biden won the popular vote, was certified to be the President.",
+   "at": 68.767,
+   "until": 73.607,
+   "who": "<b>Mark Priebe</b> Trump nominee, Education watchdog",
+   "id": "s3-priebe-c2",
+   "chips": [
+    {
+     "kind": "answered",
+     "label": "Answered the question",
+     "source": "D1 duck reading: no duck in the segment"
+    }
+   ],
+   "short": "Biden won",
+   "claim": true,
+   "heat": 1,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain",
+   "full_text": "Joe Biden won the popular vote and was certified to be the President.",
+   "key": true,
+   "badge": false
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "Could you repeat that and speak up?",
+   "at": 73.607,
+   "until": 75.847,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Mark Priebe",
+   "text": "Joe Biden won the popular vote in 2020.",
+   "at": 75.847,
+   "until": 78.767,
+   "who": "<b>Mark Priebe</b> Trump nominee, Education watchdog",
+   "id": "s3-priebe-c3",
+   "chips": [],
+   "short": "Biden won",
+   "claim": true,
+   "heat": 1,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain",
+   "marks": [
+    {
+     "words": "Joe Biden won",
+     "at0": 75.987,
+     "at1": 77.267,
+     "timing_note": "moved to the onset short-check measured on the v1 render (RMS + whisper), full-check item 5/6"
+    }
+   ],
+   "badge": false
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "Who won the popular vote in 2020?",
+   "at": 82.463,
+   "until": 88.273,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Maria D'Avanzo",
+   "text": "Thank you for the question, Senator.",
+   "at": 88.273,
+   "until": 90.193,
+   "who": "<b>Maria D'Avanzo</b> Trump nominee, purchasing watchdog",
+   "id": "s4-davanzo-c1",
+   "chips": [],
+   "short": "Thanks",
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": null,
+   "use": null
+  },
+  {
+   "speaker": "Maria D'Avanzo",
+   "text": "Honestly, I do not track popular vote, and I couldn't tell you what the numbers are.",
+   "at": 90.193,
+   "until": 95.293,
+   "who": "<b>Maria D'Avanzo</b> Trump nominee, purchasing watchdog",
+   "id": "s4-davanzo-c2",
+   "chips": [],
+   "short": "Doesn't track it",
+   "claim": true,
+   "heat": 1.3,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "Trump's 2020 popular-vote loss she was asked about",
+   "grew": null,
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "I couldn't tell you what the numbers are"
+   },
+   "appeal": "ethos",
+   "use": "narrower",
+   "marks": [
+    {
+     "words": "do not track popular vote",
+     "at0": 91.403,
+     "at1": 93.753
+    }
+   ],
+   "key": true
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "Who got the most votes?",
+   "at": 96.353,
+   "until": 98.373,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Maria D'Avanzo",
+   "text": "I don't know who had the most votes, but I do know that Joe Biden was certified as President of the United States in 2020.",
+   "at": 98.373,
+   "until": 104.193,
+   "who": "<b>Maria D'Avanzo</b> Trump nominee, purchasing watchdog",
+   "id": "s4-davanzo-c3",
+   "chips": [],
+   "short": "Only certified",
+   "claim": true,
+   "heat": 1.3,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "who won the 2020 popular vote, turned to certification",
+   "grew": null,
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "I do know that Joe Biden was certified"
+   },
+   "appeal": "logos",
+   "use": "narrower",
+   "marks": [
+    {
+     "words": "Joe Biden was certified",
+     "at0": 100.923,
+     "at1": 102.073
+    }
+   ],
+   "badge": false
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "Okay, so why don't you just say, \"I won't answer that question\"?",
+   "at": 104.193,
+   "until": 107.393,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Maria D'Avanzo",
+   "text": "It's not that I won't answer it.",
+   "at": 107.753,
+   "until": 108.833,
+   "who": "<b>Maria D'Avanzo</b> Trump nominee, purchasing watchdog",
+   "id": "s4-davanzo-c4",
+   "chips": [],
+   "short": "Not won't",
+   "claim": true,
+   "heat": 1.3,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "the charge that she won't answer",
+   "grew": null,
+   "tag": null,
+   "appeal": "ethos",
+   "use": "credit",
+   "marks": [
+    {
+     "words": "won't answer it",
+     "at0": 107.943,
+     "at1": 108.833
+    }
+   ],
+   "badge": false
+  },
+  {
+   "speaker": "Maria D'Avanzo",
+   "text": "I honestly don't know the numbers.",
+   "at": 108.833,
+   "until": 110.143,
+   "who": "<b>Maria D'Avanzo</b> Trump nominee, purchasing watchdog",
+   "id": "s4-davanzo-c5",
+   "chips": [],
+   "short": "Doesn't know",
+   "claim": true,
+   "heat": 1.2,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "the charge that she is dodging the question",
+   "grew": null,
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "I honestly don't know the numbers"
+   },
+   "appeal": "ethos",
+   "use": "narrower",
+   "marks": [
+    {
+     "words": "don't know",
+     "at0": 109.413,
+     "at1": 109.783
+    }
+   ],
+   "badge": false
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "And who won the most votes in the 2020 presidential election?",
+   "at": 113.417,
+   "until": 118.367,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Robert Steinau",
+   "text": "Listen, no one would call me an election expert, but I would say Joe Biden.",
+   "at": 118.617,
+   "until": 121.367,
+   "who": "<b>Robert Steinau</b> Trump nominee, space agency watchdog",
+   "id": "s5-steinau-c1",
+   "chips": [
+    {
+     "kind": "answered",
+     "label": "Answered the question",
+     "source": "D1 duck reading: no duck in the segment"
+    }
+   ],
+   "short": "Would say Biden",
+   "claim": true,
+   "heat": 1.4,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "ethos",
+   "use": "plain",
+   "marks": [
+    {
+     "words": "I would say Joe Biden",
+     "at0": 120.417,
+     "at1": 121.367
+    }
+   ],
+   "key": true,
+   "badge": false
+  },
+  {
+   "speaker": "Robert Steinau",
+   "text": "Like I said, I don't know the numbers, but I would say...",
+   "at": 121.367,
+   "until": 123.707,
+   "who": "<b>Robert Steinau</b> Trump nominee, space agency watchdog",
+   "id": "s5-steinau-c2",
+   "chips": [],
+   "short": "Would say",
+   "claim": true,
+   "heat": 1.2,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain",
+   "badge": false
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "...the most votes. Absolutely correct.",
+   "at": 123.887,
+   "until": 125.647,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "Not a difficult question. Thank you for answering it.",
+   "at": 125.647,
+   "until": 128.547,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  }
+ ],
+ "clips": [
+  {
+   "speaker": "Richard Blumenthal",
+   "at": 0.0,
+   "label": "Richard Blumenthal",
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)",
+   "asked": "Who won the popular vote in 2020?",
+   "question": true,
+   "answerer": "Michael LoSapio",
+   "seg": 1,
+   "num": null,
+   "src": "1:clip.mp4"
+  },
+  {
+   "speaker": "Michael LoSapio",
+   "at": 7.27,
+   "label": "Richard Blumenthal",
+   "who": "<b>Michael LoSapio</b> Trump nominee, cyber defense agency",
+   "asked": "Who won the popular vote in 2020?",
+   "seg": 1,
+   "num": null,
+   "src": "1:clip.mp4"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "at": 12.41,
+   "label": "Richard Blumenthal",
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)",
+   "asked": "Who won the popular vote in 2020?",
+   "question": true,
+   "answerer": "Michael LoSapio",
+   "seg": 1,
+   "num": null,
+   "src": "1:clip.mp4"
+  },
+  {
+   "speaker": "Michael LoSapio",
+   "at": 15.17,
+   "label": "Richard Blumenthal",
+   "who": "<b>Michael LoSapio</b> Trump nominee, cyber defense agency",
+   "asked": "Who won the popular vote in 2020?",
+   "seg": 1,
+   "num": null,
+   "src": "1:clip.mp4"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "at": 16.17,
+   "label": "Richard Blumenthal",
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)",
+   "asked": "Who won the popular vote in 2020?",
+   "question": true,
+   "answerer": "Michael LoSapio",
+   "seg": 1,
+   "num": null,
+   "src": "1:clip.mp4"
+  },
+  {
+   "speaker": "Michael LoSapio",
+   "at": 22.5,
+   "label": "Richard Blumenthal",
+   "who": "<b>Michael LoSapio</b> Trump nominee, cyber defense agency",
+   "asked": "Who won the popular vote in 2020?",
+   "seg": 1,
+   "num": null,
+   "src": "1:clip.mp4"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "at": 29.667,
+   "label": "Richard Blumenthal",
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)",
+   "asked": "Who won the popular vote in 2020?",
+   "question": true,
+   "answerer": "Michael Chamberlain",
+   "seg": 2,
+   "num": null,
+   "src": "2:clip.mp4"
+  },
+  {
+   "speaker": "Michael Chamberlain",
+   "at": 46.587,
+   "label": "Richard Blumenthal",
+   "who": "<b>Michael Chamberlain</b> Trump nominee, ethics office",
+   "asked": "Who won the popular vote in 2020?",
+   "seg": 2,
+   "num": null,
+   "src": "2:clip.mp4"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "at": 49.787,
+   "label": "Richard Blumenthal",
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)",
+   "asked": "Who won the popular vote in 2020?",
+   "question": true,
+   "answerer": "Michael Chamberlain",
+   "seg": 2,
+   "num": null,
+   "src": "2:clip.mp4"
+  },
+  {
+   "speaker": "Michael Chamberlain",
+   "at": 57.237,
+   "label": "Richard Blumenthal",
+   "who": "<b>Michael Chamberlain</b> Trump nominee, ethics office",
+   "asked": "Who won the popular vote in 2020?",
+   "seg": 2,
+   "num": null,
+   "src": "2:clip.mp4"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "at": 62.267,
+   "label": "Richard Blumenthal",
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)",
+   "asked": "Who won the popular vote in 2020?",
+   "question": true,
+   "answerer": "Mark Priebe",
+   "seg": 3,
+   "num": null,
+   "src": "3:clip.mp4"
+  },
+  {
+   "speaker": "Mark Priebe",
+   "at": 65.807,
+   "label": "Richard Blumenthal",
+   "who": "<b>Mark Priebe</b> Trump nominee, Education watchdog",
+   "asked": "Who won the popular vote in 2020?",
+   "seg": 3,
+   "num": null,
+   "src": "3:clip.mp4"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "at": 73.607,
+   "label": "Richard Blumenthal",
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)",
+   "asked": "Who won the popular vote in 2020?",
+   "question": true,
+   "answerer": "Mark Priebe",
+   "seg": 3,
+   "num": null,
+   "src": "3:clip.mp4"
+  },
+  {
+   "speaker": "Mark Priebe",
+   "at": 75.847,
+   "label": "Richard Blumenthal",
+   "who": "<b>Mark Priebe</b> Trump nominee, Education watchdog",
+   "asked": "Who won the popular vote in 2020?",
+   "seg": 3,
+   "num": null,
+   "src": "3:clip.mp4"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "at": 82.433,
+   "label": "Richard Blumenthal",
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)",
+   "asked": "Who won the popular vote in 2020?",
+   "question": true,
+   "answerer": "Maria D'Avanzo",
+   "seg": 4,
+   "num": null,
+   "src": "4:clip.mp4"
+  },
+  {
+   "speaker": "Maria D'Avanzo",
+   "at": 88.273,
+   "label": "Richard Blumenthal",
+   "who": "<b>Maria D'Avanzo</b> Trump nominee, purchasing watchdog",
+   "asked": "Who won the popular vote in 2020?",
+   "seg": 4,
+   "num": null,
+   "src": "4:clip.mp4"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "at": 96.353,
+   "label": "Richard Blumenthal",
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)",
+   "asked": "Who won the popular vote in 2020?",
+   "question": true,
+   "answerer": "Maria D'Avanzo",
+   "seg": 4,
+   "num": null,
+   "src": "4:clip.mp4"
+  },
+  {
+   "speaker": "Maria D'Avanzo",
+   "at": 98.373,
+   "label": "Richard Blumenthal",
+   "who": "<b>Maria D'Avanzo</b> Trump nominee, purchasing watchdog",
+   "asked": "Who won the popular vote in 2020?",
+   "seg": 4,
+   "num": null,
+   "src": "4:clip.mp4"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "at": 104.193,
+   "label": "Richard Blumenthal",
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)",
+   "asked": "Who won the popular vote in 2020?",
+   "question": true,
+   "answerer": "Maria D'Avanzo",
+   "seg": 4,
+   "num": null,
+   "src": "4:clip.mp4"
+  },
+  {
+   "speaker": "Maria D'Avanzo",
+   "at": 107.753,
+   "label": "Richard Blumenthal",
+   "who": "<b>Maria D'Avanzo</b> Trump nominee, purchasing watchdog",
+   "asked": "Who won the popular vote in 2020?",
+   "seg": 4,
+   "num": null,
+   "src": "4:clip.mp4"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "at": 113.167,
+   "label": "Richard Blumenthal",
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)",
+   "asked": "Who won the popular vote in 2020?",
+   "question": true,
+   "answerer": "Robert Steinau",
+   "seg": 5,
+   "num": null,
+   "src": "5:clip.mp4"
+  },
+  {
+   "speaker": "Robert Steinau",
+   "at": 118.617,
+   "label": "Richard Blumenthal",
+   "who": "<b>Robert Steinau</b> Trump nominee, space agency watchdog",
+   "asked": "Who won the popular vote in 2020?",
+   "seg": 5,
+   "num": null,
+   "src": "5:clip.mp4"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "at": 123.887,
+   "label": "Richard Blumenthal",
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)",
+   "asked": "Who won the popular vote in 2020?",
+   "question": true,
+   "answerer": "Robert Steinau",
+   "seg": 5,
+   "num": null,
+   "src": "5:clip.mp4"
+  }
+ ],
+ "slates": [
+  {
+   "at": 26.667,
+   "secs": 3.0,
+   "num": "",
+   "name": "Michael LoSapio",
+   "role": "Trump nominee, cyber defense agency",
+   "rows": [
+    {
+     "stamp": "Ducked",
+     "c": ""
+    }
+   ],
+   "line": "Won't answer. Says he voted in 2020."
+  },
+  {
+   "at": 59.267,
+   "secs": 3.0,
+   "num": "",
+   "name": "Michael Chamberlain",
+   "role": "Trump nominee, ethics office",
+   "rows": [
+    {
+     "stamp": "Ducked",
+     "c": ""
+    }
+   ],
+   "line": "Twice: Biden was president for four years."
+  },
+  {
+   "at": 79.433,
+   "secs": 3.0,
+   "num": "",
+   "name": "Mark Priebe",
+   "role": "Trump nominee, Education watchdog",
+   "rows": [
+    {
+     "stamp": "Answered",
+     "c": "o"
+    }
+   ],
+   "line": "Joe Biden won the popular vote."
+  },
+  {
+   "at": 110.167,
+   "secs": 3.0,
+   "num": "",
+   "name": "Maria D'Avanzo",
+   "role": "Trump nominee, purchasing watchdog",
+   "rows": [
+    {
+     "stamp": "Played it down",
+     "c": "d",
+     "k": "4 of 4 claims"
+    }
+   ],
+   "line": "Doesn't track it. Points to certification."
+  },
+  {
+   "at": 128.967,
+   "secs": 3.0,
+   "num": "",
+   "name": "Robert Steinau",
+   "role": "Trump nominee, space agency watchdog",
+   "rows": [
+    {
+     "stamp": "Answered",
+     "c": "o"
+    }
+   ],
+   "line": "\"I would say Joe Biden.\""
+  }
+ ],
+ "count_segs": [
+  4
+ ],
+ "answer_row": {
+  "ducked": 4,
+  "answered": [
+   3,
+   5
+  ]
+ },
+ "hold": {
+  "secs": 0
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmustimes.com",
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered"
+ },
+ "narration_mode": "none",
+ "compiled_from": [
+  {
+   "spec": "seg1/spec-v1.json",
+   "credit": "U.S. Senate Committee on Homeland Security and Governmental Affairs"
+  },
+  {
+   "spec": "seg2/spec-v1.json",
+   "credit": "U.S. Senate Committee on Homeland Security and Governmental Affairs"
+  },
+  {
+   "spec": "seg3/spec-v1.json",
+   "credit": "U.S. Senate Committee on Homeland Security and Governmental Affairs"
+  },
+  {
+   "spec": "seg5/spec-v1.json",
+   "credit": "U.S. Senate Committee on Homeland Security and Governmental Affairs"
+  },
+  {
+   "spec": "seg6/spec-v1.json",
+   "credit": "U.S. Senate Committee on Homeland Security and Governmental Affairs"
+  }
+ ],
+ "question": "Who won the popular vote in 2020?",
+ "env": {
+  "fps": 15,
+  "v": "000000000000000086589769857999731000067896310218898865963885999310037666444763677654856642778146100000697308997323898399984189579849778989871179999258835398588987202289986100019999977999798995557783251211876540589616896103899898389883639638886463098630000000056744734108885250877300000000001006899799853777851787217617950210750750000005899998998876424997389999357987539988387794777764403764005777510000000000000000000000000000000000000000000000000000721498898755430000048999957956878983477528745778971464008897856997548736997269996899871861873000000497555149743987410000000006888875200000000000089857885896355300000068622848884778635554867786040058898717825720200000000000000000000000000344420000039989999935298763072787765300000000000000000000106989484886884740999999730000000000000698888865873777897262566256640000000000000000000000000015310000000324300004999889966298885281898854100000000000000000000000000000000000000000000000000000008896238437999793100079998865963777844257616640000000500000010554300007977600058757877969868689859889887753214776442000000007776106956766457668740000000005536342000003969996995987489421959820000454207875887997871000105989830678827868720165475254100000000000000000000000000000000000000000000000000000000000599998638628868987100000000000877630018685147676100000000000000000000000000007420069866898973978999996000200300999929998038840089859999500002698931000048737776998502798861076079765988875998767740000004656836678742000774000000000007670787977988973001369689984894499699997858979888885177608877079687878884088401044248878871887622666411006513566540003556554024303300000000630796398799899985598388599818788686899770000000000000000000000000000000000000000000000000089854299889888753200078897319986425787776637884388728757736660020066000304776749999869889896798379728572888598989976227789658877888889999999996683478987888752149847867635652034757740027886285754750000007575514762441552554024220000000000000000000000000000000000000000000000000000"
+ },
+ "faces": [
+  {
+   "img": "data:image/jpeg;base64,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",
+   "short": "LoSapio"
+  },
+  {
+   "img": "data:image/jpeg;base64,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",
+   "short": "Chamberlain"
+  },
+  {
+   "img": "data:image/jpeg;base64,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",
+   "short": "Priebe"
+  },
+  {
+   "img": "data:image/jpeg;base64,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",
+   "short": "D'Avanzo"
+  },
+  {
+   "img": "data:image/jpeg;base64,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",
+   "short": "Steinau"
+  }
+ ],
+ "deviations": {
+  "faces": "66f: five-face scoreboard on every slate (Max 2026-12-10, card: five faces, no numbers)",
+  "clips[].num": "no numbers (Max 2026-12-10): the header badge is off",
+  "template": "template-meter66f.html = v66 + the five-face slate scoreboard"
+ }
+}
