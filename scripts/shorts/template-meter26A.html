@@ -1,0 +1,413 @@
+<!doctype html><meta charset=utf-8><style>
+/* Shorts format v26A = v26 base + direction A style block at the end. v26 base (2026-12-06, Blanche vs McCaul next cut, Max via lead; STILLS for two directions A/B, which add their own <style> at the end):
+   no frozen lead-in (LEAD 0); footage 828x466 inside the safe box; a call lands at the claim's LAST word (so an interviewer interjection clears first);
+   "Ducked the question" lands with the call; spec.lines[].calltag lands with the call (calltag_short if the tag will not fit one line);
+   the call + chips + tag linger, dimmed, over the first 1.2 s of the next question, then fade; no why slide (the why sentence
+   moves to the card's line rows). */
+/* Shorts format v25 (2026-12-06, Blanche vs McCaul v3.1, Max via lead): (1) dashboard labels at the 37 px floor, "Played it down / up" over the
+   gauge and "Heat, line by line" over the speech graph (gauge column widened to 344 px, gauge 168 px, graph 128 px tall to fit);
+   (2) spec.lines[].why on a claim head: once the call lands, the chips row slides up into the caption box (the quote fades) and the
+   why line sits under it until the clip changes; (3) card: "answered a narrower question" reads "made it smaller" (mirrors "made it bigger"). */
+/* Shorts format v24 (2026-12-06, D1 two-level duck reading, Max via lead): the Answer readout column is dropped; a duck shows only as the
+   line's "Ducked the question" chip; card answers row = "Ducked: N of M"; page-1 line rows name "ducked" only where ducked. Rest = v23. */
+/* Shorts format v23 (2026-12-06, Blanche vs McCaul v3 restructure, stills only). v22 plus (lead relaying Max's grade of v2):
+   (a) question clips: spec.clips[].question = the interviewer asking on tape (caption under the interviewer's name, italic);
+       no chip, score, count, graph or readout runs while a question plays: the dashboard holds its state from the clip's start, dimmed.
+   (b) chips clear at every clip change (no carry-over of the previous claim's chips onto the next clip).
+   (c) the Answers readout shows the CURRENT clip's answer level (from the answer chip's time), not a tally.
+   (d) dashboard text floor 37 px (11 CSS px on Max's 320 px-wide phone): bigger readouts, "Straight" foot cut, one name label in the
+       graph (the speaker on screen, at the playhead), the other speaker's line at 45%; question spans shaded in the graph.
+   (g) spec.card.answers_page === "lines": the Answers row sits on page 1 (vo-v5 line 1 says it), not page 2.
+   (f) spec.lines[].answer_at: when the Answer readout lands, if not start + DUCK_DELAY.
+   (e) spec.card.parts === false drops "Heat, part by part" (whole-answer verdict values that cannot be recomputed for a subset).
+   Earlier: */
+/* Shorts format v22 (2026-12-06, Blanche vs McCaul v2, stills only). v21 plus the full meter, WORKFLOW-shorts.md "Every Short carries
+   the full meter" rules 1-10 (Max 2026-12-06):
+   (1) chips row under the caption: the call badge (lands at the claim's score), the nature chip (the meter's move, or a chip whose
+       spec.lines[].chips[].kind says where it came from), the answer level ("Ducked the question" / "Half-answered", from start + 2 s);
+       a counted fallacy replaces the row for 1.5 s from when its words are said (orange pill, name + his words).
+   (2) the lower half is a dashboard: gauge + running count on the left; on the right the speech graph (the demo's drawGraph look:
+       band colors behind, one dot per claim at the time its score lands and at its heat, joined per speaker, a break and the name at
+       each speaker's start, a playhead, the newest segment drawing in) and three live readouts (this line's heat, what he leaned on,
+       his answers so far). The v20/v21 bar strip is gone.
+   (3) spec.lines[].mark: those exact words are underlined in the claim's call color, growing as they are spoken (timed by character
+       position inside the caption chunk; no word timings are read).
+   (4) the card: three pages (spec.card.pages), two columns: line by line / how he spoke / what he used (report.speakers[name]).
+   (5) a caption from an earlier clip is hidden once the next clip's footage is up (AUDIT-v1 minor 5).
+   (6) a clip with no_asked shows the LITMUS mark alone in the ASKED slot (Max 2026-12-06).
+   Earlier history: template-meter21.html header. */
+@font-face{font-family:N;font-weight:400;src:url(FONTS/newsreader/files/newsreader-latin-400-normal.woff2)}
+@font-face{font-family:N;font-weight:500;src:url(FONTS/newsreader/files/newsreader-latin-500-normal.woff2)}
+@font-face{font-family:I;font-weight:400;src:url(FONTS/instrument-sans/files/instrument-sans-latin-400-normal.woff2)}
+@font-face{font-family:I;font-weight:600;src:url(FONTS/instrument-sans/files/instrument-sans-latin-600-normal.woff2)}
+:root{--ink:#1E1F22;--paper:#F1F0ED;--card:#FAF9F7;--line:#D9D7D2;--mute:#63646A;--mid:#45464B;--down:#2F7F86;--up:#C05A16;--str:#8A887F}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;background:var(--paper);color:var(--ink);font-family:I;position:relative;overflow:hidden}
+.ramp{display:flex;gap:4px}.ramp i{width:10px;height:28px;border-radius:2px}
+.word{font-weight:600;font-size:32px;letter-spacing:.2em}
+.asked{position:absolute;top:230px;left:60px;right:192px;border-left:8px solid var(--ink);padding-left:20px}
+.asked.none{border-left-color:transparent}
+.asked .k{font-size:24px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;align-items:center;min-height:30px}
+.asked .mk{display:flex;align-items:center;gap:12px;color:var(--ink)}.asked .mk .ramp i{width:8px;height:22px}.asked .mk .word{font-size:26px;letter-spacing:.2em}
+.asked .t{font-family:N;font-weight:500;font-size:34px;line-height:1.12;margin-top:2px}
+.vbox{position:absolute;top:340px;left:60px;width:960px;height:540px;background:var(--ink)}
+.who{position:absolute;top:888px;left:60px;right:192px;font-size:24px;color:var(--mid);white-space:nowrap}.who b{color:var(--ink);font-weight:600}
+.cap{position:absolute;top:922px;left:60px;right:192px;height:188px;display:flex;flex-direction:column;justify-content:center}
+.cap .sp{font-size:24px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.cap q{display:block;quotes:none;font-family:N;font-weight:500;line-height:1.2;border-left:10px solid transparent;padding-left:22px;margin-left:-32px}
+.cap q.host{font-weight:400;font-style:italic;color:var(--mid)}
+.cap q.down{border-left-color:var(--down)}.cap q.up{border-left-color:var(--up)}.cap q.straight{border-left-color:var(--str)}
+.cap q u{text-decoration:none;background-repeat:no-repeat;background-position:0 92%;padding-bottom:2px}
+/* chips row */
+.chips{position:absolute;top:1114px;left:60px;right:192px;height:62px;display:flex;align-items:center;gap:10px;flex-wrap:nowrap;overflow:visible}
+.chip{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;border-radius:12px;padding:8px 14px;font-size:26px;font-weight:600;line-height:1.1}
+.chip.call.d{background:var(--down);color:#fff}.chip.call.u{background:var(--up);color:#fff}.chip.call.s{background:#E4E2DC;color:var(--ink)}
+.chip.move,.chip.caller{background:var(--ink);color:var(--paper)}
+.chip.duck,.chip.half{background:var(--card);color:var(--ink);border:3px solid var(--ink);padding:5px 12px}
+.chip.half{border-style:dashed}
+.fpill{position:absolute;top:1114px;left:60px;right:192px;height:62px;display:flex;align-items:center;opacity:0}
+.fpill div{background:var(--up);color:#fff;border-radius:12px;padding:8px 16px;white-space:nowrap;overflow:hidden;max-width:100%}
+.fpill b{font-size:27px;font-weight:600}.fpill span{font-family:N;font-style:italic;font-size:26px;margin-left:10px}
+/* dashboard */
+.dash{position:absolute;top:1176px;left:60px;width:828px;height:324px;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:10px 14px 10px 12px;display:grid;grid-template-columns:344px 1fr;gap:12px}
+.gcol{display:flex;flex-direction:column;align-items:center}
+.gcol svg{width:168px;display:block}
+.dl{font-size:37px;line-height:1;color:var(--mute);white-space:nowrap;align-self:flex-start}.dl .d{color:var(--down);font-weight:600}.dl .o{color:var(--up);font-weight:600}
+.why{position:absolute;top:1004px;left:60px;right:192px;height:172px;font-family:N;font-weight:500;line-height:1.18;opacity:0;display:flex;align-items:flex-start}
+.feet3{width:236px;display:flex;justify-content:space-between;font-size:37px;font-weight:600;line-height:1.1;margin-top:0}.feet3 .s{display:none}.feet3 .d{color:var(--down)}.feet3 .s{color:var(--mute);font-weight:400}.feet3 .o{color:var(--up)}
+.count{align-self:stretch;margin-top:6px;padding-top:6px;border-top:2px solid #E4E2DC;font-family:N;font-weight:500;font-size:54px;line-height:1;white-space:nowrap}
+.count small{display:block;font-family:I;font-weight:600;font-size:37px;line-height:1.1;margin-top:4px;color:var(--mid)}.count small.d{color:var(--down)}.count small.u{color:var(--up)}
+.rcol{border-left:2px solid #E4E2DC;padding-left:14px;display:flex;flex-direction:column;min-width:0}
+.rcol svg.sg{width:100%;height:136px;display:block}
+.reads{display:grid;grid-template-columns:150px 1fr;gap:8px;margin-top:6px;flex:1}
+.rd{border-top:2px solid #E4E2DC;padding-top:6px;min-width:0}
+.rd+.rd{border-left:2px solid #E4E2DC;padding-left:8px}
+#ra{font-size:38px}
+.rd .k{font-size:37px;line-height:1.1;color:var(--mute);white-space:nowrap}
+.rd .v{font-family:N;font-weight:500;font-size:42px;line-height:1.05;white-space:nowrap}
+.rd .v.sm{font-family:N;font-weight:500;font-size:40px;line-height:1.05}
+.dash.q{opacity:.3}
+.rd .v .hb{display:block;width:100%;height:10px;border-radius:5px;margin-top:6px}
+.sq{display:flex;gap:5px;margin-top:6px}.sq i{width:20px;height:20px;border-radius:4px;border:2px solid #C9C7C1}
+/* card */
+#hold{position:absolute;top:340px;left:0;right:0;bottom:0;background:var(--paper);padding:0 192px 0 60px;opacity:0}
+.page{position:absolute;top:12px;left:60px;width:828px;opacity:0}
+.ptitle{display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.pdots{display:flex;gap:8px}.pdots i{width:14px;height:14px;border-radius:50%;background:#D3D6D2}.pdots i.on{background:var(--ink)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+.col{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px 18px 16px}
+.nm{font-size:26px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}.rl{font-size:24px;color:var(--mute);margin-top:2px}
+.big{font-family:N;font-weight:500;font-size:84px;line-height:1;margin-top:14px}
+.bw{font-size:30px;font-weight:600;margin-top:4px}.bw.d{color:var(--down)}.bw.u{color:var(--up)}.bw small{display:block;font-size:24px;font-weight:400;color:var(--mid);margin-top:2px}
+.lrow{margin-top:14px;padding-top:12px;border-top:2px solid #E4E2DC}
+.lrow .a{display:flex;align-items:baseline;gap:10px}.lrow .g{font-size:26px;width:24px;flex:none}.lrow .g.d{color:var(--down)}.lrow .g.u{color:var(--up)}.lrow .g.s{color:var(--str)}
+.lrow .nm2{font-family:N;font-weight:500;font-size:30px;line-height:1.1}
+.lrow .b{display:flex;align-items:center;gap:10px;margin-top:6px}.lrow .tr{flex:1;height:14px;background:#E4E2DC;border-radius:7px;overflow:hidden}.lrow .tr i{display:block;height:100%;border-radius:7px}
+.lrow .b b{font-size:24px;width:44px;text-align:right}
+.lrow .c{font-size:24px;color:var(--mid);margin-top:4px;line-height:1.25}.lrow .c em{white-space:nowrap;font-style:normal;font-weight:600;color:var(--ink);background:#F3E3C8;border-radius:6px;padding:0 6px}
+.ducked1{font-family:N;font-weight:500;font-size:46px;line-height:1.1}
+.ans{margin-top:16px;padding-top:12px;border-top:2px solid #E4E2DC}
+.lq{font-size:24px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.ans3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}.ans3 div{font-family:N;font-weight:500;font-size:46px;line-height:1}.ans3 small{display:block;font-family:I;font-weight:400;font-size:24px;color:var(--mid);margin-top:4px}
+.sty{font-family:N;font-weight:500;font-size:36px;line-height:1.1;margin-top:12px}
+.blk{margin-top:16px;padding-top:12px;border-top:2px solid #E4E2DC}
+.hv{font-family:N;font-weight:500;font-size:62px;line-height:1;margin-top:4px}.hv small{font-family:I;font-weight:600;font-size:26px;margin-left:10px}
+.hramp{position:relative;display:flex;gap:3px;height:28px;margin-top:8px}.hramp i{flex:1;border-radius:3px}
+.hmark{position:absolute;top:-7px;width:6px;height:42px;background:var(--ink);border-radius:3px;margin-left:-3px}
+.hfeet{display:flex;justify-content:space-between;font-size:24px;color:var(--mute);margin-top:4px}
+.parts{display:grid;grid-template-columns:auto 1fr 44px;gap:8px 8px;align-items:center;font-size:24px;margin-top:8px}
+.parts span{white-space:nowrap}.parts .tr{height:14px;background:#E4E2DC;border-radius:7px;overflow:hidden}.parts .tr i{display:block;height:100%;border-radius:7px}.parts b{text-align:right}
+.lean{display:flex;height:30px;border-radius:8px;overflow:hidden;background:#E4E2DC;margin-top:8px}.lean i{display:block;height:100%}
+.leankey{display:flex;flex-direction:column;gap:2px;font-size:26px;margin-top:8px;color:var(--mid)}.leankey b{display:inline-block;width:28px;color:var(--ink)}
+.mv{background:var(--ink);color:var(--paper);border-radius:12px;padding:9px 14px;margin-top:8px}.mv .n{font-size:26px;font-weight:600}.mv .n em{font-style:normal;opacity:.75;margin-left:6px}.mv .d{font-size:24px;opacity:.85;margin-top:2px}
+.fc{background:var(--up);color:#fff;border-radius:12px;padding:9px 14px;margin-top:8px}.fc .n{font-size:26px;font-weight:600}.fc .d{font-size:24px;opacity:.92}.fc .w{font-family:N;font-style:italic;font-size:26px;margin-top:4px;line-height:1.2}
+.none{font-size:26px;color:var(--mid);margin-top:8px}
+.hq{font-family:N;font-style:italic;font-size:28px;line-height:1.2;margin-top:6px}.hq b{font-family:I;font-style:normal;font-weight:600;font-size:26px}
+.useh{font-family:N;font-weight:500;font-size:30px;line-height:1.15;margin-top:6px}
+.usestrip{display:flex;gap:6px;margin-top:8px}.usestrip i{flex:0 0 40px;height:26px;border-radius:5px}
+.usekey{display:flex;flex-direction:column;gap:2px;font-size:24px;margin-top:8px;color:var(--mid)}.usekey i{display:inline-block;width:16px;height:16px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+.end{position:absolute;inset:0;padding-right:132px;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;text-align:center;opacity:0}
+.end .big{font-family:N;font-weight:500;font-size:84px}.end .url{font-size:46px;font-weight:600;letter-spacing:.04em}
+.end .small{font-size:26px;color:var(--mute);max-width:740px;line-height:1.4}
+body.opening{background:transparent}body.opening>*{display:none!important}body.opening>#open{display:flex!important}
+#open{display:none;position:absolute;inset:0;flex-direction:column;justify-content:space-between;padding:250px 192px 420px 60px}
+#open .ob{align-self:flex-start;background:var(--paper);border-left:12px solid var(--ink);border-radius:6px;padding:18px 26px;font-family:N;font-weight:500;font-size:66px;line-height:1.08;color:var(--ink)}
+#open .ob .mk{display:flex;align-items:center;gap:12px;font-family:I;font-size:26px;font-weight:600;letter-spacing:.2em;margin-bottom:10px}
+#open .ob .mk .ramp i{width:8px;height:22px}
+#open .ob em{font-style:normal;color:var(--down)}#open .ob em.u{color:var(--up)}
+/* v26 base geometry: asked 230-338, footage 344-810 (828x466), who 818, caption 852-1012, chips 1016-1070, tag 1074-1124, dashboard 1132-1500 */
+.vbox{top:344px;width:828px;height:466px}
+.who{top:818px}
+.cap{top:852px;height:160px}
+.chips,.fpill{top:1016px;height:54px}
+.tag{position:absolute;top:1074px;left:60px;width:828px;height:50px;display:flex;align-items:center;white-space:nowrap;overflow:hidden;opacity:0;font-family:N;font-weight:500}
+.dash{top:1132px;height:368px}
+.tag span{display:inline-block;flex:none;white-space:nowrap}
+.lrow .wy{font-family:N;font-style:italic;font-size:24px;line-height:1.2;margin-top:4px;color:var(--ink)}
+</style>
+<div class=asked id=askbox><div class=k><span id=askk>Asked</span><span class=mk><span class=ramp id=ramp></span><span class=word>LITMUS</span></span></div><div class=t id=asked></div></div>
+<div class=vbox></div>
+<div class=who id=who></div>
+<div class=cap><div class=sp id=sp></div><q id=q></q></div>
+<div class=chips id=chips></div>
+<div class=tag id=tag></div>
+<div class=fpill id=fpill><div><b id=fn></b><span id=fw></span></div></div>
+<div class=dash id=dash>
+  <div class=gcol>
+    <div class=dl>Played it <span class=d>down</span> / <span class=o>up</span></div>
+    <svg viewBox="0 0 200 112"><path d="M 22 104 A 78 78 0 0 1 60.1 36.9" stroke="#2F7F86" stroke-width="22" fill="none"/><path d="M 62.7 35.5 A 78 78 0 0 1 137.3 35.5" stroke="#D3D6D2" stroke-width="22" fill="none"/><path d="M 139.9 36.9 A 78 78 0 0 1 178 104" stroke="#C05A16" stroke-width="22" fill="none"/>
+      <g id=needle><line x1="100" y1="104" x2="100" y2="19" stroke="#1E1F22" stroke-width="4.4" stroke-linecap="round"/></g><circle cx="100" cy="104" r="7.6" fill="#1E1F22"/></svg>
+    <div class=feet3><span class=d>Down</span><span class=s>Straight</span><span class=o>Up</span></div>
+    <div class=count id=count></div>
+  </div>
+  <div class=rcol>
+    <div class=dl>Heat, line by line</div>
+    <svg class=sg id=sg viewBox="0 0 466 128"></svg>
+    <div class=reads>
+      <div class=rd><div class=k>Heat</div><div class=v id=rh>&nbsp;</div></div>
+      <div class=rd><div class=k>Leaned on</div><div class="v sm" id=rl>&nbsp;</div><div class=sq id=rlq></div></div>
+    </div>
+  </div>
+</div>
+<div id=hold></div>
+<div id=guides style="display:none;position:absolute;inset:0;pointer-events:none;z-index:9"><div style="position:absolute;left:0;right:0;top:0;height:230px;background:#ff000033"></div><div style="position:absolute;right:0;top:230px;width:192px;bottom:420px;background:#ff000033"></div><div style="position:absolute;left:0;right:0;bottom:0;height:420px;background:#ff000033"></div></div>
+<div id=open><div class=ob><div class=mk><span class=ramp id=ramp3></span><span>LITMUS</span></div>Same party.<br>Same story.</div><div class=ob>Who played it <em>down</em>?<br>Who played it <em class=u>up</em>?</div></div>
+<div class=end id=end><div class=ramp id=ramp2 style="transform:scale(2.4);margin-bottom:30px"></div><div class=big id=endlead>Read the full story</div><div class=url id=endurl>litmustimes.com</div><div class=small id=endsrc></div></div>
+<style>
+@font-face{font-family:A;src:url(FONTS/archivo/files/archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:M;font-weight:500;src:url(FONTS/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(FONTS/jetbrains-mono/files/jetbrains-mono-latin-800-normal.woff2)}
+@font-face{font-family:N;font-style:italic;font-weight:400;src:url(FONTS/newsreader/files/newsreader-latin-400-italic.woff2)}
+@font-face{font-family:N;font-style:italic;font-weight:500;src:url(FONTS/newsreader/files/newsreader-latin-500-italic.woff2)}
+/* ===== Direction A "Tabloid": the site's ruled redesign (2026-11-16 picks: F tabloid front + D "the number is the headline").
+   Heavy condensed Archivo, 8px black rules, monospace numbers (JetBrains Mono), italic pull quotes, square chips. Red is lean-only: unused. */
+.asked{border-left:0;padding-left:0;border-top:8px solid var(--ink);padding-top:6px}
+.asked .k{font-family:A;font-weight:800;font-stretch:80%;font-size:24px;letter-spacing:.16em;color:var(--ink);min-height:28px}
+.asked .mk .word{font-family:A;font-weight:900;font-stretch:90%;letter-spacing:.18em}
+.asked .t{font-family:A;font-weight:800;font-stretch:76%;font-size:34px;line-height:1.0;letter-spacing:-.005em}
+.who{font-family:A;font-weight:700;font-stretch:85%;font-size:24px;text-transform:uppercase;letter-spacing:.06em;color:var(--mid)}.who b{font-weight:900}
+.cap .sp{font-family:A;font-weight:900;font-stretch:80%;font-size:26px;letter-spacing:.14em;color:var(--ink)}
+.cap q{font-style:italic;font-weight:500;line-height:1.12}
+.cap q.host{font-family:A;font-style:normal;font-weight:600;font-stretch:82%;color:var(--mid);line-height:1.08}
+.chip{border-radius:0;font-family:A;font-weight:800;font-stretch:82%;font-size:30px;text-transform:uppercase;letter-spacing:.03em;padding:6px 12px}
+.chip.duck{border:4px solid var(--ink);padding:3px 10px;background:transparent}
+.fpill div{border-radius:0}.fpill b{font-family:A;font-weight:900;font-stretch:82%;text-transform:uppercase;font-size:30px}
+.tag{font-family:A;font-weight:900;font-stretch:74%;text-transform:uppercase;letter-spacing:.005em;color:var(--ink)}
+.tag span{border-left:10px solid var(--ink);padding-left:14px;line-height:1}
+.dash{background:transparent;border:0;border-top:8px solid var(--ink);border-radius:0;padding:12px 0 0 0;grid-template-columns:344px 1fr;gap:18px}
+.dl{font-family:A;font-weight:800;font-stretch:76%;text-transform:uppercase;font-size:37px;letter-spacing:.01em;color:var(--ink)}
+.dl .d,.dl .o{font-weight:900}
+.gcol svg{width:196px;margin-top:4px}
+.feet3{font-family:A;font-weight:800;font-stretch:80%;text-transform:uppercase;width:250px}
+.count{border-top:3px solid var(--ink);font-family:M;font-weight:800;font-size:76px;letter-spacing:-.03em;padding-top:8px}
+.count small{font-family:A;font-weight:900;font-stretch:76%;text-transform:uppercase;font-size:42px;letter-spacing:0}
+.rcol{border-left:3px solid var(--ink);padding-left:18px}
+.rcol svg.sg{height:170px}
+#sg text{font-family:A;font-weight:900;font-stretch:80%}
+.rd{border-top:3px solid var(--ink)}.rd+.rd{border-left:3px solid var(--ink)}
+.rd .k{font-family:A;font-weight:800;font-stretch:78%;text-transform:uppercase;color:var(--ink)}
+.rd .v{font-family:M;font-weight:800;font-size:58px;letter-spacing:-.03em}
+.rd .v.sm{font-family:A;font-weight:900;font-stretch:78%;font-size:46px;text-transform:uppercase;letter-spacing:0}
+.rd .v .hb{border-radius:0;height:12px}.sq i{border-radius:0}
+.reads{grid-template-columns:170px 1fr}
+.ptitle{font-family:A;font-weight:900;font-stretch:80%;font-size:28px;color:var(--ink);border-top:8px solid var(--ink);padding-top:8px}
+.col{background:transparent;border:0;border-top:8px solid var(--ink);border-radius:0;padding:12px 0 0}
+.nm{font-family:A;font-weight:900;font-stretch:80%;font-size:32px;letter-spacing:.04em}.rl{font-family:A;font-weight:600;font-stretch:85%}
+.big{font-family:M;font-weight:800;font-size:96px;letter-spacing:-.04em}
+.bw{font-family:A;font-weight:900;font-stretch:76%;text-transform:uppercase;font-size:38px}
+.lrow{border-top:3px solid var(--ink)}.lrow .nm2{font-family:A;font-weight:800;font-stretch:80%;font-size:32px;text-transform:uppercase}
+.lrow .b b{font-family:M;font-weight:800;font-size:26px}.lrow .tr,.lrow .tr i{border-radius:0}
+.lrow .c{font-family:A;font-weight:700;font-stretch:85%;text-transform:uppercase;letter-spacing:.03em}
+.ans{border-top:3px solid var(--ink)}.ducked1{font-family:A;font-weight:900;font-stretch:76%;text-transform:uppercase;font-size:44px}.ducked1 b{font-family:M;font-weight:800}
+.sty{font-family:N;font-style:italic}.hv{font-family:M;font-weight:800}.blk{border-top:3px solid var(--ink)}
+.mv,.fc{border-radius:0}.mv .n,.fc .n{font-family:A;font-weight:900;font-stretch:82%;text-transform:uppercase}
+#open .ob{border-left:0;border-top:10px solid var(--ink);border-radius:0;font-family:A;font-weight:900;font-stretch:76%;text-transform:uppercase;font-size:86px;line-height:.94;padding:16px 24px 20px}
+#open .ob .mk{font-family:A;font-weight:900;letter-spacing:.2em}
+.end .big{font-family:A;font-weight:900;font-stretch:76%;text-transform:uppercase;font-size:100px;line-height:.95}.end .url{font-family:M;font-weight:800}
+.count small{margin-top:14px}.rd .v{margin-top:10px}.lrow .b b{width:58px}
+.tag{height:54px;line-height:1}
+.bw{margin-top:22px}.hv{margin-top:14px}.count small{margin-top:20px}
+.chip{font-size:26px;font-stretch:76%;padding:6px 10px}.chip.duck{padding:3px 8px}
+.count{font-size:68px}.count small{margin-top:16px}.gcol svg{width:190px}
+</style>
+<script>
+const RAMP=["#C0C9CE","#B7AE8E","#C1893C","#C05A16","#AD3118"];
+const CALLC={downplaying:"#2F7F86",overplaying:"#C05A16",straight:"#8A887F"};
+const AP={logos:["#2F7F86","Reasoning"],ethos:["#7A7152","Trust"],pathos:["#C05A16","Emotion"]};
+const APSQ={logos:"#2F7F86",ethos:"#B7AE8E",pathos:"#C05A16"};
+const ease=x=>1-Math.pow(1-Math.max(0,Math.min(1,x)),3);
+const clamp=x=>Math.max(0,Math.min(1,x));
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const $=id=>document.getElementById(id);
+const LEAD=0.0,DUCK_DELAY=2.0,FAL_SECS=1.5;
+let S,T,SPK,CL,HEADS;
+function setup(spec){S=spec;
+  for(const id of["ramp","ramp2","ramp3"])$(id).innerHTML=RAMP.map(c=>`<i style="background:${c}"></i>`).join("");
+  $("endsrc").textContent=S.source_line||"";
+  const V=S.voice;
+  S.lines.forEach((l,i)=>{l.start=LEAD+(l.at-V.start);l.scoreAt=LEAD+(l.until-V.start);l.i=i});
+  // a chunk is on screen until the next caption starts (or its own until)
+  S.lines.forEach((l,i)=>{const n=S.lines[i+1];l.off=n?n.start:l.scoreAt});
+  S.clips.forEach(c=>{c.start=LEAD+(c.at-V.start)});SPK=S.clips[0].speaker;
+  const close=LEAD+(V.end-V.start)+0.2,hold=S.hold?.secs??24;
+  T={close,endcard:close+hold,total:close+hold+3.2,ticks:[],voice:{lead:LEAD,start:V.start,end:V.end,video:{x:60,y:344,w:828,h:466}},videoUntil:close};
+  // claims: the head line of each scored passage; chunks point at their head
+  HEADS=S.lines.filter(l=>l.call&&!l.cont);
+  S.lines.forEach((l,i)=>{if(l.cont){for(let k=i-1;k>=0;k--){const h=S.lines[k];if(h.id===l.id&&h.call&&!h.cont){l.head=h;break}}}else if(l.call)l.head=l;});
+  HEADS.forEach(h=>{h.chunks=S.lines.filter(l=>l.head===h);h.lastOff=Math.max(...h.chunks.map(c=>c.off));h.scoreAt=Math.max(...h.chunks.map(c=>c.scoreAt));});   /* v26: the call lands at his last word on the claim */
+  // mark timing: when the marked words begin and end, by character position inside the chunk's on-screen span
+  S.lines.forEach(l=>{if(!l.mark)return;const a=l.text.toLowerCase().indexOf(l.mark.words.toLowerCase());l.mark.a=a;
+    const dur=Math.max(0.5,Math.min(l.off,l.scoreAt+0.3)-l.start-0.2);l.mark.t0=l.start+0.1+dur*a/l.text.length;l.mark.t1=l.start+0.1+dur*(a+l.mark.words.length)/l.text.length;
+    if(l.fallacy)l.fallacy.t0=l.mark.t0;});
+  S.lines.forEach(l=>{if(l.fallacy&&l.fallacy.t0==null){const a=l.text.toLowerCase().indexOf(l.fallacy.words.toLowerCase());const dur=Math.max(0.5,l.off-l.start-0.2);l.fallacy.t0=l.start+0.1+dur*a/l.text.length}});
+  // chip appear times
+  HEADS.forEach(h=>{h.chips.forEach(c=>{if(c.kind==="duck"||c.kind==="half"){c.t0=h.scoreAt;return}   /* v26: with the call */
+    const ch=h.chunks.find(x=>x.tag&&x.tag.label===c.label);c.t0=ch&&ch.mark?ch.mark.t0:h.start+0.1;});});
+  if(S.opening){if(S.opening.top!=null){const ob=$("open").children[0];ob.innerHTML=ob.querySelector(".mk").outerHTML+S.opening.top;}
+    if(S.opening.bottom!=null)$("open").children[1].innerHTML=S.opening.bottom;}
+  {const r=$("sg").getBoundingClientRect();GW=Math.round(r.width);GH=Math.round(r.height);$("sg").setAttribute("viewBox",`0 0 ${GW} ${GH}`);}
+  buildCard();if(S.guides)$("guides").style.display="block";if(S.endcard)fitEnd(S.endcard);
+  T.claims=HEADS.length;return T;}
+const END_W=828;
+function fitEnd(E){const lead=$("endlead"),url=$("endurl");if(E.lead!=null)lead.textContent=E.lead;if(E.url!=null)url.textContent=E.url;
+  for(const fs of[84,76,68,60,52]){lead.style.fontSize=fs+"px";lead.style.whiteSpace="nowrap";if(lead.scrollWidth<=END_W)break}lead.style.whiteSpace="";}
+function fitTag(tg,h){const sp=tg.firstElementChild,sizes=TAG_SIZES;
+  for(const txt of[h.calltag,h.calltag_short||h.calltag]){sp.textContent=txt;for(const fs of sizes){tg.style.fontSize=fs+"px";if(sp.scrollWidth<=tg.clientWidth+1)return;}}}
+let TAG_SIZES=[44,42,40,38];
+function openingLayer(){document.body.classList.add("opening");}
+function clipAt(t){let c=S.clips[0];for(const k of S.clips)if(t>=k.start)c=k;return c;}
+function countHtml(dn,up,n){if(!n)return`&nbsp;<small>Listening</small>`;
+  if(!dn&&!up)return`0 of ${n}<small>played up or down</small>`;
+  const lead=up>dn?["up",up,dn,"down","u"]:["down",dn,up,"up","d"];
+  return`${lead[1]} of ${n}<small class=${lead[4]}>played it ${lead[0]}${lead[2]?`, ${lead[2]} ${lead[3]}`:""}</small>`;}
+// ---- speech graph (litmus-meter src/lib/report.ts drawGraph look) ----
+let GW=466,GH=150;const GP={l:4,r:8,t:46,b:6},BAND_EDGES=[1,1.5,2.5,3.5,4.5,5];
+const gx=s=>GP.l+(s/T.close)*(GW-GP.l-GP.r),gy=v=>GP.t+(1-(v-1)/4)*(GH-GP.t-GP.b);
+const NAMEW=190;
+function graph(t){let g="";
+  for(let i=0;i<5;i++)g+=`<rect x="${GP.l}" y="${gy(BAND_EDGES[i+1]).toFixed(1)}" width="${GW-GP.l-GP.r}" height="${(gy(BAND_EDGES[i])-gy(BAND_EDGES[i+1])).toFixed(1)}" fill="${RAMP[i]}" opacity="0.18"/>`;
+  // v23: question spans shaded (nothing is scored there); one path per answering speaker; the speaker on screen named at the playhead
+  S.clips.forEach((c,i)=>{if(!c.question||t<c.start)return;const nx=S.clips[i+1]?S.clips[i+1].start:T.close;const x0=gx(c.start),x1=gx(Math.min(t,nx));
+    g+=`<rect x="${x0.toFixed(1)}" y="${GP.t}" width="${Math.max(0,x1-x0).toFixed(1)}" height="${GH-GP.t-GP.b}" fill="#1E1F22" opacity="0.07"/>`;});
+  const spk=[...new Set(S.clips.filter(c=>!c.question).map(c=>c.speaker))];
+  spk.forEach((sp,k)=>{const c0=S.clips.find(c=>!c.question&&c.speaker===sp);if(t<c0.start)return;const dim=sp!==SPK;
+    g+=`<g opacity="${dim?0.45:1}">`;
+    const pts=HEADS.filter(h=>h.speaker===sp&&t>=h.scoreAt).map(h=>({h,x:gx(h.scoreAt),y:gy(h.heat)}));
+    if(pts.length>1){let d=`M${pts[0].x.toFixed(1)},${pts[0].y.toFixed(1)}`;
+      for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],p=i===pts.length-1?ease((t-b.h.scoreAt)/0.6):1;const bx=a.x+(b.x-a.x)*p,by=a.y+(b.y-a.y)*p;d+=` L${bx.toFixed(1)},${by.toFixed(1)}`;}
+      g+=`<path d="${d}" fill="none" stroke="#1E1F22" stroke-width="3" stroke-linejoin="round"/>`;}
+    pts.forEach(p=>{const s=ease((t-p.h.scoreAt)/0.35);g+=`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${(11*s).toFixed(1)}" fill="${CALLC[p.h.call]}" stroke="#FAF9F7" stroke-width="3"/>`;});
+    g+=`</g>`;});
+  if(spk.includes(SPK)&&t<T.close){const nm=SPK.split(" ").pop().toUpperCase(),x=gx(Math.min(t,T.close));
+    g+=`<text x="${Math.max(x,GP.l+NAMEW).toFixed(1)}" y="35" text-anchor="end" font-family="I" font-weight="600" font-size="37" fill="#1E1F22" letter-spacing="1" dy="5">${esc(nm)}</text>`;}
+  if(t<T.close){const x=gx(Math.min(t,T.close));g+=`<line x1="${x.toFixed(1)}" y1="${GP.t}" x2="${x.toFixed(1)}" y2="${GH-GP.b}" stroke="#63646A" stroke-width="2" opacity="0.6"/>`;}
+  return g;}
+// ---- the card ----
+const USE={narrower:["#2F7F86","made it smaller"],credit:["#5FA3A9","took credit or comforted"],bigger:["#C05A16","made it bigger"],plain:["#C9C7C1","plain"]};
+const BANDWORD={"#C0C9CE":"#63646A","#B7AE8E":"#7A7152","#C1893C":"#9A6420"};
+const GL={downplaying:["▼","d","Played down"],overplaying:["▲","u","Played up"],straight:["●","s","Straight"]};
+const ANSW={ducked:"ducked"};   /* v24 D1: only a duck is named; not ducked shows nothing */
+function trunc(s,n){const w=s.split(/\s+/);return w.length<=n?s:w.slice(0,n).join(" ").replace(/[,;:.]$/,"")+"…";}
+function buildCard(){const C=S.card,pages=C.pages,n=pages.length;
+  const pd=k=>`<span class=pdots>${pages.map((_,i)=>`<i class="${i===k?"on":""}"></i>`).join("")}</span>`;
+  $("hold").innerHTML=pages.map((p,k)=>`<div class=page id=pg${k}><div class=ptitle><span>${esc(p.title)}</span>${pd(k)}</div><div class=cols>${C.columns.map(col=>`<div class=col>${pageCol(p.id,col)}</div>`).join("")}</div></div>`).join("");}
+// v22 (vo-v4): the Answers row sits on page 2, the page that is up when narration line 4 ("Six questions between them...") is said
+function answersRow(A){return`<div class=ans><div class=ducked1>Ducked: <b>${A.ducked} of ${A.asked}</b></div></div>`;}   /* v24 D1 (Max 2026-12-06): "Ducked: N of 2" */
+function pageCol(id,col){const R=S.report.speakers[col.speaker],hs=HEADS.filter(h=>h.speaker===col.speaker);
+  const head=`<div class=nm>${esc(col.name)}</div><div class=rl>${esc(col.role)}</div>`;
+  if(id==="lines"){const dn=hs.filter(h=>h.call==="downplaying").length,up=hs.filter(h=>h.call==="overplaying").length,st=hs.length-dn-up;
+    const lead=up>dn?[up,"up","u",dn,"down"]:[dn,"down","d",up,"up"];
+    const rest=[lead[3]?`${lead[3]} ${lead[4]}`:"",st?`${st} straight`:""].filter(Boolean).join(", ");
+    const rows=hs.map(h=>{const [g,c]=GL[h.call];const w=((h.heat-1)/4*100).toFixed(1);
+      const bits=h.chips.filter(c=>c.kind==="move"||c.kind==="caller").map(c=>esc(c.label));
+      if(ANSW[h.answer])bits.push(ANSW[h.answer]);/* lines[].flag stays in the spec as provenance only: Max 2026-12-06 "We're not showing our work, we're just showing our answers." */
+      return`<div class=lrow><div class=a><span class="g ${c}">${g}</span><span class=nm2>${esc(h.short)}</span></div>
+        <div class=b><span class=tr><i style="width:${w}%;background:${CALLC[h.call]}"></i></span><b>${h.heat.toFixed(1)}</b></div><div class=c>${bits.join(" · ")}</div>${h.why?`<div class=wy>${esc(h.why)}</div>`:""}</div>`}).join("");
+    return head+`<div class=big>${lead[0]} of ${hs.length}</div><div class="bw ${lead[2]}">played it ${lead[1]}${rest?`<small>${rest}</small>`:""}</div>${rows}${S.card.answers_page==="lines"?answersRow(col.answers):""}`;}
+  if(id==="how"){const band=v=>RAMP[Math.max(0,Math.min(4,Math.floor(v-1)))];
+    const box=RAMP.map((c,i)=>{const f=clamp(R.heat-1-i*0.8)/0.8;const fp=Math.min(1,Math.max(0,(R.heat-1-i*0.8)/0.8))*100;return`<i style="background:linear-gradient(to right,${c} ${fp.toFixed(1)}%,#E4E2DC ${fp.toFixed(1)}%)"></i>`}).join("");
+    const a=R.appeals,tot=(a.facts+a.trust+a.emotion)||1;
+    return head+`<div class=lq style="margin-top:14px">Style</div><div class=sty>${esc(R.style)}</div>
+      <div class=blk><div class=lq>Heat</div><div class=hv>${R.heat.toFixed(1)}<small style="color:${BANDWORD[band(R.heat)]||band(R.heat)}">${esc(R.band)}</small></div>
+      <div class=hramp>${box}<span class=hmark style="left:${((R.heat-1)/4*100).toFixed(1)}%"></span></div><div class=hfeet><span>1 calm</span><span>5 hyperbolic</span></div></div>
+      ${S.card.parts===false?"":`<div class=blk><div class=lq>Heat, part by part</div><div class=parts>${R.dims.map(([k,q,v,up])=>`<span>${esc(q)}</span><span class=tr><i style="width:${((v-1)/4*100).toFixed(1)}%;background:${band(v)}"></i></span><b>${up?"↑":""}${v}</b>`).join("")}</div></div>`}
+      <div class=blk><div class=lq>Leaned on</div><div class=lean>${[[APSQ.logos,a.facts],[APSQ.ethos,a.trust],[APSQ.pathos,a.emotion]].map(([c,n])=>`<i style="width:${(n/tot*100).toFixed(1)}%;background:${c}"></i>`).join("")}</div>
+      <div class=leankey><span><b>${a.facts}</b>Reasoning</span><span><b>${a.trust}</b>Trust</span><span><b>${a.emotion}</b>Emotion</span></div></div>${S.card.answers_page==="lines"?"":answersRow(col.answers)}`;}
+  if(id==="used"){const u=R.use,n=hs.length;
+    const uh=u.bigger>=u.narrower?`${u.bigger} of ${n} made it bigger`:`${u.narrower} of ${n} made it smaller`;
+    return head+`<div class=blk style="border:0;padding-top:0"><div class=lq>His moves</div>${R.moves.map(m=>`<div class=mv><div class=n>${esc(m.label)}${m.n>1?`<em>×${m.n}</em>`:""}</div><div class=d>${esc(m.def)}</div></div>`).join("")||`<div class=none>None named</div>`}</div>
+      <div class=blk><div class=lq>Faulty reasoning</div>${R.fallacies.map(f=>`<div class=fc><div class=n>${esc(f.name)}</div><div class=d>${esc(f.def)}</div><div class=w>“${esc(f.words)}”</div></div>`).join("")||`<div class=none>None named</div>`}</div>
+      <div class=blk><div class=lq>Hottest line · ${R.hottest.score.toFixed(1)}</div><div class=hq>${esc(R.hottest.short)}</div></div>
+      <div class=blk><div class=lq>What he did with his claims</div><div class=useh>${uh}</div><div class=usestrip>${hs.map(h=>`<i style="background:${USE[h.use][0]}"></i>`).join("")}</div>
+      <div class=usekey>${Object.entries(USE).filter(([k])=>u[k]).map(([k,[c,w]])=>`<span><i style="background:${c}"></i>${u[k]} ${w}</span>`).join("")}</div></div>`;}
+  return head;}
+// ---- per frame ----
+function frame(t0){const L=S.lines,t=t0;
+  const ck=clipAt(t);SPK=ck.question?ck.answerer:ck.speaker;
+  // v23: while a question plays the dashboard holds its state from the question's start (td), dimmed; nothing new is scored
+  let td=ck.question&&t<T.close?ck.start:t,lingerSpk=null;$("dash").classList.toggle("q",!!(ck.question&&t<T.close));
+  if(t<T.close){$("askk").textContent=ck.no_asked?"":ck.label;$("asked").textContent=ck.no_asked?"":ck.asked;$("askbox").classList.toggle("none",!!ck.no_asked);$("who").innerHTML=ck.who;}
+  else{const H=S.card.header;$("askk").textContent=H.label;$("asked").textContent=H.text;$("askbox").classList.remove("none");}
+  let cur=-1;L.forEach((l,i)=>{if(t>=l.start)cur=i});
+  const l=cur>=0?L[cur]:null;
+  // a caption from an earlier clip is not shown over the next clip's footage
+  const stale=l&&l.start<ck.start-1e-6&&l.speaker!==ck.speaker;
+  let h=null,hostNow=false;
+  if(l&&!stale&&t<T.close){const host=!!l.question||l.speaker!==SPK;hostNow=host;h=host?null:l.head||null;
+    $("sp").textContent=l.speaker;
+    let html=esc(l.text);
+    if(l.mark&&l.mark.a>=0&&!host){const m=l.mark,p=clamp((t-m.t0)/Math.max(0.2,m.t1-m.t0)),col=m.kind==="fallacy"?CALLC.overplaying:CALLC[h?.call]||"#1E1F22";
+      html=esc(l.text.slice(0,m.a))+`<u style="background-image:linear-gradient(${col},${col});background-size:${(p*100).toFixed(1)}% 0.14em">${esc(l.text.slice(m.a,m.a+m.words.length))}</u>`+esc(l.text.slice(m.a+m.words.length));}
+    $("q").innerHTML=html;
+    $("q").className=(host?"host":"")+(h&&t>=h.scoreAt?(h.call==="downplaying"?" down":h.call==="overplaying"?" up":" straight"):"");
+    if($("q").dataset.k!==String(cur)){$("q").dataset.k=String(cur);const cap=$("q").parentElement;
+      for(const fs of[52,46,42,38,34,32]){$("q").style.fontSize=fs+"px";if($("sp").offsetHeight+6+$("q").offsetHeight<=cap.clientHeight)break;}}
+    $("q").style.opacity=ease((t-l.start)/0.18);$("sp").style.opacity=1;
+  }else{$("q").style.opacity=0;$("sp").style.opacity=0;}
+  // chips: the claim on screen (or the claim whose continuation is on screen); host lines carry none
+  let chips="",fal=null;
+  // the previous claim's chips stay up until the new claim shows one of its own (at most 3 s), so a call never flashes by
+  if(t<T.close&&!stale){const vis=x=>x&&(t>=x.scoreAt||x.chips.some(c=>t>=c.t0));
+    if(!vis(h)&&!ck.question&&!hostNow){const prev=HEADS.filter(x=>x.speaker===SPK&&x.start>=ck.start-1e-6&&x.scoreAt<=t&&t-x.scoreAt<3).pop();if(prev&&prev!==h)h=prev;}}
+  // v26: the last answer's call, chips and tag linger dimmed over the first 1.2 s of the next question, then fade by 1.5 s
+  let dim=1;
+  if(ck.question){const pv=HEADS.filter(x=>x.scoreAt<=ck.start+1e-6).pop();const k=t-ck.start;
+    if(pv&&k<1.5&&t<T.close){h=pv;dim=0.75*(k<1.2?1:1-ease((k-1.2)/0.3));if(k<1.5){lingerSpk=pv.speaker;}}else h=null;}
+  if(h&&t<T.close){
+    if(t>=h.scoreAt){const [g,c,w]=GL[h.call];chips+=`<span class="chip call ${c}" style="opacity:${ease((t-h.scoreAt)/0.25)}">${g} ${w}</span>`;}
+    h.chips.forEach(c=>{if(t>=c.t0)chips+=`<span class="chip ${c.kind}" style="opacity:${ease((t-c.t0)/0.2)}">${esc(c.label)}</span>`;});
+    for(const x of h.chunks)if(x.fallacy&&t>=x.fallacy.t0&&t<x.fallacy.t0+FAL_SECS)fal=x.fallacy;}
+  $("chips").innerHTML=chips;
+  // v26: the tag lands with the call; one line, the short form if the full one will not fit
+  {const on=h&&h.calltag&&t<T.close&&t>=h.scoreAt,tg=$("tag");
+    if(on){if(tg.dataset.k!==h.id){tg.dataset.k=h.id;tg.innerHTML=`<span>${esc(h.calltag)}</span>`;fitTag(tg,h);}tg.style.opacity=String(ease((t-h.scoreAt)/0.25)*dim);}
+    else{tg.style.opacity="0";tg.dataset.k="";}}
+  if(fal){if($("fpill").dataset.k!==fal.words){$("fpill").dataset.k=fal.words;$("fn").textContent=fal.name;const box=$("fpill").firstElementChild;
+      // one line: step the words down to the 24px floor, then cut at a word with an ellipsis (his words stay in order, nothing added)
+      let w=fal.words.split(" ");for(const fs of[26,25,24]){$("fw").style.fontSize=fs+"px";$("fw").textContent=`“${w.join(" ")}”`;if(box.scrollWidth<=box.clientWidth+1)break;}
+      while(box.scrollWidth>box.clientWidth+1&&w.length>3){w.pop();$("fw").textContent=`“${w.join(" ")}…”`;}}const k=t-fal.t0;$("fpill").style.opacity=Math.min(ease(k/0.15),ease((FAL_SECS-k)/0.15));$("chips").style.opacity=0;}
+  else{$("fpill").style.opacity=0;$("chips").style.opacity=dim;}
+  // gauge + count, per speaker on screen (v26: during the linger the dashboard stays on the man who just answered, undimmed)
+  if(lingerSpk){SPK=lingerSpk;td=t;$("dash").classList.remove("q");}
+  const read=HEADS.filter(x=>x.speaker===SPK&&td>=x.scoreAt);
+  const bal=a=>a.length?(a.filter(x=>x.call==="overplaying").length-a.filter(x=>x.call==="downplaying").length)/a.length:0;
+  const lastAt=read.length?read[read.length-1].scoreAt:0,pb=bal(read.slice(0,-1)),nb=pb+(bal(read)-pb)*ease((td-lastAt)/0.6);
+  $("needle").setAttribute("transform",`rotate(${(nb*90).toFixed(2)} 100 104)`);$("needle").style.opacity=read.length?1:0.25;
+  $("count").innerHTML=countHtml(read.filter(x=>x.call==="downplaying").length,read.filter(x=>x.call==="overplaying").length,read.length);
+  $("sg").innerHTML=graph(td);
+  // readouts: this line's heat, what he leaned on, his answers so far
+  const last=read[read.length-1],all=HEADS.filter(x=>x.speaker===SPK);
+  $("rh").innerHTML=last?`${last.heat.toFixed(1)}<i class=hb style="background:${RAMP[Math.max(0,Math.min(4,Math.floor(last.heat-1)))]}"></i>`:"&nbsp;";
+  $("rl").innerHTML=last&&AP[last.appeal]?`<span style="color:${AP[last.appeal][0]}">${AP[last.appeal][1]}</span>`:"&nbsp;";
+  $("rlq").innerHTML=all.map(x=>td>=x.scoreAt&&APSQ[x.appeal]?`<i style="background:${APSQ[x.appeal]};border-color:${APSQ[x.appeal]}"></i>`:`<i></i>`).join("");
+  // v23: this clip's answer level, shown from the answer chip's time (start + DUCK_DELAY); blank during a question
+  // v24 (D1, Max 2026-12-06): no Answer readout; a duck shows only as the "Ducked the question" chip on the line
+  // card: pages fade in turn, the old one out before the new one in
+  $("hold").style.opacity=t>=T.close?ease((t-T.close)/0.4):0;
+  document.querySelector(".vbox").style.opacity=t>=T.close?1-ease((t-T.close)/0.4):1;
+  const P=S.card.pages,tc=t-T.close;
+  P.forEach((p,k)=>{const nx=P[k+1]?P[k+1].at:Infinity;const e=Math.min(ease((tc-p.at)/0.4),ease((nx-0.05-tc)/0.3));
+    const pg=$("pg"+k);pg.style.opacity=Math.max(0,e);
+    [...pg.querySelectorAll(".col")].forEach((c,j)=>{const ej=ease((tc-p.at-j*(p.stagger??0.6))/0.45);c.style.opacity=ej;c.style.transform=`translateY(${(18*(1-ej)).toFixed(1)}px)`;});});
+  $("end").style.opacity=ease((t-T.endcard)/0.4);}
+</script>

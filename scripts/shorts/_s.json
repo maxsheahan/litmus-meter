@@ -1,0 +1,1132 @@
+{
+ "template": "template-meter35A.html",
+ "speaker": "Todd Blanche and Michael McCaul",
+ "occasion": "ABC This Week · Dec. 6, 2026",
+ "voice": {
+  "file": "build-v4/joined-v7L.mov",
+  "video": "build-v4/joined-v7L.mov",
+  "start": 0.0,
+  "end": 119.0207,
+  "fade_out": 0.04,
+  "cut_note": "joined-v4.mov = build-v4/seg/s1..s7 (build-v4/cut.sh): each segment's audio cut with its video, padded/trimmed to the video length, 15 ms fades at both ends. aQ ABC HwNOKkwNGk0 387.66-393.30 at 0.000; aA ABC HwNOKkwNGk0 423.55-442.25 at 5.667; bQ ABC GXo23QK6bs4 68.35-71.30 at 24.400; bA ABC GXo23QK6bs4 74.70-89.68 at 27.367; c ABC HwNOKkwNGk0 747.32-776.25 at 42.367; dQ ABC GXo23QK6bs4 414.10-432.32 at 71.333; dA ABC GXo23QK6bs4 468.62-497.14 at 89.600; end 119.267. Ins and outs sit in measured silence (10-40 ms RMS under -50 dB except bQ in at 68.35, a -52 dB dip between Raddatz's 'security.' and 'What'): aQ in 387.60 (silent 387.52-387.64, 'Did' 387.72), out 393.30 (silent 392.82-393.42); aA = v3 c2 window; bQ out 71.30 (silent from 71.26); bA in 74.70 (v3), out 89.68 (silent 89.60-89.72, 'Party.' ends, 'The fact' at 89.76); c in 747.32 (silent 747.28-747.36), out 776.25 (v3 c1 out); dQ in 414.10 (414.08-414.12 -55/-60 dB), out 432.32 (after 'I don't think it was.', -52 dB at 432.30-432.32 before 'I mean' at 432.34; whisper on 414.10-432.32 ends '...it was.' 432.22); dA = v3 c6 window (468.62-497.14). whisper-cli small.en on joined-v4: every segment opens and closes on a whole word. v7 (2026-12-06): no held frames (cut-v6.sh, joined-v6.mov); clip spans leveled to one loudness (level_spans.py -> joined-v6L.mov, build-v4/level-v6.txt: Raddatz Q4 -3.4 dB, McCaul A4 -2.5 dB); aQ in 387.66 (silent 387.62-387.68, 'Did' at 387.71). v5 (Max via lead 2026-12-06): 6-frame dip to black at the A4 join (joined 92.633: 'I don't think it was.' -> 'I think he's done enough damage', a 0.3 s pause that plays as one sentence; whisper read it as one run): fade out the last 3 frames of s6, fade in the first 3 of s7 (cut.sh 5th column). v8 (Short v5, 2026-12-06): A1 out 442.25 -> 442.02 (cut-v7.sh, joined-v7.mov, leveled to joined-v7L.mov); everything from Q2 on is 0.233 s earlier."
+ },
+ "source_line": "Video and audio: ABC News This Week, December 6, 2026.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "George Stephanopoulos",
+   "text": "Did you know that Mr. Huang left Alice Huang alone in his hotel room with his laptop and computer?",
+   "at": 0.04,
+   "until": 4.9,
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "question": true,
+   "source": "aQ on tape; whisper-cli small.en on joined-v4"
+  },
+  {
+   "speaker": "Todd Blanche",
+   "text": "And by the way, if hypothetically, and I'm not saying this is true, but if hypothetically we did learn that, what would be the answer to that?",
+   "at": 5.683,
+   "until": 24.1,
+   "claim": true,
+   "heat": 2.7,
+   "status": "scored",
+   "call": "downplaying",
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "I'm not saying this is true"
+   },
+   "id": "blanche-restroom-1",
+   "hand_call": true,
+   "passage_text": "And by the way, if hypothetically, and I'm not saying this is true, but if hypothetically we did learn that, what would be the answer to that? Oh, yeah, you know, Mr. President, it turns out that during our investigation we learned that for a brief time there was a computer open and he was in the restroom or he left the room for a second.",
+   "meter": {
+    "heat": 2.7,
+    "heats": [
+     2.7,
+     2.7,
+     2.6
+    ],
+    "dial": "downplaying",
+    "dials": [
+     "downplaying",
+     "downplaying",
+     "downplaying"
+    ],
+    "appeal": "logos",
+    "source": "meter-run/meter-combined.json"
+   },
+   "appeal": "logos",
+   "short": "Restroom hypothetical",
+   "answer": "ducked",
+   "q": "q1",
+   "chips": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "at_chunk_text": "And by the way, if hypothetically, and I",
+     "source": "meter, 3 of 3 runs",
+     "at": 7.63
+    },
+    {
+     "label": "Ducked the question",
+     "kind": "duck",
+     "source": "D1 ducked reading, two blind Opus reads agree (readings/duck-D1/RESULTS-D1.md); Max 2026-12-06 via lead",
+     "at": 14.363
+    }
+   ],
+   "flag": "hand call",
+   "use": "narrower",
+   "why": "Asked what his department knew. Gave a hypothetical he says may not be true.",
+   "calltag": "Answered with a hypothetical",
+   "call_at": 18.78,
+   "call_at_words": "\"brief time\" (shrinks it)",
+   "note": "Turns the question into a hypothetical.",
+   "marks": [
+    {
+     "words": "I'm not saying this is true",
+     "at0": 7.63,
+     "at1": 9.07,
+     "kind": "move",
+     "source": "whisper-cli small.en -ml 1, joined-v7.mov"
+    },
+    {
+     "words": "if hypothetically",
+     "at0": 6.36,
+     "at1": 7.45,
+     "kind": "note",
+     "source": "whisper-cli small.en -ml 1, joined-v7L.mov (lead, 2026-12-06 18:20)"
+    }
+   ]
+  },
+  {
+   "speaker": "Todd Blanche",
+   "text": "Oh, yeah, you know, Mr. President, it turns out that during our investigation we learned",
+   "at": 14.363,
+   "until": 24.1,
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "cont": true,
+   "id": "blanche-restroom-1",
+   "note": "Tells it as a story, not a yes or no.",
+   "marks": []
+  },
+  {
+   "speaker": "Todd Blanche",
+   "text": "that for a brief time there was a computer open and he was in the restroom or he left the room for a second.",
+   "at": 18.713,
+   "until": 24.1,
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "cont": true,
+   "id": "blanche-restroom-1",
+   "note": "Shrinks it: “brief time”, “for a second”.",
+   "marks": [
+    {
+     "words": "brief time",
+     "at0": 18.78,
+     "at1": 19.5,
+     "kind": "note",
+     "source": "whisper-cli small.en -ml 1, joined-v7.mov"
+    },
+    {
+     "words": "for a second",
+     "at0": 23.84,
+     "at1": 24.1,
+     "kind": "note",
+     "source": "whisper-cli small.en -ml 1, joined-v7.mov"
+    }
+   ]
+  },
+  {
+   "speaker": "Martha Raddatz",
+   "text": "What do you believe that potential breach is?",
+   "at": 24.1937,
+   "until": 27.0937,
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "question": true,
+   "source": "bQ on tape; whisper-cli small.en on joined-v4"
+  },
+  {
+   "speaker": "Michael McCaul",
+   "text": "I think the breach is the diversion of AI chips from Megaspeed, which was a shell company that existed on paper only.",
+   "at": 27.2497,
+   "until": 41.7127,
+   "claim": true,
+   "heat": 2.2,
+   "status": "scored",
+   "call": "overplaying",
+   "tag": null,
+   "id": "mccaul-breach-1",
+   "passage_text": "I think the breach is the diversion of AI chips from Megaspeed, which was a shell company that existed on paper only. And the CEO of that company turns out to be an intelligence asset of the Chinese Communist Party.",
+   "meter": {
+    "heat": 2.2,
+    "heats": [
+     2.2,
+     2.4,
+     2.2
+    ],
+    "dial": "straight",
+    "dials": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "appeal": "logos",
+    "source": "meter-run/meter-combined.json"
+   },
+   "appeal": "logos",
+   "short": "Intelligence asset",
+   "answer": "not_ducked",
+   "q": "q2",
+   "chips": [
+    {
+     "label": "Stated as settled fact",
+     "kind": "caller",
+     "source": "NOT a meter move: condensed from the second-opinion caller's why (r1 'States the asset label as settled fact', r2 'States an intelligence-asset status as settled fact'). Max's call.",
+     "at": 37.64
+    }
+   ],
+   "flag": "close call",
+   "use": "bigger",
+   "why": "Says a chip buyer's CEO “turns out to be” a Chinese intelligence asset, as settled fact.",
+   "calltag": "An allegation, stated as fact",
+   "call_at": 38.62,
+   "call_at_words": "\"intelligence asset\"",
+   "note": "Names the breach: chips through a shell company.",
+   "marks": [
+    {
+     "words": "a shell company that existed on paper only",
+     "at0": 32.0,
+     "at1": 34.44,
+     "kind": "note",
+     "source": "whisper-cli small.en -ml 1, joined-v7L.mov (lead, 2026-12-06 18:50)"
+    }
+   ]
+  },
+  {
+   "speaker": "Michael McCaul",
+   "text": "And the CEO of that company turns out to be an intelligence asset of the Chinese Communist Party.",
+   "at": 34.8827,
+   "until": 41.7127,
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": {
+    "label": "Stated as settled fact",
+    "kind": "caller",
+    "words": "an intelligence asset of the Chinese Communist Party"
+   },
+   "cont": true,
+   "id": "mccaul-breach-1",
+   "note": "States “intelligence asset” as settled fact.",
+   "marks": [
+    {
+     "words": "intelligence asset",
+     "at0": 38.62,
+     "at1": 40.12,
+     "kind": "caller",
+     "source": "whisper-cli small.en -ml 1, joined-v7.mov"
+    }
+   ]
+  },
+  {
+   "speaker": "George Stephanopoulos",
+   "text": "The bottom line for today, you do not believe that Jensen Huang committed any unlawful conduct.",
+   "at": 42.1537,
+   "until": 46.3737,
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "question": true,
+   "source": "c on tape; whisper-cli small.en on joined-v4"
+  },
+  {
+   "speaker": "George Stephanopoulos",
+   "text": "You do not believe that our national security was compromised by Jensen Huang or Nvidia.",
+   "at": 46.3737,
+   "until": 50.6937,
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "question": true,
+   "source": "c on tape; whisper-cli small.en on joined-v4"
+  },
+  {
+   "speaker": "Todd Blanche",
+   "text": "So it's not... again, my belief doesn't matter. What matters is evidence. What matters is what I know to be true based upon investigations.",
+   "at": 51.6337,
+   "until": 58.4537,
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "note": "Sets his belief aside, so no yes or no.",
+   "marks": [
+    {
+     "words": "my belief doesn't matter",
+     "at0": 52.05,
+     "at1": 54.29,
+     "kind": "note",
+     "source": "whisper-cli small.en -ml 1, joined-v7L.mov (lead, 2026-12-06 18:15)"
+    }
+   ]
+  },
+  {
+   "speaker": "Todd Blanche",
+   "text": "And what I've said repeatedly and what I'll say again today is based upon the evidence that we have right now, meaning that could change tomorrow.",
+   "at": 58.5337,
+   "until": 70.6637,
+   "claim": true,
+   "heat": 2,
+   "status": "scored",
+   "call": "downplaying",
+   "tag": null,
+   "id": "blanche-citizen-1",
+   "passage_text": "And what I've said repeatedly and what I'll say again today is based upon the evidence that we have right now, meaning that could change tomorrow. Nvidia is a good corporate citizen. They cooperate with us in all kinds of cases.",
+   "meter": {
+    "heat": 2,
+    "heats": [
+     2,
+     1.8,
+     2
+    ],
+    "dial": "straight",
+    "dials": [
+     "downplaying",
+     "straight",
+     "straight"
+    ],
+    "appeal": "ethos",
+    "source": "meter-run/meter-combined.json"
+   },
+   "appeal": "ethos",
+   "short": "Good corporate citizen",
+   "answer": "ducked",
+   "q": "q3",
+   "chips": [
+    {
+     "label": "Ducked the question",
+     "kind": "duck",
+     "source": "D1 ducked reading, two blind Opus reads agree (readings/duck-D1/RESULTS-D1.md); Max 2026-12-06 via lead",
+     "at": 58.534
+    }
+   ],
+   "flag": "close call",
+   "use": "narrower",
+   "why": "Asked if Huang broke the law. Said his belief doesn't matter, then praised Nvidia.",
+   "calltag": "Praised Nvidia instead",
+   "call_at": 67.35,
+   "call_at_words": "\"good corporate citizen\"",
+   "note": "Hedges: “could change tomorrow”.",
+   "marks": [
+    {
+     "words": "could change tomorrow",
+     "at0": 64.48,
+     "at1": 66.16,
+     "kind": "note",
+     "source": "whisper-cli small.en -ml 1, joined-v7L.mov (lead, 2026-12-06 18:50)"
+    }
+   ]
+  },
+  {
+   "speaker": "Todd Blanche",
+   "text": "Nvidia is a good corporate citizen. They cooperate with us in all kinds of cases.",
+   "at": 66.3237,
+   "until": 70.6637,
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "cont": true,
+   "id": "blanche-citizen-1",
+   "note": "Praises Nvidia instead of answering.",
+   "marks": [
+    {
+     "words": "good corporate citizen",
+     "at0": 67.05,
+     "at1": 68.38,
+     "kind": "caller",
+     "source": "whisper-cli small.en -ml 1, joined-v7L.mov (lead, 2026-12-06 18:25)"
+    }
+   ]
+  },
+  {
+   "speaker": "Martha Raddatz",
+   "text": "Let's go back to President Trump.",
+   "at": 71.1527,
+   "until": 72.7727,
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "question": true,
+   "source": "dQ on tape; whisper-cli small.en on joined-v4"
+  },
+  {
+   "speaker": "Martha Raddatz",
+   "text": "You said it was unprecedented, which it was, but was it appropriate in your view?",
+   "at": 72.7727,
+   "until": 78.8527,
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "question": true,
+   "source": "dQ on tape; whisper-cli small.en on joined-v4"
+  },
+  {
+   "speaker": "Michael McCaul",
+   "text": "I mean, he's certainly entitled to do that. He can do that in his executive powers. I don't think it was.",
+   "at": 81.4597,
+   "until": 89.2197,
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "a4": true,
+   "note": "Answers: legal, but not appropriate.",
+   "marks": [
+    {
+     "words": "I don't think it was",
+     "at0": 87.5,
+     "at1": 89.05,
+     "kind": "note",
+     "source": "whisper-cli small.en -ml 1, joined-v7L.mov (lead, 2026-12-06 18:15)",
+     "heat": 1.4
+    }
+   ]
+  },
+  {
+   "speaker": "Michael McCaul",
+   "text": "I think he's done enough damage to our national security, selling tens of billions of dollars of advanced AI chips to a fake company controlled by a Chinese asset,",
+   "at": 89.3837,
+   "until": 113.5367,
+   "claim": true,
+   "heat": 3.8,
+   "status": "scored",
+   "call": "overplaying",
+   "tag": null,
+   "id": "mccaul-espionage-1",
+   "passage_text": "I think he's done enough damage to our national security, selling tens of billions of dollars of advanced AI chips to a fake company controlled by a Chinese asset, then diverted into our biggest adversary in this great power competition that can enable them to provide advanced weapons systems pointed at the United States of America.",
+   "meter": {
+    "heat": 3.8,
+    "heats": [
+     3.8,
+     3.8,
+     3.7
+    ],
+    "dial": "overplaying",
+    "dials": [
+     "overplaying",
+     "overplaying",
+     "overplaying"
+    ],
+    "appeal": "pathos",
+    "source": "meter-run/meter-combined.json"
+   },
+   "appeal": "pathos",
+   "short": "Borderline espionage",
+   "answer": "not_ducked",
+   "q": "q4",
+   "chips": [
+    {
+     "label": "Raising the stakes",
+     "kind": "move",
+     "at_chunk_text": "That... it's borderline espionage.",
+     "source": "meter, 3 of 3 runs",
+     "at": 90.35
+    }
+   ],
+   "flag": null,
+   "use": "bigger",
+   "why": "Said it wasn't, then went to “borderline espionage.”",
+   "calltag": "From “I don’t think it was” to “espionage”",
+   "calltag_short": "No, then “espionage”",
+   "call_at": 116.5,
+   "call_at_words": "\"it's borderline espionage\"",
+   "note": "Raises the stakes: “tens of billions”, “a Chinese asset”.",
+   "marks": [
+    {
+     "words": "tens of billions of dollars",
+     "at0": 93.95,
+     "at1": 96.02,
+     "kind": "note",
+     "source": "whisper-cli small.en -ml 1, joined-v7L.mov (lead, 2026-12-06 18:50)"
+    },
+    {
+     "words": "a Chinese asset",
+     "at0": 100.09,
+     "at1": 101.38,
+     "kind": "note",
+     "source": "whisper-cli small.en -ml 1, joined-v7L.mov (lead, 2026-12-06 18:50)"
+    }
+   ]
+  },
+  {
+   "speaker": "Michael McCaul",
+   "text": "then diverted into our biggest adversary in this great power competition that can enable them to provide advanced weapons systems pointed at the United States of America.",
+   "at": 101.3467,
+   "until": 113.5367,
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "cont": true,
+   "id": "mccaul-espionage-1",
+   "fallacy": {
+    "name": "Appeal to fear",
+    "words": "advanced weapons systems pointed at the United States",
+    "runs": 3,
+    "source": "whole-answer verdict, meter-combined.json",
+    "def": "Threat in place of evidence."
+   },
+   "note": "Appeal to fear: “weapons pointed at the United States”.",
+   "marks": [
+    {
+     "words": "weapons systems pointed at the United States",
+     "at0": 109.63,
+     "at1": 112.78,
+     "kind": "fallacy",
+     "source": "whisper-cli small.en -ml 1, joined-v7.mov"
+    }
+   ]
+  },
+  {
+   "speaker": "Martha Raddatz",
+   "text": "So, Congressman, we just-",
+   "at": 113.9167,
+   "until": 115.2367,
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null
+  },
+  {
+   "speaker": "Michael McCaul",
+   "text": "That... it's borderline espionage.",
+   "at": 115.8767,
+   "until": 117.7837,
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": {
+    "label": "Raising the stakes",
+    "kind": "move",
+    "words": "it's borderline espionage"
+   },
+   "cont": true,
+   "id": "mccaul-espionage-1",
+   "note": "Goes bigger: “borderline espionage”.",
+   "marks": [
+    {
+     "words": "borderline espionage",
+     "at0": 116.69,
+     "at1": 118.04,
+     "kind": "move",
+     "source": "whisper-cli small.en -ml 1, joined-v7.mov"
+    }
+   ]
+  }
+ ],
+ "card": {
+  "shared": true,
+  "parts": true,
+  "answers_page": "lines",
+  "pages": [
+   {
+    "id": "lines",
+    "title": "Line by line",
+    "at": 0.4,
+    "stagger": 0.6
+   },
+   {
+    "id": "how",
+    "title": "How he spoke",
+    "at": 10.21,
+    "stagger": 0.3
+   },
+   {
+    "id": "used",
+    "title": "What he used",
+    "at": 28.801,
+    "stagger": 0.6
+   }
+  ],
+  "header": {
+   "label": "Report card",
+   "text": "Who played it down? Who played it up?"
+  },
+  "columns": [
+   {
+    "speaker": "Todd Blanche",
+    "name": "Todd Blanche",
+    "role": "Attorney General",
+    "answers": {
+     "ducked": 2,
+     "asked": 2,
+     "pending": false
+    }
+   },
+   {
+    "speaker": "Michael McCaul",
+    "name": "Michael McCaul",
+    "role": "Rep., R-Texas",
+    "answers": {
+     "ducked": 0,
+     "asked": 2,
+     "pending": false
+    }
+   }
+  ],
+  "note": "Three pages timed to vo-v5: page 1 (counts + the Answers row) under lines 1-2; page 2 (heat, style, parts) up as line 3 'Same party. Same story. Opposite directions.' starts; page 3 as line 4 starts. v8 (Short v5, Max on v4: \"too short on the second card screen. I didn't get a chance to read it\"): page 1 9.8 s, page 2 9.0 s, page 3 6.5 s, end card 5.0 s; line 3 with page 2, line 4 with page 3, line 5 at end card + 0.1."
+ },
+ "target": {
+  "scope": "answer",
+  "smaller": null,
+  "bigger": null,
+  "source": "none shown: RULINGS.md narration v3 (Max 2026-12-06, 'Measured contrast'): no made smaller / made bigger line voiced, on the card, or in the live panel"
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmustimes.com",
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered",
+  "secs": 5.741
+ },
+ "asked": "Did you know Huang left Alice Huang alone with his laptop?",
+ "report": {
+  "counts": {
+   "Todd Blanche": {
+    "down": 2,
+    "up": 0,
+    "straight": 0,
+    "of": 2
+   },
+   "Michael McCaul": {
+    "down": 0,
+    "up": 2,
+    "straight": 0,
+    "of": 2
+   }
+  },
+  "run": {
+   "calls": "readings/RESULTS.md (second-opinion size caller + fact finder, both reads agree) with the restroom hand call (RULINGS.md)",
+   "duck": "D1 two-level ducked reading (Max 2026-12-06 via lead; readings/duck-D1/RESULTS-D1.md, two blind claude -p opus reads, identical labels on all 30 lines, $0): Blanche restroom DUCKED, Blanche citizen DUCKED, McCaul asset NOT ducked, McCaul appropriate (A4) NOT ducked. Supersedes the answered/half/ducked levels. One question per answer, 4 asked.",
+   "meter": "meter-run/: dial-1..3.json, readings-1..3.json, <man>-verdict-1..3.json (local-meter.mjs, MODEL=opus, port 8799, $0, 2026-12-06), combined by meter-run/combine.py into meter-combined.json: per-line heat (median), dial (majority, recorded beside the ruled call, never replacing it), moves and appeals (2 of 3 runs), style/heat/band/dims (median verdict run), fallacies (named in 2 of 3 whole-answer verdicts); retry of the two no-move lines: dial-retry.json"
+  },
+  "speakers": {
+   "Todd Blanche": {
+    "style": "Answers with a hypothetical, then defers to evidence",
+    "heat": 1.5,
+    "band": "Grounded",
+    "dims": [
+     [
+      "framing",
+      "How he framed it",
+      1.8,
+      false
+     ],
+     [
+      "language",
+      "Loaded words",
+      1.4,
+      false
+     ],
+     [
+      "sourcing",
+      "One-sided",
+      1.5,
+      false
+     ],
+     [
+      "fallacies",
+      "Faulty reasoning",
+      1.2,
+      false
+     ],
+     [
+      "structure",
+      "Built for effect",
+      1.5,
+      false
+     ]
+    ],
+    "fallacies": [],
+    "moves": [
+     {
+      "label": "Selective answer",
+      "n": 1,
+      "def": "Takes a narrower question than the one asked."
+     }
+    ],
+    "appeals": {
+     "facts": 1,
+     "trust": 1,
+     "emotion": 0
+    },
+    "hottest": {
+     "score": 2.7,
+     "text": "And by the way, if hypothetically, and I'm not saying this is true, but if hypothetically we did learn that, what would be the answer to that?",
+     "short": "Restroom hypothetical"
+    },
+    "use": {
+     "numbers": 1,
+     "narrower": 2,
+     "credit": 0,
+     "bigger": 0,
+     "plain": 0
+    },
+    "line_heats": {
+     "blanche-restroom-1": 2.7,
+     "blanche-citizen-1": 2
+    },
+    "verdict_scores": [
+     1.5,
+     1.5,
+     1.4
+    ],
+    "verdict_styles": [
+     "Answers with a hypothetical, then defers to evidence",
+     "Answers with a hypothetical, defers to evidence",
+     "Answers with a hypothetical, then hedges"
+    ],
+    "verdict_run": 1,
+    "verdict_passages": [
+     "And by the way, if hypothetically, and I'm not saying this i",
+     "So it's not... again, my belief doesn't matter. What matters",
+     "And what I've said repeatedly and what I'll say again today "
+    ],
+    "whole_answer_verdict": {
+     "heat": 1.6,
+     "band": "Grounded",
+     "style": "Hedges, then answers a hypothetical instead",
+     "dims": [
+      [
+       "framing",
+       "How he framed it",
+       2,
+       false
+      ],
+      [
+       "language",
+       "Loaded words",
+       1.5,
+       false
+      ],
+      [
+       "sourcing",
+       "One-sided",
+       1.5,
+       false
+      ],
+      [
+       "fallacies",
+       "Faulty reasoning",
+       1.5,
+       false
+      ],
+      [
+       "structure",
+       "Built for effect",
+       1.5,
+       false
+      ]
+     ],
+     "fallacies": [],
+     "note": "The v3 verdict, read over all of his v3 lines (Blanche + robust; McCaul + $ figures + Rosenbergs). Kept for reference, not shown."
+    }
+   },
+   "Michael McCaul": {
+    "style": "Concedes legality, then escalates to accusation",
+    "heat": 3.1,
+    "band": "Mixed Signals",
+    "dims": [
+     [
+      "framing",
+      "How he framed it",
+      3.4,
+      false
+     ],
+     [
+      "language",
+      "Loaded words",
+      3.1,
+      false
+     ],
+     [
+      "sourcing",
+      "One-sided",
+      3.4,
+      false
+     ],
+     [
+      "fallacies",
+      "Faulty reasoning",
+      2.6,
+      false
+     ],
+     [
+      "structure",
+      "Built for effect",
+      2.4,
+      false
+     ]
+    ],
+    "fallacies": [
+     {
+      "name": "Appeal to fear",
+      "words": "enable them to provide advanced weapons systems pointed at the United States of America",
+      "def": "Threat in place of evidence."
+     }
+    ],
+    "moves": [
+     {
+      "label": "Raising the stakes",
+      "n": 1,
+      "def": "Makes it sound bigger."
+     }
+    ],
+    "appeals": {
+     "facts": 1,
+     "trust": 0,
+     "emotion": 1
+    },
+    "hottest": {
+     "score": 3.8,
+     "text": "I think he's done enough damage to our national security, selling tens of billions of dollars of advanced AI chips to a fake company controlled by a Chinese asset,",
+     "short": "Borderline espionage"
+    },
+    "use": {
+     "numbers": 1,
+     "narrower": 0,
+     "credit": 0,
+     "bigger": 2,
+     "plain": 0
+    },
+    "line_heats": {
+     "mccaul-breach-1": 2.2,
+     "mccaul-espionage-1": 3.8
+    },
+    "verdict_scores": [
+     3,
+     3.1,
+     3.1
+    ],
+    "verdict_styles": [
+     "Accusation built up to a verdict",
+     "Concedes legality, then escalates to accusation",
+     "Concedes authority, then escalates to accusation"
+    ],
+    "verdict_run": 2,
+    "verdict_passages": [
+     "I think the breach is the diversion of AI chips from Megaspe",
+     "I mean, he's certainly entitled to do that. He can do that i",
+     "I think he's done enough damage to our national security, se"
+    ],
+    "whole_answer_verdict": {
+     "heat": 3.6,
+     "band": "Running Hot",
+     "style": "Espionage analogy in place of answer",
+     "dims": [
+      [
+       "framing",
+       "How he framed it",
+       4,
+       false
+      ],
+      [
+       "language",
+       "Loaded words",
+       3.5,
+       false
+      ],
+      [
+       "sourcing",
+       "One-sided",
+       4,
+       false
+      ],
+      [
+       "fallacies",
+       "Faulty reasoning",
+       3.2,
+       true
+      ],
+      [
+       "structure",
+       "Built for effect",
+       3,
+       false
+      ]
+     ],
+     "fallacies": [
+      "Poisoning the well",
+      "Appeal to fear"
+     ],
+     "note": "The v3 verdict, read over all of his v3 lines (Blanche + robust; McCaul + $ figures + Rosenbergs). Kept for reference, not shown."
+    }
+   }
+  },
+  "answers": {
+   "Todd Blanche": {
+    "ducked": 2,
+    "asked": 2,
+    "pending": false
+   },
+   "Michael McCaul": {
+    "ducked": 0,
+    "asked": 2,
+    "pending": false
+   }
+  },
+  "recompute": {
+   "local verdict on the shown answers (Max 2026-12-06, $0, Opus, 3 runs, median; meter-run/v4)": "heat, band, style, the five heat parts and fallacies come from it; appeals are NOT from it: Leaned on counts the shown scored lines only (per-line meter appeal, majority of 3), the same set the live dashboard counts (lead 2026-12-06), so card and dashboard agree; the verdict-input passages' appeals are kept in meter-run/v4/verdict-v4.json. Input = the shown passages in on-screen order with their per-line readings (v3 runs; the lead-in and the direct answer scored fresh, as verdict input only) and the shown questions (meter-run/v4/*-brief.txt).",
+   "from per-line meter data (shown claims)": "counts (ruled calls), answers (Max 2026-12-06), Leaned on (appeals), moves (chips per shown claim), hottest line, use.",
+   "meter disagreements on shown lines (ruled calls unchanged)": "blanche-citizen-1: ruled down, meter dial straight (2 of 3); mccaul-breach-1: ruled up, meter dial straight (3 of 3 + retry). Both scorer failures (no move) as in v3. The verdicts name no fallacy for Blanche and Appeal to fear (3 of 3) for McCaul; none of the three McCaul verdicts raised the fallacies part."
+  }
+ },
+ "hold": {
+  "secs": 41.283
+ },
+ "reference_note": "Copied from huang/spec-reference-v1.json via spec-v1..v3 (2026-12-06); spec-v4 = the v3 RESTRUCTURE (build-v4/build_spec_v4.py). Stills only.",
+ "deviations": {
+  "template": "template-meter26A.html (spec-v7B: template-meter26B.html): v22 (full meter) plus question clips, chips cleared per clip, 37 px dashboard floor, card.parts switch (v23); v24 = D1 two-level duck display: no Answer readout, Ducked: N of M on the card; v25 = dashboard labels, made it smaller; v26 = no held frames, tags with the call, linger over the next question, why on the card, looks A tabloid / B night.",
+  "clips": "Eight clips: four questions on tape (Stephanopoulos, Raddatz) each followed by the answer (WORKFLOW rule 14). Question clips carry question/answerer/pair; the c clip is one continuous source run split at 51.65 with no picture cut; the last answer joins his direct answer (same run as the re-ask) to the c6 window (see clips[7].note).",
+  "card.shared": "shared_card: one report card, two columns (picked by question 2026-12-06).",
+  "card.header": "The ASKED block becomes the card header ('Report card' / the opening question); one question cannot head a two-man card.",
+  "card.columns": "Per man: name, role, answers (of the 2 questions shown).",
+  "card.noUse": "Huang card tile switch; the shared card replaces every Huang tile.",
+  "card.gap": "Huang card spacing; the shared card lays out its own.",
+  "report.counts": "Per-man counts for the two columns.",
+  "lines[].cont": "A scored passage longer than the caption box holds is shown in chunks (split at measured pauses); later chunks and the c6 part after Raddatz's 'So, Congressman, we just-' (anchor_audio) wear the claim's color and are not counted again. The claim's score lands at its `until`: the end of the passage, or for c6 the end of '...the United States of America.', before Raddatz cuts in.",
+  "lines[].id": "Each line names its readings id so the auditor can trace call, heat and duck.",
+  "lines[].hand_call": "restroom_hand_call.",
+  "opening": "no_opening_card: question as text over moving Blanche footage (the 2.5 s before c1, muted, bed only) from frame one; render21 lays the page's opening layer over the footage.",
+  "narration": "vo-v5 (Max 2026-12-06 via lead): lines 1-4 back to back over the card from close + 0.4, line 5 at end card + 0.1.",
+  "music": "Straight bed throughout AND under the card: the sides tie (3 down, 3 up), so no rating variant takes over (coordinator 2026-12-06).",
+  "lines[].passage_text": "The full scored passage (readings/lines.json) on the first chunk, so the auditor can check the chunks rejoin to it.",
+  "build_notes": "Notes on keys the reference also carries (heat, tag, appeal, use, hold) and on the c5 ASKED change; kept for the auditor.",
+  "card.pages": "Three pages timed to vo-v5 (card.note).",
+  "card.note": "Source note for card.pages.",
+  "card.moves": "Reference switch; the shared card always shows moves (page 3).",
+  "card.lean": "Reference switch; the shared card always shows Reasoning/Trust/Emotion (page 2).",
+  "report.speakers": "Per man, from the $0 local verdict on the shown answers (meter-run/v4) plus per-line data (report.recompute); whole_answer_verdict (v3) kept for reference.",
+  "report.style": "Per man, report.speakers[*].style.",
+  "report.heat": "Per man, report.speakers[*].heat.",
+  "report.band": "Per man, report.speakers[*].band.",
+  "report.dims": "Per man, report.speakers[*].dims.",
+  "report.fallacies": "Per man, report.speakers[*].fallacies.",
+  "report.moves": "Per man, report.speakers[*].moves.",
+  "report.appeals": "Per man, report.speakers[*].appeals.",
+  "report.hottest": "Per man, report.speakers[*].hottest.",
+  "report.use": "Per man, report.speakers[*].use.",
+  "lines[].meter": "The meter's own per-line reading (median heat, three dials, appeal) beside the ruled call, so a disagreement is visible to the auditor.",
+  "lines[].chips": "Rule 2 nature chips, each naming its source; a caller-sourced chip is marked kind 'caller' (scorer failure, Max's call).",
+  "lines[].mark": "Rule 7 underline: the exact words, underlined in the call color as they are spoken (timing by character position inside the chunk).",
+  "lines[].fallacy": "Rule 4 live fallacy tag (1.5 s from when the words are said); only fallacies the whole-answer verdict named in 2 of 3 runs.",
+  "lines[].answer": "Three answer levels (answered / half / ducked; final levels from the lead's two blind readers), Max 2026-12-06 after Peter Bull's typology; replaces v2's duck.",
+  "report.answers": "Per man: ducked of the 2 questions shown, D1 two-level reading (Blanche 2 of 2, McCaul 0 of 2).",
+  "lines[].q": "The question a line answers (c4's two lines share one), so answer counts are per question.",
+  "lines[].flag": "Provenance only, never shown (Max 2026-12-06: 'Take out hand call, close calls. We're not showing our work, we're just showing our answers.'): 'hand call' (restroom) and 'close call' (ruled down/up where the meter's own dial read straight).",
+  "lines[].short": "Two-to-four-word name of the line for card page 1 and the graph.",
+  "lines[].note": "Source note on the restored 'Yes.' caption.",
+  "lines[].question": "The interviewer's question, on tape, captioned under the interviewer's name; nothing is scored during it.",
+  "lines[].source": "Where a question caption's times come from.",
+  "card.parts": "true: 'Heat, part by part' shown, from the $0 local verdict on the shown answers (template-meter23 switch; Max 2026-12-06 restored it).",
+  "lines[].calltag": "Short tag landing with the call (Max 2026-12-06 via lead, exact text).",
+  "lines[].calltag_short": "The lead's fallback for a tag that will not fit one line.",
+  "lines[].why": "One line under the call, shown from the call to the clip change (Max 2026-12-06 v3.1, exact text; A4 reworded to the lead's fallback because McCaul never says 'not appropriate'). Checked against readings/sheets-v2: Megaspeed bought Nvidia chips (F26, F27); the intelligence-asset claim is alleged, not established (F5, F6, F8, A6).",
+  "lines[].a4": "Marks McCaul's direct answer ('...I don't think it was.'), put back by Max 2026-12-06 as part of answer A4; a caption, not a dialed line.",
+  "card.answers_page": "The Ducked: N of 2 row on page 1, where narration line 1 says 'He never gave a straight answer'.",
+  "report.recompute": "How each card field was recomputed for the shown lines, which ones could not be, and the proposal.",
+  "v5": "Short v5 (AUDIT-v4 F1, F2; WORKFLOW rules 19-20): calls land on the scored words (lines[].call_at) and clear by the picture cut, no linger; A1 out 442.02; card 9.8/9.0/6.5 s + 5.0 s end card.",
+  "v6": "Short v6: card narration says what is on pages 2 and 3 (vo-v6 06-09); card 9.8 / 18.59 / 12.48 s + 5.74 s end card.",
+  "v7": "Short v7: live notes (lines[].note) stream under the call box; underlines word-timed (lines[].marks); each call and chip lands at its own words (call_at, chips[].at). Card = v6."
+ },
+ "clips": [
+  {
+   "at": 0.0,
+   "label": "Asked · ABC",
+   "asked": "Did you know Huang left Alice Huang alone with his laptop?",
+   "src": "ABC HwNOKkwNGk0 387.66-393.30",
+   "file": "build-v4/seg-v7/s1.mov",
+   "speaker": "George Stephanopoulos",
+   "who": "<b>George Stephanopoulos</b> · ABC This Week",
+   "question": true,
+   "answerer": "Todd Blanche",
+   "pair": 1
+  },
+  {
+   "at": 5.6667,
+   "label": "Asked · ABC",
+   "asked": "Did you know Huang left Alice Huang alone with his laptop?",
+   "src": "ABC HwNOKkwNGk0 423.55-442.25",
+   "file": "build-v4/seg-v7/s2.mov",
+   "speaker": "Todd Blanche",
+   "who": "<b>Todd Blanche</b> · Attorney General · ABC This Week",
+   "pair": 1
+  },
+  {
+   "at": 24.1667,
+   "label": "Asked · ABC",
+   "asked": "What do you believe the potential national-security breach is?",
+   "src": "ABC GXo23QK6bs4 68.35-71.30",
+   "file": "build-v4/seg-v7/s3.mov",
+   "speaker": "Martha Raddatz",
+   "who": "<b>Martha Raddatz</b> · ABC This Week",
+   "question": true,
+   "answerer": "Michael McCaul",
+   "pair": 1
+  },
+  {
+   "at": 27.1334,
+   "label": "Asked · ABC",
+   "asked": "What do you believe the potential national-security breach is?",
+   "src": "ABC GXo23QK6bs4 74.70-89.68",
+   "file": "build-v4/seg-v7/s4.mov",
+   "speaker": "Michael McCaul",
+   "who": "<b>Michael McCaul</b> · Rep., R-Texas · ABC This Week",
+   "pair": 1
+  },
+  {
+   "at": 42.1334,
+   "label": "Asked · ABC",
+   "asked": "You do not believe Huang broke the law or compromised security?",
+   "src": "ABC HwNOKkwNGk0 747.32-776.25",
+   "file": "build-v4/seg-v7/s5.mov",
+   "speaker": "George Stephanopoulos",
+   "who": "<b>George Stephanopoulos</b> · ABC This Week",
+   "question": true,
+   "answerer": "Todd Blanche",
+   "pair": 2,
+   "note": "One continuous source run (ABC 747.32-776.25): the question and the answer are split at the silence after 'Nvidia.' (source 756.25-756.81) for the captions and the meter, with no picture cut."
+  },
+  {
+   "at": 51.3837,
+   "label": "Asked · ABC",
+   "asked": "You do not believe Huang broke the law or compromised security?",
+   "src": "ABC HwNOKkwNGk0 747.32-776.25",
+   "file": "build-v4/seg-v7/s5.mov",
+   "speaker": "Todd Blanche",
+   "who": "<b>Todd Blanche</b> · Attorney General · ABC This Week",
+   "pair": 2
+  },
+  {
+   "at": 71.1,
+   "label": "Asked · ABC",
+   "asked": "Trump pushed to reinstate Huang. Was that appropriate, in your view?",
+   "src": "ABC GXo23QK6bs4 414.10-432.32",
+   "file": "build-v4/seg-v7/s6.mov",
+   "speaker": "Martha Raddatz",
+   "who": "<b>Martha Raddatz</b> · ABC This Week",
+   "question": true,
+   "answerer": "Michael McCaul",
+   "pair": 2
+  },
+  {
+   "at": 81.3797,
+   "label": "Asked · ABC",
+   "asked": "Trump pushed to reinstate Huang. Was that appropriate, in your view?",
+   "src": "ABC GXo23QK6bs4 424.38-432.32, then 468.62-497.14",
+   "file": "build-v4/seg-v7/s6.mov",
+   "speaker": "Michael McCaul",
+   "who": "<b>Michael McCaul</b> · Rep., R-Texas · ABC This Week",
+   "pair": 2,
+   "note": "Answer A4 = his direct answer (same source run as the re-ask: question 414.10-422.14, silence, answer from 424.46 to 'I don't think it was.' 432.22; out 432.32 at a -52 dB dip before 'I mean, I think that was a decision for the board') joined to the c6 window 468.62-497.14. Dropped between: the board, the affair, 'what more evidence do you need' (432.3-469.3). Clip starts in the 424.36-424.46 silence, no picture cut."
+  }
+ ],
+ "opening": {
+  "secs": 2.43,
+  "footage": "build-v4/seg-v6/open-preroll.mov",
+  "footage_src": "ABC HwNOKkwNGk0 3.42-4.65 + 12.23-13.45: the studio two-shot (Blanche listening on the screen, Stephanopoulos from behind), video only; replaces the preroll of Blanche finishing his previous answer (Max: 'the first question opens and it just seems like a bad cut')",
+  "top": "Same party.<br>Same story.",
+  "bottom": "Who played it <em>down</em>?<br>Who played it <em class=u>up</em>?"
+ },
+ "narration": {
+  "files": [
+   "vo-v5/01.wav",
+   "vo-v5/02.wav",
+   "vo-v5/03.wav",
+   "vo-v6/06.wav",
+   "vo-v6/07.wav",
+   "vo-v6/08.wav",
+   "vo-v6/09.wav",
+   "vo-v5/04.wav",
+   "vo-v5/05.wav"
+  ],
+  "starts_after_close": [
+   0.4,
+   5.166,
+   10.361,
+   14.289,
+   21.781,
+   28.951,
+   33.499,
+   41.383,
+   44.803
+  ],
+  "order": [
+   "01",
+   "02",
+   "03",
+   "06",
+   "07",
+   "08",
+   "09",
+   "04",
+   "05"
+  ],
+  "lines": [
+   "Blanche: two of two played it down. He never gave a straight answer.",
+   "McCaul: two of two played it up. He answered. Then he went bigger.",
+   "Same party. Same story. Opposite directions.",
+   "Blanche stayed calm, one point five out of five. He answered with a hypothetical, then deferred to the evidence.",
+   "McCaul ran warmer, three point one. He granted it was legal, then went to accusation.",
+   "Blanche's move: he took a narrower question than the one he was asked.",
+   "McCaul's move: he made it sound bigger, with an appeal to fear. Weapons pointed at the United States.",
+   "LITMUS scores the language, whatever the side.",
+   "Litmustimes dot com."
+  ],
+  "note": "v6 (Max 2026-12-06 via lead, wording approved): page 1 = 01 02, page 2 = 03 06 07, page 3 = 08 09, end card = 04 05. vo-v5 takes reused, vo-v6 06-09 new."
+ },
+ "music": {
+  "bed": "music/litmus-reading-take3-straight-bd9a4700.mp3",
+  "card": "music/litmus-reading-take3-straight-bd9a4700.mp3"
+ },
+ "build_notes": {
+  "lines[].appeal": "Meter appeal (2 of 3 runs) for the live Reasoning/Trust/Emotion tally.",
+  "lines[].duck": "Replaced by lines[].answer.",
+  "lines[].heat": "Now the meter's median heat (v2 used the callers' loud).",
+  "lines[].tag": "Move tag on the chunk whose text carries its words (reference key; now set).",
+  "lines[].use": "What he did with the claim, from the ruled call (bigger / narrower / credit / plain), as build_spec.py does from the dial.",
+  "report.ducked": "Replaced by report.answers (answered / half / ducked of the questions asked).",
+  "hold.secs": "24.0 = reference hold: card pages timed to the vo-v4 narration (narration.on_screen).",
+  "clips[4].asked_source": "c5 shows the question he is answering (lead 2026-12-06, superseding 'no ASKED text')."
+ }
+}
