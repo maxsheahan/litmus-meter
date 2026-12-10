@@ -69,6 +69,24 @@ class Heat(unittest.TestCase):
         self.assertEqual(f["lead"], "heat")
 
 
+class Calm(unittest.TestCase):
+    def test_cool_duckers_get_the_calm_pairing(self):
+        self.assertEqual(pick("did-they-answer", [read(spec("warsh"))])["calm"], {"heat": 1.3, "hottest": 1.7})
+        self.assertEqual(pick("did-they-answer", [read(spec("carter"))])["calm"]["heat"], 1.1)
+
+    def test_a_cool_played_it_down_lead_gets_it_too(self):
+        f = pick("did-they-answer", [read(spec("rubio"))])
+        self.assertEqual((f["lead"], f["calm"]["heat"]), ("down", 1.4))
+
+    def test_a_hot_answer_gets_no_calm_pairing(self):
+        s = hot(spec("warsh"), heat=2.2, line=2.4)
+        self.assertIsNone(pick("did-they-answer", [read(s)])["calm"])
+
+    def test_a_lineup_gets_no_calm_pairing(self):
+        vs = [read(spec(n)) for n in ("warsh", "rubio", "leverette")]
+        self.assertIsNone(pick("same-question", vs)["calm"])
+
+
 class Rules(unittest.TestCase):
     def test_a_speaker_with_no_duck_reading_does_not_count_as_answered(self):
         # Rubio's spec has no duck reading (asked 0); beside Carter's 6 of 6 that is not a 100-point duck spread

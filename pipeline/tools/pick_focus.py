@@ -17,7 +17,10 @@ lead's score. Floors keep a dead reading off the headline: heat counts only from
 lineup only with a full band (1.0) of spread; trust or emotion must lean a third of the lines (facts is the default);
 a move must tag a quarter of the lines.
 
---write adds spec.focus = {format, lead, also, why, scores} to each spec file in place. Exit 0, or 1 with the problem."""
+focus.calm = {heat, hottest} when one cool answer (heat under 2.0) leads with ducked, played it down or what got smaller:
+the lead beat pairs it with "Sounded calm, <heat> of 5". Otherwise null.
+
+--write adds spec.focus = {format, lead, also, calm, why, scores} to each spec file in place. Exit 0, or 1 with the problem."""
 import json, sys
 
 READINGS = ("ducked", "down", "up", "heat", "target", "appeal", "moves")   # also the fixed tie order after the weight
@@ -37,6 +40,9 @@ WEIGHT = {
 LINEUP = {"head-to-head", "same-question", "echo", "then-vs-now", "countdown"}
 HEAT_FLOOR, HEAT_SPREAD = 2.5, 1.0
 PICK_MIN, ALSO_SHARE, ALSO_MAX = .25, .5, 2
+# The calm pairing (Max, 2026-12-10, "heat... is one of our main features in the meter"; picked "Calm pairing plus a heat
+# hunt"): a cool answer that ducked or played it down says how calm it sounded on the lead beat ("Sounded calm, 1.3 of 5").
+CALM_BELOW, CALM_LEADS = 2.0, ("ducked", "down", "target")
 
 
 def read(spec):
@@ -105,7 +111,10 @@ def pick(fmt, vs):
         also = []
     else:
         also = [k for k in order[1:] if scores[k] >= PICK_MIN and scores[k] >= ALSO_SHARE * scores[lead]][:ALSO_MAX]
-    return {"format": fmt, "lead": lead, "also": also, "why": why(lead, vs, lineup),
+    calm = None
+    if not lineup and lead in CALM_LEADS and vs[0]["heat"] < CALM_BELOW:
+        calm = {"heat": vs[0]["heat"], "hottest": vs[0]["hot"]}
+    return {"format": fmt, "lead": lead, "also": also, "calm": calm, "why": why(lead, vs, lineup),
             "scores": {k: scores[k] for k in order}}
 
 
@@ -132,6 +141,8 @@ def main(argv):
         print("pick_focus: %s" % e, file=sys.stderr); return 1
     print("%s: lead %s; also %s" % (fmt, NAME[focus["lead"]], ", ".join(NAME[k] for k in focus["also"]) or "none"))
     print("  why: %s" % focus["why"])
+    if focus["calm"]:
+        print("  calm pairing: sounded calm, %.1f of 5 heat" % focus["calm"]["heat"])
     print("  scores: %s" % ", ".join("%s %.2f" % (NAME[k], s) for k, s in focus["scores"].items()))
     if "--write" in argv:
         for p, s in zip(paths, specs):
