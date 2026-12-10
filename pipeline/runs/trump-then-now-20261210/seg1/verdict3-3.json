@@ -1,0 +1,62 @@
+{
+ "verdict": {
+  "score": 2.6,
+  "band": "Mixed Signals",
+  "base": 2.59,
+  "raised": [
+   "loaded framing",
+   "1 distinct logical fallacy: Unsupported superlative"
+  ],
+  "dims": {
+   "framing": 3,
+   "language": 2.8,
+   "sourcing": 2,
+   "fallacies": 2.5,
+   "structure": 2
+  },
+  "fallacies": [
+   {
+    "name": "Unsupported superlative",
+    "words": "Our roaring economy has, for the first time ever, given many former prisoners the ability",
+    "def": "A 'most ever' with nothing to check it against."
+   }
+  ]
+ },
+ "style_name": "Celebratory credit-claiming with superlatives",
+ "summary_text": "The speaker said the economy has given many former prisoners the chance to get a job and a fresh start. He claimed this was happening for the first time. He said this second chance was made possible by the criminal justice reform law that was passed. He said others had believed the reform could not be done. He credited himself and the members of Congress in the room with getting it done.",
+ "why": "The passage praises a bipartisan reform with warm boosting words like \"roaring economy\" and \"for the first time ever\" and an \"I got it done\" credit claim, but it attacks no one.",
+ "line_stats": {
+  "lines": 3,
+  "score": 2.8,
+  "band": "Mixed Signals",
+  "counts": {
+   "Proportionate": 0,
+   "Grounded": 1,
+   "Mixed Signals": 2,
+   "Running Hot": 0,
+   "Hyperbolic": 0
+  },
+  "hottest": [
+   {
+    "seq": 0,
+    "text": "Our roaring economy has, for the first time ever, given many former prisoners the ability to get a great job and a fresh start.",
+    "score": 3,
+    "reason": "\"Roaring economy\" and an unanchored \"for the first time ever\" give his own side credit as a verdict, not a sourced fact."
+   },
+   {
+    "seq": 2,
+    "text": "Everybody said that criminal justice reform couldn't be done, but I got it done, and the people in this room got it done.",
+    "score": 3,
+    "reason": "\"Everybody said\" it couldn't be done sets up \"I got it done\" as a personal triumph, though the speaker does share credit with Congress."
+   },
+   {
+    "seq": 1,
+    "text": "This second chance at life is made possible because we passed landmark criminal justice reform into law.",
+    "score": 2.3,
+    "reason": "A plain account of a passed law, tilted by the speaker's own word \"landmark\" and by giving his side sole credit with \"made possible because we passed\"."
+   }
+  ],
+  "calmest": []
+ },
+ "cost_usd": 0
+}

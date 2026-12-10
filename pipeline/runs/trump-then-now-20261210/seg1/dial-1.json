@@ -1,0 +1,72 @@
+{
+ "scored_at": "2026-12-10T22:13:01.172Z",
+ "cost_usd": 0,
+ "lines": {
+  "sotu2020-3": {
+   "status": "scored",
+   "score": 3,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "\"Everybody said\" it \"couldn't be done\" is a sweeping claim that makes the speaker's own win look bigger.",
+   "reason": "\"Everybody said\" it couldn't be done sets up \"I got it done\" as a personal triumph, though the speaker does share credit with Congress.",
+   "devices": [
+    "Self-praise"
+   ],
+   "device_detail": [
+    {
+     "label": "Self-praise",
+     "kind": "move",
+     "words": "but I got it done"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "Everybody said that criminal justice reform couldn't be done, but I got it done, and the people in this room got it done."
+  },
+  "sotu2020-2": {
+   "status": "scored",
+   "score": 2.2,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "The speaker calls his own side's law \"landmark\" and makes it the single cause of \"this second chance at life\". That is a mild boast.",
+   "reason": "A plain account of a passed law, tilted by the speaker's own word \"landmark\" and by giving his side sole credit with \"made possible because we passed\".",
+   "devices": [
+    "Self-praise"
+   ],
+   "device_detail": [
+    {
+     "label": "Self-praise",
+     "kind": "move",
+     "words": "we passed landmark criminal justice reform"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "This second chance at life is made possible because we passed landmark criminal justice reform into law."
+  },
+  "sotu2020-1": {
+   "status": "scored",
+   "score": 3,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "It is a boast about his own side: \"roaring economy\" plus the absolute \"for the first time ever\" make the economy's role bigger than the line supports.",
+   "reason": "\"Roaring economy\" and an unanchored \"for the first time ever\" give his own side credit as a verdict, not a sourced fact.",
+   "devices": [
+    "Unsupported superlative",
+    "Self-praise"
+   ],
+   "device_detail": [
+    {
+     "label": "Unsupported superlative",
+     "kind": "fallacy",
+     "words": "for the first time ever"
+    },
+    {
+     "label": "Self-praise",
+     "kind": "move",
+     "words": "Our roaring economy"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "Our roaring economy has, for the first time ever, given many former prisoners the ability to get a great job and a fresh start."
+  }
+ }
+}

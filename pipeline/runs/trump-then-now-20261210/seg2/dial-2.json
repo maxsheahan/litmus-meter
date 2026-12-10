@@ -1,0 +1,134 @@
+{
+ "scored_at": "2026-12-10T22:13:36.575Z",
+ "cost_usd": 0,
+ "lines": {
+  "quantico-3": {
+   "status": "scored",
+   "score": 2.7,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A firm statement of belief that age should not matter; it states his position rather than inflating the size of an event.",
+   "reason": "\"I don't care\" plus the exaggerated \"100 years old\" contrast brushes aside the boy's age with emotional force instead of argument.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "pathos",
+   "text": "I don't care if he's 12 years old or if he's 100 years old."
+  },
+  "quantico-2": {
+   "status": "scored",
+   "score": 3.6,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "The repeated epithet \"bad guy\" stands in place of facts and settles whether a 12-year-old suspect can change.",
+   "reason": "The repeated epithet \"bad guy\" gives a verdict on a 12-year-old suspect instead of a fact about him.",
+   "devices": [
+    "Name-calling",
+    "Repetition"
+   ],
+   "device_detail": [
+    {
+     "label": "Name-calling",
+     "kind": "move",
+     "words": "He's a bad guy"
+    },
+    {
+     "label": "Repetition",
+     "kind": "move",
+     "words": "bad guy, bad guy"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "He's a bad guy, bad guy."
+  },
+  "quantico-5": {
+   "status": "scored",
+   "score": 3.3,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "\"not going to change\" is an absolute verdict on a child's future, stated as fact and not supported by anything in the line.",
+   "reason": "\"not going to change\" presents a guess about a 12-year-old's whole future as settled fact.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "pathos",
+   "text": "And then he's not going to change either."
+  },
+  "quantico-1": {
+   "status": "scored",
+   "score": 2.3,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A specific charge against the age-based law, in plain words about the sentence length, with no absolute or catastrophe marker.",
+   "reason": "The line mostly describes the juvenile law, but \"go to a school for a year and be out\" makes the placement sound light.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "pathos",
+   "text": "I'll tell you what, this law is, because of his age, he's going to go to a school for a year and be out."
+  },
+  "quantico-4": {
+   "status": "scored",
+   "score": 3.8,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "The repeated epithet \"sick, sick\" is a character verdict, not a description of what the suspect did.",
+   "reason": "The repeated epithet \"sick, sick kid\" gives a verdict on a 12-year-old's character in place of any fact.",
+   "devices": [
+    "Name-calling",
+    "Repetition"
+   ],
+   "device_detail": [
+    {
+     "label": "Name-calling",
+     "kind": "move",
+     "words": "He's a sick, sick kid"
+    },
+    {
+     "label": "Repetition",
+     "kind": "move",
+     "words": "sick, sick"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "He's a sick, sick kid."
+  },
+  "quantico-6": {
+   "status": "scored",
+   "score": 2.8,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "The rhetorical question repeats the sweeping verdict that the child will never change, which is part of the stretch that began with \"sick, sick kid\".",
+   "reason": "The rhetorical question presents his view that a 12-year-old cannot change as something obvious, without giving any facts to back it.",
+   "devices": [
+    "Repetition"
+   ],
+   "device_detail": [
+    {
+     "label": "Repetition",
+     "kind": "move",
+     "words": "You think he's going to change?"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "You think he's going to change?"
+  },
+  "quantico-7": {
+   "status": "scored",
+   "score": 2.8,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "Makes a 12-year-old's inability to change a settled verdict and says anyone who doubts it is \"not in the right room\".",
+   "reason": "Answers his own question by telling anyone who thinks the boy can change that they don't belong here, which brushes the other view aside instead of engaging it.",
+   "devices": [
+    "Us vs. them"
+   ],
+   "device_detail": [
+    {
+     "label": "Us vs. them",
+     "kind": "move",
+     "words": "You're probably not in the right room"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "You're probably not in the right room."
+  }
+ }
+}

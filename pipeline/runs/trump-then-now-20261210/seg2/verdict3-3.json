@@ -1,0 +1,72 @@
+{
+ "verdict": {
+  "score": 3.4,
+  "band": "Mixed Signals",
+  "base": 3.44,
+  "raised": [],
+  "dims": {
+   "framing": 3.8,
+   "language": 3.6,
+   "sourcing": 3.5,
+   "fallacies": 2.8,
+   "structure": 3
+  },
+  "fallacies": [
+   {
+    "name": "Poisoning the well",
+    "words": "You think he's going to change?",
+    "def": "Discredits a source before you hear it."
+   }
+  ]
+ },
+ "style_name": "Verdict by label, doubters dismissed",
+ "summary_text": "The speaker said that, under the current law, the suspect would go to a school for about a year and then be released because of his age. The speaker called the suspect a bad guy and a sick kid. He said the suspect's age did not matter to him. The speaker said the suspect would not change. He said anyone who thought the suspect could change was probably not in the right room.",
+ "why": "The speaker answered whether a 12-year-old can change by labeling him \"a sick, sick kid\" and saying doubters are \"not in the right room\", without giving the other view.",
+ "line_stats": {
+  "lines": 7,
+  "score": 3.1,
+  "band": "Mixed Signals",
+  "counts": {
+   "Proportionate": 0,
+   "Grounded": 1,
+   "Mixed Signals": 4,
+   "Running Hot": 2,
+   "Hyperbolic": 0
+  },
+  "hottest": [
+   {
+    "seq": 3,
+    "text": "He's a sick, sick kid.",
+    "score": 3.8,
+    "reason": "The doubled epithet \"sick, sick kid\" gives a verdict on a 12-year-old suspect's character in place of any facts."
+   },
+   {
+    "seq": 1,
+    "text": "He's a bad guy, bad guy.",
+    "score": 3.6,
+    "reason": "The repeated epithet \"bad guy\" passes a verdict on a 12-year-old suspect instead of describing anything."
+   },
+   {
+    "seq": 4,
+    "text": "And then he's not going to change either.",
+    "score": 3.4,
+    "reason": "\"not going to change\" states a prediction about a 12-year-old's whole future as a settled fact."
+   }
+  ],
+  "calmest": [
+   {
+    "seq": 0,
+    "text": "I'll tell you what, this law is, because of his age, he's going to go to a school for a year and be out.",
+    "score": 2.3,
+    "reason": "Mostly a plain account of the juvenile law, but calling the placement \"a school for a year and be out\" casts it as lenient."
+   },
+   {
+    "seq": 2,
+    "text": "I don't care if he's 12 years old or if he's 100 years old.",
+    "score": 2.8,
+    "reason": "\"I don't care\" and the 12-versus-100 contrast dismiss the suspect's age outright, which steers more than it informs."
+   }
+  ]
+ },
+ "cost_usd": 0
+}

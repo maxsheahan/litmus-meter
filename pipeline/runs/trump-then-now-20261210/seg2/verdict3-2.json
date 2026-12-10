@@ -1,0 +1,79 @@
+{
+ "verdict": {
+  "score": 3.7,
+  "band": "Running Hot",
+  "base": 3.69,
+  "raised": [
+   "2 distinct logical fallacies: Ad hominem, Poisoning the well"
+  ],
+  "dims": {
+   "framing": 4,
+   "language": 3.8,
+   "sourcing": 3.8,
+   "fallacies": 3.2,
+   "structure": 3.2
+  },
+  "fallacies": [
+   {
+    "name": "Ad hominem",
+    "words": "He's a sick, sick kid.",
+    "def": "Attacks the person, not the argument."
+   },
+   {
+    "name": "Poisoning the well",
+    "words": "You think he's going to change?",
+    "def": "Discredits a source before you hear it."
+   }
+  ]
+ },
+ "style_name": "Character verdict with a dare to the room",
+ "summary_text": "The speaker said that because of the suspect's age, the law means he will go to a school for about a year and then be released. The speaker called the 12-year-old suspect a bad guy and a sick kid. The speaker said the suspect's age did not matter to him. The speaker said the suspect will not change. He suggested that anyone in the audience who thinks the suspect can change is probably in the wrong room.",
+ "why": "The passage gives a verdict on the suspect's character, calling him a \"sick, sick kid\", and says he will not change, while treating anyone who disagrees as \"not in the right room.\"",
+ "line_stats": {
+  "lines": 7,
+  "score": 3.1,
+  "band": "Mixed Signals",
+  "counts": {
+   "Proportionate": 0,
+   "Grounded": 1,
+   "Mixed Signals": 4,
+   "Running Hot": 2,
+   "Hyperbolic": 0
+  },
+  "hottest": [
+   {
+    "seq": 3,
+    "text": "He's a sick, sick kid.",
+    "score": 3.8,
+    "reason": "The doubled epithet \"sick, sick kid\" gives a verdict on a 12-year-old suspect's character in place of any facts."
+   },
+   {
+    "seq": 1,
+    "text": "He's a bad guy, bad guy.",
+    "score": 3.6,
+    "reason": "The repeated epithet \"bad guy\" passes a verdict on a 12-year-old suspect instead of describing anything."
+   },
+   {
+    "seq": 4,
+    "text": "And then he's not going to change either.",
+    "score": 3.4,
+    "reason": "\"not going to change\" states a prediction about a 12-year-old's whole future as a settled fact."
+   }
+  ],
+  "calmest": [
+   {
+    "seq": 0,
+    "text": "I'll tell you what, this law is, because of his age, he's going to go to a school for a year and be out.",
+    "score": 2.3,
+    "reason": "Mostly a plain account of the juvenile law, but calling the placement \"a school for a year and be out\" casts it as lenient."
+   },
+   {
+    "seq": 2,
+    "text": "I don't care if he's 12 years old or if he's 100 years old.",
+    "score": 2.8,
+    "reason": "\"I don't care\" and the 12-versus-100 contrast dismiss the suspect's age outright, which steers more than it informs."
+   }
+  ]
+ },
+ "cost_usd": 0
+}
