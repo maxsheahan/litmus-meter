@@ -1,14 +1,14 @@
 {
- "template": "template-meter64.html",
+ "template": "template-meter65.html",
  "speaker": "Troy Carter",
  "occasion": "NBC News, Meet the Press NOW \u00b7 Dec. 8, 2026",
  "voice": {
   "file": "clip.mp4",
   "video": "clip.mp4",
-  "start": 0.3,
+  "start": 0.4,
   "end": 65.3,
   "fade_out": 0.04,
-  "cut_note": "clip.mp4 = NBC News clip 274897989634 (Meet the Press NOW, Dec. 8, 2026) 143.0-212.0 s, cut from the one 180 s pull (source 35-215, 1080p HLS); clip time 0 = source 143.0. Footage in 0.30 (5 ms RMS: gap 0.18-0.42 at -43 to -50 dB, O'Donnell's 'Here' onset 0.47). Out 65.30 (gap 64.80-65.80 at -40 to -49 dB after Carter's 'analysis'; O'Donnell's 'Let me ask' onset 65.82). Not shown: the first question and Carter's first answer (source 39.9-143.4), given to the meter in the brief (video-plan.json)."
+  "cut_note": "clip.mp4 = NBC News clip 274897989634 (Meet the Press NOW, Dec. 8, 2026) 143.0-212.0 s, cut from the one 180 s pull (source 35-215, 1080p HLS); clip time 0 = source 143.0. Footage in 0.30 (5 ms RMS: gap 0.18-0.42 at -43 to -50 dB, O'Donnell's 'Here' onset 0.47). Out 65.30 (gap 64.80-65.80 at -40 to -49 dB after Carter's 'analysis'; O'Donnell's 'Let me ask' onset 65.82). Not shown: the first question and Carter's first answer (source 39.9-143.4), given to the meter in the brief (video-plan.json). v2 re-cut 2026-12-09: clip.mp4 = raw pull from source 108.0 s (= 143.0), conformed 29.97 -> 30 fps with the fps filter (one source frame repeated about every 33 s, inside clip.mp4; blending made foreign frames in a fast move at clip 4.5 s); footage in moved 0.30 -> 0.40, after NBC's own picture cut at ~0.35 and the blended frame at 0.367 (0.30 opened on two frames of the previous shot), still in the 0.18-0.42 gap before 'Here' (0.47)."
  },
  "source_line": "Video and audio: NBC News, Meet the Press NOW, December 8, 2026. Scored by the LITMUS meter on December 9.",
  "tagDelay": 0.1,
@@ -218,7 +218,7 @@
    {
     "id": "how",
     "title": "How he spoke",
-    "at": 7.4
+    "at": 8.3
    }
   ],
   "columns": [
@@ -262,7 +262,7 @@
   "lead": "Read the full story",
   "url": "litmustimes.com",
   "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered",
-  "secs": 4.45
+  "secs": 4.433
  },
  "hold": {
   "secs": 24.0
@@ -409,7 +409,8 @@
   "lines[].id": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
   "lines[].cont": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
   "lines[].badge": "one call per answer on screen: v64 stacks every claim's chips in a single clip and the 828 px row holds one badge + duck pair; later claims keep their call in the heat graph, count and card (Ducked: 6 of 6)",
-  "endcard.secs": "3.2 -> 4.45: end-card music tail (Max 2026-12-08), last narration line ends ~1.5 s before the file ends"
+  "endcard.secs": "3.2 -> 4.45: end-card music tail (Max 2026-12-08), last narration line ends ~1.5 s before the file ends",
+  "narration": "narration takes and their starts, for check_short items 13/14 (vo-v1 reused)"
  },
  "clips": [
   {
@@ -428,5 +429,24 @@
    "who": "<b>Rep. Troy Carter</b> (D-La.)",
    "asked": "Hard position on the funding bill if it keeps paying for the Iran war?"
   }
- ]
+ ],
+ "narration": {
+  "files": [
+   "vo-v1/01.wav",
+   "vo-v1/02.wav",
+   "vo-v1/03.wav",
+   "vo-v1/04.wav",
+   "vo-v1/05.wav",
+   "vo-v1/06.wav"
+  ],
+  "starts_after_close": [
+   0.4,
+   3.82,
+   8.4,
+   11.16,
+   15.74,
+   24.1
+  ],
+  "note": "vo-v1 takes from the v1 run (no new ElevenLabs spend); starts measured from the close of the final file"
+ }
 }
