@@ -2,7 +2,8 @@
 // render22 = render21 + footage crop (see SC below).
 // 2026-12-10: the piped page frames are full-range MJPEG (yuvj420p); the footage was overlaid onto them without a range
 // conversion, so its levels were stretched (wrong contrast, and check_short item 1 read fast moves as 1-2 frame slips).
-// The page is converted to tv-range yuv420p before the overlay.
+// The page is converted to tv-range yuv420p before the overlay. Body encode crf 18 -> 14: at 18 x264 flattened near-still
+// footage into repeated frames (check_short item 28).
 // render21 (2026-12-06, Blanche vs McCaul, template-meter21): render19 plus (1) spec.opening: the page's opening layer
 // (openingLayer(), transparent PNG) laid over spec.opening.footage, blurred-fill vertical, video only, for opening.secs, then the
 // body (as render19) appended, with the opening as silence on the voice track; (2) --stills <outdir> <t>...: composite single frames at
@@ -80,7 +81,7 @@ const vid = T.voice?.video ? (() => { // footage: cut to the span, held on its f
     `[2:v]fps=${FPS},${SC(b)},tpad=start_duration=${T.voice.lead}:start_mode=clone:stop_duration=30:stop_mode=clone,format=yuva420p,fade=t=out:st=${T.close.toFixed(3)}:d=0.4:alpha=1[f];[0:v]scale=in_range=jpeg:out_range=tv,format=yuv420p[pg];[pg][f]overlay=${b.x}:${b.y}:enable='lt(t,${(T.videoUntil ?? T.endcard).toFixed(3)})'[v]`, "-map", "[v]", "-map", "1:a"];
 })() : [];
 const ff = spawn("ffmpeg", ["-v", "error", "-y", "-f", "image2pipe", "-framerate", String(FPS), "-c:v", "mjpeg", "-i", "-", "-i", wavPath, ...vid,
-  "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-r", String(FPS), "-c:a", "aac", "-b:a", "160k", "-shortest", "-t", T.total.toFixed(3), "-movflags", "+faststart", outPath], { stdio: ["pipe", "inherit", "inherit"] });
+  "-c:v", "libx264", "-preset", "medium", "-crf", "14", "-pix_fmt", "yuv420p", "-r", String(FPS), "-c:a", "aac", "-b:a", "160k", "-shortest", "-t", T.total.toFixed(3), "-movflags", "+faststart", outPath], { stdio: ["pipe", "inherit", "inherit"] });
 const frames = Math.ceil(T.total * FPS);
 for (let f = 0; f < frames; f++) {
   await page.evaluate((t) => frame(t), f / FPS);
