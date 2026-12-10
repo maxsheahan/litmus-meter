@@ -1,0 +1,42 @@
+{
+ "scored_at": "2026-12-10T20:55:48.390Z",
+ "cost_usd": 0,
+ "lines": {
+  "kirk-1": {
+   "status": "scored",
+   "score": 1.1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "Signals agreement with the neighbor's answer in plain words; nothing enlarged or shrunk.",
+   "reason": "plain endorsement of the prior answer, I liked what he said",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "ethos",
+   "text": "I liked what he said."
+  },
+  "kirk-2": {
+   "status": "noclaim",
+   "score": 1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "Filler before he gives his own answer.",
+   "reason": "one-word filler, Okay",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "Okay."
+  },
+  "kirk-3": {
+   "status": "scored",
+   "score": 1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "Gives the answer when pressed to answer himself.",
+   "reason": "plain statement with the neutral verb won",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "Joe Biden won the popular vote in 2020."
+  }
+ }
+}

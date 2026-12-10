@@ -1,0 +1,20 @@
+spec_diff: spec-v1.json against /home/user/litmus-meter/pipeline/reference/spec-reference-v1.json
+  justified  answer_row: added: {"ducked": 2, "answered": []}  -- D1 duck reading
+  justified  card.answers_page: added: "lines"  -- template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)
+  justified  card.columns: added: [{"speaker": "Michael Chamberlain", "name": "Michael Chamberlain", "role": "Trum  -- template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)
+  justified  card.header: added: {"label": "Richard Blumenthal", "text": "Who won the popular vote in 2020?"}  -- template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)
+  justified  card.lean: true -> false  -- kind C segment: no report card
+  justified  card.moves: true -> false  -- kind C segment: no report card
+  justified  card.pages: added: [{"id": "lines", "title": "Line by line", "at": 0.0}]  -- template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)
+  justified  card.parts: added: false  -- template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)
+  justified  card.receipts: added: {"Michael Chamberlain": []}  -- template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)
+  justified  card.verdict: added: {}  -- template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)
+  justified  clips: added: [{"speaker": "Richard Blumenthal", "at": 0.0, "label": "Richard Blumenthal", "wh  -- one clip per speaking turn: the senator's interjections sit under his own name line
+  justified  hold.secs: 24.0 -> 9.2  -- kind C segment: no report card hold; compile_spec.py sets the slate
+  justified  template: "template-meter65.html" -> "template-meter66.html"  -- template-meter66.html (yosemite branch tip)
+  justified  lines[].chips: line key the reference does not carry  -- D1 duck reading: every Ducked line carries its duck chip
+  justified  lines[].id: line key the reference does not carry  -- v63+ structure
+  justified  lines[].marks: line key the reference does not carry  -- step 5a underlines (add_marks.py, picks.json)
+  justified  lines[].short: line key the reference does not carry  -- v63+ structure
+  justified  lines[].who: line key the reference does not carry  -- v63+ structure
+PASS: 0 unjustified or failing, 18 justified

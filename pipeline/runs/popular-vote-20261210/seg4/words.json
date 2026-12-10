@@ -1,0 +1,307 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | AMX_INT8 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": false,
+		"vocab": 51864,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/root/shorts-env/models/ggml-small.en.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:00,010"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 10
+			},
+			"text": ""
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,010",
+				"to": "00:00:00,570"
+			},
+			"offsets": {
+				"from": 10,
+				"to": 570
+			},
+			"text": " -Mr."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,570",
+				"to": "00:00:01,280"
+			},
+			"offsets": {
+				"from": 570,
+				"to": 1280
+			},
+			"text": " Kirk?"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,880",
+				"to": "00:00:03,880"
+			},
+			"offsets": {
+				"from": 3880,
+				"to": 3880
+			},
+			"text": " -I"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,880",
+				"to": "00:00:03,890"
+			},
+			"offsets": {
+				"from": 3880,
+				"to": 3890
+			},
+			"text": " liked"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,890",
+				"to": "00:00:04,090"
+			},
+			"offsets": {
+				"from": 3890,
+				"to": 4090
+			},
+			"text": " what"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,090",
+				"to": "00:00:04,420"
+			},
+			"offsets": {
+				"from": 4090,
+				"to": 4420
+			},
+			"text": " he"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,420",
+				"to": "00:00:06,160"
+			},
+			"offsets": {
+				"from": 4420,
+				"to": 6160
+			},
+			"text": " said."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,160",
+				"to": "00:00:06,470"
+			},
+			"offsets": {
+				"from": 6160,
+				"to": 6470
+			},
+			"text": " -Well,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,470",
+				"to": "00:00:06,660"
+			},
+			"offsets": {
+				"from": 6470,
+				"to": 6660
+			},
+			"text": " maybe"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,660",
+				"to": "00:00:06,780"
+			},
+			"offsets": {
+				"from": 6660,
+				"to": 6780
+			},
+			"text": " you"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,780",
+				"to": "00:00:06,820"
+			},
+			"offsets": {
+				"from": 6780,
+				"to": 6820
+			},
+			"text": " can"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,820",
+				"to": "00:00:07,130"
+			},
+			"offsets": {
+				"from": 6820,
+				"to": 7130
+			},
+			"text": " answer"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,130",
+				"to": "00:00:07,270"
+			},
+			"offsets": {
+				"from": 7130,
+				"to": 7270
+			},
+			"text": " the"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,270",
+				"to": "00:00:07,690"
+			},
+			"offsets": {
+				"from": 7270,
+				"to": 7690
+			},
+			"text": " question,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,690",
+				"to": "00:00:08,000"
+			},
+			"offsets": {
+				"from": 7690,
+				"to": 8000
+			},
+			"text": " too."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:08,000",
+				"to": "00:00:10,200"
+			},
+			"offsets": {
+				"from": 8000,
+				"to": 10200
+			},
+			"text": " -Okay."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:10,200",
+				"to": "00:00:10,480"
+			},
+			"offsets": {
+				"from": 10200,
+				"to": 10480
+			},
+			"text": " -Joe"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:10,480",
+				"to": "00:00:10,840"
+			},
+			"offsets": {
+				"from": 10480,
+				"to": 10840
+			},
+			"text": " Biden"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:10,840",
+				"to": "00:00:10,880"
+			},
+			"offsets": {
+				"from": 10840,
+				"to": 10880
+			},
+			"text": " won"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:10,880",
+				"to": "00:00:11,250"
+			},
+			"offsets": {
+				"from": 10880,
+				"to": 11250
+			},
+			"text": " the"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:11,250",
+				"to": "00:00:11,760"
+			},
+			"offsets": {
+				"from": 11250,
+				"to": 11760
+			},
+			"text": " popular"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:11,760",
+				"to": "00:00:12,050"
+			},
+			"offsets": {
+				"from": 11760,
+				"to": 12050
+			},
+			"text": " vote"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:12,050",
+				"to": "00:00:12,190"
+			},
+			"offsets": {
+				"from": 12050,
+				"to": 12190
+			},
+			"text": " in"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:12,190",
+				"to": "00:00:13,320"
+			},
+			"offsets": {
+				"from": 12190,
+				"to": 13320
+			},
+			"text": " 2020."
+		}
+	]
+}

@@ -1,0 +1,162 @@
+{
+ "template": "template-meter66.html",
+ "speaker": "Michael Chamberlain",
+ "occasion": "Senate Homeland Security Committee hearing \u00b7 Nov. 19, 2026",
+ "voice": {
+  "file": "clip.mp4",
+  "video": "clip.mp4",
+  "start": 0.0,
+  "end": 29.6,
+  "fade_out": 0.04,
+  "cut_note": "clip.mp4 = the same hearing, video seconds 2897.50-2927.10. In point inside silence (RMS -58 to -70 dB, video 2896.90-2897.80; 'Mr. Chamberlain' onset video 2897.81). Out point inside silence after 'four years.' (RMS -57 to -64 dB video 2926.90-2927.20; the senator's 'You know' onset video 2927.21). 20 ms fade in, 40 ms fade out. No internal cut."
+ },
+ "source_line": "Video and audio: U.S. Senate Committee on Homeland Security and Governmental Affairs, hearing of November 19, 2026. Scored by the LITMUS meter on December 10.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "Mr. Chamberlain, who won the popular vote in the 2020 election?",
+   "at": 0.01,
+   "until": 3.96,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "Again, you're supposed to be an independent official with objective and independent judgment as the head of the Office of Government Ethics.",
+   "at": 3.96,
+   "until": 13.48,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "Will you answer that question?",
+   "at": 13.48,
+   "until": 16.92,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Michael Chamberlain",
+   "text": "Joe Biden was the president for four years.",
+   "at": 16.92,
+   "until": 20.12,
+   "who": "<b>Michael Chamberlain</b> Trump nominee, ethics office director",
+   "id": "chamberlain-c1",
+   "chips": [],
+   "short": "President four years"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "He was the president for four years.",
+   "at": 20.12,
+   "until": 22.62,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "Did he win the popular vote in 2020?",
+   "at": 22.62,
+   "until": 27.56,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Michael Chamberlain",
+   "text": "Joe Biden was the president for four years.",
+   "at": 27.57,
+   "until": 29.08,
+   "who": "<b>Michael Chamberlain</b> Trump nominee, ethics office director",
+   "id": "chamberlain-c2",
+   "chips": [],
+   "short": "President four years"
+  }
+ ],
+ "card": {
+  "pages": [
+   {
+    "id": "lines",
+    "title": "Line by line",
+    "at": 0.0
+   }
+  ],
+  "columns": [
+   {
+    "speaker": "Michael Chamberlain",
+    "name": "Michael Chamberlain",
+    "role": "Trump nominee, ethics office director",
+    "answers": {
+     "ducked": 2,
+     "asked": 2
+    }
+   }
+  ],
+  "verdict": {},
+  "receipts": {
+   "Michael Chamberlain": []
+  },
+  "header": {
+   "label": "Richard Blumenthal",
+   "text": "Who won the popular vote in 2020?"
+  },
+  "answers_page": "lines",
+  "parts": false,
+  "moves": false,
+  "lean": false,
+  "noUse": true,
+  "gap": 28
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmustimes.com",
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered"
+ },
+ "hold": {
+  "secs": 24.0
+ },
+ "reference_note": "Built from pipeline/reference/spec-reference-v1.json for a kind C segment (popular-vote-20261210).",
+ "clips": [
+  {
+   "speaker": "Richard Blumenthal",
+   "at": 0.0,
+   "label": "Richard Blumenthal",
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)",
+   "asked": "Who won the popular vote in 2020?",
+   "question": true,
+   "answerer": "Michael Chamberlain"
+  },
+  {
+   "speaker": "Michael Chamberlain",
+   "at": 16.92,
+   "label": "Richard Blumenthal",
+   "who": "<b>Michael Chamberlain</b> Trump nominee, ethics office director",
+   "asked": "Who won the popular vote in 2020?"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "at": 20.12,
+   "label": "Richard Blumenthal",
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)",
+   "asked": "Who won the popular vote in 2020?",
+   "question": true,
+   "answerer": "Michael Chamberlain"
+  },
+  {
+   "speaker": "Michael Chamberlain",
+   "at": 27.57,
+   "label": "Richard Blumenthal",
+   "who": "<b>Michael Chamberlain</b> Trump nominee, ethics office director",
+   "asked": "Who won the popular vote in 2020?"
+  }
+ ],
+ "answer_row": {
+  "ducked": 2,
+  "answered": []
+ },
+ "deviations": {
+  "clips": "one clip per speaking turn: the senator's interjections sit under his own name line",
+  "card": "segment of a kind C compilation: no report card is shown; compile_spec.py draws the verdict card",
+  "lines[].who": "v63+ structure",
+  "lines[].id": "v63+ structure",
+  "lines[].short": "v63+ structure",
+  "answer_row": "D1 duck reading",
+  "template": "template-meter66.html (yosemite branch tip)"
+ }
+}

@@ -1,0 +1,120 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | AMX_INT8 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": false,
+		"vocab": 51864,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/root/shorts-env/models/ggml-small.en.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:07,140"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 7140
+			},
+			"text": " >> Mr. Losapio, who won the popular vote in 2020 in the presidential election?"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,140",
+				"to": "00:00:11,160"
+			},
+			"offsets": {
+				"from": 7140,
+				"to": 11160
+			},
+			"text": " >> I'm not going to answer the question about an election six years ago."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:11,160",
+				"to": "00:00:14,060"
+			},
+			"offsets": {
+				"from": 11160,
+				"to": 14060
+			},
+			"text": " What I'm here to answer is that- >> You're in charge of election security,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:14,060",
+				"to": "00:00:15,060"
+			},
+			"offsets": {
+				"from": 14060,
+				"to": 15060
+			},
+			"text": " correct?"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:15,060",
+				"to": "00:00:17,340"
+			},
+			"offsets": {
+				"from": 15060,
+				"to": 17340
+			},
+			"text": " >> I'm here to answer- >> You're supposed to look at the facts,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:17,340",
+				"to": "00:00:22,420"
+			},
+			"offsets": {
+				"from": 17340,
+				"to": 22420
+			},
+			"text": " and you're supposed to tell us the facts, so I'm asking you a factual question."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:22,420",
+				"to": "00:00:25,640"
+			},
+			"offsets": {
+				"from": 22420,
+				"to": 25640
+			},
+			"text": " >> My only involvement in the 2020 election was voting for the President of the United"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:25,640",
+				"to": "00:00:26,640"
+			},
+			"offsets": {
+				"from": 25640,
+				"to": 26640
+			},
+			"text": " States."
+		}
+	]
+}

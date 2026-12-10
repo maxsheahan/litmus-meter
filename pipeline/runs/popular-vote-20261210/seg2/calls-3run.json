@@ -1,0 +1,36 @@
+{
+ "chamberlain": {
+  "lines": [
+   {
+    "index": 0,
+    "text": "Joe Biden was the president for four years.",
+    "score": 1.2,
+    "dial": "downplaying",
+    "shrinks": true,
+    "inflates": false,
+    "call_or": "smaller",
+    "call": "smaller",
+    "runs_agree": 3,
+    "shrinks_what": "the popular vote question, answered with a different fact",
+    "move": "selective_answer"
+   },
+   {
+    "index": 1,
+    "text": "Joe Biden was the president for four years.",
+    "score": 1.3,
+    "dial": "downplaying",
+    "shrinks": true,
+    "inflates": false,
+    "call_or": "smaller",
+    "call": "smaller",
+    "runs_agree": 3,
+    "shrinks_what": "the repeated popular vote question, sidestepped again",
+    "move": "selective_answer"
+   }
+  ],
+  "claims": 2,
+  "made_smaller": 2,
+  "made_bigger": 0,
+  "unanimous_smaller": 2
+ }
+}

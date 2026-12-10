@@ -1,0 +1,151 @@
+{
+ "template": "template-meter66.html",
+ "speaker": "Mark Priebe",
+ "occasion": "Senate Homeland Security Committee hearing \u00b7 Nov. 19, 2026",
+ "voice": {
+  "file": "clip.mp4",
+  "video": "clip.mp4",
+  "start": 0.0,
+  "end": 17.18,
+  "fade_out": 0.04,
+  "cut_note": "clip.mp4 = the same hearing, video seconds 2941.95-2959.15. In point inside silence (RMS -59 to -68 dB video 2941.90-2942.14). Out point inside silence after '2020.' (RMS -60 to -67 dB video 2958.90-2959.19; the senator's 'Joe Biden won the popular vote. That is factually correct.' onset video 2959.30, left out). 20 ms fade in, 40 ms fade out. No internal cut."
+ },
+ "source_line": "Video and audio: U.S. Senate Committee on Homeland Security and Governmental Affairs, hearing of November 19, 2026. Scored by the LITMUS meter on December 10.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "Mr. Priebe, who won the popular vote in 2020?",
+   "at": 0.22,
+   "until": 3.54,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Mark Priebe",
+   "text": "Thank you, Senator, for that question.",
+   "at": 3.54,
+   "until": 6.5,
+   "who": "<b>Mark Priebe</b> Trump nominee, Education Dept. inspector general",
+   "id": "priebe-c1",
+   "chips": [],
+   "short": "Thanks"
+  },
+  {
+   "speaker": "Mark Priebe",
+   "text": "Joe Biden won the popular vote and was certified to be the President.",
+   "at": 6.5,
+   "until": 11.34,
+   "who": "<b>Mark Priebe</b> Trump nominee, Education Dept. inspector general",
+   "id": "priebe-c2",
+   "chips": [],
+   "short": "Biden won"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "Could you repeat that and speak up?",
+   "at": 11.34,
+   "until": 13.58,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Mark Priebe",
+   "text": "Joe Biden won the popular vote in 2020.",
+   "at": 13.58,
+   "until": 16.5,
+   "who": "<b>Mark Priebe</b> Trump nominee, Education Dept. inspector general",
+   "id": "priebe-c3",
+   "chips": [],
+   "short": "Biden won"
+  }
+ ],
+ "card": {
+  "pages": [
+   {
+    "id": "lines",
+    "title": "Line by line",
+    "at": 0.0
+   }
+  ],
+  "columns": [
+   {
+    "speaker": "Mark Priebe",
+    "name": "Mark Priebe",
+    "role": "Trump nominee, Education Dept. inspector general",
+    "answers": {
+     "ducked": 0,
+     "asked": 3
+    }
+   }
+  ],
+  "verdict": {},
+  "receipts": {
+   "Mark Priebe": []
+  },
+  "header": {
+   "label": "Richard Blumenthal",
+   "text": "Who won the popular vote in 2020?"
+  },
+  "answers_page": "lines",
+  "parts": false,
+  "moves": false,
+  "lean": false,
+  "noUse": true,
+  "gap": 28
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmustimes.com",
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered"
+ },
+ "hold": {
+  "secs": 24.0
+ },
+ "reference_note": "Built from pipeline/reference/spec-reference-v1.json for a kind C segment (popular-vote-20261210).",
+ "clips": [
+  {
+   "speaker": "Richard Blumenthal",
+   "at": 0.0,
+   "label": "Richard Blumenthal",
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)",
+   "asked": "Who won the popular vote in 2020?",
+   "question": true,
+   "answerer": "Mark Priebe"
+  },
+  {
+   "speaker": "Mark Priebe",
+   "at": 3.54,
+   "label": "Richard Blumenthal",
+   "who": "<b>Mark Priebe</b> Trump nominee, Education Dept. inspector general",
+   "asked": "Who won the popular vote in 2020?"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "at": 11.34,
+   "label": "Richard Blumenthal",
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)",
+   "asked": "Who won the popular vote in 2020?",
+   "question": true,
+   "answerer": "Mark Priebe"
+  },
+  {
+   "speaker": "Mark Priebe",
+   "at": 13.58,
+   "label": "Richard Blumenthal",
+   "who": "<b>Mark Priebe</b> Trump nominee, Education Dept. inspector general",
+   "asked": "Who won the popular vote in 2020?"
+  }
+ ],
+ "answer_row": {
+  "ducked": 0,
+  "answered": []
+ },
+ "deviations": {
+  "clips": "one clip per speaking turn: the senator's interjections sit under his own name line",
+  "card": "segment of a kind C compilation: no report card is shown; compile_spec.py draws the verdict card",
+  "lines[].who": "v63+ structure",
+  "lines[].id": "v63+ structure",
+  "lines[].short": "v63+ structure",
+  "answer_row": "D1 duck reading",
+  "template": "template-meter66.html (yosemite branch tip)"
+ }
+}

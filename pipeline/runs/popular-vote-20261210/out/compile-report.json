@@ -1,0 +1,111 @@
+{
+ "format": "same-question",
+ "segments": [
+  {
+   "seg": 1,
+   "num": "1",
+   "speaker": "Michael LoSapio",
+   "call": "ducked",
+   "claims": 2,
+   "down": 2,
+   "up": 0,
+   "ducked": 2,
+   "key_line": "I'm not going to answer the question about an election six years ago.",
+   "chips_not_shown": 1,
+   "credit": "U.S. Senate Committee on Homeland Security and Governmental Affairs",
+   "window": [
+    0.0,
+    26.66
+   ],
+   "offset": 0.0
+  },
+  {
+   "seg": 2,
+   "num": "2",
+   "speaker": "Michael Chamberlain",
+   "call": "ducked",
+   "claims": 2,
+   "down": 2,
+   "up": 0,
+   "ducked": 2,
+   "key_line": "Joe Biden was the president for four years.",
+   "chips_not_shown": 1,
+   "credit": "U.S. Senate Committee on Homeland Security and Governmental Affairs",
+   "window": [
+    0.0,
+    29.6
+   ],
+   "offset": 29.6667
+  },
+  {
+   "seg": 3,
+   "num": "3",
+   "speaker": "Mark Priebe",
+   "call": "answered",
+   "claims": 2,
+   "down": 0,
+   "up": 0,
+   "ducked": 0,
+   "key_line": "Joe Biden won the popular vote, was certified to be the President.",
+   "chips_not_shown": 0,
+   "credit": "U.S. Senate Committee on Homeland Security and Governmental Affairs",
+   "window": [
+    0.0,
+    17.18
+   ],
+   "offset": 62.2667
+  },
+  {
+   "seg": 4,
+   "num": "4",
+   "speaker": "Dennis Kirk",
+   "call": "answered",
+   "claims": 2,
+   "down": 0,
+   "up": 0,
+   "ducked": 0,
+   "key_line": "Joe Biden won the popular vote in 2020.",
+   "chips_not_shown": 0,
+   "credit": "U.S. Senate Committee on Homeland Security and Governmental Affairs",
+   "window": [
+    0.0,
+    13.42
+   ],
+   "offset": 82.4333
+  }
+ ],
+ "tape_seconds": 98.867,
+ "total_seconds": 104.57,
+ "numbering": "up",
+ "plan": [
+  {
+   "seg": 1,
+   "a": 0.0,
+   "dur": 26.6667,
+   "offset": 0.0,
+   "gap": 3.0
+  },
+  {
+   "seg": 2,
+   "a": 0.0,
+   "dur": 29.6,
+   "offset": 29.6667,
+   "gap": 3.0
+  },
+  {
+   "seg": 3,
+   "a": 0.0,
+   "dur": 17.1667,
+   "offset": 62.2667,
+   "gap": 3.0
+  },
+  {
+   "seg": 4,
+   "a": 0.0,
+   "dur": 13.4333,
+   "offset": 82.4333,
+   "gap": 3.0
+  }
+ ],
+ "note": "calls, counts and words come from each segment's own spec; nothing was scored here"
+}

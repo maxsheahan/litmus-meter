@@ -24,7 +24,8 @@ manifest.json:
                     "call": "ducked" | "answered" | "played down" | "played up" | "straight",   optional
                     "why": "one plain line under the call",                                      optional
                     "when": "2019",                   then-vs-now only: the year or date label
-                    "name": "...", "role": "..." } ] }   optional: the slate's name and role lines
+                    "name": "...", "role": "...",      optional: the slate's name and role lines
+                    "key_line": "kirk-c3" } ] }       optional: the line id that carries the segment's call (default: the first that fits)
 
 Writes <out-dir>/tape.mp4 (every segment at one size and loudness, a gap in page paper after each for its verdict card),
 <out-dir>/spec-c-v1.json and <out-dir>/compile-report.json. Exit 0, or 1 with every problem listed and nothing written."""
@@ -103,6 +104,12 @@ def segment(seg, spec, k, problems):
     pick = {"ducked": lambda h: any(is_duck(c) for c in h["chips"]), "played down": lambda h: h["call"] == "downplaying",
             "played up": lambda h: h["call"] == "overplaying"}.get(call, lambda h: True)
     key = next(h for h in heads if pick(h))
+    if seg.get("key_line"):   # 2026-12-10 (popular-vote audit v1, item 1): "answered" lands on the first head by default, which can be an
+        # aside the meter scored ("I liked what he said."); the manifest may name the head that carries the call, checked against the call
+        kh = next((h for h in heads if h.get("id") == seg["key_line"]), None)
+        if kh is None or not pick(kh):
+            problems.append("%s: key_line %r is not a head that carries the call %r" % (tag, seg["key_line"], call)); return None
+        key = kh
     dropped = 0
     for h in heads:   # one call per segment (Max 2026-12-07): the key head carries it, every other head keeps heat, appeal and its bar
         if h is key:

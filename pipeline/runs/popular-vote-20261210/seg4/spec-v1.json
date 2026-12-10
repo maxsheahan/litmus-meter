@@ -1,0 +1,329 @@
+{
+ "template": "template-meter66.html",
+ "speaker": "Dennis Kirk",
+ "occasion": "Senate Homeland Security Committee hearing \u00b7 Nov. 19, 2026",
+ "voice": {
+  "file": "clip.mp4",
+  "video": "clip.mp4",
+  "start": 0.0,
+  "end": 13.42,
+  "fade_out": 0.04,
+  "cut_note": "clip.mp4 = the same hearing, video seconds 2962.50-2975.94. In point inside silence (RMS -60 to -74 dB video 2962.20-2962.70; 'Mr. Kirk?' onset video 2962.71). Out point inside silence after '2020.' (RMS -57 to -66 dB video 2975.86-2975.99; Mr. Chamberlain's 'Joe Biden was the President for--' onset video 2976.0, left out). 20 ms fade in, 40 ms fade out. No internal cut."
+ },
+ "source_line": "Video and audio: U.S. Senate Committee on Homeland Security and Governmental Affairs, hearing of November 19, 2026. Scored by the LITMUS meter on December 10.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "Mr. Kirk?",
+   "at": 0.01,
+   "until": 1.28,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Dennis Kirk",
+   "text": "I liked what he said.",
+   "at": 3.88,
+   "until": 6.16,
+   "who": "<b>Dennis Kirk</b> Trump nominee, Interior watchdog",
+   "id": "kirk-c1",
+   "chips": [],
+   "short": "Liked his answer",
+   "claim": true,
+   "heat": 1.2,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "ethos",
+   "use": "plain"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "Well, maybe you can answer the question, too.",
+   "at": 6.16,
+   "until": 8.0,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Dennis Kirk",
+   "text": "Okay.",
+   "at": 8.0,
+   "until": 10.2,
+   "who": "<b>Dennis Kirk</b> Trump nominee, Interior watchdog",
+   "id": "kirk-c2",
+   "chips": [],
+   "short": "Okay",
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": null,
+   "use": null
+  },
+  {
+   "speaker": "Dennis Kirk",
+   "text": "Joe Biden won the popular vote in 2020.",
+   "at": 10.2,
+   "until": 13.32,
+   "who": "<b>Dennis Kirk</b> Trump nominee, Interior watchdog",
+   "id": "kirk-c3",
+   "chips": [],
+   "short": "Biden won",
+   "claim": true,
+   "heat": 1,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain",
+   "marks": [
+    {
+     "words": "Joe Biden won",
+     "at0": 10.2,
+     "at1": 10.88
+    }
+   ]
+  }
+ ],
+ "card": {
+  "pages": [
+   {
+    "id": "lines",
+    "title": "Line by line",
+    "at": 0.0
+   }
+  ],
+  "columns": [
+   {
+    "speaker": "Dennis Kirk",
+    "name": "Dennis Kirk",
+    "role": "Trump nominee, Interior watchdog",
+    "answers": {
+     "ducked": 0,
+     "asked": 3
+    }
+   }
+  ],
+  "verdict": {
+   "Dennis Kirk": {
+    "c": "s",
+    "stamp": "Straight",
+    "line": "2 of 2 straight."
+   }
+  },
+  "receipts": {
+   "Dennis Kirk": []
+  },
+  "header": {
+   "label": "Richard Blumenthal",
+   "text": "Who won the popular vote in 2020?"
+  },
+  "answers_page": "lines",
+  "parts": false,
+  "moves": false,
+  "lean": false,
+  "noUse": true,
+  "gap": 28
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmustimes.com",
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered"
+ },
+ "hold": {
+  "secs": 9.2
+ },
+ "reference_note": "Built from pipeline/reference/spec-reference-v1.json for a kind C segment (popular-vote-20261210).",
+ "clips": [
+  {
+   "speaker": "Richard Blumenthal",
+   "at": 0.0,
+   "label": "Richard Blumenthal",
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)",
+   "asked": "Who won the popular vote in 2020?",
+   "question": true,
+   "answerer": "Dennis Kirk"
+  },
+  {
+   "speaker": "Dennis Kirk",
+   "at": 3.88,
+   "label": "Richard Blumenthal",
+   "who": "<b>Dennis Kirk</b> Trump nominee, Interior watchdog",
+   "asked": "Who won the popular vote in 2020?"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "at": 6.16,
+   "label": "Richard Blumenthal",
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)",
+   "asked": "Who won the popular vote in 2020?",
+   "question": true,
+   "answerer": "Dennis Kirk"
+  },
+  {
+   "speaker": "Dennis Kirk",
+   "at": 8.0,
+   "label": "Richard Blumenthal",
+   "who": "<b>Dennis Kirk</b> Trump nominee, Interior watchdog",
+   "asked": "Who won the popular vote in 2020?"
+  }
+ ],
+ "answer_row": {
+  "ducked": 0,
+  "answered": []
+ },
+ "deviations": {
+  "clips": "one clip per speaking turn: the senator's interjections sit under his own name line",
+  "lines[].who": "v63+ structure",
+  "lines[].id": "v63+ structure",
+  "lines[].short": "v63+ structure",
+  "answer_row": "D1 duck reading",
+  "template": "template-meter66.html (yosemite branch tip)",
+  "card.answers_page": "template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)",
+  "card.columns": "template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)",
+  "card.header": "template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)",
+  "card.pages": "template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)",
+  "card.parts": "template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)",
+  "card.receipts": "template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)",
+  "card.verdict": "template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)",
+  "card.lean": "kind C segment: no report card",
+  "card.moves": "kind C segment: no report card",
+  "hold.secs": "kind C segment: no report card hold; compile_spec.py sets the slate",
+  "lines[].chips": "D1 duck reading: every Ducked line carries its duck chip",
+  "lines[].marks": "step 5a underlines (add_marks.py, picks.json)",
+  "report.speakers": "template-meter63+ structure"
+ },
+ "asked": "Who won the popular vote in 2020?",
+ "report": {
+  "style": "not scored",
+  "heat": 1.1,
+  "band": "Proportionate",
+  "dims": [
+   [
+    "framing",
+    "How he framed it",
+    1.1,
+    false
+   ],
+   [
+    "language",
+    "Loaded words",
+    1.1,
+    false
+   ],
+   [
+    "sourcing",
+    "One-sided",
+    1.1,
+    false
+   ],
+   [
+    "fallacies",
+    "Faulty reasoning",
+    1.1,
+    false
+   ],
+   [
+    "structure",
+    "Built for effect",
+    1.1,
+    false
+   ]
+  ],
+  "fallacies": [],
+  "moves": [],
+  "appeals": {
+   "facts": 1,
+   "trust": 1,
+   "emotion": 0
+  },
+  "hottest": {
+   "score": 1.2,
+   "text": "I liked what he said.",
+   "short": "I liked what he said."
+  },
+  "use": {
+   "numbers": 1,
+   "narrower": 0,
+   "credit": 0,
+   "bigger": 0,
+   "plain": 2
+  },
+  "run": {
+   "dial": "video-dial.json",
+   "readings": "video-readings.json",
+   "verdict": "verdict.json"
+  },
+  "speakers": {
+   "Dennis Kirk": {
+    "style": "not scored",
+    "heat": 1.1,
+    "band": "Proportionate",
+    "dims": [
+     [
+      "framing",
+      "How he framed it",
+      1.1,
+      false
+     ],
+     [
+      "language",
+      "Loaded words",
+      1.1,
+      false
+     ],
+     [
+      "sourcing",
+      "One-sided",
+      1.1,
+      false
+     ],
+     [
+      "fallacies",
+      "Faulty reasoning",
+      1.1,
+      false
+     ],
+     [
+      "structure",
+      "Built for effect",
+      1.1,
+      false
+     ]
+    ],
+    "fallacies": [],
+    "moves": [],
+    "appeals": {
+     "facts": 1,
+     "trust": 1,
+     "emotion": 0
+    },
+    "hottest": {
+     "score": 1.2,
+     "text": "I liked what he said.",
+     "short": "I liked what he said."
+    },
+    "use": {
+     "numbers": 1,
+     "narrower": 0,
+     "credit": 0,
+     "bigger": 0,
+     "plain": 2
+    }
+   }
+  }
+ },
+ "target": {
+  "smaller": "",
+  "source": "calls-3run.json: no line made smaller in any run",
+  "scope": "line",
+  "from_at": 3.88
+ }
+}

@@ -1,0 +1,184 @@
+{
+ "template": "template-meter66.html",
+ "speaker": "Michael LoSapio",
+ "occasion": "Senate Homeland Security Committee hearing \u00b7 Nov. 19, 2026",
+ "voice": {
+  "file": "clip.mp4",
+  "video": "clip.mp4",
+  "start": 0.0,
+  "end": 26.66,
+  "fade_out": 0.04,
+  "cut_note": "clip.mp4 = U.S. Senate Committee on Homeland Security and Governmental Affairs, Nominations hearing of Nov. 19, 2026 (senate.gov ISVP comm=govtaff filename=govtaff111926, 1280x720), video seconds 2847.50-2874.15. In point inside silence (5 ms RMS -60 to -66 dB, video 2847.25-2848.60; the senator's 'Mr.' onset video 2848.61). Out point inside silence after 'United States.' (RMS falls under -55 dB from video 2874.00; the senator's 'You're ducking the question?' follows). 20 ms fade in, 40 ms fade out. No internal cut."
+ },
+ "source_line": "Video and audio: U.S. Senate Committee on Homeland Security and Governmental Affairs, hearing of November 19, 2026. Scored by the LITMUS meter on December 10.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "Mr. LoSapio, who won the popular vote in 2020 in the presidential election?",
+   "at": 0.26,
+   "until": 7.14,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Michael LoSapio",
+   "text": "I'm not going to answer the question about an election six years ago.",
+   "at": 7.27,
+   "until": 11.16,
+   "who": "<b>Michael LoSapio</b> Trump nominee, CISA director",
+   "id": "losapio-c1",
+   "chips": [],
+   "short": "Won't answer"
+  },
+  {
+   "speaker": "Michael LoSapio",
+   "text": "What I'm here to answer is that-",
+   "at": 11.16,
+   "until": 12.32,
+   "who": "<b>Michael LoSapio</b> Trump nominee, CISA director",
+   "id": "losapio-c2",
+   "chips": [],
+   "short": "Here to answer"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "You're in charge of election security, correct?",
+   "at": 12.41,
+   "until": 15.06,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Michael LoSapio",
+   "text": "I'm here to answer-",
+   "at": 15.17,
+   "until": 16.13,
+   "who": "<b>Michael LoSapio</b> Trump nominee, CISA director",
+   "id": "losapio-c3",
+   "chips": [],
+   "short": "Here to answer"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "You're supposed to look at the facts, and you're supposed to tell us the facts, so I'm asking you a factual question.",
+   "at": 16.17,
+   "until": 22.42,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Michael LoSapio",
+   "text": "My only involvement in the 2020 election was voting for the President of the United States.",
+   "at": 22.5,
+   "until": 26.64,
+   "who": "<b>Michael LoSapio</b> Trump nominee, CISA director",
+   "id": "losapio-c4",
+   "chips": [],
+   "short": "Only voted"
+  }
+ ],
+ "card": {
+  "pages": [
+   {
+    "id": "lines",
+    "title": "Line by line",
+    "at": 0.0
+   }
+  ],
+  "columns": [
+   {
+    "speaker": "Michael LoSapio",
+    "name": "Michael LoSapio",
+    "role": "Trump nominee, CISA director",
+    "answers": {
+     "ducked": 4,
+     "asked": 4
+    }
+   }
+  ],
+  "verdict": {},
+  "receipts": {
+   "Michael LoSapio": []
+  },
+  "header": {
+   "label": "Richard Blumenthal",
+   "text": "Who won the popular vote in 2020?"
+  },
+  "answers_page": "lines",
+  "parts": false,
+  "moves": false,
+  "lean": false,
+  "noUse": true,
+  "gap": 28
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmustimes.com",
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered"
+ },
+ "hold": {
+  "secs": 24.0
+ },
+ "reference_note": "Built from pipeline/reference/spec-reference-v1.json for a kind C segment (popular-vote-20261210).",
+ "clips": [
+  {
+   "speaker": "Richard Blumenthal",
+   "at": 0.0,
+   "label": "Richard Blumenthal",
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)",
+   "asked": "Who won the popular vote in 2020?",
+   "question": true,
+   "answerer": "Michael LoSapio"
+  },
+  {
+   "speaker": "Michael LoSapio",
+   "at": 7.27,
+   "label": "Richard Blumenthal",
+   "who": "<b>Michael LoSapio</b> Trump nominee, CISA director",
+   "asked": "Who won the popular vote in 2020?"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "at": 12.41,
+   "label": "Richard Blumenthal",
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)",
+   "asked": "Who won the popular vote in 2020?",
+   "question": true,
+   "answerer": "Michael LoSapio"
+  },
+  {
+   "speaker": "Michael LoSapio",
+   "at": 15.17,
+   "label": "Richard Blumenthal",
+   "who": "<b>Michael LoSapio</b> Trump nominee, CISA director",
+   "asked": "Who won the popular vote in 2020?"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "at": 16.17,
+   "label": "Richard Blumenthal",
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)",
+   "asked": "Who won the popular vote in 2020?",
+   "question": true,
+   "answerer": "Michael LoSapio"
+  },
+  {
+   "speaker": "Michael LoSapio",
+   "at": 22.5,
+   "label": "Richard Blumenthal",
+   "who": "<b>Michael LoSapio</b> Trump nominee, CISA director",
+   "asked": "Who won the popular vote in 2020?"
+  }
+ ],
+ "answer_row": {
+  "ducked": 4,
+  "answered": []
+ },
+ "deviations": {
+  "clips": "one clip per speaking turn: the senator's interjections sit under his own name line",
+  "card": "segment of a kind C compilation: no report card is shown; compile_spec.py draws the verdict card",
+  "lines[].who": "v63+ structure",
+  "lines[].id": "v63+ structure",
+  "lines[].short": "v63+ structure",
+  "answer_row": "D1 duck reading",
+  "template": "template-meter66.html (yosemite branch tip)"
+ }
+}

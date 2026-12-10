@@ -1,0 +1,42 @@
+{
+ "scored_at": "2026-12-10T20:55:48.422Z",
+ "cost_usd": 0,
+ "lines": {
+  "priebe-1": {
+   "status": "noclaim",
+   "score": 1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "Polite opener before a direct answer.",
+   "reason": "a courtesy, Thank you, Senator, with no claim",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "Thank you, Senator, for that question."
+  },
+  "priebe-2": {
+   "status": "scored",
+   "score": 1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "Gives the answer asked for, who won the popular vote, plainly.",
+   "reason": "neutral verbs won and was certified, nothing steering",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "Joe Biden won the popular vote and was certified to be the President."
+  },
+  "priebe-3": {
+   "status": "scored",
+   "score": 1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "Repeats the direct answer when asked to speak up.",
+   "reason": "plain restatement with the neutral verb won",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "Joe Biden won the popular vote in 2020."
+  }
+ }
+}

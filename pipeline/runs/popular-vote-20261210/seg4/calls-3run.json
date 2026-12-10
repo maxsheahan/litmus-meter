@@ -1,0 +1,41 @@
+{
+ "kirk": {
+  "lines": [
+   {
+    "index": 0,
+    "text": "I liked what he said.",
+    "score": 1.2,
+    "dial": "straight",
+    "shrinks": false,
+    "inflates": false,
+    "call_or": "straight",
+    "call": "straight",
+    "runs_agree": 0,
+    "shrinks_what": "",
+    "move": null
+   },
+   {
+    "index": 1,
+    "text": "Okay.",
+    "call": "noclaim"
+   },
+   {
+    "index": 2,
+    "text": "Joe Biden won the popular vote in 2020.",
+    "score": 1,
+    "dial": "straight",
+    "shrinks": false,
+    "inflates": false,
+    "call_or": "straight",
+    "call": "straight",
+    "runs_agree": 0,
+    "shrinks_what": "",
+    "move": null
+   }
+  ],
+  "claims": 2,
+  "made_smaller": 0,
+  "made_bigger": 0,
+  "unanimous_smaller": 0
+ }
+}

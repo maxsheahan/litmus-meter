@@ -1,0 +1,52 @@
+{
+ "scored_at": "2026-12-10T20:55:48.340Z",
+ "cost_usd": 0,
+ "lines": {
+  "chamberlain-1": {
+   "status": "scored",
+   "score": 1.1,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Asked who won the popular vote, gives his years in office instead.",
+   "reason": "plain statement, was the president for four years, no loaded words",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "Joe Biden was the president for four years"
+    }
+   ],
+   "appeal": "logos",
+   "text": "Joe Biden was the president for four years."
+  },
+  "chamberlain-2": {
+   "status": "scored",
+   "score": 1.3,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Asked directly did he win the popular vote, repeats the four years fact instead.",
+   "reason": "repeats was the president for four years in calm words after the follow-up",
+   "devices": [
+    "Repetition",
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Repetition",
+     "kind": "move",
+     "words": "Joe Biden was the president for four years"
+    },
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "was the president for four years"
+    }
+   ],
+   "appeal": "logos",
+   "text": "Joe Biden was the president for four years."
+  }
+ }
+}

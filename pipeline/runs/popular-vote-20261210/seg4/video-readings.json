@@ -1,0 +1,35 @@
+{
+ "scored_at": "2026-12-10T20:55:05.721Z",
+ "cost_usd": 0,
+ "lines": {
+  "kirk-1": {
+   "shrinks": false,
+   "shrinks_what": "",
+   "inflates": false,
+   "inflates_what": "",
+   "cached": 0,
+   "text": "I liked what he said."
+  },
+  "kirk-3": {
+   "shrinks": false,
+   "shrinks_what": "",
+   "inflates": false,
+   "inflates_what": "",
+   "cached": 0,
+   "text": "Joe Biden won the popular vote in 2020."
+  },
+  "kirk-2": {
+   "shrinks": false,
+   "shrinks_what": "",
+   "inflates": false,
+   "inflates_what": "",
+   "cached": 0,
+   "text": "Okay."
+  }
+ },
+ "combined_from": [
+  "readings-1.json",
+  "readings-2.json",
+  "readings-3.json"
+ ]
+}

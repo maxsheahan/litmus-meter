@@ -1,0 +1,43 @@
+{
+ "scored_at": "2026-12-10T20:55:05.718Z",
+ "cost_usd": 0,
+ "lines": {
+  "losapio-1": {
+   "shrinks": true,
+   "shrinks_what": "the 2020 popular vote question, refused as six years old",
+   "inflates": false,
+   "inflates_what": "",
+   "cached": 0,
+   "text": "I'm not going to answer the question about an election six years ago."
+  },
+  "losapio-3": {
+   "shrinks": true,
+   "shrinks_what": "the popular vote question, turned toward another topic",
+   "inflates": false,
+   "inflates_what": "",
+   "cached": 0,
+   "text": "I'm here to answer-"
+  },
+  "losapio-2": {
+   "shrinks": true,
+   "shrinks_what": "the popular vote question, turned toward another topic",
+   "inflates": false,
+   "inflates_what": "",
+   "cached": 0,
+   "text": "What I'm here to answer is that-"
+  },
+  "losapio-4": {
+   "shrinks": true,
+   "shrinks_what": "the popular vote question, answered with his own vote",
+   "inflates": false,
+   "inflates_what": "",
+   "cached": 0,
+   "text": "My only involvement in the 2020 election was voting for the President of the United States."
+  }
+ },
+ "combined_from": [
+  "readings-1.json",
+  "readings-2.json",
+  "readings-3.json"
+ ]
+}

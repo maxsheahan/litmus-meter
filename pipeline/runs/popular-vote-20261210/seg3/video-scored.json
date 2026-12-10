@@ -1,0 +1,22 @@
+{
+ "lines": [
+  {
+   "seq": 1,
+   "text": "Joe Biden won the popular vote and was certified to be the President.",
+   "score": 1,
+   "reason": "neutral verbs won and was certified, no loaded words",
+   "status": "scored",
+   "devices": [],
+   "appeal": "logos"
+  },
+  {
+   "seq": 2,
+   "text": "Joe Biden won the popular vote in 2020.",
+   "score": 1,
+   "reason": "plain statement of an outcome with a neutral verb, won",
+   "status": "scored",
+   "devices": [],
+   "appeal": "logos"
+  }
+ ]
+}

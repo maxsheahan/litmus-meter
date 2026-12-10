@@ -1,0 +1,727 @@
+{
+ "kind": "C",
+ "format": "same-question",
+ "template": "template-meter66.html",
+ "speaker": "Michael LoSapio",
+ "occasion": "",
+ "voice": {
+  "file": "tape.mp4",
+  "video": "tape.mp4",
+  "start": 0.0,
+  "end": 98.8667,
+  "fade_out": 0.04,
+  "cut_note": "tape.mp4 built by compile_spec.py: seg 1 = U.S. Senate Committee on Homeland Security and Governmental Affairs 0.00-26.67 at tape 0.00; seg 2 = U.S. Senate Committee on Homeland Security and Governmental Affairs 0.00-29.60 at tape 29.67; seg 3 = U.S. Senate Committee on Homeland Security and Governmental Affairs 0.00-17.17 at tape 62.27; seg 4 = U.S. Senate Committee on Homeland Security and Governmental Affairs 0.00-13.43 at tape 82.43"
+ },
+ "source_line": "Video: U.S. Senate Committee on Homeland Security and Governmental Affairs. Scored by the LITMUS meter on December 10.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "Mr. LoSapio, who won the popular vote in 2020 in the presidential election?",
+   "at": 1.1,
+   "until": 7.14,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Michael LoSapio",
+   "text": "I'm not going to answer the question about an election six years ago.",
+   "at": 7.27,
+   "until": 11.16,
+   "who": "<b>Michael LoSapio</b> Trump nominee, cyber defense agency",
+   "id": "s1-losapio-c1",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "Won't answer",
+   "claim": true,
+   "heat": 1.7,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "the 2020 popular vote question, refused as six years old",
+   "grew": null,
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "I'm not going to answer the question"
+   },
+   "appeal": "logos",
+   "use": "narrower",
+   "marks": [
+    {
+     "words": "not going to answer the question",
+     "at0": 7.6,
+     "at1": 9.19,
+     "timing_note": "moved to the onset short-check measured on the v1 render (RMS + whisper), full-check item 5/6"
+    }
+   ],
+   "key": true,
+   "badge": false
+  },
+  {
+   "speaker": "Michael LoSapio",
+   "text": "What I'm here to answer is that-",
+   "at": 11.16,
+   "until": 12.32,
+   "who": "<b>Michael LoSapio</b> Trump nominee, cyber defense agency",
+   "id": "s1-losapio-c2",
+   "chips": [],
+   "short": "Here to answer",
+   "claim": false,
+   "heat": 1.4,
+   "status": "noclaim",
+   "call": null,
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": null,
+   "use": null
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "You're in charge of election security, correct?",
+   "at": 12.41,
+   "until": 15.06,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Michael LoSapio",
+   "text": "I'm here to answer-",
+   "at": 15.17,
+   "until": 16.13,
+   "who": "<b>Michael LoSapio</b> Trump nominee, cyber defense agency",
+   "id": "s1-losapio-c3",
+   "chips": [],
+   "short": "Here to answer",
+   "claim": false,
+   "heat": 1.3,
+   "status": "noclaim",
+   "call": null,
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": null,
+   "use": null
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "You're supposed to look at the facts, and you're supposed to tell us the facts, so I'm asking you a factual question.",
+   "at": 16.17,
+   "until": 22.42,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Michael LoSapio",
+   "text": "My only involvement in the 2020 election was voting for the President of the United States.",
+   "at": 22.5,
+   "until": 26.64,
+   "who": "<b>Michael LoSapio</b> Trump nominee, cyber defense agency",
+   "id": "s1-losapio-c4",
+   "chips": [],
+   "short": "Only voted",
+   "claim": true,
+   "heat": 1.5,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "the popular vote question, answered with his own vote",
+   "grew": null,
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "My only involvement in the 2020 election"
+   },
+   "appeal": "ethos",
+   "use": "narrower",
+   "marks": [
+    {
+     "words": "My only involvement",
+     "at0": 22.5,
+     "at1": 23.18
+    }
+   ],
+   "badge": false
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "Mr. Chamberlain, who won the popular vote in the 2020 election?",
+   "at": 29.967,
+   "until": 33.627,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "Again, you're supposed to be an independent official with objective and independent judgment as the head of the Office of Government Ethics.",
+   "at": 33.627,
+   "until": 43.147,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "Will you answer that question?",
+   "at": 43.147,
+   "until": 46.587,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Michael Chamberlain",
+   "text": "Joe Biden was the president for four years.",
+   "at": 46.587,
+   "until": 49.787,
+   "who": "<b>Michael Chamberlain</b> Trump nominee, ethics office",
+   "id": "s2-chamberlain-c1",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "President four years",
+   "claim": true,
+   "heat": 1.2,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "the popular vote question, answered with a different fact",
+   "grew": null,
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "Joe Biden was the president for four years"
+   },
+   "appeal": "logos",
+   "use": "narrower",
+   "marks": [
+    {
+     "words": "the president",
+     "at0": 47.237,
+     "at1": 48.507,
+     "timing_note": "moved to the onset short-check measured on the v1 render (RMS + whisper), full-check item 5/6"
+    }
+   ],
+   "key": true,
+   "badge": false
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "He was the president for four years.",
+   "at": 49.787,
+   "until": 52.287,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "Did he win the popular vote in 2020?",
+   "at": 52.287,
+   "until": 57.227,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Michael Chamberlain",
+   "text": "Joe Biden was the president for four years.",
+   "at": 57.237,
+   "until": 58.747,
+   "who": "<b>Michael Chamberlain</b> Trump nominee, ethics office",
+   "id": "s2-chamberlain-c2",
+   "chips": [],
+   "short": "President four years",
+   "claim": true,
+   "heat": 1.3,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "the repeated popular vote question, sidestepped again",
+   "grew": null,
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "Joe Biden was the president for four years"
+   },
+   "appeal": "logos",
+   "use": "narrower",
+   "marks": [
+    {
+     "words": "the president",
+     "at0": 57.757,
+     "at1": 58.127
+    }
+   ],
+   "badge": false
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "Mr. Priebe, who won the popular vote in 2020?",
+   "at": 62.487,
+   "until": 65.807,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Mark Priebe",
+   "text": "Thank you, Senator, for that question.",
+   "at": 65.807,
+   "until": 68.767,
+   "who": "<b>Mark Priebe</b> Trump nominee, Education watchdog",
+   "id": "s3-priebe-c1",
+   "chips": [],
+   "short": "Thanks",
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": null,
+   "use": null
+  },
+  {
+   "speaker": "Mark Priebe",
+   "text": "Joe Biden won the popular vote, was certified to be the President.",
+   "at": 68.767,
+   "until": 73.607,
+   "who": "<b>Mark Priebe</b> Trump nominee, Education watchdog",
+   "id": "s3-priebe-c2",
+   "chips": [
+    {
+     "kind": "answered",
+     "label": "Answered the question",
+     "source": "D1 duck reading: no duck in the segment"
+    }
+   ],
+   "short": "Biden won",
+   "claim": true,
+   "heat": 1,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain",
+   "full_text": "Joe Biden won the popular vote and was certified to be the President.",
+   "key": true,
+   "badge": false
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "Could you repeat that and speak up?",
+   "at": 73.607,
+   "until": 75.847,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Mark Priebe",
+   "text": "Joe Biden won the popular vote in 2020.",
+   "at": 75.847,
+   "until": 78.767,
+   "who": "<b>Mark Priebe</b> Trump nominee, Education watchdog",
+   "id": "s3-priebe-c3",
+   "chips": [],
+   "short": "Biden won",
+   "claim": true,
+   "heat": 1,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain",
+   "marks": [
+    {
+     "words": "Joe Biden won",
+     "at0": 75.987,
+     "at1": 77.267,
+     "timing_note": "moved to the onset short-check measured on the v1 render (RMS + whisper), full-check item 5/6"
+    }
+   ],
+   "badge": false
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "Mr. Kirk?",
+   "at": 82.443,
+   "until": 83.713,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Dennis Kirk",
+   "text": "I liked what he said.",
+   "at": 86.313,
+   "until": 88.593,
+   "who": "<b>Dennis Kirk</b> Trump nominee, Interior watchdog",
+   "id": "s4-kirk-c1",
+   "chips": [],
+   "short": "Liked his answer",
+   "claim": true,
+   "heat": 1.2,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "ethos",
+   "use": "plain",
+   "badge": false
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "Well, maybe you can answer the question, too.",
+   "at": 88.593,
+   "until": 90.433,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Dennis Kirk",
+   "text": "Okay.",
+   "at": 90.433,
+   "until": 92.633,
+   "who": "<b>Dennis Kirk</b> Trump nominee, Interior watchdog",
+   "id": "s4-kirk-c2",
+   "chips": [],
+   "short": "Okay",
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": null,
+   "use": null
+  },
+  {
+   "speaker": "Dennis Kirk",
+   "text": "Joe Biden won the popular vote in 2020.",
+   "at": 92.633,
+   "until": 95.753,
+   "who": "<b>Dennis Kirk</b> Trump nominee, Interior watchdog",
+   "id": "s4-kirk-c3",
+   "chips": [
+    {
+     "kind": "answered",
+     "label": "Answered the question",
+     "source": "D1 duck reading: no duck in the segment"
+    }
+   ],
+   "short": "Biden won",
+   "claim": true,
+   "heat": 1,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain",
+   "marks": [
+    {
+     "words": "Joe Biden won",
+     "at0": 92.633,
+     "at1": 93.313
+    }
+   ],
+   "key": true,
+   "badge": false
+  }
+ ],
+ "clips": [
+  {
+   "speaker": "Richard Blumenthal",
+   "at": 0.0,
+   "label": "Richard Blumenthal",
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)",
+   "asked": "Who won the popular vote in 2020?",
+   "question": true,
+   "answerer": "Michael LoSapio",
+   "seg": 1,
+   "num": "1",
+   "src": "1:clip.mp4"
+  },
+  {
+   "speaker": "Michael LoSapio",
+   "at": 7.27,
+   "label": "Richard Blumenthal",
+   "who": "<b>Michael LoSapio</b> Trump nominee, cyber defense agency",
+   "asked": "Who won the popular vote in 2020?",
+   "seg": 1,
+   "num": "1",
+   "src": "1:clip.mp4"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "at": 12.41,
+   "label": "Richard Blumenthal",
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)",
+   "asked": "Who won the popular vote in 2020?",
+   "question": true,
+   "answerer": "Michael LoSapio",
+   "seg": 1,
+   "num": "1",
+   "src": "1:clip.mp4"
+  },
+  {
+   "speaker": "Michael LoSapio",
+   "at": 15.17,
+   "label": "Richard Blumenthal",
+   "who": "<b>Michael LoSapio</b> Trump nominee, cyber defense agency",
+   "asked": "Who won the popular vote in 2020?",
+   "seg": 1,
+   "num": "1",
+   "src": "1:clip.mp4"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "at": 16.17,
+   "label": "Richard Blumenthal",
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)",
+   "asked": "Who won the popular vote in 2020?",
+   "question": true,
+   "answerer": "Michael LoSapio",
+   "seg": 1,
+   "num": "1",
+   "src": "1:clip.mp4"
+  },
+  {
+   "speaker": "Michael LoSapio",
+   "at": 22.5,
+   "label": "Richard Blumenthal",
+   "who": "<b>Michael LoSapio</b> Trump nominee, cyber defense agency",
+   "asked": "Who won the popular vote in 2020?",
+   "seg": 1,
+   "num": "1",
+   "src": "1:clip.mp4"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "at": 29.667,
+   "label": "Richard Blumenthal",
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)",
+   "asked": "Who won the popular vote in 2020?",
+   "question": true,
+   "answerer": "Michael Chamberlain",
+   "seg": 2,
+   "num": "2",
+   "src": "2:clip.mp4"
+  },
+  {
+   "speaker": "Michael Chamberlain",
+   "at": 46.587,
+   "label": "Richard Blumenthal",
+   "who": "<b>Michael Chamberlain</b> Trump nominee, ethics office",
+   "asked": "Who won the popular vote in 2020?",
+   "seg": 2,
+   "num": "2",
+   "src": "2:clip.mp4"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "at": 49.787,
+   "label": "Richard Blumenthal",
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)",
+   "asked": "Who won the popular vote in 2020?",
+   "question": true,
+   "answerer": "Michael Chamberlain",
+   "seg": 2,
+   "num": "2",
+   "src": "2:clip.mp4"
+  },
+  {
+   "speaker": "Michael Chamberlain",
+   "at": 57.237,
+   "label": "Richard Blumenthal",
+   "who": "<b>Michael Chamberlain</b> Trump nominee, ethics office",
+   "asked": "Who won the popular vote in 2020?",
+   "seg": 2,
+   "num": "2",
+   "src": "2:clip.mp4"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "at": 62.267,
+   "label": "Richard Blumenthal",
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)",
+   "asked": "Who won the popular vote in 2020?",
+   "question": true,
+   "answerer": "Mark Priebe",
+   "seg": 3,
+   "num": "3",
+   "src": "3:clip.mp4"
+  },
+  {
+   "speaker": "Mark Priebe",
+   "at": 65.807,
+   "label": "Richard Blumenthal",
+   "who": "<b>Mark Priebe</b> Trump nominee, Education watchdog",
+   "asked": "Who won the popular vote in 2020?",
+   "seg": 3,
+   "num": "3",
+   "src": "3:clip.mp4"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "at": 73.607,
+   "label": "Richard Blumenthal",
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)",
+   "asked": "Who won the popular vote in 2020?",
+   "question": true,
+   "answerer": "Mark Priebe",
+   "seg": 3,
+   "num": "3",
+   "src": "3:clip.mp4"
+  },
+  {
+   "speaker": "Mark Priebe",
+   "at": 75.847,
+   "label": "Richard Blumenthal",
+   "who": "<b>Mark Priebe</b> Trump nominee, Education watchdog",
+   "asked": "Who won the popular vote in 2020?",
+   "seg": 3,
+   "num": "3",
+   "src": "3:clip.mp4"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "at": 82.433,
+   "label": "Richard Blumenthal",
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)",
+   "asked": "Who won the popular vote in 2020?",
+   "question": true,
+   "answerer": "Dennis Kirk",
+   "seg": 4,
+   "num": "4",
+   "src": "4:clip.mp4"
+  },
+  {
+   "speaker": "Dennis Kirk",
+   "at": 86.313,
+   "label": "Richard Blumenthal",
+   "who": "<b>Dennis Kirk</b> Trump nominee, Interior watchdog",
+   "asked": "Who won the popular vote in 2020?",
+   "seg": 4,
+   "num": "4",
+   "src": "4:clip.mp4"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "at": 88.593,
+   "label": "Richard Blumenthal",
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)",
+   "asked": "Who won the popular vote in 2020?",
+   "question": true,
+   "answerer": "Dennis Kirk",
+   "seg": 4,
+   "num": "4",
+   "src": "4:clip.mp4"
+  },
+  {
+   "speaker": "Dennis Kirk",
+   "at": 90.433,
+   "label": "Richard Blumenthal",
+   "who": "<b>Dennis Kirk</b> Trump nominee, Interior watchdog",
+   "asked": "Who won the popular vote in 2020?",
+   "seg": 4,
+   "num": "4",
+   "src": "4:clip.mp4"
+  }
+ ],
+ "slates": [
+  {
+   "at": 26.667,
+   "secs": 3.0,
+   "num": "1",
+   "name": "Michael LoSapio",
+   "role": "Trump nominee, cyber defense agency",
+   "rows": [
+    {
+     "stamp": "Ducked",
+     "c": ""
+    }
+   ],
+   "line": "Won't answer. Says he voted in 2020."
+  },
+  {
+   "at": 59.267,
+   "secs": 3.0,
+   "num": "2",
+   "name": "Michael Chamberlain",
+   "role": "Trump nominee, ethics office",
+   "rows": [
+    {
+     "stamp": "Ducked",
+     "c": ""
+    }
+   ],
+   "line": "Twice: Biden was president for four years."
+  },
+  {
+   "at": 79.433,
+   "secs": 3.0,
+   "num": "3",
+   "name": "Mark Priebe",
+   "role": "Trump nominee, Education watchdog",
+   "rows": [
+    {
+     "stamp": "Answered",
+     "c": "o"
+    }
+   ],
+   "line": "Joe Biden won the popular vote."
+  },
+  {
+   "at": 95.867,
+   "secs": 3.0,
+   "num": "4",
+   "name": "Dennis Kirk",
+   "role": "Trump nominee, Interior watchdog",
+   "rows": [
+    {
+     "stamp": "Answered",
+     "c": "o"
+    }
+   ],
+   "line": "Joe Biden won the popular vote."
+  }
+ ],
+ "count_segs": [],
+ "answer_row": {
+  "ducked": 4,
+  "answered": [
+   3,
+   4
+  ]
+ },
+ "hold": {
+  "secs": 0
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmustimes.com",
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered"
+ },
+ "narration_mode": "none",
+ "compiled_from": [
+  {
+   "spec": "seg1/spec-v1.json",
+   "credit": "U.S. Senate Committee on Homeland Security and Governmental Affairs"
+  },
+  {
+   "spec": "seg2/spec-v1.json",
+   "credit": "U.S. Senate Committee on Homeland Security and Governmental Affairs"
+  },
+  {
+   "spec": "seg3/spec-v1.json",
+   "credit": "U.S. Senate Committee on Homeland Security and Governmental Affairs"
+  },
+  {
+   "spec": "seg4/spec-v1.json",
+   "credit": "U.S. Senate Committee on Homeland Security and Governmental Affairs"
+  }
+ ],
+ "question": "Who won the popular vote in 2020?",
+ "env": {
+  "fps": 15,
+  "v": "00000000000000008658976985799973100006789631021889886596388599931003766644476367765485664277814610000069730899732389839998418957984977898987117999925883539858898720228998610001999997799979899555778325121187654058961689610389989838988363963888646309863000000005674473410888525087730000000000100689979985377785178721761795021075075000000589999899887642499738999935798753998838779477776440376400577751000000000000000000000000000000000000000000000000000072149889875543000004899995795687898347752874577897146400889775699754873699726999689987186187300000049755514974398741000000000688887520000000000008985788589635530000006862284888477863555486778604005889871782572020000000000000000000000000034442000003998999993529876307278776530000000000000000000010698947488688474099999973000000000000069888886587377789726256625664000000000000000000000000001531000000032430000499988996629888528189885410000000000000000000000000000000000000000000000000000000889623843799979310007999886596377784425761664000000050000001055430000797760005875787796986868985988988775321477644200000000777610695676645766874000000000553634200000396999699598748942195982000045420787588799787100010598983067882786872016547525410000000000000000000000000000000000000000000000000000000007853897542210000000000000000000000000000000000000000000005998448798189720000000000000410000268889858886787695467997661068367500004644179998788300000000008968875779899998888999863775357652473200054210000000000000000000000000000000000000000000000"
+ }
+}

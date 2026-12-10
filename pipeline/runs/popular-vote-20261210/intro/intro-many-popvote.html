@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html><head><meta charset=utf-8>
+<style>
+@font-face{font-family:A;src:url(file:///root/shorts-env/node_modules/@fontsource/archivo/files/archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:N;font-weight:500;src:url(file:///root/shorts-env/node_modules/@fontsource/newsreader/files/newsreader-latin-500-normal.woff2)}
+@font-face{font-family:I;font-weight:600;src:url(file:///root/shorts-env/node_modules/@fontsource/instrument-sans/files/instrument-sans-latin-600-normal.woff2)}
+:root{--ink:#1E1F22;--paper:#F1F0ED;--down:#2F7F86;--up:#C05A16}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#2a2d33}
+/* stand-in for the blurred hearing footage */
+#bg{position:absolute;inset:-60px;filter:blur(30px) brightness(.72)}
+#bg i{position:absolute;border-radius:50%;filter:blur(40px);opacity:.55}
+#wrap{position:absolute;inset:0;padding:250px 192px 420px 60px}
+.ob{position:absolute;left:60px;background:var(--paper);border-top:10px solid var(--ink);font-family:A;font-weight:900;font-stretch:76%;text-transform:uppercase;font-size:86px;line-height:.94;padding:16px 24px 20px;color:var(--ink);transform-origin:0 0}
+#top{top:250px}#bot{bottom:420px}
+.mk{display:flex;align-items:center;gap:12px;font-family:A;font-weight:900;font-size:26px;letter-spacing:.2em;margin-bottom:10px;height:28px}
+.ramp{display:flex;gap:4px;align-items:flex-end}.ramp i{width:8px;height:22px;border-radius:2px;transform-origin:50% 100%}
+.ln{display:block;white-space:nowrap;transform-origin:0 60%}
+.w{display:inline-block;transform-origin:50% 70%}
+em{font-style:normal}
+.d{color:var(--down)}.u{color:var(--up)}
+#ul1,#ul2{position:absolute;height:10px;bottom:-4px;left:0;transform-origin:0 50%}
+#ul1{background:var(--down)}#ul2{background:var(--up)}
+#g{position:absolute;left:50%;top:860px;width:520px;margin-left:-306px;transform-origin:50% 90%}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+</style><style>#old{position:absolute;left:470px;top:575px;white-space:nowrap;font-family:A;font-weight:900;font-stretch:76%;text-transform:uppercase;font-size:46px;line-height:1;color:#F1F0ED;background:#AD3118;padding:12px 20px 14px;border:6px solid #F1F0ED;border-radius:10px;transform-origin:50% 50%;text-align:center}#old small{display:block;font-size:28px;letter-spacing:.12em;margin-top:6px;font-stretch:90%}</style></head>
+<style>
+.q{font-family:N;font-weight:500;text-transform:none;font-size:58px;line-height:1.12;margin-top:6px;white-space:normal;width:760px}
+.q .w{opacity:0;margin-right:.24em}
+.lab{font-size:40px;letter-spacing:.06em;color:#63646A}
+#slot{display:inline-block;min-width:10px;padding:0 14px;color:#F1F0ED;background:var(--ink);transform-origin:0 60%}
+#frz{position:absolute;left:60px;top:860px;font-family:A;font-weight:900;font-stretch:80%;font-size:40px;letter-spacing:.2em;color:#F1F0ED;opacity:0;display:flex;align-items:center;gap:14px}
+#frz b{display:inline-block;width:14px;height:44px;background:#F1F0ED;margin-right:6px}
+#arr{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none}
+</style><body>
+<div id=bg><img src="bg.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>
+<style>
+.big{position:absolute;left:0;right:132px;text-align:center;font-family:A;font-weight:900;font-stretch:76%;color:#F1F0ED;text-transform:uppercase}
+.cp{position:absolute;left:90px;font-family:N;font-style:italic;font-weight:500;font-size:54px;background:#F1F0ED;color:#1E1F22;padding:12px 22px;border-left:10px solid #C05A16;white-space:nowrap}
+.cp small{font-family:A;font-style:normal;font-weight:900;font-stretch:80%;font-size:22px;letter-spacing:.16em;color:#63646A;margin-left:16px}
+.row{position:absolute;left:60px;display:flex;align-items:center;gap:22px}
+.row .tg{background:#1E1F22;color:#F1F0ED;font-family:A;font-weight:900;font-stretch:80%;font-size:44px;padding:10px 20px;letter-spacing:.06em}
+.half{position:absolute;left:0;right:0;height:960px;overflow:hidden}
+.yr{position:absolute;left:60px;font-family:A;font-weight:900;font-stretch:76%;font-size:170px;color:#F1F0ED;line-height:1;transform-origin:0 50%}
+</style><div class=ob id=top><div class=mk><span class=ramp id=ramp></span><span id=lit></span></div><span class=ln id=t1>Same question.</span><div class=q id=qq></div></div><div class=row id=r0 style="top:790px"><span class=tg>LOSAPIO</span><svg id=g0 width="190" viewBox="0 0 200 112"><path d="M 22 104 A 78 78 0 0 1 60.1 36.9" stroke="#2F7F86" stroke-width="22" fill="none"/><path d="M 62.7 35.5 A 78 78 0 0 1 137.3 35.5" stroke="#D3D6D2" stroke-width="22" fill="none"/><path d="M 139.9 36.9 A 78 78 0 0 1 178 104" stroke="#C05A16" stroke-width="22" fill="none"/><g id=n0><line x1="100" y1="104" x2="100" y2="19" stroke="#F1F0ED" stroke-width="6" stroke-linecap="round"/></g><circle cx="100" cy="104" r="9" fill="#F1F0ED"/></svg></div><div class=row id=r1 style="top:950px"><span class=tg>CHAMBERLAIN</span><svg id=g1 width="190" viewBox="0 0 200 112"><path d="M 22 104 A 78 78 0 0 1 60.1 36.9" stroke="#2F7F86" stroke-width="22" fill="none"/><path d="M 62.7 35.5 A 78 78 0 0 1 137.3 35.5" stroke="#D3D6D2" stroke-width="22" fill="none"/><path d="M 139.9 36.9 A 78 78 0 0 1 178 104" stroke="#C05A16" stroke-width="22" fill="none"/><g id=n1><line x1="100" y1="104" x2="100" y2="19" stroke="#F1F0ED" stroke-width="6" stroke-linecap="round"/></g><circle cx="100" cy="104" r="9" fill="#F1F0ED"/></svg></div><div class=row id=r2 style="top:1110px"><span class=tg>PRIEBE</span><svg id=g2 width="190" viewBox="0 0 200 112"><path d="M 22 104 A 78 78 0 0 1 60.1 36.9" stroke="#2F7F86" stroke-width="22" fill="none"/><path d="M 62.7 35.5 A 78 78 0 0 1 137.3 35.5" stroke="#D3D6D2" stroke-width="22" fill="none"/><path d="M 139.9 36.9 A 78 78 0 0 1 178 104" stroke="#C05A16" stroke-width="22" fill="none"/><g id=n2><line x1="100" y1="104" x2="100" y2="19" stroke="#F1F0ED" stroke-width="6" stroke-linecap="round"/></g><circle cx="100" cy="104" r="9" fill="#F1F0ED"/></svg></div><div class=row id=r3 style="top:1270px"><span class=tg>KIRK</span><svg id=g3 width="190" viewBox="0 0 200 112"><path d="M 22 104 A 78 78 0 0 1 60.1 36.9" stroke="#2F7F86" stroke-width="22" fill="none"/><path d="M 62.7 35.5 A 78 78 0 0 1 137.3 35.5" stroke="#D3D6D2" stroke-width="22" fill="none"/><path d="M 139.9 36.9 A 78 78 0 0 1 178 104" stroke="#C05A16" stroke-width="22" fill="none"/><g id=n3><line x1="100" y1="104" x2="100" y2="19" stroke="#F1F0ED" stroke-width="6" stroke-linecap="round"/></g><circle cx="100" cy="104" r="9" fill="#F1F0ED"/></svg></div>
+<div class=ob id=bot style="bottom:330px"><span class=ln id=b1>Four <em class=u>answers.</em></span></div><div id=old>Oldie but goodie<small>Senate hearing · Nov. 19</small></div><div id=flash></div><script>
+const RAMP=["#C0C9CE","#B7AE8E","#C1893C","#C05A16","#AD3118"];const $=id=>document.getElementById(id);
+$("ramp").innerHTML=RAMP.map(c=>`<i style="background:${c}"></i>`).join("");
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));const easeOut=x=>1-Math.pow(1-clamp(x),3);
+const back=(x,s=2.2)=>{x=clamp(x)-1;return 1+x*x*((s+1)*x+s)};
+function slam(el,t,t0,dur=0.22,from=1.55){const k=(t-t0)/dur;if(k<0){el.style.opacity=0;return}el.style.opacity=clamp(k*3);const s=from+(1-from)*back(k,1.6);el.style.transform=`scale(${s.toFixed(4)})`;}
+function box(t,el,t0,dx,dy){const k=back((t-t0)/0.32,1.4);el.style.opacity=t>=t0?1:0;el.style.transform=`translate(${(dx*(1-k)).toFixed(1)}px,${(dy*(1-k)).toFixed(1)}px)`;}
+function head(t){[...$("ramp").children].forEach((b,i)=>{const k=back((t-0.18-i*0.05)/0.18,2.6);b.style.transform=`scaleY(${Math.max(0,k).toFixed(3)})`;});const L="LITMUS",n=Math.floor(clamp((t-0.30)/0.22)*L.length+1e-6);$("lit").textContent=L.slice(0,n);}
+function words(t,id,t0,gap){[...$(id).children].forEach((w,i)=>{const k=(t-t0-i*gap)/0.16;w.style.opacity=clamp(k*3);w.style.transform=`translateY(${(18*(1-back(k,2))).toFixed(1)}px)`;});}
+function kick(t,t0){const ks=t-t0,sh=ks>0&&ks<0.3?Math.sin(ks*70)*10*(1-ks/0.3):0;document.body.style.transform=`translate(${sh.toFixed(1)}px,${(sh*0.4).toFixed(1)}px)`;$("flash").style.opacity=ks>0&&ks<0.12?(0.18*(1-ks/0.12)).toFixed(3):0;}
+const Q="Who won the popular vote in 2020?";
+document.querySelectorAll(".q").forEach(e=>e.innerHTML=Q.split(" ").map(w=>`<span class=w>${w}</span>`).join(""));
+</script><script>const spring=(x,f=2.6,z=8)=>x<=0?0:1-Math.exp(-z*x)*Math.cos(f*Math.PI*x);const needle=(i,a)=>$('n'+i).setAttribute('transform',`rotate(${a.toFixed(2)} 100 104)`);
+window.frame=function(t){$("bg").style.transform=`scale(${(1+0.035*t/5.4).toFixed(4)})`;box(t,$("top"),0.10,-900,0);head(t);slam($("t1"),t,0.48,0.2,1.4);words(t,"qq",0.85,0.12);
+ const A=[-50,-50,0,0];for(let i=0;i<4;i++){const t0=2.15+i*0.42;box(t,$("r"+i),t0,-900,0);needle(i,t<t0+0.15?0:A[i]*spring((t-t0-0.15)/0.8)+(A[i]===0&&t>t0+0.15?6*Math.sin((t-t0)*14)*Math.exp(-(t-t0)*3):0));}
+ box(t,$("bot"),3.95,0,500);slam($("b1"),t,4.0,0.22,1.5);kick(t,4.02);{const o=$("old"),k=(t-1.55)/0.22;if(k<0){o.style.opacity=0}else{o.style.opacity=clamp(k*3);o.style.transform=`rotate(-6deg) scale(${(1.6-0.6*back(k,1.6)).toFixed(3)})`;}}};frame(0);</script></body></html>

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "losapio-1",
+  "said": "ducks",
+  "asked": true,
+  "voided": null,
+  "answered_at": null,
+  "answer_problem": null,
+  "how": "refuses",
+  "label": "Ducked",
+  "carried_from": null
+ },
+ {
+  "id": "losapio-2",
+  "said": "aside",
+  "asked": true,
+  "voided": null,
+  "answered_at": null,
+  "answer_problem": null,
+  "how": null,
+  "label": "Ducked",
+  "carried_from": "losapio-1"
+ },
+ {
+  "id": "losapio-3",
+  "said": "aside",
+  "asked": true,
+  "voided": null,
+  "answered_at": null,
+  "answer_problem": null,
+  "how": null,
+  "label": "Ducked",
+  "carried_from": "losapio-1"
+ },
+ {
+  "id": "losapio-4",
+  "said": "ducks",
+  "asked": true,
+  "voided": null,
+  "answered_at": null,
+  "answer_problem": null,
+  "how": "answers a different question",
+  "label": "Ducked",
+  "carried_from": null
+ }
+]

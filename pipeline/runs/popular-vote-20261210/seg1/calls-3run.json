@@ -1,0 +1,46 @@
+{
+ "losapio": {
+  "lines": [
+   {
+    "index": 0,
+    "text": "I'm not going to answer the question about an election six years ago.",
+    "score": 1.7,
+    "dial": "downplaying",
+    "shrinks": true,
+    "inflates": false,
+    "call_or": "smaller",
+    "call": "smaller",
+    "runs_agree": 3,
+    "shrinks_what": "the 2020 popular vote question, refused as six years old",
+    "move": "selective_answer"
+   },
+   {
+    "index": 1,
+    "text": "What I'm here to answer is that-",
+    "call": "noclaim"
+   },
+   {
+    "index": 2,
+    "text": "I'm here to answer-",
+    "call": "noclaim"
+   },
+   {
+    "index": 3,
+    "text": "My only involvement in the 2020 election was voting for the President of the United States.",
+    "score": 1.5,
+    "dial": "downplaying",
+    "shrinks": true,
+    "inflates": false,
+    "call_or": "smaller",
+    "call": "smaller",
+    "runs_agree": 3,
+    "shrinks_what": "the popular vote question, answered with his own vote",
+    "move": "selective_answer"
+   }
+  ],
+  "claims": 2,
+  "made_smaller": 2,
+  "made_bigger": 0,
+  "unanimous_smaller": 2
+ }
+}

@@ -1,0 +1,120 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | AMX_INT8 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": false,
+		"vocab": 51864,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/root/shorts-env/models/ggml-small.en.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:03,960"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 3960
+			},
+			"text": " Mr. Chamberlain, who won the popular vote in the 2020 election?"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,960",
+				"to": "00:00:11,360"
+			},
+			"offsets": {
+				"from": 3960,
+				"to": 11360
+			},
+			"text": " Again, you're supposed to be an independent official with objective and independent judgment"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:11,360",
+				"to": "00:00:13,480"
+			},
+			"offsets": {
+				"from": 11360,
+				"to": 13480
+			},
+			"text": " as the head of the Office of Government Ethics."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:13,480",
+				"to": "00:00:16,920"
+			},
+			"offsets": {
+				"from": 13480,
+				"to": 16920
+			},
+			"text": " Will you answer that question?"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:16,920",
+				"to": "00:00:20,120"
+			},
+			"offsets": {
+				"from": 16920,
+				"to": 20120
+			},
+			"text": " Joe Biden was the president for four years."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:20,120",
+				"to": "00:00:22,620"
+			},
+			"offsets": {
+				"from": 20120,
+				"to": 22620
+			},
+			"text": " He was the president for four years."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:22,620",
+				"to": "00:00:27,560"
+			},
+			"offsets": {
+				"from": 22620,
+				"to": 27560
+			},
+			"text": " Did he win the popular vote in 2020?"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:27,560",
+				"to": "00:00:29,080"
+			},
+			"offsets": {
+				"from": 27560,
+				"to": 29080
+			},
+			"text": " Joe Biden was the president for four years."
+		}
+	]
+}

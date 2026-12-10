@@ -1,0 +1,32 @@
+{
+ "verdict": {
+  "score": 1.0,
+  "band": "Proportionate",
+  "dims": [
+   [
+    "framing",
+    1.0
+   ],
+   [
+    "language",
+    1.0
+   ],
+   [
+    "sourcing",
+    1.0
+   ],
+   [
+    "fallacies",
+    1.0
+   ],
+   [
+    "structure",
+    1.0
+   ]
+  ],
+  "raised": [],
+  "fallacies": []
+ },
+ "style_name": "not scored",
+ "note": "STAND-IN, not a meter verdict: the meter's /api/synopsis gives a whole-excerpt verdict only from 3 scored claim lines (server/synopsis.ts MIN_CLAIM_LINES); this segment has 2. Score = mean of the claim heats from video-dial.json. A kind C Short shows no report card, so nothing from this file reaches the screen."
+}

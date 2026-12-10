@@ -1,0 +1,47 @@
+{
+ "scored_at": "2026-12-10T20:54:29.033Z",
+ "cost_usd": 0,
+ "lines": {
+  "kirk-1": {
+   "status": "scored",
+   "score": 1.2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "Endorses the neighbor's answer in plain words; nothing made larger or smaller.",
+   "reason": "mild endorsement, I liked what he said, in plain words",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "ethos",
+   "text": "I liked what he said."
+  },
+  "kirk-3": {
+   "status": "scored",
+   "score": 1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "Directly gives who won the popular vote, as asked.",
+   "reason": "plain statement with the neutral verb won",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "Joe Biden won the popular vote in 2020."
+  },
+  "kirk-2": {
+   "status": "noclaim",
+   "score": 1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "Filler between endorsing the prior answer and giving his own; no size change.",
+   "reason": "a one-word filler, Okay, asserting nothing",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "Okay."
+  }
+ },
+ "combined_from": [
+  "dial-1.json",
+  "dial-2.json",
+  "dial-3.json"
+ ]
+}

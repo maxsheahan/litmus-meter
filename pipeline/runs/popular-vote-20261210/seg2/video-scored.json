@@ -1,0 +1,27 @@
+{
+ "lines": [
+  {
+   "seq": 0,
+   "text": "Joe Biden was the president for four years.",
+   "score": 1.2,
+   "reason": "neutral statement, was the president for four years, that sidesteps the asked point",
+   "status": "scored",
+   "devices": [
+    "Selective answer"
+   ],
+   "appeal": "logos"
+  },
+  {
+   "seq": 1,
+   "text": "Joe Biden was the president for four years.",
+   "score": 1.3,
+   "reason": "calm repetition of was the president for four years after a pointed follow-up",
+   "status": "scored",
+   "devices": [
+    "Selective answer",
+    "Repetition"
+   ],
+   "appeal": "logos"
+  }
+ ]
+}

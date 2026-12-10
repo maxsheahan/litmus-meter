@@ -1,0 +1,70 @@
+{
+ "scored_at": "2026-12-10T20:54:29.045Z",
+ "cost_usd": 0,
+ "lines": {
+  "losapio-1": {
+   "status": "scored",
+   "score": 1.8,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Refuses who won the popular vote and frames it as an election six years ago.",
+   "reason": "plain refusal, with six years ago framing the question as stale",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "I'm not going to answer the question"
+    }
+   ],
+   "appeal": "logos",
+   "text": "I'm not going to answer the question about an election six years ago."
+  },
+  "losapio-2": {
+   "status": "noclaim",
+   "score": 1.4,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "After refusing, turns to what he is here to answer instead of who won the popular vote.",
+   "reason": "unfinished pivot, What I am here to answer, in plain words",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "What I'm here to answer is that-"
+  },
+  "losapio-4": {
+   "status": "scored",
+   "score": 1.5,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Describes his own involvement as voting, a side matter, not who won the popular vote as asked.",
+   "reason": "calm personal statement, My only involvement, offered in place of the asked answer",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "My only involvement in the 2020 election"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "My only involvement in the 2020 election was voting for the President of the United States."
+  },
+  "losapio-3": {
+   "status": "noclaim",
+   "score": 1.3,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Part of a stretch turning from who won the popular vote toward what he is here to answer.",
+   "reason": "a broken restart, I am here to answer, with no loaded words",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "I'm here to answer-"
+  }
+ }
+}

@@ -1,0 +1,369 @@
+{
+ "template": "template-meter66.html",
+ "speaker": "Michael Chamberlain",
+ "occasion": "Senate Homeland Security Committee hearing \u00b7 Nov. 19, 2026",
+ "voice": {
+  "file": "clip.mp4",
+  "video": "clip.mp4",
+  "start": 0.0,
+  "end": 29.6,
+  "fade_out": 0.04,
+  "cut_note": "clip.mp4 = the same hearing, video seconds 2897.50-2927.10. In point inside silence (RMS -58 to -70 dB, video 2896.90-2897.80; 'Mr. Chamberlain' onset video 2897.81). Out point inside silence after 'four years.' (RMS -57 to -64 dB video 2926.90-2927.20; the senator's 'You know' onset video 2927.21). 20 ms fade in, 40 ms fade out. No internal cut."
+ },
+ "source_line": "Video and audio: U.S. Senate Committee on Homeland Security and Governmental Affairs, hearing of November 19, 2026. Scored by the LITMUS meter on December 10.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "Mr. Chamberlain, who won the popular vote in the 2020 election?",
+   "at": 0.3,
+   "until": 3.96,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "Again, you're supposed to be an independent official with objective and independent judgment as the head of the Office of Government Ethics.",
+   "at": 3.96,
+   "until": 13.48,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "Will you answer that question?",
+   "at": 13.48,
+   "until": 16.92,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Michael Chamberlain",
+   "text": "Joe Biden was the president for four years.",
+   "at": 16.92,
+   "until": 20.12,
+   "who": "<b>Michael Chamberlain</b> Trump nominee, ethics office",
+   "id": "chamberlain-c1",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "President four years",
+   "claim": true,
+   "heat": 1.2,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "the popular vote question, answered with a different fact",
+   "grew": null,
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "Joe Biden was the president for four years"
+   },
+   "appeal": "logos",
+   "use": "narrower",
+   "marks": [
+    {
+     "words": "the president",
+     "at0": 17.57,
+     "at1": 18.84,
+     "timing_note": "moved to the onset short-check measured on the v1 render (RMS + whisper), full-check item 5/6"
+    }
+   ]
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "He was the president for four years.",
+   "at": 20.12,
+   "until": 22.62,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "text": "Did he win the popular vote in 2020?",
+   "at": 22.62,
+   "until": 27.56,
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)"
+  },
+  {
+   "speaker": "Michael Chamberlain",
+   "text": "Joe Biden was the president for four years.",
+   "at": 27.57,
+   "until": 29.08,
+   "who": "<b>Michael Chamberlain</b> Trump nominee, ethics office",
+   "id": "chamberlain-c2",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "President four years",
+   "claim": true,
+   "heat": 1.3,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "the repeated popular vote question, sidestepped again",
+   "grew": null,
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "Joe Biden was the president for four years"
+   },
+   "appeal": "logos",
+   "use": "narrower",
+   "marks": [
+    {
+     "words": "the president",
+     "at0": 28.09,
+     "at1": 28.46
+    }
+   ]
+  }
+ ],
+ "card": {
+  "pages": [
+   {
+    "id": "lines",
+    "title": "Line by line",
+    "at": 0.0
+   }
+  ],
+  "columns": [
+   {
+    "speaker": "Michael Chamberlain",
+    "name": "Michael Chamberlain",
+    "role": "Trump nominee, ethics office",
+    "answers": {
+     "ducked": 2,
+     "asked": 2
+    }
+   }
+  ],
+  "verdict": {
+   "Michael Chamberlain": {
+    "c": "d",
+    "stamp": "Played it down",
+    "line": "2 of 2 played it down."
+   }
+  },
+  "receipts": {
+   "Michael Chamberlain": []
+  },
+  "header": {
+   "label": "Richard Blumenthal",
+   "text": "Who won the popular vote in 2020?"
+  },
+  "answers_page": "lines",
+  "parts": false,
+  "moves": false,
+  "lean": false,
+  "noUse": true,
+  "gap": 28
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmustimes.com",
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered"
+ },
+ "hold": {
+  "secs": 9.2
+ },
+ "reference_note": "Built from pipeline/reference/spec-reference-v1.json for a kind C segment (popular-vote-20261210).",
+ "clips": [
+  {
+   "speaker": "Richard Blumenthal",
+   "at": 0.0,
+   "label": "Richard Blumenthal",
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)",
+   "asked": "Who won the popular vote in 2020?",
+   "question": true,
+   "answerer": "Michael Chamberlain"
+  },
+  {
+   "speaker": "Michael Chamberlain",
+   "at": 16.92,
+   "label": "Richard Blumenthal",
+   "who": "<b>Michael Chamberlain</b> Trump nominee, ethics office",
+   "asked": "Who won the popular vote in 2020?"
+  },
+  {
+   "speaker": "Richard Blumenthal",
+   "at": 20.12,
+   "label": "Richard Blumenthal",
+   "who": "<b>Richard Blumenthal</b> Senator (D-Conn.)",
+   "asked": "Who won the popular vote in 2020?",
+   "question": true,
+   "answerer": "Michael Chamberlain"
+  },
+  {
+   "speaker": "Michael Chamberlain",
+   "at": 27.57,
+   "label": "Richard Blumenthal",
+   "who": "<b>Michael Chamberlain</b> Trump nominee, ethics office",
+   "asked": "Who won the popular vote in 2020?"
+  }
+ ],
+ "answer_row": {
+  "ducked": 2,
+  "answered": []
+ },
+ "deviations": {
+  "clips": "one clip per speaking turn: the senator's interjections sit under his own name line",
+  "lines[].who": "v63+ structure",
+  "lines[].id": "v63+ structure",
+  "lines[].short": "v63+ structure",
+  "answer_row": "D1 duck reading",
+  "template": "template-meter66.html (yosemite branch tip)",
+  "card.answers_page": "template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)",
+  "card.columns": "template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)",
+  "card.header": "template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)",
+  "card.pages": "template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)",
+  "card.parts": "template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)",
+  "card.receipts": "template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)",
+  "card.verdict": "template-meter63+ card structure; a kind C segment's card is never shown (compile_spec.py draws the verdict card)",
+  "card.lean": "kind C segment: no report card",
+  "card.moves": "kind C segment: no report card",
+  "hold.secs": "kind C segment: no report card hold; compile_spec.py sets the slate",
+  "lines[].chips": "D1 duck reading: every Ducked line carries its duck chip",
+  "lines[].marks": "step 5a underlines (add_marks.py, picks.json)",
+  "report.speakers": "template-meter63+ structure"
+ },
+ "asked": "Who won the popular vote in 2020?",
+ "report": {
+  "style": "not scored",
+  "heat": 1.2,
+  "band": "Proportionate",
+  "dims": [
+   [
+    "framing",
+    "How he framed it",
+    1.2,
+    false
+   ],
+   [
+    "language",
+    "Loaded words",
+    1.2,
+    false
+   ],
+   [
+    "sourcing",
+    "One-sided",
+    1.2,
+    false
+   ],
+   [
+    "fallacies",
+    "Faulty reasoning",
+    1.2,
+    false
+   ],
+   [
+    "structure",
+    "Built for effect",
+    1.2,
+    false
+   ]
+  ],
+  "fallacies": [],
+  "moves": [
+   {
+    "label": "Selective answer",
+    "n": 2
+   }
+  ],
+  "appeals": {
+   "facts": 2,
+   "trust": 0,
+   "emotion": 0
+  },
+  "hottest": {
+   "score": 1.3,
+   "text": "Joe Biden was the president for four years.",
+   "short": "Joe Biden was the president for four yea"
+  },
+  "use": {
+   "numbers": 2,
+   "narrower": 2,
+   "credit": 0,
+   "bigger": 0,
+   "plain": 0
+  },
+  "run": {
+   "dial": "video-dial.json",
+   "readings": "video-readings.json",
+   "verdict": "verdict.json"
+  },
+  "speakers": {
+   "Michael Chamberlain": {
+    "style": "not scored",
+    "heat": 1.2,
+    "band": "Proportionate",
+    "dims": [
+     [
+      "framing",
+      "How he framed it",
+      1.2,
+      false
+     ],
+     [
+      "language",
+      "Loaded words",
+      1.2,
+      false
+     ],
+     [
+      "sourcing",
+      "One-sided",
+      1.2,
+      false
+     ],
+     [
+      "fallacies",
+      "Faulty reasoning",
+      1.2,
+      false
+     ],
+     [
+      "structure",
+      "Built for effect",
+      1.2,
+      false
+     ]
+    ],
+    "fallacies": [],
+    "moves": [
+     {
+      "label": "Selective answer",
+      "n": 2
+     }
+    ],
+    "appeals": {
+     "facts": 2,
+     "trust": 0,
+     "emotion": 0
+    },
+    "hottest": {
+     "score": 1.3,
+     "text": "Joe Biden was the president for four years.",
+     "short": "Joe Biden was the president for four yea"
+    },
+    "use": {
+     "numbers": 2,
+     "narrower": 2,
+     "credit": 0,
+     "bigger": 0,
+     "plain": 0
+    }
+   }
+  }
+ },
+ "target": {
+  "smaller": "the popular vote question, answered with a different fact",
+  "source": "calls-3run.json shrinks_what, chamberlain line index 0",
+  "scope": "line",
+  "from_at": 16.92
+ }
+}

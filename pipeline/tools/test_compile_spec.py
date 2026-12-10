@@ -59,6 +59,21 @@ class Compile(unittest.TestCase):
         self.assertEqual(spec["slates"][0]["rows"], [{"stamp": "Played it down", "c": "d", "k": "2 of 3 claims"}])
         self.assertEqual(spec["slates"][2]["rows"], [{"stamp": "Ducked", "c": ""}])
 
+    def test_key_line_puts_the_answered_call_on_the_named_line(self):
+        # popular-vote 2026-12-10, audit v1 item 1: "answered" sat on the first head, an aside the meter scored
+        specs = SPECS(); specs[2] = seg_spec("Cy Gamma", ["straight", "straight"], start=3.0)
+        m = manifest(); m["segments"][2]["call"] = "answered"
+        spec, _, problems = compile_spec(m, copy.deepcopy(specs))
+        self.assertEqual(problems, [])
+        self.assertEqual(next(l for l in spec["lines"] if l.get("key") and l["speaker"] == "Cy Gamma")["id"], "s3-a0")
+        m["segments"][2]["key_line"] = "a1"
+        spec, _, problems = compile_spec(m, copy.deepcopy(specs))
+        self.assertEqual(problems, [])
+        key = next(l for l in spec["lines"] if l.get("key") and l["speaker"] == "Cy Gamma")
+        self.assertEqual(key["id"], "s3-a1"); self.assertEqual([c["kind"] for c in key["chips"]], ["answered"])
+        m["segments"][2]["key_line"] = "nope"
+        self.assertTrue(any("key_line" in p for p in compile_spec(m, copy.deepcopy(specs))[2]))
+
     def test_a_call_the_readings_do_not_carry_is_refused(self):
         m = manifest(); m["segments"][0]["call"] = "ducked"   # Ann has no duck
         spec, _, problems = compile_spec(m, SPECS())

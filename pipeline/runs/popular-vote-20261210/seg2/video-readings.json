@@ -1,0 +1,27 @@
+{
+ "scored_at": "2026-12-10T20:55:05.668Z",
+ "cost_usd": 0,
+ "lines": {
+  "chamberlain-2": {
+   "shrinks": true,
+   "shrinks_what": "the repeated popular vote question, sidestepped again",
+   "inflates": false,
+   "inflates_what": "",
+   "cached": 0,
+   "text": "Joe Biden was the president for four years."
+  },
+  "chamberlain-1": {
+   "shrinks": true,
+   "shrinks_what": "the popular vote question, answered with a different fact",
+   "inflates": false,
+   "inflates_what": "",
+   "cached": 0,
+   "text": "Joe Biden was the president for four years."
+  }
+ },
+ "combined_from": [
+  "readings-1.json",
+  "readings-2.json",
+  "readings-3.json"
+ ]
+}
