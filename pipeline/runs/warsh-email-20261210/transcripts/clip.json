@@ -1,0 +1,241 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | AMX_INT8 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": false,
+		"vocab": 51864,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/root/shorts-env/models/ggml-small.en.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:09,000"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 9000
+			},
+			"text": " I just have to ask about the president's email to governors over the weekend."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:09,000",
+				"to": "00:00:13,440"
+			},
+			"offsets": {
+				"from": 9000,
+				"to": 13440
+			},
+			"text": " Can you speak to this, confirm it, and are you worried it undercuts your authority as"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:13,440",
+				"to": "00:00:17,900"
+			},
+			"offsets": {
+				"from": 13440,
+				"to": 17900
+			},
+			"text": " chairman and also are you worried about the focus on the board of governors and what that"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:17,900",
+				"to": "00:00:24,720"
+			},
+			"offsets": {
+				"from": 17900,
+				"to": 24720
+			},
+			"text": " might mean for his next steps, such as potential future efforts to remove governors?"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:24,720",
+				"to": "00:00:25,720"
+			},
+			"offsets": {
+				"from": 24720,
+				"to": 25720
+			},
+			"text": " Thank you."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:25,720",
+				"to": "00:00:27,940"
+			},
+			"offsets": {
+				"from": 25720,
+				"to": 27940
+			},
+			"text": " So I'm not going to have a ton for you on that."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:27,940",
+				"to": "00:00:29,120"
+			},
+			"offsets": {
+				"from": 27940,
+				"to": 29120
+			},
+			"text": " You might be disappointed here."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:29,120",
+				"to": "00:00:33,240"
+			},
+			"offsets": {
+				"from": 29120,
+				"to": 33240
+			},
+			"text": " I did not receive one of those emails."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:33,240",
+				"to": "00:00:42,280"
+			},
+			"offsets": {
+				"from": 33240,
+				"to": 42280
+			},
+			"text": " My judgment is that I, for myself, periodically have discussions with the president, have"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:42,280",
+				"to": "00:00:45,880"
+			},
+			"offsets": {
+				"from": 42280,
+				"to": 45880
+			},
+			"text": " a good relationship with the president, a very good one."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:45,880",
+				"to": "00:00:49,020"
+			},
+			"offsets": {
+				"from": 45880,
+				"to": 49020
+			},
+			"text": " I personally am happy to engage with him."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:49,020",
+				"to": "00:00:52,720"
+			},
+			"offsets": {
+				"from": 49020,
+				"to": 52720
+			},
+			"text": " His remit is different, but in some sense broader than ours."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:52,720",
+				"to": "00:00:55,360"
+			},
+			"offsets": {
+				"from": 52720,
+				"to": 55360
+			},
+			"text": " I'm always interested in his views."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:55,360",
+				"to": "00:01:01,000"
+			},
+			"offsets": {
+				"from": 55360,
+				"to": 61000
+			},
+			"text": " I'm quite secure speaking for myself, communicating with the president, communicating with the"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:01,000",
+				"to": "00:01:07,220"
+			},
+			"offsets": {
+				"from": 61000,
+				"to": 67220
+			},
+			"text": " treasury secretary, as I do frequently, communicating with oversight committees in the congress."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:07,220",
+				"to": "00:01:16,400"
+			},
+			"offsets": {
+				"from": 67220,
+				"to": 76400
+			},
+			"text": " As to emails that he sent to my fellow governors, I heard about it from them, and they expressed"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:16,400",
+				"to": "00:01:19,240"
+			},
+			"offsets": {
+				"from": 76400,
+				"to": 79240
+			},
+			"text": " to me what they received in their emails."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:19,240",
+				"to": "00:01:23,920"
+			},
+			"offsets": {
+				"from": 79240,
+				"to": 83920
+			},
+			"text": " Most of what I heard from them is what they said, what the email said is what the president"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:23,920",
+				"to": "00:01:29,480"
+			},
+			"offsets": {
+				"from": 83920,
+				"to": 89480
+			},
+			"text": " has said repeatedly publicly, so none of them took it as that consequential of news."
+		}
+	]
+}

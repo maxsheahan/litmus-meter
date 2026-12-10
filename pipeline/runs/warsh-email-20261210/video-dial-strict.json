@@ -1,0 +1,195 @@
+{
+ "scored_at": "2026-12-10T11:27:14.267Z",
+ "cost_usd": 0,
+ "lines": {
+  "rugaber-5": {
+   "status": "scored",
+   "score": 1.3,
+   "dial": "downplaying",
+   "move": "both",
+   "dial_reason": "Asked about the White House email and threats to his authority, he answers with reassurance about being \"happy to engage\" and leaves the email unaddressed.",
+   "reason": "Calm statement of willingness, \"happy to engage,\" with no loaded words in the speaker's own voice.",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "happy to engage with him"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "I personally am happy to engage with him."
+  },
+  "rugaber-3": {
+   "status": "scored",
+   "score": 1.3,
+   "dial": "straight",
+   "move": "selective_answer",
+   "dial_reason": "Asked about the White House email to governors and his authority, he turns to his own periodic discussions with the president, a narrower side matter.",
+   "reason": "Plain, hedged statement that he periodically talks with the president, with no loaded words.",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "I, for myself, periodically have discussions"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "My judgment is that I, for myself, periodically have discussions with the president."
+  },
+  "rugaber-4": {
+   "status": "scored",
+   "score": 1.6,
+   "dial": "downplaying",
+   "move": "comfort_or_credit",
+   "dial_reason": "\"Good relationship, very good one\" is offered as reassurance in place of answering whether the president's email undercuts his authority or threatens governors.",
+   "reason": "A plain personal statement, with mild emphasis added by repeating it as \"very good one\".",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "ethos",
+   "text": "I have a good relationship with the president, very good one."
+  },
+  "rugaber-6": {
+   "status": "scored",
+   "score": 1.3,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Asked whether the weekend email undercuts his authority, he talks about the president's broader remit and does not confirm or address the email.",
+   "reason": "Plain comparison of the president's role with the Fed's, with the hedge \"in some sense\" and no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "His remit is different, but in some sense broader than ours."
+  },
+  "rugaber-2": {
+   "status": "scored",
+   "score": 1.4,
+   "dial": "straight",
+   "move": "selective_answer",
+   "dial_reason": "He was asked whether the White House email to governors undercuts his authority. \"I did not receive one\" answers only whether he personally got it, which is a narrower question.",
+   "reason": "A plain first-person statement of fact with a light, wry opener, \"you might be disappointed\", and no loaded words.",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "I did not receive one of those emails"
+    }
+   ],
+   "appeal": "logos",
+   "text": "You might be disappointed to hear I did not receive one of those emails."
+  },
+  "rugaber-1": {
+   "status": "noclaim",
+   "score": 1.1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"Not going to have a ton for you\" openly declines to comment. It neither shrinks nor enlarges anything about the email question.",
+   "reason": "A plain, neutral notice that he will say little, with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "So I'm not going to have a ton for you on that."
+  },
+  "rugaber-8": {
+   "status": "scored",
+   "score": 1.6,
+   "dial": "downplaying",
+   "move": "both",
+   "dial_reason": "\"quite secure\" reassures, and listing his routine contacts replaces confirming the weekend email or saying whether it undercuts his authority.",
+   "reason": "Calm, measured self-description; \"quite secure\" is a mild note of self-assurance with no loaded terms.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "ethos",
+   "text": "And I'm quite secure speaking for myself, communicating with the president, communicating with the Treasury secretary, as I do frequently, and communicating with oversight committees in the Congress."
+  },
+  "rugaber-7": {
+   "status": "scored",
+   "score": 1.3,
+   "dial": "downplaying",
+   "move": "both",
+   "dial_reason": "\"always interested in his views\" answers a question about the president's pressure email and threats to his authority with goodwill, without confirming the email or addressing the concern.",
+   "reason": "Plain, polite statement of openness with no loaded words.",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "always interested in his views"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "I'm always interested in his views."
+  },
+  "rugaber-9": {
+   "status": "scored",
+   "score": 1.1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"I heard about it from them\" is a plain answer to the request to confirm the emails, and it neither shrinks nor enlarges them.",
+   "reason": "A plain, neutral account of how he learned of the emails, with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "As to emails that he sent to my fellow governors, I heard about it from them."
+  },
+  "rugaber-12": {
+   "status": "scored",
+   "score": 1.7,
+   "dial": "downplaying",
+   "move": "comfort_or_credit",
+   "dial_reason": "Asked if the email undercuts his authority, he reassures that \"none of them took it as that consequential\" and doesn't address his authority.",
+   "reason": "Calm wording; \"not that consequential of news\" gently shrinks the email's weight.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "So none of them took it as that consequential of news."
+  },
+  "rugaber-10": {
+   "status": "scored",
+   "score": 1.1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "The line plainly answers the request to confirm the emails, saying the governors \"expressed to me what they received.\"",
+   "reason": "Plain account of how the governors told him about the emails, with neutral verbs and no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "And they expressed to me what they received in their emails."
+  },
+  "rugaber-11": {
+   "status": "scored",
+   "score": 1.3,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Calling the email what the president said repeatedly publicly makes it sound like nothing new, and skips whether it undercuts his authority.",
+   "reason": "Plain secondhand account of the email's content, with neutral verbs and no loaded adjectives.",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "what the president has said repeatedly publicly"
+    }
+   ],
+   "appeal": "logos",
+   "text": "Most of what I heard from them is what the email said is what the president has said repeatedly publicly."
+  }
+ },
+ "combined_from": [
+  "dial-1.json",
+  "dial-2.json",
+  "dial-3.json"
+ ]
+}
