@@ -1,0 +1,653 @@
+{
+ "video": "/tmp/claude-0/s/359477686497/scratchpad/w/leverette-gallego/v2/final.mp4",
+ "video_md5": "71fa6e7f3e7c6dc9ca179d6829435b30",
+ "spec": "/tmp/claude-0/s/359477686497/scratchpad/w/leverette-gallego/v2/spec-check.json",
+ "spec_md5": "1662c765d5c4bddac87eb43f3da58d4f",
+ "template": "/home/user/litmus-meter/scripts/shorts/template-meter65.html",
+ "mode": "video",
+ "mix": null,
+ "checked_at": "2026-12-10 00:41:26",
+ "runtime_s": 293.6,
+ "whisper_runs": 2,
+ "whisper_cache_hits": 73,
+ "item_secs": {
+  "1": 89.7,
+  "28": 0.0,
+  "20": 17.8,
+  "14": 0.7,
+  "36": 0.0,
+  "37": 0.3,
+  "31": 0.3,
+  "5": 177.8,
+  "4": 0.0,
+  "6": 0.0,
+  "40": 0.0,
+  "7": 0.0,
+  "8": 0.0,
+  "25": 0.0,
+  "26": 0.0,
+  "33": 0.1,
+  "41": 0.0,
+  "48": 0.0,
+  "43": 0.0,
+  "45": 0.0,
+  "42": 0.0,
+  "9": 0.0,
+  "10": 0.0,
+  "11": 0.0,
+  "13": 0.4,
+  "17": 6.3,
+  "18": 0.0,
+  "35": 0.0,
+  "38": 0.0,
+  "29": 0.0,
+  "19": 0.0,
+  "34": 0.0,
+  "30": 0.0,
+  "23": 0.0,
+  "22": 0.0,
+  "39": 0.0
+ },
+ "timing": [
+  "onsets: 4 words in 1.6 s, 4 parallel"
+ ],
+ "overall": "INCOMPLETE",
+ "exit_code": 3,
+ "fails": 0,
+ "not_measured": 6,
+ "not_applicable": 0,
+ "rows": [
+  {
+   "item": 1,
+   "title": "Clip joins: flash/foreign frames, clicks, words cut at edits, sync",
+   "status": "NOT-MEASURED",
+   "evidence": [
+    "no cut-away-and-back under 0.5 s in the footage (steps over 10 checked 2.500-126.567)",
+    "no shot of <= 2 frames within 3 frames of a join (joins 2.500)",
+    "footage frames 75-3784 each match source clip.mp4 frame n-75+30 (no slip over 1.0 luma)",
+    "click scan at 14 edit points: 2.50 0.03x, 126.57 0.04x, 126.58 0.09x, 130.74 0.08x, 130.84 1.15x, 135.16 0.15x, 136.38 0.19x, 140.46 0.04x, 140.56 0.38x, 143.01 0.07x, 144.18 0.80x, 150.77 0.08x, 152.28 0.51x, 155.16 0.08x",
+    "NOT-MEASURED: speech at the audio edit 126.570: the speech stem does not match the mix here (r 0.61)",
+    "sync against the source: tape audio -10.0 ms from the spec mapping, picture +0 frame(s); apart by 0.30 frames (max 1)"
+   ],
+   "fails": [],
+   "partial": "left to the judgment audit: whole thought at every in/out (judgment-items.md)"
+  },
+  {
+   "item": 4,
+   "title": "Word onsets measured (sliding whisper + RMS)",
+   "status": "PASS",
+   "evidence": [
+    "2 word onsets on the video's audio (RMS on the speech stem) (latest 2.2 s whisper window start that still hears the word first or second, 0.05 s steps, then the RMS rise): 'containers' 66.790 (w 66.920); 'am' 60.900 (w 60.965); 2 whisper runs"
+   ],
+   "fails": []
+  },
+  {
+   "item": 5,
+   "title": "Nothing lands before its words",
+   "status": "NOT-MEASURED",
+   "evidence": [
+    "NOT-MEASURED: badge '\u25bc Played down' lands 30.967: 'permits.' not heard near 30.95",
+    "NOT-MEASURED: badge '\u25cf Straight' lands 43.033: 'well,' not heard near 43.00",
+    "badge '\u25cf Straight' first visible 67.467 vs 'containers.' (the claim's last word) onset 66.790 (whisper 66.920, RMS 66.79): after by 0.68 s",
+    "chip 'Ducked the question' first visible 68.067 vs 'I am' (the answer's start) onset 60.900 measured on 'am', allowing 0.2 s for untimed 'i' (whisper 60.965, RMS 60.9): after by 7.17 s"
+   ],
+   "fails": []
+  },
+  {
+   "item": 6,
+   "title": "Underlines: right words, start/end on them, share",
+   "status": "PASS",
+   "evidence": [
+    "underlined 0 of 332 answer words = 0% (max 25%)"
+   ],
+   "fails": []
+  },
+  {
+   "item": 7,
+   "title": "Chip-row: no same frame, no hiding, no covering",
+   "status": "PASS",
+   "evidence": [
+    "no two chip-row/note items land in one frame, none hidden and re-shown on camera, no overlay box overlaps another"
+   ],
+   "fails": []
+  },
+  {
+   "item": 8,
+   "title": "Calls with their man, clear before the cut",
+   "status": "PASS",
+   "evidence": [
+    "call '\u25bc Played down' up 30.967-34.500 with Mitchell Leverette; his clip ends 34.530",
+    "call '\u25cf Straight' up 43.033-49.767 with Mitchell Leverette; his clip ends 49.800",
+    "call '\u25cf Straight' up 67.467-86.767 with Mitchell Leverette; his clip ends 86.820"
+   ],
+   "fails": []
+  },
+  {
+   "item": 9,
+   "title": "Needle",
+   "status": "PASS",
+   "evidence": [
+    "Leverette 14.07-34.53: needle swings 24.3 deg (10th to 90th percentile, min 4) while he talks",
+    "Leverette 39.95-49.80: needle swings 7.5 deg (10th to 90th percentile, min 4) while he talks",
+    "Leverette 60.60-86.82: needle swings 7.8 deg (10th to 90th percentile, min 4) while he talks",
+    "Leverette 94.58-97.10: needle swings 7.7 deg (10th to 90th percentile, min 4) while he talks",
+    "Leverette 111.43-116.50: needle swings 7.2 deg (10th to 90th percentile, min 4) while he talks",
+    "Leverette 123.17-126.57: needle swings 6.3 deg (10th to 90th percentile, min 4) while he talks",
+    "needle before it hides at 34.53: still over the last 0.8 s (largest move 0.00 deg, rests at -32.4)",
+    "needle before it hides at 34.53 rests at -32.4 deg under 'Played it down': inside the down arc (it starts at -30.7 deg)",
+    "needle before it hides at 49.80: still over the last 0.8 s (largest move 0.00 deg, rests at -32.4)",
+    "needle before it hides at 49.80 rests at -32.4 deg under 'Played it down': inside the down arc (it starts at -30.7 deg)",
+    "needle before it hides at 86.83: still over the last 0.8 s (largest move 0.00 deg, rests at -32.4)",
+    "needle before it hides at 97.10: still over the last 0.8 s (largest move 0.00 deg, rests at -32.4)",
+    "needle before it hides at 116.50: still over the last 0.8 s (largest move 0.00 deg, rests at -32.4)",
+    "needle before it hides at 126.23: still over the last 0.8 s (largest move 0.00 deg, rests at -32.4)",
+    "largest needle step inside a clip 10.0 deg at 30.500 (max 20)"
+   ],
+   "fails": [],
+   "partial": "only center-before-first-mark and step size; bounce and settle are judgment"
+  },
+  {
+   "item": 10,
+   "title": "Heat bars",
+   "status": "PASS",
+   "evidence": [
+    "LEVERETTE peak box within 1 segment of the top lit segment in 100% of 2012 frames (min 60%)"
+   ],
+   "fails": [],
+   "partial": "only peak-box riding and mark-heat ceilings; 'driven by rhetoric' is judgment"
+  },
+  {
+   "item": 11,
+   "title": "Live heat equals card heat",
+   "status": "PASS",
+   "evidence": [
+    "Mitchell Leverette: live HEAT 1.1, card heat 1.1"
+   ],
+   "fails": []
+  },
+  {
+   "item": 13,
+   "title": "Spoken numbers equal the screen",
+   "status": "PASS",
+   "evidence": [
+    "spoken '11' (int) at 130.85; on screen then: 1, 10, 11",
+    "spoken 'one' (int) at 132.51; on screen then: 1, 10, 11",
+    "spoken '1.1' (dec) at 146.10; on screen then: 1.1",
+    "spoken '5' (int) at 147.60; on screen then: 0, 1, 5, 7, 11",
+    "parsed: decimals (two point two, 2.2), percentages (forty percent, 40%), 'N of M' / 'N out of M', and cardinals spelled to the billions or in digits; not parsed: ordinals (first, 1st), fractions (half, a third, quarter), 'dozen', 'a couple', ranges, and spoken years (twenty twenty-six is read as 20 and 26)"
+   ],
+   "fails": [],
+   "partial": "decimals, percentages and 'N of M' must be on screen; plain counting numbers are listed, not failed; see the row for what is not parsed"
+  },
+  {
+   "item": 14,
+   "title": "Narration on its page, holds",
+   "status": "PASS",
+   "evidence": [
+    "take vo-v1/01.wav words 126.600-130.630 on 'Line by line' (up 126.400-136.167, until below half opacity): hold after the last word 5.54 s (min 0.9)",
+    "take vo-v1/02.wav words 130.840-135.080 on 'Line by line' (up 126.400-136.167, until below half opacity): hold after the last word 1.09 s (min 0.9)",
+    "take vo-v1/03.wav words 136.400-140.330 on 'What he used' (up 136.367-144.033, until below half opacity): hold after the last word 3.70 s (min 0.9)",
+    "take vo-v1/04.wav words 140.560-142.910 on 'What he used' (up 136.367-144.033, until below half opacity): hold after the last word 1.12 s (min 0.9)",
+    "take vo-v1/05.wav words 144.200-150.690 on 'How he spoke' (up 144.233-152.267, until below half opacity): hold after the last word 1.58 s (min 0.9)"
+   ],
+   "fails": []
+  },
+  {
+   "item": 17,
+   "title": "Layout: safe box, clipping, overlap, touching (1080 and 320)",
+   "status": "PASS",
+   "evidence": [
+    "no text outside the safe box, clipped, overlapping, or touching (ink < 6 px; painted overlay boxes < 6 px) in 309 half-second frames at 1080 and on the 320 px phone render; text floor 24 px",
+    "phone render: 309 half-second frames rasterized at 320 px wide (device scale 320/1080); smallest text there '10 plain' 1 px tall (24 px at 1080) at 144.00; '1 made it smaller' 5 px tall (24 px at 1080) at 136.50; '1 made it smaller' 5 px tall (24 px at 1080) at 137.00. Checklist 17 sets no size floor at 320, so these heights are listed for the audit; clipping, wash-out and touching at 320 are failed above when found"
+   ],
+   "fails": []
+  },
+  {
+   "item": 18,
+   "title": "Dashboard text >= 37 px",
+   "status": "PASS",
+   "evidence": [
+    "every dashboard text run >= 37 px"
+   ],
+   "fails": []
+  },
+  {
+   "item": 19,
+   "title": "Header clear of footage; no half-empty page",
+   "status": "PASS",
+   "evidence": [
+    "page 'Line by line' text ends y 1346: 13% of y 344-1500 blank for 9.8 s (max 40%)",
+    "page 'What he used' text ends y 1089: 36% of y 344-1500 blank for 7.7 s (max 40%)",
+    "page 'How he spoke' text ends y 1128: 32% of y 344-1500 blank for 8.0 s (max 40%)"
+   ],
+   "fails": []
+  },
+  {
+   "item": 20,
+   "title": "Loudness, true peak, bed per section, ending",
+   "status": "PASS",
+   "evidence": [
+    "integrated -14.9 LUFS (range -15.5 to -13.5), LRA 5.0 LU",
+    "true peak -2.6 dBTP (limit -2.0)",
+    "after the last word (155.080) the mix is audible (>= -45 dBFS, 50 ms RMS) until 156.630: 0.10 s quiet before the end (max 0.5)",
+    "question Gallego 2.50-14.07: speech -16.8 LUFS, bed -37.3 LUFS, 20.5 LU under (range 17-22; stem r 0.99)",
+    "answer Leverette 14.07-34.53: speech -18.9 LUFS, bed -37.0 LUFS, 18.1 LU under (range 17-22; stem r 0.99)",
+    "question Gallego 34.53-39.95: speech -16.5 LUFS, bed -37.1 LUFS, 20.7 LU under (range 17-22; stem r 0.99)",
+    "answer Leverette 39.95-49.80: speech -19.7 LUFS, bed -37.4 LUFS, 17.7 LU under (range 17-22; stem r 0.99)",
+    "question Gallego 49.80-60.60: speech -16.8 LUFS, bed -37.7 LUFS, 20.9 LU under (range 17-22; stem r 0.99)",
+    "answer Leverette 60.60-86.82: speech -19.1 LUFS, bed -38.0 LUFS, 19.0 LU under (range 17-22; stem r 0.99)",
+    "question Gallego 86.82-94.58: speech -17.8 LUFS, bed -38.8 LUFS, 21.0 LU under (range 17-22; stem r 1.00)",
+    "answer Leverette 94.58-97.10: speech -18.4 LUFS, bed -37.8 LUFS, 19.4 LU under (range 17-22; stem r 0.99)",
+    "question Gallego 97.10-111.43: speech -17.2 LUFS, bed -38.2 LUFS, 21.0 LU under (range 17-22; stem r 1.00)",
+    "answer Leverette 111.43-116.50: speech -19.8 LUFS, bed -39.3 LUFS, 19.5 LU under (range 17-22; stem r 0.99)",
+    "question Gallego 116.50-123.17: speech -17.0 LUFS, bed -38.6 LUFS, 21.6 LU under (range 17-22; stem r 0.99)",
+    "answer Leverette 123.17-126.17: speech -18.9 LUFS, bed -37.7 LUFS, 18.9 LU under (range 17-22; stem r 0.99)"
+   ],
+   "fails": []
+  },
+  {
+   "item": 22,
+   "title": "Package and social lints",
+   "status": "NOT-MEASURED",
+   "evidence": [
+    "NOT-MEASURED: no --social given"
+   ],
+   "fails": [],
+   "partial": "only dashes, banned words, spelling, scoring line, X length; quote exactness stays with the audit"
+  },
+  {
+   "item": 23,
+   "title": "Description numbers equal the video",
+   "status": "PASS",
+   "evidence": [
+    "package number 1.1 is on screen"
+   ],
+   "fails": []
+  },
+  {
+   "item": 25,
+   "title": "Nothing on screen under its read time",
+   "status": "PASS",
+   "evidence": [
+    "every chip, call, tag, note and header readable for its words / 3.5 wps (min 0.8 s)"
+   ],
+   "fails": []
+  },
+  {
+   "item": 26,
+   "title": "No element shifts when another arrives",
+   "status": "PASS",
+   "evidence": [
+    "no chip, call, tag, note or underline moves more than 1.5 px while it is up"
+   ],
+   "fails": []
+  },
+  {
+   "item": 28,
+   "title": "No frozen or held frames",
+   "status": "PASS",
+   "evidence": [
+    "no repeated footage frame from frame 75 to 3797 (smallest step 0.081, threshold 0.03)"
+   ],
+   "fails": []
+  },
+  {
+   "item": 29,
+   "title": "Card columns line up",
+   "status": "PASS",
+   "evidence": [
+    "matching card rows start within 8 px across the columns"
+   ],
+   "fails": [],
+   "partial": "only row alignment; 'fits two men' wording is judgment"
+  },
+  {
+   "item": 30,
+   "title": "Package names the version",
+   "status": "PASS",
+   "evidence": [
+    "package names final.mp4",
+    "left to the judgment audit, every tag names something in this cut: no '## Tags' section found in the package"
+   ],
+   "fails": [],
+   "partial": "left to the judgment audit: every tag names something in this cut (judgment-items.md); tags not word-for-word in the cut are listed in this row"
+  },
+  {
+   "item": 31,
+   "title": "Bed per card page",
+   "status": "NOT-MEASURED",
+   "evidence": [
+    "NOT-MEASURED: page window 'Line by line' 126.40-136.17: no speech stem that matches the mix here (needs --stems)",
+    "page window 'What he used' 136.37-144.03: no speech here; bed -15.8 LUFS (audible at -40 or louder; the ending fade is item 36)",
+    "page window 'How he spoke' 144.23-152.27: no speech here; bed -17.7 LUFS (audible at -40 or louder; the ending fade is item 36)",
+    "page window 'end card' 152.27-156.73: no speech here; bed -19.0 LUFS (audible at -40 or louder; the ending fade is item 36)"
+   ],
+   "fails": []
+  },
+  {
+   "item": 33,
+   "title": "Footage-to-card switch",
+   "status": "PASS",
+   "evidence": [
+    "no dark or empty box: footage box luma goes from ~110 to paper ~215 without dipping 30 under either",
+    "fade together: worst at 126.567 footage 0.00 (measured from the video) vs overlays 0.00, dashboard 0.01 (max gap 0.20); per frame t/footage/overlays/dashboard: 126.567 0.00/0.00/0.01"
+   ],
+   "fails": []
+  },
+  {
+   "item": 34,
+   "title": "Dated notes no later than write time",
+   "status": "PASS",
+   "evidence": [
+    "package: 0 clock stamps, none later than its write time 2026-12-09 21:56",
+    "spec: 0 clock stamps, none later than its write time 2026-12-10 00:36"
+   ],
+   "fails": []
+  },
+  {
+   "item": 35,
+   "title": "Card scale labels >= 26 px; card text >= 24 px",
+   "status": "PASS",
+   "evidence": [
+    "card scale labels >= 26 px, card text >= 24 px"
+   ],
+   "fails": []
+  },
+  {
+   "item": 36,
+   "title": "End card hold, music audible, fade <= 0.5 s",
+   "status": "PASS",
+   "evidence": [
+    "take vo-v1/06.wav words 152.280-155.080 on 'end card' (up 152.267-156.733, file end): hold after the last word 1.65 s (min 0.9)",
+    "after the last word (155.080) the mix is audible (>= -45 dBFS, 50 ms RMS) until 156.630: 0.10 s quiet before the end (max 0.5)",
+    "music over the end hold: median -23.0 dBFS; final fade 0.25 s (156.480 to the end; max 0.5)"
+   ],
+   "fails": []
+  },
+  {
+   "item": 37,
+   "title": "Bed under the voice; gap swell",
+   "status": "NOT-MEASURED",
+   "evidence": [
+    "NOT-MEASURED: under the voice, take 01.wav 126.60-130.63: no speech stem that matches the mix here (needs --stems)",
+    "under the voice, take 02.wav 130.84-135.08: no speech here; bed -17.3 LUFS (audible at -40 or louder; the ending fade is item 36)",
+    "under the voice, take 03.wav 136.40-140.33: no speech here; bed -15.0 LUFS (audible at -40 or louder; the ending fade is item 36)",
+    "under the voice, take 04.wav 140.56-142.91: no speech here; bed -15.7 LUFS (audible at -40 or louder; the ending fade is item 36)",
+    "under the voice, take 05.wav 144.20-150.69: no speech here; bed -17.2 LUFS (audible at -40 or louder; the ending fade is item 36)",
+    "under the voice, take 06.wav 152.28-155.08: no speech here; bed -17.6 LUFS (audible at -40 or louder; the ending fade is item 36)",
+    "gap 135.13-136.35 between takes: bed -20.5 LUFS, -3.2 LU above the bed under take 02.wav (max 8)",
+    "gap 142.96-144.15 between takes: bed -18.9 LUFS, -3.2 LU above the bed under take 04.wav (max 8)",
+    "gap 150.74-152.23 between takes: bed -18.8 LUFS, -1.5 LU above the bed under take 05.wav (max 8)"
+   ],
+   "fails": []
+  },
+  {
+   "item": 38,
+   "title": "Card column gutter >= 24 px",
+   "status": "PASS",
+   "evidence": [
+    "card column text >= 24 px apart"
+   ],
+   "fails": []
+  },
+  {
+   "item": 39,
+   "title": "Item 34 on RULINGS.md",
+   "status": "NOT-MEASURED",
+   "evidence": [
+    "NOT-MEASURED: no RULINGS.md"
+   ],
+   "fails": []
+  },
+  {
+   "item": 40,
+   "title": "Chips >= 0.3 s apart on their words",
+   "status": "PASS",
+   "evidence": [
+    "Leverette chip row lands \u25bc Played down 30.967",
+    "Leverette chip row lands \u25cf Straight 43.033",
+    "Leverette chip row lands \u25cf Straight 67.467, Ducked the question 68.067"
+   ],
+   "fails": []
+  },
+  {
+   "item": 41,
+   "title": "Header stays until its footage is gone",
+   "status": "PASS",
+   "evidence": [
+    "the question header stays until the footage is gone (125.967-126.733 checked; footage opacity measured from the video where it could be, else the DOM's)"
+   ],
+   "fails": []
+  },
+  {
+   "item": 42,
+   "title": "",
+   "status": "PASS",
+   "evidence": [
+    "no initials on screen outside 25 known ones and spec.plain_words_ok [] (captions and quoted words not judged; the wording itself is still the audit's)"
+   ],
+   "fails": []
+  },
+  {
+   "item": 43,
+   "title": "",
+   "status": "PASS",
+   "evidence": [
+    "a header label is up whenever footage plays (2.50-126.57)"
+   ],
+   "fails": []
+  },
+  {
+   "item": 45,
+   "title": "",
+   "status": "PASS",
+   "evidence": [
+    "every caption sits under its own speaker's name line (unnamed speakers such as 'Reporter' not judged)"
+   ],
+   "fails": []
+  },
+  {
+   "item": 48,
+   "title": "",
+   "status": "PASS",
+   "evidence": [
+    "name lines carry no web address and no initials outside the known list"
+   ],
+   "fails": []
+  }
+ ],
+ "notes": [
+  "video 1080x1920 30.00 fps 156.733 s; template template-meter65.html; opening 2.500 s = 75 frames; footage fade starts 126.170, cut 126.570, end card 152.170; page timeline 156.700 s",
+  "inputs: page drawn from the spec vs the video outside the footage box, mean abs luma diff at 6 frames: 0.5, 1.3, 1.2, 0.7, 1.1, 0.3 (max 12)",
+  "stems /tmp/claude-0/s/359477686497/scratchpad/w/leverette-gallego/v2/stems: speech.wav + bed.wav; speech stem sits 239 samples behind the mix, gain 0.993, r 0.991 over the footage",
+  "take vo-v1/01.wav placed at 126.580 (spec 126.570, envelope r 0.97): words 126.600-130.630",
+  "take vo-v1/02.wav placed at 130.840 (spec 130.830, envelope r 0.87): words 130.840-135.080",
+  "take vo-v1/03.wav placed at 136.380 (spec 136.370, envelope r 0.98): words 136.400-140.330",
+  "take vo-v1/04.wav placed at 140.560 (spec 140.550, envelope r 0.99): words 140.560-142.910",
+  "take vo-v1/05.wav placed at 144.180 (spec 144.170, envelope r 0.92): words 144.200-150.690",
+  "take vo-v1/06.wav placed at 152.280 (spec 152.270, envelope r 0.96): words 152.280-155.080",
+  "bed.wav cross-check under take vo-v1/01.wav: bed.wav -45.2 LUFS vs mix-minus-speech -19.1 LUFS (a gap over ~1.5 LU means the stems are another version's)",
+  "spelling list /root/.claude/hooks/american_spelling.py not found: British-spelling lint skipped"
+ ],
+ "not_covered": {
+  "2": "questions on screen vs tape (wording judgment)",
+  "3": "real parallel (judgment)",
+  "12": "narration true to tape, sources (judgment)",
+  "15": "card shows only what the Short shows (judgment + rulings)",
+  "16": "style lines plain and not disprovable (judgment)",
+  "21": "thumbnail claims (judgment)",
+  "24": "graphics self-explanatory (judgment)",
+  "27": "captions clean verbatim (needs the source captions)",
+  "32": "every factual claim sourced (judgment)",
+  "44": "no empty footage box on slates (video)",
+  "46": "running count settles >= 1 s before the slate (audit)",
+  "47": "headers add no unsourced fact (judgment)"
+ },
+ "thresholds": {
+  "FPS": 30,
+  "OPEN_DEFAULT_S": 0.0,
+  "SAFE_BOX": [
+   60,
+   888,
+   230,
+   1500
+  ],
+  "TEXT_MIN_PX": 24,
+  "DASH_MIN_PX": 37,
+  "CARD_SCALE_MIN_PX": 26,
+  "OVERLAP_MIN_PX": 2,
+  "INK_GAP_MIN_PX": 6,
+  "INK_DELTA": 60,
+  "CLIP_BAND_PX": 2,
+  "NEAR_PX": 24,
+  "ELEM_GAP_MIN_PX": 6,
+  "PHONE_W": 320,
+  "PHONE_INK_GAP_MIN_PX": 1,
+  "PHONE_CLIP_BAND_PX": 1,
+  "COL_GAP_MIN_PX": 24,
+  "ROW_ALIGN_PX": 8,
+  "HEADER_GAP_MIN_PX": 6,
+  "PAGE_BLANK_MAX": 0.4,
+  "PAGE_BLANK_MIN_S": 5.0,
+  "EARLY_TOL_S": 0.1,
+  "UL_LATE_TOL_S": 0.25,
+  "UL_SHARE_MAX": 0.25,
+  "UL_SENTENCE_MAX": 0.5,
+  "CHIP_GAP_S": 0.3,
+  "VIS_OP": 0.05,
+  "READ_OP": 0.5,
+  "FULL_OP": 0.95,
+  "READ_WPS": 3.5,
+  "READ_MIN_S": 0.8,
+  "LAST_FULL_MIN_S": 1.2,
+  "FADE_SYNC_MAX": 0.2,
+  "ALPHA_MIN_CONTRAST": 20.0,
+  "DARK_MARGIN": 30,
+  "SHIFT_MAX_PX": 1.5,
+  "HOLD_MIN_S": 0.9,
+  "FADE_MAX_S": 0.5,
+  "FADE_REF_DB": 3.0,
+  "TAIL_SILENT_MAX_S": 0.5,
+  "BED_AUDIBLE_LUFS": -40.0,
+  "AUDIBLE_DBFS": -45.0,
+  "LUFS_MIN": -15.5,
+  "LUFS_MAX": -13.5,
+  "TP_MAX": -2.0,
+  "BED_MIN_LU": 17.0,
+  "BED_MAX_LU": 22.0,
+  "GAP_SWELL_MAX_LU": 8.0,
+  "STEM_MATCH_R": 0.8,
+  "FLASH_MAX_FRAMES": 2,
+  "CUT_DIFF": 20.0,
+  "INITIALS_OK": [
+   "ABC",
+   "AI",
+   "CALM",
+   "CBS",
+   "CEO",
+   "CIA",
+   "CNN",
+   "EU",
+   "FBI",
+   "GOP",
+   "HOT",
+   "ICE",
+   "LITMUS",
+   "NATO",
+   "NBA",
+   "NBC",
+   "NFL",
+   "NPR",
+   "OK",
+   "PBS",
+   "TV",
+   "UK",
+   "UN",
+   "US",
+   "USA"
+  ],
+  "NEEDLE_SWING_MIN_DEG": 4.0,
+  "NEEDLE_CENTER_DEG": 10.0,
+  "NEEDLE_SETTLE_S": 0.8,
+  "NEEDLE_STILL_DEG": 0.5,
+  "ABA_STEP": 10.0,
+  "ABA_MAX_S": 0.5,
+  "ABA_BACK_FRAC": 0.5,
+  "JOIN_WIN_FRAMES": 3,
+  "WORD_CLOSE": 0.75,
+  "NEAR_STATIC_SRC": 0.2,
+  "EDGE_QUIET_DBFS": -50.0,
+  "FREEZE_DIFF": 0.03,
+  "SYNC_MAX_FRAMES": 1,
+  "SRC_MATCH_MARGIN": 1.0,
+  "CLICK_RATIO": 2.0,
+  "CLICK_EDIT_WIN_S": 0.03,
+  "EDGE_SPEECH_DBFS": -30.0,
+  "NEEDLE_STEP_MAX_DEG": 20.0,
+  "NEEDLE_ARC_DEG": 30.7,
+  "NEEDLE_REST_DEG": 2.0,
+  "PEAK_RIDE_MIN": 0.6,
+  "MARK_HEAT_SLACK_SEG": 1,
+  "WHISPER_JOBS": 4,
+  "ONSET_WIN_S": 2.2,
+  "ONSET_SEARCH_S": 0.8,
+  "ONSET_STEP_S": 0.05,
+  "ONSET_RMS_BACK_S": 0.45,
+  "ONSET_RMS_FWD_S": 0.03,
+  "ONSET_FW_CHECK_S": 0.15,
+  "ONSET_FW_TOL_S": 0.1,
+  "ONSET_FW_MODEL": "medium.en",
+  "ONSET_STOP": [
+   "a",
+   "an",
+   "and",
+   "at",
+   "i",
+   "in",
+   "is",
+   "it",
+   "of",
+   "on",
+   "or",
+   "so",
+   "that",
+   "the",
+   "to",
+   "was",
+   "we",
+   "which"
+  ],
+  "ONSET_SKIP_ALLOW_S": 0.2,
+  "ONSET_SCAN_S": 0.1,
+  "ONSET_DIP_DB": 6.0,
+  "NUM_TOL": 0.05,
+  "DOM_MATCH_MAX": 12.0,
+  "BANNED": [
+   "spy",
+   "lied",
+   "accurate",
+   "calibrated",
+   "unproven"
+  ],
+  "SPELLING_MODULE": "/root/.claude/hooks/american_spelling.py",
+  "GENERIC_TAGS": [
+   "how to spot spin",
+   "litmus",
+   "litmus meter",
+   "litmustimes",
+   "media literacy",
+   "news",
+   "news analysis",
+   "played down",
+   "played up",
+   "political language",
+   "politics",
+   "shorts"
+  ],
+  "SCORING_LINE": "better than it was, but not perfect",
+  "X_MAX_CHARS": 280,
+  "X_URL_CHARS": 23,
+  "CHECKLIST_ITEMS": 48,
+  "NUM_UNPARSED": "not parsed: ordinals (first, 1st), fractions (half, a third, quarter), 'dozen', 'a couple', ranges, and spoken years (twenty twenty-six is read as 20 and 26)"
+ }
+}

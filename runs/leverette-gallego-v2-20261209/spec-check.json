@@ -1,0 +1,668 @@
+{
+ "template": "template-meter65.html",
+ "speaker": "Mitchell Leverette",
+ "occasion": "Senate Energy Committee \u00b7 Dec. 9, 2026",
+ "voice": {
+  "file": "clip.mp4",
+  "video": "clip.mp4",
+  "start": 1.0,
+  "end": 125.07,
+  "fade_out": 0.04,
+  "cut_note": "clip.mp4 = hearing energy120926 (Senate ISVP, format 712) about 4035.95-4162.6 s (clip time 0 = about hearing 4035.95; yt-dlp section pull *4010-4185, then ffmpeg -ss 25.95 -to 152.60). Footage in clip 1.00 (5 ms RMS: silence clip 0.70-1.20 at -49 to -70 dB, Gallego's 'So' onset 1.22). Footage out clip 125.07 (5 ms RMS: 'security' decays by clip 125.00, gap 125.03-125.13 at -50 to -61 dB, Gallego's 'Mr.' onset 125.15), audio fade-out 0.04 s. No internal cut. Dropped after the out point: Ruben Gallego: Mr. Leverette, have you ever seen what actually happens when you put containers on the border..."
+ },
+ "source_line": "Video and audio: U.S. Senate Committee on Energy and Natural Resources, December 9, 2026. Scored by the LITMUS meter on December 9.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "Ruben Gallego",
+   "text": "So, Director Leverette, is it the Interior's position that the CONTAINER Act",
+   "at": 1.22,
+   "until": 6.05,
+   "who": "<b>Sen. Ruben Gallego</b> (D-Ariz.)"
+  },
+  {
+   "speaker": "Ruben Gallego",
+   "text": "would allow states to put structures on tribal land without consultation?",
+   "at": 6.38,
+   "until": 9.85,
+   "who": "<b>Sen. Ruben Gallego</b> (D-Ariz.)"
+  },
+  {
+   "speaker": "Mitchell Leverette",
+   "text": "Thank you for your question.",
+   "at": 12.57,
+   "until": 14.1,
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": null,
+   "use": null,
+   "who": "<b>Mitchell Leverette</b> Interior Department"
+  },
+  {
+   "speaker": "Mitchell Leverette",
+   "text": "In answering your question, this bill will allow temporary containers to go on BLM lands that are adjacent to the borders without special use permits.",
+   "at": 16.88,
+   "until": 29.45,
+   "claim": true,
+   "heat": 1.2,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "concern the bill lets structures onto tribal land",
+   "grew": null,
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "go on BLM lands that are adjacent"
+   },
+   "appeal": "logos",
+   "use": "narrower",
+   "chips": [],
+   "short": "Temporary containers",
+   "who": "<b>Mitchell Leverette</b> Interior Department",
+   "id": "gallego-c1"
+  },
+  {
+   "speaker": "Ruben Gallego",
+   "text": "Specifically to tribal land, not BLM land. What is your opinion of that?",
+   "at": 33.03,
+   "until": 36.8,
+   "who": "<b>Sen. Ruben Gallego</b> (D-Ariz.)"
+  },
+  {
+   "speaker": "Mitchell Leverette",
+   "text": "I think it would apply to tribal lands as well,",
+   "at": 38.45,
+   "until": 41.5,
+   "claim": true,
+   "heat": 1.1,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain",
+   "chips": [],
+   "short": "Apply to tribal lands",
+   "who": "<b>Mitchell Leverette</b> Interior Department",
+   "id": "gallego-c2"
+  },
+  {
+   "speaker": "Mitchell Leverette",
+   "text": "but I can go back and ask that question and get back to you.",
+   "at": 41.91,
+   "until": 47.75,
+   "claim": true,
+   "heat": 1.1,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain",
+   "chips": [],
+   "short": "I can go back and ask",
+   "who": "<b>Mitchell Leverette</b> Interior Department",
+   "id": "gallego-c3",
+   "badge": false
+  },
+  {
+   "speaker": "Ruben Gallego",
+   "text": "So if it does apply to tribal land, do you believe in the tribal consultation would be needed before you put these types of barriers up?",
+   "at": 48.3,
+   "until": 55.55,
+   "who": "<b>Sen. Ruben Gallego</b> (D-Ariz.)"
+  },
+  {
+   "speaker": "Mitchell Leverette",
+   "text": "I am not sure about that, because no special use permit is going to be required for these containers.",
+   "at": 59.1,
+   "until": 65.95,
+   "claim": true,
+   "heat": 1.2,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "I am not sure",
+   "who": "<b>Mitchell Leverette</b> Interior Department",
+   "id": "gallego-c4"
+  },
+  {
+   "speaker": "Mitchell Leverette",
+   "text": "So I'm not sure that it would be required for tribal lands as well.",
+   "at": 66.2,
+   "until": 70.85,
+   "claim": true,
+   "heat": 1.1,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain",
+   "chips": [],
+   "short": "I'm not sure",
+   "who": "<b>Mitchell Leverette</b> Interior Department",
+   "id": "gallego-c5",
+   "badge": false
+  },
+  {
+   "speaker": "Mitchell Leverette",
+   "text": "But I can get more clarification.",
+   "at": 71.4,
+   "until": 73.0,
+   "claim": true,
+   "heat": 1.1,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain",
+   "chips": [],
+   "short": "More clarification",
+   "who": "<b>Mitchell Leverette</b> Interior Department",
+   "id": "gallego-c6",
+   "badge": false
+  },
+  {
+   "speaker": "Mitchell Leverette",
+   "text": "And that's one thing that we're trying to, we would like to work with the sponsor of this to get more clarification on the scope, implementation and coordination on this bill.",
+   "at": 73.45,
+   "until": 82.98,
+   "claim": true,
+   "heat": 1.2,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain",
+   "chips": [],
+   "short": "Like to work with\u2026",
+   "who": "<b>Mitchell Leverette</b> Interior Department",
+   "id": "gallego-c7",
+   "badge": false
+  },
+  {
+   "speaker": "Mitchell Leverette",
+   "text": "So we still have some questions as well.",
+   "at": 83.03,
+   "until": 84.9,
+   "claim": true,
+   "heat": 1.2,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain",
+   "chips": [],
+   "short": "Still some questions",
+   "who": "<b>Mitchell Leverette</b> Interior Department",
+   "id": "gallego-c8",
+   "badge": false
+  },
+  {
+   "speaker": "Ruben Gallego",
+   "text": "And since you have a lot of questions, are you recommending that this bill be held, passed? What is the administrative position on this bill then?",
+   "at": 85.32,
+   "until": 93.04,
+   "who": "<b>Sen. Ruben Gallego</b> (D-Ariz.)"
+  },
+  {
+   "speaker": "Mitchell Leverette",
+   "text": "We support the intent of the bill, but we would like to...",
+   "at": 93.08,
+   "until": 95.55,
+   "claim": true,
+   "heat": 1.2,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "Support the intent",
+   "who": "<b>Mitchell Leverette</b> Interior Department",
+   "id": "gallego-c9"
+  },
+  {
+   "speaker": "Ruben Gallego",
+   "text": "OK, you support the intent of the bill, but you actually don't know the scope and fallout potentially of the whole bill, including where it could go, including tribal lands,",
+   "at": 95.6,
+   "until": 102.38,
+   "who": "<b>Sen. Ruben Gallego</b> (D-Ariz.)"
+  },
+  {
+   "speaker": "Ruben Gallego",
+   "text": "which you're dealing with years and years of consultation you're just going to potentially just ignore. So then why are you supporting this bill?",
+   "at": 102.4,
+   "until": 109.4,
+   "who": "<b>Sen. Ruben Gallego</b> (D-Ariz.)"
+  },
+  {
+   "speaker": "Mitchell Leverette",
+   "text": "We would like to talk to the sponsors of this bill to get more information on the scope.",
+   "at": 109.93,
+   "until": 114.95,
+   "claim": true,
+   "heat": 1.2,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "Talk to the sponsors",
+   "who": "<b>Mitchell Leverette</b> Interior Department",
+   "id": "gallego-c10"
+  },
+  {
+   "speaker": "Ruben Gallego",
+   "text": "Shouldn't you have talked to the sponsor before you actually recommended in favor of this bill?",
+   "at": 115.0,
+   "until": 120.65,
+   "who": "<b>Sen. Ruben Gallego</b> (D-Ariz.)"
+  },
+  {
+   "speaker": "Mitchell Leverette",
+   "text": "We support the intent of this bill because we support border security.",
+   "at": 121.67,
+   "until": 125.05,
+   "claim": true,
+   "heat": 1.3,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain",
+   "chips": [],
+   "short": "Border security",
+   "who": "<b>Mitchell Leverette</b> Interior Department",
+   "id": "gallego-c11"
+  }
+ ],
+ "card": {
+  "pages": [
+   {
+    "id": "lines",
+    "title": "Line by line",
+    "at": 0.0
+   },
+   {
+    "id": "used",
+    "title": "What he used",
+    "at": 10.1
+   },
+   {
+    "id": "how",
+    "title": "How he spoke",
+    "at": 17.95
+   }
+  ],
+  "columns": [
+   {
+    "speaker": "Mitchell Leverette",
+    "name": "Mitchell Leverette",
+    "role": "Interior Department",
+    "answers": {
+     "ducked": 7,
+     "asked": 11
+    }
+   }
+  ],
+  "verdict": {
+   "Mitchell Leverette": {
+    "c": "d",
+    "stamp": "Played it down",
+    "line": "1 of 11 played it down."
+   }
+  },
+  "receipts": {
+   "Mitchell Leverette": []
+  },
+  "header": {
+   "label": "Sen. Gallego",
+   "text": "Does the bill apply to tribal lands?"
+  },
+  "answers_page": "how",
+  "parts": false,
+  "moves": true,
+  "lean": true,
+  "noUse": true,
+  "gap": 28
+ },
+ "target": {
+  "smaller": "the concern that the bill reaches tribal land",
+  "source": "calls-3run.json shrinks_what for gallego-2 (readings-1..3.json), the one line counted as made smaller: 'concern the bill lets structures onto tribal land'. Wording by the Producer in the asker's terms (no label-key tooling in the cloud).",
+  "scope": "line",
+  "from_at": 16.88
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmustimes.com",
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered",
+  "secs": 4.53
+ },
+ "hold": {
+  "secs": 26.0
+ },
+ "reference_note": "Built from pipeline/reference/spec-reference-v1.json (Producer run leverette-gallego-20261209).",
+ "asked": "Would the CONTAINER Act let states put structures on tribal land without consultation?",
+ "report": {
+  "style": "Admits uncertainty, promises to follow up",
+  "heat": 1.1,
+  "band": "Proportionate",
+  "dims": [
+   [
+    "framing",
+    "How he framed it",
+    1.2,
+    false
+   ],
+   [
+    "language",
+    "Loaded words",
+    1,
+    false
+   ],
+   [
+    "sourcing",
+    "One-sided",
+    1,
+    false
+   ],
+   [
+    "fallacies",
+    "Faulty reasoning",
+    1,
+    false
+   ],
+   [
+    "structure",
+    "Built for effect",
+    1.2,
+    false
+   ]
+  ],
+  "fallacies": [],
+  "moves": [
+   {
+    "label": "Selective answer",
+    "n": 1,
+    "def": "Answers a narrower question."
+   }
+  ],
+  "appeals": {
+   "facts": 11,
+   "trust": 0,
+   "emotion": 0
+  },
+  "hottest": {
+   "score": 1.3,
+   "text": "We support the intent of this bill because we support border security.",
+   "short": "We support the intent of this bill because\u2026"
+  },
+  "use": {
+   "numbers": 11,
+   "narrower": 1,
+   "credit": 0,
+   "bigger": 0,
+   "plain": 10
+  },
+  "run": {
+   "dial": "video-dial.json",
+   "readings": "video-readings.json",
+   "verdict": "verdict.json"
+  },
+  "speakers": {
+   "Mitchell Leverette": {
+    "style": "Admits uncertainty, promises to follow up",
+    "heat": 1.1,
+    "band": "Proportionate",
+    "dims": [
+     [
+      "framing",
+      "How he framed it",
+      1.2,
+      false
+     ],
+     [
+      "language",
+      "Loaded words",
+      1,
+      false
+     ],
+     [
+      "sourcing",
+      "One-sided",
+      1,
+      false
+     ],
+     [
+      "fallacies",
+      "Faulty reasoning",
+      1,
+      false
+     ],
+     [
+      "structure",
+      "Built for effect",
+      1.2,
+      false
+     ]
+    ],
+    "fallacies": [],
+    "moves": [
+     {
+      "label": "Selective answer",
+      "n": 1,
+      "def": "Answers a narrower question."
+     }
+    ],
+    "appeals": {
+     "facts": 11,
+     "trust": 0,
+     "emotion": 0
+    },
+    "hottest": {
+     "score": 1.3,
+     "text": "We support the intent of this bill because we support border security.",
+     "short": "We support the intent of this bill because\u2026"
+    },
+    "use": {
+     "numbers": 11,
+     "narrower": 1,
+     "credit": 0,
+     "bigger": 0,
+     "plain": 10
+    }
+   }
+  }
+ },
+ "clips": [
+  {
+   "speaker": "Ruben Gallego",
+   "at": 1.0,
+   "question": true,
+   "label": "Sen. Gallego",
+   "who": "<b>Sen. Ruben Gallego</b> (D-Ariz.)",
+   "answerer": "Mitchell Leverette",
+   "asked": "Does the bill apply to tribal lands?"
+  },
+  {
+   "speaker": "Mitchell Leverette",
+   "at": 12.57,
+   "label": "Sen. Gallego",
+   "who": "<b>Mitchell Leverette</b> Interior Department",
+   "asked": "Does the bill apply to tribal lands?"
+  },
+  {
+   "speaker": "Ruben Gallego",
+   "at": 33.03,
+   "question": true,
+   "label": "Sen. Gallego",
+   "who": "<b>Sen. Ruben Gallego</b> (D-Ariz.)",
+   "answerer": "Mitchell Leverette",
+   "asked": "And on tribal land itself?"
+  },
+  {
+   "speaker": "Mitchell Leverette",
+   "at": 38.45,
+   "label": "Sen. Gallego",
+   "who": "<b>Mitchell Leverette</b> Interior Department",
+   "asked": "And on tribal land itself?"
+  },
+  {
+   "speaker": "Ruben Gallego",
+   "at": 48.3,
+   "question": true,
+   "label": "Sen. Gallego",
+   "who": "<b>Sen. Ruben Gallego</b> (D-Ariz.)",
+   "answerer": "Mitchell Leverette",
+   "asked": "Would tribal consultation be needed first?"
+  },
+  {
+   "speaker": "Mitchell Leverette",
+   "at": 59.1,
+   "label": "Sen. Gallego",
+   "who": "<b>Mitchell Leverette</b> Interior Department",
+   "asked": "Would tribal consultation be needed first?"
+  },
+  {
+   "speaker": "Ruben Gallego",
+   "at": 85.32,
+   "question": true,
+   "label": "Sen. Gallego",
+   "who": "<b>Sen. Ruben Gallego</b> (D-Ariz.)",
+   "answerer": "Mitchell Leverette",
+   "asked": "Hold the bill, or pass it?"
+  },
+  {
+   "speaker": "Mitchell Leverette",
+   "at": 93.08,
+   "label": "Sen. Gallego",
+   "who": "<b>Mitchell Leverette</b> Interior Department",
+   "asked": "Hold the bill, or pass it?"
+  },
+  {
+   "speaker": "Ruben Gallego",
+   "at": 95.6,
+   "question": true,
+   "label": "Sen. Gallego",
+   "who": "<b>Sen. Ruben Gallego</b> (D-Ariz.)",
+   "answerer": "Mitchell Leverette",
+   "asked": "Why support a bill you can't fully scope?"
+  },
+  {
+   "speaker": "Mitchell Leverette",
+   "at": 109.93,
+   "label": "Sen. Gallego",
+   "who": "<b>Mitchell Leverette</b> Interior Department",
+   "asked": "Why support a bill you can't fully scope?"
+  },
+  {
+   "speaker": "Ruben Gallego",
+   "at": 115.0,
+   "question": true,
+   "label": "Sen. Gallego",
+   "who": "<b>Sen. Ruben Gallego</b> (D-Ariz.)",
+   "answerer": "Mitchell Leverette",
+   "asked": "Shouldn't you have asked the sponsor first?"
+  },
+  {
+   "speaker": "Mitchell Leverette",
+   "at": 121.67,
+   "label": "Sen. Gallego",
+   "who": "<b>Mitchell Leverette</b> Interior Department",
+   "asked": "Shouldn't you have asked the sponsor first?"
+  }
+ ],
+ "answer_row": {
+  "ducked": 7,
+  "answered": []
+ },
+ "deviations": {
+  "card.answers_page": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.columns": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.header": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.pages": "v63/v64 card pages; at = seconds after close, ordered and paced to the narration (style+count / made smaller+move / heat)",
+  "card.parts": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.receipts": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.verdict": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].chips": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].short": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].who": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "report.speakers": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "clips": "v63 clips array: each of Gallego's follow-up questions is a question clip (short header in his terms), each answer stretch an answer clip",
+  "lines[].id": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "answer_row": "D1 duck reading (duck-read.mjs, line ids added): 7 of 11 claims ducked",
+  "lines[].badge": "one call pair per answer stretch: v64/v65 hold every claim's chips through a clip and the 828 px row holds about one pair; the first claim of each stretch shows its call (and its duck chip), the rest keep their calls in the graph, count and card (Ducked: 7 of 11)",
+  "endcard.secs": "3.2 -> 4.5: end-card music tail (Max 2026-12-08)",
+  "narration": "narration takes and their starts, for check_short items 13/14 (vo-v1 reused)",
+  "hold.secs": "24 -> 26: the six narration lines with each card page held 0.9 s after its line (check item 14); producer.md: hold the card longer rather than cut"
+ },
+ "narration": {
+  "files": [
+   "vo-v1/01.wav",
+   "vo-v1/02.wav",
+   "vo-v1/03.wav",
+   "vo-v1/04.wav",
+   "vo-v1/05.wav",
+   "vo-v1/06.wav"
+  ],
+  "starts_after_close": [
+   0.4,
+   4.66,
+   10.2,
+   14.38,
+   18.0,
+   26.1
+  ],
+  "note": "vo-v1 takes from the v1 run (no new ElevenLabs spend); starts measured from the close of the final file"
+ },
+ "opening": {
+  "secs": 2.5,
+  "note": "check-only copy: open.png prepended by ffmpeg (producer.md step 7); render23 renders spec-v1.json without it"
+ }
+}

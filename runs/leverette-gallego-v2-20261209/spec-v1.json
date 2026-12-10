@@ -1,5 +1,5 @@
 {
- "template": "template-meter64.html",
+ "template": "template-meter65.html",
  "speaker": "Mitchell Leverette",
  "occasion": "Senate Energy Committee \u00b7 Dec. 9, 2026",
  "voice": {
@@ -62,7 +62,7 @@
    "appeal": "logos",
    "use": "narrower",
    "chips": [],
-   "short": "In answering your question, this bill will allow\u2026",
+   "short": "Temporary containers",
    "who": "<b>Mitchell Leverette</b> Interior Department",
    "id": "gallego-c1"
   },
@@ -88,10 +88,9 @@
    "appeal": "logos",
    "use": "plain",
    "chips": [],
-   "short": "I think it would apply to tribal lands\u2026",
+   "short": "Apply to tribal lands",
    "who": "<b>Mitchell Leverette</b> Interior Department",
-   "id": "gallego-c2",
-   "badge": false
+   "id": "gallego-c2"
   },
   {
    "speaker": "Mitchell Leverette",
@@ -108,7 +107,7 @@
    "appeal": "logos",
    "use": "plain",
    "chips": [],
-   "short": "but I can go back and ask that\u2026",
+   "short": "I can go back and ask",
    "who": "<b>Mitchell Leverette</b> Interior Department",
    "id": "gallego-c3",
    "badge": false
@@ -141,10 +140,9 @@
      "source": "D1 duck reading"
     }
    ],
-   "short": "I am not sure about that, because no\u2026",
+   "short": "I am not sure",
    "who": "<b>Mitchell Leverette</b> Interior Department",
-   "id": "gallego-c4",
-   "badge": false
+   "id": "gallego-c4"
   },
   {
    "speaker": "Mitchell Leverette",
@@ -161,7 +159,7 @@
    "appeal": "logos",
    "use": "plain",
    "chips": [],
-   "short": "So I'm not sure that it would be\u2026",
+   "short": "I'm not sure",
    "who": "<b>Mitchell Leverette</b> Interior Department",
    "id": "gallego-c5",
    "badge": false
@@ -181,7 +179,7 @@
    "appeal": "logos",
    "use": "plain",
    "chips": [],
-   "short": "But I can get more clarification",
+   "short": "More clarification",
    "who": "<b>Mitchell Leverette</b> Interior Department",
    "id": "gallego-c6",
    "badge": false
@@ -201,7 +199,7 @@
    "appeal": "logos",
    "use": "plain",
    "chips": [],
-   "short": "And that's one thing that we're trying to\u2026",
+   "short": "Like to work with\u2026",
    "who": "<b>Mitchell Leverette</b> Interior Department",
    "id": "gallego-c7",
    "badge": false
@@ -221,7 +219,7 @@
    "appeal": "logos",
    "use": "plain",
    "chips": [],
-   "short": "So we still have some questions as well",
+   "short": "Still some questions",
    "who": "<b>Mitchell Leverette</b> Interior Department",
    "id": "gallego-c8",
    "badge": false
@@ -247,11 +245,16 @@
    "tag": null,
    "appeal": "logos",
    "use": "plain",
-   "chips": [],
-   "short": "We support the intent of the bill, but\u2026",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "Support the intent",
    "who": "<b>Mitchell Leverette</b> Interior Department",
-   "id": "gallego-c9",
-   "badge": false
+   "id": "gallego-c9"
   },
   {
    "speaker": "Ruben Gallego",
@@ -281,11 +284,16 @@
    "tag": null,
    "appeal": "logos",
    "use": "plain",
-   "chips": [],
-   "short": "We would like to talk to the sponsors\u2026",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "Talk to the sponsors",
    "who": "<b>Mitchell Leverette</b> Interior Department",
-   "id": "gallego-c10",
-   "badge": false
+   "id": "gallego-c10"
   },
   {
    "speaker": "Ruben Gallego",
@@ -309,25 +317,27 @@
    "appeal": "logos",
    "use": "plain",
    "chips": [],
-   "short": "We support the intent of this bill because\u2026",
+   "short": "Border security",
    "who": "<b>Mitchell Leverette</b> Interior Department",
-   "id": "gallego-c11",
-   "badge": false
+   "id": "gallego-c11"
   }
  ],
  "card": {
   "pages": [
    {
     "id": "lines",
-    "title": "Line by line"
-   },
-   {
-    "id": "how",
-    "title": "How he spoke"
+    "title": "Line by line",
+    "at": 0.0
    },
    {
     "id": "used",
-    "title": "What he used"
+    "title": "What he used",
+    "at": 10.1
+   },
+   {
+    "id": "how",
+    "title": "How he spoke",
+    "at": 17.95
    }
   ],
   "columns": [
@@ -353,7 +363,7 @@
   },
   "header": {
    "label": "Sen. Gallego",
-   "text": "Would the CONTAINER Act let states put structures on tribal land without consultation?"
+   "text": "Does the bill apply to tribal lands?"
   },
   "answers_page": "how",
   "parts": false,
@@ -371,10 +381,11 @@
  "endcard": {
   "lead": "Read the full story",
   "url": "litmustimes.com",
-  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered"
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered",
+  "secs": 4.53
  },
  "hold": {
-  "secs": 24.0
+  "secs": 26.0
  },
  "reference_note": "Built from pipeline/reference/spec-reference-v1.json (Producer run leverette-gallego-20261209).",
  "asked": "Would the CONTAINER Act let states put structures on tribal land without consultation?",
@@ -418,7 +429,8 @@
   "moves": [
    {
     "label": "Selective answer",
-    "n": 1
+    "n": 1,
+    "def": "Answers a narrower question."
    }
   ],
   "appeals": {
@@ -484,7 +496,8 @@
     "moves": [
      {
       "label": "Selective answer",
-      "n": 1
+      "n": 1,
+      "def": "Answers a narrower question."
      }
     ],
     "appeals": {
@@ -520,8 +533,89 @@
   {
    "speaker": "Mitchell Leverette",
    "at": 12.57,
-   "label": "Leverette",
-   "who": "<b>Mitchell Leverette</b> Interior Department"
+   "label": "Sen. Gallego",
+   "who": "<b>Mitchell Leverette</b> Interior Department",
+   "asked": "Does the bill apply to tribal lands?"
+  },
+  {
+   "speaker": "Ruben Gallego",
+   "at": 33.03,
+   "question": true,
+   "label": "Sen. Gallego",
+   "who": "<b>Sen. Ruben Gallego</b> (D-Ariz.)",
+   "answerer": "Mitchell Leverette",
+   "asked": "And on tribal land itself?"
+  },
+  {
+   "speaker": "Mitchell Leverette",
+   "at": 38.45,
+   "label": "Sen. Gallego",
+   "who": "<b>Mitchell Leverette</b> Interior Department",
+   "asked": "And on tribal land itself?"
+  },
+  {
+   "speaker": "Ruben Gallego",
+   "at": 48.3,
+   "question": true,
+   "label": "Sen. Gallego",
+   "who": "<b>Sen. Ruben Gallego</b> (D-Ariz.)",
+   "answerer": "Mitchell Leverette",
+   "asked": "Would tribal consultation be needed first?"
+  },
+  {
+   "speaker": "Mitchell Leverette",
+   "at": 59.1,
+   "label": "Sen. Gallego",
+   "who": "<b>Mitchell Leverette</b> Interior Department",
+   "asked": "Would tribal consultation be needed first?"
+  },
+  {
+   "speaker": "Ruben Gallego",
+   "at": 85.32,
+   "question": true,
+   "label": "Sen. Gallego",
+   "who": "<b>Sen. Ruben Gallego</b> (D-Ariz.)",
+   "answerer": "Mitchell Leverette",
+   "asked": "Hold the bill, or pass it?"
+  },
+  {
+   "speaker": "Mitchell Leverette",
+   "at": 93.08,
+   "label": "Sen. Gallego",
+   "who": "<b>Mitchell Leverette</b> Interior Department",
+   "asked": "Hold the bill, or pass it?"
+  },
+  {
+   "speaker": "Ruben Gallego",
+   "at": 95.6,
+   "question": true,
+   "label": "Sen. Gallego",
+   "who": "<b>Sen. Ruben Gallego</b> (D-Ariz.)",
+   "answerer": "Mitchell Leverette",
+   "asked": "Why support a bill you can't fully scope?"
+  },
+  {
+   "speaker": "Mitchell Leverette",
+   "at": 109.93,
+   "label": "Sen. Gallego",
+   "who": "<b>Mitchell Leverette</b> Interior Department",
+   "asked": "Why support a bill you can't fully scope?"
+  },
+  {
+   "speaker": "Ruben Gallego",
+   "at": 115.0,
+   "question": true,
+   "label": "Sen. Gallego",
+   "who": "<b>Sen. Ruben Gallego</b> (D-Ariz.)",
+   "answerer": "Mitchell Leverette",
+   "asked": "Shouldn't you have asked the sponsor first?"
+  },
+  {
+   "speaker": "Mitchell Leverette",
+   "at": 121.67,
+   "label": "Sen. Gallego",
+   "who": "<b>Mitchell Leverette</b> Interior Department",
+   "asked": "Shouldn't you have asked the sponsor first?"
   }
  ],
  "answer_row": {
@@ -532,7 +626,7 @@
   "card.answers_page": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
   "card.columns": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
   "card.header": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
-  "card.pages": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.pages": "v63/v64 card pages; at = seconds after close, ordered and paced to the narration (style+count / made smaller+move / heat)",
   "card.parts": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
   "card.receipts": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
   "card.verdict": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
@@ -540,9 +634,31 @@
   "lines[].short": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
   "lines[].who": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
   "report.speakers": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
-  "clips": "v63 clips array (question + one answer clip)",
+  "clips": "v63 clips array: each of Gallego's follow-up questions is a question clip (short header in his terms), each answer stretch an answer clip",
   "lines[].id": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
   "answer_row": "D1 duck reading (duck-read.mjs, line ids added): 7 of 11 claims ducked",
-  "lines[].badge": "one call pair on screen at a time: v64 stacks every claim's chips in a single clip and the 828 px row cannot hold eleven; claim 1 shows its call and move, claim 4 (first duck) its duck chip; every claim keeps its call in the heat graph, count and card (Ducked: 7 of 11)"
+  "lines[].badge": "one call pair per answer stretch: v64/v65 hold every claim's chips through a clip and the 828 px row holds about one pair; the first claim of each stretch shows its call (and its duck chip), the rest keep their calls in the graph, count and card (Ducked: 7 of 11)",
+  "endcard.secs": "3.2 -> 4.5: end-card music tail (Max 2026-12-08)",
+  "narration": "narration takes and their starts, for check_short items 13/14 (vo-v1 reused)",
+  "hold.secs": "24 -> 26: the six narration lines with each card page held 0.9 s after its line (check item 14); producer.md: hold the card longer rather than cut"
+ },
+ "narration": {
+  "files": [
+   "vo-v1/01.wav",
+   "vo-v1/02.wav",
+   "vo-v1/03.wav",
+   "vo-v1/04.wav",
+   "vo-v1/05.wav",
+   "vo-v1/06.wav"
+  ],
+  "starts_after_close": [
+   0.4,
+   4.66,
+   10.2,
+   14.38,
+   18.0,
+   26.1
+  ],
+  "note": "vo-v1 takes from the v1 run (no new ElevenLabs spend); starts measured from the close of the final file"
  }
 }
