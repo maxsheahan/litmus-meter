@@ -1,7 +1,8 @@
 // Render the animated on-beat intro (pipeline/cards/intro-<format>.html) to a silent 1080x1920 30 fps mp4, plus <out>-info.json
 // with its length. Max 2026-12-10: every format opens on an animated intro, take B (hits on the theme's beat, music never
 // edited); it replaces the 2.5 s still opening card. The bed starts at file 0 (mix-throughout.sh), so the intro must be first.
-// Usage: node intro_render.mjs <format: did-they-answer|pivot> <data.json> <out.mp4> <fontsource-dir> [--stills <t>...]
+// Usage: node intro_render.mjs <format> <data.json> <out.mp4> <fontsource-dir> [--stills <t>...]
+// format: did-they-answer | pivot (producer.md) | same-question | countdown | then-vs-now | echo (producer-compilation.md) | head-to-head
 // data.json: did-they-answer {asked, last, bg?}; pivot {last, about, turn, bg?}. bg = a jpg path (first footage frame).
 import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
@@ -11,20 +12,22 @@ import { tmpdir } from "node:os";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 const [fmt, dataPath, out, fonts, flag, ...stills] = process.argv.slice(2);
-const CARD = { "did-they-answer": "intro-dta.html", pivot: "intro-pivot.html" }[fmt];
-if (!CARD || !dataPath || !out || !fonts) { console.error("usage: node intro_render.mjs <did-they-answer|pivot> <data.json> <out.mp4> <fontsource-dir>"); process.exit(2); }
+const CARD = { "did-they-answer": "intro-dta.html", pivot: "intro-pivot.html", "same-question": "intro-many.html", countdown: "intro-countdown.html",
+  "then-vs-now": "intro-thennow.html", echo: "intro-echo.html", "head-to-head": "intro-headtohead.html" }[fmt];
+if (!CARD || !dataPath || !out || !fonts) { console.error("usage: node intro_render.mjs <did-they-answer|pivot|same-question|countdown|then-vs-now|echo|head-to-head> <data.json> <out.mp4> <fontsource-dir>"); process.exit(2); }
 const here = dirname(fileURLToPath(import.meta.url));
 const page = join(mkdtempSync(join(tmpdir(), "intro-")), CARD);
 writeFileSync(page, readFileSync(join(here, "..", "cards", CARD), "utf8").replaceAll("FONTS", "file://" + resolve(fonts)));
 const d = JSON.parse(readFileSync(dataPath, "utf8"));
-if (d.bg && !d.bg.startsWith("data:")) d.bg = "data:image/jpeg;base64," + readFileSync(d.bg).toString("base64");
+const img = (p) => (p && !p.startsWith("data:") ? "data:image/jpeg;base64," + readFileSync(p).toString("base64") : p);
+d.bg = img(d.bg); if (d.then) d.then.bg = img(d.then.bg); if (d.now) d.now.bg = img(d.now.bg);
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
 const errs = []; p.on("pageerror", (e) => errs.push(String(e)));
 await p.goto("file://" + page); await p.evaluate(() => document.fonts.ready);
 const total = await p.evaluate((x) => setData(x), d); await p.waitForTimeout(200);
 if (errs.length || !(total > 0)) { console.error("intro_render: page error", errs.join(" | ")); await b.close(); process.exit(1); }
-// GATE: every box stays inside the frame's safe area (x 60..1020, y 250..1500) once it has landed
-const over = await p.evaluate((T) => { frame(T); return [...document.querySelectorAll(".ob")].map((e) => { const r = e.getBoundingClientRect(); return { id: e.id, l: r.left, r: r.right, t: r.top, b: r.bottom }; }).filter((r) => r.r > 1022 || r.l < 58 || r.t < 248 || r.b > 1502); }, total - 0.05);
+// GATE: every box stays inside the Shorts safe box once it has landed (x 60..888, y 230..1500: check_short.py SAFE_BOX, precheck.mjs SAFE)
+const over = await p.evaluate((T) => { frame(T); return [...document.querySelectorAll(".ob,.cp,.row,.qt,.chs")].filter((e) => getComputedStyle(e).display !== "none").map((e) => { const r = e.getBoundingClientRect(); return { id: e.id, l: r.left, r: r.right, t: r.top, b: r.bottom }; }).filter((r) => r.r > 889 || r.l < 59 || r.t < 229 || r.b > 1501); }, total - 0.05);
 if (over.length) { console.error("intro_render: OUTSIDE SAFE BOX", JSON.stringify(over)); await b.close(); process.exit(1); }
 if (flag === "--stills") {
   for (const t of stills) { await p.evaluate((x) => frame(x), +t); await p.screenshot({ path: out.replace(/\.mp4$/, "") + `-${t}.png` }); }
