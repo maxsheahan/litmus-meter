@@ -49,7 +49,7 @@ const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));const easeOut=x=>1-Math.pow(1
 const back=(x,s=2.2)=>{x=clamp(x)-1;return 1+x*x*((s+1)*x+s)};
 function slam(el,t,t0,dur=0.22,from=1.55){const k=(t-t0)/dur;if(k<0){el.style.opacity=0;return}el.style.opacity=clamp(k*3);const s=from+(1-from)*back(k,1.6);el.style.transform=`scale(${s.toFixed(4)})`;}
 function box(t,el,t0,dx,dy){const k=back((t-t0)/0.32,1.4);el.style.opacity=t>=t0?1:0;el.style.transform=`translate(${(dx*(1-k)).toFixed(1)}px,${(dy*(1-k)).toFixed(1)}px)`;}
-const P=[["On Netanyahu","Dec. 29, 2025 · 5 of 7 lines","Played up","up"],["On Eisenkot","Dec. 10, 2026 · 6 of 6 lines","Straight","an"]];
+const P=[["On Netanyahu","Dec. 29, 2025 · 4 of 4 lines","Played up","up"],["On Eisenkot","Dec. 10, 2026 · 6 of 6 lines","Straight","an"]];
 $("rows").innerHTML=P.map((p,i)=>`<div class=tr id=row${i} style="top:${700+i*170}px"><span class=nm>${p[0]}<span class=rl>${p[1]}</span></span><span class="st ${p[3]}" id=st${i}>${p[2]}</span></div>`).join("");
 $("r1").innerHTML=RAMP.map(c=>`<i style="background:${c}"></i>`).join("");
 $("e-ramp").innerHTML=RAMP.map(c=>`<i style="background:${c}"></i>`).join("");

@@ -8,107 +8,18 @@
   "file": "tape.mp4",
   "video": "tape.mp4",
   "start": 0.0,
-  "end": 68.5667,
+  "end": 50.5667,
   "fade_out": 0.04,
-  "cut_note": "tape.mp4 built by compile_spec.py: seg 1 = MS NOW, Chris Jansing Reports 0.00-42.27 at tape 0.00; seg 2 = Fox News 0.00-20.30 at tape 45.27"
+  "cut_note": "tape.mp4 built by compile_spec.py: seg 1 = MS NOW, Chris Jansing Reports 17.97-42.24 at tape 0.00; seg 2 = Fox News 0.00-20.30 at tape 27.27"
  },
  "source_line": "Video: MS NOW, Chris Jansing Reports; Fox News. Scored by the LITMUS meter on December 10.",
  "tagDelay": 0.1,
  "lines": [
   {
-   "speaker": "Reporter",
-   "text": "Can you tell me a little bit about your relationship with Prime Minister Netanyahu and how important it is for you to see him be pardoned by the Israeli President?",
-   "at": 0.05,
-   "until": 8.16,
-   "who": "<b>Reporter</b> at Mar-a-Lago"
-  },
-  {
-   "speaker": "Donald Trump",
-   "text": "Look, he's a wartime prime minister.",
-   "at": 8.16,
-   "until": 10.36,
-   "who": "<b>Donald Trump</b> President",
-   "id": "s1-then-c1",
-   "chips": [],
-   "short": "Wartime PM",
-   "claim": true,
-   "heat": 1.7,
-   "status": "scored",
-   "call": "straight",
-   "shrank": null,
-   "grew": "Netanyahu's wartime role as justification",
-   "tag": {
-    "label": "Selective answer",
-    "kind": "move",
-    "words": "he's a wartime prime minister"
-   },
-   "appeal": "ethos",
-   "use": "plain",
-   "marks": [
-    {
-     "words": "wartime prime minister",
-     "at0": 9.17,
-     "at1": 10.36
-    }
-   ],
-   "badge": false
-  },
-  {
-   "speaker": "Donald Trump",
-   "text": "He's done a phenomenal job.",
-   "at": 10.36,
-   "until": 12.28,
-   "who": "<b>Donald Trump</b> President",
-   "id": "s1-then-c2",
-   "chips": [],
-   "short": "Phenomenal job",
-   "claim": true,
-   "heat": 2.7,
-   "status": "scored",
-   "call": "overplaying",
-   "shrank": null,
-   "grew": "Netanyahu's record as prime minister",
-   "tag": {
-    "label": "Unsupported superlative",
-    "kind": "fallacy",
-    "words": "done a phenomenal job"
-   },
-   "appeal": "ethos",
-   "use": "bigger",
-   "marks": [
-    {
-     "words": "phenomenal job",
-     "at0": 11.03,
-     "at1": 12.28
-    }
-   ],
-   "key": true
-  },
-  {
-   "speaker": "Donald Trump",
-   "text": "He's taken Israel through a very dangerous period of trauma.",
-   "at": 12.28,
-   "until": 17.95,
-   "who": "<b>Donald Trump</b> President",
-   "id": "s1-then-c3",
-   "chips": [],
-   "short": "Took Israel through it",
-   "claim": true,
-   "heat": 2,
-   "status": "scored",
-   "call": "straight",
-   "shrank": null,
-   "grew": "the danger Israel faced and Netanyahu's role in it",
-   "tag": null,
-   "appeal": "pathos",
-   "use": "plain",
-   "badge": false
-  },
-  {
    "speaker": "Donald Trump",
    "text": "Israel, with other people, might not exist right now, if you want to know the truth.",
-   "at": 18.0,
-   "until": 23.16,
+   "at": 0.03,
+   "until": 5.19,
    "who": "<b>Donald Trump</b> President",
    "id": "s1-then-c4",
    "chips": [],
@@ -125,17 +36,17 @@
    "marks": [
     {
      "words": "might not exist right now",
-     "at0": 20.44,
-     "at1": 21.68
+     "at0": 2.47,
+     "at1": 3.71
     }
    ],
-   "badge": false
+   "key": true
   },
   {
    "speaker": "Donald Trump",
    "text": "That's a pretty big statement, but it's true. I feel that.",
-   "at": 23.16,
-   "until": 26.04,
+   "at": 5.19,
+   "until": 8.07,
    "who": "<b>Donald Trump</b> President",
    "id": "s1-then-c5",
    "chips": [],
@@ -156,8 +67,8 @@
    "marks": [
     {
      "words": "it's true",
-     "at0": 24.48,
-     "at1": 24.92
+     "at0": 6.51,
+     "at1": 6.95
     }
    ],
    "badge": false
@@ -165,8 +76,8 @@
   {
    "speaker": "Donald Trump",
    "text": "You had the wrong prime minister, Israel right now would not exist, because they were met with a force, the likes of which very few countries could have handled.",
-   "at": 26.04,
-   "until": 37.12,
+   "at": 8.07,
+   "until": 19.15,
    "who": "<b>Donald Trump</b> President",
    "id": "s1-then-c6",
    "chips": [],
@@ -187,8 +98,8 @@
    "marks": [
     {
      "words": "Israel right now would not exist",
-     "at0": 27.49,
-     "at1": 30.24
+     "at0": 9.52,
+     "at1": 12.27
     }
    ],
    "badge": false
@@ -196,8 +107,8 @@
   {
    "speaker": "Donald Trump",
    "text": "And we worked together, and we were extremely victorious, to put it mildly.",
-   "at": 37.12,
-   "until": 42.2,
+   "at": 19.15,
+   "until": 24.23,
    "who": "<b>Donald Trump</b> President",
    "id": "s1-then-c7",
    "chips": [],
@@ -218,8 +129,8 @@
    "marks": [
     {
      "words": "extremely victorious",
-     "at0": 39.56,
-     "at1": 40.44
+     "at0": 21.59,
+     "at1": 22.47
     }
    ],
    "badge": false
@@ -227,8 +138,8 @@
   {
    "speaker": "Donald Trump",
    "text": "Well, I guess it's taking place.",
-   "at": 45.317,
-   "until": 47.187,
+   "at": 27.317,
+   "until": 29.187,
    "who": "<b>Donald Trump</b> President",
    "id": "s2-now-c1",
    "chips": [],
@@ -247,8 +158,8 @@
   {
    "speaker": "Donald Trump",
    "text": "Has it been officially announced yet?",
-   "at": 47.187,
-   "until": 50.307,
+   "at": 29.187,
+   "until": 32.307,
    "who": "<b>Donald Trump</b> President",
    "id": "s2-now-c2",
    "chips": [],
@@ -266,8 +177,8 @@
   {
    "speaker": "Donald Trump",
    "text": "I think he'll do a great job.",
-   "at": 50.307,
-   "until": 52.147,
+   "at": 32.307,
+   "until": 34.147,
    "who": "<b>Donald Trump</b> President",
    "id": "s2-now-c3",
    "chips": [],
@@ -284,8 +195,8 @@
    "marks": [
     {
      "words": "great job",
-     "at0": 50.997,
-     "at1": 52.147
+     "at0": 32.997,
+     "at1": 34.147
     }
    ],
    "key": true
@@ -293,8 +204,8 @@
   {
    "speaker": "Donald Trump",
    "text": "I've spoken to him.",
-   "at": 52.147,
-   "until": 53.067,
+   "at": 34.147,
+   "until": 35.067,
    "who": "<b>Donald Trump</b> President",
    "id": "s2-now-c4",
    "chips": [],
@@ -313,8 +224,8 @@
   {
    "speaker": "Donald Trump",
    "text": "I think your new possible prime minister, you know, looks like he's right at the final, the final stage of it.",
-   "at": 53.067,
-   "until": 61.307,
+   "at": 35.067,
+   "until": 43.307,
    "who": "<b>Donald Trump</b> President",
    "id": "s2-now-c5",
    "chips": [],
@@ -333,8 +244,8 @@
   {
    "speaker": "Donald Trump",
    "text": "I think, look, I've had numerous conversations with him.",
-   "at": 61.307,
-   "until": 64.347,
+   "at": 43.307,
+   "until": 46.347,
    "who": "<b>Donald Trump</b> President",
    "id": "s2-now-c6",
    "chips": [],
@@ -353,8 +264,8 @@
   {
    "speaker": "Donald Trump",
    "text": "I think he'll be excellent.",
-   "at": 64.347,
-   "until": 65.517,
+   "at": 46.347,
+   "until": 47.517,
    "who": "<b>Donald Trump</b> President",
    "id": "s2-now-c7",
    "chips": [],
@@ -371,8 +282,8 @@
    "marks": [
     {
      "words": "excellent",
-     "at0": 64.947,
-     "at1": 65.547
+     "at0": 46.947,
+     "at1": 47.547
     }
    ],
    "badge": false
@@ -380,19 +291,8 @@
  ],
  "clips": [
   {
-   "speaker": "Reporter",
-   "at": 0.0,
-   "label": "Dec. 29, 2025",
-   "who": "<b>Reporter</b> at Mar-a-Lago",
-   "asked": "What does Trump say about Israel's prime minister?",
-   "question": true,
-   "answerer": "Donald Trump",
-   "seg": 1,
-   "src": "1:clip.mp4"
-  },
-  {
    "speaker": "Donald Trump",
-   "at": 8.16,
+   "at": 0.0,
    "label": "Dec. 29, 2025",
    "who": "<b>Donald Trump</b> President",
    "asked": "What does Trump say about Israel's prime minister?",
@@ -401,7 +301,7 @@
   },
   {
    "speaker": "Donald Trump",
-   "at": 45.317,
+   "at": 27.317,
    "label": "Dec. 10, 2026",
    "who": "<b>Donald Trump</b> President",
    "asked": "What does Trump say about Israel's prime minister?",
@@ -411,7 +311,7 @@
  ],
  "slates": [
   {
-   "at": 42.267,
+   "at": 24.267,
    "secs": 3.0,
    "num": "",
    "name": "Donald Trump",
@@ -420,13 +320,13 @@
     {
      "stamp": "Played it up",
      "c": "u",
-     "k": "5 of 7 claims"
+     "k": "4 of 4 claims"
     }
    ],
-   "line": "On Netanyahu: 5 of 7 lines played it up."
+   "line": "On Netanyahu: 4 of 4 lines played it up."
   },
   {
-   "at": 65.567,
+   "at": 47.567,
    "secs": 3.0,
    "num": "",
    "name": "Donald Trump",
@@ -444,7 +344,7 @@
   1
  ],
  "answer_row": {
-  "ducked": 5,
+  "ducked": 3,
   "answered": []
  },
  "hold": {
@@ -469,6 +369,6 @@
  "question": "What does Trump say about Israel's prime minister?",
  "env": {
   "fps": 15,
-  "v": "668888889889988999788988998998987988999788898877788878888778877888887888678877888777888886777887778679866788777777777676666997788879997799988998769988887789889777888888878999666777676799779888987997997898776998789877999999877767777777899888877789878766767777777778988877998999887766799667779898898888666677898898877986698778877989888887698776777777967789988976897887877777899779888877778777899899998689788876989988999978989879888779876677777777777777777787887998999987777767789788799999899669896899976677999867979976766899779879767977988767777776778798799779887889889997798679898898888989987779989989788898787898779886887677767777777740000000000000000000000000000000000000000000006767778667766666786676678766686676678767866787777765678866666666676777766768777876875875688776677866678878788677687687677666666677667668785667668876766667887776767788766666768668867668866656666668666788767788877866778877677867876766677786777865776666667777687886577676687666676666667767767676667666677787300000000000000000000000000000000000000000000"
+  "v": "998999887766799767779898898898767667798799977987689778887889888988689876777776976779987986798787887777899779888877778777799899998789888877988988999987989888888778977677777777777777777787887998999997777777789888799999899769897799977667999877979986776799879879866977988767777876777898799779888889989998799769899898888989987779989989779898778698779987787676767777777730000000000000000000000000000000000000000000007777778667766666776676778766786776687768866787777765678866666666676767767768777877866875688776677766678868788686688687687666666677677668785768668866776667886776767888766766778668767668866666666668676788777788877867688877778768866766677776877865776666667777786885576776786666776676667777767676768666677887000000000000000000000000000000000000000000000"
  }
 }
