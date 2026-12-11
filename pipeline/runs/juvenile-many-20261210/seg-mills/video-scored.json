@@ -2,31 +2,18 @@
  "lines": [
   {
    "seq": 0,
-   "text": "But it's easy for us to then jump in here and say, oh, wait, we have to throw these kids in jail and do that.",
+   "text": "But let's take a breath and acknowledge that children do childish things, right?",
    "score": 2.6,
-   "reason": "Casts the other view as a rash \"throw these kids in jail\" reaction in his own voicing.",
+   "reason": "Calling the attack childish things recasts a violent act in soft terms and steers the listener toward leniency.",
    "status": "scored",
-   "devices": [
-    "Straw man"
-   ],
+   "devices": [],
    "appeal": "pathos"
   },
   {
    "seq": 1,
-   "text": "But let's take a breath and acknowledge that children do childish things.",
-   "score": 2.4,
-   "reason": "\"children do childish things\" frames a fatal beating in mild, everyday terms.",
-   "status": "scored",
-   "devices": [
-    "Direct ask"
-   ],
-   "appeal": "pathos"
-  },
-  {
-   "seq": 2,
    "text": "And this law came about when the study happened and it was discovered that charging children as adults does not help anything.",
-   "score": 1.8,
-   "reason": "Cites a study plainly, with \"does not help anything\" as a broad but mild conclusion.",
+   "score": 1.9,
+   "reason": "Cites a study behind the law in plain words, with a mildly sweeping does not help anything.",
    "status": "scored",
    "devices": [
     "Citing the record"
@@ -34,49 +21,64 @@
    "appeal": "logos"
   },
   {
-   "seq": 3,
+   "seq": 2,
    "text": "It is not effective at all.",
-   "score": 1.7,
-   "reason": "A flat judgment, with \"not effective at all\" as mild emphasis.",
+   "score": 1.8,
+   "reason": "Plain verdict on the policy with mild emphasis from at all.",
    "status": "scored",
    "devices": [],
+   "appeal": "logos"
+  },
+  {
+   "seq": 3,
+   "text": "It does not help the child.",
+   "score": 1.4,
+   "reason": "Short plain statement that the practice does not help the child.",
+   "status": "scored",
+   "devices": [
+    "Repetition"
+   ],
    "appeal": "logos"
   },
   {
    "seq": 4,
-   "text": "It does not help the child.",
+   "text": "It does not help the system.",
    "score": 1.4,
-   "reason": "A flat, plain statement that the practice does not help the child.",
+   "reason": "Plain claim, part of a repeated does not help sequence.",
    "status": "scored",
-   "devices": [],
+   "devices": [
+    "Repetition"
+   ],
    "appeal": "logos"
   },
   {
    "seq": 5,
-   "text": "It does not help the system.",
+   "text": "It does not rehabilitate them.",
    "score": 1.4,
-   "reason": "A plain, flat assessment that the practice does not help the system.",
+   "reason": "Plain claim about rehabilitation, continuing the it does not pattern.",
    "status": "scored",
-   "devices": [],
+   "devices": [
+    "Repetition"
+   ],
    "appeal": "logos"
   },
   {
    "seq": 6,
-   "text": "It does not rehabilitate them.",
-   "score": 1.3,
-   "reason": "A plain, flat statement that the practice does not rehabilitate.",
+   "text": "There is no benefit to charging a 12-year-old as an adult.",
+   "score": 1.7,
+   "reason": "Plain policy position, with the absolute no benefit as the only tilt.",
    "status": "scored",
    "devices": [],
    "appeal": "logos"
   },
   {
    "seq": 7,
-   "text": "There is no benefit to charging a 12-year-old as an adult.",
-   "score": 1.8,
-   "reason": "A firm but plain policy judgment, \"no benefit\", without loaded words.",
+   "text": "A 12-year-old is a child that does not comprehend and process things the way they should, and they're going to make childish mistakes.",
+   "score": 2.5,
+   "reason": "Childish mistakes frames a deadly beating in soft terms, steering toward leniency.",
    "status": "scored",
    "devices": [],
-   "appeal": "logos"
+   "appeal": "pathos"
   }
  ]
 }

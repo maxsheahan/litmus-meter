@@ -35,7 +35,7 @@
     0.0,
     10.2
    ],
-   "offset": 11.3667
+   "offset": 10.6667
   },
   {
    "seg": 3,
@@ -53,7 +53,7 @@
     0.0,
     32.2
    ],
-   "offset": 24.5667
+   "offset": 23.1667
   },
   {
    "seg": 4,
@@ -71,7 +71,7 @@
     0.0,
     22.833
    ],
-   "offset": 59.7667
+   "offset": 57.6667
   },
   {
    "seg": 5,
@@ -79,7 +79,7 @@
    "speaker": "Dante Mills",
    "call": "answered",
    "claims": 8,
-   "down": 0,
+   "down": 2,
    "up": 0,
    "ducked": 0,
    "key_line": "There is no benefit to charging a 12-year-old as an adult.",
@@ -87,13 +87,13 @@
    "credit": "FOX 5 New York",
    "window": [
     0.0,
-    31.633
+    34.885
    ],
-   "offset": 85.6
+   "offset": 82.8
   }
  ],
- "tape_seconds": 120.233,
- "total_seconds": 125.93,
+ "tape_seconds": 120.0,
+ "total_seconds": 125.7,
  "numbering": "up",
  "plan": [
   {
@@ -101,35 +101,35 @@
    "a": 0.0,
    "dur": 8.3667,
    "offset": 0.0,
-   "gap": 3.0
+   "gap": 2.3
   },
   {
    "seg": 2,
    "a": 0.0,
    "dur": 10.2,
-   "offset": 11.3667,
-   "gap": 3.0
+   "offset": 10.6667,
+   "gap": 2.3
   },
   {
    "seg": 3,
    "a": 0.0,
    "dur": 32.2,
-   "offset": 24.5667,
-   "gap": 3.0
+   "offset": 23.1667,
+   "gap": 2.3
   },
   {
    "seg": 4,
    "a": 0.0,
    "dur": 22.8333,
-   "offset": 59.7667,
-   "gap": 3.0
+   "offset": 57.6667,
+   "gap": 2.3
   },
   {
    "seg": 5,
    "a": 0.0,
-   "dur": 31.6333,
-   "offset": 85.6,
-   "gap": 3.0
+   "dur": 34.9,
+   "offset": 82.8,
+   "gap": 2.3
   }
  ],
  "note": "calls, counts and words come from each segment's own spec; nothing was scored here"

@@ -57,5 +57,5 @@ const Q="Should the 12-year-old get adult punishment?";
 document.querySelectorAll(".q").forEach(e=>e.innerHTML=Q.split(" ").map(w=>`<span class=w>${w}</span>`).join(""));
 </script><script>const spring=(x,f=2.6,z=8)=>x<=0?0:1-Math.exp(-z*x)*Math.cos(f*Math.PI*x);const needle=(i,a)=>$('n'+i).setAttribute('transform',`rotate(${a.toFixed(2)} 100 104)`);
 window.frame=function(t){$("bg").style.transform=`scale(${(1+0.035*t/5.4).toFixed(4)})`;box(t,$("top"),0.10,-900,0);head(t);slam($("t1"),t,0.48,0.2,1.4);words(t,"qq",0.85,0.12);
- const A=[50,50,0,0,0];for(let i=0;i<5;i++){const t0=2.05+i*0.36;box(t,$("r"+i),t0,-900,0);needle(i,t<t0+0.15?0:A[i]*spring((t-t0-0.15)/0.8)+(A[i]===0&&t>t0+0.15?6*Math.sin((t-t0)*14)*Math.exp(-(t-t0)*3):0));}
+ const A=[50,50,0,0,-13];for(let i=0;i<5;i++){const t0=2.05+i*0.36;box(t,$("r"+i),t0,-900,0);needle(i,t<t0+0.15?0:A[i]*spring((t-t0-0.15)/0.8)+(A[i]===0&&t>t0+0.15?6*Math.sin((t-t0)*14)*Math.exp(-(t-t0)*3):0));}
  box(t,$("bot"),3.95,0,500);slam($("b1"),t,4.0,0.22,1.5);kick(t,4.02);};frame(0);</script></body></html>

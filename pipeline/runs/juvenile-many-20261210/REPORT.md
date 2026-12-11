@@ -38,3 +38,10 @@ Question: "Should the 12-year-old get adult punishment?" The suspect was 12 at t
 - 10, heat-bar peak box (Trump 39%, Fleischer 58%, min 60%): template peak-hold, same as the stills check.
 - 17, the new source·date label on the segment cards is flagged as touching the name below it. Frames show them stacked, not overlapping; this is the checker reading the slate's "button" layout.
 - 20, true peak -1.1 dBTP is the body before the limiter; the final measures -1.54 dBTP.
+
+## v3/v4 (12-11, after Max watched the upload): "Number 4, the video stalls out. Number 5, the guy gets cut off."
+- Gonzalez stall: FOX 5's feed of the news conference holds frames (about 1 real frame a second; Fox News's copy 6409394665112 is the same, plus photo graphics of the minors). v3 used a slow push-in, and audit v3 FAILED it as still reading stalled. v4: mpdecimate (hi=128, lo=32, frac=0.1) + minterpolate blend, plus a 1.00→1.15 push-in toward him; source clip kept as seg-gonzalez/clip-orig.mp4 (not committed).
+- Mills cut off: he went on after "as an adult." v3 re-cut is source 70.715–105.60, ending after "...make childish mistakes." 40 ms before the anchor. His opening line was dropped for time, and he was rescored (52 meter calls, queue shim). Now 2 of 8 played down. Note (audit v3): the same line "children do childish things" was straight in all 3 v2 runs and down in all 3 v3 runs; the call depends on the cut.
+- Underlines: at0 hand-set from measured audio on Fleischer "a pipe dream" (2.50), Grasso "adult court" (31.65), and Mills "no benefit" (22.40). These are segment-spec edits after add_marks.
+- Slates 2.3 s (manifest slate_secs), so the video (132.03 s) ends inside the 132.38 s bed. The intro gauge for Mills is -13 (leans down).
+- Final v4: out/final-v4.mp4, 132.03 s, -14.1 LUFS, -1.5 dBTP (limiter pass), end_card_music PASS. Not uploaded; Uy7izn24tSg (v2) is public.

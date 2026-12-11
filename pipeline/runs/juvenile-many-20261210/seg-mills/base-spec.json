@@ -6,92 +6,92 @@
   "file": "clip.mp4",
   "video": "clip.mp4",
   "start": 0.0,
-  "end": 31.633,
+  "end": 34.885,
   "fade_out": 0.04,
-  "cut_note": "clip.mp4 = FOX 5 New York video fmc-dwf9mrtjoy4vbz5m ('Criminal defense attorney on how New York law handles underage suspects in brutal subway attack', fox5ny.com, FOX 5's own player, 1280x720), video seconds 65.27-96.855. Recorded Dec. 3, when the victim was still alive and the charges were attempted murder. In point inside the pause after '...should not have happened.' (5 ms RMS -52 dB); out point inside the pause after 'as an adult.' (-47 dB) before 'A 12 year old is a child...'. Dropped before the in point: the anchor's question ('What do you make of it? ... as a criminal case?') and the first 18 s of his answer (sympathy for the victim). 40 ms fades. No internal cut."
+  "cut_note": "clip.mp4 = FOX 5 New York video fmc-dwf9mrtjoy4vbz5m (fox5ny.com, 1280x720), video seconds 70.715-105.60 (v3, 12-11: extended to his real ending after Max saw him cut off). In point inside the pause after '...throw these kids in jail and do that.' (-59 dB); out point inside the pause after '...make childish mistakes.' (-51 dB), 40 ms before the anchor's 'But wait, wait'. Dropped before the in point: the anchor's question, his sympathy for the victim, and 'But it's easy for us to ... throw these kids in jail' (cut for length). Recorded Dec. 3, when the victim was still alive. 40 ms fades. No internal cut."
  },
  "source_line": "Video and audio: FOX 5 New York, December 3, 2026. Scored by the LITMUS meter on December 10.",
  "tagDelay": 0.1,
  "lines": [
   {
    "speaker": "Dante Mills",
-   "text": "But it's easy for us to then jump in here and say, oh, wait, we have to throw these kids in jail and do that.",
-   "at": 0.1,
-   "until": 5.4,
+   "text": "But let's take a breath and acknowledge that children do childish things, right?",
+   "at": 0.06,
+   "until": 5.98,
    "who": "<b>Dante Mills</b> Criminal defense attorney",
    "id": "mills-c1",
-   "chips": [],
-   "short": "Easy to say jail them"
-  },
-  {
-   "speaker": "Dante Mills",
-   "text": "But let's take a breath and acknowledge that children do childish things.",
-   "at": 5.4,
-   "until": 11.4,
-   "who": "<b>Dante Mills</b> Criminal defense attorney",
-   "id": "mills-c2",
    "chips": [],
    "short": "Children do childish things"
   },
   {
    "speaker": "Dante Mills",
    "text": "And this law came about when the study happened and it was discovered that charging children as adults does not help anything.",
-   "at": 11.4,
-   "until": 20.96,
+   "at": 5.98,
+   "until": 15.54,
    "who": "<b>Dante Mills</b> Criminal defense attorney",
-   "id": "mills-c3",
+   "id": "mills-c2",
    "chips": [],
    "short": "Study: adult charges don't help"
   },
   {
    "speaker": "Dante Mills",
    "text": "It is not effective at all.",
-   "at": 20.96,
-   "until": 22.8,
+   "at": 15.54,
+   "until": 17.34,
    "who": "<b>Dante Mills</b> Criminal defense attorney",
-   "id": "mills-c4",
+   "id": "mills-c3",
    "chips": [],
    "short": "Not effective"
   },
   {
    "speaker": "Dante Mills",
    "text": "It does not help the child.",
-   "at": 22.8,
-   "until": 24.2,
+   "at": 17.34,
+   "until": 18.8,
    "who": "<b>Dante Mills</b> Criminal defense attorney",
-   "id": "mills-c5",
+   "id": "mills-c4",
    "chips": [],
    "short": "Doesn't help the child"
   },
   {
    "speaker": "Dante Mills",
    "text": "It does not help the system.",
-   "at": 24.2,
-   "until": 25.8,
+   "at": 18.8,
+   "until": 20.38,
    "who": "<b>Dante Mills</b> Criminal defense attorney",
-   "id": "mills-c6",
+   "id": "mills-c5",
    "chips": [],
    "short": "Doesn't help the system"
   },
   {
    "speaker": "Dante Mills",
    "text": "It does not rehabilitate them.",
-   "at": 25.8,
-   "until": 27.52,
+   "at": 20.38,
+   "until": 22.1,
    "who": "<b>Dante Mills</b> Criminal defense attorney",
-   "id": "mills-c7",
+   "id": "mills-c6",
    "chips": [],
    "short": "Doesn't rehabilitate"
   },
   {
    "speaker": "Dante Mills",
    "text": "There is no benefit to charging a 12-year-old as an adult.",
-   "at": 27.62,
-   "until": 31.54,
+   "at": 22.1,
+   "until": 26.82,
+   "who": "<b>Dante Mills</b> Criminal defense attorney",
+   "id": "mills-c7",
+   "chips": [],
+   "short": "No benefit to adult charges"
+  },
+  {
+   "speaker": "Dante Mills",
+   "text": "A 12-year-old is a child that does not comprehend and process things the way they should, and they're going to make childish mistakes.",
+   "at": 26.88,
+   "until": 34.88,
    "who": "<b>Dante Mills</b> Criminal defense attorney",
    "id": "mills-c8",
    "chips": [],
-   "short": "No benefit to adult charges"
+   "short": "A child, makes childish mistakes"
   }
  ],
  "card": {

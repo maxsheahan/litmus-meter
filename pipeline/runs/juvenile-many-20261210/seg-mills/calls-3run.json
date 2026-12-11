@@ -3,8 +3,21 @@
   "lines": [
    {
     "index": 0,
-    "text": "But it's easy for us to then jump in here and say, oh, wait, we have to throw these kids in jail and do that.",
+    "text": "But let's take a breath and acknowledge that children do childish things, right?",
     "score": 2.6,
+    "dial": "downplaying",
+    "shrinks": true,
+    "inflates": false,
+    "call_or": "smaller",
+    "call": "smaller",
+    "runs_agree": 3,
+    "shrinks_what": "the subway beating by the minors",
+    "move": "selective_answer"
+   },
+   {
+    "index": 1,
+    "text": "And this law came about when the study happened and it was discovered that charging children as adults does not help anything.",
+    "score": 1.9,
     "dial": "straight",
     "shrinks": false,
     "inflates": false,
@@ -15,21 +28,8 @@
     "move": null
    },
    {
-    "index": 1,
-    "text": "But let's take a breath and acknowledge that children do childish things.",
-    "score": 2.4,
-    "dial": "downplaying",
-    "shrinks": false,
-    "inflates": false,
-    "call_or": "smaller",
-    "call": "straight",
-    "runs_agree": 0,
-    "shrinks_what": "",
-    "move": "comfort_or_credit"
-   },
-   {
     "index": 2,
-    "text": "And this law came about when the study happened and it was discovered that charging children as adults does not help anything.",
+    "text": "It is not effective at all.",
     "score": 1.8,
     "dial": "straight",
     "shrinks": false,
@@ -42,19 +42,6 @@
    },
    {
     "index": 3,
-    "text": "It is not effective at all.",
-    "score": 1.7,
-    "dial": "straight",
-    "shrinks": false,
-    "inflates": false,
-    "call_or": "straight",
-    "call": "straight",
-    "runs_agree": 0,
-    "shrinks_what": "",
-    "move": null
-   },
-   {
-    "index": 4,
     "text": "It does not help the child.",
     "score": 1.4,
     "dial": "straight",
@@ -67,7 +54,7 @@
     "move": null
    },
    {
-    "index": 5,
+    "index": 4,
     "text": "It does not help the system.",
     "score": 1.4,
     "dial": "straight",
@@ -80,9 +67,22 @@
     "move": null
    },
    {
-    "index": 6,
+    "index": 5,
     "text": "It does not rehabilitate them.",
-    "score": 1.3,
+    "score": 1.4,
+    "dial": "straight",
+    "shrinks": false,
+    "inflates": false,
+    "call_or": "straight",
+    "call": "straight",
+    "runs_agree": 0,
+    "shrinks_what": "",
+    "move": null
+   },
+   {
+    "index": 6,
+    "text": "There is no benefit to charging a 12-year-old as an adult.",
+    "score": 1.7,
     "dial": "straight",
     "shrinks": false,
     "inflates": false,
@@ -94,21 +94,21 @@
    },
    {
     "index": 7,
-    "text": "There is no benefit to charging a 12-year-old as an adult.",
-    "score": 1.8,
-    "dial": "straight",
-    "shrinks": false,
+    "text": "A 12-year-old is a child that does not comprehend and process things the way they should, and they're going to make childish mistakes.",
+    "score": 2.5,
+    "dial": "downplaying",
+    "shrinks": true,
     "inflates": false,
-    "call_or": "straight",
-    "call": "straight",
-    "runs_agree": 0,
-    "shrinks_what": "",
-    "move": null
+    "call_or": "smaller",
+    "call": "smaller",
+    "runs_agree": 3,
+    "shrinks_what": "the minors' beating of the chef",
+    "move": "selective_answer"
    }
   ],
   "claims": 8,
-  "made_smaller": 0,
+  "made_smaller": 2,
   "made_bigger": 0,
-  "unanimous_smaller": 0
+  "unanimous_smaller": 2
  }
 }

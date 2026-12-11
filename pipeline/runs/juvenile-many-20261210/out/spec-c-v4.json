@@ -1,0 +1,849 @@
+{
+ "kind": "C",
+ "format": "same-question",
+ "template": "template-meter66.html",
+ "speaker": "Donald Trump",
+ "occasion": "",
+ "voice": {
+  "file": "tape.mp4",
+  "video": "tape.mp4",
+  "start": 0.0,
+  "end": 120.0,
+  "fade_out": 0.04,
+  "cut_note": "tape.mp4 built by compile_spec.py: seg 1 = Fox News 0.00-8.37 at tape 0.00; seg 2 = Fox News 0.00-10.20 at tape 10.67; seg 3 = CNN, Anderson Cooper 360 0.00-32.20 at tape 23.17; seg 4 = FOX 5 New York 0.00-22.83 at tape 57.67; seg 5 = FOX 5 New York 0.00-34.90 at tape 82.80"
+ },
+ "source_line": "Video: Fox News; CNN, Anderson Cooper 360; FOX 5 New York. Scored by the LITMUS meter on December 10.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "Donald Trump",
+   "text": "This kid is an animal, okay?",
+   "at": 0.05,
+   "until": 2.04,
+   "who": "<b>Donald Trump</b> President",
+   "id": "s1-trump-c1",
+   "chips": [],
+   "short": "Calls him an animal",
+   "claim": true,
+   "heat": 4.5,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": "the boy, called an animal",
+   "tag": {
+    "label": "Name-calling",
+    "kind": "move",
+    "words": "This kid is an animal"
+   },
+   "appeal": "pathos",
+   "use": "bigger",
+   "marks": [
+    {
+     "words": "animal",
+     "at0": 0.84,
+     "at1": 1.5
+    }
+   ],
+   "key": true
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "I don't care if he's 12 years old or if he's 100 years old.",
+   "at": 2.04,
+   "until": 4.88,
+   "who": "<b>Donald Trump</b> President",
+   "id": "s1-trump-c2",
+   "chips": [],
+   "short": "12 or 100, no matter",
+   "claim": true,
+   "heat": 3.2,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": "the boy's culpability regardless of age",
+   "tag": {
+    "label": "Raising the stakes",
+    "kind": "move",
+    "words": "12 years old or if he's 100"
+   },
+   "appeal": "pathos",
+   "use": "bigger",
+   "marks": [
+    {
+     "words": "100 years old",
+     "at0": 3.68,
+     "at1": 4.88
+    }
+   ],
+   "badge": false
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "He's an animal, what he did.",
+   "at": 4.88,
+   "until": 6.6,
+   "who": "<b>Donald Trump</b> President",
+   "id": "s1-trump-c3",
+   "chips": [],
+   "short": "An animal, what he did",
+   "claim": true,
+   "heat": 4.4,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": "the boy, called an animal",
+   "tag": {
+    "label": "Name-calling",
+    "kind": "move",
+    "words": "He's an animal"
+   },
+   "appeal": "pathos",
+   "use": "bigger",
+   "marks": [
+    {
+     "words": "animal",
+     "at0": 5.3,
+     "at1": 5.88
+    }
+   ],
+   "badge": false
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "And he should pay a much bigger price.",
+   "at": 6.6,
+   "until": 8.32,
+   "who": "<b>Donald Trump</b> President",
+   "id": "s1-trump-c4",
+   "chips": [],
+   "short": "Pay a much bigger price",
+   "claim": true,
+   "heat": 2.7,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": "the punishment the boy should face",
+   "tag": null,
+   "appeal": "pathos",
+   "use": "bigger",
+   "marks": [
+    {
+     "words": "bigger price",
+     "at0": 7.56,
+     "at1": 8.32
+    }
+   ],
+   "badge": false
+  },
+  {
+   "speaker": "Ari Fleischer",
+   "text": "This hope for reform, it's a pipe dream in almost all cases.",
+   "at": 11.027,
+   "until": 15.387,
+   "who": "<b>Ari Fleischer</b> Former Bush press secretary",
+   "id": "s2-fleischer-c1",
+   "chips": [],
+   "short": "Reform is a pipe dream",
+   "claim": true,
+   "heat": 2.8,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": "the hopelessness of reform",
+   "tag": null,
+   "appeal": "pathos",
+   "use": "bigger",
+   "marks": [
+    {
+     "words": "a pipe dream",
+     "at0": 13.167,
+     "at1": 14.187
+    }
+   ],
+   "key": true
+  },
+  {
+   "speaker": "Ari Fleischer",
+   "text": "I don't rule it out entirely, but for somebody as brutal as this child, yeah, it deserves a life sentence.",
+   "at": 15.387,
+   "until": 20.827,
+   "who": "<b>Ari Fleischer</b> Former Bush press secretary",
+   "id": "s2-fleischer-c2",
+   "chips": [],
+   "short": "Deserves a life sentence",
+   "claim": true,
+   "heat": 3.1,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": "the child's brutality and the punishment he deserves",
+   "tag": {
+    "label": "Name-calling",
+    "kind": "move",
+    "words": "somebody as brutal as this child"
+   },
+   "appeal": "pathos",
+   "use": "bigger",
+   "marks": [
+    {
+     "words": "it deserves a life sentence",
+     "at0": 19.877,
+     "at1": 20.827
+    }
+   ],
+   "badge": false
+  },
+  {
+   "speaker": "Anderson Cooper",
+   "text": "How is it acceptable this 13-year-old will serve 18 months?",
+   "at": 23.267,
+   "until": 28.287,
+   "who": "<b>Anderson Cooper</b> CNN"
+  },
+  {
+   "speaker": "Anderson Cooper",
+   "text": "I mean, it could be extended, I guess, until he turns 18, but what do you think?",
+   "at": 28.287,
+   "until": 33.167,
+   "who": "<b>Anderson Cooper</b> CNN"
+  },
+  {
+   "speaker": "George Grasso",
+   "text": "I don't think it is acceptable.",
+   "at": 33.167,
+   "until": 34.927,
+   "who": "<b>George Grasso</b> Former New York City judge",
+   "id": "s3-grasso-c1",
+   "chips": [
+    {
+     "kind": "answered",
+     "label": "Answered the question",
+     "source": "D1 duck reading: no duck in the segment"
+    }
+   ],
+   "short": "Not acceptable",
+   "claim": true,
+   "heat": 1.3,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain",
+   "marks": [
+    {
+     "words": "acceptable",
+     "at0": 34.127,
+     "at1": 34.927
+    }
+   ],
+   "key": true,
+   "badge": false
+  },
+  {
+   "speaker": "George Grasso",
+   "text": "I think that the law should be amended to give",
+   "at": 34.927,
+   "until": 41.247,
+   "who": "<b>George Grasso</b> Former New York City judge",
+   "id": "s3-grasso-c2",
+   "chips": [],
+   "short": "Let a judge send it to adult court",
+   "claim": true,
+   "heat": 1.5,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain",
+   "marks": [],
+   "full_text": "I think that the law should be amended to give it an extraordinary circumstances, and I think a case like this is from what we've seen in red, could certainly fit in that category, where a judge could be given the opportunity to waive the law and send this individual to adult court.",
+   "badge": false
+  },
+  {
+   "speaker": "George Grasso",
+   "who": "<b>George Grasso</b> Former New York City judge",
+   "id": "s3-grasso-c2",
+   "text": "it an extraordinary circumstances, and I think a case like this is from what we've seen in red,",
+   "at": 41.247,
+   "until": 45.767,
+   "cont": true,
+   "chips": [],
+   "marks": []
+  },
+  {
+   "speaker": "George Grasso",
+   "who": "<b>George Grasso</b> Former New York City judge",
+   "id": "s3-grasso-c2",
+   "text": "could certainly fit in that category, where a judge could be given the opportunity to waive the law",
+   "at": 45.767,
+   "until": 51.837,
+   "cont": true,
+   "chips": [],
+   "marks": []
+  },
+  {
+   "speaker": "George Grasso",
+   "who": "<b>George Grasso</b> Former New York City judge",
+   "id": "s3-grasso-c2",
+   "text": "and send this individual to adult court.",
+   "at": 51.837,
+   "until": 55.347,
+   "cont": true,
+   "chips": [],
+   "marks": [
+    {
+     "words": "adult court",
+     "at0": 54.817,
+     "at1": 55.347
+    }
+   ]
+  },
+  {
+   "speaker": "Reporter",
+   "text": "I mean, how is there accountability if it's not, they're not getting the most serious consequences?",
+   "at": 57.677,
+   "until": 64.147,
+   "who": "<b>Reporter</b> News conference"
+  },
+  {
+   "speaker": "Eric Gonzalez",
+   "text": "I think as New Yorkers, we have to look at the law.",
+   "at": 64.147,
+   "until": 67.327,
+   "who": "<b>Eric Gonzalez</b> Brooklyn District Attorney",
+   "id": "s4-gonzalez-c1",
+   "chips": [],
+   "short": "Look at the law",
+   "claim": true,
+   "heat": 1.2,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain",
+   "marks": [
+    {
+     "words": "look at the law",
+     "at0": 66.157,
+     "at1": 67.327
+    }
+   ],
+   "badge": false
+  },
+  {
+   "speaker": "Eric Gonzalez",
+   "text": "It's very rare to find a 12-year-old being accused of murdering someone,",
+   "at": 67.327,
+   "until": 73.557,
+   "who": "<b>Eric Gonzalez</b> Brooklyn District Attorney",
+   "id": "s4-gonzalez-c2",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "Look at family court laws",
+   "claim": true,
+   "heat": 1.3,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain",
+   "marks": [],
+   "full_text": "It's very rare to find a 12-year-old being accused of murdering someone, but we need to take a look at our family court laws and to see whether or not that is sufficient accountability.",
+   "key": true,
+   "badge": false
+  },
+  {
+   "speaker": "Eric Gonzalez",
+   "who": "<b>Eric Gonzalez</b> Brooklyn District Attorney",
+   "id": "s4-gonzalez-c2",
+   "text": "but we need to take a look at our family court laws and to see whether or not that is sufficient accountability.",
+   "at": 73.557,
+   "until": 80.387,
+   "cont": true,
+   "chips": [],
+   "marks": [
+    {
+     "words": "take a look at our family court laws",
+     "at0": 74.097,
+     "at1": 76.317
+    }
+   ]
+  },
+  {
+   "speaker": "Dante Mills",
+   "text": "But let's take a breath and acknowledge that children do childish things, right?",
+   "at": 82.86,
+   "until": 88.78,
+   "who": "<b>Dante Mills</b> Criminal defense attorney",
+   "id": "s5-mills-c1",
+   "chips": [],
+   "short": "Children do childish things",
+   "claim": true,
+   "heat": 2.6,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "the subway beating by the minors",
+   "grew": null,
+   "tag": null,
+   "appeal": "pathos",
+   "use": "narrower",
+   "marks": [
+    {
+     "words": "childish things",
+     "at0": 87.09,
+     "at1": 88.78
+    }
+   ],
+   "badge": false
+  },
+  {
+   "speaker": "Dante Mills",
+   "text": "And this law came about when the study happened and it was discovered that charging",
+   "at": 88.78,
+   "until": 94.94,
+   "who": "<b>Dante Mills</b> Criminal defense attorney",
+   "id": "s5-mills-c2",
+   "chips": [],
+   "short": "Study: adult charges don't help",
+   "claim": true,
+   "heat": 1.9,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": {
+    "label": "Citing the record",
+    "kind": "move",
+    "words": "the study happened and it was discovered"
+   },
+   "appeal": "logos",
+   "use": "plain",
+   "marks": [
+    {
+     "words": "the study happened and it was discovered",
+     "at0": 91.71,
+     "at1": 93.8
+    }
+   ],
+   "full_text": "And this law came about when the study happened and it was discovered that charging children as adults does not help anything.",
+   "badge": false
+  },
+  {
+   "speaker": "Dante Mills",
+   "who": "<b>Dante Mills</b> Criminal defense attorney",
+   "id": "s5-mills-c2",
+   "text": "children as adults does not help anything.",
+   "at": 94.94,
+   "until": 98.34,
+   "cont": true,
+   "chips": [],
+   "marks": []
+  },
+  {
+   "speaker": "Dante Mills",
+   "text": "It is not effective at all.",
+   "at": 98.34,
+   "until": 100.14,
+   "who": "<b>Dante Mills</b> Criminal defense attorney",
+   "id": "s5-mills-c3",
+   "chips": [],
+   "short": "Not effective",
+   "claim": true,
+   "heat": 1.8,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain",
+   "badge": false
+  },
+  {
+   "speaker": "Dante Mills",
+   "text": "It does not help the child.",
+   "at": 100.14,
+   "until": 101.6,
+   "who": "<b>Dante Mills</b> Criminal defense attorney",
+   "id": "s5-mills-c4",
+   "chips": [],
+   "short": "Doesn't help the child",
+   "claim": true,
+   "heat": 1.4,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": {
+    "label": "Repetition",
+    "kind": "move",
+    "words": "It does not help the child"
+   },
+   "appeal": "logos",
+   "use": "plain",
+   "marks": [
+    {
+     "words": "help the child",
+     "at0": 100.84,
+     "at1": 101.6
+    }
+   ],
+   "badge": false
+  },
+  {
+   "speaker": "Dante Mills",
+   "text": "It does not help the system.",
+   "at": 101.6,
+   "until": 103.18,
+   "who": "<b>Dante Mills</b> Criminal defense attorney",
+   "id": "s5-mills-c5",
+   "chips": [],
+   "short": "Doesn't help the system",
+   "claim": true,
+   "heat": 1.4,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": {
+    "label": "Repetition",
+    "kind": "move",
+    "words": "It does not help the system"
+   },
+   "appeal": "logos",
+   "use": "plain",
+   "marks": [
+    {
+     "words": "help the system",
+     "at0": 102.4,
+     "at1": 103.18
+    }
+   ],
+   "badge": false
+  },
+  {
+   "speaker": "Dante Mills",
+   "text": "It does not rehabilitate them.",
+   "at": 103.18,
+   "until": 104.9,
+   "who": "<b>Dante Mills</b> Criminal defense attorney",
+   "id": "s5-mills-c6",
+   "chips": [],
+   "short": "Doesn't rehabilitate",
+   "claim": true,
+   "heat": 1.4,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": {
+    "label": "Repetition",
+    "kind": "move",
+    "words": "It does not rehabilitate them"
+   },
+   "appeal": "logos",
+   "use": "plain",
+   "marks": [
+    {
+     "words": "rehabilitate them",
+     "at0": 104.06,
+     "at1": 104.9
+    }
+   ],
+   "badge": false
+  },
+  {
+   "speaker": "Dante Mills",
+   "text": "There is no benefit to charging a 12-year-old as an adult.",
+   "at": 104.9,
+   "until": 109.62,
+   "who": "<b>Dante Mills</b> Criminal defense attorney",
+   "id": "s5-mills-c7",
+   "chips": [
+    {
+     "kind": "answered",
+     "label": "Answered the question",
+     "source": "D1 duck reading: no duck in the segment"
+    }
+   ],
+   "short": "No benefit to adult charges",
+   "claim": true,
+   "heat": 1.7,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain",
+   "marks": [
+    {
+     "words": "no benefit",
+     "at0": 105.2,
+     "at1": 106.1
+    }
+   ],
+   "key": true,
+   "badge": false
+  },
+  {
+   "speaker": "Dante Mills",
+   "text": "A 12-year-old is a child that does not comprehend and process things the way they should,",
+   "at": 109.68,
+   "until": 115.09,
+   "who": "<b>Dante Mills</b> Criminal defense attorney",
+   "id": "s5-mills-c8",
+   "chips": [],
+   "short": "A child, makes childish mistakes",
+   "claim": true,
+   "heat": 2.5,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "the minors' beating of the chef",
+   "grew": null,
+   "tag": null,
+   "appeal": "pathos",
+   "use": "narrower",
+   "marks": [],
+   "full_text": "A 12-year-old is a child that does not comprehend and process things the way they should, and they're going to make childish mistakes.",
+   "badge": false
+  },
+  {
+   "speaker": "Dante Mills",
+   "who": "<b>Dante Mills</b> Criminal defense attorney",
+   "id": "s5-mills-c8",
+   "text": "and they're going to make childish mistakes.",
+   "at": 115.09,
+   "until": 117.68,
+   "cont": true,
+   "chips": [],
+   "marks": [
+    {
+     "words": "childish mistakes",
+     "at0": 116.78,
+     "at1": 117.7
+    }
+   ]
+  }
+ ],
+ "clips": [
+  {
+   "speaker": "Donald Trump",
+   "at": 0.0,
+   "label": "Donald Trump",
+   "who": "<b>Donald Trump</b> President",
+   "asked": "Should the 12-year-old get adult punishment?",
+   "seg": 1,
+   "num": null,
+   "src": "1:clip.mp4"
+  },
+  {
+   "speaker": "Ari Fleischer",
+   "at": 10.667,
+   "label": "Ari Fleischer",
+   "who": "<b>Ari Fleischer</b> Former Bush press secretary",
+   "asked": "Should the 12-year-old get adult punishment?",
+   "seg": 2,
+   "num": null,
+   "src": "2:clip.mp4"
+  },
+  {
+   "speaker": "Anderson Cooper",
+   "at": 23.167,
+   "label": "Anderson Cooper",
+   "who": "<b>Anderson Cooper</b> CNN",
+   "asked": "Should the 12-year-old get adult punishment?",
+   "question": true,
+   "answerer": "George Grasso",
+   "seg": 3,
+   "num": null,
+   "src": "3:clip.mp4"
+  },
+  {
+   "speaker": "George Grasso",
+   "at": 33.167,
+   "label": "Anderson Cooper",
+   "who": "<b>George Grasso</b> Former New York City judge",
+   "asked": "Should the 12-year-old get adult punishment?",
+   "seg": 3,
+   "num": null,
+   "src": "3:clip.mp4"
+  },
+  {
+   "speaker": "Reporter",
+   "at": 57.667,
+   "label": "Reporter",
+   "who": "<b>Reporter</b> News conference",
+   "asked": "Should the 12-year-old get adult punishment?",
+   "question": true,
+   "answerer": "Eric Gonzalez",
+   "seg": 4,
+   "num": null,
+   "src": "4:clip.mp4"
+  },
+  {
+   "speaker": "Eric Gonzalez",
+   "at": 64.147,
+   "label": "Reporter",
+   "who": "<b>Eric Gonzalez</b> Brooklyn District Attorney",
+   "asked": "Should the 12-year-old get adult punishment?",
+   "seg": 4,
+   "num": null,
+   "src": "4:clip.mp4"
+  },
+  {
+   "speaker": "Dante Mills",
+   "at": 82.8,
+   "label": "Dante Mills",
+   "who": "<b>Dante Mills</b> Criminal defense attorney",
+   "asked": "Should the 12-year-old get adult punishment?",
+   "seg": 5,
+   "num": null,
+   "src": "5:clip.mp4"
+  }
+ ],
+ "slates": [
+  {
+   "at": 8.367,
+   "secs": 2.3,
+   "num": null,
+   "name": "Donald Trump",
+   "role": "President",
+   "rows": [
+    {
+     "stamp": "Played it up",
+     "c": "u",
+     "k": "4 of 4 claims"
+    }
+   ],
+   "line": "Calls him an animal: pay a much bigger price.",
+   "kind": "button",
+   "label": "Fox News \u00b7 Dec. 7"
+  },
+  {
+   "at": 20.867,
+   "secs": 2.3,
+   "num": null,
+   "name": "Ari Fleischer",
+   "role": "Former Bush press secretary",
+   "rows": [
+    {
+     "stamp": "Played it up",
+     "c": "u",
+     "k": "2 of 2 claims"
+    }
+   ],
+   "line": "Reform is a pipe dream. A life sentence.",
+   "kind": "button",
+   "label": "Fox News \u00b7 Dec. 8"
+  },
+  {
+   "at": 55.367,
+   "secs": 2.3,
+   "num": null,
+   "name": "George Grasso",
+   "role": "Former New York City judge",
+   "rows": [
+    {
+     "stamp": "Answered",
+     "c": "o"
+    }
+   ],
+   "line": "Yes: let a judge send it to adult court.",
+   "kind": "button",
+   "label": "CNN \u00b7 Dec. 9"
+  },
+  {
+   "at": 80.5,
+   "secs": 2.3,
+   "num": null,
+   "name": "Eric Gonzalez",
+   "role": "Brooklyn District Attorney",
+   "rows": [
+    {
+     "stamp": "Ducked",
+     "c": ""
+    }
+   ],
+   "line": "Says the law needs a look. No yes or no.",
+   "kind": "button",
+   "label": "FOX 5 New York \u00b7 Dec. 7"
+  },
+  {
+   "at": 117.7,
+   "secs": 2.3,
+   "num": null,
+   "name": "Dante Mills",
+   "role": "Criminal defense attorney",
+   "rows": [
+    {
+     "stamp": "Answered",
+     "c": "o"
+    }
+   ],
+   "line": "No: adult charges don't help a child.",
+   "kind": "button",
+   "label": "FOX 5 New York \u00b7 Dec. 3"
+  }
+ ],
+ "count_segs": [
+  1,
+  2
+ ],
+ "answer_row": {
+  "ducked": 1,
+  "answered": [
+   3,
+   5
+  ]
+ },
+ "hold": {
+  "secs": 0
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmustimes.com",
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered"
+ },
+ "narration_mode": "none",
+ "compiled_from": [
+  {
+   "spec": "seg-trump/spec-v1.json",
+   "credit": "Fox News"
+  },
+  {
+   "spec": "seg-fleischer/spec-v1.json",
+   "credit": "Fox News"
+  },
+  {
+   "spec": "seg-grasso/spec-v1.json",
+   "credit": "CNN, Anderson Cooper 360"
+  },
+  {
+   "spec": "seg-gonzalez/spec-v1.json",
+   "credit": "FOX 5 New York"
+  },
+  {
+   "spec": "seg-mills/spec-v1.json",
+   "credit": "FOX 5 New York"
+  }
+ ],
+ "question": "Should the 12-year-old get adult punishment?",
+ "env": {
+  "fps": 15,
+  "v": "7942999787887778400058299700000998497852899899899898796889687787688600000596989976871798868970000008876838988697388880986140000000000000000000000000000000000000000007855599529988532899885000000006539700001399159988887219954898373122288799989868389888810000084776798999974599997784587730000004100687979988986685120000000000000000000000000000000000002389996783882779779732322223322222259657878899997323222589974223898884587887477773677526988988789832332222247888888622222648875775773477644266423323378997998999674686356665588768789599334555544344999999865879999846996699997568598788877642222222333322279887522227968984898688764998888838957627763773777465544762673783584335899696479888799985463787747888776499858766223333334328999967999666488595978888264888888873379987688958888877535877777467468873787779688773333332279994498897368730000000000000000000000000000000000256766666666666677678676776777877786677666666687666566766777786667776666777668776898775774885446886599997578875445887787677456576675566788875444546688787567788544435437766445776777777545455603666547765675545665456867666457778875542334788687987995567756667644677775476565467645688886565455566576776677644544457975754546656655774646778874444463000000000000000000000000000000000000895200000000096208842897958974897799788874794578985887610000789767888788541997531000005986984889842078995489888844888875888852000898848833198777677489976958531996985898421002788876885798699877758986333100000004699659875895587638730008959859886289487989988720008987996976885676787888749968987310098485396299888885698679874974997511008985897649886388520000388467997697684329887888988740098678749863000000498872984797798878567898495498489734897788978841987399428889730031098989979966799974200797698765999438787458886789539853100000000000000000000000000000000000"
+ }
+}
