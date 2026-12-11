@@ -1,0 +1,90 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:A;src:url(a.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:N;font-style:italic;font-weight:600;src:url(n.woff2)}
+:root{--down:#2F7F86;--down2:#3FA7AF;--ink:#141518;--paper:#F1F0ED;--up:#C05A16;--up2:#F07A28}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1920px;overflow:hidden;background:var(--ink);font-family:A;color:#fff}
+.t{position:absolute;inset:0;overflow:hidden}
+.ph{position:absolute;background-size:cover;background-repeat:no-repeat;filter:contrast(1.12) saturate(1.1)}
+.hl{font-family:A;font-weight:900;font-stretch:68%;text-transform:uppercase;line-height:.86;letter-spacing:-.01em}
+.q{font-family:N;font-style:italic;font-weight:600}
+.brand{position:absolute;display:flex;align-items:center;gap:14px;font-weight:800;font-stretch:100%;letter-spacing:.22em;font-size:34px}
+.bars{display:flex;gap:5px;align-items:flex-end}.bars i{display:block;width:9px;height:34px}
+.stamp{position:absolute;font-family:A;font-weight:900;font-stretch:75%;text-transform:uppercase;border:7px solid currentColor;padding:4px 14px 0;line-height:1;background:rgba(20,21,24,.82)}
+.up{color:var(--up2)}.down{color:var(--down2)}
+.name{position:absolute;font-family:A;font-weight:900;font-stretch:72%;text-transform:uppercase;background:#fff;color:var(--ink);padding:6px 14px 2px;line-height:1}
+.fade{position:absolute;left:0;right:0}
+</style></head><body>
+<div id="root"></div>
+<script>
+const brand=(x,y,s=1)=>`<div class="brand" style="left:${x}px;top:${y}px;transform:scale(${s});transform-origin:left top"><div class="bars"><i style="background:#9aa;height:22px"></i><i style="background:#c9b;height:28px;background:#d7a27a"></i><i style="background:#E08B4A"></i><i style="background:var(--up)"></i></div>LITMUS</div>`;
+const T={
+/* ---------- 1. Popular vote: five faces, stamped ---------- */
+pv(){
+ const F=[["losapio","LoSapio","Ducked","up"],["chamberlain","Chamberlain","Ducked","up"],["davanzo","D'Avanzo","Played down","up"],["priebe","Priebe","Biden","down"],["steinau","Steinau","Biden","down"]];
+ const W=520,H=430;const pos=[[10,560],[550,560],[10,1000],[550,1000],[280,1440]];
+ let h=`<div class="t">`+brand(60,70);
+ h+=`<div class="hl" style="position:absolute;left:56px;top:150px;font-size:200px">Who won<br><span style="color:var(--up2)">2020?</span></div>`;
+ h+=`<div class="q" style="position:absolute;left:545px;top:330px;width:500px;font-size:50px;line-height:1.08;color:#ddd">Blumenthal asks five Trump nominees.</div>`;
+ F.forEach(([img,nm,st,c],i)=>{const[x,y]=pos[i];
+  h+=`<div class="ph" style="left:${x}px;top:${y}px;width:${W}px;height:${H}px;background-image:url(img/${img}.png);background-position:50% 18%;${c=="up"?"filter:grayscale(.55) contrast(1.15)":""}"></div>`;
+  h+=`<div class="name" style="left:${x}px;top:${y+H-62}px;font-size:52px">${nm}</div>`;
+  h+=`<div class="stamp ${c}" style="right:${1080-x-W+14}px;top:${y+H-150}px;font-size:${st.length>7?56:70}px;transform:rotate(${c=="up"?-6:5}deg)">${st}</div>`;});
+ h+=`</div>`;return h;},
+/* ---------- 2. Juvenile: Trump big + four ---------- */
+juv(){
+ let h=`<div class="t">`;
+ h+=`<div class="ph" style="left:0;top:0;width:1080px;height:860px;background-image:url(img/trump-juv.png);background-size:auto 128%;background-position:35% 0"></div>`;
+ h+=`<div class="fade" style="top:560px;height:320px;background:linear-gradient(transparent,var(--ink))"></div><div class="fade" style="top:0;height:200px;background:linear-gradient(rgba(20,21,24,.85),transparent)"></div>`+brand(60,60);
+ h+=`<div class="name" style="left:60px;top:640px;font-size:70px">Trump</div><div class="stamp up" style="left:330px;top:620px;font-size:96px;transform:rotate(-5deg)">Yes</div>`;
+ h+=`<div class="hl" style="position:absolute;left:56px;top:815px;font-size:126px;font-stretch:62%">Adult prison<br>for a <span style="color:var(--up2)">12-year-old?</span></div>`;
+ const F=[["fleischer","Fleischer","Yes","up","45% 0%"],["grasso","Grasso","Yes","up","22% 8%"],["gonzalez","Gonzalez","Ducked","up","45% 0%"],["mills","Mills","No","down","50% 0%"]];
+ F.forEach(([img,nm,st,c,bp],i)=>{const x=20+i*262,y=1130,W=250,H=420;
+  h+=`<div class="ph" style="left:${x}px;top:${y}px;width:${W}px;height:${H}px;background-image:url(img/${img}.png);background-size:auto ${img=="grasso"?190:160}%;background-position:${bp}"></div>`;
+  h+=`<div class="name" style="left:${x}px;top:${y+H}px;width:${W}px;font-size:44px;text-align:center">${nm}</div>`;
+  h+=`<div class="stamp ${c}" style="left:${x+10}px;top:${y+300}px;font-size:${st.length>3?50:66}px;transform:rotate(-4deg)">${st}</div>`;});
+ h+=`<div class="hl" style="position:absolute;left:56px;top:1660px;font-size:84px;font-stretch:80%">Three yes. <span style="color:var(--down2)">One no.</span><br>One ducked.</div>`;
+ return h+`</div>`;},
+/* ---------- 3. Trump then vs now ---------- */
+tn(){
+ let h=`<div class="t">`;
+ h+=`<div class="ph" style="left:0;top:0;width:1080px;height:960px;background-image:url(img/tn-then.jpg);background-size:auto 112%;background-position:50% 0"></div>`;
+ h+=`<div class="ph" style="left:0;top:960px;width:1080px;height:960px;background-image:url(img/tn-now.jpg);background-size:auto 118%;background-position:88% 0"></div>`;
+ h+=`<div class="fade" style="top:560px;height:400px;background:linear-gradient(transparent,rgba(20,21,24,.95))"></div>`;
+ h+=`<div class="fade" style="top:1500px;height:420px;background:linear-gradient(transparent,rgba(20,21,24,.95))"></div>`+brand(60,60);
+ h+=`<div class="hl" style="position:absolute;left:50px;top:600px;font-size:240px;color:var(--down2)">2020</div>`;
+ h+=`<div class="q" style="position:absolute;left:56px;top:830px;font-size:66px;background:#fff;color:var(--ink);padding:4px 18px">“This second chance at life”</div>`;
+ h+=`<div style="position:absolute;left:0;right:0;top:930px;height:60px;background:var(--ink)"></div>`;
+ h+=`<div class="hl" style="position:absolute;left:0;right:0;top:922px;text-align:center;font-size:62px;font-stretch:85%;letter-spacing:.05em">Trump on second chances</div>`;
+ h+=`<div class="hl" style="position:absolute;left:50px;top:1540px;font-size:240px;color:var(--up2)">2026</div>`;
+ h+=`<div class="q" style="position:absolute;left:56px;top:1770px;font-size:66px;background:#fff;color:var(--ink);padding:4px 18px">“He's not going to change”</div>`;
+ return h+`</div>`;},
+/* ---------- 4. Trump on Netanyahu vs Eisenkot ---------- */
+net(){
+ let h=`<div class="t">`;
+ h+=`<div class="ph" style="left:0;top:0;width:1080px;height:960px;background-image:url(img/net-h1.jpg);background-size:auto 128%;background-position:44% 0"></div>`;
+ h+=`<div class="ph" style="left:0;top:960px;width:1080px;height:960px;background-image:url(img/net-h2.jpg);background-size:auto 120%;background-position:50% 0"></div>`;
+ h+=`<div class="fade" style="top:560px;height:400px;background:linear-gradient(transparent,rgba(20,21,24,.96))"></div>`;
+ h+=`<div class="fade" style="top:1480px;height:440px;background:linear-gradient(transparent,rgba(20,21,24,.96))"></div>`+brand(60,60);
+ h+=`<div class="name" style="left:70px;top:430px;font-size:48px">Netanyahu</div><div class="name" style="left:640px;top:430px;font-size:48px">Trump</div>`;
+ h+=`<div class="hl" style="position:absolute;left:50px;top:640px;font-size:130px">On Netanyahu</div>`;
+ h+=`<div class="stamp up" style="left:56px;top:780px;font-size:110px;transform:rotate(-4deg)">“Phenomenal”</div>`;
+ h+=`<div style="position:absolute;left:0;right:0;top:930px;height:60px;background:var(--ink)"></div>`;
+ h+=`<div class="hl" style="position:absolute;left:0;right:0;top:922px;text-align:center;font-size:62px;font-stretch:85%;letter-spacing:.05em">Same Trump. New leader.</div>`;
+ h+=`<div class="hl" style="position:absolute;left:50px;top:1560px;font-size:130px">On Eisenkot</div>`;
+ h+=`<div class="stamp down" style="left:56px;top:1700px;font-size:110px;transform:rotate(3deg)">“Excellent”</div>`;
+ return h+`</div>`;},
+/* ---------- 5. Warsh solo ---------- */
+warsh(){
+ let h=`<div class="t">`;
+ h+=`<div class="ph" style="left:0;top:0;width:1080px;height:1240px;background-image:url(img/w-51.png);background-size:auto 116%;background-position:47% 0"></div>`;
+ h+=`<div class="fade" style="top:800px;height:440px;background:linear-gradient(transparent,var(--ink))"></div>`+brand(60,60);
+ h+=`<div class="stamp up" style="left:50px;top:820px;font-size:130px;transform:rotate(-6deg)">Ducked</div>`;
+ h+=`<div class="hl" style="position:absolute;left:50px;top:1010px;font-size:270px">Warsh</div>`;
+ h+=`<div class="hl" style="position:absolute;left:56px;top:1250px;font-size:96px;font-stretch:80%">on Trump's email<br>to Fed governors</div>`;
+ h+=`<div class="q" style="position:absolute;left:56px;top:1490px;width:960px;font-size:72px;line-height:1.08;background:#fff;color:var(--ink);padding:14px 26px">“None of them took it as that consequential”</div>`;
+ return h+`</div>`;}
+};
+document.getElementById("root").innerHTML=T[location.hash.slice(1)]();
+</script></body></html>
