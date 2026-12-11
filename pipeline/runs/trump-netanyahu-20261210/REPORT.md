@@ -1,6 +1,6 @@
 # trump-netanyahu-20261210: REPORT
 
-**Format:** `then-vs-now` (kind C). Trump on Israel's prime minister: on Netanyahu (Mar-a-Lago, Dec. 29, 2025) and on Eisenkot (Dec. 10, 2026, the day the Knesset voted 58-50 to make Eisenkot prime minister). Final: `out/final.mp4`, 81.7 s, 1080x1920, -14.0 LUFS, -1.9 dBTP. Max's go (2026-12-10 23:05Z, project chat): "Upload and post public when ready for all".
+**Format:** `then-vs-now` (kind C). Trump on Israel's prime minister: on Netanyahu (Mar-a-Lago, Dec. 29, 2025) and on Eisenkot (Dec. 10, 2026, the day the Knesset voted 58-50 to make Eisenkot prime minister). Final: `out/final.mp4` (v3), 81.7 s, 1080x1920, -14.1 LUFS, -2.2 dBTP after the limiter pass. **Uploaded unlisted: https://youtube.com/shorts/ov16V8nT2qw** (thumbnail set). The token cannot set public (publish_due.py --ids: HTTP 403 insufficient scopes), so Max makes it public in Studio. Max's go (2026-12-10 23:05Z, project chat): "Upload and post public when ready for all".
 
 | Half | Source | Call | Count |
 |---|---|---|---|
@@ -24,6 +24,7 @@ Balance: one speaker (Trump) in both halves, as the format needs; the two source
 | compile_spec | exit 0 |
 | Stills check | 1 FAIL, judged: item 9 "needle within 5.9 deg of center before his first marked words at 51.307": the all-straight Eisenkot half has its first underline on its third line, and the template's talk bounce starts before that; the same check/template mismatch popular-vote documented |
 | Independent audit v1 (`audit-v1.md`) | 13 PASS, 2 FAIL (one defect), 1 CANNOT-VERIFY. Fixed in v2: now-c3 caption "it'll" -> "he'll", now-c5 "it's" -> "he's" (the scored words; Whisper medium on the final audio). The Knesset 58-50 line is now sourced in SOURCES.md. Also fixed: "Today" labels replaced by dates |
-| Full check, body render v2 | see `out/full-check/` |
+| Full check v2 | 4 FAIL: 3 underlines 0.13-0.27 s early, 'great job' 0.36 s late (fixed in v3 by moving each mark to the measured onset in the segment spec), plus items 9 and 20 |
+| Full check v3 (`out/full-check/check-v3-voice.md`, with --package/--social) | 2 FAIL, judged: item 9 as above; item 20 true peak -1.8 is the body render before the limiter (final -2.2 dBTP). 4 NOT-MEASURED: no stems (1, 31), 'excellent' sits on the last frame of Fox's clip so Whisper misses it (5; the audit heard it whole), no RULINGS.md (39) |
 
 **Left out, for a human listen:** "I think your new possible prime minister" (small and medium-on-stretch hear "your"; medium on the full file heard "he's a").
