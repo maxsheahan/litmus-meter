@@ -39,6 +39,16 @@ if ! grep -qs '^METER_PASSCODE=' "$REPO/.dev.vars"; then
 fi
 git -C "$REPO" check-ignore -q .dev.vars || { echo ".dev.vars is not gitignored; refusing to continue" >&2; exit 1; }
 
+# Scorer: `claude -p` where Claude Code is signed in (the scheduled tasks' environment). Project-thread boxes are not
+# signed in (measured 2026-12-10), so there the meter and duck reads go through the queue (pipeline/reference/queue-scoring.md).
+CLAUDE_BIN_LINE=""
+# Only a sign-in refusal switches to the queue; any other failure (a timeout, a network blip) leaves `claude -p` in place so
+# an unattended scheduled run never sits waiting on a queue nobody answers.
+if timeout 90 claude -p --model haiku "Reply with the single word ok." 2>&1 | grep -qiE "isn.t signed in|not logged in|authentication error|/login"; then
+  echo "claude -p is not signed in here: scoring will use the queue (pipeline/reference/queue-scoring.md)" >&2
+  CLAUDE_BIN_LINE="export LITMUS_CLAUDE_BIN=\"$REPO/pipeline/tools/claude-queue.py\""
+fi
+
 cat > "$E/env.sh" <<EOF
 export SHORTS_ENV="$E"
 export NODE_PATH="$E/node_modules"
@@ -47,5 +57,6 @@ export WHISPER="$E/whisper.cpp/build/bin/whisper-cli"
 export WHISPER_MODEL="$E/models/ggml-small.en.bin"
 export TSX="$E/node_modules/.bin/tsx"
 export PATH="\$HOME/.local/bin:\$PATH"
+$CLAUDE_BIN_LINE
 EOF
 echo "setup done; run: source $E/env.sh"
