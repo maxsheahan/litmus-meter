@@ -1,0 +1,3 @@
+bed -31.0 GAIN 0.5 close 37.55 total 71.513000 starts 37.95 42.05 47.15 55.65 59.65 67.15; then limiter 0.76
+mix2.py: narration takes each at -17.0 LUFS, variant steady at -19.5 dB from its -17 LUFS normalization with no ducking, +4 dB after the last line, GAIN 0.5, limiter 0.76; close 37.55 total 71.513 starts 37.95 42.05 47.15 55.65 59.65 67.15
+mix2.py final: narration takes each at -17.0 LUFS, variant steady at -19.5 dB from its -17 LUFS normalization with no ducking, +5 dB from 0.1 s after the last line, fade over the last 0.8 s, GAIN 0.5, limiter 0.76; close 37.55 total 71.513 starts 37.95 42.05 47.15 55.65 59.65 67.15

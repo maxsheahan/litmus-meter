@@ -1,0 +1,23 @@
+spec_diff: spec-v1.json against /home/user/litmus-meter/pipeline/reference/spec-reference-v1.json
+  justified  answer_row: added: {"ducked": 6, "answered": []}  -- D1 duck reading (duck-read.mjs, line ids added): 6 of 8 claims ducked
+  justified  card.answers_page: added: "how"  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  card.columns: added: [{"speaker": "Donald Trump", "name": "Donald Trump", "role": "President", "answe  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  card.header: added: {"label": "Reporter", "text": "Are there limits to your support of Jensen Huang?  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  card.pages: added: [{"id": "lines", "title": "Line by line", "at": 0.0}, {"id": "used", "title": "W  -- v63+ card pages; at = seconds after close, ordered and paced to the narration (style+count / made smaller+move / heat)
+  justified  card.parts: added: false  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  card.receipts: added: {"Donald Trump": []}  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  card.verdict: added: {"Donald Trump": {"c": "d", "stamp": "Played it down", "line": "3 of 8 played it  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  clips: added: [{"speaker": "Reporter", "at": 0.5, "question": true, "label": "Reporter", "who"  -- v63 clips array: one question clip (the reporter) and one answer clip
+  justified  endcard.secs: added: 4.45  -- 3.2 -> 4.45: end-card music tail (Max 2026-12-08)
+  justified  hold.secs: 24.0 -> 29.5  -- 24 -> 29.5: the six narration lines with each card page held after its line; producer.md: hold the card longer rather than cut
+  justified  narration: added: {"files": ["vo-v1/01.wav", "vo-v1/02.wav", "vo-v1/03.wav", "vo-v1/04.wav", "vo-v  -- narration takes and their starts, for check_short items 13/14
+  justified  template: "template-meter65.html" -> "template-meter66.html"  -- template-meter66.html: the current dashboard named by producer.md (the reference predates it)
+  justified  lines[].call_at: line key the reference does not carry  -- template call_at (v27): the four claims with no underlined words land their call at their last word (the default), stated so check_short item 9 counts the needle from them; the last claim lands 0.95 s early, on 'get back to work soon', so its call is readable before the close fade (check_short items 25 and 33)
+  justified  lines[].chips: line key the reference does not carry  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  lines[].id: line key the reference does not carry  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  lines[].marks: line key the reference does not carry  -- the underlines, written by add_marks.py from picks.json and whisper word times (producer.md step 5a; the reference predates it)
+  justified  lines[].short: line key the reference does not carry  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  lines[].who: line key the reference does not carry  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  report.speakers: added  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  unused     deviations['lines[].text'] (nothing differs there; remove it)
+PASS: 0 unjustified or failing, 20 justified

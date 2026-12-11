@@ -1,0 +1,38 @@
+
+== A: target, all claims grew, 14 claims
+  precheck checked 66.7s at 0.25s steps; card 174 words, still 21.0s
+  CARD (not judged) OVERLAP: "And hopefully he'll be able to get back " x "●"  @ 35.25, 35.25s
+  CARD (not judged) OVERLAP: "And hopefully he'll be able to get back " x "Always limits"  @ 35.25s
+  CARD (not judged) OVERLAP: "And hopefully he'll be able to get back " x "Not salesmanship"  @ 35.25s
+  CARD (not judged) OVERLAP: "● Straight" x "Wants him back"  @ 35.25s
+  CARD (not judged) OVERLAP: "Ducked the question" x "Wants him back"  @ 35.25s
+  CARD (not judged) OVERLAP: "Ducked the question" x "Not salesmanship"  @ 35.25s
+  CARD (not judged) OVERLAP: "Played it" x "▼"  @ 35.25s
+  CARD (not judged) OVERLAP: "Played it" x "Two new chips"  @ 35.25s
+  CARD (not judged) OVERLAP: "down" x "Two new chips"  @ 35.25s
+  CARD (not judged) OVERLAP: "Down" x "Two new chips"  @ 35.25s
+  CARD (not judged) OVERLAP: "Up" x "Two new chips"  @ 35.25s
+  CARD (not judged) OVERLAP: "Heat · line by line" x "▼"  @ 35.25s
+  CARD (not judged) OVERLAP: "Heat · line by line" x "Genius of making chips"  @ 35.25s
+  CARD (not judged) OVERLAP: "TRUMP" x "1.7"  @ 35.25s
+  CARD (not judged) OVERLAP: "CALM" x "Nothing more important"  @ 35.25s
+  CARD (not judged) OVERLAP: "HOT" x "3.0"  @ 35.25s
+  CARD (not judged) OVERLAP: "1.8" x "1.6"  @ 35.25s
+  CARD (not judged) OVERLAP: "1.8" x "●"  @ 35.25s
+  CARD (not judged) OVERLAP: "1.8" x "Back to work soon"  @ 35.25s
+  CARD (not judged) OVERLAP: "/5" x "Back to work soon"  @ 35.25s
+  CARD (not judged) OVERLAP: "Emotion" x "Back to work soon"  @ 35.25s
+  CARD (not judged) OVERLAP: "Ducked" x "His strength is chips"  @ 35.25s
+  CARD (not judged) CARD TOO DENSE: 174 words needs ~49.7s at 3.5 words/s, holds still 21.0s  @ 41.25s
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.evaluate: TypeError: Cannot read properties of null (reading 'closest')
+    at eval (eval at evaluate (:234:30), <anonymous>:4:25)
+    at UtilityScript.evaluate (<anonymous>:236:17)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /home/user/litmus-meter/pipeline/tools/precheck-worst.mjs:71:23
+
+Node.js v22.23.5
+exit 1

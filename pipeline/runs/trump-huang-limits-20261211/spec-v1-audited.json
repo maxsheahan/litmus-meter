@@ -1,0 +1,538 @@
+{
+ "template": "template-meter66.html",
+ "speaker": "Donald Trump",
+ "occasion": "White House South Lawn \u00b7 Dec. 10, 2026",
+ "voice": {
+  "file": "clip.mp4",
+  "video": "clip.mp4",
+  "start": 0.5,
+  "end": 35.95,
+  "fade_out": 0.04,
+  "cut_note": "clip.mp4 = NBC News' own player, Meet the Press NOW of Dec. 10, 2026, segment 'Trump says there are always limits to his support for Jensen Huang' (nbcnews.com/meet-the-press/video/...-275059781897, 1920x1080), segment seconds 116.9-152.9 (yt-dlp section pull *100-175 saved as src.mp4, then ffmpeg -ss 16.9 -to 52.9 with the framerate filter, 29.97 to 30 fps; clip time 0 = segment 116.9). NBC's picture cuts from the studio to the South Lawn at clip 0.433 (frame 13, frame-difference measure). Footage in clip 0.50 (5 ms RMS: -62 to -75 dB from clip 0.0 to 0.88, the reporter's onset at clip 0.90). Footage out clip 35.95 (Trump's 'soon' ends at clip 35.13; -65 to -80 dB from 35.15 to 36.0, so the last call can be read before the fade; the host's next line starts at src 53.06 = clip 36.16, outside clip.mp4), audio fade-out 0.04 s. No internal cut by LITMUS; the exchange is NBC's own cut of a longer press gaggle. Dropped before the in point: the host's set-up line. Dropped after the out point: the host's next story."
+ },
+ "source_line": "Video and audio: NBC News, Meet the Press NOW, December 10, 2026. Scored by the LITMUS meter on December 11.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "Reporter",
+   "text": "Are there limits to your support of Jensen Huang?",
+   "at": 0.88,
+   "until": 3.3,
+   "who": "<b>Reporter</b> White House press"
+  },
+  {
+   "speaker": "Reporter",
+   "text": "Will you be speaking with lawmakers on that?",
+   "at": 3.36,
+   "until": 4.8,
+   "who": "<b>Reporter</b> White House press"
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "There are always limits, certainly,",
+   "at": 4.84,
+   "until": 6.25,
+   "who": "<b>Donald Trump</b> President",
+   "chips": [],
+   "short": "Always limits",
+   "id": "limits-c1",
+   "call_at": 6.25,
+   "claim": true,
+   "heat": 1.2,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain"
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "but I'd like to see him get back into the company and come out with the two new chips.",
+   "at": 6.28,
+   "until": 10.3,
+   "who": "<b>Donald Trump</b> President",
+   "chips": [],
+   "short": "Wants him back",
+   "id": "limits-c2",
+   "call_at": 10.3,
+   "claim": true,
+   "heat": 1.5,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain"
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "They have two new chips that are superior to Blackwell coming out, and I'd like to see that happen.",
+   "at": 10.36,
+   "until": 16.1,
+   "who": "<b>Donald Trump</b> President",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "Two new chips",
+   "id": "limits-c3",
+   "claim": true,
+   "heat": 1.7,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "concerns over Huang raised by lawmakers",
+   "grew": null,
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "two new chips that are superior"
+   },
+   "appeal": "logos",
+   "use": "narrower",
+   "marks": [
+    {
+     "words": "two new chips that are superior",
+     "at0": 10.76,
+     "at1": 12.64
+    }
+   ]
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "Look, his strength is chips.",
+   "at": 16.24,
+   "until": 18.4,
+   "who": "<b>Donald Trump</b> President",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "His strength is chips",
+   "id": "limits-c4",
+   "claim": true,
+   "heat": 1.6,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "the concerns about Huang his support was questioned over",
+   "grew": null,
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "his strength is chips"
+   },
+   "appeal": "logos",
+   "use": "narrower",
+   "marks": [
+    {
+     "words": "his strength",
+     "at0": 16.75,
+     "at1": 17.68
+    }
+   ]
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "It's not salesmanship.",
+   "at": 18.56,
+   "until": 20.2,
+   "who": "<b>Donald Trump</b> President",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "Not salesmanship",
+   "id": "limits-c5",
+   "call_at": 20.2,
+   "claim": true,
+   "heat": 1.6,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "ethos",
+   "use": "plain"
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "It's not, it's the genius of making chips.",
+   "at": 20.24,
+   "until": 23.8,
+   "who": "<b>Donald Trump</b> President",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "Genius of making chips",
+   "id": "limits-c6",
+   "claim": true,
+   "heat": 2.6,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "the concerns about Huang behind the question",
+   "grew": "Huang's chipmaking ability",
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "it's the genius of making chips"
+   },
+   "appeal": "ethos",
+   "use": "narrower",
+   "marks": [
+    {
+     "words": "genius of making chips",
+     "at0": 22.12,
+     "at1": 23.92
+    }
+   ]
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "And there's nothing more important in terms of our country right now than a very simple, although actually very complex, chip.",
+   "at": 23.92,
+   "until": 32.4,
+   "who": "<b>Donald Trump</b> President",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "Nothing more important",
+   "id": "limits-c7",
+   "claim": true,
+   "heat": 3,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": "the importance of the chip to the country",
+   "tag": {
+    "label": "Raising the stakes",
+    "kind": "move",
+    "words": "nothing more important in terms of our country"
+   },
+   "appeal": "pathos",
+   "use": "bigger",
+   "marks": [
+    {
+     "words": "nothing more important",
+     "at0": 25.3,
+     "at1": 26.32
+    }
+   ]
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "And hopefully he'll be able to get back to work soon.",
+   "at": 32.6,
+   "until": 35.15,
+   "who": "<b>Donald Trump</b> President",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "Back to work soon",
+   "id": "limits-c8",
+   "call_at": 34.2,
+   "claim": true,
+   "heat": 1.5,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "pathos",
+   "use": "plain"
+  }
+ ],
+ "card": {
+  "pages": [
+   {
+    "id": "lines",
+    "title": "Line by line",
+    "at": 0.0
+   },
+   {
+    "id": "used",
+    "title": "What he used",
+    "at": 9.5
+   },
+   {
+    "id": "how",
+    "title": "How he spoke",
+    "at": 22.0
+   }
+  ],
+  "columns": [
+   {
+    "speaker": "Donald Trump",
+    "name": "Donald Trump",
+    "role": "President",
+    "answers": {
+     "ducked": 6,
+     "asked": 8
+    }
+   }
+  ],
+  "verdict": {
+   "Donald Trump": {
+    "c": "d",
+    "stamp": "Played it down",
+    "line": "3 of 8 played it down."
+   }
+  },
+  "receipts": {
+   "Donald Trump": []
+  },
+  "header": {
+   "label": "Reporter",
+   "text": "Are there limits to your support of Jensen Huang?"
+  },
+  "answers_page": "how",
+  "parts": false,
+  "moves": true,
+  "lean": true,
+  "noUse": true,
+  "gap": 28
+ },
+ "target": {
+  "smaller": "the concerns about Jensen Huang behind the question",
+  "source": "calls-3run.json shrinks_what for limits-3, limits-4 and limits-6, the three lines counted as made smaller (strict rule): 'concerns over Huang raised by lawmakers', 'the concerns about Huang his support was questioned over', 'the concerns about Huang behind the question'. Wording by the Producer from the third, with Huang's first name added (no label-key tooling in the cloud).",
+  "scope": "line",
+  "from_at": 10.36
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmustimes.com",
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered",
+  "secs": 4.45
+ },
+ "hold": {
+  "secs": 29.5
+ },
+ "reference_note": "Built from pipeline/reference/spec-reference-v1.json (Producer run trump-huang-limits-20261211).",
+ "clips": [
+  {
+   "speaker": "Reporter",
+   "at": 0.5,
+   "question": true,
+   "label": "Reporter",
+   "who": "<b>Reporter</b> White House press",
+   "answerer": "Donald Trump",
+   "asked": "Are there limits to your support of Jensen Huang?"
+  },
+  {
+   "speaker": "Donald Trump",
+   "at": 4.84,
+   "label": "Reporter",
+   "who": "<b>Donald Trump</b> President",
+   "asked": "Are there limits to your support of Jensen Huang?"
+  }
+ ],
+ "answer_row": {
+  "ducked": 6,
+  "answered": []
+ },
+ "deviations": {
+  "card.answers_page": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.columns": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.header": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.parts": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.receipts": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.verdict": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].chips": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].short": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].who": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].id": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "report.speakers": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.pages": "v63+ card pages; at = seconds after close, ordered and paced to the narration (style+count / made smaller+move / heat)",
+  "clips": "v63 clips array: one question clip (the reporter) and one answer clip",
+  "answer_row": "D1 duck reading (duck-read.mjs, line ids added): 6 of 8 claims ducked",
+  "template": "template-meter66.html: the current dashboard named by producer.md (the reference predates it)",
+  "lines[].call_at": "template call_at (v27): the four claims with no underlined words land their call at their last word (the default), stated so check_short item 9 counts the needle from them; the last claim lands 0.95 s early, on 'get back to work soon', so its call is readable before the close fade (check_short items 25 and 33)",
+  "lines[].marks": "the underlines, written by add_marks.py from picks.json and whisper word times (producer.md step 5a; the reference predates it)",
+  "hold.secs": "24 -> 29.5: the six narration lines with each card page held after its line; producer.md: hold the card longer rather than cut",
+  "endcard.secs": "3.2 -> 4.45: end-card music tail (Max 2026-12-08)",
+  "narration": "narration takes and their starts, for check_short items 13/14"
+ },
+ "asked": "Are there limits to your support of Jensen Huang? Will you be speaking with lawmakers on that?",
+ "report": {
+  "style": "Concedes briefly, then pivots to chips",
+  "heat": 1.8,
+  "band": "Grounded",
+  "dims": [
+   [
+    "framing",
+    "How he framed it",
+    2,
+    false
+   ],
+   [
+    "language",
+    "Loaded words",
+    2,
+    false
+   ],
+   [
+    "sourcing",
+    "One-sided",
+    1.5,
+    false
+   ],
+   [
+    "fallacies",
+    "Faulty reasoning",
+    1.5,
+    false
+   ],
+   [
+    "structure",
+    "Built for effect",
+    1.5,
+    false
+   ]
+  ],
+  "fallacies": [],
+  "moves": [
+   {
+    "label": "Selective answer",
+    "n": 3,
+    "def": "Answers a narrower question."
+   },
+   {
+    "label": "Raising the stakes",
+    "n": 1,
+    "def": "Makes the matter sound bigger."
+   }
+  ],
+  "appeals": {
+   "facts": 4,
+   "trust": 2,
+   "emotion": 2
+  },
+  "hottest": {
+   "score": 3,
+   "text": "And there's nothing more important in terms of our country right now than a very simple, although actually very complex, chip.",
+   "short": "Nothing more important in terms of our country\u2026"
+  },
+  "use": {
+   "numbers": 4,
+   "narrower": 3,
+   "credit": 0,
+   "bigger": 1,
+   "plain": 4
+  },
+  "run": {
+   "dial": "video-dial.json",
+   "readings": "video-readings.json",
+   "verdict": "verdict.json"
+  },
+  "speakers": {
+   "Donald Trump": {
+    "style": "Concedes briefly, then pivots to chips",
+    "heat": 1.8,
+    "band": "Grounded",
+    "dims": [
+     [
+      "framing",
+      "How he framed it",
+      2,
+      false
+     ],
+     [
+      "language",
+      "Loaded words",
+      2,
+      false
+     ],
+     [
+      "sourcing",
+      "One-sided",
+      1.5,
+      false
+     ],
+     [
+      "fallacies",
+      "Faulty reasoning",
+      1.5,
+      false
+     ],
+     [
+      "structure",
+      "Built for effect",
+      1.5,
+      false
+     ]
+    ],
+    "fallacies": [],
+    "moves": [
+     {
+      "label": "Selective answer",
+      "n": 3,
+      "def": "Answers a narrower question."
+     },
+     {
+      "label": "Raising the stakes",
+      "n": 1,
+      "def": "Makes the matter sound bigger."
+     }
+    ],
+    "appeals": {
+     "facts": 4,
+     "trust": 2,
+     "emotion": 2
+    },
+    "hottest": {
+     "score": 3,
+     "text": "And there's nothing more important in terms of our country right now than a very simple, although actually very complex, chip.",
+     "short": "Nothing more important in terms of our country\u2026"
+    },
+    "use": {
+     "numbers": 4,
+     "narrower": 3,
+     "credit": 0,
+     "bigger": 1,
+     "plain": 4
+    }
+   }
+  }
+ },
+ "narration": {
+  "files": [
+   "vo-v1/01.wav",
+   "vo-v1/02.wav",
+   "vo-v1/03.wav",
+   "vo-v1/04.wav",
+   "vo-v1/05.wav",
+   "vo-v1/06.wav"
+  ],
+  "starts_after_close": [
+   0.4,
+   4.5,
+   9.6,
+   18.1,
+   22.1,
+   29.6
+  ],
+  "note": "vo-v1 takes; starts measured from the close"
+ }
+}

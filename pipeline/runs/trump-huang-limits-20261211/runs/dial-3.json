@@ -1,0 +1,162 @@
+{
+ "scored_at": "2026-12-11T11:22:43.890Z",
+ "cost_usd": 0,
+ "lines": {
+  "limits-1": {
+   "status": "scored",
+   "score": 1.2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"There are always limits\" is a plain admission that answers the question about limits head on.",
+   "reason": "A plain, direct acknowledgment that his support has limits, with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "There are always limits, certainly,"
+  },
+  "limits-4": {
+   "status": "scored",
+   "score": 1.6,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "The question was whether his support for Huang has limits. \"His strength is chips\" points to Huang's skill and leaves the limits question and the testimony concerns unanswered.",
+   "reason": "A short, plain judgment of Huang's skill with one mildly favorable framing word, \"strength\".",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "his strength is chips"
+    }
+   ],
+   "appeal": "logos",
+   "text": "Look, his strength is chips."
+  },
+  "limits-5": {
+   "status": "scored",
+   "score": 1.7,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Asked about limits to his support for Huang after the testimony, he talks about Huang's chip skill and doesn't address the limits or the lawmakers.",
+   "reason": "\"His strength is chips, it's not salesmanship\" is a mild, plain judgment about Huang's skills with no loaded words.",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "It's not salesmanship."
+    }
+   ],
+   "appeal": "ethos",
+   "text": "It's not salesmanship."
+  },
+  "limits-3": {
+   "status": "scored",
+   "score": 1.7,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Asked about the limits of his support for Huang amid the testimony concerns, he turns to Huang's company's upcoming chips being \"superior to Blackwell\".",
+   "reason": "Plain product statement and stated wish; \"superior to Blackwell\" is a mild, unsourced comparative tilt.",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "two new chips that are superior"
+    }
+   ],
+   "appeal": "logos",
+   "text": "They have two new chips that are superior to Blackwell coming out, and I'd like to see that happen."
+  },
+  "limits-2": {
+   "status": "scored",
+   "score": 1.6,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Asked about the limits of his support and about lawmakers, he turns to Huang making \"two new chips\" and does not take up the testimony concerns or the lawmakers.",
+   "reason": "Plain words of a wish, \"I'd like to see him\", after conceding \"there are always limits\", with no loaded language.",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "come out with the two new chips"
+    }
+   ],
+   "appeal": "logos",
+   "text": "but I'd like to see him get back into the company and come out with the two new chips."
+  },
+  "limits-6": {
+   "status": "scored",
+   "score": 2.6,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Asked about limits to his support for Huang, he praises Huang's \"genius of making chips\" and does not address the limits or the testimony.",
+   "reason": "Together with the line before, \"not salesmanship\" and \"the genius of making chips\" give an unsupported verdict of praise for Huang.",
+   "devices": [
+    "Unsupported superlative",
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Unsupported superlative",
+     "kind": "fallacy",
+     "words": "the genius of making chips"
+    },
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "it's the genius of making chips"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "It's not, it's the genius of making chips."
+  },
+  "limits-7": {
+   "status": "scored",
+   "score": 3,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "The absolute \"nothing more important\" turns the chip into the country's top stake and uses that to justify backing Huang.",
+   "reason": "The sweeping \"nothing more important\" sets the chip above every national concern and is offered as a verdict without support.",
+   "devices": [
+    "Unsupported superlative",
+    "Raising the stakes"
+   ],
+   "device_detail": [
+    {
+     "label": "Unsupported superlative",
+     "kind": "fallacy",
+     "words": "nothing more important in terms of our country"
+    },
+    {
+     "label": "Raising the stakes",
+     "kind": "move",
+     "words": "nothing more important in terms of our country"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "And there's nothing more important in terms of our country right now than a very simple, although actually very complex, chip."
+  },
+  "limits-8": {
+   "status": "scored",
+   "score": 1.5,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"hopefully he'll be able to get back to work\" states a hope and does not shrink or enlarge the testimony issue in plain words.",
+   "reason": "A plain, mild wish that he can get \"back to work soon\", with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "pathos",
+   "text": "And hopefully he'll be able to get back to work soon."
+  }
+ }
+}

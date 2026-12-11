@@ -1,0 +1,186 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | AMX_INT8 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": false,
+		"vocab": 51864,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/root/shorts-env/models/ggml-small.en.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:03,360"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 3360
+			},
+			"text": " -Are there limits to your support of Jensen Wong?"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,360",
+				"to": "00:00:04,840"
+			},
+			"offsets": {
+				"from": 3360,
+				"to": 4840
+			},
+			"text": " Will you be speaking with lawmakers on that?"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,840",
+				"to": "00:00:06,280"
+			},
+			"offsets": {
+				"from": 4840,
+				"to": 6280
+			},
+			"text": " -There are always limits, certainly,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,280",
+				"to": "00:00:08,400"
+			},
+			"offsets": {
+				"from": 6280,
+				"to": 8400
+			},
+			"text": " but I'd like to see him get back into the company"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:08,400",
+				"to": "00:00:10,360"
+			},
+			"offsets": {
+				"from": 8400,
+				"to": 10360
+			},
+			"text": " and come out with the two new chips."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:10,360",
+				"to": "00:00:12,640"
+			},
+			"offsets": {
+				"from": 10360,
+				"to": 12640
+			},
+			"text": " They have two new chips that are superior"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:12,640",
+				"to": "00:00:16,240"
+			},
+			"offsets": {
+				"from": 12640,
+				"to": 16240
+			},
+			"text": " to Blackwell coming out, and I'd like to see that happen."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:16,240",
+				"to": "00:00:18,560"
+			},
+			"offsets": {
+				"from": 16240,
+				"to": 18560
+			},
+			"text": " Look, his strength is chips."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:18,560",
+				"to": "00:00:20,240"
+			},
+			"offsets": {
+				"from": 18560,
+				"to": 20240
+			},
+			"text": " It's not salesmanship."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:20,240",
+				"to": "00:00:23,920"
+			},
+			"offsets": {
+				"from": 20240,
+				"to": 23920
+			},
+			"text": " It's not a -- it's the genius of making chips."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:23,920",
+				"to": "00:00:26,320"
+			},
+			"offsets": {
+				"from": 23920,
+				"to": 26320
+			},
+			"text": " And that's -- there's nothing more important"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:26,320",
+				"to": "00:00:29,560"
+			},
+			"offsets": {
+				"from": 26320,
+				"to": 29560
+			},
+			"text": " in terms of our country right now than a very simple --"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:29,560",
+				"to": "00:00:32,600"
+			},
+			"offsets": {
+				"from": 29560,
+				"to": 32600
+			},
+			"text": " although actually very complex -- chip."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:32,600",
+				"to": "00:00:35,520"
+			},
+			"offsets": {
+				"from": 32600,
+				"to": 35520
+			},
+			"text": " And hopefully, he'll be able to get back to work soon."
+		}
+	]
+}

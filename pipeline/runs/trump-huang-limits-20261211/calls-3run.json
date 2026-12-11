@@ -1,0 +1,114 @@
+{
+ "limits": {
+  "lines": [
+   {
+    "index": 0,
+    "text": "There are always limits, certainly,",
+    "score": 1.2,
+    "dial": "straight",
+    "shrinks": false,
+    "inflates": false,
+    "call_or": "straight",
+    "call": "straight",
+    "runs_agree": 0,
+    "shrinks_what": "",
+    "move": null
+   },
+   {
+    "index": 1,
+    "text": "but I'd like to see him get back into the company and come out with the two new chips.",
+    "score": 1.5,
+    "dial": "straight",
+    "shrinks": false,
+    "inflates": false,
+    "call_or": "straight",
+    "call": "straight",
+    "runs_agree": 0,
+    "shrinks_what": "",
+    "move": "selective_answer"
+   },
+   {
+    "index": 2,
+    "text": "They have two new chips that are superior to Blackwell coming out, and I'd like to see that happen.",
+    "score": 1.7,
+    "dial": "downplaying",
+    "shrinks": true,
+    "inflates": false,
+    "call_or": "smaller",
+    "call": "smaller",
+    "runs_agree": 3,
+    "shrinks_what": "concerns over Huang raised by lawmakers",
+    "move": "selective_answer"
+   },
+   {
+    "index": 3,
+    "text": "Look, his strength is chips.",
+    "score": 1.6,
+    "dial": "downplaying",
+    "shrinks": true,
+    "inflates": false,
+    "call_or": "smaller",
+    "call": "smaller",
+    "runs_agree": 3,
+    "shrinks_what": "the concerns about Huang his support was questioned over",
+    "move": "selective_answer"
+   },
+   {
+    "index": 4,
+    "text": "It's not salesmanship.",
+    "score": 1.6,
+    "dial": "downplaying",
+    "shrinks": false,
+    "inflates": false,
+    "call_or": "smaller",
+    "call": "straight",
+    "runs_agree": 1,
+    "shrinks_what": "lawmakers' dissatisfaction with Huang's testimony",
+    "move": "selective_answer"
+   },
+   {
+    "index": 5,
+    "text": "It's not, it's the genius of making chips.",
+    "score": 2.6,
+    "dial": "downplaying",
+    "shrinks": true,
+    "inflates": true,
+    "call_or": "smaller",
+    "call": "smaller",
+    "runs_agree": 2,
+    "shrinks_what": "the concerns about Huang behind the question",
+    "move": "selective_answer"
+   },
+   {
+    "index": 6,
+    "text": "And there's nothing more important in terms of our country right now than a very simple, although actually very complex, chip.",
+    "score": 3,
+    "dial": "overplaying",
+    "shrinks": false,
+    "inflates": true,
+    "call_or": "bigger",
+    "call": "bigger",
+    "runs_agree": 0,
+    "shrinks_what": "concerns about Huang's conduct and testimony",
+    "move": null
+   },
+   {
+    "index": 7,
+    "text": "And hopefully he'll be able to get back to work soon.",
+    "score": 1.5,
+    "dial": "downplaying",
+    "shrinks": false,
+    "inflates": false,
+    "call_or": "smaller",
+    "call": "straight",
+    "runs_agree": 0,
+    "shrinks_what": "the congressional scrutiny of Huang",
+    "move": "comfort_or_credit"
+   }
+  ],
+  "claims": 8,
+  "made_smaller": 3,
+  "made_bigger": 1,
+  "unanimous_smaller": 2
+ }
+}

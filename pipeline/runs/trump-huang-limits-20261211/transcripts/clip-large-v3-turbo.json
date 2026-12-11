@@ -1,0 +1,109 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | AMX_INT8 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/root/shorts-env/models/ggml-large-v3-turbo.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:04,840"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 4840
+			},
+			"text": " Are there limits to your support of Jensen Wang? Will you be speaking with lawmakers on that?"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,840",
+				"to": "00:00:08,540"
+			},
+			"offsets": {
+				"from": 4840,
+				"to": 8540
+			},
+			"text": " There are always limits, certainly, but I'd like to see him get back into the company and"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:08,540",
+				"to": "00:00:11,480"
+			},
+			"offsets": {
+				"from": 8540,
+				"to": 11480
+			},
+			"text": " come out with the two new chips. They have two new chips that"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:11,480",
+				"to": "00:00:16,440"
+			},
+			"offsets": {
+				"from": 11480,
+				"to": 16440
+			},
+			"text": " are superior to Blackwell coming out, and I'd like to see that happen. Look,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:16,700",
+				"to": "00:00:25,180"
+			},
+			"offsets": {
+				"from": 16700,
+				"to": 25180
+			},
+			"text": " his strength is chips. It's not salesmanship. It's the genius of making chips. And there's"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:25,180",
+				"to": "00:00:30,340"
+			},
+			"offsets": {
+				"from": 25180,
+				"to": 30340
+			},
+			"text": " nothing more important in terms of our country right now than a very simple, although actually"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:30,340",
+				"to": "00:00:35,020"
+			},
+			"offsets": {
+				"from": 30340,
+				"to": 35020
+			},
+			"text": " very complex chip. And hopefully he'll be able to get back to work soon."
+		}
+	]
+}

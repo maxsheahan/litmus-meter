@@ -1,0 +1,76 @@
+{
+ "verdict": {
+  "score": 1.8,
+  "band": "Grounded",
+  "base": 1.79,
+  "raised": [],
+  "dims": {
+   "framing": 2,
+   "language": 2,
+   "sourcing": 1.5,
+   "fallacies": 1.5,
+   "structure": 1.5
+  },
+  "fallacies": []
+ },
+ "style_name": "Concedes briefly, then pivots to chips",
+ "summary_text": "The speaker said there are always limits to his support. He said he would like to see Huang return to the company and release two new chips. The speaker said these chips are superior to Blackwell. He said Huang's strength is making chips, not salesmanship. The speaker said nothing is more important to the country right now than chips, and he hoped Huang would return to work soon.",
+ "why": "The speaker uses a short, mostly plain answer with mild praise such as \"the genius of making chips\" and one broad claim about chips, with no attacks or alarm.",
+ "line_stats": {
+  "lines": 8,
+  "score": 1.8,
+  "band": "Grounded",
+  "counts": {
+   "Proportionate": 1,
+   "Grounded": 5,
+   "Mixed Signals": 2,
+   "Running Hot": 0,
+   "Hyperbolic": 0
+  },
+  "hottest": [
+   {
+    "seq": 6,
+    "text": "And there's nothing more important in terms of our country right now than a very simple, although actually very complex, chip.",
+    "score": 3,
+    "reason": "\"Nothing more important\" is a sweeping, unsourced claim that raises the chip's stakes for the whole country."
+   },
+   {
+    "seq": 5,
+    "text": "It's not, it's the genius of making chips.",
+    "score": 2.6,
+    "reason": "Calling Huang's skill \"the genius of making chips\" is an unsupported verdict of praise, offered instead of addressing the limits of support."
+   },
+   {
+    "seq": 2,
+    "text": "They have two new chips that are superior to Blackwell coming out, and I'd like to see that happen.",
+    "score": 1.7,
+    "reason": "Plain statement of a wish, with one favorable comparison, \"superior to Blackwell,\" given as the speaker's own judgment."
+   }
+  ],
+  "calmest": [
+   {
+    "seq": 0,
+    "text": "There are always limits, certainly,",
+    "score": 1.2,
+    "reason": "A plain acknowledgment in calm words that his support has limits, with no loaded language."
+   },
+   {
+    "seq": 1,
+    "text": "but I'd like to see him get back into the company and come out with the two new chips.",
+    "score": 1.5,
+    "reason": "The whole thought pairs a mild concession that \"there are always limits\" with a plain stated wish about the chips, using no loaded words."
+   }
+  ]
+ },
+ "cost_usd": 0,
+ "verdict_runs": [
+  1.8,
+  1.8,
+  2.1
+ ],
+ "style_runs": [
+  "Concedes, then pivots to chips",
+  "Concedes briefly, then pivots to chips",
+  "Concedes, then pivots to chips"
+ ]
+}
