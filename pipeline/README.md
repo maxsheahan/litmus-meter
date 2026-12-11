@@ -5,6 +5,8 @@ Two Claude Code cloud routines run from this folder (Max, 2026-12-03/04; rulings
 - **Scout** (`prompts/scout.md`): finds one filmed exchange from today's or yesterday's news (hearings, briefings, TV news interviews) on the source's own player, writes one pitch as a GitHub issue with the label `pitch`.
 - **Producer** (`prompts/producer.md`): turns a pitch into a Short with the written Shorts workflow (kind A), gates it, and uploads it PRIVATE.
 
+- **Compilation Scout and Producer** (`prompts/scout-compilation.md`, `prompts/producer-compilation.md`; Max, 2026-12-10: "let's build the compilation producer"): the four ruled formats that are not a single exchange (same question many answers, talking-point echo, then vs now, the weekly countdown). Each segment is built and gated as a kind A spec; `tools/compile_spec.py` joins them into one kind C spec and tape without scoring anything; `tools/mix-compilation.sh` mixes it with no narrator.
+
 Here, not in a separate repo, because `tools/local-meter.mjs` runs this repo's `server/router.ts` and the render uses `scripts/shorts/render23.mjs` and `template-meter63.html`: one checkout per routine.
 
 | Path | What |
@@ -14,6 +16,11 @@ Here, not in a separate repo, because `tools/local-meter.mjs` runs this repo's `
 | `tools/combine3.py` | three runs into one, strict counting rule (the Huang long-form's method) |
 | `tools/verdict3.py` | three whole-answer verdicts, median kept |
 | `tools/build_spec.py`, `cut_spec.py`, `spec_diff.py` | spec from the scores; the reference-diff gate (exit 0 or no render) |
+| `scripts/shorts/template-meter66.html` | The Shorts template from 2026-12-10 (v65 stays for older specs): live call badge in a single answer clip, card page 2 headline equal to page 1's count, CALM / HOT unclipped; `check_short.py` item 7 lets a live badge return |
+| `tools/add_marks.py`, `test_add_marks.py` | The underlines: writes `lines[].marks` (the meter's quoted words or the Producer's picks) timed from whisper word times; refuses a played down or played up line with none, words not in the caption, a sentence over half, over 25% in all (producer.md step 5a; Max, 2026-12-10: "Nothing looks underlined in those videos") |
+| `tools/compile_spec.py`, `test_compile_spec.py` | N kind A specs and a manifest into one kind C spec (`clips[].seg`, `slates`, one `key` call per segment, `count_segs`, `env`) and `tape.mp4`; refuses a call the segment's readings do not carry |
+| `tools/pick_focus.py`, `test_pick_focus.py` | Which meter reading the intro and end screens spotlight (lead plus up to two more, and the "Sounded calm" heat pairing on a cool duck or played-down lead) from built specs and the format; writes `spec.focus` with `--write`. The full dashboard is drawn either way (Max 2026-12-10). Never scores |
+| `tools/mix-compilation.sh` | one bed under a compilation, no narration; gate: music on the end card |
 | `tools/precheck.mjs`, `precheck-worst.mjs`, `stills.mjs` | layout gates and contact sheets |
 | `tools/open_card.mjs` | opening card from `cards/open-template.html` with the safe-box check |
 | `tools/rms.py`, `levels.py` | measured cut points |

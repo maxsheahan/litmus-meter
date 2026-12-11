@@ -1153,6 +1153,10 @@ def main():
         if words_count(l["text"]) and lw_ / words_count(l["text"]) > UL_SENTENCE_MAX:
             R.add(6, "FAIL", "sentence %.0f%% underlined (max %.0f%%): '%s...'" % (100 * lw_ / words_count(l["text"]), 100 * UL_SENTENCE_MAX, l["text"][:60]))
     R.add(6, "FAIL" if tot and ul / tot > UL_SHARE_MAX else "PASS", "underlined %d of %d answer words = %.0f%% (max %.0f%%)" % (ul, tot, 100 * ul / max(1, tot), 100 * UL_SHARE_MAX))
+    # Max, 2026-12-10: "Nothing looks underlined in those videos": the cloud Shorts shipped with 0 marks and this item passed.
+    moved_ = [l for l in ans if l.get("call") in ("downplaying", "overplaying")]
+    if moved_ and not ul:
+        R.add(6, "FAIL", "nothing is underlined, and %d line(s) are called played down or played up: run add_marks.py on the spec" % len(moved_))
     miss = sorted(set(m["words"] for l in L_ for m in marks_of(l)) - set(k[1] for k in tracks if k[0] == "u"))
     if miss:
         R.add(6, "FAIL", "spec marks never drawn as an underline: %s" % ", ".join(miss))
@@ -1176,8 +1180,9 @@ def main():
         keys = {}
         for e in evs:
             keys.setdefault((e["kind"], e["text"]), []).append(e)
+        live_badge = not any(x.get("seg") is not None for x in spec.get("clips", []))   # template v66: in a single answer clip the badge follows the claim scored last, so a call may return
         for k, es in keys.items():
-            if len(es) > 1:
+            if len(es) > 1 and not (k[0] == "badge" and live_badge):
                 R.add(7, "FAIL", "%s '%s' hidden and shown again while %s is on camera: up %s" % (k[0], k[1][:30], c["speaker"], ", ".join("%.3f-%.3f" % (e["t"], e["end"]) for e in es)))
     cover = {}
     for f in frames:
