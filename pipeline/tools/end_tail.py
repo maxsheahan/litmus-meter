@@ -6,7 +6,9 @@ The last narration line ("LITMUS. Litmustimes dot com.") must END 1.0 to 2.5 s b
 music must still be audible in that tail: the RMS of the final mix between (last line end + 0.2 s) and (file end - 0.5 s)
 must be above -40 dBFS. The variant's fade-out in mix-throughout.sh covers only the last 0.8 s, so the beat is heard.
 
-usage: end_tail.py <final.mp4> <vo-dir> "<starts>"     (the same vo-dir and starts mix-throughout.sh was given)
+usage: end_tail.py <final.mp4> <vo-dir> "<starts>"     (the same vo-dir and starts the mix was given)
+       end_tail.py <final.mp4> none ""               (no narration, Max 2026-12-11: text only by default): the end card
+       must carry music to the end: RMS between (end - 2.3 s) and (end - 0.5 s) above -40 dBFS.
 prints one JSON line; exit 0 PASS, 1 FAIL, 2 usage.
 """
 import json, re, subprocess, sys
@@ -31,6 +33,12 @@ def main():
     if len(sys.argv) != 4:
         print(__doc__, file=sys.stderr); sys.exit(2)
     final, vo, starts = sys.argv[1], sys.argv[2], [float(s) for s in sys.argv[3].split()]
+    if vo == "none":
+        total = dur(final); rms = rms_db(final, total - 2.3, total - 0.5)
+        problems = [] if rms is not None and rms >= MIN_RMS else [f"music under the end card measures {rms} dBFS, under {MIN_RMS}: the bed is gone before the end"]
+        print(json.dumps({"verdict": "FAIL" if problems else "PASS", "narration": "none", "file_end_s": round(total, 3),
+                          "tail_music_rms_dbfs": None if rms is None else round(rms, 1), "problems": problems}))
+        sys.exit(1 if problems else 0)
     if not starts:
         print("end_tail: no narration starts given", file=sys.stderr); sys.exit(2)
     n = len(starts)
