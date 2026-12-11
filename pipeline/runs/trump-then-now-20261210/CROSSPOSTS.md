@@ -12,4 +12,4 @@ Caption (X and Facebook; TikTok ends "Full story at litmustimes.com"):
 |---|---|---|
 | X @litmusnewshq | 2026-12-11 ~01:00 | https://x.com/litmusnewshq/status/2131191999520976921 |
 | Facebook Page "Litmus News" (Reel) | 2026-12-11 ~01:09 | https://www.facebook.com/reel/2776699876087541 (Facebook says ready) |
-| TikTok | not tried | NOT POSTED: skipped after the popular vote post failed the same way; Max to post from his phone. |
+| TikTok @litmusnewshq | 2026-12-11 ~01:49 | https://www.tiktok.com/@litmusnewshq/video/7717857659432570125 (posted after Max said "Try Mac for TikTok"; under review, then public, 26 views by 02:20) |
