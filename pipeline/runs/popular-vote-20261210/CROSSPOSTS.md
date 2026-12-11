@@ -12,4 +12,4 @@ Caption (X and Facebook; TikTok ends "Full story at litmustimes.com"):
 |---|---|---|
 | X @litmusnewshq | 2026-12-11 ~00:57 | https://x.com/litmusnewshq/status/2131191217434333293 |
 | Facebook Page "Litmus News" (Reel) | 2026-12-11 ~01:06 | https://www.facebook.com/reel/1559332402686728 (Facebook says ready) |
-| TikTok | 2026-12-11 ~01:28 | FAILED: uploaded, passed TikTok's copyright and content checks, Post pressed after the check finished; Studio redirected to Posts but no new post appeared (Posts still 11, newest Dec 7). Same silent failure as the Warsh Short on 12-10 and the Ukraine aid Short on 12-08 (still sitting as an unsaved draft). Max to post from his phone. |
+| TikTok @litmusnewshq | 2026-12-11 ~01:28 and ~02:13 | First try: no post appeared. Second try: TikTok's post API answered OK (item 7717860105978432782), but the video is not in Studio's post list and the URL says "Video currently unavailable" (checked ~02:25). |
