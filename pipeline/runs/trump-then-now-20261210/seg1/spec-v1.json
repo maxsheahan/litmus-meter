@@ -1,7 +1,7 @@
 {
  "template": "template-meter67.html",
  "speaker": "Donald Trump",
- "occasion": "State of the Union address · Feb. 4, 2020",
+ "occasion": "State of the Union address \u00b7 Feb. 4, 2020",
  "voice": {
   "file": "clip.mp4",
   "video": "clip.mp4",
@@ -38,8 +38,9 @@
    "marks": [
     {
      "words": "for the first time ever",
-     "at0": 2.28,
-     "at1": 4.88
+     "at0": 3.12,
+     "at1": 4.28,
+     "timing": "retimed 2026-12-10 to measured onsets (check_short v4 items 5/6 + 10 ms RMS bursts on clip.mp4)"
     }
    ]
   },
@@ -69,8 +70,9 @@
    "marks": [
     {
      "words": "landmark",
-     "at0": 14.4,
-     "at1": 14.91
+     "at0": 14.64,
+     "at1": 15.15,
+     "timing": "retimed 2026-12-10 to measured onsets (check_short v4 items 5/6 + 10 ms RMS bursts on clip.mp4)"
     }
    ]
   },
@@ -100,8 +102,9 @@
    "marks": [
     {
      "words": "but I got it done",
-     "at0": 22.4,
-     "at1": 23.4
+     "at0": 22.05,
+     "at1": 23.23,
+     "timing": "retimed 2026-12-10 to measured onsets (check_short v4 items 5/6 + 10 ms RMS bursts on clip.mp4)"
     }
    ]
   }

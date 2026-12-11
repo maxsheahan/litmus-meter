@@ -15,7 +15,7 @@ manifest.json:
   { "format": "same-question" | "echo" | "then-vs-now" | "countdown",
     "question": "...",            same-question, then-vs-now: the shared question in plain words (the header)
     "phrase": "...",              echo: the phrase; it must be heard in every segment's captions
-    "numbering": "up" | "down",   default: down for a countdown, up otherwise
+    "numbering": "up" | "down" | "none",   default: down for a countdown, none for then-vs-now (Max 2026-12-10: "We don't need to number the Trump then and now"; the years label them), up otherwise
     "slate_secs": 3.0,            the verdict card after each segment
     "scored_on": "December 10",   for the source line
     "segments": [ { "spec": "seg1/spec-v1.json",      a built kind A spec; its voice.file is the segment's clip
@@ -160,13 +160,13 @@ def compile_spec(manifest, specs):
             said = " ".join(norm(l.get("full_text") or l["text"]) for l in x["lines"] if l["speaker"] == x["speaker"])
             if ph not in said: problems.append("segment %d: the phrase \"%s\" is not in %s's captions" % (k + 1, manifest["phrase"], x["speaker"]))
     slate_secs = float(manifest.get("slate_secs", 3.0))
-    numbering = manifest.get("numbering") or ("down" if fmt == "countdown" else "up")
-    if numbering not in ("up", "down"): problems.append("numbering %r is not up or down" % numbering)
+    numbering = manifest.get("numbering") or ("down" if fmt == "countdown" else "none" if fmt == "then-vs-now" else "up")
+    if numbering not in ("up", "down", "none"): problems.append("numbering %r is not up, down or none" % numbering)
     N = len(built)
     lines, clips, slates, count_segs, answered, plan, rep = [], [], [], [], [], [], []
     o = 0.0
     for k, x in enumerate(built):
-        sg = k + 1; num = str(N - k if numbering == "down" else sg)
+        sg = k + 1; num = None if numbering == "none" else str(N - k if numbering == "down" else sg)
         sh = lambda t, x=x, o=o: round(o + (t - x["a"]), 3)
         for l in x["lines"]:
             for f in TIME_FIELDS:
@@ -188,7 +188,7 @@ def compile_spec(manifest, specs):
         cls, stamp = CALLS[x["call"]]
         row = {"stamp": stamp, "c": cls}
         if x["count"]: row["k"] = x["count"]
-        sl = {"at": round(o + x["dur"], 3), "secs": slate_secs, "num": num, "name": x["name"], "role": x["role"], "rows": [row]}
+        sl = {"at": round(o + x["dur"], 3), "secs": slate_secs, "num": num or "", "name": x["name"], "role": x["role"], "rows": [row]}
         if (x["seg"].get("why") or "").strip(): sl["line"] = x["seg"]["why"].strip()
         slates.append(sl)
         if x["call"] in ("played down", "played up"): count_segs.append(sg)

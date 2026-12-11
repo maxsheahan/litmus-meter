@@ -1,7 +1,7 @@
 {
  "template": "template-meter67.html",
  "speaker": "Donald Trump",
- "occasion": "FBI National Academy graduation · Dec. 10, 2026",
+ "occasion": "FBI National Academy graduation \u00b7 Dec. 10, 2026",
  "voice": {
   "file": "clip.mp4",
   "video": "clip.mp4",
@@ -34,8 +34,9 @@
    "marks": [
     {
      "words": "a year and be out",
-     "at0": 9.28,
-     "at1": 10.53
+     "at0": 8.65,
+     "at1": 10.47,
+     "timing": "retimed 2026-12-10 to measured onsets (check_short v4 items 5/6 + 10 ms RMS bursts on clip.mp4)"
     }
    ]
   },
@@ -65,8 +66,9 @@
    "marks": [
     {
      "words": "bad guy",
-     "at0": 11.84,
-     "at1": 12.47
+     "at0": 12.05,
+     "at1": 12.69,
+     "timing": "first \"bad guy\" (the template underlines the first occurrence); 10 ms RMS bursts on clip.mp4: \"a bad\" 11.99-12.23, \"guy,\" 12.29-12.69; audit v5 caught the v5 timing on the second one"
     }
    ]
   },
@@ -115,9 +117,10 @@
    "use": "bigger",
    "marks": [
     {
-     "words": "sick, sick",
-     "at0": 16.92,
-     "at1": 17.77
+     "words": "sick kid",
+     "at0": 18.02,
+     "at1": 18.55,
+     "timing": "retimed 2026-12-10 to measured onsets (check_short v4 items 5/6 + 10 ms RMS bursts on clip.mp4)"
     }
    ]
   },
@@ -143,8 +146,9 @@
    "marks": [
     {
      "words": "not going to change",
-     "at0": 19.5,
-     "at1": 20.66
+     "at0": 19.92,
+     "at1": 20.65,
+     "timing": "retimed 2026-12-10 to measured onsets (check_short v4 items 5/6 + 10 ms RMS bursts on clip.mp4)"
     }
    ]
   },

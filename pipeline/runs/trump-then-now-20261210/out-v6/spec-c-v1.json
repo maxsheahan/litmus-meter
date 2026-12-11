@@ -1,0 +1,403 @@
+{
+ "kind": "C",
+ "format": "then-vs-now",
+ "template": "template-meter67.html",
+ "speaker": "Donald Trump",
+ "occasion": "",
+ "voice": {
+  "file": "tape.mp4",
+  "video": "tape.mp4",
+  "start": 0.0,
+  "end": 55.8,
+  "fade_out": 0.04,
+  "cut_note": "tape.mp4 built by compile_spec.py: seg 1 = PBS NewsHour, 2020 State of the Union 1.00-26.70 at tape 0.00; seg 2 = Fox News, FBI National Academy graduation 1.00-25.10 at tape 28.70"
+ },
+ "source_line": "Video: PBS NewsHour, 2020 State of the Union; Fox News, FBI National Academy graduation. Scored by the LITMUS meter on December 10, 2026.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "Donald Trump",
+   "text": "Our roaring economy has, for the first time ever, given many former prisoners the ability to get a great job and a fresh start.",
+   "at": 0.43,
+   "until": 8.78,
+   "who": "<b>Donald Trump</b> President",
+   "short": "A fresh start",
+   "id": "s1-sotu2020-c1",
+   "chips": [],
+   "claim": true,
+   "heat": 3,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": "his own economy's benefit to former prisoners",
+   "tag": {
+    "label": "Unsupported superlative",
+    "kind": "fallacy",
+    "words": "for the first time ever"
+   },
+   "appeal": "pathos",
+   "use": "bigger",
+   "marks": [
+    {
+     "words": "for the first time ever",
+     "at0": 2.12,
+     "at1": 3.28,
+     "timing": "retimed 2026-12-10 to measured onsets (check_short v4 items 5/6 + 10 ms RMS bursts on clip.mp4)"
+    }
+   ],
+   "key": true
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "This second chance at life is made possible because we passed landmark criminal justice reform into law.",
+   "at": 10.05,
+   "until": 16.28,
+   "who": "<b>Donald Trump</b> President",
+   "short": "Second chance at life",
+   "id": "s1-sotu2020-c2",
+   "chips": [],
+   "badge": false,
+   "claim": true,
+   "heat": 2.3,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": "his own side's criminal justice law",
+   "tag": {
+    "label": "Self-praise",
+    "kind": "move",
+    "words": "we passed landmark criminal justice reform"
+   },
+   "appeal": "ethos",
+   "use": "bigger",
+   "marks": [
+    {
+     "words": "landmark",
+     "at0": 13.64,
+     "at1": 14.15,
+     "timing": "retimed 2026-12-10 to measured onsets (check_short v4 items 5/6 + 10 ms RMS bursts on clip.mp4)"
+    }
+   ]
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "Everybody said that criminal justice reform couldn't be done, but I got it done, and the people in this room got it done.",
+   "at": 16.99,
+   "until": 24.9,
+   "who": "<b>Donald Trump</b> President",
+   "short": "I got it done",
+   "id": "s1-sotu2020-c3",
+   "chips": [],
+   "badge": false,
+   "claim": true,
+   "heat": 3,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": "his own role in passing criminal justice reform",
+   "tag": {
+    "label": "Self-praise",
+    "kind": "move",
+    "words": "but I got it done"
+   },
+   "appeal": "ethos",
+   "use": "bigger",
+   "marks": [
+    {
+     "words": "but I got it done",
+     "at0": 21.05,
+     "at1": 22.23,
+     "timing": "retimed 2026-12-10 to measured onsets (check_short v4 items 5/6 + 10 ms RMS bursts on clip.mp4)"
+    }
+   ]
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "I'll tell you what, this law is, because of his age, he's going to go to a school for a year and be out.",
+   "at": 29.2,
+   "until": 38.16,
+   "who": "<b>Donald Trump</b> President",
+   "short": "A year and out",
+   "id": "s2-quantico-c1",
+   "chips": [],
+   "claim": true,
+   "heat": 2.3,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "pathos",
+   "use": "plain",
+   "marks": [
+    {
+     "words": "a year and be out",
+     "at0": 36.35,
+     "at1": 38.17,
+     "timing": "retimed 2026-12-10 to measured onsets (check_short v4 items 5/6 + 10 ms RMS bursts on clip.mp4)"
+    }
+   ],
+   "badge": false
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "He's a bad guy, bad guy.",
+   "at": 39.54,
+   "until": 41.17,
+   "who": "<b>Donald Trump</b> President",
+   "short": "A bad guy",
+   "id": "s2-quantico-c2",
+   "chips": [],
+   "claim": true,
+   "heat": 3.6,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": "the 12-year-old suspect's badness",
+   "tag": {
+    "label": "Name-calling",
+    "kind": "move",
+    "words": "He's a bad guy"
+   },
+   "appeal": "pathos",
+   "use": "bigger",
+   "marks": [
+    {
+     "words": "bad guy",
+     "at0": 39.75,
+     "at1": 40.39,
+     "timing": "first \"bad guy\" (the template underlines the first occurrence); 10 ms RMS bursts on clip.mp4: \"a bad\" 11.99-12.23, \"guy,\" 12.29-12.69; audit v5 caught the v5 timing on the second one"
+    }
+   ],
+   "key": true
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "I don't care if he's 12 years old or if he's 100 years old.",
+   "at": 41.41,
+   "until": 43.96,
+   "who": "<b>Donald Trump</b> President",
+   "short": "12 or 100",
+   "id": "s2-quantico-c3",
+   "chips": [],
+   "badge": false,
+   "claim": true,
+   "heat": 2.8,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "pathos",
+   "use": "plain"
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "He's a sick, sick kid.",
+   "at": 44.46,
+   "until": 46.24,
+   "who": "<b>Donald Trump</b> President",
+   "short": "A sick kid",
+   "id": "s2-quantico-c4",
+   "chips": [],
+   "badge": false,
+   "claim": true,
+   "heat": 3.8,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": "the 12-year-old suspect's character",
+   "tag": {
+    "label": "Name-calling",
+    "kind": "move",
+    "words": "a sick, sick kid"
+   },
+   "appeal": "pathos",
+   "use": "bigger",
+   "marks": [
+    {
+     "words": "sick kid",
+     "at0": 45.72,
+     "at1": 46.25,
+     "timing": "retimed 2026-12-10 to measured onsets (check_short v4 items 5/6 + 10 ms RMS bursts on clip.mp4)"
+    }
+   ]
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "And then he's not going to change either.",
+   "at": 47.2,
+   "until": 48.65,
+   "who": "<b>Donald Trump</b> President",
+   "short": "Won't change",
+   "id": "s2-quantico-c5",
+   "chips": [],
+   "badge": false,
+   "claim": true,
+   "heat": 3.4,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": "the 12-year-old suspect's permanent incorrigibility",
+   "tag": null,
+   "appeal": "pathos",
+   "use": "bigger",
+   "marks": [
+    {
+     "words": "not going to change",
+     "at0": 47.62,
+     "at1": 48.35,
+     "timing": "retimed 2026-12-10 to measured onsets (check_short v4 items 5/6 + 10 ms RMS bursts on clip.mp4)"
+    }
+   ]
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "You think he's going to change?",
+   "at": 48.92,
+   "until": 50.07,
+   "who": "<b>Donald Trump</b> President",
+   "short": "Going to change?",
+   "id": "s2-quantico-c6",
+   "chips": [],
+   "badge": false,
+   "claim": true,
+   "heat": 2.8,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": "the claim that the 12-year-old suspect can never change",
+   "tag": {
+    "label": "Repetition",
+    "kind": "move",
+    "words": "You think he's going to change?"
+   },
+   "appeal": "pathos",
+   "use": "bigger",
+   "marks": [
+    {
+     "words": "change",
+     "at0": 50.02,
+     "at1": 50.53
+    }
+   ]
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "You're probably not in the right room.",
+   "at": 50.57,
+   "until": 52.72,
+   "who": "<b>Donald Trump</b> President",
+   "short": "Wrong room",
+   "id": "s2-quantico-c7",
+   "chips": [],
+   "badge": false,
+   "claim": true,
+   "heat": 2.8,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": null,
+   "tag": {
+    "label": "Us vs. them",
+    "kind": "move",
+    "words": "You're probably not in the right room"
+   },
+   "appeal": "pathos",
+   "use": "bigger",
+   "marks": [
+    {
+     "words": "the right room",
+     "at0": 51.57,
+     "at1": 52.53
+    }
+   ]
+  }
+ ],
+ "clips": [
+  {
+   "speaker": "Donald Trump",
+   "at": 0.0,
+   "label": "Feb. 2020",
+   "who": "<b>Donald Trump</b> President",
+   "asked": "Who deserves a second chance?",
+   "seg": 1,
+   "num": null,
+   "src": "1:clip.mp4"
+  },
+  {
+   "speaker": "Donald Trump",
+   "at": 28.7,
+   "label": "Dec. 2026",
+   "who": "<b>Donald Trump</b> President",
+   "asked": "Who deserves a second chance?",
+   "seg": 2,
+   "num": null,
+   "src": "2:clip.mp4"
+  }
+ ],
+ "slates": [
+  {
+   "at": 25.7,
+   "secs": 3.0,
+   "num": "",
+   "name": "Donald Trump",
+   "role": "President, State of the Union",
+   "rows": [
+    {
+     "stamp": "Played it up",
+     "c": "u",
+     "k": "3 of 3 claims"
+    }
+   ],
+   "line": "On former prisoners who served their time: “I got it done.”"
+  },
+  {
+   "at": 52.8,
+   "secs": 3.0,
+   "num": "",
+   "name": "Donald Trump",
+   "role": "President, FBI National Academy graduation",
+   "rows": [
+    {
+     "stamp": "Played it up",
+     "c": "u",
+     "k": "5 of 7 claims"
+    }
+   ],
+   "line": "On a 12-year-old charged in a fatal subway beating: “He's not going to change either.”"
+  }
+ ],
+ "count_segs": [
+  1,
+  2
+ ],
+ "answer_row": {
+  "ducked": 0,
+  "answered": []
+ },
+ "hold": {
+  "secs": 0
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmustimes.com",
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered"
+ },
+ "narration_mode": "none",
+ "compiled_from": [
+  {
+   "spec": "seg1/spec-v1.json",
+   "credit": "PBS NewsHour, 2020 State of the Union"
+  },
+  {
+   "spec": "seg2/spec-v1.json",
+   "credit": "Fox News, FBI National Academy graduation"
+  }
+ ],
+ "question": "Who deserves a second chance?",
+ "env": {
+  "fps": 15,
+  "v": "011000688989998984799888887888647864885388788777431101100187889888379888358877888669889887486988598769888432218885689788632136478884321112222222111122396589588878998745958988857968994788646968489779579985898898737988875986497795398888778888875442222111011988978896698967835988887798478688389887597889588777522211100288879898598878875321587759688598797689988854225987875448877877777888870000000000000000000000000000000000000000000000000003776999999961000000000000344577775436846899999666567766620000001749988998999668778887589899855399995589762003999999985000000000578898998200000000000000335546668874788988406675577876413577478778558988988997878878988878877776000000066754793320000000005494379841000000000001678889897877488766886753236759598798759998650000003798699898999997000017999997699985000000000000000000000000000000000000000000000"
+ }
+}

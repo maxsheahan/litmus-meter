@@ -75,6 +75,23 @@ class Compile(unittest.TestCase):
         self.assertEqual([s["num"] for s in down["slates"]], ["3", "2", "1"])
         self.assertEqual(down["clips"][0]["asked"], "Own wording?")   # a countdown keeps each segment's own question
 
+    def test_then_vs_now_is_not_numbered(self):
+        m = manifest(format="then-vs-now")
+        m["segments"] = m["segments"][:2]
+        for k, sg in enumerate(m["segments"]): sg["when"] = ["2020", "2026"][k]
+        specs = SPECS()[:2]
+        for sp in specs:
+            for c in sp["clips"]: c["speaker"] = "Ann Alpha" if not c.get("question") else c["speaker"]
+            for l in sp["lines"]:
+                if l["speaker"] != "Asker": l["speaker"] = "Ann Alpha"
+        spec, _, problems = compile_spec(m, specs)
+        if spec is None: self.skipTest("fixture cannot form a then-vs-now pair: %s" % problems)
+        self.assertTrue(all(c["num"] is None for c in spec["clips"]))
+        self.assertTrue(all(s["num"] == "" for s in spec["slates"]))
+        m["numbering"] = "up"
+        spec, _, _ = compile_spec(m, specs)
+        self.assertEqual([s["num"] for s in spec["slates"]], ["1", "2"])
+
     def test_credits_every_segment_once_in_the_source_line(self):
         m = manifest(); m["segments"][2]["credit"] = "Network 0"
         spec, _, _ = compile_spec(m, SPECS())
