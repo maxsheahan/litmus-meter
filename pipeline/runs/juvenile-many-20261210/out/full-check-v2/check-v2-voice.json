@@ -1,0 +1,720 @@
+{
+ "video": "/home/user/run-mj/out/v2-voice.mp4",
+ "video_md5": "e7caecd9b5457beec543ad977f4ba3ac",
+ "spec": "/home/user/run-mj/out/spec-c-v2.json",
+ "spec_md5": "744dfc60f32fa71cb2e1b72a9353e747",
+ "template": "/home/user/litmus-meter/scripts/shorts/template-meter66.html",
+ "mode": "video",
+ "mix": null,
+ "checked_at": "2026-12-11 00:07:07",
+ "runtime_s": 1988.0,
+ "whisper_runs": 119,
+ "whisper_cache_hits": 74,
+ "item_secs": {
+  "1": 50.3,
+  "28": 0.0,
+  "20": 7.8,
+  "14": 0.0,
+  "31": 0.0,
+  "5": 1923.7,
+  "6": 0.0,
+  "4": 0.0,
+  "40": 0.0,
+  "7": 0.0,
+  "8": 0.0,
+  "25": 0.0,
+  "26": 0.0,
+  "33": 0.1,
+  "41": 0.0,
+  "48": 0.0,
+  "43": 0.0,
+  "45": 0.0,
+  "42": 0.0,
+  "9": 0.0,
+  "10": 0.0,
+  "11": 0.0,
+  "13": 0.0,
+  "17": 6.0,
+  "18": 0.0,
+  "35": 0.0,
+  "38": 0.0,
+  "29": 0.0,
+  "19": 0.0,
+  "22": 0.0,
+  "23": 0.0,
+  "30": 0.0,
+  "34": 0.0,
+  "39": 0.0
+ },
+ "timing": [
+  "onsets: 26 words in 1923.1 s, 4 parallel"
+ ],
+ "overall": "FAIL",
+ "exit_code": 1,
+ "fails": 6,
+ "not_measured": 6,
+ "not_applicable": 3,
+ "rows": [
+  {
+   "item": 1,
+   "title": "Clip joins: flash/foreign frames, clicks, words cut at edits, sync",
+   "status": "FAIL",
+   "evidence": [
+    "FAIL: picture flash: output frames 106-106 (3.533-3.567, 1 frames) cut away and straight back (steps 14.7, 14.7; before vs after 0.7), inside a clip: it is in the source footage. Move the clip's in/out off it, or cut around it",
+    "FAIL: picture flash: output frames 107-110 (3.567-3.700, 4 frames) cut away and straight back (steps 14.7, 13.6; before vs after 2.6), inside a clip: it is in the source footage. Move the clip's in/out off it, or cut around it",
+    "FAIL: picture flash: output frames 111-111 (3.700-3.733, 1 frames) cut away and straight back (steps 13.6, 13.7; before vs after 0.9), inside a clip: it is in the source footage. Move the clip's in/out off it, or cut around it",
+    "no shot of <= 2 frames within 3 frames of a join (joins 0.000, 11.367, 24.567, 59.767, 85.600)",
+    "footage frames 0-3594 each match source tape.mp4 frame n-0+0 (no slip over 1.0 luma)",
+    "click scan at 6 edit points: 0.00 0.00x, 11.37 0.02x, 24.57 0.01x, 59.77 0.30x, 85.60 0.04x, 120.23 0.00x",
+    "NOT-MEASURED: no speech stem: words cut at audio edits not measured (needs --stems)",
+    "sync against the source: tape audio +0.0 ms from the spec mapping, picture +0 frame(s); apart by 0.00 frames (max 1)"
+   ],
+   "fails": [
+    "picture flash: output frames 106-106 (3.533-3.567, 1 frames) cut away and straight back (steps 14.7, 14.7; before vs after 0.7), inside a clip: it is in the source footage. Move the clip's in/out off it, or cut around it",
+    "picture flash: output frames 107-110 (3.567-3.700, 4 frames) cut away and straight back (steps 14.7, 13.6; before vs after 2.6), inside a clip: it is in the source footage. Move the clip's in/out off it, or cut around it",
+    "picture flash: output frames 111-111 (3.700-3.733, 1 frames) cut away and straight back (steps 13.6, 13.7; before vs after 0.9), inside a clip: it is in the source footage. Move the clip's in/out off it, or cut around it"
+   ],
+   "partial": "left to the judgment audit: whole thought at every in/out (judgment-items.md)"
+  },
+  {
+   "item": 4,
+   "title": "Word onsets measured (sliding whisper + RMS)",
+   "status": "PASS",
+   "evidence": [
+    "24 word onsets on the video's audio (RMS on the mix) (latest 2.2 s whisper window start that still hears the word first or second, 0.05 s steps, then the RMS rise): 'animal' 0.830 (w 0.830); 'okay' 1.360 (w 1.415); '100' 3.780 (w 3.780); 'old' 3.890 (w 3.890); 'bigger' 7.560 (w 7.590); 'price' 7.860 (w 7.860); 'pipe' 14.330 (w 14.310); 'dream' 14.630 (w 14.610); 'cases' 15.580 (w 15.660); 'deserves' 20.690 (w 20.675); 'sentence' 21.090 (w 21.090); 'acceptable' 35.440 (w 35.440); 'adult' 56.260 (w 56.270); 'court' 56.440 (w 56.440); 'look' 68.210 (w 68.180); 'take' 76.360 (w 76.360); 'have' 88.730 (w 88.875); 'jail' 90.070 (w 90.070); 'childish' 95.570 (w 95.560); 'things' 96.060 (w 96.200); 'study' 100.380 (w 100.380); 'discovered' 101.410 (w 101.510); 'no' 113.510 (w 113.500); 'benefit' 113.770 (w 113.930); 119 whisper runs"
+   ],
+   "fails": []
+  },
+  {
+   "item": 5,
+   "title": "Nothing lands before its words",
+   "status": "FAIL",
+   "evidence": [
+    "u 'animal' first visible 0.867 vs 'animal' (its own words) onset 0.830 (whisper 0.830, RMS None): after by 0.04 s",
+    "badge '\u25b2 Played up' first visible 2.067 vs 'okay?' (the claim's last word) onset 1.360 (whisper 1.415, RMS 1.36): after by 0.71 s",
+    "u '100 years old' first visible 3.700 vs '100 years old' (its own words) onset 3.780 (whisper 3.780, RMS None): EARLY by 0.08 s",
+    "u 'bigger price' first visible 7.567 vs 'bigger price' (its own words) onset 7.560 (whisper 7.590, RMS 7.56): after by 0.01 s",
+    "FAIL: u 'a pipe dream' first visible 13.900 vs 'a pipe dream' (its own words) onset 14.330 measured on 'pipe', allowing 0.2 s for untimed 'a' (whisper 14.310, RMS 14.33): EARLY by 0.43 s",
+    "badge '\u25b2 Played up' first visible 16.100 vs 'cases.' (the claim's last word) onset 15.580 (whisper 15.660, RMS 15.58): after by 0.52 s",
+    "u 'it deserves a life sentence' first visible 20.600 vs 'it deserves a life sentence' (its own words) onset 20.690 measured on 'deserves', allowing 0.2 s for untimed 'it' (whisper 20.675, RMS 20.69): EARLY by 0.09 s",
+    "chip 'Answered the question' lands 34.700: names no words in the spec, so it has no words to land after (by design; the audit judges its moment)",
+    "u 'acceptable' first visible 35.533 vs 'acceptable' (its own words) onset 35.440 (whisper 35.440, RMS None): after by 0.09 s",
+    "FAIL: u 'adult court' first visible 55.500 vs 'adult court' (its own words) onset 56.260 (whisper 56.270, RMS 56.26): EARLY by 0.76 s",
+    "u 'look at the law' first visible 68.267 vs 'look at the law' (its own words) onset 68.210 (whisper 68.180, RMS 68.21): after by 0.06 s",
+    "FAIL: u 'take a look at our family court laws' first visible 76.200 vs 'take a look at our family court laws' (its own words) onset 76.360 (whisper 76.360, RMS None): EARLY by 0.16 s",
+    "u 'we have to throw these kids in jail' first visible 88.733 vs 'we have to throw these kids in jail' (its own words) onset 88.730 measured on 'have', allowing 0.2 s for untimed 'we' (whisper 88.875, RMS 88.73): after by 0.00 s",
+    "FAIL: u 'childish things' first visible 95.267 vs 'childish things' (its own words) onset 95.570 (whisper 95.560, RMS 95.57): EARLY by 0.30 s",
+    "FAIL: u 'the study happened and it was discovered' first visible 99.733 vs 'the study happened and it was discovered' (its own words) onset 100.380 measured on 'study', allowing 0.2 s for untimed 'the' (whisper 100.380, RMS None): EARLY by 0.65 s",
+    "chip 'Answered the question' lands 113.733: names no words in the spec, so it has no words to land after (by design; the audit judges its moment)",
+    "u 'no benefit' first visible 113.767 vs 'no benefit' (its own words) onset 113.510 (whisper 113.500, RMS 113.51): after by 0.26 s"
+   ],
+   "fails": [
+    "u 'a pipe dream' first visible 13.900 vs 'a pipe dream' (its own words) onset 14.330 measured on 'pipe', allowing 0.2 s for untimed 'a' (whisper 14.310, RMS 14.33): EARLY by 0.43 s",
+    "u 'adult court' first visible 55.500 vs 'adult court' (its own words) onset 56.260 (whisper 56.270, RMS 56.26): EARLY by 0.76 s",
+    "u 'take a look at our family court laws' first visible 76.200 vs 'take a look at our family court laws' (its own words) onset 76.360 (whisper 76.360, RMS None): EARLY by 0.16 s",
+    "u 'childish things' first visible 95.267 vs 'childish things' (its own words) onset 95.570 (whisper 95.560, RMS 95.57): EARLY by 0.30 s",
+    "u 'the study happened and it was discovered' first visible 99.733 vs 'the study happened and it was discovered' (its own words) onset 100.380 measured on 'study', allowing 0.2 s for untimed 'the' (whisper 100.380, RMS None): EARLY by 0.65 s"
+   ]
+  },
+  {
+   "item": 6,
+   "title": "Underlines: right words, start/end on them, share",
+   "status": "FAIL",
+   "evidence": [
+    "underline 'animal' 0.867 -> complete 1.500; words 0.830 -> last word 0.830",
+    "underline 'bigger price' 7.567 -> complete 8.333; words 7.560 -> last word 7.860",
+    "underline 'a pipe dream' 13.900 -> complete 14.900; words 14.330 -> last word 14.630",
+    "underline 'it deserves a life sentence' 20.600 -> complete 21.533; words 20.690 -> last word 21.090",
+    "underline 'adult court' 55.500 -> complete 56.767; words 56.260 -> last word 56.440",
+    "underline 'we have to throw these kids in jail' 88.733 -> complete 90.367; words 88.730 -> last word 90.070",
+    "underline 'the study happened and it was discovered' 99.733 -> complete 102.033; words 100.380 -> last word 101.410",
+    "FAIL: underline 'no benefit' starts 113.767, 0.26 s after 'no' begins (113.510): starts mid-phrase (max 0.25 late)",
+    "underlined 49 of 308 answer words = 16% (max 25%)"
+   ],
+   "fails": [
+    "underline 'no benefit' starts 113.767, 0.26 s after 'no' begins (113.510): starts mid-phrase (max 0.25 late)"
+   ]
+  },
+  {
+   "item": 7,
+   "title": "Chip-row: no same frame, no hiding, no covering",
+   "status": "PASS",
+   "evidence": [
+    "no two chip-row/note items land in one frame, none hidden and re-shown on camera, no overlay box overlaps another"
+   ],
+   "fails": []
+  },
+  {
+   "item": 8,
+   "title": "Calls with their man, clear before the cut",
+   "status": "PASS",
+   "evidence": [
+    "call '\u25b2 Played up' up 2.067-8.400 with Donald Trump; his clip ends 11.367",
+    "call '\u25b2 Played up' up 16.100-21.600 with Ari Fleischer; his clip ends 24.567"
+   ],
+   "fails": []
+  },
+  {
+   "item": 9,
+   "title": "Needle",
+   "status": "PASS",
+   "evidence": [
+    "Trump 0.00-11.37: needle swings 19.0 deg (10th to 90th percentile, min 4) while he talks",
+    "Fleischer 11.37-24.57: needle swings 23.9 deg (10th to 90th percentile, min 4) while he talks",
+    "Grasso 34.57-59.77: needle swings 7.6 deg (10th to 90th percentile, min 4) while he talks",
+    "Gonzalez 66.25-85.60: needle swings 6.3 deg (10th to 90th percentile, min 4) while he talks",
+    "Mills 85.60-120.23: needle swings 7.4 deg (10th to 90th percentile, min 4) while he talks",
+    "needle before it hides at 8.40: still over the last 0.8 s (largest move 0.00 deg, rests at 68.4)",
+    "needle before it hides at 8.40 rests at 68.4 deg under 'Played it up': inside the up arc (it starts at +30.7 deg)",
+    "needle before it hides at 21.60: still over the last 0.8 s (largest move 0.00 deg, rests at 68.4)",
+    "needle before it hides at 21.60 rests at 68.4 deg under 'Played it up': inside the up arc (it starts at +30.7 deg)",
+    "needle before it hides at 56.80: still over the last 0.8 s (largest move 0.00 deg, rests at 0.0)",
+    "needle before it hides at 82.60: still over the last 0.8 s (largest move 0.00 deg, rests at 0.0)",
+    "needle before it hides at 117.23: still over the last 0.8 s (largest move 0.00 deg, rests at 0.0)",
+    "largest needle step inside a clip 13.1 deg at 16.600 (max 20)",
+    "Trump: needle within 0.0 deg of center before his first marked words at 0.840 (max 2)",
+    "Fleischer: needle within 0.0 deg of center before his first marked words at 13.867 (max 2)",
+    "Grasso: needle within 0.0 deg of center before his first marked words at 35.527 (max 2)",
+    "Gonzalez: needle within 0.0 deg of center before his first marked words at 68.257 (max 2)",
+    "Mills: needle within 0.0 deg of center before his first marked words at 88.700 (max 2)"
+   ],
+   "fails": [],
+   "partial": "only center-before-first-mark and step size; bounce and settle are judgment"
+  },
+  {
+   "item": 10,
+   "title": "Heat bars",
+   "status": "FAIL",
+   "evidence": [
+    "FAIL: TRUMP peak box within 1 segment of the top lit segment in 39% of 342 frames (min 60%)",
+    "FAIL: FLEISCHER peak box within 1 segment of the top lit segment in 58% of 396 frames (min 60%)",
+    "GRASSO peak box within 1 segment of the top lit segment in 88% of 756 frames (min 60%)",
+    "GONZALEZ peak box within 1 segment of the top lit segment in 94% of 580 frames (min 60%)",
+    "MILLS peak box within 1 segment of the top lit segment in 79% of 1027 frames (min 60%)"
+   ],
+   "fails": [
+    "TRUMP peak box within 1 segment of the top lit segment in 39% of 342 frames (min 60%)",
+    "FLEISCHER peak box within 1 segment of the top lit segment in 58% of 396 frames (min 60%)"
+   ],
+   "partial": "only peak-box riding and mark-heat ceilings; 'driven by rhetoric' is judgment"
+  },
+  {
+   "item": 11,
+   "title": "Live heat equals card heat",
+   "status": "N/A",
+   "evidence": [
+    "N/A: kind C compilation: no report card, so no card heat to match the live heat against",
+    "(superseded by N/A) NOT-MEASURED: live heat readout or card heat value not found in the DOM (live {'Donald Trump': '2.7', 'Ari Fleischer': '3.1', 'George Grasso': '1.5', 'Eric Gonzalez': '1.3', 'Dante Mills': '1.8'}, card {})"
+   ],
+   "fails": []
+  },
+  {
+   "item": 13,
+   "title": "Spoken numbers equal the screen",
+   "status": "N/A",
+   "evidence": [
+    "N/A: kind C compilation: no narrator, so no spoken number to match (Max 2026-12-07, \"No narrator for countdowns\")",
+    "(superseded by N/A) NOT-MEASURED: no narration takes found, so no spoken number was read"
+   ],
+   "fails": [],
+   "partial": "decimals, percentages and 'N of M' must be on screen; plain counting numbers are listed, not failed; see the row for what is not parsed"
+  },
+  {
+   "item": 14,
+   "title": "Narration on its page, holds",
+   "status": "N/A",
+   "evidence": [
+    "N/A: kind C compilation: no narrator, so no narration pages to time",
+    "(superseded by N/A) NOT-MEASURED: no narration takes in the spec"
+   ],
+   "fails": []
+  },
+  {
+   "item": 17,
+   "title": "Layout: safe box, clipping, overlap, touching (1080 and 320)",
+   "status": "FAIL",
+   "evidence": [
+    "FAIL: 'Fox News \u00b7 Dec. 7' overlaps 'Donald Trump', 8.50-11.00",
+    "FAIL: 'Fox News \u00b7 Dec. 8' overlaps 'Ari Fleischer', 22.00-24.50",
+    "FAIL: 'CNN \u00b7 Dec. 9' overlaps 'George Grasso', 57.00-59.50",
+    "FAIL: 'FOX 5 New York \u00b7 Dec. 7' overlaps 'Eric Gonzalez', 83.00-85.50",
+    "FAIL: 'FOX 5 New York \u00b7 Dec. 3' overlaps 'Dante Mills', 117.50-120.00",
+    "phone render: 247 half-second frames rasterized at 320 px wide (device scale 320/1080); smallest text there 'Anderson Cooper' 5 px tall (24 px at 1080) at 25.00; 'Anderson Cooper' 5 px tall (24 px at 1080) at 25.00; 'Anderson Cooper' 5 px tall (24 px at 1080) at 25.50. Checklist 17 sets no size floor at 320, so these heights are listed for the audit; clipping, wash-out and touching at 320 are failed above when found"
+   ],
+   "fails": [
+    "'Fox News \u00b7 Dec. 7' overlaps 'Donald Trump', 8.50-11.00",
+    "'Fox News \u00b7 Dec. 8' overlaps 'Ari Fleischer', 22.00-24.50",
+    "'CNN \u00b7 Dec. 9' overlaps 'George Grasso', 57.00-59.50",
+    "'FOX 5 New York \u00b7 Dec. 7' overlaps 'Eric Gonzalez', 83.00-85.50",
+    "'FOX 5 New York \u00b7 Dec. 3' overlaps 'Dante Mills', 117.50-120.00"
+   ]
+  },
+  {
+   "item": 18,
+   "title": "Dashboard text >= 37 px",
+   "status": "PASS",
+   "evidence": [
+    "every dashboard text run >= 37 px"
+   ],
+   "fails": []
+  },
+  {
+   "item": 19,
+   "title": "Header clear of footage; no half-empty page",
+   "status": "PASS",
+   "evidence": [
+    "header clear of the footage"
+   ],
+   "fails": []
+  },
+  {
+   "item": 20,
+   "title": "Loudness, true peak, bed per section, ending",
+   "status": "FAIL",
+   "evidence": [
+    "integrated -14.0 LUFS (range -15.5 to -13.5), LRA 4.3 LU",
+    "FAIL: true peak -1.1 dBTP (limit -2.0)",
+    "NOT-MEASURED: answer Trump 0.00-11.37: no speech stem that matches the mix here (needs --stems)",
+    "NOT-MEASURED: answer Fleischer 11.37-24.57: no speech stem that matches the mix here (needs --stems)",
+    "NOT-MEASURED: question Cooper 24.57-34.57: no speech stem that matches the mix here (needs --stems)",
+    "NOT-MEASURED: answer Grasso 34.57-59.77: no speech stem that matches the mix here (needs --stems)",
+    "NOT-MEASURED: question Reporter 59.77-66.25: no speech stem that matches the mix here (needs --stems)",
+    "NOT-MEASURED: answer Gonzalez 66.25-85.60: no speech stem that matches the mix here (needs --stems)",
+    "NOT-MEASURED: answer Mills 85.60-119.83: no speech stem that matches the mix here (needs --stems)"
+   ],
+   "fails": [
+    "true peak -1.1 dBTP (limit -2.0)"
+   ]
+  },
+  {
+   "item": 22,
+   "title": "Package and social lints",
+   "status": "NOT-MEASURED",
+   "evidence": [
+    "NOT-MEASURED: no --package given",
+    "NOT-MEASURED: no --social given"
+   ],
+   "fails": [],
+   "partial": "only dashes, banned words, spelling, scoring line, X length; quote exactness stays with the audit"
+  },
+  {
+   "item": 23,
+   "title": "Description numbers equal the video",
+   "status": "NOT-MEASURED",
+   "evidence": [
+    "NOT-MEASURED: no --package given"
+   ],
+   "fails": []
+  },
+  {
+   "item": 25,
+   "title": "Nothing on screen under its read time",
+   "status": "PASS",
+   "evidence": [
+    "every chip, call, tag, note and header readable for its words / 3.5 wps (min 0.8 s)"
+   ],
+   "fails": []
+  },
+  {
+   "item": 26,
+   "title": "No element shifts when another arrives",
+   "status": "PASS",
+   "evidence": [
+    "no chip, call, tag, note or underline moves more than 1.5 px while it is up"
+   ],
+   "fails": []
+  },
+  {
+   "item": 28,
+   "title": "No frozen or held frames",
+   "status": "PASS",
+   "evidence": [
+    "footage frame repeated 1 time(s): output frames 0-1 (0.000-0.033 s), frame-to-frame diff under 0.03 (the source is near-still here: steps 0.032 under 0.2, and each output frame matches its own source frame, so the encoder flattened motion, not the edit); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 3 time(s): output frames 1794-1797 (59.800-59.900 s), frame-to-frame diff under 0.03 (the source is near-still here: steps 0.050, 0.015, 0.034 under 0.2, and each output frame matches its own source frame, so the encoder flattened motion, not the edit); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 12 time(s): output frames 1798-1810 (59.933-60.333 s), frame-to-frame diff under 0.03 (the source repeats these frames too); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 1 time(s): output frames 1811-1812 (60.367-60.400 s), frame-to-frame diff under 0.03 (the source is near-still here: steps 0.042 under 0.2, and each output frame matches its own source frame, so the encoder flattened motion, not the edit); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 2 time(s): output frames 1815-1817 (60.500-60.567 s), frame-to-frame diff under 0.03 (the source is near-still here: steps 0.029, 0.114 under 0.2, and each output frame matches its own source frame, so the encoder flattened motion, not the edit); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 1 time(s): output frames 1819-1820 (60.633-60.667 s), frame-to-frame diff under 0.03 (the source is near-still here: steps 0.062 under 0.2, and each output frame matches its own source frame, so the encoder flattened motion, not the edit); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 2 time(s): output frames 1822-1824 (60.733-60.800 s), frame-to-frame diff under 0.03 (the source is near-still here: steps 0.023, 0.043 under 0.2, and each output frame matches its own source frame, so the encoder flattened motion, not the edit); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 3 time(s): output frames 1826-1829 (60.867-60.967 s), frame-to-frame diff under 0.03 (the source is near-still here: steps 0.016, 0.028, 0.038 under 0.2, and each output frame matches its own source frame, so the encoder flattened motion, not the edit); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 3 time(s): output frames 1830-1833 (61.000-61.100 s), frame-to-frame diff under 0.03 (the source is near-still here: steps 0.015, 0.028, 0.036 under 0.2, and each output frame matches its own source frame, so the encoder flattened motion, not the edit); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 7 time(s): output frames 1834-1841 (61.133-61.367 s), frame-to-frame diff under 0.03 (the source repeats these frames too); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 1 time(s): output frames 1843-1844 (61.433-61.467 s), frame-to-frame diff under 0.03 (the source is near-still here: steps 0.063 under 0.2, and each output frame matches its own source frame, so the encoder flattened motion, not the edit); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 38 time(s): output frames 1845-1883 (61.500-62.767 s), frame-to-frame diff under 0.03 (the source repeats these frames too); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 1 time(s): output frames 1896-1897 (63.200-63.233 s), frame-to-frame diff under 0.03 (the source is near-still here: steps 0.111 under 0.2, and each output frame matches its own source frame, so the encoder flattened motion, not the edit); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 3 time(s): output frames 1901-1904 (63.367-63.467 s), frame-to-frame diff under 0.03 (the source is near-still here: steps 0.011, 0.040, 0.034 under 0.2, and each output frame matches its own source frame, so the encoder flattened motion, not the edit); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 2 time(s): output frames 1905-1907 (63.500-63.567 s), frame-to-frame diff under 0.03 (the source is near-still here: steps 0.018, 0.035 under 0.2, and each output frame matches its own source frame, so the encoder flattened motion, not the edit); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 2 time(s): output frames 1909-1911 (63.633-63.700 s), frame-to-frame diff under 0.03 (the source is near-still here: steps 0.010, 0.034 under 0.2, and each output frame matches its own source frame, so the encoder flattened motion, not the edit); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 3 time(s): output frames 1913-1916 (63.767-63.867 s), frame-to-frame diff under 0.03 (the source is near-still here: steps 0.033, 0.014, 0.036 under 0.2, and each output frame matches its own source frame, so the encoder flattened motion, not the edit); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 12 time(s): output frames 1917-1929 (63.900-64.300 s), frame-to-frame diff under 0.03 (the source repeats these frames too); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 2 time(s): output frames 1930-1932 (64.333-64.400 s), frame-to-frame diff under 0.03 (the source is near-still here: steps 0.011, 0.055 under 0.2, and each output frame matches its own source frame, so the encoder flattened motion, not the edit); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 28 time(s): output frames 1933-1961 (64.433-65.367 s), frame-to-frame diff under 0.03 (the source repeats these frames too); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 1 time(s): output frames 1965-1966 (65.500-65.533 s), frame-to-frame diff under 0.03 (the source repeats these frames too); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 1 time(s): output frames 1967-1968 (65.567-65.600 s), frame-to-frame diff under 0.03 (the source is near-still here: steps 0.052 under 0.2, and each output frame matches its own source frame, so the encoder flattened motion, not the edit); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 1 time(s): output frames 1969-1970 (65.633-65.667 s), frame-to-frame diff under 0.03 (the source is near-still here: steps 0.052 under 0.2, and each output frame matches its own source frame, so the encoder flattened motion, not the edit); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 1 time(s): output frames 1971-1972 (65.700-65.733 s), frame-to-frame diff under 0.03 (the source is near-still here: steps 0.062 under 0.2, and each output frame matches its own source frame, so the encoder flattened motion, not the edit); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 3 time(s): output frames 1973-1976 (65.767-65.867 s), frame-to-frame diff under 0.03 (the source is near-still here: steps 0.038, 0.029, 0.020 under 0.2, and each output frame matches its own source frame, so the encoder flattened motion, not the edit); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 3 time(s): output frames 1977-1980 (65.900-66.000 s), frame-to-frame diff under 0.03 (the source is near-still here: steps 0.031, 0.036, 0.014 under 0.2, and each output frame matches its own source frame, so the encoder flattened motion, not the edit); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 2 time(s): output frames 1982-1984 (66.067-66.133 s), frame-to-frame diff under 0.03 (the source repeats these frames too); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 52 time(s): output frames 1985-2037 (66.167-67.900 s), frame-to-frame diff under 0.03 (the source repeats these frames too); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 3 time(s): output frames 2039-2042 (67.967-68.067 s), frame-to-frame diff under 0.03 (the source is near-still here: steps 0.066, 0.069, 0.068 under 0.2, and each output frame matches its own source frame, so the encoder flattened motion, not the edit); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 1 time(s): output frames 2044-2045 (68.133-68.167 s), frame-to-frame diff under 0.03 (the source is near-still here: steps 0.046 under 0.2, and each output frame matches its own source frame, so the encoder flattened motion, not the edit); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 1 time(s): output frames 2046-2047 (68.200-68.233 s), frame-to-frame diff under 0.03 (the source is near-still here: steps 0.048 under 0.2, and each output frame matches its own source frame, so the encoder flattened motion, not the edit); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 62 time(s): output frames 2048-2110 (68.267-70.333 s), frame-to-frame diff under 0.03 (the source is near-still here: steps 0.038, 0.048, 0.051, 0.016, 0.003, 0.008, 0.031, 0.019, 0.006, 0.009, 0.034, 0.013, 0.005, 0.008, 0.026, 0.013, 0.005, 0.009, 0.024, 0.010, 0.005, 0.008, 0.019, 0.031, 0.012, 0.020, 0.019, 0.007, 0.003, 0.015, 0.007, 0.001, 0.001, 0.005, 0.003, 0.001, 0.000, 0.002, 0.004, 0.001, 0.001, 0.005, 0.005, 0.001, 0.000, 0.005, 0.002, 0.000, 0.000, 0.002, 0.001, 0.000, 0.000, 0.001, 0.001, 0.000, 0.000, 0.001, 0.001, 0.000, 0.000, 0.001 under 0.2, and each output frame matches its own source frame, so the encoder flattened motion, not the edit); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 2 time(s): output frames 2124-2126 (70.800-70.867 s), frame-to-frame diff under 0.03 (the source is near-still here: steps 0.014, 0.045 under 0.2, and each output frame matches its own source frame, so the encoder flattened motion, not the edit); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 1 time(s): output frames 2128-2129 (70.933-70.967 s), frame-to-frame diff under 0.03 (the source is near-still here: steps 0.043 under 0.2, and each output frame matches its own source frame, so the encoder flattened motion, not the edit); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 3 time(s): output frames 2130-2133 (71.000-71.100 s), frame-to-frame diff under 0.03 (the source is near-still here: steps 0.015, 0.027, 0.031 under 0.2, and each output frame matches its own source frame, so the encoder flattened motion, not the edit); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 3 time(s): output frames 2134-2137 (71.133-71.233 s), frame-to-frame diff under 0.03 (the source is near-still here: steps 0.031, 0.034, 0.034 under 0.2, and each output frame matches its own source frame, so the encoder flattened motion, not the edit); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 2 time(s): output frames 2138-2140 (71.267-71.333 s), frame-to-frame diff under 0.03 (the source repeats these frames too); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 43 time(s): output frames 2142-2185 (71.400-72.833 s), frame-to-frame diff under 0.03 (the source is near-still here: steps 0.002, 0.004, 0.037, 0.009, 0.003, 0.007, 0.027, 0.006, 0.001, 0.005, 0.009, 0.002, 0.000, 0.003, 0.005, 0.003, 0.001, 0.003, 0.004, 0.001, 0.000, 0.002, 0.004, 0.002, 0.001, 0.002, 0.009, 0.007, 0.002, 0.004, 0.012, 0.005, 0.002, 0.004, 0.008, 0.002, 0.001, 0.002, 0.005, 0.002, 0.000, 0.002, 0.010 under 0.2, and each output frame matches its own source frame, so the encoder flattened motion, not the edit); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 1 time(s): output frames 2186-2187 (72.867-72.900 s), frame-to-frame diff under 0.03 (the source repeats these frames too); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 1 time(s): output frames 2190-2191 (73.000-73.033 s), frame-to-frame diff under 0.03 (the source repeats these frames too); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 1 time(s): output frames 2194-2195 (73.133-73.167 s), frame-to-frame diff under 0.03 (the source is near-still here: steps 0.031 under 0.2, and each output frame matches its own source frame, so the encoder flattened motion, not the edit); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 2 time(s): output frames 2197-2199 (73.233-73.300 s), frame-to-frame diff under 0.03 (the source is near-still here: steps 0.018, 0.034 under 0.2, and each output frame matches its own source frame, so the encoder flattened motion, not the edit); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 2 time(s): output frames 2201-2203 (73.367-73.433 s), frame-to-frame diff under 0.03 (the source is near-still here: steps 0.018, 0.046 under 0.2, and each output frame matches its own source frame, so the encoder flattened motion, not the edit); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 56 time(s): output frames 2204-2260 (73.467-75.333 s), frame-to-frame diff under 0.03 (the source repeats these frames too); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 1 time(s): output frames 2261-2262 (75.367-75.400 s), frame-to-frame diff under 0.03 (the source repeats these frames too); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 3 time(s): output frames 2264-2267 (75.467-75.567 s), frame-to-frame diff under 0.03 (the source is near-still here: steps 0.025, 0.007, 0.032 under 0.2, and each output frame matches its own source frame, so the encoder flattened motion, not the edit); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 2 time(s): output frames 2268-2270 (75.600-75.667 s), frame-to-frame diff under 0.03 (the source is near-still here: steps 0.035, 0.045 under 0.2, and each output frame matches its own source frame, so the encoder flattened motion, not the edit); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 2 time(s): output frames 2271-2273 (75.700-75.767 s), frame-to-frame diff under 0.03 (the source is near-still here: steps 0.037, 0.017 under 0.2, and each output frame matches its own source frame, so the encoder flattened motion, not the edit); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 17 time(s): output frames 2275-2292 (75.833-76.400 s), frame-to-frame diff under 0.03 (the source repeats these frames too); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 44 time(s): output frames 2293-2337 (76.433-77.900 s), frame-to-frame diff under 0.03 (the source is near-still here: steps 0.010, 0.024, 0.009, 0.004, 0.002, 0.007, 0.005, 0.003, 0.001, 0.004, 0.003, 0.002, 0.001, 0.002, 0.002, 0.002, 0.001, 0.001, 0.002, 0.001, 0.001, 0.002, 0.003, 0.001, 0.002, 0.003, 0.003, 0.002, 0.001, 0.002, 0.002, 0.001, 0.001, 0.002, 0.001, 0.001, 0.001, 0.002, 0.002, 0.001, 0.002, 0.001, 0.049, 0.015 under 0.2, and each output frame matches its own source frame, so the encoder flattened motion, not the edit); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 2 time(s): output frames 2339-2341 (77.967-78.033 s), frame-to-frame diff under 0.03 (the source repeats these frames too); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 3 time(s): output frames 2342-2345 (78.067-78.167 s), frame-to-frame diff under 0.03 (the source is near-still here: steps 0.039, 0.032, 0.044 under 0.2, and each output frame matches its own source frame, so the encoder flattened motion, not the edit); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 3 time(s): output frames 2346-2349 (78.200-78.300 s), frame-to-frame diff under 0.03 (the source is near-still here: steps 0.032, 0.015, 0.027 under 0.2, and each output frame matches its own source frame, so the encoder flattened motion, not the edit); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 11 time(s): output frames 2350-2361 (78.333-78.700 s), frame-to-frame diff under 0.03 (the source repeats these frames too); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 48 time(s): output frames 2362-2410 (78.733-80.333 s), frame-to-frame diff under 0.03 (the source repeats these frames too); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 1 time(s): output frames 2411-2412 (80.367-80.400 s), frame-to-frame diff under 0.03 (the source repeats these frames too); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 3 time(s): output frames 2414-2417 (80.467-80.567 s), frame-to-frame diff under 0.03 (the source is near-still here: steps 0.019, 0.006, 0.032 under 0.2, and each output frame matches its own source frame, so the encoder flattened motion, not the edit); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 3 time(s): output frames 2418-2421 (80.600-80.700 s), frame-to-frame diff under 0.03 (the source is near-still here: steps 0.030, 0.015, 0.038 under 0.2, and each output frame matches its own source frame, so the encoder flattened motion, not the edit); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 3 time(s): output frames 2422-2425 (80.733-80.833 s), frame-to-frame diff under 0.03 (the source repeats these frames too); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 51 time(s): output frames 2426-2477 (80.867-82.567 s), frame-to-frame diff under 0.03 (the source repeats these frames too); inherited from the broadcast, not made by the edit, listed for the audit",
+    "footage frame repeated 1 time(s): output frames 2568-2569 (85.600-85.633 s), frame-to-frame diff under 0.03 (the source is near-still here: steps 0.036 under 0.2, and each output frame matches its own source frame, so the encoder flattened motion, not the edit); inherited from the broadcast, not made by the edit, listed for the audit"
+   ],
+   "fails": []
+  },
+  {
+   "item": 29,
+   "title": "Card columns line up",
+   "status": "PASS",
+   "evidence": [
+    "matching card rows start within 8 px across the columns"
+   ],
+   "fails": [],
+   "partial": "only row alignment; 'fits two men' wording is judgment"
+  },
+  {
+   "item": 30,
+   "title": "Package names the version",
+   "status": "NOT-MEASURED",
+   "evidence": [
+    "NOT-MEASURED: no --package given"
+   ],
+   "fails": [],
+   "partial": "left to the judgment audit: every tag names something in this cut (judgment-items.md); tags not word-for-word in the cut are listed in this row"
+  },
+  {
+   "item": 31,
+   "title": "Bed per card page",
+   "status": "NOT-MEASURED",
+   "evidence": [
+    "NOT-MEASURED: page window 'end card' 120.23-123.03: no speech stem that matches the mix here (needs --stems)"
+   ],
+   "fails": []
+  },
+  {
+   "item": 33,
+   "title": "Footage-to-card switch",
+   "status": "PASS",
+   "evidence": [
+    "last chip-row item of the last clip, chip 'Answered the question', at full opacity from 113.867: 5.97 s before the fade starts at 119.833 (min 1.2)",
+    "no dark or empty box: footage box luma goes from ~240 to paper ~240 without dipping 30 under either",
+    "fade together: no chip, tag or note is up across the fade (119.833 to 120.233), so nothing has to fade with the footage; the dark-box scan above covers the switch"
+   ],
+   "fails": []
+  },
+  {
+   "item": 34,
+   "title": "Dated notes no later than write time",
+   "status": "NOT-MEASURED",
+   "evidence": [
+    "NOT-MEASURED: no --package given",
+    "spec: 0 clock stamps, none later than its write time 2026-12-10 23:26"
+   ],
+   "fails": []
+  },
+  {
+   "item": 35,
+   "title": "Card scale labels >= 26 px; card text >= 24 px",
+   "status": "PASS",
+   "evidence": [
+    "card scale labels >= 26 px, card text >= 24 px"
+   ],
+   "fails": []
+  },
+  {
+   "item": 38,
+   "title": "Card column gutter >= 24 px",
+   "status": "PASS",
+   "evidence": [
+    "card column text >= 24 px apart"
+   ],
+   "fails": []
+  },
+  {
+   "item": 39,
+   "title": "Item 34 on RULINGS.md",
+   "status": "NOT-MEASURED",
+   "evidence": [
+    "NOT-MEASURED: no RULINGS.md"
+   ],
+   "fails": []
+  },
+  {
+   "item": 40,
+   "title": "Chips >= 0.3 s apart on their words",
+   "status": "PASS",
+   "evidence": [
+    "Trump chip row lands \u25b2 Played up 2.067",
+    "Fleischer chip row lands \u25b2 Played up 16.100",
+    "Grasso chip row lands Answered the question 34.700",
+    "Mills chip row lands Answered the question 113.733"
+   ],
+   "fails": []
+  },
+  {
+   "item": 41,
+   "title": "Header stays until its footage is gone",
+   "status": "PASS",
+   "evidence": [
+    "the question header stays until the footage is gone (119.633-120.400 checked; footage opacity measured from the video where it could be, else the DOM's)"
+   ],
+   "fails": []
+  },
+  {
+   "item": 42,
+   "title": "",
+   "status": "PASS",
+   "evidence": [
+    "no initials on screen outside 25 known ones and spec.plain_words_ok [] (captions and quoted words not judged; the wording itself is still the audit's)"
+   ],
+   "fails": []
+  },
+  {
+   "item": 43,
+   "title": "",
+   "status": "PASS",
+   "evidence": [
+    "a header label is up whenever footage plays (0.00-120.23)"
+   ],
+   "fails": []
+  },
+  {
+   "item": 45,
+   "title": "",
+   "status": "PASS",
+   "evidence": [
+    "every caption sits under its own speaker's name line (unnamed speakers such as 'Reporter' not judged)"
+   ],
+   "fails": []
+  },
+  {
+   "item": 48,
+   "title": "",
+   "status": "PASS",
+   "evidence": [
+    "name lines carry no web address and no initials outside the known list"
+   ],
+   "fails": []
+  }
+ ],
+ "notes": [
+  "video 1080x1920 30.00 fps 123.033 s; template template-meter66.html; opening 0.000 s = 0 frames; footage fade starts 119.833, cut 120.233, end card 119.833; page timeline 123.033 s",
+  "inputs: page drawn from the spec vs the video outside the footage box, mean abs luma diff at 6 frames: 0.9, 0.6, 1.1, 1.1, 1.1, 0.3 (max 12)",
+  "no stems given",
+  "spelling list /root/.claude/hooks/american_spelling.py not found: British-spelling lint skipped"
+ ],
+ "not_covered": {
+  "2": "questions on screen vs tape (wording judgment)",
+  "3": "N/A for a kind C compilation (no pair)",
+  "12": "N/A for a kind C compilation (no narrator)",
+  "15": "card shows only what the Short shows (judgment + rulings)",
+  "16": "style lines plain and not disprovable (judgment)",
+  "21": "thumbnail claims (judgment)",
+  "24": "graphics self-explanatory (judgment)",
+  "27": "captions clean verbatim (needs the source captions)",
+  "32": "every factual claim sourced (judgment)",
+  "36": "not machine-checkable here",
+  "37": "not machine-checkable here",
+  "44": "no empty footage box on slates (video)",
+  "46": "running count settles >= 1 s before the slate (audit)",
+  "47": "headers add no unsourced fact (judgment)"
+ },
+ "thresholds": {
+  "FPS": 30,
+  "OPEN_DEFAULT_S": 0.0,
+  "SAFE_BOX": [
+   60,
+   888,
+   230,
+   1500
+  ],
+  "TEXT_MIN_PX": 24,
+  "DASH_MIN_PX": 37,
+  "CARD_SCALE_MIN_PX": 26,
+  "OVERLAP_MIN_PX": 2,
+  "INK_GAP_MIN_PX": 6,
+  "INK_DELTA": 60,
+  "CLIP_BAND_PX": 2,
+  "NEAR_PX": 24,
+  "ELEM_GAP_MIN_PX": 6,
+  "PHONE_W": 320,
+  "PHONE_INK_GAP_MIN_PX": 1,
+  "PHONE_CLIP_BAND_PX": 1,
+  "COL_GAP_MIN_PX": 24,
+  "ROW_ALIGN_PX": 8,
+  "HEADER_GAP_MIN_PX": 6,
+  "PAGE_BLANK_MAX": 0.4,
+  "PAGE_BLANK_MIN_S": 5.0,
+  "EARLY_TOL_S": 0.1,
+  "UL_LATE_TOL_S": 0.25,
+  "UL_SHARE_MAX": 0.25,
+  "UL_SENTENCE_MAX": 0.5,
+  "CHIP_GAP_S": 0.3,
+  "VIS_OP": 0.05,
+  "READ_OP": 0.5,
+  "FULL_OP": 0.95,
+  "READ_WPS": 3.5,
+  "READ_MIN_S": 0.8,
+  "LAST_FULL_MIN_S": 1.2,
+  "FADE_SYNC_MAX": 0.2,
+  "ALPHA_MIN_CONTRAST": 20.0,
+  "DARK_MARGIN": 30,
+  "SHIFT_MAX_PX": 1.5,
+  "HOLD_MIN_S": 0.9,
+  "FADE_MAX_S": 0.5,
+  "FADE_REF_DB": 3.0,
+  "TAIL_SILENT_MAX_S": 0.5,
+  "BED_AUDIBLE_LUFS": -40.0,
+  "AUDIBLE_DBFS": -45.0,
+  "LUFS_MIN": -15.5,
+  "LUFS_MAX": -13.5,
+  "TP_MAX": -2.0,
+  "BED_MIN_LU": 17.0,
+  "BED_MAX_LU": 22.0,
+  "GAP_SWELL_MAX_LU": 8.0,
+  "STEM_MATCH_R": 0.8,
+  "FLASH_MAX_FRAMES": 2,
+  "CUT_DIFF": 20.0,
+  "INITIALS_OK": [
+   "ABC",
+   "AI",
+   "CALM",
+   "CBS",
+   "CEO",
+   "CIA",
+   "CNN",
+   "EU",
+   "FBI",
+   "GOP",
+   "HOT",
+   "ICE",
+   "LITMUS",
+   "NATO",
+   "NBA",
+   "NBC",
+   "NFL",
+   "NPR",
+   "OK",
+   "PBS",
+   "TV",
+   "UK",
+   "UN",
+   "US",
+   "USA"
+  ],
+  "NEEDLE_SWING_MIN_DEG": 4.0,
+  "NEEDLE_CENTER_DEG": 10.0,
+  "NEEDLE_SETTLE_S": 0.8,
+  "NEEDLE_STILL_DEG": 0.5,
+  "ABA_STEP": 10.0,
+  "ABA_MAX_S": 0.5,
+  "ABA_BACK_FRAC": 0.5,
+  "JOIN_WIN_FRAMES": 3,
+  "WORD_CLOSE": 0.75,
+  "NEAR_STATIC_SRC": 0.2,
+  "EDGE_QUIET_DBFS": -50.0,
+  "FREEZE_DIFF": 0.03,
+  "SYNC_MAX_FRAMES": 1,
+  "SRC_MATCH_MARGIN": 1.0,
+  "CLICK_RATIO": 2.0,
+  "CLICK_EDIT_WIN_S": 0.03,
+  "EDGE_SPEECH_DBFS": -30.0,
+  "NEEDLE_STEP_MAX_DEG": 20.0,
+  "NEEDLE_ARC_DEG": 30.7,
+  "NEEDLE_REST_DEG": 2.0,
+  "PEAK_RIDE_MIN": 0.6,
+  "MARK_HEAT_SLACK_SEG": 1,
+  "WHISPER_JOBS": 4,
+  "ONSET_WIN_S": 2.2,
+  "ONSET_SEARCH_S": 0.8,
+  "ONSET_STEP_S": 0.05,
+  "ONSET_RMS_BACK_S": 0.45,
+  "ONSET_RMS_FWD_S": 0.03,
+  "ONSET_FW_CHECK_S": 0.15,
+  "ONSET_FW_TOL_S": 0.1,
+  "ONSET_FW_MODEL": "medium.en",
+  "ONSET_STOP": [
+   "a",
+   "an",
+   "and",
+   "at",
+   "i",
+   "in",
+   "is",
+   "it",
+   "of",
+   "on",
+   "or",
+   "so",
+   "that",
+   "the",
+   "to",
+   "was",
+   "we",
+   "which"
+  ],
+  "ONSET_SKIP_ALLOW_S": 0.2,
+  "ONSET_SCAN_S": 0.1,
+  "ONSET_DIP_DB": 6.0,
+  "NUM_TOL": 0.05,
+  "DOM_MATCH_MAX": 12.0,
+  "BANNED": [
+   "spy",
+   "lied",
+   "accurate",
+   "calibrated",
+   "unproven"
+  ],
+  "SPELLING_MODULE": "/root/.claude/hooks/american_spelling.py",
+  "GENERIC_TAGS": [
+   "how to spot spin",
+   "litmus",
+   "litmus meter",
+   "litmustimes",
+   "media literacy",
+   "news",
+   "news analysis",
+   "played down",
+   "played up",
+   "political language",
+   "politics",
+   "shorts"
+  ],
+  "SCORING_LINE": "better than it was, but not perfect",
+  "X_MAX_CHARS": 280,
+  "X_URL_CHARS": 23,
+  "CHECKLIST_ITEMS": 48,
+  "NUM_UNPARSED": "not parsed: ordinals (first, 1st), fractions (half, a third, quarter), 'dozen', 'a couple', ranges, and spoken years (twenty twenty-six is read as 20 and 26)"
+ }
+}

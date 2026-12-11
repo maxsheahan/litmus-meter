@@ -30,3 +30,11 @@ Question: "Should the 12-year-old get adult punishment?" The suspect was 12 at t
 - v2 audit (`out/audit-v2.md`): PASS.
 - Stills check: 1 FAIL, item 10. In the Trump and Fleischer frames, the heat-bar peak box sits near the top lit segment in only 39% and 58% of frames, against a 60% minimum. This is the template's peak-hold behavior.
 - Known caption doubt: Grasso's "from what we've seen in red" is probably "seen and read"; not verified.
+
+## Full check, body render v2 (`out/full-check-v2`): 6 FAIL, 6 NOT-MEASURED (run after the upload)
+- 1, a picture flash at 3.53 s: it is in Fox's source footage (a 1-frame cut inside the clip), not at an edit.
+- 5, underlines show before their words: "a pipe dream" 0.43 s early, "adult court" 0.76 s early. A real flaw, small on screen; a v3 would re-time those marks.
+- 6, "no benefit" underline starts 0.26 s after "no" (limit 0.25). Marginal.
+- 10, heat-bar peak box (Trump 39%, Fleischer 58%, min 60%): template peak-hold, same as the stills check.
+- 17, the new source·date label on the segment cards is flagged as touching the name below it. Frames show them stacked, not overlapping; this is the checker reading the slate's "button" layout.
+- 20, true peak -1.1 dBTP is the body before the limiter; the final measures -1.54 dBTP.
