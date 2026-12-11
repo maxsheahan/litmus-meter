@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<!-- intro-echo (Max 2026-12-10, take B): the animated intro for this compilation format, from /mnt/project-files/shorts-intro/intro-echo-v3-onbeat.html.
+     Every hit is snapped to the Straight bed's beat grid (91 BPM: beats at 0.465 + k*0.661 s from the bed's first sample, hits
+     0.03 s early); the music is never edited. The bed starts at file 0, so this card opens the Short. No sound effects, no
+     segment numbers (Max 2026-12-10: numbers fit only the countdown). Driven by intro_render.mjs: setData(d) -> seconds, frame(t). -->
+<html><head><meta charset=utf-8>
+<style>
+@font-face{font-family:A;src:url(FONTS/archivo/files/archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:N;font-weight:500;src:url(FONTS/newsreader/files/newsreader-latin-500-normal.woff2)}
+@font-face{font-family:N;font-style:italic;font-weight:500;src:url(FONTS/newsreader/files/newsreader-latin-500-italic.woff2)}
+@font-face{font-family:I;font-weight:600;src:url(FONTS/instrument-sans/files/instrument-sans-latin-600-normal.woff2)}
+:root{--ink:#1E1F22;--paper:#F1F0ED;--down:#2F7F86;--up:#C05A16}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#2a2d33}
+/* stand-in for the blurred hearing footage */
+#bg{position:absolute;inset:-60px;background:radial-gradient(ellipse at 30% 35%,#6d6a63 0,#3c3e44 45%,#23252a 100%);filter:blur(30px)}
+#bg i{position:absolute;border-radius:50%;filter:blur(40px);opacity:.55}
+#wrap{position:absolute;inset:0;padding:250px 192px 420px 60px}
+.ob{position:absolute;left:60px;background:var(--paper);border-top:10px solid var(--ink);font-family:A;font-weight:900;font-stretch:76%;text-transform:uppercase;font-size:86px;line-height:.94;padding:16px 24px 20px;color:var(--ink);transform-origin:0 0}
+#top{top:250px}#bot{bottom:420px}
+.mk{display:flex;align-items:center;gap:12px;font-family:A;font-weight:900;font-size:26px;letter-spacing:.2em;margin-bottom:10px;height:28px}
+.ramp{display:flex;gap:4px;align-items:flex-end}.ramp i{width:8px;height:22px;border-radius:2px;transform-origin:50% 100%}
+.ln{display:block;white-space:nowrap;transform-origin:0 60%}
+.w{display:inline-block;transform-origin:50% 70%}
+em{font-style:normal}
+.d{color:var(--down)}.u{color:var(--up)}
+#ul1,#ul2{position:absolute;height:10px;bottom:-4px;left:0;transform-origin:0 50%}
+#ul1{background:var(--down)}#ul2{background:var(--up)}
+#g{position:absolute;left:50%;top:860px;width:520px;margin-left:-306px;transform-origin:50% 90%}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+</style></head>
+<style>
+.q{font-family:N;font-weight:500;text-transform:none;font-size:58px;line-height:1.12;margin-top:6px;white-space:normal;width:760px}
+.q .w{opacity:0;margin-right:.24em}
+.lab{font-size:40px;letter-spacing:.06em;color:#63646A}
+#slot{display:inline-block;min-width:10px;padding:0 14px;color:#F1F0ED;background:var(--ink);transform-origin:0 60%}
+#frz{position:absolute;left:60px;top:860px;font-family:A;font-weight:900;font-stretch:80%;font-size:40px;letter-spacing:.2em;color:#F1F0ED;opacity:0;display:flex;align-items:center;gap:14px}
+#frz b{display:inline-block;width:14px;height:44px;background:#F1F0ED;margin-right:6px}
+#arr{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none}
+#top .ln{font-size:72px}
+</style><body>
+<div id=bg><i style="left:120px;top:500px;width:420px;height:520px;background:#8b7f6c"></i><i style="left:600px;top:700px;width:380px;height:460px;background:#4b5560"></i><i style="left:300px;top:1250px;width:520px;height:300px;background:#5a4c40"></i></div>
+<style>
+.big{position:absolute;left:0;right:132px;text-align:center;font-family:A;font-weight:900;font-stretch:76%;color:#F1F0ED;text-transform:uppercase}
+.cp{position:absolute;left:90px;font-family:N;font-style:italic;font-weight:500;font-size:46px;background:#F1F0ED;color:#1E1F22;padding:12px 22px;border-left:10px solid #C05A16;white-space:nowrap}
+.cp small{font-family:A;font-style:normal;font-weight:900;font-stretch:80%;font-size:22px;letter-spacing:.16em;color:#63646A;margin-left:16px}
+.row{position:absolute;left:60px;display:flex;align-items:center;gap:22px}
+.row .tg{background:#1E1F22;color:#F1F0ED;font-family:A;font-weight:900;font-stretch:80%;font-size:44px;padding:10px 20px;letter-spacing:.06em}
+.half{position:absolute;left:0;right:0;height:960px;overflow:hidden}
+.yr{position:absolute;left:60px;font-family:A;font-weight:900;font-stretch:76%;font-size:170px;color:#F1F0ED;line-height:1;transform-origin:0 50%}
+</style><div class=ob id=top><div class=mk><span class=ramp id=ramp></span><span id=lit></span></div><span class=ln id=t1>One line.</span><span class=ln id=t2>Everyone's <em class=u>saying it.</em></span></div><div class=cp id=c0 style="top:720px;left:60px">“a historic win for families”<small>NETWORK 1</small></div><div class=cp id=c1 style="top:804px;left:74px">“a historic win for families”<small>NETWORK 2</small></div><div class=cp id=c2 style="top:888px;left:88px">“a historic win for families”<small>NETWORK 3</small></div><div class=cp id=c3 style="top:972px;left:102px">“a historic win for families”<small>NETWORK 4</small></div><div class=cp id=c4 style="top:1056px;left:116px">“a historic win for families”<small>NETWORK 5</small></div><div class=cp id=c5 style="top:1140px;left:130px">“a historic win for families”<small>NETWORK 6</small></div><div class=cp id=c6 style="top:1224px;left:144px">“a historic win for families”<small>NETWORK 7</small></div>
+<div class=ob id=bot><span class=ln id=b1>Said <span id=cnt>1</span> times.</span></div><div id=flash></div><script>
+const RAMP=["#C0C9CE","#B7AE8E","#C1893C","#C05A16","#AD3118"];const $=id=>document.getElementById(id);
+$("ramp").innerHTML=RAMP.map(c=>`<i style="background:${c}"></i>`).join("");
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));const easeOut=x=>1-Math.pow(1-clamp(x),3);
+const back=(x,s=2.2)=>{x=clamp(x)-1;return 1+x*x*((s+1)*x+s)};
+function slam(el,t,t0,dur=0.22,from=1.55){const k=(t-t0)/dur;if(k<0){el.style.opacity=0;return}el.style.opacity=clamp(k*3);const s=from+(1-from)*back(k,1.6);el.style.transform=`scale(${s.toFixed(4)})`;}
+function box(t,el,t0,dx,dy){const k=back((t-t0)/0.32,1.4);el.style.opacity=t>=t0?1:0;el.style.transform=`translate(${(dx*(1-k)).toFixed(1)}px,${(dy*(1-k)).toFixed(1)}px)`;}
+function head(t){[...$("ramp").children].forEach((b,i)=>{const k=back((t-0.18-i*0.05)/0.18,2.6);b.style.transform=`scaleY(${Math.max(0,k).toFixed(3)})`;});const L="LITMUS",n=Math.floor(clamp((t-0.30)/0.22)*L.length+1e-6);$("lit").textContent=L.slice(0,n);}
+function words(t,id,t0,gap){[...$(id).children].forEach((w,i)=>{const k=(t-t0-i*gap)/0.16;w.style.opacity=clamp(k*3);w.style.transform=`translateY(${(18*(1-back(k,2))).toFixed(1)}px)`;});}
+function kick(t,t0){const ks=t-t0,sh=ks>0&&ks<0.3?Math.sin(ks*70)*10*(1-ks/0.3):0;document.body.style.transform=`translate(${sh.toFixed(1)}px,${(sh*0.4).toFixed(1)}px)`;$("flash").style.opacity=ks>0&&ks<0.12?(0.18*(1-ks/0.12)).toFixed(3):0;}
+window.setBg=function(u){if(!u)return;const b=$("bg");b.innerHTML="";b.style.background=`center/cover no-repeat url("${u}")`;b.style.filter="blur(30px) brightness(.8)";};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const WORD=n=>["zero","one","two","three","four","five","six","seven","eight","nine","ten"][n]||String(n);
+// d = {phrase: the repeated words exactly, outlets: [who said it, in order] (up to 7 shown), bg}
+let N=7;window.setData=function(d){setBg(d.bg);N=Math.max(2,Math.min(7,d.outlets.length));
+ for(let i=0;i<7;i++){const e=$("c"+i);if(i>=N){e.style.display="none";continue;}e.innerHTML=`“${esc(d.phrase)}”<small>${esc(d.outlets[i].toUpperCase())}</small>`;e.style.fontSize=d.phrase.length>34?"38px":"";}return 4.4;};
+</script><script>
+{const G0=0.465,E=0.3305,sn=x=>x<0.4?x:G0+Math.round((x-G0)/E)*E-0.03;
+const _s=slam,_b=box,_k=kick;slam=(el,t,t0,...a)=>_s(el,t,sn(t0),...a);box=(t,el,t0,...a)=>_b(t,el,sn(t0),...a);kick=(t,t0)=>_k(t,sn(t0));}
+</script>
+<script>
+window.frame=function(t){$("bg").style.transform=`scale(${(1+0.035*t/4.4).toFixed(4)})`;box(t,$("top"),0.10,-900,0);head(t);slam($("t1"),t,0.48);slam($("t2"),t,0.95);
+ for(let i=0;i<N;i++){const t0=1.43+i*0.165,e=$("c"+i);slam(e,t,t0,0.18,1.5);e.style.filter=i<N-1&&t>t0+0.3?`brightness(${(1-0.12*clamp((t-t0-0.3)/0.3)).toFixed(2)})`:"";}
+ box(t,$("bot"),2.2,0,500);slam($("b1"),t,2.25,0.2,1.3);
+ let c=1;for(let i=0;i<N;i++)if(t>=1.43+i*0.165)c=i+1;$("cnt").textContent=c;$("cnt").style.color=c===N?"#C05A16":"";
+ const fin=2.42;kick(t,fin+0.02);};frame(0);</script></body></html>
