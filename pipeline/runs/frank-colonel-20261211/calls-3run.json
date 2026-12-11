@@ -1,0 +1,49 @@
+{
+ "wicker": {
+  "lines": [
+   {
+    "index": 0,
+    "text": "Chairman, the general officers were engaged in combat operations at the time.",
+    "score": 1.4,
+    "dial": "downplaying",
+    "shrinks": true,
+    "inflates": false,
+    "call_or": "smaller",
+    "call": "smaller",
+    "runs_agree": 3,
+    "shrinks_what": "the charge that appointing a colonel to investigate was unusual",
+    "move": "selective_answer"
+   },
+   {
+    "index": 1,
+    "text": "The colonel, also a very seasoned operational officer, was prepared to conduct the investigation",
+    "score": 1.7,
+    "dial": "downplaying",
+    "shrinks": true,
+    "inflates": false,
+    "call_or": "smaller",
+    "call": "smaller",
+    "runs_agree": 3,
+    "shrinks_what": "the charge that appointing a colonel investigator was unusual",
+    "move": "both"
+   },
+   {
+    "index": 2,
+    "text": "and I directed this officer to be our 15-6 officer.",
+    "score": 1.6,
+    "dial": "downplaying",
+    "shrinks": false,
+    "inflates": false,
+    "call_or": "smaller",
+    "call": "straight",
+    "runs_agree": 0,
+    "shrinks_what": "",
+    "move": "selective_answer"
+   }
+  ],
+  "claims": 3,
+  "made_smaller": 2,
+  "made_bigger": 0,
+  "unanimous_smaller": 2
+ }
+}

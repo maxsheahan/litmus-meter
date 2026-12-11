@@ -1,0 +1,21 @@
+spec_diff: spec-v2.json against /home/user/litmus-meter/pipeline/reference/spec-reference-v1.json
+  justified  answer_row: added: {"ducked": 3, "answered": []}  -- D1 duck reading (duck-read.mjs, line ids added): 3 of 3 claims Ducked (wicker-1 direct; -2 and -3 carried from -1; none voided)
+  justified  card.answers_page: added: "how"  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  card.columns: added: [{"speaker": "Patrick Frank", "name": "Patrick Frank", "role": "Army lieutenant   -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  card.header: added: {"label": "Roger Wicker", "text": "\u201cYou've dodged it now three times. It's   -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  card.pages: added: [{"id": "lines", "title": "Line by line", "at": 0}, {"id": "used", "title": "Wha  -- v63+ card pages; at = seconds after close, paced to the narration (style+count / made smaller+move / heat)
+  justified  card.parts: added: false  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  card.receipts: added: {"Patrick Frank": []}  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  card.verdict: added: {"Patrick Frank": {"c": "d", "stamp": "Played it down", "line": "2 of 3 played i  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  clips: added: [{"speaker": "Roger Wicker", "at": 0.56, "question": true, "label": "Roger Wicke  -- v63 clips array: one question clip (the chairman's third ask) and one answer clip; no cut
+  justified  endcard.secs: added: 4.48  -- 3.2 -> 4.48: end-card music tail (Max 2026-12-08)
+  justified  hold.secs: 24.0 -> 25.77  -- 24 -> 25.77: the six narration lines with each card page held about 1 s after its line; producer.md: hold the card longer rather than cut
+  justified  narration: added: {"files": ["vo-v2/01.wav", "vo-v2/02.wav", "vo-v2/03.wav", "vo-v2/04.wav", "vo-v  -- narration takes and their starts, for check_short items 13/14
+  justified  template: "template-meter65.html" -> "template-meter66.html"  -- template-meter66.html, the template producer.md names (2026-12-10); the reference file still says 65
+  justified  lines[].chips: line key the reference does not carry  -- every line the duck reading marks Ducked carries its duck chip (producer.md step 5); the template draws a repeated label once
+  justified  lines[].id: line key the reference does not carry  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  lines[].marks: line key the reference does not carry  -- the underlines, written by add_marks.py from picks.json (producer.md step 5a; Max 2026-12-10); the reference predates the step; at0 of the two marks moved +0.64 / +0.55 s: the template shows an underline 0.54 s before at0 and the stills check measured them that far ahead of their words
+  justified  lines[].short: line key the reference does not carry  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  lines[].who: line key the reference does not carry  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  report.speakers: added  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+PASS: 0 unjustified or failing, 19 justified

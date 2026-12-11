@@ -1,0 +1,340 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | AMX_INT8 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": false,
+		"vocab": 51864,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/root/shorts-env/models/ggml-small.en.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:06,780"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 6780
+			},
+			"text": " rank who is not likely to be worried that they'll be viewed negatively if they"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,780",
+				"to": "00:00:13,040"
+			},
+			"offsets": {
+				"from": 6780,
+				"to": 13040
+			},
+			"text": " issue concerning recommendations about the actions of superior officers. So is"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:13,040",
+				"to": "00:00:17,340"
+			},
+			"offsets": {
+				"from": 13040,
+				"to": 17340
+			},
+			"text": " that, I mean, am I wrong to think that asking a colonel to do an investigation"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:17,340",
+				"to": "00:00:21,560"
+			},
+			"offsets": {
+				"from": 17340,
+				"to": 21560
+			},
+			"text": " like this when there's been six deaths and dozens of injuries is a little bit"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:21,560",
+				"to": "00:00:28,300"
+			},
+			"offsets": {
+				"from": 21560,
+				"to": 28300
+			},
+			"text": " unusual? Senator, the tragedy at the Portage Way bump with the loss of six 103rd"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:28,300",
+				"to": "00:00:33,880"
+			},
+			"offsets": {
+				"from": 28300,
+				"to": 33880
+			},
+			"text": " soldiers is something that all of us across CENTCOM continue to carry. We"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:33,880",
+				"to": "00:00:36,820"
+			},
+			"offsets": {
+				"from": 33880,
+				"to": 36820
+			},
+			"text": " remember those soldiers and their families. And we feel it in"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:36,820",
+				"to": "00:00:40,660"
+			},
+			"offsets": {
+				"from": 36820,
+				"to": 40660
+			},
+			"text": " Virginia. Robert Marzon lived in Spotsylvania. He was mid-50s. He was about"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:40,660",
+				"to": "00:00:45,600"
+			},
+			"offsets": {
+				"from": 40660,
+				"to": 45600
+			},
+			"text": " two months from retiring. Yes, Senator Lee. But again, it just seemed odd to us, having"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:45,600",
+				"to": "00:00:51,520"
+			},
+			"offsets": {
+				"from": 45600,
+				"to": 51520
+			},
+			"text": " seen other 15-6s, that this report was directed to, the investigation was"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:51,520",
+				"to": "00:00:55,960"
+			},
+			"offsets": {
+				"from": 51520,
+				"to": 55960
+			},
+			"text": " directed to be done by a colonel. Am I wrong? Is that unusual? Senator, the"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:55,960",
+				"to": "00:01:01,920"
+			},
+			"offsets": {
+				"from": 55960,
+				"to": 61920
+			},
+			"text": " colonel that was appointed as the I.O., a disinterested officer, as I polled the"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:01,920",
+				"to": "00:01:05,560"
+			},
+			"offsets": {
+				"from": 61920,
+				"to": 65560
+			},
+			"text": " investigation from the First Theater's Sustainment Command up to the Arcent"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:05,560",
+				"to": "00:01:14,800"
+			},
+			"offsets": {
+				"from": 65560,
+				"to": 74800
+			},
+			"text": " level, providing that officer with standard 15-6 instructions that if he is"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:14,800",
+				"to": "00:01:19,800"
+			},
+			"offsets": {
+				"from": 74800,
+				"to": 79800
+			},
+			"text": " to look for all manners of misconduct that were potentially involved, provide"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:19,800",
+				"to": "00:01:23,800"
+			},
+			"offsets": {
+				"from": 79800,
+				"to": 83800
+			},
+			"text": " other findings, and he was given wide scope for conducting the investigation."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:23,800",
+				"to": "00:01:31,240"
+			},
+			"offsets": {
+				"from": 83800,
+				"to": 91240
+			},
+			"text": " I'm over my time. Thank you, Mr. Chair. But do answer the senator's question, is"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:31,240",
+				"to": "00:01:37,360"
+			},
+			"offsets": {
+				"from": 91240,
+				"to": 97360
+			},
+			"text": " that unusual to have someone of the rank of colonel rather than someone of a"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:37,360",
+				"to": "00:01:45,840"
+			},
+			"offsets": {
+				"from": 97360,
+				"to": 105840
+			},
+			"text": " higher rank? That's unusual, is it not? Senator, the colonel was a disinterested"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:45,840",
+				"to": "00:01:52,280"
+			},
+			"offsets": {
+				"from": 105840,
+				"to": 112280
+			},
+			"text": " officer. You've already said that, no, but it's unusual. Senator, it could be a"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:52,280",
+				"to": "00:01:58,600"
+			},
+			"offsets": {
+				"from": 112280,
+				"to": 118600
+			},
+			"text": " general officer or it could be a 06 colonel. How typical is it for it to be"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:58,600",
+				"to": "00:02:02,840"
+			},
+			"offsets": {
+				"from": 118600,
+				"to": 122840
+			},
+			"text": " someone of, I just, I think you should answer the question because you've"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:02,840",
+				"to": "00:02:09,320"
+			},
+			"offsets": {
+				"from": 122840,
+				"to": 129320
+			},
+			"text": " dodged it now three times, it's unusual. Chairman, the general officers were"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:09,320",
+				"to": "00:02:15,720"
+			},
+			"offsets": {
+				"from": 129320,
+				"to": 135720
+			},
+			"text": " engaged in combat operations at the time. The colonel, also a very seasoned"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:15,720",
+				"to": "00:02:21,440"
+			},
+			"offsets": {
+				"from": 135720,
+				"to": 141440
+			},
+			"text": " operational officer, was prepared to conduct the investigation and I"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:21,440",
+				"to": "00:02:34,840"
+			},
+			"offsets": {
+				"from": 141440,
+				"to": 154840
+			},
+			"text": " directed this officer to be our 15-6 officer. Senator Moody. Thank you, Mr."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:34,840",
+				"to": "00:02:42,560"
+			},
+			"offsets": {
+				"from": 154840,
+				"to": 162560
+			},
+			"text": " Chairman. As I still, I'm a mom, I still have a kid in school, I sat at that"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:42,560",
+				"to": "00:02:45,010"
+			},
+			"offsets": {
+				"from": 162560,
+				"to": 165010
+			},
+			"text": " computer many a holiday."
+		}
+	]
+}

@@ -1,0 +1,23 @@
+
+== A: target, all claims grew, 14 claims
+  precheck checked 57.9s at 0.25s steps; card 188 words, still 19.6s
+  CARD (not judged) OUTSIDE SAFE BOX: "▼" (60,1558)-(85,1590)  @ 28.00, 28.25, 28.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "Generals were in combat operations" (94,1555)-(402,1625)  @ 28.00, 28.25, 28.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "1.4" (412,1631)-(460,1666)  @ 28.00, 28.25, 28.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "1.4" (840,1487)-(888,1522)  @ 28.00, 28.25, 28.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "▼" (488,1558)-(513,1590)  @ 28.00, 28.25, 28.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "A very seasoned operational officer" (522,1555)-(847,1625)  @ 28.00, 28.25, 28.50s
+  CARD (not judged) OUTSIDE SAFE BOX: "1.7" (840,1631)-(888,1666)  @ 28.00, 28.25, 28.50s
+  CARD (not judged) CARD TOO DENSE: 188 words needs ~53.7s at 3.5 words/s, holds still 19.6s  @ 33.84s
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.evaluate: TypeError: Cannot read properties of null (reading 'closest')
+    at eval (eval at evaluate (:234:30), <anonymous>:4:25)
+    at UtilityScript.evaluate (<anonymous>:236:17)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /home/user/litmus-meter/pipeline/tools/precheck-worst.mjs:71:23
+
+Node.js v22.23.5
+precheck-worst exit 1

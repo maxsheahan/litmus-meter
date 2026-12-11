@@ -1,0 +1,58 @@
+{
+ "scored_at": "2026-12-11T13:37:00.923Z",
+ "cost_usd": 0,
+ "lines": {
+  "wicker-1": {
+   "status": "scored",
+   "score": 1.4,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Asked whether appointing a colonel was unusual, he gives a reason, \"engaged in combat operations\", and does not say whether it was unusual.",
+   "reason": "A plain factual explanation, \"engaged in combat operations\", with no loaded adjectives.",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "general officers were engaged in combat operations"
+    }
+   ],
+   "appeal": "logos",
+   "text": "Chairman, the general officers were engaged in combat operations at the time."
+  },
+  "wicker-3": {
+   "status": "scored",
+   "score": 1.5,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Asked whether picking a colonel was unusual, he says the colonel was ready and \"I directed this officer\" but does not say whether it was unusual.",
+   "reason": "Plain account of appointing the colonel, with only mild warmth in calling him \"a very seasoned operational officer\" in the previous line.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "ethos",
+   "text": "and I directed this officer to be our 15-6 officer."
+  },
+  "wicker-2": {
+   "status": "scored",
+   "score": 1.8,
+   "dial": "downplaying",
+   "move": "both",
+   "dial_reason": "Asked whether picking a colonel was unusual, he praises the colonel as \"very seasoned\" and \"prepared\" but does not say if the choice was unusual.",
+   "reason": "Plain wording, with a mild favorable tilt from calling the colonel \"very seasoned\".",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "also a very seasoned operational officer"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "The colonel, also a very seasoned operational officer, was prepared to conduct the investigation"
+  }
+ }
+}

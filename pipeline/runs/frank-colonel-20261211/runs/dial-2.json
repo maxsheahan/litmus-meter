@@ -1,0 +1,58 @@
+{
+ "scored_at": "2026-12-11T13:37:12.499Z",
+ "cost_usd": 0,
+ "lines": {
+  "wicker-1": {
+   "status": "scored",
+   "score": 1.3,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Asked whether picking a colonel was unusual, he says generals were busy with combat operations, which explains the choice but doesn't say whether it was unusual.",
+   "reason": "A plain factual explanation in neutral words, with no loaded adjectives.",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "general officers were engaged in combat operations"
+    }
+   ],
+   "appeal": "logos",
+   "text": "Chairman, the general officers were engaged in combat operations at the time."
+  },
+  "wicker-3": {
+   "status": "scored",
+   "score": 1.6,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Asked whether choosing a colonel was unusual, he says the colonel was ready and \"I directed this officer,\" and never answers whether it was unusual.",
+   "reason": "Plain account of the appointment; the only tilt is the earlier praise \"very seasoned operational officer\" in the same thought.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "ethos",
+   "text": "and I directed this officer to be our 15-6 officer."
+  },
+  "wicker-2": {
+   "status": "scored",
+   "score": 1.7,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Asked if naming a colonel was unusual, he answers with \"very seasoned operational officer\" and \"was prepared\" but never says whether it was unusual.",
+   "reason": "Plain description of the colonel, with a mild favorable tilt in \"very seasoned operational officer\".",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "also a very seasoned operational officer"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "The colonel, also a very seasoned operational officer, was prepared to conduct the investigation"
+  }
+ }
+}

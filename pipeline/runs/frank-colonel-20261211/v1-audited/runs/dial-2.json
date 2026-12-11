@@ -1,0 +1,98 @@
+{
+ "scored_at": "2026-12-11T12:53:06.277Z",
+ "cost_usd": 0,
+ "lines": {
+  "wicker-1": {
+   "status": "scored",
+   "score": 1.4,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Asked whether picking a colonel was unusual, he answers with a favorable trait, \"a disinterested officer,\" and does not say whether it was unusual.",
+   "reason": "Plain, calm description of the officer with no loaded words, though it sidesteps the question.",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "the colonel was a disinterested officer"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "Senator, the colonel was a disinterested officer."
+  },
+  "wicker-3": {
+   "status": "scored",
+   "score": 1.3,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Asked again whether picking a colonel was unusual, he gives a reason, that the generals were in combat operations, and does not answer yes or no.",
+   "reason": "A plain statement of circumstance using the neutral verb \"were engaged,\" with no loaded adjectives.",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "general officers were engaged in combat operations"
+    }
+   ],
+   "appeal": "logos",
+   "text": "Chairman, the general officers were engaged in combat operations at the time."
+  },
+  "wicker-2": {
+   "status": "scored",
+   "score": 1.3,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Says either rank is allowed instead of answering whether choosing a colonel was unusual, which shrinks the charge Wicker pressed.",
+   "reason": "Plain procedural wording with no loaded words, just stating which ranks are allowed.",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "it could be a general officer"
+    }
+   ],
+   "appeal": "logos",
+   "text": "Senator, it could be a general officer or it could be a O-6 colonel."
+  },
+  "wicker-4": {
+   "status": "scored",
+   "score": 1.7,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Asked again whether choosing a colonel was unusual, he cites the colonel being \"very seasoned\" and \"prepared\" and does not answer the question.",
+   "reason": "Plain description of the colonel, tilted slightly by the warm phrase \"very seasoned operational officer\".",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "also a very seasoned operational officer"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "The colonel, also a very seasoned operational officer, was prepared to conduct the investigation"
+  },
+  "wicker-5": {
+   "status": "scored",
+   "score": 1.3,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Recounts that the colonel was prepared and was directed to serve, but does not answer the repeated question of whether choosing a colonel was unusual.",
+   "reason": "Plain account that a seasoned colonel was prepared and he directed him to be the 15-6 officer, with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "and I directed this officer to be our 15-6 officer."
+  }
+ }
+}

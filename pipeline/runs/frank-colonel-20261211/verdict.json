@@ -1,0 +1,63 @@
+{
+ "verdict": {
+  "score": 1.3,
+  "band": "Proportionate",
+  "base": 1.26,
+  "raised": [],
+  "dims": {
+   "framing": 1.4,
+   "language": 1.2,
+   "sourcing": 1.2,
+   "fallacies": 1.2,
+   "structure": 1.2
+  },
+  "fallacies": []
+ },
+ "style_name": "Gives a reason, not the answer",
+ "summary_text": "The speaker answered the committee chairman about why he chose a colonel to lead the Army investigation of the strike. The speaker said the general officers were engaged in combat operations at the time. The speaker said the colonel was a seasoned operational officer who was prepared to conduct the investigation. The speaker said he directed this officer to serve as the 15-6 investigating officer. The speaker did not say whether the choice was unusual.",
+ "why": "The reply is short and plain, explaining that \"the general officers were engaged in combat operations\" without loaded words, though it gives a reason rather than saying whether the choice was unusual.",
+ "line_stats": {
+  "lines": 3,
+  "score": 1.6,
+  "band": "Grounded",
+  "counts": {
+   "Proportionate": 1,
+   "Grounded": 2,
+   "Mixed Signals": 0,
+   "Running Hot": 0,
+   "Hyperbolic": 0
+  },
+  "hottest": [
+   {
+    "seq": 1,
+    "text": "The colonel, also a very seasoned operational officer, was prepared to conduct the investigation",
+    "score": 1.7,
+    "reason": "Plain wording, with a mild favorable tilt from calling the colonel \"very seasoned\"."
+   },
+   {
+    "seq": 2,
+    "text": "and I directed this officer to be our 15-6 officer.",
+    "score": 1.6,
+    "reason": "Plain account of appointing the colonel, with only mild warmth in calling him \"a very seasoned operational officer\" in the previous line."
+   },
+   {
+    "seq": 0,
+    "text": "Chairman, the general officers were engaged in combat operations at the time.",
+    "score": 1.4,
+    "reason": "A plain factual explanation, \"engaged in combat operations\", with no loaded adjectives."
+   }
+  ],
+  "calmest": []
+ },
+ "cost_usd": 0,
+ "verdict_runs": [
+  1.3,
+  1.3,
+  1.3
+ ],
+ "style_runs": [
+  "Explains the choice, not whether unusual",
+  "Gives a reason, not the answer",
+  "Gives the reason, not the answer"
+ ]
+}

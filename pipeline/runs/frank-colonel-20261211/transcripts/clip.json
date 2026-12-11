@@ -1,0 +1,175 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | AMX_INT8 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": false,
+		"vocab": 51864,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/root/shorts-env/models/ggml-small.en.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:01,000"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 1000
+			},
+			"text": " Mr. Chair."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,000",
+				"to": "00:00:09,340"
+			},
+			"offsets": {
+				"from": 1000,
+				"to": 9340
+			},
+			"text": " But do answer the senator's question, is that unusual to have someone of the rank of colonel"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:09,340",
+				"to": "00:00:12,880"
+			},
+			"offsets": {
+				"from": 9340,
+				"to": 12880
+			},
+			"text": " rather than someone of a higher rank?"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:12,880",
+				"to": "00:00:14,760"
+			},
+			"offsets": {
+				"from": 12880,
+				"to": 14760
+			},
+			"text": " That's unusual, is it not?"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:14,760",
+				"to": "00:00:20,840"
+			},
+			"offsets": {
+				"from": 14760,
+				"to": 20840
+			},
+			"text": " Senator the colonel was a disinterested officer."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:20,840",
+				"to": "00:00:25,320"
+			},
+			"offsets": {
+				"from": 20840,
+				"to": 25320
+			},
+			"text": " You've already said that, but it's unusual."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:25,320",
+				"to": "00:00:29,980"
+			},
+			"offsets": {
+				"from": 25320,
+				"to": 29980
+			},
+			"text": " Senator it could be a general officer or it could be a '06 colonel."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:29,980",
+				"to": "00:00:36,360"
+			},
+			"offsets": {
+				"from": 29980,
+				"to": 36360
+			},
+			"text": " How typical is it for it to be someone of ... I think you should answer the question"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:36,360",
+				"to": "00:00:38,640"
+			},
+			"offsets": {
+				"from": 36360,
+				"to": 38640
+			},
+			"text": " because you've dodged it now three times."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:38,640",
+				"to": "00:00:39,800"
+			},
+			"offsets": {
+				"from": 38640,
+				"to": 39800
+			},
+			"text": " It's unusual."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:39,800",
+				"to": "00:00:46,640"
+			},
+			"offsets": {
+				"from": 39800,
+				"to": 46640
+			},
+			"text": " Chairman, the general officers were engaged in combat operations at the time."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:46,640",
+				"to": "00:00:55,160"
+			},
+			"offsets": {
+				"from": 46640,
+				"to": 55160
+			},
+			"text": " The colonel, also a very seasoned operational officer, was prepared to conduct the investigation"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:55,160",
+				"to": "00:01:01,000"
+			},
+			"offsets": {
+				"from": 55160,
+				"to": 61000
+			},
+			"text": " and I directed this officer to be our '15, '06 officer."
+		}
+	]
+}

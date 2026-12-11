@@ -1,0 +1,76 @@
+{
+ "verdict": {
+  "score": 1.3,
+  "band": "Proportionate",
+  "base": 1.26,
+  "raised": [],
+  "dims": {
+   "framing": 1.4,
+   "language": 1.1,
+   "sourcing": 1,
+   "fallacies": 1.5,
+   "structure": 1.3
+  },
+  "fallacies": []
+ },
+ "style_name": "Answers a different question, calmly",
+ "summary_text": "The speaker said the colonel he appointed to investigate the strike was a disinterested officer. He said the investigating officer could be either a general officer or an O-6 colonel. He said the general officers were engaged in combat operations at the time. He described the colonel as a seasoned operational officer who was prepared to conduct the investigation, and said he directed this officer to be the 15-6 investigating officer.",
+ "why": "The words are plain and calm, such as \"could be a general officer or it could be a O-6 colonel\", but the speaker gives reasons for his choice without saying whether it was unusual.",
+ "line_stats": {
+  "lines": 5,
+  "score": 1.4,
+  "band": "Proportionate",
+  "counts": {
+   "Proportionate": 4,
+   "Grounded": 1,
+   "Mixed Signals": 0,
+   "Running Hot": 0,
+   "Hyperbolic": 0
+  },
+  "hottest": [
+   {
+    "seq": 3,
+    "text": "The colonel, also a very seasoned operational officer, was prepared to conduct the investigation",
+    "score": 1.6,
+    "reason": "Calm wording, with a mild warm tilt in \"very seasoned operational officer\" vouching for his own appointee."
+   },
+   {
+    "seq": 0,
+    "text": "Senator, the colonel was a disinterested officer.",
+    "score": 1.4,
+    "reason": "A plain description of the officer's independence, with no loaded words."
+   },
+   {
+    "seq": 2,
+    "text": "Chairman, the general officers were engaged in combat operations at the time.",
+    "score": 1.4,
+    "reason": "Plain, neutral statement of why general officers were unavailable, with no loaded words in his own voice."
+   }
+  ],
+  "calmest": [
+   {
+    "seq": 1,
+    "text": "Senator, it could be a general officer or it could be a O-6 colonel.",
+    "score": 1.3,
+    "reason": "Plain statement that either rank is allowed, with no loaded words."
+   },
+   {
+    "seq": 4,
+    "text": "and I directed this officer to be our 15-6 officer.",
+    "score": 1.4,
+    "reason": "A plain account of the appointment, with only \"very seasoned\" in the full thought adding a mild favorable tilt."
+   }
+  ]
+ },
+ "cost_usd": 0,
+ "verdict_runs": [
+  1.2,
+  1.3,
+  1.3
+ ],
+ "style_runs": [
+  "Answers a different question, calmly",
+  "Answers a different question, calmly",
+  "Restates the choice, never characterizes it"
+ ]
+}
