@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Data for the spotlight end screen (pipeline/cards/focus-end.html) from one built kind A spec.
 
-Usage: focus_end.py <format> <spec.json> <music.mp3> <out.json> [--bg <last-frame.jpg>]
+Usage: focus_end.py <format> <spec.json> <music.mp3> <out.json> [--bg <last-frame.jpg>] [--hold <s>]
 
 Max, 2026-12-10: the end shows only the readings that matter ("the full dashboard... sounds like overkill"), picked by
 pick_focus.py, and every hit lands on the music's beat (take B), with the score itself never edited ("don't want to mess
@@ -81,7 +81,7 @@ def build(fmt, spec, grid, bg=None):
 
 
 def main(argv):
-    args = [a for a in argv if not a.startswith("--")]
+    args = [a for i, a in enumerate(argv) if not a.startswith("--") and not (i and argv[i - 1] in ("--bg", "--hold"))]
     if len(args) < 4:
         print(__doc__.split("\n\n")[1]); return 1
     fmt, spec_path, music, out = args[:4]
@@ -90,6 +90,8 @@ def main(argv):
         p = argv[argv.index("--bg") + 1]
         bg = "data:image/jpeg;base64," + base64.b64encode(open(p, "rb").read()).decode()
     d = build(fmt, json.load(open(spec_path)), music_grid(music), bg)
+    if "--hold" in argv:   # extra end-card seconds, so the sign-off line keeps its music tail (end_tail.py, 1.0 to 2.5 s)
+        d["hold"] = float(argv[argv.index("--hold") + 1])
     json.dump(d, open(out, "w"), indent=1, ensure_ascii=False)
     f = d["focus"]
     print("focus_end: lead %s, also %s, calm %s, beat t0 %.3f h %.4f" % (f["lead"], f["also"], bool(f.get("calm")), d["beat"]["t0"], d["beat"]["h"]))

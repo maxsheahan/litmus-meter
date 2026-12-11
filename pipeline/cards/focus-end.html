@@ -222,10 +222,10 @@ window.setData=function(d){D=d;
   const F=D.focus||{lead:"down",also:[]},lead=SCENE[F.lead],also=[...new Set(F.also.map(k=>SCENE[k]))].filter(k=>k!==lead);
   ORDER=[...new Set([lead,...also])];   // v3: only the spotlighted beats play (Max 2026-12-10: the full dashboard "sounds like overkill")
   D._ls=lead;const bt=D.beat||{t0:0,h:0.33};HB=bt.h;
-  let t0=bt.t0;while(t0<-0.15)t0+=2*HB;S={A:-99,B:-99,C:-99,D:-99};ORDER.forEach(k=>{S[k]=t0;t0+=(NH[k]+(k===lead?2:0))*HB;});S.E=t0;S.end=t0+NH.E*HB;ORDER.push("E");
+  let t0=bt.t0;while(t0<-0.15)t0+=2*HB;S={A:-99,B:-99,C:-99,D:-99};ORDER.forEach(k=>{S[k]=t0;t0+=(NH[k]+(k===lead?2:0))*HB;});S.E=t0;S.end=t0+NH.E*HB+(D.hold||0);ORDER.push("E");   // D.hold: the end card holds this much longer so the sign-off line leaves its music tail (end_tail.py)
   "ABCD".split("").forEach(k=>{const g=$("tag"+k);g.className="tag"+(k===lead?" lead":also.includes(k)?" also":"");g.textContent=k===lead?"The story":also.includes(k)?"Also":"";});
   // heat pairing (Max 2026-12-10, heat is a main feature): a cool answer that ducked or played it down says so on the lead beat
-  D._calm=F.calm?(lead==="D"?"A":lead):null;   // focus.calm from pick_focus.py
+  D._calm=F.calm?("AB".includes(lead)?lead:ORDER.includes("B")?"B":ORDER.includes("A")?"A":null):null;   // the calm line rides a beat that plays (a "What got smaller" lead with no A beat lost it)   // focus.calm from pick_focus.py
   "AB".split("").forEach(k=>{const c=$("calm"+k);c.innerHTML=k===D._calm?`<span class=ramp>${RAMP.map((x,i)=>`<i style="background:${x};opacity:${i<=Math.floor(D.heat-1)?1:.25}"></i>`).join("")}</span>Sounded calm <b>${D.heat.toFixed(1)}</b><span style="color:#9C9A93">of 5 heat</span>`:"";});
   KICK.length=0;KICK.push([S.A+5*HB,12],[S.B+6*HB,12],[S.C+6*HB,6],[S.D+9*HB,10],[S.E+3*HB,8]);
   D._hits=[];ORDER.forEach(k=>HITS[k].forEach(([o,n])=>{if(S[k]>-50)D._hits.push(+(S[k]+n*HB).toFixed(3));}));

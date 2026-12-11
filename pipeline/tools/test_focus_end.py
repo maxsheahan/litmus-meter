@@ -51,5 +51,24 @@ class Data(unittest.TestCase):
         self.assertEqual(build("did-they-answer", s, (0, 0.33))["focus"]["lead"], "down")
 
 
+
+class Hold(unittest.TestCase):
+    def test_hold_flag_is_kept_out_of_the_positional_args(self):
+        import focus_end
+        seen = {}
+        orig_build, orig_grid = focus_end.build, focus_end.music_grid
+        focus_end.music_grid = lambda path: (0.0, 0.333)
+        focus_end.build = lambda fmt, spec, grid, bg=None: seen.update(fmt=fmt) or {"focus": {"lead": "down", "also": []}, "beat": {"t0": 0.0, "h": 0.333}}
+        try:
+            import tempfile
+            with tempfile.TemporaryDirectory() as d:
+                out = os.path.join(d, "o.json")
+                spec = os.path.join(HERE, "warsh.json")
+                self.assertEqual(focus_end.main(["did-they-answer", spec, "m.mp3", out, "--hold", "1.334"]), 0)
+                self.assertEqual(json.load(open(out))["hold"], 1.334)
+                self.assertEqual(seen["fmt"], "did-they-answer")
+        finally:
+            focus_end.build, focus_end.music_grid = orig_build, orig_grid
+
 if __name__ == "__main__":
     unittest.main()
