@@ -8,6 +8,9 @@ import { readFileSync, appendFileSync, existsSync, mkdirSync } from "node:fs";
 import { handle } from "../../server/router.ts";
 import { SpendLedger } from "../../server/spend.ts";
 
+// `claude -p` by default; where Claude Code is not signed in (project threads), LITMUS_CLAUDE_BIN=pipeline/tools/claude-queue.py
+// hands each call to the session (pipeline/reference/queue-scoring.md). The prompts and schemas are unchanged either way.
+const CLAUDE_BIN = process.env.LITMUS_CLAUDE_BIN || "claude";
 const MODEL = process.env.MODEL || "opus";
 const PORT = Number(process.env.PORT) || 8797;
 const EMPTY = process.env.LOCAL_METER_EMPTY || new URL("./empty/", import.meta.url).pathname;
@@ -24,7 +27,7 @@ const models = new Set();
 
 function claude(system, user, schema) {
   return new Promise((resolve, reject) => {
-    const p = spawn("claude", ["-p", "--model", MODEL, "--system-prompt", system, "--json-schema", JSON.stringify(schema),
+    const p = spawn(CLAUDE_BIN, ["-p", "--model", MODEL, "--system-prompt", system, "--json-schema", JSON.stringify(schema),
       "--output-format", "json", "--tools", "", "--setting-sources", "", "--strict-mcp-config", "--no-session-persistence"],
       { cwd: EMPTY, stdio: ["pipe", "pipe", "pipe"] });
     let out = "", err = "";
@@ -56,7 +59,7 @@ const deps = { now: () => Date.now(), waitUntil: () => {}, ledger: new SpendLedg
   deepgramToken: async () => { throw new Error("no transcription on the local meter"); }, log: (e) => appendFileSync(LOG, JSON.stringify(e) + "\n") };
 
 createServer(async (req, res) => {
-  if (req.url === "/local/status") { res.setHeader("content-type", "application/json"); return res.end(JSON.stringify({ scorer: `claude -p --model ${MODEL}`, models: [...models], calls })); }
+  if (req.url === "/local/status") { res.setHeader("content-type", "application/json"); return res.end(JSON.stringify({ scorer: `${CLAUDE_BIN} -p --model ${MODEL}`, models: [...models], calls })); }
   const chunks = []; for await (const c of req) chunks.push(c);
   const request = new Request(`http://127.0.0.1:${PORT}${req.url}`, { method: req.method, headers: req.headers, body: ["GET", "HEAD"].includes(req.method) ? undefined : Buffer.concat(chunks) });
   const r = await handle(request, env, deps);
