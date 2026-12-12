@@ -1,0 +1,41 @@
+{
+ "verdict": "FAIL",
+ "close": 121.1,
+ "items": [
+  {
+   "item": "S1",
+   "verdict": "PASS",
+   "note": "1080x1920 30.00 fps, 129.633 s; intro 5.300 + body close 115.78 + end 8.533 = 129.613"
+  },
+  {
+   "item": "S2",
+   "verdict": "PASS",
+   "note": "mean luma diff vs each part's render: intro 0.1, intro end 0.1, body 0.0, body mid 0.1, end 0.0, end last 0.0"
+  },
+  {
+   "item": "S3",
+   "verdict": "FAIL",
+   "note": "intro question: 'Secretary Hegseth just announced that they are going to appeal it. \u201cSee you in the Supreme Court,\u201d he said.'"
+  },
+  {
+   "item": "S4",
+   "verdict": "PASS",
+   "note": "bed under the intro vs the Straight bed file: lag +12 ms, correlation 0.87 (the take B hits are cut to this bed starting at 0)"
+  },
+  {
+   "item": "S5",
+   "verdict": "PASS",
+   "note": "8 of 10 end-screen hits within one frame of a music onset (median 18 ms)"
+  },
+  {
+   "item": "S6",
+   "verdict": "PASS",
+   "note": "-14.7 LUFS, true peak -1.9 dBTP"
+  },
+  {
+   "item": "S7",
+   "verdict": "PASS",
+   "note": "{\"verdict\": \"PASS\", \"narration\": \"none\", \"file_end_s\": 129.633, \"tail_music_rms_dbfs\": -37.7, \"problems\": []}"
+  }
+ ]
+}

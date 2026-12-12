@@ -1,0 +1,409 @@
+{
+ "scored_at": "2026-12-12T11:31:56.812Z",
+ "cost_usd": 0,
+ "lines": {
+  "appeal-3": {
+   "status": "scored",
+   "score": 1.3,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A plain statement of values about service members in \"public discourse,\" neither enlarging nor shrinking anything.",
+   "reason": "A calm statement of values about service members having \"a role in our public discourse,\" with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "And we want service members, especially, you know, to have a role in our public discourse,"
+  },
+  "appeal-1": {
+   "status": "noclaim",
+   "score": 1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"five minutes ago\" just confirms the timing of Hegseth's post and makes nothing bigger or smaller.",
+   "reason": "A short acknowledgment of when the announcement came, with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "Yeah, five minutes ago."
+  },
+  "appeal-5": {
+   "status": "scored",
+   "score": 1.3,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"It's my job\" gives his committee role as the reason he speaks out. That is biography and duty, said in plain words.",
+   "reason": "A plain biographical fact plus a short statement of duty, with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "ethos",
+   "text": "I'm on the Senate Armed Services Committee. It's my job."
+  },
+  "appeal-2": {
+   "status": "scored",
+   "score": 1.4,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A statement of values about the First Amendment that sets up his answer, with no enlarging marker.",
+   "reason": "A plain statement of values about the First Amendment, with only the mildly elevated word \"foundation\".",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "So the First Amendment is the foundation of our constitutional rights and freedoms."
+  },
+  "appeal-4": {
+   "status": "scored",
+   "score": 1.3,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A plain statement of values about service members speaking on military and national security issues, with nothing made bigger or smaller.",
+   "reason": "Finishes a calm statement of values about service members joining public discourse, with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "especially when it comes to military issues and national security issues."
+  },
+  "appeal-6": {
+   "status": "scored",
+   "score": 2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "States his role and values, \"the side of accountability\", with no absolute, superlative or threat.",
+   "reason": "A plain statement of his role, tilted a little by the repeated \"on the side of the people\" framing.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "ethos",
+   "text": "I was elected to be the side of accountability, on the side of Congress, on the side of the people."
+  },
+  "appeal-9": {
+   "status": "scored",
+   "score": 2.6,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A firm charge about a specific act, \"tried to indict us\", made in plain words with no absolute or superlative.",
+   "reason": "A concrete charge, but \"throw us in jail\" is a vivid, punitive framing of the effort to indict that pulls toward outrage.",
+   "devices": [
+    "Us vs. them"
+   ],
+   "device_detail": [
+    {
+     "label": "Us vs. them",
+     "kind": "move",
+     "words": "they tried to indict us"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "Then they tried to indict us and throw us in jail."
+  },
+  "appeal-12": {
+   "status": "scored",
+   "score": 1.5,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A plain charge naming the specific punishment, \"my pension and my rank,\" with no absolutes or enlargement.",
+   "reason": "Plainly names the action against him, \"take away my pension and my rank,\" with a slight personal emphasis and no loaded adjectives.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "pathos",
+   "text": "They try to take away my pension and my rank."
+  },
+  "appeal-7": {
+   "status": "scored",
+   "score": 2.5,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "Explains the appeal with a broad motive, not liking people speaking out against them, which the line itself does not back up.",
+   "reason": "Plain words, but it puts a motive on the appeal: they \"don't like people speaking out against them.\"",
+   "devices": [
+    "Us vs. them",
+    "Repetition"
+   ],
+   "device_detail": [
+    {
+     "label": "Us vs. them",
+     "kind": "move",
+     "words": "They don't like people speaking out"
+    },
+    {
+     "label": "Repetition",
+     "kind": "move",
+     "words": "They don't like that. They don't like"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "They don't like that. They don't like people speaking out against them."
+  },
+  "appeal-10": {
+   "status": "scored",
+   "score": 2.2,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "States a specific reason, his 25 years in the Navy, for how the Pentagon could act against him, without enlarging it.",
+   "reason": "Explains plainly why his Navy service let them act against him; \"go out after me\" adds a mild tilt.",
+   "devices": [
+    "Us vs. them"
+   ],
+   "device_detail": [
+    {
+     "label": "Us vs. them",
+     "kind": "move",
+     "words": "they were able to go out after me"
+    }
+   ],
+   "appeal": "logos",
+   "text": "And then because I served 25 years in the Navy, that's why they were able to go out after me,"
+  },
+  "appeal-8": {
+   "status": "scored",
+   "score": 1.9,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A specific account of what the president said, relayed with plain \"he said\" and no added absolute or epithet of his own.",
+   "reason": "Plain attribution with \"he said\"; the hanging remark is relayed and siloed, but choosing to bring it up gives the line a mild emotional tilt.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "pathos",
+   "text": "I said something, the president, and then, like, he said I should be hanged."
+  },
+  "appeal-11": {
+   "status": "scored",
+   "score": 1.8,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "Names a specific reason, \"long service and I'm retired\", for how the action against him was possible, without enlarging it.",
+   "reason": "Explains in plain words that his retired status let them act against him, with a mild tilt in \"go out after me\".",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "ethos",
+   "text": "because I had this long service and I'm retired."
+  },
+  "appeal-15": {
+   "status": "scored",
+   "score": 1.8,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "The words \"I am not going away\" state an intent in response to the planned appeal. They do not enlarge or shrink anything.",
+   "reason": "A plain statement of resolve, \"I am not going away on this issue,\" with no loaded adjectives.",
+   "devices": [
+    "Strength display"
+   ],
+   "device_detail": [
+    {
+     "label": "Strength display",
+     "kind": "move",
+     "words": "I am not going away"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "So whether it goes to the, you know, Supreme Court, that's, I am not going away on this issue."
+  },
+  "appeal-13": {
+   "status": "scored",
+   "score": 2.4,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "The line states his intent to keep fighting the appeal, \"not backing down\", without making the stakes or the threat bigger.",
+   "reason": "Defiant resolve in \"not backing down\" and \"no matter what\", with the dismissive \"these guys\" for officials, steers more than it informs.",
+   "devices": [
+    "Strength display",
+    "Us vs. them"
+   ],
+   "device_detail": [
+    {
+     "label": "Strength display",
+     "kind": "move",
+     "words": "I'm not backing down"
+    },
+    {
+     "label": "Us vs. them",
+     "kind": "move",
+     "words": "from these guys"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "But I'm not backing down from these guys, no matter what,"
+  },
+  "appeal-14": {
+   "status": "scored",
+   "score": 2.8,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "The words \"rights of 2 million people are on the line\" make a case about his own pension and rank into a stake for millions.",
+   "reason": "\"Not backing down from these guys, no matter what\" is defiant, and \"2 million people are on the line\" turns his own case into one about everyone's rights.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "pathos",
+   "text": "because the First Amendment rights of 2 million people are on the line."
+  },
+  "appeal-16": {
+   "status": "scored",
+   "score": 1.4,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"It's really not about me\" states his own view of the case in plain words. It isn't shrinking a failure or a charge against him.",
+   "reason": "The plain words \"it's really not about me\" put the issue ahead of himself without any loaded language.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "ethos",
+   "text": "I just, and Jake, it's really not about me."
+  },
+  "appeal-18": {
+   "status": "scored",
+   "score": 1.7,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A charge made in limited words, \"to some extent,\" with nothing absolute or catastrophic added.",
+   "reason": "A hedged judgment, \"works to some extent,\" with a mild emotional aside, \"kind of sad.\"",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "pathos",
+   "text": "And it's kind of sad to say this, but it does work to some extent."
+  },
+  "appeal-17": {
+   "status": "scored",
+   "score": 2.8,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "Stretches a dispute about him to 2 million service members and assigns a motive in \"they don't want to be able to speak out\".",
+   "reason": "Recasts his own case as one about 2 million service members and gives the other side a motive with \"they don't want to be able to speak out\".",
+   "devices": [
+    "Raising the stakes",
+    "Us vs. them"
+   ],
+   "device_detail": [
+    {
+     "label": "Raising the stakes",
+     "kind": "move",
+     "words": "those 2 million other service members"
+    },
+    {
+     "label": "Us vs. them",
+     "kind": "move",
+     "words": "they don't want to be able"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "It's about those 2 million other service members that they don't want to be able to speak out."
+  },
+  "appeal-19": {
+   "status": "scored",
+   "score": 1.4,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "He backs his point about a chilling effect with what officers told him, in plain words, without making it bigger than that.",
+   "reason": "A plain report of what admirals and generals told him, with their words attributed to them and no loaded framing of his own.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "I've heard from admirals and generals who said they've changed."
+  },
+  "appeal-20": {
+   "status": "scored",
+   "score": 2.2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A charge in firm words that the effort \"scares people\", based on what admirals and generals told him, with nothing enlarged past that.",
+   "reason": "Plain claim that the pressure deters people, tied to what admirals and generals told him, with a mild repeated \"scares\" for emphasis.",
+   "devices": [
+    "Repetition"
+   ],
+   "device_detail": [
+    {
+     "label": "Repetition",
+     "kind": "move",
+     "words": "Scares people, scares them away"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "Scares people, scares them away."
+  },
+  "appeal-21": {
+   "status": "scored",
+   "score": 2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "States his intent and values (\"keep fighting this\", \"the right thing to do\") in reply to the planned appeal, without making anything bigger or smaller.",
+   "reason": "A plain statement of resolve, tilted by \"not going anywhere\" and the moral claim \"the right thing to do\".",
+   "devices": [
+    "Strength display"
+   ],
+   "device_detail": [
+    {
+     "label": "Strength display",
+     "kind": "move",
+     "words": "I'm not going anywhere"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "But I'm not going anywhere, and I'm going to keep fighting this all the way to the end, because it's the right thing to do."
+  },
+  "appeal-23": {
+   "status": "scored",
+   "score": 1.3,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "Biography and a statement of duty, \"swear an oath to defend and protect the Constitution,\" said in plain words.",
+   "reason": "Plain biography about swearing an oath at 22, with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "ethos",
+   "text": "When I swore an oath, when I was 22 years old, you swear an oath to defend and protect the Constitution."
+  },
+  "appeal-22": {
+   "status": "scored",
+   "score": 3,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "\"defend the Constitution from\" turns a dispute over a punishment into a threat to the Constitution, with the speaker cast as its defender.",
+   "reason": "\"defend the Constitution from\" casts the defense secretary and president as a threat to the Constitution, which is a verdict rather than a description of the legal case.",
+   "devices": [
+    "Raising the stakes",
+    "Us vs. them"
+   ],
+   "device_detail": [
+    {
+     "label": "Raising the stakes",
+     "kind": "move",
+     "words": "defend the Constitution from the Secretary of Defense"
+    },
+    {
+     "label": "Us vs. them",
+     "kind": "move",
+     "words": "I would have to defend the Constitution"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "I never thought for a second that I would have to defend the Constitution from the Secretary of Defense and the president."
+  },
+  "appeal-24": {
+   "status": "scored",
+   "score": 2.6,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "\"defend it from the Secretary of Defense\" makes the dispute a threat to the Constitution, a verdict that goes past what the line itself supports.",
+   "reason": "Saying he must \"defend it from the Secretary of Defense\" casts the official as a threat to the Constitution, a verdict given without specifics.",
+   "devices": [
+    "Us vs. them",
+    "Repetition"
+   ],
+   "device_detail": [
+    {
+     "label": "Us vs. them",
+     "kind": "move",
+     "words": "defend it from the Secretary of Defense"
+    },
+    {
+     "label": "Repetition",
+     "kind": "move",
+     "words": "I'm having to defend it"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "I'm having to defend it from the Secretary of Defense."
+  }
+ },
+ "combined_from": [
+  "dial-1.json",
+  "dial-2.json",
+  "dial-3.json"
+ ]
+}

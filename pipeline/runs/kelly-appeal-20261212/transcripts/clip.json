@@ -1,0 +1,252 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | AMX_INT8 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": false,
+		"vocab": 51864,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/root/shorts-env/models/ggml-small.en.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:03,680"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 3680
+			},
+			"text": " Secretary Hegseth just announced that they are going to appeal at CU in the Supreme Court, he said."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,680",
+				"to": "00:00:11,200"
+			},
+			"offsets": {
+				"from": 3680,
+				"to": 11200
+			},
+			"text": " Yeah, five minutes ago. So the First Amendment is the foundation of our constitutional rights"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:11,200",
+				"to": "00:00:17,120"
+			},
+			"offsets": {
+				"from": 11200,
+				"to": 17120
+			},
+			"text": " and freedoms. And we want service members especially, you know, to have a role in our"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:17,120",
+				"to": "00:00:22,640"
+			},
+			"offsets": {
+				"from": 17120,
+				"to": 22640
+			},
+			"text": " public discourse, especially when it comes to military issues and national security issues."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:22,640",
+				"to": "00:00:29,200"
+			},
+			"offsets": {
+				"from": 22640,
+				"to": 29200
+			},
+			"text": " I'm on the Senate Armed Services Committee. It's my job. I was elected to be the side of"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:29,200",
+				"to": "00:00:33,360"
+			},
+			"offsets": {
+				"from": 29200,
+				"to": 33360
+			},
+			"text": " accountability on the side of Congress, on the side of the people. They don't like that."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:33,360",
+				"to": "00:00:37,840"
+			},
+			"offsets": {
+				"from": 33360,
+				"to": 37840
+			},
+			"text": " They don't like people speaking out against them. I said something, the president, and then like"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:37,840",
+				"to": "00:00:42,800"
+			},
+			"offsets": {
+				"from": 37840,
+				"to": 42800
+			},
+			"text": " he said, I should be hanged. Then they try to indict us and throw us in jail. And then because"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:42,800",
+				"to": "00:00:47,440"
+			},
+			"offsets": {
+				"from": 42800,
+				"to": 47440
+			},
+			"text": " I served 25 years in the Navy, that's why they were able to go out after me because I had this"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:47,440",
+				"to": "00:00:53,840"
+			},
+			"offsets": {
+				"from": 47440,
+				"to": 53840
+			},
+			"text": " long service and I'm retired. They try to take away my pension and my rank. But I'm not backing"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:53,840",
+				"to": "00:01:00,080"
+			},
+			"offsets": {
+				"from": 53840,
+				"to": 60080
+			},
+			"text": " down from these guys no matter what because the First Amendment rights of two million people are"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:00,080",
+				"to": "00:01:07,440"
+			},
+			"offsets": {
+				"from": 60080,
+				"to": 67440
+			},
+			"text": " on the line. So whether it goes to the, you know, Supreme Court, that's, I am not going away"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:07,440",
+				"to": "00:01:13,280"
+			},
+			"offsets": {
+				"from": 67440,
+				"to": 73280
+			},
+			"text": " on this issue. I just, and Jake, it's really not about me. It's about those two million other"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:13,280",
+				"to": "00:01:19,760"
+			},
+			"offsets": {
+				"from": 73280,
+				"to": 79760
+			},
+			"text": " service members that they don't want to be able to speak out. And it's kind of sad to say this,"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:19,760",
+				"to": "00:01:24,320"
+			},
+			"offsets": {
+				"from": 79760,
+				"to": 84320
+			},
+			"text": " but it does work to some extent. I've heard from admirals and generals who said they've changed."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:24,320",
+				"to": "00:01:30,560"
+			},
+			"offsets": {
+				"from": 84320,
+				"to": 90560
+			},
+			"text": " Scares people, scares them away. But I'm not going anywhere. And I'm going to keep fighting"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:30,560",
+				"to": "00:01:38,160"
+			},
+			"offsets": {
+				"from": 90560,
+				"to": 98160
+			},
+			"text": " this all the way to the end because it's the right thing to do. I never thought for a second"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:38,160",
+				"to": "00:01:44,240"
+			},
+			"offsets": {
+				"from": 98160,
+				"to": 104240
+			},
+			"text": " that I would have to defend the constitution from the secretary of defense and the president."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:44,240",
+				"to": "00:01:51,600"
+			},
+			"offsets": {
+				"from": 104240,
+				"to": 111600
+			},
+			"text": " When I swore an oath, when I was 22 years old, you swear an oath to defend and protect the"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:51,600",
+				"to": "00:01:56,080"
+			},
+			"offsets": {
+				"from": 111600,
+				"to": 116080
+			},
+			"text": " constitution. I'm having to defend it from the secretary of defense."
+		}
+	]
+}

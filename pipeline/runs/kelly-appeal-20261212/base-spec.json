@@ -1,0 +1,377 @@
+{
+ "template": "template-meter66.html",
+ "speaker": "Mark Kelly",
+ "occasion": "CNN, The Lead \u00b7 Dec. 11, 2026",
+ "voice": {
+  "file": "clip.mp4",
+  "video": "clip.mp4",
+  "start": 0.12,
+  "end": 116.3,
+  "fade_out": 0.04,
+  "cut_note": "clip.mp4 = CNN's own clip of The Lead with Jake Tapper, Dec. 11, 2026, 'Dem Sen. Kelly on Trump admin: They don't like people speaking out against them' (edition.cnn.com/2026/12/11/us/video/dem-sen-kelly-on-trump-admin-they-dont-like-people-speaking-out-against-them-the-lead-jake-tapper; the page's own 1920x1080 mp4, 116.35 s, saved whole as src.mp4), all 116.33 s of it, 29.97 to 30 fps. PICTURE CROPPED by LITMUS: CNN aired the interview in a box (x 1146-1868, y 247-653 of 1920x1080) beside live pictures of a different story over a banner about that story ('ONE KILLED, ONE INJURED IN MILWAUKEE ISLAMIC CENTER ATTACK'); clip.mp4 keeps only the interview box (ffmpeg crop=722:406:1146:247, scaled to 1280x720), so the unrelated banner and pictures are not shown. Sound untouched. Footage in clip 0.12 (5 ms RMS: digital silence to 0.05, under -38 dB 0.075-0.19, Tapper's 'Secretary' onset about 0.20). Footage out clip 116.30 (Kelly's 'Defense.' ends about 116.17; under -44 dB from 116.19 to the end of CNN's clip at 116.33), audio fade-out 0.04 s. No internal cut by LITMUS; CNN's clip opens on Tapper's line and ends on Kelly's last word. CNN's camera: Kelly is on screen for the first 1.77 s of Tapper's line, and Tapper from 1.77 to 6.43 s, over Kelly's first words (frame-difference measure). At about clip 83.8-84.6 Tapper is heard under Kelly ('Sure, it scares people'); it is not captioned. Dropped before the in point: nothing in CNN's clip. Dropped after: nothing."
+ },
+ "source_line": "Video and audio: CNN, The Lead with Jake Tapper, December 11, 2026. Scored by the LITMUS meter on December 12.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "Jake Tapper",
+   "text": "Secretary Hegseth just announced that they are going to appeal it.",
+   "at": 0.2,
+   "until": 2.24,
+   "who": "<b>Jake Tapper</b> CNN anchor"
+  },
+  {
+   "speaker": "Jake Tapper",
+   "text": "\u201cSee you in the Supreme Court,\u201d he said.",
+   "at": 2.3,
+   "until": 3.62,
+   "who": "<b>Jake Tapper</b> CNN anchor"
+  },
+  {
+   "speaker": "Mark Kelly",
+   "text": "Yeah, five minutes ago.",
+   "at": 3.8,
+   "until": 4.96,
+   "who": "<b>Mark Kelly</b> D-Ariz., senator",
+   "chips": [],
+   "short": "Five minutes ago",
+   "id": "appeal-c1"
+  },
+  {
+   "speaker": "Mark Kelly",
+   "text": "So the First Amendment is the foundation of our constitutional rights and freedoms.",
+   "at": 5.14,
+   "until": 12.3,
+   "who": "<b>Mark Kelly</b> D-Ariz., senator",
+   "chips": [],
+   "short": "First Amendment is the foundation",
+   "id": "appeal-c2"
+  },
+  {
+   "speaker": "Mark Kelly",
+   "text": "And we want service members, especially, you know, to have a role in our public discourse,",
+   "at": 12.3,
+   "until": 18.2,
+   "who": "<b>Mark Kelly</b> D-Ariz., senator",
+   "chips": [],
+   "short": "Service members in public discourse",
+   "id": "appeal-c3"
+  },
+  {
+   "speaker": "Mark Kelly",
+   "text": "especially when it comes to military issues and national security issues.",
+   "at": 18.2,
+   "until": 22.64,
+   "who": "<b>Mark Kelly</b> D-Ariz., senator",
+   "chips": [],
+   "short": "Military and security issues",
+   "id": "appeal-c4"
+  },
+  {
+   "speaker": "Mark Kelly",
+   "text": "I'm on the Senate Armed Services Committee. It's my job.",
+   "at": 22.64,
+   "until": 25.84,
+   "who": "<b>Mark Kelly</b> D-Ariz., senator",
+   "chips": [],
+   "short": "On Armed Services. It's my job",
+   "id": "appeal-c5"
+  },
+  {
+   "speaker": "Mark Kelly",
+   "text": "I was elected to be the side of accountability, on the side of Congress, on the side of the people.",
+   "at": 25.84,
+   "until": 32.16,
+   "who": "<b>Mark Kelly</b> D-Ariz., senator",
+   "chips": [],
+   "short": "Elected to be accountability",
+   "id": "appeal-c6"
+  },
+  {
+   "speaker": "Mark Kelly",
+   "text": "They don't like that. They don't like people speaking out against them.",
+   "at": 32.16,
+   "until": 35.76,
+   "who": "<b>Mark Kelly</b> D-Ariz., senator",
+   "chips": [],
+   "short": "They don't like speaking out",
+   "id": "appeal-c7"
+  },
+  {
+   "speaker": "Mark Kelly",
+   "text": "I said something, the president, and then, like, he said I should be hanged.",
+   "at": 35.76,
+   "until": 39.22,
+   "who": "<b>Mark Kelly</b> D-Ariz., senator",
+   "chips": [],
+   "short": "He said I should be hanged",
+   "id": "appeal-c8"
+  },
+  {
+   "speaker": "Mark Kelly",
+   "text": "Then they tried to indict us and throw us in jail.",
+   "at": 39.22,
+   "until": 41.3,
+   "who": "<b>Mark Kelly</b> D-Ariz., senator",
+   "chips": [],
+   "short": "Tried to indict us",
+   "id": "appeal-c9"
+  },
+  {
+   "speaker": "Mark Kelly",
+   "text": "And then because I served 25 years in the Navy, that's why they were able to go out after me,",
+   "at": 41.3,
+   "until": 46.57,
+   "who": "<b>Mark Kelly</b> D-Ariz., senator",
+   "chips": [],
+   "short": "Why they could go after me",
+   "id": "appeal-c10"
+  },
+  {
+   "speaker": "Mark Kelly",
+   "text": "because I had this long service and I'm retired.",
+   "at": 46.57,
+   "until": 49.6,
+   "who": "<b>Mark Kelly</b> D-Ariz., senator",
+   "chips": [],
+   "short": "Long service, retired",
+   "id": "appeal-c11"
+  },
+  {
+   "speaker": "Mark Kelly",
+   "text": "They try to take away my pension and my rank.",
+   "at": 49.6,
+   "until": 52.64,
+   "who": "<b>Mark Kelly</b> D-Ariz., senator",
+   "chips": [],
+   "short": "My pension and my rank",
+   "id": "appeal-c12"
+  },
+  {
+   "speaker": "Mark Kelly",
+   "text": "But I'm not backing down from these guys, no matter what,",
+   "at": 52.64,
+   "until": 56.18,
+   "who": "<b>Mark Kelly</b> D-Ariz., senator",
+   "chips": [],
+   "short": "Not backing down",
+   "id": "appeal-c13"
+  },
+  {
+   "speaker": "Mark Kelly",
+   "text": "because the First Amendment rights of 2 million people are on the line.",
+   "at": 56.18,
+   "until": 61.12,
+   "who": "<b>Mark Kelly</b> D-Ariz., senator",
+   "chips": [],
+   "short": "Rights of 2 million on the line",
+   "id": "appeal-c14"
+  },
+  {
+   "speaker": "Mark Kelly",
+   "text": "So whether it goes to the, you know, Supreme Court, that's, I am not going away on this issue.",
+   "at": 61.12,
+   "until": 68.38,
+   "who": "<b>Mark Kelly</b> D-Ariz., senator",
+   "chips": [],
+   "short": "Not going away on this",
+   "id": "appeal-c15"
+  },
+  {
+   "speaker": "Mark Kelly",
+   "text": "I just, and Jake, it's really not about me.",
+   "at": 68.38,
+   "until": 70.99,
+   "who": "<b>Mark Kelly</b> D-Ariz., senator",
+   "chips": [],
+   "short": "It's not about me",
+   "id": "appeal-c16"
+  },
+  {
+   "speaker": "Mark Kelly",
+   "text": "It's about those 2 million other service members that they don't want to be able to speak out.",
+   "at": 70.99,
+   "until": 77.05,
+   "who": "<b>Mark Kelly</b> D-Ariz., senator",
+   "chips": [],
+   "short": "2 million other service members",
+   "id": "appeal-c17"
+  },
+  {
+   "speaker": "Mark Kelly",
+   "text": "And it's kind of sad to say this, but it does work to some extent.",
+   "at": 77.05,
+   "until": 81.17,
+   "who": "<b>Mark Kelly</b> D-Ariz., senator",
+   "chips": [],
+   "short": "It does work to some extent",
+   "id": "appeal-c18"
+  },
+  {
+   "speaker": "Mark Kelly",
+   "text": "I've heard from admirals and generals who said they've changed.",
+   "at": 81.17,
+   "until": 84.32,
+   "who": "<b>Mark Kelly</b> D-Ariz., senator",
+   "chips": [],
+   "short": "Admirals and generals changed",
+   "id": "appeal-c19"
+  },
+  {
+   "speaker": "Mark Kelly",
+   "text": "Scares people, scares them away.",
+   "at": 84.5,
+   "until": 87.0,
+   "who": "<b>Mark Kelly</b> D-Ariz., senator",
+   "chips": [],
+   "short": "Scares them away",
+   "id": "appeal-c20"
+  },
+  {
+   "speaker": "Mark Kelly",
+   "text": "But I'm not going anywhere, and I'm going to keep fighting this all the way to the end, because it's the right thing to do.",
+   "at": 87.0,
+   "until": 93.92,
+   "who": "<b>Mark Kelly</b> D-Ariz., senator",
+   "chips": [],
+   "short": "Fighting this to the end",
+   "id": "appeal-c21"
+  },
+  {
+   "speaker": "Mark Kelly",
+   "text": "I never thought for a second that I would have to defend the Constitution from the Secretary of Defense and the president.",
+   "at": 93.92,
+   "until": 104.24,
+   "who": "<b>Mark Kelly</b> D-Ariz., senator",
+   "chips": [],
+   "short": "Defend the Constitution from them",
+   "id": "appeal-c22"
+  },
+  {
+   "speaker": "Mark Kelly",
+   "text": "When I swore an oath, when I was 22 years old, you swear an oath to defend and protect the Constitution.",
+   "at": 104.29,
+   "until": 112.67,
+   "who": "<b>Mark Kelly</b> D-Ariz., senator",
+   "chips": [],
+   "short": "Swore an oath at 22",
+   "id": "appeal-c23"
+  },
+  {
+   "speaker": "Mark Kelly",
+   "text": "I'm having to defend it from the Secretary of Defense.",
+   "at": 112.67,
+   "until": 116.08,
+   "who": "<b>Mark Kelly</b> D-Ariz., senator",
+   "chips": [],
+   "short": "Defend it from the Secretary",
+   "id": "appeal-c24"
+  }
+ ],
+ "card": {
+  "pages": [
+   {
+    "id": "lines",
+    "title": "Line by line",
+    "at": 0.0
+   },
+   {
+    "id": "used",
+    "title": "What he used",
+    "at": 10.0
+   },
+   {
+    "id": "how",
+    "title": "How he spoke",
+    "at": 18.0
+   }
+  ],
+  "columns": [
+   {
+    "speaker": "Mark Kelly",
+    "name": "Mark Kelly",
+    "role": "D-Ariz., senator",
+    "answers": {
+     "ducked": 0,
+     "asked": 0
+    }
+   }
+  ],
+  "verdict": {
+   "Mark Kelly": {
+    "c": "u",
+    "stamp": "Played it up",
+    "line": "6 of 23 played it up."
+   }
+  },
+  "receipts": {
+   "Mark Kelly": []
+  },
+  "header": {
+   "label": "Jake Tapper",
+   "text": "\u201cHegseth just announced that they are going to appeal it. \u2018See you in the Supreme Court,\u2019 he said.\u201d"
+  },
+  "answers_page": "how",
+  "parts": false,
+  "moves": true,
+  "lean": true,
+  "noUse": true,
+  "gap": 28
+ },
+ "target": {
+  "smaller": "",
+  "bigger": "the stakes of his own case, cast as millions of people's free-speech rights",
+  "source": "calls-3run.json: no line reads as made smaller in any of the three runs (readings-1..3.json), so there is no 'made smaller' text. What got bigger, word for word from video-readings.json inflates_what for appeal-14 ('because the First Amendment rights of 2 million people are on the line.').",
+  "scope": "line",
+  "from_at": 56.18
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmustimes.com",
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered"
+ },
+ "hold": {
+  "secs": 24.0
+ },
+ "reference_note": "Built from pipeline/reference/spec-reference-v1.json (Producer run kelly-appeal-20261212).",
+ "clips": [
+  {
+   "speaker": "Jake Tapper",
+   "at": 0.12,
+   "question": true,
+   "label": "Jake Tapper",
+   "who": "<b>Jake Tapper</b> CNN anchor",
+   "answerer": "Mark Kelly",
+   "asked": "\u201cHegseth just announced that they are going to appeal it. \u2018See you in the Supreme Court,\u2019 he said.\u201d"
+  },
+  {
+   "speaker": "Mark Kelly",
+   "at": 3.8,
+   "label": "Jake Tapper",
+   "who": "<b>Mark Kelly</b> D-Ariz., senator",
+   "asked": "\u201cHegseth just announced that they are going to appeal it. \u2018See you in the Supreme Court,\u2019 he said.\u201d"
+  }
+ ],
+ "answer_row": {
+  "ducked": 0,
+  "answered": []
+ },
+ "deviations": {
+  "card.answers_page": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.columns": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.header": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.parts": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.receipts": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.verdict": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].chips": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].short": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].who": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].id": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "report.speakers": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.pages": "v63+ card pages; at = seconds after close (the card is not in final.mp4: the spotlight end screen replaces it)",
+  "clips": "v63 clips array: one question clip (Tapper's line) and one answer clip; no cut",
+  "answer_row": "D1 duck reading (duck-read.mjs, line ids and said_before added in duck-plan.json): 0 Ducked of 24 lines; every line read 'not asked' because Tapper's line reports Hegseth's announcement and asks nothing",
+  "template": "template-meter66.html, the template producer.md names; the reference file still says 65",
+  "lines[].marks": "the underlines, written by add_marks.py from picks.json and whisper word times (producer.md step 5a; the reference predates it)"
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "verdict": {
+  "score": 2.7,
+  "band": "Mixed Signals",
+  "base": 2.67,
+  "raised": [],
+  "dims": {
+   "framing": 3,
+   "language": 2.6,
+   "sourcing": 3,
+   "fallacies": 1.8,
+   "structure": 2.7
+  },
+  "fallacies": []
+ },
+ "style_name": "Recounts grievances, then vows to persist",
+ "summary_text": "The speaker responded to the planned appeal by saying the First Amendment is the foundation of constitutional rights and that service members should have a role in public discourse. He said his job on the Senate Armed Services Committee is to provide accountability. He said the president had said he should be hanged, that there was an attempt to indict him, and that there was an effort to take away his pension and rank. He said the case concerns the speech rights of 2 million service members and that admirals and generals have told him they changed their behavior. He said he will keep fighting the case, including at the Supreme Court, and that he did not expect to have to defend the Constitution from the Secretary of Defense and the president.",
+ "why": "The answer turns on a story of grievance against \"these guys\" and a verdict that he must \"defend it from the Secretary of Defense,\" but it opens on principle and uses mostly plain language.",
+ "line_stats": {
+  "lines": 23,
+  "score": 2,
+  "band": "Grounded",
+  "counts": {
+   "Proportionate": 7,
+   "Grounded": 10,
+   "Mixed Signals": 6,
+   "Running Hot": 0,
+   "Hyperbolic": 0
+  },
+  "hottest": [
+   {
+    "seq": 21,
+    "text": "I never thought for a second that I would have to defend the Constitution from the Secretary of Defense and the president.",
+    "score": 3,
+    "reason": "\"defend the Constitution from\" casts the defense secretary and president as a threat to the Constitution, which is a verdict rather than a description of the legal case."
+   },
+   {
+    "seq": 13,
+    "text": "because the First Amendment rights of 2 million people are on the line.",
+    "score": 2.8,
+    "reason": "\"Not backing down from these guys, no matter what\" is defiant, and \"2 million people are on the line\" turns his own case into one about everyone's rights."
+   },
+   {
+    "seq": 16,
+    "text": "It's about those 2 million other service members that they don't want to be able to speak out.",
+    "score": 2.8,
+    "reason": "Recasts his own case as one about 2 million service members and gives the other side a motive with \"they don't want to be able to speak out\"."
+   }
+  ],
+  "calmest": [
+   {
+    "seq": 2,
+    "text": "And we want service members, especially, you know, to have a role in our public discourse,",
+    "score": 1.3,
+    "reason": "A calm statement of values about service members having \"a role in our public discourse,\" with no loaded words."
+   },
+   {
+    "seq": 3,
+    "text": "especially when it comes to military issues and national security issues.",
+    "score": 1.3,
+    "reason": "Finishes a calm statement of values about service members joining public discourse, with no loaded words."
+   }
+  ]
+ },
+ "cost_usd": 0
+}
