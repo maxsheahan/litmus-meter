@@ -1,0 +1,685 @@
+{
+ "kind": "C",
+ "format": "countdown",
+ "template": "template-meter66.html",
+ "speaker": "Donald Trump",
+ "occasion": "",
+ "voice": {
+  "file": "tape.mp4",
+  "video": "tape.mp4",
+  "start": 0.0,
+  "end": 106.2333,
+  "fade_out": 0.04,
+  "cut_note": "tape.mp4 built by compile_spec.py: seg 1 = NBC News, Meet the Press NOW 0.50-23.87 at tape 0.00; seg 2 = NBC News, Meet the Press NOW 0.83-30.56 at tape 26.37; seg 3 = Federal Reserve 41.80-54.90 at tape 59.10; seg 4 = U.S. Senate Committee on Armed Services 0.56-28.59 at tape 75.20"
+ },
+ "source_line": "Video: NBC News, Meet the Press NOW; Federal Reserve; U.S. Senate Committee on Armed Services. Scored by the LITMUS meter on December 9 to 11.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "Reporter",
+   "text": "Are there limits to your support of Jensen Huang?",
+   "at": 0.38,
+   "until": 2.8,
+   "who": "<b>Reporter</b> White House press"
+  },
+  {
+   "speaker": "Reporter",
+   "text": "Will you be speaking with lawmakers on that?",
+   "at": 2.86,
+   "until": 4.3,
+   "who": "<b>Reporter</b> White House press"
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "There are always limits, certainly,",
+   "at": 4.34,
+   "until": 5.75,
+   "who": "<b>Donald Trump</b> President",
+   "chips": [],
+   "short": "Always limits",
+   "id": "s1-limits-c1",
+   "call_at": 5.75,
+   "claim": true,
+   "heat": 1.2,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain",
+   "badge": false
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "but I'd like to see him get back into the company and come out with the two new chips.",
+   "at": 5.78,
+   "until": 9.8,
+   "who": "<b>Donald Trump</b> President",
+   "chips": [],
+   "short": "Wants him back",
+   "id": "s1-limits-c2",
+   "call_at": 9.8,
+   "claim": true,
+   "heat": 1.5,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain",
+   "badge": false
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "They have two new chips that are superior to Blackwell coming out, and I'd like to see that happen.",
+   "at": 9.86,
+   "until": 15.6,
+   "who": "<b>Donald Trump</b> President",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "Two new chips",
+   "id": "s1-limits-c3",
+   "claim": true,
+   "heat": 1.7,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "concerns over Huang raised by lawmakers",
+   "grew": null,
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "two new chips that are superior"
+   },
+   "appeal": "logos",
+   "use": "narrower",
+   "marks": [
+    {
+     "words": "two new chips that are superior",
+     "at0": 10.26,
+     "at1": 12.14
+    }
+   ],
+   "key": true,
+   "badge": false
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "Look, his strength is chips.",
+   "at": 15.74,
+   "until": 17.9,
+   "who": "<b>Donald Trump</b> President",
+   "chips": [],
+   "short": "His strength is chips",
+   "id": "s1-limits-c4",
+   "claim": true,
+   "heat": 1.6,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "the concerns about Huang his support was questioned over",
+   "grew": null,
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "his strength is chips"
+   },
+   "appeal": "logos",
+   "use": "narrower",
+   "marks": [
+    {
+     "words": "his strength",
+     "at0": 16.25,
+     "at1": 17.18
+    }
+   ],
+   "badge": false
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "It's not salesmanship.",
+   "at": 18.06,
+   "until": 19.7,
+   "who": "<b>Donald Trump</b> President",
+   "chips": [],
+   "short": "Not salesmanship",
+   "id": "s1-limits-c5",
+   "call_at": 19.7,
+   "claim": true,
+   "heat": 1.6,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "ethos",
+   "use": "plain",
+   "badge": false
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "It's the genius of making chips.",
+   "at": 19.74,
+   "until": 23.3,
+   "who": "<b>Donald Trump</b> President",
+   "chips": [],
+   "short": "Genius of making chips",
+   "id": "s1-limits-c6",
+   "claim": true,
+   "heat": 2.6,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "the concerns about Huang behind the question",
+   "grew": "Huang's chipmaking ability",
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "it's the genius of making chips"
+   },
+   "appeal": "ethos",
+   "use": "narrower",
+   "marks": [
+    {
+     "words": "genius of making",
+     "at0": 21.62,
+     "at1": 22.67
+    }
+   ],
+   "badge": false
+  },
+  {
+   "speaker": "Andrea Mitchell",
+   "text": "It's been judged a failure by the CIA director,",
+   "at": 26.437,
+   "until": 31.137,
+   "who": "<b>Andrea Mitchell</b> NBC News"
+  },
+  {
+   "speaker": "Andrea Mitchell",
+   "text": "and there's a failure. The failure is that China has those chips.",
+   "at": 31.377,
+   "until": 34.697,
+   "who": "<b>Andrea Mitchell</b> NBC News"
+  },
+  {
+   "speaker": "Andrea Mitchell",
+   "text": "We now know China has those chips.",
+   "at": 34.937,
+   "until": 36.257,
+   "who": "<b>Andrea Mitchell</b> NBC News"
+  },
+  {
+   "speaker": "Marco Rubio",
+   "text": "Well, let me just back up and say that, again, the issue of protecting access to things that are important to America is an ongoing challenge.",
+   "at": 36.317,
+   "until": 43.537,
+   "who": "<b>Marco Rubio</b> Secretary of State",
+   "chips": [],
+   "short": "Protecting access is an ongoing challenge",
+   "id": "s2-mitchell-c1",
+   "claim": true,
+   "heat": 1.7,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "the failure that China obtained the chips",
+   "grew": null,
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "is an ongoing challenge"
+   },
+   "appeal": "logos",
+   "use": "narrower",
+   "key": true
+  },
+  {
+   "speaker": "Marco Rubio",
+   "text": "Because just as we work hard to block things from getting there, there are companies and individuals around the world that work hard to evade it.",
+   "at": 43.957,
+   "until": 49.797,
+   "who": "<b>Marco Rubio</b> Secretary of State",
+   "chips": [],
+   "short": "Companies and individuals work hard to evade it",
+   "id": "s2-mitchell-c2",
+   "badge": false,
+   "claim": true,
+   "heat": 1.8,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "the failure of chips reaching China",
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "narrower"
+  },
+  {
+   "speaker": "Marco Rubio",
+   "text": "And so it's a constant challenge, not just to have the right rules, but to stay on top of them and enforce them.",
+   "at": 50.337,
+   "until": 55.657,
+   "who": "<b>Marco Rubio</b> Secretary of State",
+   "chips": [],
+   "short": "A constant challenge to enforce the rules",
+   "id": "s2-mitchell-c3",
+   "badge": false,
+   "claim": true,
+   "heat": 1.6,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "the failure of chips reaching China",
+   "grew": null,
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "it's a constant challenge"
+   },
+   "appeal": "logos",
+   "use": "narrower"
+  },
+  {
+   "speaker": "Kevin Warsh",
+   "text": "I have a good relationship with the president, very good one.",
+   "at": 59.54,
+   "until": 62.48,
+   "who": "<b>Kevin Warsh</b> Fed chairman",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "A good relationship",
+   "id": "s3-rugaber-c3",
+   "badge": false,
+   "claim": true,
+   "heat": 1.6,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "concern that White House pressure undercuts his authority",
+   "grew": null,
+   "tag": null,
+   "appeal": "ethos",
+   "use": "credit",
+   "marks": [
+    {
+     "words": "a good relationship",
+     "at0": 59.58,
+     "at1": 60.82
+    }
+   ],
+   "key": true
+  },
+  {
+   "speaker": "Kevin Warsh",
+   "text": "I personally am happy to engage with him.",
+   "at": 63.2,
+   "until": 65.54,
+   "who": "<b>Kevin Warsh</b> Fed chairman",
+   "chips": [],
+   "short": "Happy to engage",
+   "id": "s3-rugaber-c4",
+   "badge": false,
+   "claim": true,
+   "heat": 1.3,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "concern that the president's pressure undercuts his authority",
+   "grew": null,
+   "tag": null,
+   "appeal": "ethos",
+   "use": "credit",
+   "marks": [
+    {
+     "words": "happy to engage",
+     "at0": 63.89,
+     "at1": 65.42,
+     "retimed": "at0 -0.53 s to the measured onset (check_short items 5/6 on v3, RMS + whisper)"
+    }
+   ]
+  },
+  {
+   "speaker": "Kevin Warsh",
+   "text": "His remit is different, but in some sense broader than ours.",
+   "at": 66.22,
+   "until": 69.8,
+   "who": "<b>Kevin Warsh</b> Fed chairman",
+   "chips": [],
+   "short": "His remit is broader",
+   "id": "s3-rugaber-c5",
+   "badge": false,
+   "claim": true,
+   "heat": 1.3,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "concern the White House email undercuts his authority",
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "narrower",
+   "marks": [
+    {
+     "words": "broader than ours",
+     "at0": 69.12,
+     "at1": 70.02,
+     "retimed": "at0 +0.43 s to the measured onset (check_short items 5/6 on v3, RMS + whisper)"
+    }
+   ]
+  },
+  {
+   "speaker": "Kevin Warsh",
+   "text": "I'm always interested in his views.",
+   "at": 69.98,
+   "until": 71.66,
+   "who": "<b>Kevin Warsh</b> Fed chairman",
+   "chips": [],
+   "short": "Interested in his views",
+   "id": "s3-rugaber-c6",
+   "badge": false,
+   "claim": true,
+   "heat": 1.3,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "the concern that the president's email undercuts his authority",
+   "grew": null,
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "always interested in his views"
+   },
+   "appeal": "ethos",
+   "use": "credit",
+   "marks": [
+    {
+     "words": "always interested",
+     "at0": 70.26,
+     "at1": 71.57
+    }
+   ]
+  },
+  {
+   "speaker": "Roger Wicker",
+   "text": "I just, I think you should answer the question because you've dodged it now three times.",
+   "at": 75.36,
+   "until": 80.24,
+   "who": "<b>Roger Wicker</b> R-Miss., chairman"
+  },
+  {
+   "speaker": "Roger Wicker",
+   "text": "It's unusual.",
+   "at": 80.28,
+   "until": 81.04,
+   "who": "<b>Roger Wicker</b> R-Miss., chairman"
+  },
+  {
+   "speaker": "Patrick Frank",
+   "text": "Chairman, the general officers were engaged in combat operations at the time.",
+   "at": 81.63,
+   "until": 87.4,
+   "who": "<b>Patrick Frank</b> Army lieutenant general",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "Generals were in combat operations",
+   "id": "s4-wicker-c1",
+   "claim": true,
+   "heat": 1.4,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "the charge that appointing a colonel to investigate was unusual",
+   "grew": null,
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "general officers were engaged in combat operations"
+   },
+   "appeal": "logos",
+   "use": "narrower",
+   "marks": [
+    {
+     "words": "engaged in combat operations",
+     "at0": 85.35,
+     "at1": 87.04
+    }
+   ],
+   "key": true,
+   "badge": false
+  },
+  {
+   "speaker": "Patrick Frank",
+   "text": "The colonel, also a very seasoned operational officer, was prepared to conduct the investigation",
+   "at": 87.84,
+   "until": 96.8,
+   "who": "<b>Patrick Frank</b> Army lieutenant general",
+   "chips": [],
+   "short": "A very seasoned operational officer",
+   "id": "s4-wicker-c2",
+   "claim": true,
+   "heat": 1.7,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "the charge that appointing a colonel investigator was unusual",
+   "grew": null,
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "also a very seasoned operational officer"
+   },
+   "appeal": "ethos",
+   "use": "narrower",
+   "marks": [
+    {
+     "words": "very seasoned",
+     "at0": 90.53,
+     "at1": 91.18
+    }
+   ],
+   "badge": false
+  },
+  {
+   "speaker": "Patrick Frank",
+   "text": "and I directed this officer to be our 15-6 officer.",
+   "at": 96.84,
+   "until": 100.96,
+   "who": "<b>Patrick Frank</b> Army lieutenant general",
+   "chips": [],
+   "short": "I directed this officer",
+   "id": "s4-wicker-c3",
+   "claim": true,
+   "heat": 1.6,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "ethos",
+   "use": "plain",
+   "badge": false
+  }
+ ],
+ "clips": [
+  {
+   "speaker": "Reporter",
+   "at": 0.0,
+   "question": true,
+   "label": "Reporter",
+   "who": "<b>Reporter</b> White House press",
+   "answerer": "Donald Trump",
+   "asked": "Are there limits to your support of Jensen Huang? Will you talk to lawmakers on that?",
+   "seg": 1,
+   "num": "4",
+   "src": "1:clip.mp4"
+  },
+  {
+   "speaker": "Donald Trump",
+   "at": 4.34,
+   "label": "Reporter",
+   "who": "<b>Donald Trump</b> President",
+   "asked": "Are there limits to your support of Jensen Huang? Will you talk to lawmakers on that?",
+   "seg": 1,
+   "num": "4",
+   "src": "1:clip.mp4"
+  },
+  {
+   "speaker": "Andrea Mitchell",
+   "at": 26.367,
+   "question": true,
+   "label": "Andrea Mitchell",
+   "who": "<b>Andrea Mitchell</b> NBC News",
+   "answerer": "Marco Rubio",
+   "asked": "“The failure is that China has those chips.”",
+   "seg": 2,
+   "num": "3",
+   "src": "2:clip.mp4"
+  },
+  {
+   "speaker": "Marco Rubio",
+   "at": 36.297,
+   "label": "Andrea Mitchell",
+   "who": "<b>Marco Rubio</b> Secretary of State",
+   "asked": "“The failure is that China has those chips.”",
+   "seg": 2,
+   "num": "3",
+   "src": "2:clip.mp4"
+  },
+  {
+   "speaker": "Kevin Warsh",
+   "at": 59.1,
+   "label": "Chris Rugaber",
+   "who": "<b>Kevin Warsh</b> Fed chairman",
+   "asked": "Does the president's email undercut you?",
+   "seg": 3,
+   "num": "2",
+   "src": "3:clip.mp4"
+  },
+  {
+   "speaker": "Roger Wicker",
+   "at": 75.2,
+   "question": true,
+   "label": "Roger Wicker",
+   "who": "<b>Roger Wicker</b> R-Miss., chairman",
+   "answerer": "Patrick Frank",
+   "asked": "“You've dodged it now three times. It's unusual.”",
+   "seg": 4,
+   "num": "1",
+   "src": "4:clip.mp4"
+  },
+  {
+   "speaker": "Patrick Frank",
+   "at": 81.63,
+   "label": "Roger Wicker",
+   "who": "<b>Patrick Frank</b> Army lieutenant general",
+   "asked": "“You've dodged it now three times. It's unusual.”",
+   "seg": 4,
+   "num": "1",
+   "src": "4:clip.mp4"
+  }
+ ],
+ "slates": [
+  {
+   "at": 23.367,
+   "secs": 3.0,
+   "num": "4",
+   "name": "Donald Trump",
+   "role": "President",
+   "rows": [
+    {
+     "stamp": "Ducked",
+     "c": ""
+    }
+   ],
+   "line": "Asked about limits. Answers about chips."
+  },
+  {
+   "at": 56.1,
+   "secs": 3.0,
+   "num": "3",
+   "name": "Marco Rubio",
+   "role": "Secretary of State",
+   "rows": [
+    {
+     "stamp": "Played it down",
+     "c": "d",
+     "k": "3 of 3 claims"
+    }
+   ],
+   "line": "China has the chips. He calls it a constant challenge."
+  },
+  {
+   "at": 72.2,
+   "secs": 3.0,
+   "num": "2",
+   "name": "Kevin Warsh",
+   "role": "Fed chairman",
+   "rows": [
+    {
+     "stamp": "Ducked",
+     "c": ""
+    }
+   ],
+   "line": "Asked about his authority. Talks about his good relationship."
+  },
+  {
+   "at": 103.233,
+   "secs": 3.0,
+   "num": "1",
+   "name": "Patrick Frank",
+   "role": "Army lieutenant general",
+   "rows": [
+    {
+     "stamp": "Ducked",
+     "c": ""
+    }
+   ],
+   "line": "Asked a fourth time. Gives a reason, not the answer."
+  }
+ ],
+ "count_segs": [
+  2
+ ],
+ "answer_row": {
+  "ducked": 11,
+  "answered": []
+ },
+ "hold": {
+  "secs": 0
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmustimes.com",
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered",
+  "secs": 4.45
+ },
+ "narration_mode": "none",
+ "compiled_from": [
+  {
+   "spec": "seg1/spec-v1.json",
+   "credit": "NBC News, Meet the Press NOW"
+  },
+  {
+   "spec": "seg2/spec-v1.json",
+   "credit": "NBC News, Meet the Press NOW"
+  },
+  {
+   "spec": "seg3/spec-v1.json",
+   "credit": "Federal Reserve"
+  },
+  {
+   "spec": "seg4/spec-v1.json",
+   "credit": "U.S. Senate Committee on Armed Services"
+  }
+ ],
+ "env": {
+  "fps": 15,
+  "v": "0000059968877879766676767657887668668669986667776876766987667888878899987788777667866777886886676887876885777776887778877676777978978887698888678767886688887687667856566698568688998758689846885686778886767777679888869867778889899766678799676778887778987788778876767777767877998667666888876777876686688877766666678666766678678778768788656668765666676650000000000000000000000000000000000000000000005999848799887838888889833554211279744639999999999984389999999998479732221149899999896477657895999899858578998999977996778622211121116999999987699999998878688777675677773366764005654248831337862576685687506478367874156006168766662675466777657466657767745652220000056774857779877389665894576475878876420068727747777776776666467777678884000096883786776765000000037762788766888775057246474983657896887677867875788875007461788579555867860785486300000000000000000000000000000000000000000000000000001000018879679996696882868189836676400379987884667720000000010954984588698287765207868865797286772000100000897898987787535497398610026664978829847866699988888766765878877775755658843655664311111110000000000000000000000000000000000000000000000008840986299952379957298498978846887587537786875958996589598721996599875318759999996654300000000488786541773100002347765379899974458733000002688678885476799866648889777498547422337875111000367876378762024999752799589999987437776339999744588477526829975568835463000000477873799998540357775000086898872017078883288878376996553147888860016899278479658983457951000005757789841734744846862334010000000000000000000000100000000000000000000000000000000000000000000000000000"
+ }
+}

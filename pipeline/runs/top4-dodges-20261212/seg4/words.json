@@ -1,0 +1,703 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | AMX_INT8 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": false,
+		"vocab": 51864,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/root/shorts-env/models/ggml-small.en.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:00,000"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 0
+			},
+			"text": ""
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:00,250"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 250
+			},
+			"text": " one"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,250",
+				"to": "00:00:00,420"
+			},
+			"offsets": {
+				"from": 250,
+				"to": 420
+			},
+			"text": " of"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,420",
+				"to": "00:00:00,720"
+			},
+			"offsets": {
+				"from": 420,
+				"to": 720
+			},
+			"text": " I"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,720",
+				"to": "00:00:00,850"
+			},
+			"offsets": {
+				"from": 720,
+				"to": 850
+			},
+			"text": " just"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:00,850",
+				"to": "00:00:01,090"
+			},
+			"offsets": {
+				"from": 850,
+				"to": 1090
+			},
+			"text": " you"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,090",
+				"to": "00:00:01,230"
+			},
+			"offsets": {
+				"from": 1090,
+				"to": 1230
+			},
+			"text": " I"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,230",
+				"to": "00:00:01,610"
+			},
+			"offsets": {
+				"from": 1230,
+				"to": 1610
+			},
+			"text": " think"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,610",
+				"to": "00:00:01,840"
+			},
+			"offsets": {
+				"from": 1610,
+				"to": 1840
+			},
+			"text": " you"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,840",
+				"to": "00:00:02,400"
+			},
+			"offsets": {
+				"from": 1840,
+				"to": 2400
+			},
+			"text": " should"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,400",
+				"to": "00:00:02,630"
+			},
+			"offsets": {
+				"from": 2400,
+				"to": 2630
+			},
+			"text": " answer"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,630",
+				"to": "00:00:02,880"
+			},
+			"offsets": {
+				"from": 2630,
+				"to": 2880
+			},
+			"text": " the"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,880",
+				"to": "00:00:03,340"
+			},
+			"offsets": {
+				"from": 2880,
+				"to": 3340
+			},
+			"text": " question"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,340",
+				"to": "00:00:03,590"
+			},
+			"offsets": {
+				"from": 3340,
+				"to": 3590
+			},
+			"text": " because"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,590",
+				"to": "00:00:03,820"
+			},
+			"offsets": {
+				"from": 3590,
+				"to": 3820
+			},
+			"text": " you've"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,820",
+				"to": "00:00:04,470"
+			},
+			"offsets": {
+				"from": 3820,
+				"to": 4470
+			},
+			"text": " dodged"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,470",
+				"to": "00:00:04,540"
+			},
+			"offsets": {
+				"from": 4470,
+				"to": 4540
+			},
+			"text": " it"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,540",
+				"to": "00:00:04,800"
+			},
+			"offsets": {
+				"from": 4540,
+				"to": 4800
+			},
+			"text": " now"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,800",
+				"to": "00:00:05,120"
+			},
+			"offsets": {
+				"from": 4800,
+				"to": 5120
+			},
+			"text": " three"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,120",
+				"to": "00:00:05,530"
+			},
+			"offsets": {
+				"from": 5120,
+				"to": 5530
+			},
+			"text": " times"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,530",
+				"to": "00:00:05,850"
+			},
+			"offsets": {
+				"from": 5530,
+				"to": 5850
+			},
+			"text": " it's"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,850",
+				"to": "00:00:06,450"
+			},
+			"offsets": {
+				"from": 5850,
+				"to": 6450
+			},
+			"text": " unusual"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,450",
+				"to": "00:00:07,820"
+			},
+			"offsets": {
+				"from": 6450,
+				"to": 7820
+			},
+			"text": " chairman"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,820",
+				"to": "00:00:08,020"
+			},
+			"offsets": {
+				"from": 7820,
+				"to": 8020
+			},
+			"text": " it"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:08,020",
+				"to": "00:00:08,330"
+			},
+			"offsets": {
+				"from": 8020,
+				"to": 8330
+			},
+			"text": " the"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:08,330",
+				"to": "00:00:09,050"
+			},
+			"offsets": {
+				"from": 8330,
+				"to": 9050
+			},
+			"text": " general"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:09,050",
+				"to": "00:00:09,870"
+			},
+			"offsets": {
+				"from": 9050,
+				"to": 9870
+			},
+			"text": " officers"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:09,870",
+				"to": "00:00:10,320"
+			},
+			"offsets": {
+				"from": 9870,
+				"to": 10320
+			},
+			"text": " were"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:10,320",
+				"to": "00:00:11,050"
+			},
+			"offsets": {
+				"from": 10320,
+				"to": 11050
+			},
+			"text": " engaged"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:11,050",
+				"to": "00:00:11,300"
+			},
+			"offsets": {
+				"from": 11050,
+				"to": 11300
+			},
+			"text": " in"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:11,300",
+				"to": "00:00:11,930"
+			},
+			"offsets": {
+				"from": 11300,
+				"to": 11930
+			},
+			"text": " combat"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:11,930",
+				"to": "00:00:12,920"
+			},
+			"offsets": {
+				"from": 11930,
+				"to": 12920
+			},
+			"text": " operations"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:12,920",
+				"to": "00:00:13,130"
+			},
+			"offsets": {
+				"from": 12920,
+				"to": 13130
+			},
+			"text": " at"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:13,130",
+				"to": "00:00:13,440"
+			},
+			"offsets": {
+				"from": 13130,
+				"to": 13440
+			},
+			"text": " the"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:13,440",
+				"to": "00:00:13,880"
+			},
+			"offsets": {
+				"from": 13440,
+				"to": 13880
+			},
+			"text": " time"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:13,880",
+				"to": "00:00:14,160"
+			},
+			"offsets": {
+				"from": 13880,
+				"to": 14160
+			},
+			"text": " the"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:14,160",
+				"to": "00:00:14,890"
+			},
+			"offsets": {
+				"from": 14160,
+				"to": 14890
+			},
+			"text": " colonel"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:14,890",
+				"to": "00:00:15,330"
+			},
+			"offsets": {
+				"from": 14890,
+				"to": 15330
+			},
+			"text": " also"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:15,330",
+				"to": "00:00:15,400"
+			},
+			"offsets": {
+				"from": 15330,
+				"to": 15400
+			},
+			"text": " a"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:15,400",
+				"to": "00:00:15,820"
+			},
+			"offsets": {
+				"from": 15400,
+				"to": 15820
+			},
+			"text": " very"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:15,820",
+				"to": "00:00:16,720"
+			},
+			"offsets": {
+				"from": 15820,
+				"to": 16720
+			},
+			"text": " seasoned"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:16,720",
+				"to": "00:00:17,800"
+			},
+			"offsets": {
+				"from": 16720,
+				"to": 17800
+			},
+			"text": " operational"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:17,800",
+				"to": "00:00:18,480"
+			},
+			"offsets": {
+				"from": 17800,
+				"to": 18480
+			},
+			"text": " officer"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:18,480",
+				"to": "00:00:18,770"
+			},
+			"offsets": {
+				"from": 18480,
+				"to": 18770
+			},
+			"text": " was"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:18,770",
+				"to": "00:00:19,550"
+			},
+			"offsets": {
+				"from": 18770,
+				"to": 19550
+			},
+			"text": " prepared"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:19,550",
+				"to": "00:00:19,750"
+			},
+			"offsets": {
+				"from": 19550,
+				"to": 19750
+			},
+			"text": " to"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:19,750",
+				"to": "00:00:20,450"
+			},
+			"offsets": {
+				"from": 19750,
+				"to": 20450
+			},
+			"text": " conduct"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:20,450",
+				"to": "00:00:20,710"
+			},
+			"offsets": {
+				"from": 20450,
+				"to": 20710
+			},
+			"text": " the"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:20,710",
+				"to": "00:00:22,030"
+			},
+			"offsets": {
+				"from": 20710,
+				"to": 22030
+			},
+			"text": " investigation"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:22,030",
+				"to": "00:00:22,390"
+			},
+			"offsets": {
+				"from": 22030,
+				"to": 22390
+			},
+			"text": " and"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:22,390",
+				"to": "00:00:22,440"
+			},
+			"offsets": {
+				"from": 22390,
+				"to": 22440
+			},
+			"text": " I"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:22,440",
+				"to": "00:00:23,320"
+			},
+			"offsets": {
+				"from": 22440,
+				"to": 23320
+			},
+			"text": " directed"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:23,320",
+				"to": "00:00:23,320"
+			},
+			"offsets": {
+				"from": 23320,
+				"to": 23320
+			},
+			"text": ""
+		},
+		{
+			"timestamps": {
+				"from": "00:00:23,320",
+				"to": "00:00:24,040"
+			},
+			"offsets": {
+				"from": 23320,
+				"to": 24040
+			},
+			"text": " this"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:24,040",
+				"to": "00:00:25,160"
+			},
+			"offsets": {
+				"from": 24040,
+				"to": 25160
+			},
+			"text": " officer"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:25,160",
+				"to": "00:00:25,540"
+			},
+			"offsets": {
+				"from": 25160,
+				"to": 25540
+			},
+			"text": " to"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:25,540",
+				"to": "00:00:25,810"
+			},
+			"offsets": {
+				"from": 25540,
+				"to": 25810
+			},
+			"text": " be"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:25,810",
+				"to": "00:00:26,310"
+			},
+			"offsets": {
+				"from": 25810,
+				"to": 26310
+			},
+			"text": " our"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:26,310",
+				"to": "00:00:27,310"
+			},
+			"offsets": {
+				"from": 26310,
+				"to": 27310
+			},
+			"text": " 15"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:27,310",
+				"to": "00:00:27,810"
+			},
+			"offsets": {
+				"from": 27310,
+				"to": 27810
+			},
+			"text": " 6"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:27,810",
+				"to": "00:00:29,010"
+			},
+			"offsets": {
+				"from": 27810,
+				"to": 29010
+			},
+			"text": " officer"
+		}
+	]
+}

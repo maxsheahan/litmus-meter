@@ -1,0 +1,388 @@
+{
+ "template": "template-meter66.html",
+ "speaker": "Patrick Frank",
+ "occasion": "Senate Armed Services Committee \u00b7 Dec. 10, 2026",
+ "voice": {
+  "file": "clip.mp4",
+  "video": "clip.mp4",
+  "start": 0.56,
+  "end": 28.6,
+  "fade_out": 0.04,
+  "cut_note": "clip2.mp4 = clip.mp4 seconds 33.0-62.0 (clip2 time 0 = clip 33.0 = hearing 5564.0); footage in clip2 0.56, out clip2 28.60. In clip.mp4 times: clip.mp4 = the Senate's own archive video of the Senate Armed Services Committee hearing of Dec. 10, 2026 (senate.gov ISVP, comm=armed, filename armedA121026, format 712, 1280x720, 30 fps) hearing seconds 5531.0-5593.0 (yt-dlp section pull *5445-5610 saved as src.mp4, then ffmpeg -ss 86.0 -to 148.0; clip time 0 = hearing 5531.0). Footage in clip 33.56, inside the silence 33.41-33.72 (5 ms RMS under -38 dB) in the chairman's third ask, after his broken-off 'How typical is it for it to be someone of...' and before 'I just, I think you should answer the question'; the chairman is on camera from clip 31.2. Footage out clip 61.60: Frank's 'officer.' ends 59.32, silence 59.32-62.0 (he stays on camera; the 2.3 s lets the last call stand before the card, check item 33), the chairman's 'Senator Moody.' starts about clip 64.6, outside the clip; audio fade-out 0.04 s. No internal cut. Dropped before the in point: Sen. Kaine's question, the chairman's first two asks and Frank's replies to them (hearing 5458-5564.5), all described in the scoring brief; rebuild 1 after audit v1 (call chips sat under the chairman's follow-ups, and a close-up of Sen. Kaine sat under other speakers' labels). Dropped after the out point: the next senator's questions."
+ },
+ "source_line": "Video and audio: U.S. Senate Committee on Armed Services, December 10, 2026. Scored by the LITMUS meter on December 11.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "Roger Wicker",
+   "text": "I just, I think you should answer the question because you've dodged it now three times.",
+   "at": 0.72,
+   "until": 5.6,
+   "who": "<b>Roger Wicker</b> R-Miss., chairman"
+  },
+  {
+   "speaker": "Roger Wicker",
+   "text": "It's unusual.",
+   "at": 5.64,
+   "until": 6.4,
+   "who": "<b>Roger Wicker</b> R-Miss., chairman"
+  },
+  {
+   "speaker": "Patrick Frank",
+   "text": "Chairman, the general officers were engaged in combat operations at the time.",
+   "at": 6.99,
+   "until": 12.76,
+   "who": "<b>Patrick Frank</b> Army lieutenant general",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "Generals were in combat operations",
+   "id": "wicker-c1",
+   "claim": true,
+   "heat": 1.4,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "the charge that appointing a colonel to investigate was unusual",
+   "grew": null,
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "general officers were engaged in combat operations"
+   },
+   "appeal": "logos",
+   "use": "narrower",
+   "marks": [
+    {
+     "words": "engaged in combat operations",
+     "at0": 10.71,
+     "at1": 12.4
+    }
+   ]
+  },
+  {
+   "speaker": "Patrick Frank",
+   "text": "The colonel, also a very seasoned operational officer, was prepared to conduct the investigation",
+   "at": 13.2,
+   "until": 22.16,
+   "who": "<b>Patrick Frank</b> Army lieutenant general",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "A very seasoned operational officer",
+   "id": "wicker-c2",
+   "claim": true,
+   "heat": 1.7,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "the charge that appointing a colonel investigator was unusual",
+   "grew": null,
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "also a very seasoned operational officer"
+   },
+   "appeal": "ethos",
+   "use": "narrower",
+   "marks": [
+    {
+     "words": "very seasoned",
+     "at0": 15.89,
+     "at1": 16.54
+    }
+   ]
+  },
+  {
+   "speaker": "Patrick Frank",
+   "text": "and I directed this officer to be our 15-6 officer.",
+   "at": 22.2,
+   "until": 26.32,
+   "who": "<b>Patrick Frank</b> Army lieutenant general",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "I directed this officer",
+   "id": "wicker-c3",
+   "claim": true,
+   "heat": 1.6,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "ethos",
+   "use": "plain"
+  }
+ ],
+ "card": {
+  "pages": [
+   {
+    "id": "lines",
+    "title": "Line by line",
+    "at": 0
+   },
+   {
+    "id": "used",
+    "title": "What he used",
+    "at": 8.88
+   },
+   {
+    "id": "how",
+    "title": "How he spoke",
+    "at": 18.25
+   }
+  ],
+  "columns": [
+   {
+    "speaker": "Patrick Frank",
+    "name": "Patrick Frank",
+    "role": "Army lieutenant general",
+    "answers": {
+     "ducked": 3,
+     "asked": 3
+    }
+   }
+  ],
+  "verdict": {
+   "Patrick Frank": {
+    "c": "d",
+    "stamp": "Played it down",
+    "line": "2 of 3 played it down."
+   }
+  },
+  "receipts": {
+   "Patrick Frank": []
+  },
+  "header": {
+   "label": "Roger Wicker",
+   "text": "\u201cYou've dodged it now three times. It's unusual.\u201d"
+  },
+  "answers_page": "how",
+  "parts": false,
+  "moves": true,
+  "lean": true,
+  "noUse": true,
+  "gap": 28
+ },
+ "target": {
+  "smaller": "the charge that appointing a colonel to investigate was unusual",
+  "source": "calls-3run.json shrinks_what for wicker-1, word for word (readings-1..3.json); wicker-2 reads 'the charge that appointing a colonel investigator was unusual'. The charge is the chairman's, stated in the clip ('It's unusual.').",
+  "scope": "line",
+  "from_at": 6.99
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmustimes.com",
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered",
+  "secs": 4.48
+ },
+ "hold": {
+  "secs": 25.77
+ },
+ "reference_note": "Built from pipeline/reference/spec-reference-v1.json (Producer run frank-colonel-20261211, rebuild 1).",
+ "clips": [
+  {
+   "speaker": "Roger Wicker",
+   "at": 0.56,
+   "question": true,
+   "label": "Roger Wicker",
+   "who": "<b>Roger Wicker</b> R-Miss., chairman",
+   "answerer": "Patrick Frank",
+   "asked": "\u201cYou've dodged it now three times. It's unusual.\u201d"
+  },
+  {
+   "speaker": "Patrick Frank",
+   "at": 6.99,
+   "label": "Roger Wicker",
+   "who": "<b>Patrick Frank</b> Army lieutenant general",
+   "asked": "\u201cYou've dodged it now three times. It's unusual.\u201d"
+  }
+ ],
+ "answer_row": {
+  "ducked": 3,
+  "answered": []
+ },
+ "deviations": {
+  "card.answers_page": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.columns": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.header": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.parts": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.receipts": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.verdict": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].short": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].who": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].id": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "report.speakers": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.pages": "v63+ card pages; at = seconds after close, paced to the narration (style+count / made smaller+move / heat)",
+  "clips": "v63 clips array: one question clip (the chairman's third ask) and one answer clip; no cut",
+  "answer_row": "D1 duck reading (duck-read.mjs, line ids added): 3 of 3 claims Ducked (wicker-1 direct; -2 and -3 carried from -1; none voided)",
+  "lines[].chips": "every line the duck reading marks Ducked carries its duck chip (producer.md step 5); the template draws a repeated label once",
+  "template": "template-meter66.html, the template producer.md names (2026-12-10); the reference file still says 65",
+  "hold.secs": "24 -> 25.77: the six narration lines with each card page held about 1 s after its line; producer.md: hold the card longer rather than cut",
+  "endcard.secs": "3.2 -> 4.48: end-card music tail (Max 2026-12-08)",
+  "narration": "narration takes and their starts, for check_short items 13/14",
+  "lines[].marks": "the underlines, written by add_marks.py from picks.json (producer.md step 5a; Max 2026-12-10); the reference predates the step; at0 of the two marks moved +0.64 / +0.55 s: the template shows an underline 0.54 s before at0 and the stills check measured them that far ahead of their words"
+ },
+ "asked": "I just, I think you should answer the question because you've dodged it now three times. It's unusual.",
+ "report": {
+  "style": "Gives a reason, not the answer",
+  "heat": 1.3,
+  "band": "Proportionate",
+  "dims": [
+   [
+    "framing",
+    "How he framed it",
+    1.4,
+    false
+   ],
+   [
+    "language",
+    "Loaded words",
+    1.2,
+    false
+   ],
+   [
+    "sourcing",
+    "One-sided",
+    1.2,
+    false
+   ],
+   [
+    "fallacies",
+    "Faulty reasoning",
+    1.2,
+    false
+   ],
+   [
+    "structure",
+    "Built for effect",
+    1.2,
+    false
+   ]
+  ],
+  "fallacies": [],
+  "moves": [
+   {
+    "label": "Selective answer",
+    "n": 2,
+    "def": "Answers a narrower question."
+   }
+  ],
+  "appeals": {
+   "facts": 1,
+   "trust": 2,
+   "emotion": 0
+  },
+  "hottest": {
+   "score": 1.7,
+   "text": "The colonel, also a very seasoned operational officer, was prepared to conduct the investigation",
+   "short": "The colonel, also a very seasoned operational\u2026"
+  },
+  "use": {
+   "numbers": 1,
+   "narrower": 2,
+   "credit": 0,
+   "bigger": 0,
+   "plain": 1
+  },
+  "run": {
+   "dial": "video-dial.json",
+   "readings": "video-readings.json",
+   "verdict": "verdict.json"
+  },
+  "speakers": {
+   "Patrick Frank": {
+    "style": "Gives a reason, not the answer",
+    "heat": 1.3,
+    "band": "Proportionate",
+    "dims": [
+     [
+      "framing",
+      "How he framed it",
+      1.4,
+      false
+     ],
+     [
+      "language",
+      "Loaded words",
+      1.2,
+      false
+     ],
+     [
+      "sourcing",
+      "One-sided",
+      1.2,
+      false
+     ],
+     [
+      "fallacies",
+      "Faulty reasoning",
+      1.2,
+      false
+     ],
+     [
+      "structure",
+      "Built for effect",
+      1.2,
+      false
+     ]
+    ],
+    "fallacies": [],
+    "moves": [
+     {
+      "label": "Selective answer",
+      "n": 2,
+      "def": "Answers a narrower question."
+     }
+    ],
+    "appeals": {
+     "facts": 1,
+     "trust": 2,
+     "emotion": 0
+    },
+    "hottest": {
+     "score": 1.7,
+     "text": "The colonel, also a very seasoned operational officer, was prepared to conduct the investigation",
+     "short": "The colonel, also a very seasoned operational\u2026"
+    },
+    "use": {
+     "numbers": 1,
+     "narrower": 2,
+     "credit": 0,
+     "bigger": 0,
+     "plain": 1
+    }
+   }
+  }
+ },
+ "narration": {
+  "files": [
+   "vo-v2/01.wav",
+   "vo-v2/02.wav",
+   "vo-v2/03.wav",
+   "vo-v2/04.wav",
+   "vo-v2/05.wav",
+   "vo-v2/06.wav"
+  ],
+  "starts_after_close": [
+   0.4,
+   3.76,
+   9.18,
+   14.63,
+   18.55,
+   25.87
+  ],
+  "note": "vo-v2 takes; starts measured from the close"
+ }
+}

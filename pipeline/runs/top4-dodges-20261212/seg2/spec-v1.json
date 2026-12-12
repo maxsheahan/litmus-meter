@@ -1,0 +1,364 @@
+{
+ "template": "template-meter66.html",
+ "speaker": "Marco Rubio",
+ "occasion": "State Department news conference \u00b7 Dec. 9, 2026",
+ "voice": {
+  "file": "clip.mp4",
+  "video": "clip.mp4",
+  "start": 0.83,
+  "end": 30.55,
+  "fade_out": 0.04,
+  "cut_note": "clip.mp4 = NBC News, Meet the Press NOW, Dec. 9, 2026 (nbcnews.com/meet-the-press/video/...-274980933903, NBC's own player, 1920x1080, 29.97 fps re-timed to 30 with ffmpeg framerate) clip seconds 45.0-76.0 (yt-dlp section pull *10-110 saved as src.mp4, then ffmpeg -ss 35.0 -to 66.0; clip time 0 = NBC clip 45.0). Footage in clip 0.83: NBC's own edit sits just before it (a dip to white, clip 0.47-0.80, where NBC joined Rubio's earlier statement to this exchange), so the in point is the first clean frame after it and inside the silence 0.785-0.880 before Mitchell's first word at 0.90 (5 ms RMS on clip.wav). Footage out clip 30.55 (Rubio's 'them.' ends 30.12; digital silence 30.120-30.995; the anchor resumes about 31.1), audio fade-out 0.04 s. No internal cut by LITMUS; NBC chose where its excerpt of the news conference starts and stops. Dropped before the in point: the statement of Rubio's that NBC aired before its edit ('So I am 100 percent confident ... I'm very confident about that.'); it is not shown and may not be adjacent in the news conference. Dropped after the out point: the anchor's next question to Mitchell."
+ },
+ "source_line": "Video and audio: NBC News, Meet the Press NOW, December 9, 2026. Scored by the LITMUS meter on December 10.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "Andrea Mitchell",
+   "text": "It's been judged a failure by the CIA director,",
+   "at": 0.9,
+   "until": 5.6,
+   "who": "<b>Andrea Mitchell</b> NBC News"
+  },
+  {
+   "speaker": "Andrea Mitchell",
+   "text": "and there's a failure. The failure is that China has those chips.",
+   "at": 5.84,
+   "until": 9.16,
+   "who": "<b>Andrea Mitchell</b> NBC News"
+  },
+  {
+   "speaker": "Andrea Mitchell",
+   "text": "We now know China has those chips.",
+   "at": 9.4,
+   "until": 10.72,
+   "who": "<b>Andrea Mitchell</b> NBC News"
+  },
+  {
+   "speaker": "Marco Rubio",
+   "text": "Well, let me just back up and say that, again, the issue of protecting access to things that are important to America is an ongoing challenge.",
+   "at": 10.78,
+   "until": 18.0,
+   "who": "<b>Marco Rubio</b> Secretary of State",
+   "chips": [],
+   "short": "Protecting access is an ongoing challenge",
+   "id": "mitchell-c1",
+   "claim": true,
+   "heat": 1.7,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "the failure that China obtained the chips",
+   "grew": null,
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "is an ongoing challenge"
+   },
+   "appeal": "logos",
+   "use": "narrower"
+  },
+  {
+   "speaker": "Marco Rubio",
+   "text": "Because just as we work hard to block things from getting there, there are companies and individuals around the world that work hard to evade it.",
+   "at": 18.42,
+   "until": 24.26,
+   "who": "<b>Marco Rubio</b> Secretary of State",
+   "chips": [],
+   "short": "Companies and individuals work hard to evade it",
+   "id": "mitchell-c2",
+   "badge": false,
+   "claim": true,
+   "heat": 1.8,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "the failure of chips reaching China",
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "narrower"
+  },
+  {
+   "speaker": "Marco Rubio",
+   "text": "And so it's a constant challenge, not just to have the right rules, but to stay on top of them and enforce them.",
+   "at": 24.8,
+   "until": 30.12,
+   "who": "<b>Marco Rubio</b> Secretary of State",
+   "chips": [],
+   "short": "A constant challenge to enforce the rules",
+   "id": "mitchell-c3",
+   "badge": false,
+   "claim": true,
+   "heat": 1.6,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "the failure of chips reaching China",
+   "grew": null,
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "it's a constant challenge"
+   },
+   "appeal": "logos",
+   "use": "narrower"
+  }
+ ],
+ "card": {
+  "pages": [
+   {
+    "id": "lines",
+    "title": "Line by line",
+    "at": 0.0
+   },
+   {
+    "id": "used",
+    "title": "What he used",
+    "at": 9.6
+   },
+   {
+    "id": "how",
+    "title": "How he spoke",
+    "at": 18.5
+   }
+  ],
+  "columns": [
+   {
+    "speaker": "Marco Rubio",
+    "name": "Marco Rubio",
+    "role": "Secretary of State",
+    "answers": {
+     "ducked": 0,
+     "asked": 0
+    }
+   }
+  ],
+  "verdict": {
+   "Marco Rubio": {
+    "c": "d",
+    "stamp": "Played it down",
+    "line": "3 of 3 played it down."
+   }
+  },
+  "receipts": {
+   "Marco Rubio": []
+  },
+  "header": {
+   "label": "Andrea Mitchell",
+   "text": "\u201cThe failure is that China has those chips.\u201d"
+  },
+  "answers_page": "none",
+  "parts": false,
+  "moves": true,
+  "lean": true,
+  "noUse": true,
+  "gap": 28
+ },
+ "target": {
+  "smaller": "the charge that China having the chips is a failure",
+  "source": "calls-3run.json shrinks_what for mitchell-1 to mitchell-3 (readings-1..3.json): 'the failure that China obtained the chips', 'the failure of chips reaching China'. Wording by the Producer as the asker's charge, not as fact (Mitchell: 'It's been judged a failure by the CIA director ... The failure is that China has those chips').",
+  "scope": "line",
+  "from_at": 10.78
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmustimes.com",
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered",
+  "secs": 4.53
+ },
+ "hold": {
+  "secs": 27.0
+ },
+ "reference_note": "Built from pipeline/reference/spec-reference-v1.json (Producer run rubio-chips-20261210).",
+ "clips": [
+  {
+   "speaker": "Andrea Mitchell",
+   "at": 0.83,
+   "question": true,
+   "label": "Andrea Mitchell",
+   "who": "<b>Andrea Mitchell</b> NBC News",
+   "answerer": "Marco Rubio",
+   "asked": "\u201cThe failure is that China has those chips.\u201d"
+  },
+  {
+   "speaker": "Marco Rubio",
+   "at": 10.76,
+   "label": "Andrea Mitchell",
+   "who": "<b>Marco Rubio</b> Secretary of State",
+   "asked": "\u201cThe failure is that China has those chips.\u201d"
+  }
+ ],
+ "answer_row": {
+  "ducked": 0,
+  "answered": []
+ },
+ "deviations": {
+  "card.answers_page": "'none': the duck reading is 'not asked' on every line (3 of 3 runs), so the card draws no Ducked row; a 'Ducked: 0 of 0' row would say nothing",
+  "card.columns": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.header": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.pages": "v63/v64 card pages; at = seconds after close, ordered and paced to the narration (style+count / made smaller+move / heat)",
+  "card.parts": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.receipts": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.verdict": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].chips": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].short": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].who": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "report.speakers": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "clips": "v63 clips array: one question clip (the reporter) and one answer clip",
+  "lines[].id": "template-meter63/64 structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "answer_row": "D1 duck reading (duck-read.mjs, line ids added), three runs: every line read 'not asked' (Mitchell made a statement, not a question), so 0 Ducked and no duck chip",
+  "lines[].badge": "one call pair for the single answer clip: v64/v65 hold every claim's chips through a clip and the 828 px row holds about one pair; the first claim shows its call, the rest keep their calls in the graph, count and card (no duck chip: not asked)",
+  "endcard.secs": "3.2 -> 4.5: end-card music tail (Max 2026-12-08)",
+  "hold.secs": "24 -> 27.0: the six narration lines with each card page held after its line; producer.md: hold the card longer rather than cut",
+  "narration": "narration takes and their starts, for check_short items 13/14"
+ },
+ "asked": "It's been judged a failure by the CIA director, and there's a failure. The failure is that China has those chips. We now know China has those chips.",
+ "report": {
+  "style": "Reframes failure as ongoing challenge",
+  "heat": 1.4,
+  "band": "Proportionate",
+  "dims": [
+   [
+    "framing",
+    "How he framed it",
+    1.8,
+    false
+   ],
+   [
+    "language",
+    "Loaded words",
+    1.2,
+    false
+   ],
+   [
+    "sourcing",
+    "One-sided",
+    1.2,
+    false
+   ],
+   [
+    "fallacies",
+    "Faulty reasoning",
+    1.3,
+    false
+   ],
+   [
+    "structure",
+    "Built for effect",
+    1.3,
+    false
+   ]
+  ],
+  "fallacies": [],
+  "moves": [
+   {
+    "label": "Selective answer",
+    "n": 2,
+    "def": "Answers a narrower question."
+   }
+  ],
+  "appeals": {
+   "facts": 3,
+   "trust": 0,
+   "emotion": 0
+  },
+  "hottest": {
+   "score": 1.8,
+   "text": "Because just as we work hard to block things from getting there, there are companies and individuals around the world that work hard to evade it.",
+   "short": "Because just as we work hard to block things\u2026"
+  },
+  "use": {
+   "numbers": 3,
+   "narrower": 3,
+   "credit": 0,
+   "bigger": 0,
+   "plain": 0
+  },
+  "run": {
+   "dial": "video-dial.json",
+   "readings": "video-readings.json",
+   "verdict": "verdict.json"
+  },
+  "speakers": {
+   "Marco Rubio": {
+    "style": "Reframes failure as ongoing challenge",
+    "heat": 1.4,
+    "band": "Proportionate",
+    "dims": [
+     [
+      "framing",
+      "How he framed it",
+      1.8,
+      false
+     ],
+     [
+      "language",
+      "Loaded words",
+      1.2,
+      false
+     ],
+     [
+      "sourcing",
+      "One-sided",
+      1.2,
+      false
+     ],
+     [
+      "fallacies",
+      "Faulty reasoning",
+      1.3,
+      false
+     ],
+     [
+      "structure",
+      "Built for effect",
+      1.3,
+      false
+     ]
+    ],
+    "fallacies": [],
+    "moves": [
+     {
+      "label": "Selective answer",
+      "n": 2,
+      "def": "Answers a narrower question."
+     }
+    ],
+    "appeals": {
+     "facts": 3,
+     "trust": 0,
+     "emotion": 0
+    },
+    "hottest": {
+     "score": 1.8,
+     "text": "Because just as we work hard to block things from getting there, there are companies and individuals around the world that work hard to evade it.",
+     "short": "Because just as we work hard to block things\u2026"
+    },
+    "use": {
+     "numbers": 3,
+     "narrower": 3,
+     "credit": 0,
+     "bigger": 0,
+     "plain": 0
+    }
+   }
+  }
+ },
+ "narration": {
+  "files": [
+   "vo-v1/01.wav",
+   "vo-v1/02.wav",
+   "vo-v1/03.wav",
+   "vo-v1/04.wav",
+   "vo-v1/05.wav",
+   "vo-v1/06.wav"
+  ],
+  "starts_after_close": [
+   0.4,
+   5.5,
+   10.0,
+   14.9,
+   18.9,
+   27.1
+  ],
+  "note": "vo-v1 takes; starts measured from the close"
+ }
+}

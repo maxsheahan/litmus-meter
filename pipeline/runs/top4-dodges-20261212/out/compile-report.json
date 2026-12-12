@@ -1,0 +1,111 @@
+{
+ "format": "countdown",
+ "segments": [
+  {
+   "seg": 1,
+   "num": "4",
+   "speaker": "Donald Trump",
+   "call": "ducked",
+   "claims": 6,
+   "down": 3,
+   "up": 0,
+   "ducked": 4,
+   "key_line": "They have two new chips that are superior to Blackwell coming out, and I'd like to see that happen.",
+   "chips_not_shown": 3,
+   "credit": "NBC News, Meet the Press NOW",
+   "window": [
+    0.5,
+    23.86
+   ],
+   "offset": 0.0
+  },
+  {
+   "seg": 2,
+   "num": "3",
+   "speaker": "Marco Rubio",
+   "call": "played down",
+   "claims": 3,
+   "down": 3,
+   "up": 0,
+   "ducked": 0,
+   "key_line": "Well, let me just back up and say that, again, the issue of protecting access to things that are important to America is an ongoing challenge.",
+   "chips_not_shown": 0,
+   "credit": "NBC News, Meet the Press NOW",
+   "window": [
+    0.83,
+    30.55
+   ],
+   "offset": 26.3667
+  },
+  {
+   "seg": 3,
+   "num": "2",
+   "speaker": "Kevin Warsh",
+   "call": "ducked",
+   "claims": 4,
+   "down": 4,
+   "up": 0,
+   "ducked": 4,
+   "key_line": "I have a good relationship with the president, very good one.",
+   "chips_not_shown": 3,
+   "credit": "Federal Reserve",
+   "window": [
+    41.8,
+    54.9
+   ],
+   "offset": 59.1
+  },
+  {
+   "seg": 4,
+   "num": "1",
+   "speaker": "Patrick Frank",
+   "call": "ducked",
+   "claims": 3,
+   "down": 2,
+   "up": 0,
+   "ducked": 3,
+   "key_line": "Chairman, the general officers were engaged in combat operations at the time.",
+   "chips_not_shown": 2,
+   "credit": "U.S. Senate Committee on Armed Services",
+   "window": [
+    0.56,
+    28.6
+   ],
+   "offset": 75.2
+  }
+ ],
+ "tape_seconds": 106.233,
+ "total_seconds": 111.93,
+ "numbering": "down",
+ "plan": [
+  {
+   "seg": 1,
+   "a": 0.5,
+   "dur": 23.3667,
+   "offset": 0.0,
+   "gap": 3.0
+  },
+  {
+   "seg": 2,
+   "a": 0.83,
+   "dur": 29.7333,
+   "offset": 26.3667,
+   "gap": 3.0
+  },
+  {
+   "seg": 3,
+   "a": 41.8,
+   "dur": 13.1,
+   "offset": 59.1,
+   "gap": 3.0
+  },
+  {
+   "seg": 4,
+   "a": 0.56,
+   "dur": 28.0333,
+   "offset": 75.2,
+   "gap": 3.0
+  }
+ ],
+ "note": "calls, counts and words come from each segment's own spec; nothing was scored here"
+}

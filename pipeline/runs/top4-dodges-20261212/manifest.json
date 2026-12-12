@@ -1,0 +1,15 @@
+{
+ "format": "countdown",
+ "scored_on": "December 9 to 11",
+ "slate_secs": 3.0,
+ "segments": [
+  {"spec": "seg1/spec-v1.json", "credit": "NBC News, Meet the Press NOW", "window": [0.5, 23.86], "call": "ducked",
+   "why": "Asked about limits. Answers about chips."},
+  {"spec": "seg2/spec-v1.json", "credit": "NBC News, Meet the Press NOW", "call": "played down",
+   "why": "China has the chips. He calls it a constant challenge."},
+  {"spec": "seg3/spec-v1.json", "credit": "Federal Reserve", "window": [41.8, 54.9], "call": "ducked",
+   "why": "Asked about his authority. Talks about his good relationship."},
+  {"spec": "seg4/spec-v1.json", "credit": "U.S. Senate Committee on Armed Services", "call": "ducked",
+   "why": "Asked a fourth time. Gives a reason, not the answer."}
+ ]
+}
