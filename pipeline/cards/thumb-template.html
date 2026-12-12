@@ -1,0 +1,111 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- LITMUS Shorts thumbnail, faces and names first (Max 2026-12-11: the opening-card thumbnails "look just like the
+     dashboard"; approved design from thread "Design better Shorts thumbnails"). Filled by pipeline/tools/thumb_card.mjs:
+     it calls draw(data) and screenshots 1080x1920. Layouts: solo (one face), stack (two panels, then/now or asker/answerer),
+     lineup (2 to 6 faces; first panel may be the lead). -->
+<style>
+@font-face{font-family:A;src:url({{FONTS}}/archivo/files/archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:N;font-style:italic;font-weight:600;src:url({{FONTS}}/newsreader/files/newsreader-latin-600-italic.woff2)}
+:root{--down2:#3FA7AF;--ink:#141518;--up:#C05A16;--up2:#F07A28}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1920px;overflow:hidden;background:var(--ink);font-family:A;color:#fff}
+.t{position:absolute;inset:0;overflow:hidden}
+.ph{position:absolute;background-repeat:no-repeat;filter:contrast(1.12) saturate(1.1)}
+.hl{position:absolute;font-weight:900;font-stretch:68%;text-transform:uppercase;line-height:.86;letter-spacing:-.01em;white-space:nowrap}
+.q{position:absolute;font-family:N;font-style:italic;font-weight:600;background:#fff;color:var(--ink);line-height:1.08}
+.brand{position:absolute;left:60px;top:60px;display:flex;align-items:center;gap:14px;font-weight:800;font-stretch:100%;letter-spacing:.22em;font-size:34px}
+.bars{display:flex;gap:5px;align-items:flex-end}.bars i{display:block;width:9px}
+.stamp{position:absolute;font-weight:900;font-stretch:75%;text-transform:uppercase;border:7px solid currentColor;padding:4px 14px 0;line-height:1;background:rgba(20,21,24,.82);white-space:nowrap}
+.up{color:var(--up2)}.down{color:var(--down2)}
+.name{position:absolute;font-weight:900;font-stretch:72%;text-transform:uppercase;background:#fff;color:var(--ink);padding:6px 14px 2px;line-height:1;white-space:nowrap;overflow:hidden}
+.fade{position:absolute;left:0;right:0}
+.band{position:absolute;left:0;right:0;top:922px;height:72px;background:var(--ink);text-align:center;font-weight:900;font-stretch:85%;letter-spacing:.05em;text-transform:uppercase;font-size:62px;line-height:76px;white-space:nowrap}
+em{font-style:normal;color:var(--up2)} em.d{color:var(--down2)}
+</style></head><body><div id="root"></div>
+<script>
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+// *word* -> orange, _word_ -> teal (accent words in headlines); everything else is escaped
+const acc = (s) => esc(s).replace(/\*([^*]+)\*/g, "<em>$1</em>").replace(/_([^_]+)_/g, '<em class="d">$1</em>');
+const BRAND = `<div class="brand"><div class="bars"><i style="background:#9aa;height:22px"></i><i style="background:#d7a27a;height:28px"></i><i style="background:#E08B4A;height:34px"></i><i style="background:var(--up);height:34px"></i></div>LITMUS</div>`;
+const TOPFADE = `<div class="fade" style="top:0;height:220px;background:linear-gradient(rgba(20,21,24,.85),transparent)"></div>`;
+const photo = (p, x, y, w, h, extra = "") =>
+  `<div class="ph" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background-image:url('${p.photo}');background-size:auto ${Math.round((p.zoom || 1.15) * 100)}%;background-position:${p.focus || "50% 0%"};${extra}"></div>`;
+const stamp = (s, css, follow) => s ? `<div class="stamp ${s.tone === "down" ? "down" : "up"}${follow ? " follow" : ""}" data-text style="${css}">${esc(s.text)}</div>` : "";
+const fit = (len, big, min, per) => Math.max(min, Math.min(big, Math.round(per / Math.max(len, 1))));
+
+const L = {
+  solo(d) {
+    const p = d.panels[0];
+    let h = photo(p, 0, 0, 1080, 1240) + `<div class="fade" style="top:800px;height:440px;background:linear-gradient(transparent,var(--ink))"></div>` + TOPFADE + BRAND;
+    h += stamp(p.stamp, `left:50px;top:820px;font-size:130px;transform:rotate(-6deg)`);
+    h += `<div class="hl" data-text style="left:50px;top:1010px;font-size:${fit(p.name.length, 270, 150, 1650)}px">${esc(p.name)}</div>`;
+    if (d.kicker) h += `<div class="hl" data-text style="left:56px;top:1245px;font-size:96px;font-stretch:80%;white-space:normal;width:970px">${acc(d.kicker)}</div>`;
+    if (p.quote) h += `<div class="q" data-text style="left:56px;top:${d.kicker && d.kicker.length > 22 ? 1490 : 1400}px;width:960px;font-size:${p.quote.length > 60 ? 60 : 70}px;padding:14px 26px">“${esc(p.quote)}”</div>`;
+    if (d.tally) h += `<div class="hl" data-text style="left:56px;top:1745px;font-size:76px;font-stretch:80%;color:#ddd">${acc(d.tally)}</div>`;
+    return h;
+  },
+  stack(d) {
+    let h = "";
+    d.panels.forEach((p, i) => {
+      const y = i * 960;
+      h += photo(p, 0, y, 1080, 960);
+      h += `<div class="fade" style="top:${y + (i ? 520 : 560)}px;height:${i ? 440 : 400}px;background:linear-gradient(transparent,rgba(20,21,24,.96))"></div>`;
+    });
+    h += TOPFADE + BRAND;
+    d.panels.forEach((p, i) => {
+      const y = i * 960, big = p.big || p.name;
+      h += `<div class="hl ${p.big && /^\d+$/.test(p.big) ? (i ? "up" : "down") : ""}" data-text style="left:50px;top:${y + 600}px;font-size:${fit(big.length, 240, 120, 1350)}px">${esc(big)}</div>`;
+      if (p.big && p.big !== p.name) h += `<div class="name" data-text style="left:60px;top:${y + 470}px;font-size:48px">${esc(p.name)}</div>`;
+      if (p.quote) h += `<div class="q" data-text style="left:56px;top:${y + 820}px;font-size:${p.quote.length > 34 ? 54 : 64}px;padding:4px 18px;white-space:nowrap">“${esc(p.quote)}”</div>`;
+      h += stamp(p.stamp, `left:600px;top:${y + 610}px;font-size:110px;transform:rotate(${i ? 4 : -5}deg)`, true);
+    });
+    if (d.band) h += `<div class="band" data-text>${acc(d.band)}</div>`;
+    return h;
+  },
+  lineup(d) {
+    const P = d.panels; let h = "";
+    const lead = P[0].lead ? P[0] : null, rest = lead ? P.slice(1) : P;
+    let y0;
+    if (lead) {
+      h += photo(lead, 0, 0, 1080, 860) + `<div class="fade" style="top:560px;height:320px;background:linear-gradient(transparent,var(--ink))"></div>` + TOPFADE + BRAND;
+      h += `<div class="name" data-text style="left:60px;top:640px;font-size:70px">${esc(lead.name)}</div>`;
+      h += stamp(lead.stamp, `left:400px;top:620px;font-size:96px;transform:rotate(-5deg)`, true);
+      h += `<div class="hl" data-text style="left:56px;top:815px;font-size:126px;font-stretch:62%;white-space:normal;width:980px">${acc(d.headline)}</div>`;
+      y0 = 1130;
+      const n = rest.length, W = Math.floor((1040 - (n - 1) * 12) / n);
+      rest.forEach((p, i) => {
+        const x = 20 + i * (W + 12);
+        h += photo(p, x, y0, W, 420);
+        h += `<div class="name" data-text style="left:${x}px;top:${y0 + 420}px;width:${W}px;font-size:44px;text-align:center">${esc(p.name)}</div>`;
+        h += stamp(p.stamp, `left:${x + 10}px;top:${y0 + 300}px;font-size:${p.stamp && p.stamp.text.length > 4 ? 46 : 64}px;transform:rotate(-4deg)`);
+      });
+      if (d.tally) h += `<div class="hl" data-text style="left:56px;top:1660px;font-size:84px;font-stretch:80%;line-height:.95">${acc(d.tally).replace(/\n/g, "<br>")}</div>`;
+      return h;
+    }
+    h += BRAND + `<div class="hl" data-text style="left:56px;top:150px;font-size:190px;white-space:normal;width:980px">${acc(d.headline).replace(/\n/g, "<br>")}</div>`;
+    if (d.kicker) h += `<div class="q" data-text style="left:545px;top:330px;width:500px;font-size:48px;background:none;color:#ddd">${esc(d.kicker)}</div>`;
+    const W = 520, H = 430, cols = 2;
+    rest.forEach((p, i) => {
+      const r = Math.floor(i / cols), c = i % cols, lastOdd = i === rest.length - 1 && rest.length % 2;
+      const x = lastOdd ? 280 : 10 + c * 540, y = 560 + r * 440;
+      h += photo(p, x, y, W, H, p.stamp && p.stamp.tone !== "down" ? "filter:grayscale(.55) contrast(1.15)" : "");
+      h += `<div class="name" data-text style="left:${x}px;top:${y + H - 62}px;font-size:52px">${esc(p.name)}</div>`;
+      h += stamp(p.stamp, `right:${1080 - x - W + 14}px;top:${y + H - 180}px;font-size:${p.stamp && p.stamp.text.length > 7 ? 56 : 70}px;transform:rotate(${p.stamp && p.stamp.tone === "down" ? 5 : -6}deg)`);
+    });
+    if (d.tally) h += `<div class="hl" data-text style="left:56px;top:${560 + Math.ceil(rest.length / 2) * 440 + 20}px;font-size:76px;font-stretch:80%">${acc(d.tally)}</div>`;
+    return h;
+  },
+};
+// a .follow stamp sits just right of the text drawn before it; with no room there it goes above that text, right-aligned
+window.draw = (d) => {
+  document.getElementById("root").innerHTML = `<div class="t">${L[d.layout](d)}</div>`;
+  for (const st of document.querySelectorAll(".stamp.follow")) {
+    let prev = st.previousElementSibling; while (prev && !prev.hasAttribute("data-text")) prev = prev.previousElementSibling;
+    if (!prev) continue;
+    const a = prev.getBoundingClientRect(), r = document.createRange(); r.selectNodeContents(prev); const t = r.getBoundingClientRect();
+    const w = st.offsetWidth, hgt = st.offsetHeight, right = Math.max(a.right, t.right);
+    if (right + 28 + w <= 1050) { st.style.left = right + 28 + "px"; st.style.top = (a.top + (a.height - hgt) / 2) + "px"; }
+    else { st.style.left = (1050 - w) + "px"; st.style.top = (a.top - hgt - 24) + "px"; }
+  }
+};
+</script></body></html>

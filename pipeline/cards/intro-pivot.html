@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!-- intro-pivot (Max 2026-12-10, take B): the animated intro, from /mnt/project-files/shorts-intro/intro-pivot-v3-onbeat.html. Every hit is snapped to the
+     Straight bed's beat grid (91 BPM: beats at 0.465 + k*0.661 s from the bed's first sample, hits 0.03 s early); the music is
+     never edited ("I really like our theme"). The bed starts at file 0 (mix-throughout.sh), so this card must open the Short.
+     No sound effects (Max: nothing competing with the theme). Driven by intro_render.mjs: setData(d) -> seconds, frame(t). -->
+<html><head><meta charset=utf-8>
+<style>
+@font-face{font-family:A;src:url(FONTS/archivo/files/archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:N;font-weight:500;src:url(FONTS/newsreader/files/newsreader-latin-500-normal.woff2)}
+@font-face{font-family:I;font-weight:600;src:url(FONTS/instrument-sans/files/instrument-sans-latin-600-normal.woff2)}
+:root{--ink:#1E1F22;--paper:#F1F0ED;--down:#2F7F86;--up:#C05A16}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#2a2d33}
+/* setBg(): the first footage frame, blurred */
+#bg{position:absolute;inset:-60px;background:radial-gradient(ellipse at 30% 35%,#6d6a63 0,#3c3e44 45%,#23252a 100%);filter:blur(30px)}
+#bg i{position:absolute;border-radius:50%;filter:blur(40px);opacity:.55}
+#wrap{position:absolute;inset:0;padding:250px 192px 420px 60px}
+.ob{position:absolute;left:60px;background:var(--paper);border-top:10px solid var(--ink);font-family:A;font-weight:900;font-stretch:76%;text-transform:uppercase;font-size:86px;line-height:.94;padding:16px 24px 20px;color:var(--ink);transform-origin:0 0}
+#top{top:250px}#bot{bottom:420px}
+.mk{display:flex;align-items:center;gap:12px;font-family:A;font-weight:900;font-size:26px;letter-spacing:.2em;margin-bottom:10px;height:28px}
+.ramp{display:flex;gap:4px;align-items:flex-end}.ramp i{width:8px;height:22px;border-radius:2px;transform-origin:50% 100%}
+.ln{display:block;white-space:nowrap;transform-origin:0 60%}
+.w{display:inline-block;transform-origin:50% 70%}
+em{font-style:normal}
+.d{color:var(--down)}.u{color:var(--up)}
+#ul1,#ul2{position:absolute;height:10px;bottom:-4px;left:0;transform-origin:0 50%}
+#ul1{background:var(--down)}#ul2{background:var(--up)}
+#g{position:absolute;left:50%;top:860px;width:520px;margin-left:-306px;transform-origin:50% 90%}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+</style></head>
+<style>
+.q{font-family:N;font-weight:500;text-transform:none;font-size:58px;line-height:1.12;margin-top:6px;white-space:normal;width:760px}
+.q .w{opacity:0;margin-right:.24em}
+.lab{font-size:40px;letter-spacing:.06em;color:#63646A}
+#slot{display:inline-block;min-width:10px;padding:0 14px;color:#F1F0ED;background:var(--ink);transform-origin:0 60%}
+#frz{position:absolute;left:60px;top:860px;font-family:A;font-weight:900;font-stretch:80%;font-size:40px;letter-spacing:.2em;color:#F1F0ED;opacity:0;display:flex;align-items:center;gap:14px}
+#frz b{display:inline-block;width:14px;height:44px;background:#F1F0ED;margin-right:6px}
+#arr{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none}
+</style><body>
+<div id=bg><i style="left:120px;top:500px;width:420px;height:520px;background:#8b7f6c"></i><i style="left:600px;top:700px;width:380px;height:460px;background:#4b5560"></i><i style="left:300px;top:1250px;width:520px;height:300px;background:#5a4c40"></i></div>
+<div class=ob id=top><div class=mk><span class=ramp id=ramp></span><span id=lit></span></div><span class="ln lab" id=t1>Asked about</span><span class=ln id=t3 style="font-size:110px">the report.</span></div><div class=ob id=mid style="top:1010px;left:60px"><span class="ln lab" id=m1>Talked about</span><span class=ln id=m2 style="font-size:110px"><em class=u>jobs.</em></span></div>
+<div id=frz style="top:700px"><b></b><b></b>Freeze</div>
+<svg id=arr viewBox="0 0 1080 1920"><path id=ap d="M 640 560 C 940 640, 960 1000, 450 1110" stroke="#C05A16" stroke-width="16" fill="none" stroke-linecap="round"/><path id=ah d="M 0 0 L 46 -30 L 40 22 Z" fill="#C05A16"/></svg>
+<div class=ob id=bot><span class=ln id=b1>Watch</span><span class=ln id=b2>the <em class=u>turn.</em></span></div>
+<div id=flash></div><script>
+const RAMP=["#C0C9CE","#B7AE8E","#C1893C","#C05A16","#AD3118"];const $=id=>document.getElementById(id);
+$("ramp").innerHTML=RAMP.map(c=>`<i style="background:${c}"></i>`).join("");
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));const easeOut=x=>1-Math.pow(1-clamp(x),3);
+const back=(x,s=2.2)=>{x=clamp(x)-1;return 1+x*x*((s+1)*x+s)};
+function slam(el,t,t0,dur=0.22,from=1.55){const k=(t-t0)/dur;if(k<0){el.style.opacity=0;return}el.style.opacity=clamp(k*3);const s=from+(1-from)*back(k,1.6);el.style.transform=`scale(${s.toFixed(4)})`;}
+function box(t,el,t0,dx,dy){const k=back((t-t0)/0.32,1.4);el.style.opacity=t>=t0?1:0;el.style.transform=`translate(${(dx*(1-k)).toFixed(1)}px,${(dy*(1-k)).toFixed(1)}px)`;}
+function head(t){[...$("ramp").children].forEach((b,i)=>{const k=back((t-0.18-i*0.05)/0.18,2.6);b.style.transform=`scaleY(${Math.max(0,k).toFixed(3)})`;});const L="LITMUS",n=Math.floor(clamp((t-0.30)/0.22)*L.length+1e-6);$("lit").textContent=L.slice(0,n);}
+function words(t,id,t0,gap){[...$(id).children].forEach((w,i)=>{const k=(t-t0-i*gap)/0.16;w.style.opacity=clamp(k*3);w.style.transform=`translateY(${(18*(1-back(k,2))).toFixed(1)}px)`;});}
+function kick(t,t0){const ks=t-t0,sh=ks>0&&ks<0.3?Math.sin(ks*70)*10*(1-ks/0.3):0;document.body.style.transform=`translate(${sh.toFixed(1)}px,${(sh*0.4).toFixed(1)}px)`;$("flash").style.opacity=ks>0&&ks<0.12?(0.18*(1-ks/0.12)).toFixed(3):0;}
+window.setBg=function(u){if(!u)return;const b=$("bg");b.innerHTML="";b.style.background=`center/cover no-repeat url("${u}")`;b.style.filter="blur(30px) brightness(.8)";};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+// d = {last: the speaker's last name, about: what the question was about (2-3 words, from the question), turn: what he talked
+// about instead (1-3 words, from the answer), bg}. Names, never jobs (Max 2026-12-10).
+window.setData=function(d){setBg(d.bg);$("t1").textContent=`Asked ${d.last} about`;$("t3").textContent=d.about;
+ $("m1").textContent="He talked about";$("m2").innerHTML=`<em class=u>${esc(d.turn)}</em>`;
+ const fit=(el,n)=>{el.style.fontSize=n>16?"72px":n>11?"90px":"110px"};fit($("t3"),d.about.length);fit($("m2"),d.turn.length);return 4.8;};
+</script><script>
+{const G0=0.465,E=0.3305,sn=x=>x<0.4?x:G0+Math.round((x-G0)/E)*E-0.03;
+const _s=slam,_b=box,_k=kick;slam=(el,t,t0,...a)=>_s(el,t,sn(t0),...a);box=(t,el,t0,...a)=>_b(t,el,sn(t0),...a);kick=(t,t0)=>_k(t,sn(t0));}
+</script>
+<script>
+window.frame=function(t){const F=1.46,fr=t>=F;
+ $("bg").style.transform=`scale(${(1+(fr?0.02:0.035*t/F)).toFixed(4)})`;$("bg").style.filter=fr?`blur(30px) grayscale(${clamp((t-F)/0.15)}) brightness(${1-0.25*clamp((t-F)/0.15)})`:"blur(30px)";
+ box(t,$("top"),0.10,-900,0);head(t);slam($("t1"),t,0.48,0.2,1.3);slam($("t3"),t,0.8,0.24,1.6);
+ const fz=$("frz");fz.style.opacity=fr?(Math.floor((t-F)/0.25)%2?0.55:1):0;
+ const p=$("ap"),L=p.getTotalLength(),k=easeOut((t-1.76)/0.45);p.style.strokeDasharray=L;p.style.strokeDashoffset=(L*(1-k)).toFixed(1);p.style.opacity=t>=1.76?1:0;
+ const e=p.getPointAtLength(L*Math.max(k,0.001)),e2=p.getPointAtLength(Math.max(0,L*k-4)),a=Math.atan2(e.y-e2.y,e.x-e2.x)*180/Math.PI+180;
+ $("ah").setAttribute("transform",`translate(${e.x.toFixed(1)} ${e.y.toFixed(1)}) rotate(${a.toFixed(1)}) scale(${(t>=1.76?back((t-1.76)/0.3,2):0).toFixed(2)})`);
+ box(t,$("mid"),2.0,900,0);slam($("m1"),t,2.05,0.2,1.3);slam($("m2"),t,2.3,0.24,1.7);
+ box(t,$("bot"),2.95,0,500);slam($("b1"),t,3.0,0.2,1.4);slam($("b2"),t,3.4,0.22,1.6);
+ kick(t,t<2.3?F:(t<3.4?2.32:3.42));};frame(0);</script></body></html>

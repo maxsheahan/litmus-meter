@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<!-- intro-headtohead (Max 2026-12-10, take B): the animated intro for this compilation format, from /mnt/project-files/shorts-intro/intro-headtohead-v3-onbeat.html.
+     Every hit is snapped to the Straight bed's beat grid (91 BPM: beats at 0.465 + k*0.661 s from the bed's first sample, hits
+     0.03 s early); the music is never edited. The bed starts at file 0, so this card opens the Short. No sound effects, no
+     segment numbers (Max 2026-12-10: numbers fit only the countdown). Driven by intro_render.mjs: setData(d) -> seconds, frame(t). -->
+<html><head><meta charset=utf-8>
+<style>
+@font-face{font-family:A;src:url(FONTS/archivo/files/archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:N;font-weight:500;src:url(FONTS/newsreader/files/newsreader-latin-500-normal.woff2)}
+@font-face{font-family:N;font-style:italic;font-weight:500;src:url(FONTS/newsreader/files/newsreader-latin-500-italic.woff2)}
+@font-face{font-family:I;font-weight:600;src:url(FONTS/instrument-sans/files/instrument-sans-latin-600-normal.woff2)}
+:root{--ink:#1E1F22;--paper:#F1F0ED;--down:#2F7F86;--up:#C05A16}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#2a2d33}
+/* stand-in for the blurred hearing footage */
+#bg{position:absolute;inset:-60px;background:radial-gradient(ellipse at 30% 35%,#6d6a63 0,#3c3e44 45%,#23252a 100%);filter:blur(30px)}
+#bg i{position:absolute;border-radius:50%;filter:blur(40px);opacity:.55}
+#wrap{position:absolute;inset:0;padding:250px 192px 420px 60px}
+.ob{position:absolute;left:60px;background:var(--paper);border-top:10px solid var(--ink);font-family:A;font-weight:900;font-stretch:76%;text-transform:uppercase;font-size:86px;line-height:.94;padding:16px 24px 20px;color:var(--ink);transform-origin:0 0}
+#top{top:250px}#bot{bottom:420px}
+.mk{display:flex;align-items:center;gap:12px;font-family:A;font-weight:900;font-size:26px;letter-spacing:.2em;margin-bottom:10px;height:28px}
+.ramp{display:flex;gap:4px;align-items:flex-end}.ramp i{width:8px;height:22px;border-radius:2px;transform-origin:50% 100%}
+.ln{display:block;white-space:nowrap;transform-origin:0 60%}
+.w{display:inline-block;transform-origin:50% 70%}
+em{font-style:normal}
+.d{color:var(--down)}.u{color:var(--up)}
+#ul1,#ul2{position:absolute;height:10px;bottom:-4px;left:0;transform-origin:0 50%}
+#ul1{background:var(--down)}#ul2{background:var(--up)}
+#g{position:absolute;left:50%;top:860px;width:520px;margin-left:-306px;transform-origin:50% 90%}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+#bot{font-size:72px}
+</style></head>
+<body>
+<div id=bg><i style="left:120px;top:500px;width:420px;height:520px;background:#8b7f6c"></i><i style="left:600px;top:700px;width:380px;height:460px;background:#4b5560"></i><i style="left:300px;top:1250px;width:520px;height:300px;background:#5a4c40"></i></div>
+<div class=ob id=top><div class=mk><span class=ramp id=ramp></span><span id=lit></span></div><span class=ln id=t1>Same party.</span><span class=ln id=t2>Same story.</span></div>
+<svg id=g viewBox="0 0 200 112">
+  <path id=a1 d="M 22 104 A 78 78 0 0 1 60.1 36.9" stroke="#2F7F86" stroke-width="22" fill="none"/>
+  <path id=a2 d="M 62.7 35.5 A 78 78 0 0 1 137.3 35.5" stroke="#D3D6D2" stroke-width="22" fill="none"/>
+  <path id=a3 d="M 139.9 36.9 A 78 78 0 0 1 178 104" stroke="#C05A16" stroke-width="22" fill="none"/>
+  <g id=needle><line x1="100" y1="104" x2="100" y2="19" stroke="#F1F0ED" stroke-width="5" stroke-linecap="round"/></g><circle cx="100" cy="104" r="8.5" fill="#F1F0ED"/>
+</svg>
+<div class=ob id=bot><span class=ln id=b1>Who played it <span class=w style="position:relative"><em class=d id=wd>down</em><i id=ul1></i></span>?</span><span class=ln id=b2>Who played it <span class=w style="position:relative"><em class=u id=wu>up</em><i id=ul2></i></span>?</span></div>
+<div id=flash></div>
+<script>
+const RAMP=["#C0C9CE","#B7AE8E","#C1893C","#C05A16","#AD3118"];
+const $=id=>document.getElementById(id);
+$("ramp").innerHTML=RAMP.map(c=>`<i style="background:${c}"></i>`).join("");
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const easeOut=x=>1-Math.pow(1-clamp(x),3);
+// back-out: overshoot then settle (the "punch")
+const back=(x,s=2.2)=>{x=clamp(x)-1;return 1+x*x*((s+1)*x+s)};
+// damped spring for the needle whip
+const spring=(x,f=2.6,z=8)=>x<=0?0:1-Math.exp(-z*x)*Math.cos(f*Math.PI*x);
+// slam: scale from big to 1 with a tiny overshoot, opacity snaps on
+function slam(el,t,t0,dur=0.22,from=1.55){const k=(t-t0)/dur;if(k<0){el.style.opacity=0;return}
+  el.style.opacity=clamp(k*3);const s=from+(1-from)*back(k,1.6);el.style.transform=`scale(${s.toFixed(4)})`;}
+// beat times (s), lined up with the Straight bed's onsets
+const B={top:0.10,ramp:0.18,lit:0.30,t1:0.44,t2:1.10,gauge:1.45,b1:1.76,down:2.09,b2:2.42,up:3.08,shake:3.11};
+window.frame=function(t){
+  // footage: slow push in
+  $("bg").style.transform=`scale(${(1+0.035*t/4.4).toFixed(4)})`;
+  // top box wipes in from the left
+  const kt=back((t-B.top)/0.32,1.4);$("top").style.transform=`translateX(${(-900*(1-kt)).toFixed(1)}px)`;$("top").style.opacity=t>=B.top?1:0;
+  // ramp bars pop up one by one
+  [...$("ramp").children].forEach((b,i)=>{const k=back((t-B.ramp-i*0.05)/0.18,2.6);b.style.transform=`scaleY(${Math.max(0,k).toFixed(3)})`;});
+  // LITMUS types on
+  const L="LITMUS",n=Math.floor(clamp((t-B.lit)/0.22)*L.length+1e-6);$("lit").textContent=L.slice(0,n);
+  slam($("t1"),t,B.t1);slam($("t2"),t,B.t2);
+  // gauge drops in, arcs draw left to right
+  const kg=back((t-B.gauge)/0.3,1.8);$("g").style.opacity=t>=B.gauge?1:0;$("g").style.transform=`translateY(${(-60*(1-kg)).toFixed(1)}px) scale(${(0.7+0.3*kg).toFixed(3)})`;
+  ["a1","a2","a3"].forEach((id,i)=>{const p=$(id),Ln=p.getTotalLength(),k=easeOut((t-B.gauge-i*0.08)/0.22);p.style.strokeDasharray=Ln;p.style.strokeDashoffset=(Ln*(1-k)).toFixed(2);});
+  // needle: straight up, whips DOWN (left) on "down", then UP (right) on "up"
+  let ang=0;if(t>=B.down)ang=-68*spring((t-B.down)/0.9);
+  if(t>=B.up)ang=-68+136*spring((t-B.up)/0.9);
+  if(t>=B.up+0.9)ang=68+3*Math.sin((t-B.up)*9)*Math.exp(-(t-B.up-0.9)*2);
+  $("needle").setAttribute("transform",`rotate(${ang.toFixed(2)} 100 104)`);
+  // bottom box slides up from below
+  const kb=back((t-B.b1+0.08)/0.3,1.4);$("bot").style.opacity=t>=B.b1-0.08?1:0;$("bot").style.transform=`translateY(${(500*(1-kb)).toFixed(1)}px)`;
+  slam($("b1"),t,B.b1,0.2,1.35);slam($("b2"),t,B.b2,0.2,1.35);
+  // "down" / "up" pop in their color, underline draws
+  const pop=(el,ul,t0)=>{const k=(t-t0)/0.22;el.parentNode.style.transform=`scale(${k<0?1:(1+0.35*Math.sin(Math.PI*clamp(k))).toFixed(3)})`;ul.style.transform=`scaleX(${easeOut((t-t0-0.05)/0.2).toFixed(3)})`;};
+  pop($("wd"),$("ul1"),B.down);pop($("wu"),$("ul2"),B.up);
+  // tiny camera kick on the final hit
+  const ks=t-B.shake,sh=ks>0&&ks<0.3?Math.sin(ks*70)*10*(1-ks/0.3):0;document.body.style.transform=`translate(${sh.toFixed(1)}px,${(sh*0.4).toFixed(1)}px)`;
+  $("flash").style.opacity=ks>0&&ks<0.12?(0.18*(1-ks/0.12)).toFixed(3):0;
+};
+window.setBg=function(u){if(!u)return;const b=$("bg");b.innerHTML="";b.style.background=`center/cover no-repeat url("${u}")`;b.style.filter="blur(30px) brightness(.8)";};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const WORD=n=>["zero","one","two","three","four","five","six","seven","eight","nine","ten"][n]||String(n);
+// d = {line1, line2: what the two speakers share ("Same party." / "Same story."), bg}
+window.setData=function(d){setBg(d.bg);if(d.line1)$("t1").textContent=d.line1;if(d.line2)$("t2").textContent=d.line2;return 4.4;};
+frame(0);
+</script></body></html>

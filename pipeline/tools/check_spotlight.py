@@ -1,0 +1,156 @@
+#!/usr/bin/env python3
+"""Machine check for the parts of a kind A Short that check_short.py does not model yet: the on-beat intro, the join, and the
+spotlight end screen (Max 2026-12-10/11). check_short.py still checks the footage section on body.mp4 (producer.md 10b).
+
+Usage: check_spotlight.py <final.mp4> <run-dir> [--out check-spotlight.json]
+The run dir holds what producer.md step 7 wrote: intro.mp4, intro-info.json, intro-data.json, body.mp4, end.mp4, end.json,
+end-data.json, render.log (render23's last line gives the body close).
+
+Items (each PASS / FAIL with what was measured):
+ S1 file: 1080x1920, 30 fps, under 180 s, length = intro + body close + end (within 2 frames)
+ S2 order: the first frames are the intro, then the body, then the end screen (luma against each part's own render)
+ S3 question on screen: did-they-answer intro shows a question (ends in "?"), pivot names what was asked and the turn; the
+    end screen's "Did he answer?" beat carries the question when it plays. Max 2026-12-11: "what's the question?"
+ S4 intro on the beat: the bed under the intro is the Straight bed starting at file 0, unshifted (the take B hits, beats at
+    0.465 + k*0.661 s, are cut to it), measured by onset cross-correlation
+ S5 end on the beat: the end screen's hits (end.json) sit within one frame of a music onset, at least 70 percent of them
+ S6 loudness -14 to -15 LUFS, true peak at or under -1.5 dBTP
+ S7 music under the end card to the end (end_tail.py none) unless narration was used (then end_tail.py with the vo dir)
+Exit 0 all PASS, 1 any FAIL, 2 usage or missing input."""
+import json, os, re, subprocess, sys
+import numpy as np
+
+FPS = 30
+G0, HB = 0.465, 0.3305       # take B grid of the Straight bed (shorts-intro v3-onbeat cards)
+
+
+def sh(*a):
+    return subprocess.run(a, capture_output=True, text=True)
+
+
+def probe(p):
+    r = json.loads(sh("ffprobe", "-v", "error", "-show_entries", "stream=codec_type,width,height,r_frame_rate:format=duration", "-of", "json", p).stdout)
+    v = next(s for s in r["streams"] if s["codec_type"] == "video")
+    n, d = v["r_frame_rate"].split("/")
+    return int(v["width"]), int(v["height"]), float(n) / float(d), float(r["format"]["duration"])
+
+
+def frame_b(p, t, w=108, h=192):
+    r = subprocess.run(["ffmpeg", "-v", "error", "-ss", "%.3f" % max(0, t), "-i", p, "-frames:v", "1", "-vf", "scale=%d:%d,format=gray" % (w, h), "-f", "rawvideo", "-"], capture_output=True)
+    return np.frombuffer(r.stdout, np.uint8).astype(np.float32) if r.stdout else None
+
+
+def onsets(p, ss, t, sr=22050, hop=256, win=1024):
+    r = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(ss), "-t", str(t), "-i", p, "-ac", "1", "-ar", str(sr), "-f", "f32le", "-"], capture_output=True)
+    x = np.frombuffer(r.stdout, np.float32)
+    n = 1 + max(0, (len(x) - win) // hop)
+    if n < 3:
+        return np.array([]), np.array([])
+    fr = np.stack([x[i * hop:i * hop + win] * np.hanning(win) for i in range(n)])
+    mag = np.log1p(np.abs(np.fft.rfft(fr, axis=1)))
+    flux = np.concatenate([[0], np.maximum(0, np.diff(mag, axis=0)).sum(axis=1)])
+    tt = np.arange(n) * hop / sr + win / (2 * sr)
+    return tt, flux
+
+
+def peaks(tt, flux, k=1.5):
+    """onset times: local maxima of the flux above its median + k * MAD"""
+    if len(flux) < 3:
+        return np.array([])
+    m = np.median(flux); thr = m + k * np.median(np.abs(flux - m))
+    i = np.where((flux[1:-1] > flux[:-2]) & (flux[1:-1] >= flux[2:]) & (flux[1:-1] > thr))[0] + 1
+    return tt[i]
+
+
+def main(argv):
+    if len(argv) < 2:
+        print(__doc__); return 2
+    final, run = argv[0], argv[1]
+    out = argv[argv.index("--out") + 1] if "--out" in argv else os.path.join(run, "check-spotlight.json")
+    need = ["intro.mp4", "intro-info.json", "intro-data.json", "body.mp4", "end.mp4", "end.json", "end-data.json", "render.log"]
+    miss = [f for f in need if not os.path.exists(os.path.join(run, f))]
+    if miss or not os.path.exists(final):
+        print("check_spotlight: missing %s" % (miss or [final]), file=sys.stderr); return 2
+    J = lambda f: json.load(open(os.path.join(run, f)))
+    info, idata, end, edata = J("intro-info.json"), J("intro-data.json"), J("end.json"), J("end-data.json")
+    close_line = [l for l in open(os.path.join(run, "render.log")) if '"close"' in l]
+    body_close = json.loads(close_line[-1])["close"] if close_line else None
+    R = []
+    add = lambda k, ok, msg: R.append({"item": k, "verdict": "PASS" if ok else "FAIL", "note": msg})
+
+    W, H, fps, T = probe(final)
+    IL = info["secs"]; EL = probe(os.path.join(run, "end.mp4"))[3]
+    want = IL + (body_close or 0) + EL
+    add("S1", W == 1080 and H == 1920 and abs(fps - FPS) < 0.01 and T < 180 and body_close is not None and abs(T - want) <= 2.5 / FPS + 0.02,
+        "%dx%d %.2f fps, %.3f s; intro %.3f + body close %s + end %.3f = %.3f" % (W, H, fps, T, IL, body_close, EL, want))
+    C = T - EL   # the close in the final file
+
+    def same(a, ta, b, tb):
+        fa, fb = frame_b(a, ta), frame_b(b, tb)
+        return None if fa is None or fb is None or fa.shape != fb.shape else float(np.abs(fa - fb).mean())
+    d = [("intro", same(final, IL * 0.6, os.path.join(run, "intro.mp4"), IL * 0.6)), ("intro end", same(final, IL - 0.1, os.path.join(run, "intro.mp4"), IL - 0.1)),
+         ("body", same(final, IL + 2.0, os.path.join(run, "body.mp4"), 2.0)), ("body mid", same(final, IL + (C - IL) / 2, os.path.join(run, "body.mp4"), (C - IL) / 2)),
+         ("end", same(final, C + EL / 2, os.path.join(run, "end.mp4"), EL / 2)), ("end last", same(final, T - 0.2, os.path.join(run, "end.mp4"), EL - 0.2))]
+    add("S2", all(v is not None and v < 12 for _, v in d), "mean luma diff vs each part's render: " + ", ".join("%s %s" % (k, "n/a" if v is None else "%.1f" % v) for k, v in d))
+
+    fmt = info.get("format", "")
+    if fmt == "pivot":
+        okq = bool((idata.get("about") or "").strip()) and bool((idata.get("turn") or "").strip())
+        qmsg = "pivot intro: asked about %r, talked about %r" % (idata.get("about"), idata.get("turn"))
+    else:
+        q = (idata.get("asked") or "").strip(); okq = q.endswith("?") and len(q.split()) >= 4
+        qmsg = "intro question: %r" % q
+    plays_b = "B" in end.get("order", [])
+    eq = (edata.get("asked") or "").strip()
+    if plays_b:
+        okq = okq and "?" in eq and len(eq.split()) >= 4
+        qmsg += "; end 'Did he answer?' beat question: %r" % eq
+    add("S3", okq, qmsg)
+
+    # the intro's hits were cut to the Straight bed's own grid with the bed starting at file 0, so the check is that the bed
+    # under the intro is that bed, unshifted: cross-correlate onset envelopes of the final and the bed file (lag within a frame)
+    M = os.environ.get("MUSIC", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "music"))
+    bed = os.path.join(M, "litmus-reading-take3-straight-bd9a4700.mp3")
+    ta, fa = onsets(final, 0, IL); tb, fb = onsets(bed, 0, IL)
+    n = min(len(fa), len(fb))
+    if n > 20:
+        a, b = fa[:n] - fa[:n].mean(), fb[:n] - fb[:n].mean()
+        c = np.correlate(a, b, "full"); k = int(np.argmax(c)) - (n - 1); dt = ta[1] - ta[0]
+        lag = k * dt; r = float(c.max() / (np.linalg.norm(a) * np.linalg.norm(b) + 1e-9))
+        add("S4", abs(lag) <= 1.0 / FPS and r >= 0.3, "bed under the intro vs the Straight bed file: lag %+.0f ms, correlation %.2f (the take B hits are cut to this bed starting at 0)" % (lag * 1000, r))
+    else:
+        add("S4", False, "intro too short to measure the bed")
+
+    tt, fl = onsets(final, C, EL)
+    on = peaks(tt, fl)
+    hits = np.array(end.get("hits", []), float)
+    if len(hits) and len(on):
+        near = np.array([np.min(np.abs(on - h)) for h in hits])
+        share = float((near <= 1.0 / FPS + 0.005).mean())
+        add("S5", share >= 0.7, "%d of %d end-screen hits within one frame of a music onset (median %.0f ms)" % (int((near <= 1.0 / FPS + 0.005).sum()), len(hits), np.median(near) * 1000))
+    else:
+        add("S5", False, "no hits in end.json or no music onsets under the end screen")
+
+    e = sh("ffmpeg", "-hide_banner", "-nostats", "-i", final, "-af", "ebur128=peak=true", "-f", "null", "-").stderr
+    I = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", e)[-1]); P = float(re.findall(r"Peak:\s+(-?[\d.]+) dBFS", e)[-1])
+    add("S6", -15.05 <= I <= -13.95 and P <= -1.5, "%.1f LUFS, true peak %.1f dBTP" % (I, P))
+
+    vo = os.path.join(run, "vo-end")
+    starts_f = os.path.join(run, "starts.txt")
+    if os.path.isdir(vo) and os.path.exists(starts_f):
+        r = sh(sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "end_tail.py"), final, vo, open(starts_f).read().strip())
+    else:
+        r = sh(sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "end_tail.py"), final, "none", "")
+    add("S7", r.returncode == 0, r.stdout.strip())
+
+    fails = [x for x in R if x["verdict"] == "FAIL"]
+    res = {"verdict": "FAIL" if fails else "PASS", "close": round(C, 3), "items": R}
+    json.dump(res, open(out, "w"), indent=1)
+    for x in R:
+        print("%s %s  %s" % (x["item"], x["verdict"], x["note"]))
+    print("check_spotlight: %s" % res["verdict"])
+    return 1 if fails else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

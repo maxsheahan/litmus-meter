@@ -1,0 +1,93 @@
+// Render a Short's thumbnail in the faces-and-names design (Max 2026-12-11: the opening-card thumbnails "look just like
+// the dashboard. I think we can do a better job."). Fills cards/thumb-template.html, screenshots 1080x1920, writes a JPEG.
+// Usage: node thumb_card.mjs <thumb.json> <fontsource-dir> <out.jpg>
+//        node thumb_card.mjs --check <thumb.json>      (validate only, no browser)
+// thumb.json:
+//   {"layout": "solo" | "stack" | "lineup",
+//    "headline": "Who won *2020?*"       lineup only (required); *word* = orange accent, _word_ = teal accent
+//    "kicker":   "on *Jensen Huang*"     solo: line under the name; lineup: small italic line beside the headline
+//    "band":     "Same Trump. New leader." stack only: the strip between the two panels
+//    "tally":    "Three yes. _One no._"  optional closing line
+//    "panels": [{"photo": "<jpg/png path, relative to thumb.json>", "name": "<LAST NAME, never a job>",
+//                "stamp": {"text": "Ducked", "tone": "up" | "down"}, "quote": "<their words, verbatim>",
+//                "big": "2020" (stack: big label instead of the name), "lead": true (lineup: first panel drawn large),
+//                "zoom": 1.15, "focus": "50% 0%"}]}
+// Gates (exit 1): a name missing or longer than 16 characters, a stamp tone other than up/down, a photo that does not
+// exist, wrong panel count for the layout, two text boxes overlapping, any text box outside x 8-1072 / y 30-1890 (the band is measured by its words) or overflowing its own box.
+import { readFileSync, writeFileSync, mkdtempSync, existsSync } from "node:fs";
+import { createRequire } from "node:module";
+import { tmpdir } from "node:os";
+import { join, resolve, dirname } from "node:path";
+import { pathToFileURL } from "node:url";
+
+const COUNTS = { solo: [1, 1], stack: [2, 2], lineup: [2, 6] };
+
+export function validate(d, base = ".") {
+  const errs = [];
+  if (!COUNTS[d.layout]) return [`layout must be one of ${Object.keys(COUNTS).join(", ")}`];
+  const [lo, hi] = COUNTS[d.layout];
+  const P = Array.isArray(d.panels) ? d.panels : [];
+  if (P.length < lo || P.length > hi) errs.push(`${d.layout} takes ${lo === hi ? lo : `${lo} to ${hi}`} panels, got ${P.length}`);
+  if (d.layout === "lineup" && !d.headline) errs.push("lineup needs a headline");
+  P.forEach((p, i) => {
+    if (!p.name || !String(p.name).trim()) errs.push(`panel ${i}: name missing (names, never jobs)`);
+    else if (p.name.length > 16) errs.push(`panel ${i}: name "${p.name}" is longer than 16 characters; use the last name`);
+    if (!p.photo) errs.push(`panel ${i}: photo missing`);
+    else if (!existsSync(resolve(base, p.photo))) errs.push(`panel ${i}: photo ${p.photo} not found`);
+    if (p.stamp && !["up", "down"].includes(p.stamp.tone)) errs.push(`panel ${i}: stamp tone must be up or down`);
+    if (p.stamp && !String(p.stamp.text || "").trim()) errs.push(`panel ${i}: stamp text empty`);
+    if (p.lead && (d.layout !== "lineup" || i !== 0)) errs.push(`panel ${i}: only a lineup's first panel can be the lead`);
+  });
+  return errs;
+}
+
+async function main() {
+  const args = process.argv.slice(2);
+  if (args[0] === "--check") {
+    const f = args[1]; const d = JSON.parse(readFileSync(f, "utf8")); const errs = validate(d, dirname(resolve(f)));
+    if (errs.length) { console.error(errs.join("\n")); process.exit(1); }
+    console.log("thumb.json ok"); return;
+  }
+  const [f, fonts, out] = args;
+  if (!f || !fonts || !out) { console.error("usage: node thumb_card.mjs <thumb.json> <fontsource-dir> <out.jpg>"); process.exit(2); }
+  const d = JSON.parse(readFileSync(f, "utf8")); const base = dirname(resolve(f));
+  const errs = validate(d, base);
+  if (errs.length) { console.error(errs.join("\n")); process.exit(1); }
+  d.panels = d.panels.map((p) => ({ ...p, photo: pathToFileURL(resolve(base, p.photo)).href }));
+  const tpl = readFileSync(new URL("../cards/thumb-template.html", import.meta.url), "utf8").replaceAll("{{FONTS}}", pathToFileURL(resolve(fonts)).href);
+  const page = join(mkdtempSync(join(tmpdir(), "thumb-")), "thumb.html"); writeFileSync(page, tpl);
+  const { chromium } = createRequire(import.meta.url)("playwright");
+  const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: 1080, height: 1920 } });
+  const perr = []; pg.on("pageerror", (e) => perr.push(String(e)));
+  await pg.goto(pathToFileURL(page).href); await pg.evaluate(() => document.fonts.ready);
+  await pg.evaluate((x) => window.draw(x), d);
+  await pg.evaluate(() => Promise.all([...document.querySelectorAll(".ph")].map((e) => new Promise((ok) => {
+    const im = new Image(); im.onload = im.onerror = ok; im.src = getComputedStyle(e).backgroundImage.slice(5, -2);
+  }))));
+  // one box per element; headline-type text (.hl, .band) is measured line by line on its glyphs, trimmed to cap height
+  const boxes = await pg.evaluate(() => [...document.querySelectorAll("[data-text]")].flatMap((e) => {
+    const text = e.textContent.slice(0, 40), over = e.scrollWidth > e.clientWidth + 2;
+    if (e.classList.contains("hl") || e.classList.contains("band")) {
+      const r = document.createRange(); r.selectNodeContents(e);
+      return [...r.getClientRects()].filter((q) => q.width > 2).map((q) => {
+        const trim = q.height * 0.17;
+        return { text, x0: q.left | 0, y0: (q.top + trim) | 0, x1: q.right | 0, y1: (q.bottom - trim) | 0, over };
+      });
+    }
+    const q = e.getBoundingClientRect();
+    return [{ text, x0: q.left | 0, y0: q.top | 0, x1: q.right | 0, y1: q.bottom | 0, over }];
+  }));
+  await pg.screenshot({ path: out, type: "jpeg", quality: 90 });
+  await b.close();
+  // two text boxes may not overlap (a stamp over a name hides the name)
+  const hit = (a, b) => a.text !== b.text && Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0) > 10 && Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0) > 10;
+  const clash = [];
+  boxes.forEach((a, i) => boxes.slice(i + 1).forEach((b) => { if (hit(a, b)) clash.push([a.text, b.text]); }));
+  if (clash.length) { console.error("TEXT OVERLAPS: " + JSON.stringify(clash)); process.exit(1); }
+  const bad = boxes.filter((q) => q.x0 < 8 || q.x1 > 1072 || q.y0 < 30 || q.y1 > 1890 || q.over);
+  if (perr.length) { console.error("page error: " + perr.join(" | ")); process.exit(1); }
+  if (bad.length) { console.error("TEXT OUTSIDE or OVERFLOWING: " + JSON.stringify(bad)); process.exit(1); }
+  console.log(`${out}: ${boxes.length} text boxes, all inside`);
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1]).href) main();
