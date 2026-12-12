@@ -1,0 +1,52 @@
+// Render the deep-dive story video (pipeline/cards/story-deepdive.html) to a silent 1080x1920 30 fps mp4 plus <out>-info.json.
+// Max 2026-12-12: "Every deep dive needs a video that covers it. Not just gotcha formats." (Cronkite: the news told straight;
+// John Oliver: one story, in depth; show the spin and heat). Data comes from story_data.py (the paper's own reading of the story).
+// Usage: node story_video.mjs <story-data.json> <out.mp4> <fontsource-dir> [--stills <t>...]
+// GATE: exit 1 on a page error or any text box outside the Shorts safe box (x 60..888, y 230..1500) once its segment has landed.
+import { createRequire } from "node:module";
+const { chromium } = createRequire(import.meta.url)("playwright");
+import { readFileSync, writeFileSync, mkdtempSync } from "node:fs";
+import { spawn } from "node:child_process";
+import { tmpdir } from "node:os";
+import { join, dirname, resolve, extname } from "node:path";
+import { fileURLToPath } from "node:url";
+const [dataPath, out, fonts, flag, ...stills] = process.argv.slice(2);
+if (!dataPath || !out || !fonts) { console.error("usage: node story_video.mjs <story-data.json> <out.mp4> <fontsource-dir> [--stills <t>...]"); process.exit(2); }
+const here = dirname(fileURLToPath(import.meta.url));
+const page = join(mkdtempSync(join(tmpdir(), "story-")), "story-deepdive.html");
+writeFileSync(page, readFileSync(join(here, "..", "cards", "story-deepdive.html"), "utf8").replaceAll("FONTS", "file://" + resolve(fonts)));
+const base = dirname(resolve(dataPath));
+const d = JSON.parse(readFileSync(dataPath, "utf8"));
+const img = (p) => { if (!p || p.startsWith("data:")) return p; const f = resolve(base, p); const t = extname(f).toLowerCase() === ".png" ? "png" : "jpeg"; return `data:image/${t};base64,` + readFileSync(f).toString("base64"); };
+d.bg = img(d.bg); (d.people || []).forEach((x) => (x.photo = img(x.photo))); if (d.played) d.played.photo = img(d.played.photo);
+const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
+const errs = []; p.on("pageerror", (e) => errs.push(String(e)));
+await p.goto("file://" + page); await p.evaluate(() => document.fonts.ready);
+const total = await p.evaluate((x) => setData(x), d); await p.waitForTimeout(200);
+if (errs.length || !(total > 0)) { console.error("story_video: page error", errs.join(" | ")); await b.close(); process.exit(1); }
+// Safe-box gate: check every segment at its last settled frame.
+const plan = await p.evaluate(() => T.map((s) => ({ id: s.id, t: B(s.k1) - 0.1 })));
+const bad = [];
+for (const s of plan) {
+  const o = await p.evaluate((t) => { frame(t); return [...document.querySelectorAll(".seg")].filter((e) => getComputedStyle(e).opacity !== "0")
+    .flatMap((e) => [...e.querySelectorAll(".ob,.fact,.big,.ftx,.lane,.pull,.hl,.pd,.tag,.faces,#endurl,#tagline")])
+    .filter((e) => getComputedStyle(e).opacity !== "0" && e.closest(".fact,.seg") && getComputedStyle(e.closest(".fact") || e).opacity !== "0")
+    .map((e) => { const r = e.getBoundingClientRect(); return { cls: e.className || e.id, l: Math.round(r.left), r: Math.round(r.right), t: Math.round(r.top), b: Math.round(r.bottom) }; })
+    .filter((r) => r.r > 889 || r.l < 59 || r.t < 229 || r.b > 1501); }, s.t);
+  if (o.length) bad.push({ seg: s.id, boxes: o });
+}
+if (bad.length) { console.error("story_video: OUTSIDE SAFE BOX", JSON.stringify(bad)); await b.close(); process.exit(1); }
+if (flag === "--stills") {
+  const ts = stills.length ? stills.map(Number) : plan.map((s) => +(s.t).toFixed(2));
+  for (const t of ts) { await p.evaluate((x) => frame(x), t); await p.screenshot({ path: out.replace(/\.mp4$/, "") + `-${t}.png` }); }
+} else {
+  const N = Math.round(total * 30);
+  const ff = spawn("ffmpeg", ["-v", "error", "-y", "-f", "image2pipe", "-framerate", "30", "-c:v", "mjpeg", "-i", "-", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-t", String(N / 30),
+    "-vf", "scale=in_range=jpeg:out_range=tv,format=yuv420p", "-c:v", "libx264", "-crf", "16", "-r", "30", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", out], { stdio: ["pipe", "inherit", "inherit"] });
+  for (let f = 0; f < N; f++) { await p.evaluate((x) => frame(x), f / 30); const buf = await p.screenshot({ type: "jpeg", quality: 92 }); if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once("drain", r)); }
+  ff.stdin.end(); const code = await new Promise((r) => ff.on("close", r)); if (code !== 0) { await b.close(); process.exit(1); }
+}
+await b.close();
+const info = { format: "deep-dive", secs: Math.round(total * 30) / 30, segments: plan };
+writeFileSync(out.replace(/\.mp4$/, "") + "-info.json", JSON.stringify(info));
+console.log(JSON.stringify({ out, ...info }));
