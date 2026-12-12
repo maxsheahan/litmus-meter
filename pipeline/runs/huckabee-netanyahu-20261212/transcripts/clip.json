@@ -1,0 +1,153 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | AMX_INT8 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": false,
+		"vocab": 51864,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/root/shorts-env/models/ggml-small.en.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:12,520"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 12520
+			},
+			"text": " The outgoing Prime Minister has promised to do all he can to bring down Mr. Eisenkart, said yesterday in terms, sooner than you think."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:12,520",
+				"to": "00:00:17,160"
+			},
+			"offsets": {
+				"from": 12520,
+				"to": 17160
+			},
+			"text": " If you had a message for him, what would it be?"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:17,160",
+				"to": "00:00:22,840"
+			},
+			"offsets": {
+				"from": 17160,
+				"to": 22840
+			},
+			"text": " I don't know that I would have a message for him, because he's been at this longer than most of us."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:22,840",
+				"to": "00:00:29,840"
+			},
+			"offsets": {
+				"from": 22840,
+				"to": 29840
+			},
+			"text": " He didn't get to be the longest-serving prime minister in Israel's history by not understanding how the game is played."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:29,840",
+				"to": "00:00:45,000"
+			},
+			"offsets": {
+				"from": 29840,
+				"to": 45000
+			},
+			"text": " But I also think that, if you look at how he has been dealt with and the accusations thrown at him, the lawfare that he has experienced, are there some raw feelings?"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:45,000",
+				"to": "00:00:50,120"
+			},
+			"offsets": {
+				"from": 45000,
+				"to": 50120
+			},
+			"text": " Of course there are. President Trump has experienced very much the same thing in America."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:50,120",
+				"to": "00:01:02,000"
+			},
+			"offsets": {
+				"from": 50120,
+				"to": 62000
+			},
+			"text": " A court case is filed, usually dropped, often dismissed out of hand as ridiculous, but it still is extraordinary pressure."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:02,000",
+				"to": "00:01:10,880"
+			},
+			"offsets": {
+				"from": 62000,
+				"to": 70880
+			},
+			"text": " What we call in America Trump derangement syndrome, where people can't see anything good that President Trump does, no matter what it is."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:10,880",
+				"to": "00:01:19,560"
+			},
+			"offsets": {
+				"from": 70880,
+				"to": 79560
+			},
+			"text": " I've often said, if President Trump walked across the surface of the Potomac River, the headlines in The Washington Post would read,"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:19,560",
+				"to": "00:01:27,040"
+			},
+			"offsets": {
+				"from": 79560,
+				"to": 87040
+			},
+			"text": " \"President Trump can't swim.\" So that's the world we live in. It is just the way it is."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:27,040",
+				"to": "00:01:45,510"
+			},
+			"offsets": {
+				"from": 87040,
+				"to": 105510
+			},
+			"text": " Look, it's something we all hope will result, ultimately, in a stronger Israel, a stronger U.S.-Israel relationship and a more objective and undistorted picture of Israel as a nation and as a people."
+		}
+	]
+}

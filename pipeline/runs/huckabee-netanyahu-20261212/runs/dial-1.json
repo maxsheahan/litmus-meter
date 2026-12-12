@@ -1,0 +1,204 @@
+{
+ "scored_at": "2026-12-12T12:56:07.153Z",
+ "cost_usd": 0,
+ "lines": {
+  "message-1": {
+   "status": "scored",
+   "score": 1.4,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "Declining to send a message, giving \"been at this longer\" as the reason, neither shrinks nor enlarges anything; there was no charge against the speaker.",
+   "reason": "A plain, deferential refusal to send a message, with a mild nod to Netanyahu's experience in \"been at this longer than most of us\".",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "I don't know that I would have a message for him, because he's been at this longer than most of us."
+  },
+  "message-2": {
+   "status": "scored",
+   "score": 1.6,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "Plainly states Netanyahu's record and skill to explain why he would send no message. Neither enlarges nor shrinks the threat.",
+   "reason": "The superlative is a record anyone can check, and \"how the game is played\" is a mild idiom that tilts toward respect.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "He didn't get to be the longest-serving prime minister in Israel's history by not understanding how the game is played."
+  },
+  "message-3": {
+   "status": "scored",
+   "score": 2.2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A mildly sympathetic framing of Netanyahu's treatment that does not enlarge anything or shrink a charge against the speaker.",
+   "reason": "The phrases \"how he has been dealt with\" and \"accusations thrown at him\" lean sympathetic toward Netanyahu, but the line breaks off before it makes a verdict.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "pathos",
+   "text": "But I also think that if you look at how he has been dealt with and the accusations thrown at him,"
+  },
+  "message-6": {
+   "status": "scored",
+   "score": 2.3,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A plain comparison of Trump's experience to Netanyahu's, with no absolute or catastrophe word, and it does not shrink a charge about the speaker's own conduct.",
+   "reason": "\"Very much the same thing\" carries forward the lawfare framing from the line before and adopts it as the speaker's own comparison.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "pathos",
+   "text": "President Trump has experienced very much the same thing in America:"
+  },
+  "message-4": {
+   "status": "scored",
+   "score": 2.8,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "\"Lawfare\" is a verdict word claiming a hidden motive behind Netanyahu's legal cases. It makes his grievance bigger than the line supports.",
+   "reason": "Continuing the previous line, \"accusations thrown at him\" and \"lawfare\" present one side's view of Netanyahu's legal cases as the speaker's own, and they recast his threat as understandable \"raw feelings.\"",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "pathos",
+   "text": "the lawfare that he has experienced, are there some raw feelings?"
+  },
+  "message-5": {
+   "status": "scored",
+   "score": 2.6,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Asked for a message to Netanyahu about his threat to bring down the government, he answers with Netanyahu's raw feelings, an excuse for the threat.",
+   "reason": "Completes a thought that calls Netanyahu's legal troubles \"lawfare\" and \"accusations thrown at him\", taking his side's framing, then answers its own question with a firm \"of course\".",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "pathos",
+   "text": "Of course there are."
+  },
+  "message-9": {
+   "status": "scored",
+   "score": 3.8,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "An epithet and an absolute, \"can't see anything good... no matter what it is\", paint critics as irrational. The words go further than the line backs up.",
+   "reason": "The speaker uses the epithet \"Trump derangement syndrome\" himself and casts critics as people who \"can't see anything good... no matter what it is\".",
+   "devices": [
+    "Name-calling",
+    "Straw man"
+   ],
+   "device_detail": [
+    {
+     "label": "Name-calling",
+     "kind": "move",
+     "words": "Trump derangement syndrome"
+    },
+    {
+     "label": "Straw man",
+     "kind": "fallacy",
+     "words": "people can't see anything good"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "what we call in America Trump derangement syndrome, where people can't see anything good that President Trump does, no matter what it is."
+  },
+  "message-8": {
+   "status": "scored",
+   "score": 2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"extraordinary pressure\" acknowledges the weight of the court cases without a sweeping or catastrophic marker.",
+   "reason": "A plain claim lifted slightly by the intensifier \"extraordinary\".",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "pathos",
+   "text": "But it still is extraordinary pressure,"
+  },
+  "message-10": {
+   "status": "scored",
+   "score": 3.6,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "The miracle hypothetical blows the Post's bias up into automatic hostility, a verdict on its motives with nothing specific behind it.",
+   "reason": "The walking-on-water joke caricatures the Washington Post as hostile no matter what, which is ridicule rather than evidence.",
+   "devices": [
+    "Straw man",
+    "Us vs. them"
+   ],
+   "device_detail": [
+    {
+     "label": "Straw man",
+     "kind": "fallacy",
+     "words": "the headlines in the Washington Post would read"
+    },
+    {
+     "label": "Us vs. them",
+     "kind": "move",
+     "words": "President Trump can't swim"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "I've often said, if President Trump walked across the surface of the Potomac River, the headlines in the Washington Post would read, President Trump can't swim."
+  },
+  "message-7": {
+   "status": "scored",
+   "score": 3.1,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "The sweeping verdict \"usually dropped, often dismissed out of hand as ridiculous\" casts Trump as the target of baseless attacks.",
+   "reason": "Turns to Trump's own legal troubles and calls the cases \"usually dropped\" and \"ridiculous\" in his own voice, a broad verdict with no specifics.",
+   "devices": [
+    "Whataboutism",
+    "Unsupported superlative"
+   ],
+   "device_detail": [
+    {
+     "label": "Whataboutism",
+     "kind": "fallacy",
+     "words": "court cases filed, usually dropped"
+    },
+    {
+     "label": "Unsupported superlative",
+     "kind": "fallacy",
+     "words": "often dismissed out of hand as ridiculous"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "court cases filed, usually dropped, often dismissed out of hand as ridiculous."
+  },
+  "message-12": {
+   "status": "scored",
+   "score": 1.5,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A hope for \"a stronger Israel\" and a stronger relationship is a statement of values. It does not shrink any failure on his own side.",
+   "reason": "A plain statement of hope for \"a stronger Israel\" with only a mild warm tilt in \"we all hope\".",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "pathos",
+   "text": "Look, it's something we all hope will result, ultimately, in a stronger Israel, a stronger U.S.-Israel relationship,"
+  },
+  "message-11": {
+   "status": "scored",
+   "score": 1.8,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "The words wrap up the 'derangement syndrome' and Potomac joke stretch, presenting that inflated picture of the media as how the world simply is.",
+   "reason": "A calm, resigned wrap-up with no loaded words of its own; it mildly endorses the earlier picture of hostile media.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "pathos",
+   "text": "So that's the world we live in. It is just the way it is."
+  },
+  "message-13": {
+   "status": "scored",
+   "score": 2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "It states a hope for a stronger Israel and a fairer picture of it. That is a statement of values, not something made larger or smaller.",
+   "reason": "The line is a stated hope, but \"undistorted\" suggests without evidence that the current picture of Israel is distorted, which gives it a mild tilt.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "pathos",
+   "text": "and a more objective and undistorted picture of Israel as a nation and as a people."
+  }
+ }
+}

@@ -1,0 +1,198 @@
+{
+ "scored_at": "2026-12-12T12:57:05.421Z",
+ "cost_usd": 0,
+ "lines": {
+  "message-1": {
+   "status": "scored",
+   "score": 1.3,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "He politely declines to send a message and gives a plain reason. The question raised no failure or charge on his own side.",
+   "reason": "Mild, deferential decline with a plain reason, \"he's been at this longer than most of us,\" and no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "I don't know that I would have a message for him, because he's been at this longer than most of us."
+  },
+  "message-2": {
+   "status": "scored",
+   "score": 1.5,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "It describes Netanyahu's record in plain terms and doesn't shrink any failure or charge on the speaker's own side.",
+   "reason": "The superlative \"longest-serving prime minister in Israel's history\" is tied to a checkable record, and \"how the game is played\" is a mild idiom.",
+   "devices": [
+    "Citing the record"
+   ],
+   "device_detail": [
+    {
+     "label": "Citing the record",
+     "kind": "move",
+     "words": "longest-serving prime minister in Israel's history"
+    }
+   ],
+   "appeal": "logos",
+   "text": "He didn't get to be the longest-serving prime minister in Israel's history by not understanding how the game is played."
+  },
+  "message-3": {
+   "status": "scored",
+   "score": 2.3,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "The unfinished line frames Netanyahu with some sympathy, but nothing in it makes anything larger or smaller.",
+   "reason": "\"Accusations thrown at him\" and \"how he has been dealt with\" lean toward sympathy for Netanyahu, but the line is unfinished and doesn't name a verdict.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "pathos",
+   "text": "But I also think that if you look at how he has been dealt with and the accusations thrown at him,"
+  },
+  "message-6": {
+   "status": "scored",
+   "score": 2.2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"Very much the same thing\" makes a comparison in plain words, with no absolute, threat or epithet that enlarges it.",
+   "reason": "The line compares Trump's experience to the \"lawfare\" from the line before, which carries that framing over without adding any heated words of its own.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "pathos",
+   "text": "President Trump has experienced very much the same thing in America:"
+  },
+  "message-4": {
+   "status": "scored",
+   "score": 2.8,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "\"Lawfare\" gives a verdict of political persecution in place of a plain description of the legal cases.",
+   "reason": "Across both lines, the speaker uses \"lawfare\" and \"accusations thrown at him\" as his own words, taking Netanyahu's side of the legal fight while softening it with a question about raw feelings.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "pathos",
+   "text": "the lawfare that he has experienced, are there some raw feelings?"
+  },
+  "message-5": {
+   "status": "scored",
+   "score": 2.6,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"Of course there are\" plainly admits raw feelings without making them bigger or smaller.",
+   "reason": "Finishes a rhetorical question built on \"accusations thrown at him\" and \"the lawfare,\" taking Netanyahu's side of the story as the speaker's own framing.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "pathos",
+   "text": "Of course there are."
+  },
+  "message-8": {
+   "status": "scored",
+   "score": 2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"Extraordinary pressure\" is a firm description of the legal burden he just named, not an inflated claim.",
+   "reason": "A plain statement about the court cases, with one emphatic word, \"extraordinary\".",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "pathos",
+   "text": "But it still is extraordinary pressure,"
+  },
+  "message-9": {
+   "status": "scored",
+   "score": 3.6,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "The epithet \"derangement syndrome\" and the absolute \"anything good... no matter what\" make opposition bigger than the line supports and paint it as irrational.",
+   "reason": "The speaker uses the epithet \"Trump derangement syndrome\" himself and adds the sweeping \"can't see anything good... no matter what it is\" to dismiss critics.",
+   "devices": [
+    "Name-calling",
+    "Straw man"
+   ],
+   "device_detail": [
+    {
+     "label": "Name-calling",
+     "kind": "move",
+     "words": "Trump derangement syndrome"
+    },
+    {
+     "label": "Straw man",
+     "kind": "fallacy",
+     "words": "people can't see anything good"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "what we call in America Trump derangement syndrome, where people can't see anything good that President Trump does, no matter what it is."
+  },
+  "message-7": {
+   "status": "scored",
+   "score": 3,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "The speaker's own words \"ridiculous\" and \"usually dropped\" give a sweeping verdict instead of specifics about the cases.",
+   "reason": "The line compares Netanyahu's situation to Trump's and uses the speaker's own sweeping verdict, \"usually dropped\" and \"dismissed out of hand as ridiculous\", about the cases against Trump.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "pathos",
+   "text": "court cases filed, usually dropped, often dismissed out of hand as ridiculous."
+  },
+  "message-10": {
+   "status": "scored",
+   "score": 3.6,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "The walking-on-water joke turns press coverage into a sweeping claim that the paper would twist even a miracle into criticism.",
+   "reason": "A made-up joke about walking on water paints the Washington Post as hostile no matter what Trump does, and gives no example.",
+   "devices": [
+    "Straw man",
+    "Poisoning the well"
+   ],
+   "device_detail": [
+    {
+     "label": "Straw man",
+     "kind": "fallacy",
+     "words": "headlines in the Washington Post would read"
+    },
+    {
+     "label": "Poisoning the well",
+     "kind": "fallacy",
+     "words": "President Trump can't swim"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "I've often said, if President Trump walked across the surface of the Potomac River, the headlines in the Washington Post would read, President Trump can't swim."
+  },
+  "message-12": {
+   "status": "scored",
+   "score": 1.5,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"we all hope\" states a hope for a stronger relationship. It is a belief and does not answer a charge about his own side.",
+   "reason": "A plain statement of hope for \"a stronger Israel\" with only a mild upbeat tilt",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "pathos",
+   "text": "Look, it's something we all hope will result, ultimately, in a stronger Israel, a stronger U.S.-Israel relationship,"
+  },
+  "message-11": {
+   "status": "scored",
+   "score": 1.7,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"It is just the way it is\" closes the anecdote in calm, resigned words and doesn't make anything bigger itself.",
+   "reason": "A resigned wrap-up, \"that's the world we live in,\" with no loaded words of its own; it only closes the earlier media anecdote.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "pathos",
+   "text": "So that's the world we live in. It is just the way it is."
+  },
+  "message-13": {
+   "status": "scored",
+   "score": 2.2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "States a hope for \"a more objective and undistorted picture\" without enlarging or shrinking anything.",
+   "reason": "Mostly a stated hope, but \"undistorted\" implies the current picture of Israel is distorted.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "pathos",
+   "text": "and a more objective and undistorted picture of Israel as a nation and as a people."
+  }
+ }
+}

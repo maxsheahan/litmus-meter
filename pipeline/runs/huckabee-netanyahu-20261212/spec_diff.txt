@@ -1,0 +1,21 @@
+spec_diff: spec-v1.json against /home/user/litmus-meter/pipeline/reference/spec-reference-v1.json
+  justified  answer_row: added: {"ducked": 0, "answered": []}  -- D1 duck reading (duck-read.mjs on duck-plan.json, which adds line ids and said_before): 0 Ducked of 13 lines; line 1 reads 'answers' (he says he has no message), the rest read 'aside'
+  justified  card.answers_page: added: "how"  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  card.columns: added: [{"speaker": "Mike Huckabee", "name": "Mike Huckabee", "role": "U.S. ambassador   -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  card.header: added: {"label": "Trevor Phillips", "text": "\u201cIf you had a message for him [Netany  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  card.pages: added: [{"id": "lines", "title": "Line by line", "at": 0.0}, {"id": "used", "title": "W  -- v63+ card pages; at = seconds after close (the card is not in final.mp4: the spotlight end screen replaces it)
+  justified  card.parts: added: false  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  card.receipts: added: {"Mike Huckabee": []}  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  card.verdict: added: {"Mike Huckabee": {"c": "u", "stamp": "Played it up", "line": "5 of 13 played it  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  clips: added: [{"speaker": "Trevor Phillips", "at": 0.3, "question": true, "label": "Trevor Ph  -- v63 clips array: one question clip (Phillips's question) and one answer clip; no cut
+  justified  focus: added: {"format": "pivot", "lead": "appeal", "also": [], "calm": null, "why": "leaned o  -- spec.focus written by pick_focus.py --write (producer.md step 7c): the reading the spotlight end screen leads with; the reference predates it
+  justified  template: "template-meter65.html" -> "template-meter66.html"  -- template-meter66.html, the template producer.md names; the reference file still says 65
+  justified  lines[].call_at: line key the reference does not carry  -- template call_at (v27): claims with no underlined words land their call at their last word (the default), stated so check_short item 9 counts the needle from them; rebuild 3: the last claim's call lands at clip 104.2, as 'as a nation' ends, so the count reaches 13 of 13 claims about a second before the close (at its last word it landed 0.08 s before the join and the count read 5 of 12)
+  justified  lines[].call_at_words: line key the reference does not carry  -- the words the last claim's early call lands on (check_short item 5)
+  justified  lines[].chips: line key the reference does not carry  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  lines[].id: line key the reference does not carry  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  lines[].marks: line key the reference does not carry  -- the underlines, written by add_marks.py from picks.json and whisper word times (producer.md step 5a; the reference predates it); rebuild 1: four underlines' at0 (the fourth after the full check on the body) moved to the onsets check_short measured on the audio (whisper word times ran 0.37 to 0.87 s early there)
+  justified  lines[].short: line key the reference does not carry  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  lines[].who: line key the reference does not carry  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  report.speakers: added  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+PASS: 0 unjustified or failing, 19 justified

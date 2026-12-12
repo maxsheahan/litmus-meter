@@ -1,0 +1,274 @@
+{
+ "template": "template-meter66.html",
+ "speaker": "Mike Huckabee",
+ "occasion": "CBS News interview \u00b7 Dec. 11, 2026",
+ "voice": {
+  "file": "clip.mp4",
+  "video": "clip.mp4",
+  "start": 0.3,
+  "end": 105.6,
+  "fade_out": 0.04,
+  "cut_note": "clip.mp4 = CBS News's own video, 'Extended interview: Mike Huckabee on Eisenkot's call with Trump, what's next for Netanyahu' (cbsnews.com/video/extended-interview-mike-huckabee-on-gadi-eisenkots-call-with-trump-whats-next-for-netanyahu/, published Dec. 11, 2026; the page's own HLS stream, 1920x1080), source seconds 295.0 to 400.72 (only source 275 to 420 was downloaded, as src.mp4; clip second t = source 295.0 + t). Sound untouched. Picture: conformed from CBS's 29.97 fps to a constant 30 fps (one repeated frame about every 33 s), and from clip 105.167 the last frame of Huckabee is HELD by LITMUS: CBS cuts the camera to Phillips at clip 105.20, 0.02 s after Huckabee's last word, and the hold keeps Phillips's face from sitting under Huckabee's name for the last frames (audit v1 item 4). Footage in clip 0.30 (5 ms RMS: under -45 dB from source 294.5 to 295.6; Phillips's 'The' onset about clip 0.65). Footage out clip 105.60 (the template closes 0.4 s earlier, at clip 105.20, 0.02 s after his last word) (Huckabee's 'people.' ends about clip 105.18; under -55 dB from 105.18 to 105.70; Phillips's next question, 'You sound almost sympathetic to Mr. Netanyahu', starts about clip 105.75 and is outside), audio fade-out 0.04 s. No internal cut by LITMUS: one continuous take of the question and the whole answer. Dropped before the in point: the earlier part of the interview (the Trump-Eisenkot call). Dropped after: the rest of the interview."
+ },
+ "source_line": "Video and audio: CBS News, December 11, 2026. Scored by the LITMUS meter on December 12.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "Trevor Phillips",
+   "text": "The outgoing prime minister has promised to do all he can to bring down Mr. Eisenkot.",
+   "at": 0.66,
+   "until": 6.99,
+   "who": "<b>Trevor Phillips</b> CBS News"
+  },
+  {
+   "speaker": "Trevor Phillips",
+   "text": "Said yesterday, in terms, sooner than you think.",
+   "at": 6.99,
+   "until": 12.52,
+   "who": "<b>Trevor Phillips</b> CBS News"
+  },
+  {
+   "speaker": "Trevor Phillips",
+   "text": "If you had a message for him, what would it be?",
+   "at": 12.52,
+   "until": 17.05,
+   "who": "<b>Trevor Phillips</b> CBS News"
+  },
+  {
+   "speaker": "Mike Huckabee",
+   "text": "I don't know that I would have a message for him, because he's been at this longer than most of us.",
+   "at": 17.4,
+   "until": 22.84,
+   "who": "<b>Mike Huckabee</b> U.S. ambassador to Israel",
+   "chips": [],
+   "short": "No message for him",
+   "id": "message-c1"
+  },
+  {
+   "speaker": "Mike Huckabee",
+   "text": "He didn't get to be the longest-serving prime minister in Israel's history by not understanding how the game is played.",
+   "at": 22.84,
+   "until": 29.84,
+   "who": "<b>Mike Huckabee</b> U.S. ambassador to Israel",
+   "chips": [],
+   "short": "Knows how the game is played",
+   "id": "message-c2"
+  },
+  {
+   "speaker": "Mike Huckabee",
+   "text": "But I also think that if you look at how he has been dealt with and the accusations thrown at him,",
+   "at": 29.84,
+   "until": 38.83,
+   "who": "<b>Mike Huckabee</b> U.S. ambassador to Israel",
+   "chips": [],
+   "short": "How he has been dealt with",
+   "id": "message-c3"
+  },
+  {
+   "speaker": "Mike Huckabee",
+   "text": "the lawfare that he has experienced, are there some raw feelings?",
+   "at": 38.83,
+   "until": 45.0,
+   "who": "<b>Mike Huckabee</b> U.S. ambassador to Israel",
+   "chips": [],
+   "short": "The lawfare he has experienced",
+   "id": "message-c4"
+  },
+  {
+   "speaker": "Mike Huckabee",
+   "text": "Of course there are.",
+   "at": 45.0,
+   "until": 46.39,
+   "who": "<b>Mike Huckabee</b> U.S. ambassador to Israel",
+   "chips": [],
+   "short": "Of course there are",
+   "id": "message-c5"
+  },
+  {
+   "speaker": "Mike Huckabee",
+   "text": "President Trump has experienced very much the same thing in America:",
+   "at": 46.39,
+   "until": 50.12,
+   "who": "<b>Mike Huckabee</b> U.S. ambassador to Israel",
+   "chips": [],
+   "short": "Trump experienced the same",
+   "id": "message-c6"
+  },
+  {
+   "speaker": "Mike Huckabee",
+   "text": "court cases filed, usually dropped, often dismissed out of hand as ridiculous.",
+   "at": 50.12,
+   "until": 57.91,
+   "who": "<b>Mike Huckabee</b> U.S. ambassador to Israel",
+   "chips": [],
+   "short": "Court cases, dismissed as ridiculous",
+   "id": "message-c7"
+  },
+  {
+   "speaker": "Mike Huckabee",
+   "text": "But it still is extraordinary pressure,",
+   "at": 57.91,
+   "until": 62.0,
+   "who": "<b>Mike Huckabee</b> U.S. ambassador to Israel",
+   "chips": [],
+   "short": "Extraordinary pressure",
+   "id": "message-c8"
+  },
+  {
+   "speaker": "Mike Huckabee",
+   "text": "what we call in America Trump derangement syndrome, where people can't see anything good that President Trump does, no matter what it is.",
+   "at": 62.0,
+   "until": 70.88,
+   "who": "<b>Mike Huckabee</b> U.S. ambassador to Israel",
+   "chips": [],
+   "short": "Trump derangement syndrome",
+   "id": "message-c9"
+  },
+  {
+   "speaker": "Mike Huckabee",
+   "text": "I've often said, if President Trump walked across the surface of the Potomac River, the headlines in the Washington Post would read, President Trump can't swim.",
+   "at": 70.88,
+   "until": 82.1,
+   "who": "<b>Mike Huckabee</b> U.S. ambassador to Israel",
+   "chips": [],
+   "short": "\u201cPresident Trump can't swim\u201d",
+   "id": "message-c10"
+  },
+  {
+   "speaker": "Mike Huckabee",
+   "text": "So that's the world we live in. It is just the way it is.",
+   "at": 82.1,
+   "until": 87.04,
+   "who": "<b>Mike Huckabee</b> U.S. ambassador to Israel",
+   "chips": [],
+   "short": "The world we live in",
+   "id": "message-c11"
+  },
+  {
+   "speaker": "Mike Huckabee",
+   "text": "Look, it's something we all hope will result, ultimately, in a stronger Israel, a stronger U.S.-Israel relationship,",
+   "at": 87.04,
+   "until": 98.16,
+   "who": "<b>Mike Huckabee</b> U.S. ambassador to Israel",
+   "chips": [],
+   "short": "Hope for a stronger Israel",
+   "id": "message-c12"
+  },
+  {
+   "speaker": "Mike Huckabee",
+   "text": "and a more objective and undistorted picture of Israel as a nation and as a people.",
+   "at": 98.16,
+   "until": 105.2,
+   "who": "<b>Mike Huckabee</b> U.S. ambassador to Israel",
+   "chips": [],
+   "short": "An undistorted picture of Israel",
+   "id": "message-c13"
+  }
+ ],
+ "card": {
+  "pages": [
+   {
+    "id": "lines",
+    "title": "Line by line",
+    "at": 0.0
+   },
+   {
+    "id": "used",
+    "title": "What he used",
+    "at": 10.0
+   },
+   {
+    "id": "how",
+    "title": "How he spoke",
+    "at": 18.0
+   }
+  ],
+  "columns": [
+   {
+    "speaker": "Mike Huckabee",
+    "name": "Mike Huckabee",
+    "role": "U.S. ambassador to Israel",
+    "answers": {
+     "ducked": 0,
+     "asked": 1
+    }
+   }
+  ],
+  "verdict": {
+   "Mike Huckabee": {
+    "c": "u",
+    "stamp": "Played it up",
+    "line": "5 of 13 played it up."
+   }
+  },
+  "receipts": {
+   "Mike Huckabee": []
+  },
+  "header": {
+   "label": "Trevor Phillips",
+   "text": "\u201cIf you had a message for him [Netanyahu], what would it be?\u201d"
+  },
+  "answers_page": "how",
+  "parts": false,
+  "moves": true,
+  "lean": true,
+  "noUse": true,
+  "gap": 28
+ },
+ "target": {
+  "smaller": "",
+  "bigger": "critics as irrationally hostile to Trump",
+  "source": "calls-3run.json: no line reads as made smaller in any of the three runs, so there is no 'made smaller' text. What got bigger, word for word from video-readings.json inflates_what for message-9 ('what we call in America Trump derangement syndrome, where people can't see anything good that President Trump does, no matter what it is.'), the hottest played-up line.",
+  "scope": "line",
+  "from_at": 62.0
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmustimes.com",
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered"
+ },
+ "hold": {
+  "secs": 24.0
+ },
+ "reference_note": "Built from pipeline/reference/spec-reference-v1.json (Producer run huckabee-netanyahu-20261212).",
+ "clips": [
+  {
+   "speaker": "Trevor Phillips",
+   "at": 0.3,
+   "question": true,
+   "label": "Trevor Phillips",
+   "who": "<b>Trevor Phillips</b> CBS News",
+   "answerer": "Mike Huckabee",
+   "asked": "\u201cIf you had a message for him [Netanyahu], what would it be?\u201d"
+  },
+  {
+   "speaker": "Mike Huckabee",
+   "at": 17.4,
+   "label": "Trevor Phillips",
+   "who": "<b>Mike Huckabee</b> U.S. ambassador to Israel",
+   "asked": "\u201cIf you had a message for him [Netanyahu], what would it be?\u201d"
+  }
+ ],
+ "answer_row": {
+  "ducked": 0,
+  "answered": []
+ },
+ "deviations": {
+  "card.answers_page": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.columns": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.header": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.parts": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.receipts": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.verdict": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].chips": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].short": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].who": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].id": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "report.speakers": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.pages": "v63+ card pages; at = seconds after close (the card is not in final.mp4: the spotlight end screen replaces it)",
+  "clips": "v63 clips array: one question clip (Phillips's question) and one answer clip; no cut",
+  "answer_row": "D1 duck reading (duck-read.mjs on duck-plan.json, which adds line ids and said_before): 0 Ducked of 13 lines; line 1 reads 'answers' (he says he has no message), the rest read 'aside'",
+  "template": "template-meter66.html, the template producer.md names; the reference file still says 65",
+  "lines[].marks": "the underlines, written by add_marks.py from picks.json and whisper word times (producer.md step 5a; the reference predates it)"
+ }
+}

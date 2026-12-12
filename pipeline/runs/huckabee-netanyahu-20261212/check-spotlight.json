@@ -1,0 +1,41 @@
+{
+ "verdict": "PASS",
+ "close": 109.7,
+ "items": [
+  {
+   "item": "S1",
+   "verdict": "PASS",
+   "note": "1080x1920 30.00 fps, 118.900 s; intro 4.800 + body close 104.9 + end 9.200 = 118.900"
+  },
+  {
+   "item": "S2",
+   "verdict": "PASS",
+   "note": "mean luma diff vs each part's render: intro 0.1, intro end 0.1, body 0.0, body mid 0.0, end 0.0, end last 0.0"
+  },
+  {
+   "item": "S3",
+   "verdict": "PASS",
+   "note": "pivot intro: asked about \"Netanyahu's promise\", talked about 'Trump'"
+  },
+  {
+   "item": "S4",
+   "verdict": "PASS",
+   "note": "bed under the intro vs the Straight bed file: lag +12 ms, correlation 0.87 (the take B hits are cut to this bed starting at 0)"
+  },
+  {
+   "item": "S5",
+   "verdict": "PASS",
+   "note": "9 of 10 end-screen hits within one frame of a music onset (median 11 ms)"
+  },
+  {
+   "item": "S6",
+   "verdict": "PASS",
+   "note": "-14.7 LUFS, true peak -2.2 dBTP"
+  },
+  {
+   "item": "S7",
+   "verdict": "PASS",
+   "note": "{\"verdict\": \"PASS\", \"narration\": \"none\", \"file_end_s\": 118.9, \"tail_music_rms_dbfs\": -35.3, \"problems\": []}"
+  }
+ ]
+}

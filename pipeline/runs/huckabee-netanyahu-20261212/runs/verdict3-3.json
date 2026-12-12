@@ -1,0 +1,79 @@
+{
+ "verdict": {
+  "score": 2.9,
+  "band": "Mixed Signals",
+  "base": 2.91,
+  "raised": [
+   "2 distinct logical fallacies: Red herring, Straw man"
+  ],
+  "dims": {
+   "framing": 3,
+   "language": 2.9,
+   "sourcing": 3,
+   "fallacies": 3.2,
+   "structure": 2.4
+  },
+  "fallacies": [
+   {
+    "name": "Red herring",
+    "words": "President Trump has experienced very much the same thing in America:",
+    "def": "Swaps the question for an easier one to answer."
+   },
+   {
+    "name": "Straw man",
+    "words": "where people can't see anything good that President Trump does, no matter what it is",
+    "def": "Answers a weaker version of the other side."
+   }
+  ]
+ },
+ "style_name": "Declines the question, pivots to grievance",
+ "summary_text": "Asked what message he would give the outgoing prime minister, the speaker said he did not know that he would have one, because the former leader understands politics well. The speaker said Netanyahu has faced accusations and what he called lawfare, and that raw feelings are to be expected. He compared this to President Trump, who he said has faced court cases that were usually dropped or dismissed. The speaker described critics of the president as having Trump derangement syndrome and joked about how the Washington Post would cover him. He said he hopes the situation leads to a stronger Israel, a stronger U.S.-Israel relationship and a more objective picture of Israel.",
+ "why": "The reply does not give a message to Netanyahu and turns to Trump, using loaded labels such as \"the lawfare that he has experienced\" and \"Trump derangement syndrome\" without the other side's view.",
+ "line_stats": {
+  "lines": 13,
+  "score": 2.3,
+  "band": "Grounded",
+  "counts": {
+   "Proportionate": 1,
+   "Grounded": 7,
+   "Mixed Signals": 3,
+   "Running Hot": 2,
+   "Hyperbolic": 0
+  },
+  "hottest": [
+   {
+    "seq": 8,
+    "text": "what we call in America Trump derangement syndrome, where people can't see anything good that President Trump does, no matter what it is.",
+    "score": 3.6,
+    "reason": "The speaker uses the epithet \"Trump derangement syndrome\" himself and casts critics as people who \"can't see anything good... no matter what it is\"."
+   },
+   {
+    "seq": 9,
+    "text": "I've often said, if President Trump walked across the surface of the Potomac River, the headlines in the Washington Post would read, President Trump can't swim.",
+    "score": 3.6,
+    "reason": "The walking-on-water joke caricatures the Washington Post as hostile no matter what, which is ridicule rather than evidence."
+   },
+   {
+    "seq": 6,
+    "text": "court cases filed, usually dropped, often dismissed out of hand as ridiculous.",
+    "score": 3.1,
+    "reason": "Turns to Trump's own legal troubles and calls the cases \"usually dropped\" and \"ridiculous\" in his own voice, a broad verdict with no specifics."
+   }
+  ],
+  "calmest": [
+   {
+    "seq": 0,
+    "text": "I don't know that I would have a message for him, because he's been at this longer than most of us.",
+    "score": 1.3,
+    "reason": "A plain, deferential refusal to send a message, with a mild nod to Netanyahu's experience in \"been at this longer than most of us\"."
+   },
+   {
+    "seq": 11,
+    "text": "Look, it's something we all hope will result, ultimately, in a stronger Israel, a stronger U.S.-Israel relationship,",
+    "score": 1.5,
+    "reason": "A plain statement of hope for \"a stronger Israel\" with only a mild warm tilt in \"we all hope\"."
+   }
+  ]
+ },
+ "cost_usd": 0
+}
