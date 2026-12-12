@@ -81,8 +81,8 @@ paper by 05:15` and stop. Everything below must be uploaded by 05:40.
    fact instead). For the paper's page: `ffmpeg -ss <s0 end - 0.2> -i final.mp4 -frames:v 1 -vf scale=540:960 $R/thumb-540.jpg`.
 5. Upload: `package.json` = `{"title": <brief title>, "description": "https://litmustimes.com/\n\n<summary> LITMUS scored how
    <N> outlets told it.\n\nLITMUS scores the language, whatever the side.\nNarrated by the LITMUS anchor (synthetic voice).",
-   "tags": ["LITMUS", "news", <the people's names>], "category_id": "25", "social_text": "<title>\n<N> outlets, heat
-   <calmest> to <hottest>.\nhttps://litmustimes.com/"}` (`python3 $X/social_text.py package.json` must exit 0).
+   "tags": ["LITMUS", "news", <the people's names>], "category_id": "25", "social_text": "<title>\n<played n> of <N> outlets played it down.
+   Heat <calmest> to <hottest>.\nhttps://litmustimes.com/"} (line 2 must carry "n of N": social_text.py checks it)` (`python3 $X/social_text.py package.json` must exit 0).
    `LITMUS_UPLOAD_PRIVACY=unlisted python3 $X/upload_youtube.py $R/final.mp4 $R/package.json $R/thumb.jpg | tee $R/upload.json`.
    The 06:35 task makes it public once the live paper carries it.
 6. Hand back: `SHORT.txt` in `$R`: line 1 `slot: deep-dive`, line 2 `LITMUS-SHORT <id> unlisted <whole seconds> "<title>"
