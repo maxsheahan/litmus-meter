@@ -114,7 +114,7 @@ window.setData=function(d){D=d;
  if(d.bg){$("bgimg").style.backgroundImage=`url("${d.bg}")`;}
  $("lit").textContent="LITMUS";$("kick").textContent=" · "+(d.kicker||"THE STORY").toUpperCase();
  $("head").innerHTML=d.headline.split(/\s+/).map(w=>`<span class=w>${esc(w)}</span>`).join("");fit($("head"),560,56);
- $("faces").innerHTML=(d.people||[]).slice(0,4).map(p=>`<div class=face style="background-image:url('${p.photo}')"><span>${esc(p.name)}</span></div>`).join("");
+ $("faces").innerHTML=(d.people||[]).slice(0,4).map(p=>p.photo?`<div class=face style="background-image:url('${p.photo}')"><span>${esc(p.name)}</span></div>`:`<div class=face style="background:#3b3d43;display:flex;align-items:center;justify-content:center"><b style="font-family:A;font-weight:900;font-stretch:76%;font-size:64px;color:#F1F0ED;text-transform:uppercase;text-align:center;line-height:.95;padding:0 10px">${esc(p.name)}</b></div>`).join("");
  $("facts").innerHTML=d.facts.map((f,i)=>`<div class=fact id=f${i}><div class=big>${esc(f.big)}</div><div class=ftx>${esc(f.text)}</div>${f.src?`<div class=src>${esc(f.src)}</div>`:""}</div>`).join("");
  d.facts.forEach((f,i)=>{const b=$("f"+i).querySelector(".big");let fs=230;while(b.scrollWidth>828&&fs>90){fs-=6;b.style.fontSize=fs+"px";}fit($("f"+i).querySelector(".ftx"),520,40);});
  // heat lanes, calmest first

@@ -119,7 +119,8 @@ def build(story, brief):
         n_pd, n_j = ur.get("playedDown"), ur.get("judged")
         pd_m = next((m for m in story["members"] if m.get("articleId") == re_.get("articleId")), None)
         how = ((pd_m or {}).get("underplay") or {}).get("how") or []
-        think = brief.get("played_think") or (f"“{how[0]}”" if how else re_["think"])
+        think = (f"“{brief['played_think'].strip()}”" if brief.get("played_think")
+                 else f"“{how[0]}”" if how else re_["think"])
         if brief.get("played_think") and how and brief["played_think"].strip("“”\" ") not in how[0]:
             # a shorter wording is allowed, but it must be words from the report itself
             errs.append("played_think: must be words quoted from the report's own played-down line (underplay.how)")
