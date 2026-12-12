@@ -21,6 +21,7 @@ The run's prompt names the format, or says "any": then pick the format today's n
 - **Different events.** No two segments from the same hearing or the same interview, except in a `countdown`.
 - **The set is honest.** For `same-question`, write each asker's actual question beside the shared wording; if one differs in substance, drop that segment. Never trim an answer so that it looks like a different answer to the same question.
 - Never pitch an exchange already pitched (list them: `gh api "repos/maxsheahan/litmus-meter/issues?labels=pitch&state=all&per_page=50" --jq '.[]|[.number,.title]|@tsv'`).
+- Check the channel first (Max, 2026-12-10: "Carter? We already have a Carter video. And it's doing terribly. It's got 1 view."). List earlier pitches and Shorts on the same speaker or story (`gh api "repos/maxsheahan/litmus-meter/issues?labels=pitch&state=all&per_page=100" --jq '.[]|[.number,.title,.created_at]|@tsv'` and `git ls-remote origin 'refs/heads/claude/producer-*'`). If one exists, the pitch says so with its title and date and says what the new one adds; an older story says why it still earns the slot. Max picks people and format over timing, so stale is allowed when argued, never when unnoticed.
 
 ## Steps
 
