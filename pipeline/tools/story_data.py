@@ -131,7 +131,8 @@ def build(story, brief):
 
     data = {"format": "deep-dive", "slug": story["slug"], "kicker": brief.get("kicker") or "The story",
             "headline": brief["headline"], "people": brief.get("people", []), "facts": brief["facts"],
-            "outlets": outlets, "hot": hot, "two": two, "played": played, "next": brief["next"], "bg": brief.get("bg")}
+            "outlets": outlets, "hot": hot, "two": two, "played": played, "next": brief["next"], "bg": brief.get("bg"),
+            "beats": brief.get("beats") or {}, "tail": brief.get("tail", 2.0)}
     return data, errs
 
 

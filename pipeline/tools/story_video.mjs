@@ -25,7 +25,7 @@ await p.goto("file://" + page); await p.evaluate(() => document.fonts.ready);
 const total = await p.evaluate((x) => setData(x), d); await p.waitForTimeout(200);
 if (errs.length || !(total > 0)) { console.error("story_video: page error", errs.join(" | ")); await b.close(); process.exit(1); }
 // Safe-box gate: check every segment at its last settled frame.
-const plan = await p.evaluate(() => T.map((s) => ({ id: s.id, t: B(s.k1) - 0.1 })));
+const plan = await p.evaluate(() => T.map((s) => ({ id: s.id, start: +(B(s.k0) + 0.03 * (s.k0 > 0)).toFixed(3), t: +(B(s.k1) - 0.1).toFixed(3) })));
 const bad = [];
 for (const s of plan) {
   const o = await p.evaluate((t) => { frame(t); return [...document.querySelectorAll(".seg")].filter((e) => getComputedStyle(e).opacity !== "0")

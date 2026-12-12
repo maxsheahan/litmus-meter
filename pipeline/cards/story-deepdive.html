@@ -138,9 +138,9 @@ window.setData=function(d){D=d;
  $("next").innerHTML=`<div class=big>${esc(d.next.big)}</div><div class=ftx>${esc(d.next.text)}</div>`;
  {const b=$("next").querySelector(".big");let fs=230;while(b.scrollWidth>828&&fs>90){fs-=6;b.style.fontSize=fs+"px";}fit($("next").querySelector(".ftx"),560,40);}
  // segment plan in beats: intro 8, each fact 6, heat 4+lanes+6, two 10, played 14, next 8, end 8 (+ tail)
- let k=0;T=[];const seg=(id,beats)=>{T.push({id,k0:k,k1:k+beats});k+=beats;};
+ let k=0;T=[];const seg=(id,beats)=>{beats=Math.max(beats,(d.beats||{})[id]||0);T.push({id,k0:k,k1:k+beats});k+=beats;};
  seg("s0",10);d.facts.forEach((_,i)=>seg("f"+i,6));seg("s2",4+Math.ceil(n/2)+6);seg("s3",10);if(d.played)seg("s4",14);seg("s5",7);seg("s6",8);
- TOTAL=B(k)+0.03+2.0;return TOTAL;};
+ TOTAL=B(k)+0.03+(d.tail||2.0);return TOTAL;};
 function inSeg(t,s){const last=s===T[T.length-1];return t>=B(s.k0)-0.02&&(last||t<B(s.k1)-0.02);}
 function slideIn(el,t,t0,dx,dy,dur=0.32){const k=back((t-t0)/dur,1.4);el.style.opacity=t>=t0?1:0;el.style.transform=`translate(${(dx*(1-k)).toFixed(1)}px,${(dy*(1-k)).toFixed(1)}px)`;}
 function pop(el,t,t0,from=1.4,dur=0.22){const k=(t-t0)/dur;if(k<0){el.style.opacity=0;return}el.style.opacity=clamp(k*3);el.style.transform=`scale(${(from+(1-from)*back(k,1.6)).toFixed(4)})`;}
