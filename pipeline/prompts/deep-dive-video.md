@@ -91,6 +91,11 @@ paper by 05:15` and stop. Everything below must be uploaded by 05:40.
    <N> outlets told it.\n\nLITMUS scores the language, whatever the side.\nNarrated by the LITMUS anchor (synthetic voice).",
    "tags": ["LITMUS", "news", <the people's names>], "category_id": "25", "social_text": "<title>\n<n> of <N> reports played it down (the video's count).
    Heat <calmest> to <hottest>.\nhttps://litmustimes.com/"} (line 2 must carry "n of N": social_text.py checks it)` (`python3 $X/social_text.py package.json` must exit 0).
+   **Page match before upload (GATE, Max 2026-12-12 "we're deleting too much"):** `python3 $X/page_match.py $R` must print
+   PASS. It checks the card, narration, thumbnail, title and social line against the page's own numbers (played-down count
+   incl. the saga sum, outlet count, calmest/hottest heat, the Daily Deep Dive title). On a mismatch fix the brief, lines or
+   thumb.json and rebuild (at most twice); never upload a mismatch, and never upload twice to replace a video: a failed
+   gate means `status: failed page_match <reasons>` in SHORT.txt and an ALERT, not an upload.
    `LITMUS_UPLOAD_PRIVACY=unlisted python3 $X/upload_youtube.py $R/final.mp4 $R/package.json $R/thumb.jpg | tee $R/upload.json`.
    The 06:35 task makes it public once the live paper carries it.
 6. Hand back: `SHORT.txt` in `$R`: line 1 `slot: deep-dive`, line 2 `LITMUS-SHORT <id> unlisted <whole seconds> "<title>"
