@@ -117,6 +117,11 @@ def build(story, brief):
     re_ = story.get("readersEye")
     if re_ and ur.get("playedDown"):
         n_pd, n_j = ur.get("playedDown"), ur.get("judged")
+        # The page counts a saga's developments together (litmus-client lib/underplayRead.ts autoRead), so when the run
+        # hands over the saga's summed read the video shows the same count as the page it sits on.
+        sr = story.get("sagaRead")
+        if sr and sr.get("judged"):
+            n_pd, n_j = sr.get("playedDown"), sr.get("judged")
         pd_m = next((m for m in story["members"] if m.get("articleId") == re_.get("articleId")), None)
         how = ((pd_m or {}).get("underplay") or {}).get("how") or []
         think = (f"“{brief['played_think'].strip()}”" if brief.get("played_think")
@@ -126,7 +131,7 @@ def build(story, brief):
             errs.append("played_think: must be words quoted from the report's own played-down line (underplay.how)")
         know = brief.get("played_know") or re_["know"]
         check_text("played_know", know)
-        played = {"label": f"PLAYED DOWN BY {n_pd} OF {n_j}" if n_j else "PLAYED DOWN",
+        played = {"label": f"{n_pd} OF {n_j} REPORTS PLAYED IT DOWN" if n_j else "PLAYED DOWN",
                   "from": outlet(re_["outlet"]), "think": think, "knowFrom": re_["knowFrom"], "know": know,
                   "photo": brief.get("played_photo")}
 
