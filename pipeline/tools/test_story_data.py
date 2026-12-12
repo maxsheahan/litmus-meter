@@ -36,7 +36,13 @@ class T(unittest.TestCase):
         self.assertTrue(d["hot"]["opinion"])
         self.assertEqual((d["two"]["a"]["outlet"], d["two"]["b"]["outlet"]), ("Fox News", "NBC News"))  # opinion left out
         self.assertEqual(d["played"]["think"], "“It passed without drama.”")
-        self.assertEqual(d["played"]["label"], "PLAYED DOWN BY 1 OF 5")
+        self.assertEqual(d["played"]["label"], "1 OF 5 REPORTS PLAYED IT DOWN")
+
+    def test_saga_count_matches_page(self):
+        st = story(); st["sagaRead"] = {"playedDown": 15, "judged": 38, "stories": 4}
+        d, e = build(st, brief())
+        self.assertEqual(e, [])
+        self.assertEqual(d["played"]["label"], "15 OF 38 REPORTS PLAYED IT DOWN")
 
     def test_number_not_in_story(self):
         _, e = build(story(), brief(facts=[{"big": "4 hours", "text": "to spare"}, {"big": "82-14", "text": "x"}]))

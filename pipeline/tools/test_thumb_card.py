@@ -47,3 +47,20 @@ class Check(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+DD = {"layout": "deepdive", "headline": "Shutdown *stopgap*", "heat": {"dots": [1.0, 2.5, 4.6]}, "tally": "_15 of 38_ played it down",
+      "panels": [{"photo": "a.jpg", "name": "THUNE"}, {"photo": "b.jpg", "name": "JOHNSON"}]}
+
+
+class DeepDive(unittest.TestCase):
+    def test_good_deepdive_passes(self):
+        r = check(DD); self.assertEqual(r.returncode, 0, r.stderr)
+
+    def test_abstract_long_headline_fails(self):
+        d = json.loads(json.dumps(DD)); d["headline"] = "How seven outlets told the shutdown deal"
+        r = check(d); self.assertEqual(r.returncode, 1); self.assertIn("22 characters", r.stderr)
+
+    def test_needs_heat_dots(self):
+        d = json.loads(json.dumps(DD)); del d["heat"]
+        r = check(d); self.assertEqual(r.returncode, 1); self.assertIn("heat.dots", r.stderr)

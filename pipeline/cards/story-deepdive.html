@@ -22,6 +22,7 @@ body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#23
 .mk{display:flex;align-items:center;gap:12px;font-family:A;font-weight:900;font-size:26px;letter-spacing:.2em;height:28px;color:var(--ink)}
 .ramp{display:flex;gap:4px;align-items:flex-end}.ramp i{width:8px;height:22px;border-radius:2px;transform-origin:50% 100%}
 .tag{position:absolute;left:60px;top:250px;font-family:A;font-weight:900;font-stretch:80%;font-size:40px;letter-spacing:.2em;color:var(--paper);display:flex;align-items:center;gap:14px}
+.tag.long{letter-spacing:.1em}
 .tag b{display:inline-block;width:14px;height:44px;background:var(--paper)}
 .hd{font-family:A;font-weight:900;font-stretch:76%;text-transform:uppercase;line-height:.95;font-size:92px}
 .hd .w{display:inline-block;margin-right:.18em;transform-origin:50% 70%}
@@ -130,7 +131,7 @@ window.setData=function(d){D=d;
  fit($("hlAt"),330,40);fit($("hlBt"),330,40);
  const ha=$("hlA").getBoundingClientRect();$("hlB").style.top=Math.max(820,ha.bottom+60)+"px";
  // played down
- if(d.played){$("pdlab").textContent=d.played.label;
+ if(d.played){$("pdlab").textContent=d.played.label;if(d.played.label.length>24)$("pdlab").closest(".tag").classList.add("long");
   $("pdAl").textContent=`From ${d.played.from} alone, you'd think:`;$("pdAt").innerHTML=esc(d.played.think);
   $("pdBl").textContent=`From ${d.played.knowFrom}, you'd also know:`;
   $("pdBt").innerHTML=(d.played.photo?`<div class=mini style="background-image:url('${d.played.photo}')"></div>`:"")+esc(d.played.know);

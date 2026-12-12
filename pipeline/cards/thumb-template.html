@@ -19,6 +19,10 @@ body{width:1080px;height:1920px;overflow:hidden;background:var(--ink);font-famil
 .up{color:var(--up2)}.down{color:var(--down2)}
 .name{position:absolute;font-weight:900;font-stretch:72%;text-transform:uppercase;background:#fff;color:var(--ink);padding:6px 14px 2px;line-height:1;white-space:nowrap;overflow:hidden}
 .fade{position:absolute;left:0;right:0}
+.series{position:absolute;left:60px;top:150px;background:var(--up2);color:var(--ink);font-weight:900;font-stretch:80%;text-transform:uppercase;letter-spacing:.08em;font-size:64px;line-height:1;padding:14px 22px 8px;white-space:nowrap}
+.lane{position:absolute;left:60px;width:960px;height:26px;border-radius:13px;background:linear-gradient(90deg,var(--down2),#d7a27a,var(--up2))}
+.dot{position:absolute;width:50px;height:50px;border-radius:50%;border:6px solid var(--ink);margin-left:-25px}
+.sc{position:absolute;font-weight:800;font-stretch:85%;font-size:46px;letter-spacing:.06em;text-transform:uppercase}
 .band{position:absolute;left:0;right:0;top:922px;height:72px;background:var(--ink);text-align:center;font-weight:900;font-stretch:85%;letter-spacing:.05em;text-transform:uppercase;font-size:62px;line-height:76px;white-space:nowrap}
 em{font-style:normal;color:var(--up2)} em.d{color:var(--down2)}
 </style></head><body><div id="root"></div>
@@ -93,6 +97,25 @@ const L = {
       h += stamp(p.stamp, `right:${1080 - x - W + 14}px;top:${y + H - 180}px;font-size:${p.stamp && p.stamp.text.length > 7 ? 56 : 70}px;transform:rotate(${p.stamp && p.stamp.tone === "down" ? 5 : -6}deg)`);
     });
     if (d.tally) h += `<div class="hl" data-text style="left:56px;top:${560 + Math.ceil(rest.length / 2) * 440 + 20}px;font-size:76px;font-stretch:80%">${acc(d.tally)}</div>`;
+    return h;
+  },
+  deepdive(d) {
+    const P = d.panels; let h = BRAND;
+    h += `<div class="series" data-text>${esc(d.series || "Daily Deep Dive")}</div>`;
+    h += `<div class="hl" data-text style="left:56px;top:270px;font-size:${d.headline.replace(/[*_]/g, "").length > 12 ? 168 : 230}px;white-space:normal;width:980px">${acc(d.headline).replace(/\n/g, "<br>")}</div>`;
+    const y = 600, H = 680, n = P.length, W = Math.floor((1040 - (n - 1) * 12) / n);
+    P.forEach((p, i) => {
+      const x = 20 + i * (W + 12);
+      h += photo(p, x, y, W, H, `background-size:cover;background-position:${p.focus || "50% 15%"}`);
+      h += `<div class="name" data-text style="left:${x}px;top:${y + H - 4}px;width:${W}px;font-size:${n > 3 ? 40 : 50}px;text-align:center">${esc(p.name)}</div>`;
+    });
+    const ly = 1580, dots = d.heat.dots, lo = Math.min(...dots), hi = Math.max(...dots);
+    h += `<div class="lane" style="top:${ly}px"></div>`;
+    dots.forEach((v) => { const c = v >= 2.5 ? "var(--up2)" : v <= 1.5 ? "var(--down2)" : "#d7a27a";
+      h += `<div class="dot" style="left:${60 + (v - 1) / 4 * 960}px;top:${ly - 12}px;background:${c}"></div>`; });
+    h += `<div class="sc" data-text style="left:60px;top:${ly + 56}px;color:var(--down2)">Calm ${lo.toFixed(1)}</div>`;
+    h += `<div class="sc" data-text style="right:60px;top:${ly + 56}px;color:var(--up2)">Hot ${hi.toFixed(1)}</div>`;
+    if (d.tally) h += `<div class="hl" data-text style="left:56px;top:1410px;font-size:84px;font-stretch:80%">${acc(d.tally)}</div>`;
     return h;
   },
 };
