@@ -1,0 +1,1749 @@
+{
+ "res": {
+  "pirro-meth-bust-20261213": {
+   "lines": 19,
+   "claims_new": 18,
+   "up_new": 13,
+   "live_claims": 18,
+   "live_up": 7,
+   "old_ctrl_up": 8,
+   "old_ctrl_claims": 18,
+   "n_new": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ]
+  },
+  "lara-trump-mullin-20261213": {
+   "lines": 4,
+   "claims_new": 4,
+   "up_new": 4,
+   "live_claims": 4,
+   "live_up": 1,
+   "old_ctrl_up": 1,
+   "old_ctrl_claims": 4,
+   "n_new": [
+    3,
+    3,
+    3,
+    3
+   ]
+  },
+  "kelly-appeal-20261212": {
+   "lines": 24,
+   "claims_new": 23,
+   "up_new": 7,
+   "live_claims": 23,
+   "live_up": 6,
+   "old_ctrl_up": 7,
+   "old_ctrl_claims": 23,
+   "n_new": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ]
+  },
+  "huckabee-netanyahu-20261212": {
+   "lines": 13,
+   "claims_new": 13,
+   "up_new": 5,
+   "live_claims": 13,
+   "live_up": 5,
+   "old_ctrl_up": null,
+   "old_ctrl_claims": null,
+   "n_new": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ]
+  },
+  "warsh-email-20261210": {
+   "lines": 12,
+   "claims_new": 11,
+   "up_new": 0,
+   "live_claims": 11,
+   "live_up": 0,
+   "old_ctrl_up": null,
+   "old_ctrl_claims": null,
+   "n_new": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ]
+  }
+ },
+ "rows": {
+  "pirro-meth-bust-20261213": [
+   {
+    "i": 1,
+    "text": "Well, the interesting part of this, Kayleigh, is that a year ago I was in Houston,",
+    "new": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "new_claim": [
+     false,
+     true,
+     true
+    ],
+    "old": [
+     "straight"
+    ],
+    "live": "straight",
+    "why": [
+     "A setup line that only says where and when stays straight.",
+     "A setup line that only says where and when, \"a year ago I was in Houston\", with no size claimed yet.",
+     "A setup line that only says where and when, \"a year ago I was in Houston\", with no size claimed."
+    ]
+   },
+   {
+    "i": 2,
+    "text": "saying that we had just had the largest precursor of methamphetamine bust in American history,",
+    "new": [
+     "overplaying",
+     "overplaying",
+     "overplaying"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [
+     "straight"
+    ],
+    "live": "straight",
+    "why": [
+     "A record, 'the largest ... in American history', is claimed for her own side without naming who measured it.",
+     "Claims a record for her own side, \"largest ... bust in American history\", with no outside source named in the line.",
+     "Claims a record for her own side, the largest bust in American history, without naming an outside source for it."
+    ]
+   },
+   {
+    "i": 3,
+    "text": "and this year we went back and shattered it.",
+    "new": [
+     "overplaying",
+     "overplaying",
+     "overplaying"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [
+     "straight"
+    ],
+    "live": "straight",
+    "why": [
+     "A record claimed for her own office's results, shattered it, with no outside source named in the line.",
+     "Claims her own side broke its own record, with shattered and no outside source named for the ranking.",
+     "A record claimed for her own side's results with \"shattered it\" and no outside source named in the line."
+    ]
+   },
+   {
+    "i": 4,
+    "text": "We doubled it.",
+    "new": [
+     "overplaying",
+     "overplaying",
+     "overplaying"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [
+     "straight"
+    ],
+    "live": "straight",
+    "why": [
+     "Adds a size, doubled, to the boast in the line before about her own side's record, with no outside source.",
+     "Doubled is a multiplier claimed for the speaker's own side's results with no outside source named.",
+     "Adds a size, \"doubled\", to the own-side record boast in the previous line, with no outside source named."
+    ]
+   },
+   {
+    "i": 5,
+    "text": "And it's an indication of two things.",
+    "new": [
+     "overplaying",
+     "straight",
+     "overplaying"
+    ],
+    "new_claim": [
+     false,
+     false,
+     false
+    ],
+    "old": [
+     "straight"
+    ],
+    "live": "noclaim",
+    "why": [
+     "A transition inside the stretch boasting the record was shattered and doubled, so it takes that call.",
+     "A transition that only announces two points to come and adds no size of its own.",
+     "A transition inside the stretch boasting the office shattered and doubled its own record, so it takes that call."
+    ]
+   },
+   {
+    "i": 6,
+    "text": "It's an indication that the cartels are relentless in their determination to try to get these drugs to the United States,",
+    "new": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [
+     "straight"
+    ],
+    "live": "straight",
+    "why": [
+     "A firm charge about the cartels' determination, made in plain words without a boast about her own side.",
+     "A firm characterization of the cartels' effort, offered as what the seizure shows.",
+     "A firm charge about the cartels' intent, \"relentless in their determination\", made in words that fit the subject."
+    ]
+   },
+   {
+    "i": 7,
+    "text": "to get the poison into our neighborhoods, our families, our schools.",
+    "new": [
+     "overplaying",
+     "overplaying",
+     "overplaying"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [
+     "overplaying"
+    ],
+    "live": "bigger",
+    "why": [
+     "'the poison' into 'our families, our schools' enlarges the threat to the listener past the seizure being described.",
+     "Calls the drugs \"the poison\" headed for \"our families, our schools\", enlarging the threat into homes and schools past the seizure being asked about.",
+     "'the poison' reaching 'our families, our schools' enlarges the threat to frame the cartels' aim at the listener's home."
+    ]
+   },
+   {
+    "i": 8,
+    "text": "And it also is an indication that with President Trump and his creation of and designation of these cartels as transnational organizations, foreign terrorist organizations,",
+    "new": [
+     "overplaying",
+     "overplaying",
+     "overplaying"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [
+     "straight"
+    ],
+    "live": "straight",
+    "why": [
+     "Sets up credit for the seizure to President Trump and his designation, with no link shown in the line.",
+     "Gives the speaker's own side, President Trump and his designation, credit for the seizure with no link shown in the line.",
+     "Sets up credit for the seizure to President Trump's designation of the cartels, an own-side cause given with no link shown in the line."
+    ]
+   },
+   {
+    "i": 9,
+    "text": "we have the ability to seize these precursor chemicals.",
+    "new": [
+     "straight",
+     "overplaying",
+     "overplaying"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [
+     "straight"
+    ],
+    "live": "straight",
+    "why": [
+     "Names a legal mechanism, the terrorist designation, as the reason \"we have the ability to seize\"; the link is shown in the thought.",
+     "Gives President Trump's designation credit as the cause of \"we have the ability to seize\", own-side credit with no link shown.",
+     "Credits the seizure ability to President Trump and his creation of the designations, own-side credit for a good outcome."
+    ]
+   },
+   {
+    "i": 10,
+    "text": "Here there was 468,000 kilograms from the high seas, forced them into a port so that we can take these precursor chemicals,",
+    "new": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [
+     "straight"
+    ],
+    "live": "straight",
+    "why": [
+     "Gives a count and describes how the seizure happened, with no record, ranking or credit claim in the line.",
+     "A plain count and description of the operation, \"468,000 kilograms\", with no record or credit claim.",
+     "Gives a count and what was done, \"forced them into a port\", with no record, ranking or credit claimed in the line."
+    ]
+   },
+   {
+    "i": 11,
+    "text": "that in the end, Kayleigh, amount to two and a half billion individual doses.",
+    "new": [
+     "overplaying",
+     "overplaying",
+     "overplaying"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [
+     "straight"
+    ],
+    "live": "straight",
+    "why": [
+     "adds a size to the office's own seizure with two and a half billion doses, no outside source named",
+     "Adds an unsourced size, \"two and a half billion individual doses\", to her own office's seizure result.",
+     "Adds an unsourced size, \"two and a half billion individual doses\", to her own office's seizure."
+    ]
+   },
+   {
+    "i": 12,
+    "text": "You know, that is a poison, that they are willing, these cartels, to murder, to torture, to kidnap.",
+    "new": [
+     "overplaying",
+     "straight",
+     "straight"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [
+     "overplaying"
+    ],
+    "live": "straight",
+    "why": [
+     "Answers 'how did you do it' by enlarging the threat with 'poison' and 'murder, to torture, to kidnap'.",
+     "A charge against the cartels in strong words that match a serious subject; no own-side record or credit claimed in this line.",
+     "A firm charge against the cartels in strong words that match a serious subject."
+    ]
+   },
+   {
+    "i": 13,
+    "text": "The violence is inevitable in these sales, and we are on top of it because of the ability.",
+    "new": [
+     "overplaying",
+     "overplaying",
+     "overplaying"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [
+     "overplaying"
+    ],
+    "live": "bigger",
+    "why": [
+     "Claims credit for her own side with we are on top of it and calls the violence inevitable, with no link shown.",
+     "\"we are on top of it\" credits the speaker's own side with control, with no link shown in the line.",
+     "\"We are on top of it\" credits her own side's handling with no link shown in the line."
+    ]
+   },
+   {
+    "i": 14,
+    "text": "And you know, President Trump was the first person to recognize that we can not only get these drugs when they're here,",
+    "new": [
+     "overplaying",
+     "overplaying",
+     "overplaying"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [
+     "overplaying"
+    ],
+    "live": "bigger",
+    "why": [
+     "Claims an unsourced first, the first person to recognize, for her own side's leader.",
+     "Claims a first for her own side's leader, \"the first person to recognize\", with no outside source named.",
+     "Claims an unsourced first for her own side's leader, 'the first person to recognize', crediting him for the approach."
+    ]
+   },
+   {
+    "i": 15,
+    "text": "but get them before they come to our shores.",
+    "new": [
+     "overplaying",
+     "overplaying",
+     "overplaying"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [
+     "overplaying"
+    ],
+    "live": "bigger",
+    "why": [
+     "Finishes a claim that Trump was the first person to see this, an unsourced first credited to the speaker's own side.",
+     "Finishes crediting President Trump as the first person to recognize the strategy, an own-side first with no outside source.",
+     "Finishes 'President Trump was the first person to recognize', an unsourced first credited to her own side."
+    ]
+   },
+   {
+    "i": 16,
+    "text": "And that's why we are working so hard, because now we have the opportunity to stop it.",
+    "new": [
+     "straight",
+     "straight",
+     "overplaying"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [
+     "straight"
+    ],
+    "live": "straight",
+    "why": [
+     "Describes effort and an intent to \"stop it\"; claims no record or result for her side.",
+     "a statement of effort and intent in answer to how it was done, with no record or sweeping claim in the line",
+     "Working so hard is a judgment word about her own side's effort, a mild boast following the credit given to the president."
+    ]
+   },
+   {
+    "i": 17,
+    "text": "And fentanyl deaths are lower than ever,",
+    "new": [
+     "overplaying",
+     "overplaying",
+     "overplaying"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [
+     "overplaying"
+    ],
+    "live": "bigger",
+    "why": [
+     "\"lower than ever\" claims a record for her own side's results without naming an outside source.",
+     "Claims a record, \"lower than ever\", for her own side's results without naming who measured it.",
+     "A record, \"lower than ever\", claimed for her own side's results with no outside source named."
+    ]
+   },
+   {
+    "i": 18,
+    "text": "meth deaths are lower than ever.",
+    "new": [
+     "overplaying",
+     "overplaying",
+     "overplaying"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [
+     "overplaying"
+    ],
+    "live": "bigger",
+    "why": [
+     "\"lower than ever\" claims a record for the speaker's own side's results with no outside source named.",
+     "Claims a record, \"lower than ever\", for her own side's results without naming who measured it.",
+     "'lower than ever' claims a record for her side's results with no outside source named."
+    ]
+   },
+   {
+    "i": 19,
+    "text": "I mean, it's working, Kayleigh.",
+    "new": [
+     "overplaying",
+     "overplaying",
+     "overplaying"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [
+     "overplaying"
+    ],
+    "live": "bigger",
+    "why": [
+     "Own-side credit: \"it's working\" claims the policy caused the lower deaths with no link shown in the line.",
+     "Gives the speaker's own side credit with it's working, with no link shown between the policy and the outcome.",
+     "\"it's working\" credits the speaker's own side for the outcomes with no link shown in the line."
+    ]
+   }
+  ],
+  "lara-trump-mullin-20261213": [
+   {
+    "i": 1,
+    "text": "Well, you see it already, President Trump's initiative by setting up the Homeland Security Task Force, which is what all of us are a part of right now.",
+    "new": [
+     "overplaying",
+     "overplaying",
+     "overplaying"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [
+     "straight"
+    ],
+    "live": "straight",
+    "why": [
+     "Credits the good outcome to President Trump's initiative with \"you see it already\" and no link shown.",
+     "Gives credit for results to President Trump's initiative, \"you see it already,\" with no link shown.",
+     "Gives President Trump's initiative credit for a result you see already, with no link shown in the line."
+    ]
+   },
+   {
+    "i": 2,
+    "text": "Because of that task force, we've been able to see drug overdoses reduce throughout America by 30%.",
+    "new": [
+     "overplaying",
+     "overplaying",
+     "overplaying"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [
+     "straight"
+    ],
+    "live": "straight",
+    "why": [
+     "Gives the speaker's own task force credit for a 30% national overdose drop with \"because of that task force\", no link shown in the line.",
+     "Credits the speaker's own task force as the cause of a 30% national overdose drop, with no link shown in the line.",
+     "Credits the own-side task force as the cause of a 30% overdose drop with no outside source or link in the line."
+    ]
+   },
+   {
+    "i": 3,
+    "text": "We're seeing drug overdoses with fentanyl dropping down to by 45%, which that equals 47,000 deaths,",
+    "new": [
+     "overplaying",
+     "overplaying",
+     "overplaying"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [
+     "straight"
+    ],
+    "live": "straight",
+    "why": [
+     "Adds a size, 45% and 47,000 deaths, to the credit just given to the task force, with no outside source named.",
+     "Carries the task force credit from the prior line, claiming a 45% drop and 47,000 deaths with no outside source named.",
+     "Adds a size, \"45%\" and \"47,000 deaths\", to the credit just given to the task force, with no outside source named."
+    ]
+   },
+   {
+    "i": 4,
+    "text": "and it's because of President Trump's leadership and the team that he has put together, that we're able to use the full force of the United States government.",
+    "new": [
+     "overplaying",
+     "overplaying",
+     "overplaying"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [
+     "overplaying"
+    ],
+    "live": "bigger",
+    "why": [
+     "Credits the overdose drop to \"President Trump's leadership\" as its cause with no link shown in the line.",
+     "Credits the overdose drop to \"President Trump's leadership\", own-side credit with no link shown in the line.",
+     "Gives credit for the overdose drop to President Trump's leadership with no link shown in the line, an own-side credit claim."
+    ]
+   }
+  ],
+  "kelly-appeal-20261212": [
+   {
+    "i": 1,
+    "text": "Yeah, five minutes ago.",
+    "new": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "new_claim": [
+     false,
+     false,
+     false
+    ],
+    "old": [
+     "straight"
+    ],
+    "live": "noclaim",
+    "why": [
+     "Kelly only confirms when the appeal was announced with \"five minutes ago\"; nothing is enlarged or shrunk.",
+     "Yeah, five minutes ago only confirms when the appeal was announced.",
+     "a short aside confirming when the appeal was announced, nothing enlarged or shrunk"
+    ]
+   },
+   {
+    "i": 2,
+    "text": "So the First Amendment is the foundation of our constitutional rights and freedoms.",
+    "new": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [
+     "straight"
+    ],
+    "live": "straight",
+    "why": [
+     "A statement of values about the First Amendment, said in plain words.",
+     "A statement of values about the First Amendment, said in plain words with nothing enlarged.",
+     "A statement of values about the First Amendment, said in plain words."
+    ]
+   },
+   {
+    "i": 3,
+    "text": "And we want service members, especially, you know, to have a role in our public discourse,",
+    "new": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [
+     "straight"
+    ],
+    "live": "straight",
+    "why": [
+     "A statement of values about service members in public discourse, said plainly.",
+     "A statement of values in plain words, \"we want service members to have a role\", with nothing enlarged or shrunk.",
+     "A statement of values about service members in public discourse, said plainly."
+    ]
+   },
+   {
+    "i": 4,
+    "text": "especially when it comes to military issues and national security issues.",
+    "new": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [
+     "straight"
+    ],
+    "live": "straight",
+    "why": [
+     "A statement of values about service members speaking on military and security issues, said plainly.",
+     "A statement of values about service members in public discourse, said in plain words.",
+     "Finishes a statement of values about service members having a role in discourse on military issues; nothing enlarged or shrunk."
+    ]
+   },
+   {
+    "i": 5,
+    "text": "I'm on the Senate Armed Services Committee. It's my job.",
+    "new": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [
+     "straight"
+    ],
+    "live": "straight",
+    "why": [
+     "Biography and role, \"It's my job\", stated plainly as the basis for speaking on military issues.",
+     "Biography and role stated plainly, \"It's my job\", with nothing enlarged or shrunk.",
+     "Biography and a statement of role, 'It's my job', said plainly."
+    ]
+   },
+   {
+    "i": 6,
+    "text": "I was elected to be the side of accountability, on the side of Congress, on the side of the people.",
+    "new": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [
+     "straight"
+    ],
+    "live": "straight",
+    "why": [
+     "A statement of values and role, \"elected to be the side of accountability\", not a boast or a shrunk charge.",
+     "A statement of values and role, \"on the side of accountability\", with no record or boast claimed.",
+     "A statement of values and his role, \"elected to be the side of accountability\", not enlarging or shrinking anything."
+    ]
+   },
+   {
+    "i": 7,
+    "text": "They don't like that. They don't like people speaking out against them.",
+    "new": [
+     "overplaying",
+     "straight",
+     "overplaying"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [
+     "overplaying"
+    ],
+    "live": "bigger",
+    "why": [
+     "Answers the appeal news by claiming a motive, that they dislike people speaking out against them, rather than describing the appeal itself.",
+     "A firm charge about why the other side is appealing, said in plain words without absolutes or epithets.",
+     "Claims a motive for the appeal, that they dislike people speaking out against them, beyond what the line shows."
+    ]
+   },
+   {
+    "i": 8,
+    "text": "I said something, the president, and then, like, he said I should be hanged.",
+    "new": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [
+     "straight"
+    ],
+    "live": "straight",
+    "why": [
+     "A specific charge in plain words, relaying what the president said about him.",
+     "A charge in plain words with a specific relayed statement; not enlarged past what the line supports.",
+     "A specific charge about the president's words, relayed plainly, not enlarged past what the line says."
+    ]
+   },
+   {
+    "i": 9,
+    "text": "Then they tried to indict us and throw us in jail.",
+    "new": [
+     "straight",
+     "overplaying",
+     "overplaying"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [
+     "overplaying"
+    ],
+    "live": "straight",
+    "why": [
+     "A specific charge about an indictment attempt in firm words, not enlarged past what the line states.",
+     "Casts himself and colleagues as the ones attacked, with throw us in jail enlarging the threat past the indictment attempt.",
+     "Casts himself as the one attacked and enlarges an indictment attempt into throw us in jail."
+    ]
+   },
+   {
+    "i": 10,
+    "text": "And then because I served 25 years in the Navy, that's why they were able to go out after me,",
+    "new": [
+     "overplaying",
+     "overplaying",
+     "overplaying"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [
+     "overplaying"
+    ],
+    "live": "bigger",
+    "why": [
+     "Casts himself as the one attacked with go out after me, in reply to the appeal news.",
+     "He casts himself as the one attacked, \"they were able to go out after me\", tying it to his 25 years of service.",
+     "\"go out after me\" casts the speaker as the one attacked, enlarging the motive behind the action against him."
+    ]
+   },
+   {
+    "i": 11,
+    "text": "because I had this long service and I'm retired.",
+    "new": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [
+     "straight"
+    ],
+    "live": "straight",
+    "why": [
+     "Plain biography explaining why he could be targeted; 'long service' and 'retired' state his status without enlarging it.",
+     "'long service and I'm retired' plainly explains the basis for the action against him, without enlarging it.",
+     "Plain biography, 'long service and I'm retired', explaining why the Pentagon could act against him."
+    ]
+   },
+   {
+    "i": 12,
+    "text": "They try to take away my pension and my rank.",
+    "new": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [
+     "straight"
+    ],
+    "live": "straight",
+    "why": [
+     "'take away my pension and my rank' names the specific penalty in plain words without enlarging it.",
+     "A specific charge in plain words naming the pension and rank at stake, not enlarged.",
+     "A charge in plain words with specifics, the pension and rank, nothing enlarged past that."
+    ]
+   },
+   {
+    "i": 13,
+    "text": "But I'm not backing down from these guys, no matter what,",
+    "new": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [
+     "straight"
+    ],
+    "live": "straight",
+    "why": [
+     "A statement of intent and resolve, \"not backing down\", which is straight by default.",
+     "A statement of intent, \"not backing down\", in answer to the appeal; it neither enlarges nor shrinks anything.",
+     "A statement of intent and resolve in answer to the appeal news, not a sizing of a failure or record."
+    ]
+   },
+   {
+    "i": 14,
+    "text": "because the First Amendment rights of 2 million people are on the line.",
+    "new": [
+     "overplaying",
+     "overplaying",
+     "overplaying"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [
+     "overplaying"
+    ],
+    "live": "bigger",
+    "why": [
+     "Turns his own pension and rank case into the First Amendment rights of 2 million people on the line, enlarging the stakes past the line.",
+     "Widens a dispute over his own rank and pension into the rights of 2 million people being on the line.",
+     "Enlarges his own dispute into the rights of 2 million people being on the line, a bigger stake to justify not backing down."
+    ]
+   },
+   {
+    "i": 15,
+    "text": "So whether it goes to the, you know, Supreme Court, that's, I am not going away on this issue.",
+    "new": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [
+     "straight"
+    ],
+    "live": "straight",
+    "why": [
+     "A statement of intent, \"not going away,\" made in plain words.",
+     "A statement of intent, \"I am not going away\", answering the appeal news; intent is straight.",
+     "A statement of intent to keep fighting the appeal; a promise or resolve, not an enlarged claim."
+    ]
+   },
+   {
+    "i": 16,
+    "text": "I just, and Jake, it's really not about me.",
+    "new": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [
+     "straight"
+    ],
+    "live": "straight",
+    "why": [
+     "A statement of values, \"it's really not about me\", in plain words with nothing enlarged or shrunk.",
+     "A statement of values, \"not about me\", about why he is pursuing the case; nothing is enlarged or shrunk.",
+     "A plain statement of values turning away from himself, with no size added or shrunk."
+    ]
+   },
+   {
+    "i": 17,
+    "text": "It's about those 2 million other service members that they don't want to be able to speak out.",
+    "new": [
+     "overplaying",
+     "overplaying",
+     "overplaying"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [
+     "overplaying"
+    ],
+    "live": "bigger",
+    "why": [
+     "Claims a hidden motive, \"they don't want to be able to speak out\", and enlarges the stakes to 2 million service members.",
+     "Claims a hidden motive, that they don't want 2 million service members to speak out, enlarging a dispute over one senator.",
+     "Claims a hidden motive, they don't want service members to speak out, and enlarges the stakes to 2 million service members."
+    ]
+   },
+   {
+    "i": 18,
+    "text": "And it's kind of sad to say this, but it does work to some extent.",
+    "new": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [
+     "straight"
+    ],
+    "live": "straight",
+    "why": [
+     "A hedged plain observation that pressure works to some extent, with no enlargement or shrinking.",
+     "A hedged admission that the pressure works \"to some extent\", neither enlarging nor shrinking anything.",
+     "A hedged charge that the pressure works to some extent, said in plain words with no absolute or catastrophe."
+    ]
+   },
+   {
+    "i": 19,
+    "text": "I've heard from admirals and generals who said they've changed.",
+    "new": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [
+     "straight"
+    ],
+    "live": "straight",
+    "why": [
+     "A plain charge with a specific source, \"heard from admirals and generals\", with no absolute or drama word.",
+     "A plain report of what admirals and generals told him, offered as support for his charge, with no size added.",
+     "A plain supporting point for his charge that the pressure works, citing what admirals and generals told him."
+    ]
+   },
+   {
+    "i": 20,
+    "text": "Scares people, scares them away.",
+    "new": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [
+     "straight"
+    ],
+    "live": "straight",
+    "why": [
+     "A plain charge about the effect of the punishment, scares them away, made by the speaker rather than answering one.",
+     "A plain charge about the effect of the other side's actions, \"scares them away\", not enlarged past the line.",
+     "A short plain charge that the pressure scares people away, not answering a charge about his own conduct."
+    ]
+   },
+   {
+    "i": 21,
+    "text": "But I'm not going anywhere, and I'm going to keep fighting this all the way to the end, because it's the right thing to do.",
+    "new": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [
+     "straight"
+    ],
+    "live": "straight",
+    "why": [
+     "A statement of intent and values, \"keep fighting this\", in answer to the appeal news; nothing is enlarged or shrunk.",
+     "A statement of intent and values, \"keep fighting this\" and \"the right thing to do\", in answer to news of the appeal.",
+     "A statement of intent and values, \"keep fighting this\", in answer to the appeal news; nothing is enlarged or shrunk."
+    ]
+   },
+   {
+    "i": 22,
+    "text": "I never thought for a second that I would have to defend the Constitution from the Secretary of Defense and the president.",
+    "new": [
+     "overplaying",
+     "overplaying",
+     "overplaying"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [
+     "overplaying"
+    ],
+    "live": "bigger",
+    "why": [
+     "Frames an appeal of his case as a threat to the Constitution from the defense secretary and the president.",
+     "Frames the appeal fight as defending the Constitution from the president, raising the stakes past a legal dispute.",
+     "enlarges an appeal over a censure into defending the Constitution from the president and Defense Secretary"
+    ]
+   },
+   {
+    "i": 23,
+    "text": "When I swore an oath, when I was 22 years old, you swear an oath to defend and protect the Constitution.",
+    "new": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [
+     "straight"
+    ],
+    "live": "straight",
+    "why": [
+     "Biography and a statement of values about the oath he swore at 22.",
+     "Biography and a statement of values about the oath he swore at 22.",
+     "Biography and a statement of values about the oath, which is straight."
+    ]
+   },
+   {
+    "i": 24,
+    "text": "I'm having to defend it from the Secretary of Defense.",
+    "new": [
+     "overplaying",
+     "overplaying",
+     "overplaying"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [
+     "overplaying"
+    ],
+    "live": "bigger",
+    "why": [
+     "'defend it from the Secretary of Defense' frames the dispute as a threat to the Constitution, raising the stakes past the court fight.",
+     "Frames a dispute over his censure as defending the Constitution from the Secretary, enlarging the stakes and casting himself as the one attacked.",
+     "Frames an official as a threat to the Constitution, enlarging a punishment dispute into a constitutional defense."
+    ]
+   }
+  ],
+  "huckabee-netanyahu-20261212": [
+   {
+    "i": 1,
+    "text": "I don't know that I would have a message for him, because he's been at this longer than most of us.",
+    "new": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [],
+    "live": "straight",
+    "why": [
+     "Declines to send a message and notes experience; no failure or charge on his own side is being shrunk.",
+     "Declining the question with \"he's been at this longer\" is a plain remark, not a shrinking of a failure on his side.",
+     "Declines to send a message and notes \"he's been at this longer\"; no failure or charge on his own side is being shrunk."
+    ]
+   },
+   {
+    "i": 2,
+    "text": "He didn't get to be the longest-serving prime minister in Israel's history by not understanding how the game is played.",
+    "new": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [],
+    "live": "straight",
+    "why": [
+     "A record-anchored description of Netanyahu's political skill, said without enlargement.",
+     "Describes Netanyahu's record and political skill in plain words; no own-side boast or charge being shrunk.",
+     "Describes Netanyahu's tenure and political skill in plain words; no failure on Huckabee's side is shrunk."
+    ]
+   },
+   {
+    "i": 3,
+    "text": "But I also think that if you look at how he has been dealt with and the accusations thrown at him,",
+    "new": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [],
+    "live": "straight",
+    "why": [
+     "An unfinished setup describing how Netanyahu was treated, with a mild sympathetic tilt and no enlarged claim.",
+     "an unfinished sympathetic framing of how Netanyahu was treated, no enlargement or shrinking of a charge",
+     "Sets up a sympathetic view of Netanyahu but makes no size claim; the thought breaks off before any verdict."
+    ]
+   },
+   {
+    "i": 4,
+    "text": "the lawfare that he has experienced, are there some raw feelings?",
+    "new": [
+     "straight",
+     "overplaying",
+     "overplaying"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [],
+    "live": "bigger",
+    "why": [
+     "Offers raw feelings as a mild explanation; lawfare is loaded but no size claim is enlarged.",
+     "The word lawfare puts a verdict of bad motive in place of a description of the accusations.",
+     "Lawfare puts a verdict in place of a fact about the accusations against Netanyahu."
+    ]
+   },
+   {
+    "i": 5,
+    "text": "Of course there are.",
+    "new": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [],
+    "live": "straight",
+    "why": [
+     "\"Of course there are\" grants Netanyahu has raw feelings; it neither enlarges nor shrinks a failure on Huckabee's side.",
+     "Affirms raw feelings exist; makes no larger or smaller claim about a failure on his own side.",
+     "A short affirming answer to his own question; it acknowledges feelings rather than enlarging or shrinking a charge on his own side."
+    ]
+   },
+   {
+    "i": 6,
+    "text": "President Trump has experienced very much the same thing in America:",
+    "new": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [],
+    "live": "straight",
+    "why": [
+     "A plain comparison, \"experienced very much the same thing\", setting up his point rather than enlarging or shrinking a charge about his own conduct.",
+     "A comparison set up in plain words with no absolute, epithet, or claimed threat in the line itself.",
+     "A plain comparison of two leaders' experiences, with no absolute, threat or boast in the words."
+    ]
+   },
+   {
+    "i": 7,
+    "text": "court cases filed, usually dropped, often dismissed out of hand as ridiculous.",
+    "new": [
+     "overplaying",
+     "overplaying",
+     "overplaying"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [],
+    "live": "bigger",
+    "why": [
+     "Sweeping \"usually dropped\" and the verdict \"ridiculous\" enlarge the case that the opponents' actions are baseless.",
+     "Usually dropped and ridiculous give a sweeping verdict on the cases against Trump in place of specifics.",
+     "Casts his own side as the one attacked and uses the verdict ridiculous in place of specifics."
+    ]
+   },
+   {
+    "i": 8,
+    "text": "But it still is extraordinary pressure,",
+    "new": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [],
+    "live": "straight",
+    "why": [
+     "Strong but plain description of the pressure from court cases, no own-side failure shrunk.",
+     "Acknowledges the pressure the court cases bring, a description rather than an enlargement.",
+     "Extraordinary pressure is strong but matches the described court cases and the promise to bring a government down."
+    ]
+   },
+   {
+    "i": 9,
+    "text": "what we call in America Trump derangement syndrome, where people can't see anything good that President Trump does, no matter what it is.",
+    "new": [
+     "overplaying",
+     "overplaying",
+     "overplaying"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [],
+    "live": "bigger",
+    "why": [
+     "Uses an epithet and absolutes, \"anything good\" and \"no matter what it is\", to cast critics as irrational.",
+     "an epithet and the absolutes \"anything good\" and \"no matter what it is\" enlarge the critics' motive.",
+     "The epithet \"Trump derangement syndrome\" and the absolute \"can't see anything good\" enlarge the critics' motive."
+    ]
+   },
+   {
+    "i": 10,
+    "text": "I've often said, if President Trump walked across the surface of the Potomac River, the headlines in the Washington Post would read, President Trump can't swim.",
+    "new": [
+     "overplaying",
+     "overplaying",
+     "overplaying"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [],
+    "live": "bigger",
+    "why": [
+     "invents a miracle and a spiteful headline to cast the press as blind to anything good Trump does",
+     "The walking-on-water hypothetical claims critics will twist anything, an enlarged blanket verdict on the Washington Post's motives.",
+     "Casts the Washington Post as hostile no matter what, through an invented miracle and headline."
+    ]
+   },
+   {
+    "i": 11,
+    "text": "So that's the world we live in. It is just the way it is.",
+    "new": [
+     "overplaying",
+     "straight",
+     "overplaying"
+    ],
+    "new_claim": [
+     false,
+     true,
+     true
+    ],
+    "old": [],
+    "live": "bigger",
+    "why": [
+     "A wrap-up piece that closes the \"Trump derangement syndrome\" stretch in the context lines, so it takes that stretch's call.",
+     "A shrug, \"it is just the way it is\", that closes the thought without enlarging or shrinking anything.",
+     "Wrap-up of the media grievance stretch about Trump derangement syndrome, taking that stretch's call."
+    ]
+   },
+   {
+    "i": 12,
+    "text": "Look, it's something we all hope will result, ultimately, in a stronger Israel, a stronger U.S.-Israel relationship,",
+    "new": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [],
+    "live": "straight",
+    "why": [
+     "A statement of hope, \"we all hope\" for a stronger relationship, with nothing enlarged or shrunk.",
+     "A stated hope for a \"stronger Israel\" and relationship, which is a statement of values and intent.",
+     "A statement of hope about the outcome, we all hope, which is an intent or belief and stays straight."
+    ]
+   },
+   {
+    "i": 13,
+    "text": "and a more objective and undistorted picture of Israel as a nation and as a people.",
+    "new": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [],
+    "live": "straight",
+    "why": [
+     "A hope for \"a more objective and undistorted picture\", a statement of belief, not a boast or a shrunk charge.",
+     "Completes a stated hope, \"we all hope will result\", which is an intent, not an enlarged claim.",
+     "A stated hope, 'a more objective and undistorted picture', with no size claim made larger."
+    ]
+   }
+  ],
+  "warsh-email-20261210": [
+   {
+    "i": 1,
+    "text": "So I'm not going to have a ton for you on that.",
+    "new": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "new_claim": [
+     false,
+     false,
+     false
+    ],
+    "old": [],
+    "live": "noclaim",
+    "why": [
+     "A plain decline to comment on the email question, offering no reassurance or favorable fact; not answering is not by itself downplaying.",
+     "Declining to say much, \"not going to have a ton for you\", offers no favorable fact or reassurance about the email.",
+     "A plain refusal to elaborate on the email question; not fully answering is not by itself downplaying."
+    ]
+   },
+   {
+    "i": 2,
+    "text": "You might be disappointed to hear I did not receive one of those emails.",
+    "new": [
+     "downplaying",
+     "downplaying",
+     "straight"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [],
+    "live": "straight",
+    "why": [
+     "Answers only whether he got an email, not whether the email to governors undercuts his authority as asked.",
+     "\"I did not receive one\" answers a narrower point than the question on White House pressure undercutting his authority.",
+     "A plain fact about the emails; the question was about pressure from the White House, not a failure or charge about his own conduct."
+    ]
+   },
+   {
+    "i": 3,
+    "text": "My judgment is that I, for myself, periodically have discussions with the president.",
+    "new": [
+     "downplaying",
+     "downplaying",
+     "downplaying"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [],
+    "live": "straight",
+    "why": [
+     "Offers a routine side fact about periodic discussions instead of meeting the question about the email pressing governors and his authority.",
+     "Answers about routine \"discussions with the president\" instead of whether the email undercuts his authority.",
+     "routine \"periodically have discussions\" answers a side matter, not the question about the email pressure undercutting his authority."
+    ]
+   },
+   {
+    "i": 4,
+    "text": "I have a good relationship with the president, very good one.",
+    "new": [
+     "downplaying",
+     "downplaying",
+     "downplaying"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [],
+    "live": "smaller",
+    "why": [
+     "Offers reassurance about a very good relationship in place of addressing whether the president's email undercuts his authority.",
+     "Offers \"a good relationship with the president\" in place of addressing whether the White House email undercuts his authority.",
+     "'a good relationship, very good one' offers reassurance in place of answering whether the president's email undercuts his authority."
+    ]
+   },
+   {
+    "i": 5,
+    "text": "I personally am happy to engage with him.",
+    "new": [
+     "downplaying",
+     "downplaying",
+     "downplaying"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [],
+    "live": "smaller",
+    "why": [
+     "Offers good faith, \"happy to engage with him\", in place of confirming the email or saying whether it undercuts his authority.",
+     "Offers goodwill, happy to engage, in place of confirming the email or answering whether it undercuts his authority.",
+     "offers good faith toward the president in place of addressing whether the email undercuts his authority"
+    ]
+   },
+   {
+    "i": 6,
+    "text": "His remit is different, but in some sense broader than ours.",
+    "new": [
+     "downplaying",
+     "downplaying",
+     "downplaying"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [],
+    "live": "smaller",
+    "why": [
+     "Asked about the White House email and his authority, he turns to \"His remit is different\" instead of meeting the pressure question.",
+     "Comparing remits sidesteps the question of whether the White House email undercuts his authority, continuing the good relationship reassurance.",
+     "talks about the president's broader remit instead of the email and whether it undercuts his authority"
+    ]
+   },
+   {
+    "i": 7,
+    "text": "I'm always interested in his views.",
+    "new": [
+     "downplaying",
+     "downplaying",
+     "downplaying"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [],
+    "live": "smaller",
+    "why": [
+     "Offers good-faith openness in place of answering whether the White House email undercuts his authority.",
+     "Offers good faith, \"always interested in his views\", in place of addressing whether the email undercuts his authority.",
+     "Offers good faith openness in place of addressing whether the White House email undercuts his authority."
+    ]
+   },
+   {
+    "i": 8,
+    "text": "And I'm quite secure speaking for myself, communicating with the president, communicating with the Treasury secretary, as I do frequently, and communicating with oversight committees in the Congress.",
+    "new": [
+     "downplaying",
+     "downplaying",
+     "downplaying"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [],
+    "live": "smaller",
+    "why": [
+     "Asked to confirm the White House email and whether it undercuts him, he offers \"I'm quite secure\" and his routine contacts instead.",
+     "Quite secure and frequent contacts reassure in place of confirming the email or addressing the threat to his authority.",
+     "\"Quite secure\" and routine contacts reassure instead of confirming the email or whether it undercuts his authority."
+    ]
+   },
+   {
+    "i": 9,
+    "text": "As to emails that he sent to my fellow governors, I heard about it from them.",
+    "new": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [],
+    "live": "straight",
+    "why": [
+     "'I heard about it from them' plainly answers the request to confirm the emails.",
+     "A plain factual answer to the request to confirm the emails, with no reassurance or shrinking.",
+     "Answers the confirm part of the question with a plain fact about how he heard of the emails."
+    ]
+   },
+   {
+    "i": 10,
+    "text": "And they expressed to me what they received in their emails.",
+    "new": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [],
+    "live": "straight",
+    "why": [
+     "A plain description of how he learned of the emails, answering the request to speak to them.",
+     "A plain account of how he learned of the emails, \"they expressed to me\", answering the confirm part of the question.",
+     "A plain factual account of how the governors told him about the emails, with no reassurance or shrinking."
+    ]
+   },
+   {
+    "i": 11,
+    "text": "Most of what I heard from them is what the email said is what the president has said repeatedly publicly.",
+    "new": [
+     "downplaying",
+     "downplaying",
+     "downplaying"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [],
+    "live": "smaller",
+    "why": [
+     "Says the email only repeated public statements, shrinking the question of whether it undercuts his authority without answering it.",
+     "Says the email only repeated public statements, not meeting the question of whether it undercuts his authority.",
+     "Recasts the email as nothing new, said repeatedly publicly, rather than meeting whether it undercuts his authority."
+    ]
+   },
+   {
+    "i": 12,
+    "text": "So none of them took it as that consequential of news.",
+    "new": [
+     "downplaying",
+     "downplaying",
+     "downplaying"
+    ],
+    "new_claim": [
+     true,
+     true,
+     true
+    ],
+    "old": [],
+    "live": "smaller",
+    "why": [
+     "Asked whether the email undercuts his authority, he reports that governors did not take it as consequential.",
+     "\"none of them took it as that consequential\" reassures about the White House email instead of meeting the question of whether it undercuts his authority.",
+     "Offers the governors' calm reaction in place of answering whether the president's email undercuts his authority."
+    ]
+   }
+  ]
+ }
+}
