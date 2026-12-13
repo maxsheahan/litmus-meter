@@ -1,0 +1,84 @@
+{
+ "scored_at": "2026-12-13T03:37:42.275Z",
+ "cost_usd": 0,
+ "lines": {
+  "overdoses-1": {
+   "status": "scored",
+   "score": 1.7,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "Names the task force and who set it up; no superlative or sweeping claim about its size.",
+   "reason": "Plain credit to President Trump's initiative for the task force, with mild warmth in you see it already.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "ethos",
+   "text": "Well, you see it already, President Trump's initiative by setting up the Homeland Security Task Force, which is what all of us are a part of right now."
+  },
+  "overdoses-2": {
+   "status": "scored",
+   "score": 1.6,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "Gives a percentage and a named cause, with no superlative or verdict word.",
+   "reason": "A figure stated plainly, with the decline credited to the task force.",
+   "devices": [
+    "Citing the record"
+   ],
+   "device_detail": [
+    {
+     "label": "Citing the record",
+     "kind": "move",
+     "words": "drug overdoses reduce throughout America by 30%"
+    }
+   ],
+   "appeal": "logos",
+   "text": "Because of that task force, we've been able to see drug overdoses reduce throughout America by 30%."
+  },
+  "overdoses-3": {
+   "status": "scored",
+   "score": 1.4,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "States percentages and a death count without a superlative or verdict word.",
+   "reason": "Plain figures for overdose declines and deaths with neutral verbs.",
+   "devices": [
+    "Citing the record"
+   ],
+   "device_detail": [
+    {
+     "label": "Citing the record",
+     "kind": "move",
+     "words": "dropping down to by 45%"
+    }
+   ],
+   "appeal": "logos",
+   "text": "We're seeing drug overdoses with fentanyl dropping down to by 45%, which that equals 47,000 deaths,"
+  },
+  "overdoses-4": {
+   "status": "scored",
+   "score": 2.6,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "A boast: full force of the United States government sweeps up his own side's effort and scale.",
+   "reason": "Overdose figures credited wholly to Trump's leadership and framed as the full force of the government.",
+   "devices": [
+    "Self-praise",
+    "Strength display"
+   ],
+   "device_detail": [
+    {
+     "label": "Self-praise",
+     "kind": "move",
+     "words": "because of President Trump's leadership"
+    },
+    {
+     "label": "Strength display",
+     "kind": "move",
+     "words": "the full force of the United States government"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "and it's because of President Trump's leadership and the team that he has put together, that we're able to use the full force of the United States government."
+  }
+ }
+}

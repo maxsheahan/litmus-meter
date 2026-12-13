@@ -1,0 +1,131 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | AMX_INT8 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": false,
+		"vocab": 51864,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/root/shorts-env/models/ggml-small.en.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:04,640"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 4640
+			},
+			"text": " >> Secretary Mullen, your team has estimated that those chemicals could have produced more"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,640",
+				"to": "00:00:12,880"
+			},
+			"offsets": {
+				"from": 4640,
+				"to": 12880
+			},
+			"text": " than 220 tons of meth, which is astronomical. Explain the difference that a bust of this size"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:12,880",
+				"to": "00:00:18,240"
+			},
+			"offsets": {
+				"from": 12880,
+				"to": 18240
+			},
+			"text": " ultimately will make out on our city streets and around towns here in the United States of America."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:18,240",
+				"to": "00:00:22,480"
+			},
+			"offsets": {
+				"from": 18240,
+				"to": 22480
+			},
+			"text": " >> Well, you see it already. President Trump's initiative by setting up the Homeland Security"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:22,480",
+				"to": "00:00:27,040"
+			},
+			"offsets": {
+				"from": 22480,
+				"to": 27040
+			},
+			"text": " Task Force, which is what all of us are a part of right now, because of that task force,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:27,040",
+				"to": "00:00:33,440"
+			},
+			"offsets": {
+				"from": 27040,
+				"to": 33440
+			},
+			"text": " we've been able to see drug overdoses reduce throughout America by 30%. We're seeing drug"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:33,440",
+				"to": "00:00:41,280"
+			},
+			"offsets": {
+				"from": 33440,
+				"to": 41280
+			},
+			"text": " overdoses with fentanyl dropping down to by 45%, which that equals 47,000 deaths."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:41,280",
+				"to": "00:00:45,760"
+			},
+			"offsets": {
+				"from": 41280,
+				"to": 45760
+			},
+			"text": " And it's because of President Trump's leadership and the team that he has put together that we're"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:45,760",
+				"to": "00:00:50,080"
+			},
+			"offsets": {
+				"from": 45760,
+				"to": 50080
+			},
+			"text": " able to use the full force of the United States government. And then we"
+		}
+	]
+}

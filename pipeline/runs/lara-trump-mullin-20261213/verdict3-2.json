@@ -1,0 +1,62 @@
+{
+ "verdict": {
+  "score": 2.3,
+  "band": "Grounded",
+  "base": 2.27,
+  "raised": [
+   "loaded framing"
+  ],
+  "dims": {
+   "framing": 3,
+   "language": 1.8,
+   "sourcing": 3,
+   "fallacies": 1.5,
+   "structure": 1.8
+  },
+  "fallacies": []
+ },
+ "style_name": "Credit to leadership, by the numbers",
+ "summary_text": "The speaker said the effect of the seizure can already be seen through the Homeland Security Task Force that President Trump set up. The speaker claimed that because of the task force, drug overdoses across America have dropped by 30 percent. The speaker claimed fentanyl overdoses have dropped by 45 percent, which he said equals 47,000 deaths. The speaker said this is due to President Trump's leadership and his team, which he said lets them use the full force of the United States government.",
+ "why": "Calm statistics with plain verbs, but the speaker credits the drop entirely to one cause, saying \"it's because of President Trump's leadership\" with no other explanation offered.",
+ "line_stats": {
+  "lines": 4,
+  "score": 1.9,
+  "band": "Grounded",
+  "counts": {
+   "Proportionate": 1,
+   "Grounded": 2,
+   "Mixed Signals": 1,
+   "Running Hot": 0,
+   "Hyperbolic": 0
+  },
+  "hottest": [
+   {
+    "seq": 3,
+    "text": "and it's because of President Trump's leadership and the team that he has put together, that we're able to use the full force of the United States government.",
+    "score": 2.6,
+    "reason": "the figures are handed to President Trump's leadership with the sweeping full force of the United States government"
+   },
+   {
+    "seq": 0,
+    "text": "Well, you see it already, President Trump's initiative by setting up the Homeland Security Task Force, which is what all of us are a part of right now.",
+    "score": 1.9,
+    "reason": "credits President Trump's initiative with mild framing in you see it already"
+   },
+   {
+    "seq": 1,
+    "text": "Because of that task force, we've been able to see drug overdoses reduce throughout America by 30%.",
+    "score": 1.7,
+    "reason": "a figure stated plainly, with because of that task force giving his side the credit"
+   }
+  ],
+  "calmest": [
+   {
+    "seq": 2,
+    "text": "We're seeing drug overdoses with fentanyl dropping down to by 45%, which that equals 47,000 deaths,",
+    "score": 1.4,
+    "reason": "plain figures, 45% and 47,000 deaths, with neutral verbs"
+   }
+  ]
+ },
+ "cost_usd": 0
+}

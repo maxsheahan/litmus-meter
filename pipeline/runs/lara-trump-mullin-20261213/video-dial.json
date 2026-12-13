@@ -1,0 +1,97 @@
+{
+ "scored_at": "2026-12-13T03:36:19.613Z",
+ "cost_usd": 0,
+ "lines": {
+  "overdoses-1": {
+   "status": "scored",
+   "score": 1.9,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "Names the task force and the president's role in plain words, answering a general question.",
+   "reason": "credits President Trump's initiative with mild framing in you see it already",
+   "devices": [
+    "Self-praise"
+   ],
+   "device_detail": [
+    {
+     "label": "Self-praise",
+     "kind": "move",
+     "words": "President Trump's initiative by setting up"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "Well, you see it already, President Trump's initiative by setting up the Homeland Security Task Force, which is what all of us are a part of right now."
+  },
+  "overdoses-2": {
+   "status": "scored",
+   "score": 1.7,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A specific number about overdoses, credited to the task force without an absolute or verdict word.",
+   "reason": "a figure stated plainly, with because of that task force giving his side the credit",
+   "devices": [
+    "Citing the record"
+   ],
+   "device_detail": [
+    {
+     "label": "Citing the record",
+     "kind": "move",
+     "words": "drug overdoses reduce throughout America by 30%"
+    }
+   ],
+   "appeal": "logos",
+   "text": "Because of that task force, we've been able to see drug overdoses reduce throughout America by 30%."
+  },
+  "overdoses-3": {
+   "status": "scored",
+   "score": 1.4,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "States percentages and a death count without an enlarging marker.",
+   "reason": "plain figures, 45% and 47,000 deaths, with neutral verbs",
+   "devices": [
+    "Citing the record"
+   ],
+   "device_detail": [
+    {
+     "label": "Citing the record",
+     "kind": "move",
+     "words": "dropping down to by 45%"
+    }
+   ],
+   "appeal": "logos",
+   "text": "We're seeing drug overdoses with fentanyl dropping down to by 45%, which that equals 47,000 deaths,"
+  },
+  "overdoses-4": {
+   "status": "scored",
+   "score": 2.6,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "A boast about his own side's scale, the full force of the United States government, crediting the president's leadership.",
+   "reason": "the figures are handed to President Trump's leadership with the sweeping full force of the United States government",
+   "devices": [
+    "Self-praise",
+    "Strength display"
+   ],
+   "device_detail": [
+    {
+     "label": "Self-praise",
+     "kind": "move",
+     "words": "because of President Trump's leadership"
+    },
+    {
+     "label": "Strength display",
+     "kind": "move",
+     "words": "the full force of the United States government"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "and it's because of President Trump's leadership and the team that he has put together, that we're able to use the full force of the United States government."
+  }
+ },
+ "combined_from": [
+  "runs/dial-1.json",
+  "runs/dial-2.json",
+  "runs/dial-3.json"
+ ]
+}

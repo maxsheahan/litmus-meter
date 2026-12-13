@@ -1,0 +1,78 @@
+{
+ "scored_at": "2026-12-13T03:39:04.097Z",
+ "cost_usd": 0,
+ "lines": {
+  "overdoses-1": {
+   "status": "scored",
+   "score": 1.9,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "Names the task force and credits the president in plain words, with no sweeping claim or superlative.",
+   "reason": "credits President Trump's initiative with a mild verdict, you see it already",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "ethos",
+   "text": "Well, you see it already, President Trump's initiative by setting up the Homeland Security Task Force, which is what all of us are a part of right now."
+  },
+  "overdoses-3": {
+   "status": "scored",
+   "score": 1.5,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "Gives figures on fentanyl overdoses in plain words with no verdict attached.",
+   "reason": "numbers stated plainly with a neutral verb",
+   "devices": [
+    "Citing the record"
+   ],
+   "device_detail": [
+    {
+     "label": "Citing the record",
+     "kind": "move",
+     "words": "dropping down to by 45%"
+    }
+   ],
+   "appeal": "logos",
+   "text": "We're seeing drug overdoses with fentanyl dropping down to by 45%, which that equals 47,000 deaths,"
+  },
+  "overdoses-4": {
+   "status": "scored",
+   "score": 2.6,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "A boast: full force of the United States government is a sweeping claim about his own side's effort.",
+   "reason": "credits the drop to Trump's leadership and claims the full force of government",
+   "devices": [
+    "Self-praise"
+   ],
+   "device_detail": [
+    {
+     "label": "Self-praise",
+     "kind": "move",
+     "words": "because of President Trump's leadership"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "and it's because of President Trump's leadership and the team that he has put together, that we're able to use the full force of the United States government."
+  },
+  "overdoses-2": {
+   "status": "scored",
+   "score": 1.8,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "States a number and attributes it to the task force without superlatives or drama words.",
+   "reason": "a figure stated plainly with credit given to the task force",
+   "devices": [
+    "Citing the record"
+   ],
+   "device_detail": [
+    {
+     "label": "Citing the record",
+     "kind": "move",
+     "words": "drug overdoses reduce throughout America by 30%"
+    }
+   ],
+   "appeal": "logos",
+   "text": "Because of that task force, we've been able to see drug overdoses reduce throughout America by 30%."
+  }
+ }
+}

@@ -1,0 +1,19 @@
+spec_diff: spec-v1.json against /home/user/litmus-meter/pipeline/reference/spec-reference-v1.json
+  justified  answer_row: added: {"ducked": 0, "answered": []}  -- D1 duck reading: 0 Ducked of 4 (lines 2-3 answer, 1 and 4 aside)
+  justified  card.answers_page: added: "how"  -- template-meter63+ structure
+  justified  card.columns: added: [{"speaker": "Markwayne Mullin", "name": "Markwayne Mullin", "role": "Homeland S  -- template-meter63+ structure
+  justified  card.header: added: {"label": "Lara Trump", "text": "\u201c\u2026220 tons of meth, which is astronom  -- template-meter63+ structure
+  justified  card.parts: added: false  -- template-meter63+ structure
+  justified  card.receipts: added: {"Markwayne Mullin": []}  -- template-meter63+ structure
+  justified  card.verdict: added: {"Markwayne Mullin": {"c": "u", "stamp": "Played it up", "line": "1 of 4 played   -- template-meter63+ structure
+  justified  clips: added: [{"speaker": "Lara Trump", "at": 0.3, "question": true, "label": "Lara Trump", "  -- one question clip (Lara Trump) and one answer clip; no cut
+  justified  template: "template-meter65.html" -> "template-meter66.html"  -- template-meter66.html
+  justified  lines[].chips: line key the reference does not carry  -- template-meter63+ structure
+  justified  lines[].id: line key the reference does not carry  -- template-meter63+ structure
+  justified  lines[].marks: line key the reference does not carry  -- add_marks.py from picks.json
+  justified  lines[].short: line key the reference does not carry  -- template-meter63+ structure
+  justified  lines[].who: line key the reference does not carry  -- template-meter63+ structure
+  justified  report.speakers: added  -- template-meter63+ structure
+  unused     deviations['standing'] (nothing differs there; remove it)
+  UNJUSTIFIED card.pages: added: [{"id": "lines", "title": "Line by line", "at": 0.0}, {"id": "used", "title": "W
+FAIL: 1 unjustified or failing, 15 justified

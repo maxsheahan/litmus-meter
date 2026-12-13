@@ -1,0 +1,43 @@
+{
+ "scored_at": "2026-12-13T03:36:19.599Z",
+ "cost_usd": 0,
+ "lines": {
+  "overdoses-1": {
+   "shrinks": false,
+   "shrinks_what": "",
+   "inflates": false,
+   "inflates_what": "",
+   "cached": 0,
+   "text": "Well, you see it already, President Trump's initiative by setting up the Homeland Security Task Force, which is what all of us are a part of right now."
+  },
+  "overdoses-2": {
+   "shrinks": false,
+   "shrinks_what": "",
+   "inflates": false,
+   "inflates_what": "",
+   "cached": 0,
+   "text": "Because of that task force, we've been able to see drug overdoses reduce throughout America by 30%."
+  },
+  "overdoses-3": {
+   "shrinks": false,
+   "shrinks_what": "",
+   "inflates": false,
+   "inflates_what": "",
+   "cached": 0,
+   "text": "We're seeing drug overdoses with fentanyl dropping down to by 45%, which that equals 47,000 deaths,"
+  },
+  "overdoses-4": {
+   "shrinks": false,
+   "shrinks_what": "",
+   "inflates": true,
+   "inflates_what": "his own side's effort and the president's leadership",
+   "cached": 0,
+   "text": "and it's because of President Trump's leadership and the team that he has put together, that we're able to use the full force of the United States government."
+  }
+ },
+ "combined_from": [
+  "runs/readings-1.json",
+  "runs/readings-2.json",
+  "runs/readings-3.json"
+ ]
+}

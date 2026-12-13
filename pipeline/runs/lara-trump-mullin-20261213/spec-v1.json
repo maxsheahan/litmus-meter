@@ -1,0 +1,409 @@
+{
+ "template": "template-meter66.html",
+ "speaker": "Markwayne Mullin",
+ "occasion": "Fox News, My View with Lara Trump · Dec. 12, 2026",
+ "voice": {
+  "file": "clip.mp4",
+  "video": "clip.mp4",
+  "start": 0.3,
+  "end": 49.74,
+  "fade_out": 0.04,
+  "cut_note": "clip.mp4 = Fox News's own video 'Jeanine Pirro: We're just empowering juvenile offenders to continue committing crimes' (foxnews.com/video/6409638531112, posted Dec. 12, 2026; the page's own HLS stream, 1280x720), source seconds 62.60 to 112.80, clip t = source 62.60 + t. Footage in clip 0.30 (5 ms RMS under -60 dB at source 62.84-62.92), out clip 49.74 (under -45 dB from source 112.00 to 112.40; Mullin's next sentence 'And then we have a great judge' starts source 112.42 and is outside). No internal cut. Dropped before: Blanche's answer on Operation Hydra. Dropped after: the rest of Mullin's answer (HSI, partners abroad) and the Pirro and Blanche segments."
+ },
+ "source_line": "Video and audio: Fox News, My View with Lara Trump, December 12, 2026. Scored by the LITMUS meter on December 12.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "Lara Trump",
+   "text": "Secretary Mullin, your team has estimated that those chemicals could have produced more than 220 tons of meth, which is astronomical.",
+   "at": 0.35,
+   "until": 10.5,
+   "who": "<b>Lara Trump</b> Fox News"
+  },
+  {
+   "speaker": "Lara Trump",
+   "text": "Explain the difference that a bust of this size ultimately will make out on our city streets and around towns here in the United States of America.",
+   "at": 10.55,
+   "until": 18.45,
+   "who": "<b>Lara Trump</b> Fox News"
+  },
+  {
+   "speaker": "Markwayne Mullin",
+   "text": "Well, you see it already, President Trump's initiative by setting up the Homeland Security Task Force, which is what all of us are a part of right now,",
+   "at": 18.55,
+   "until": 25.15,
+   "who": "<b>Markwayne Mullin</b> Homeland Security Secretary",
+   "chips": [],
+   "short": "“You see it already”",
+   "id": "overdoses-c1",
+   "claim": true,
+   "heat": 1.9,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": {
+    "label": "Self-praise",
+    "kind": "move",
+    "words": "President Trump's initiative by setting up"
+   },
+   "appeal": "ethos",
+   "use": "plain",
+   "marks": [
+    {
+     "words": "President Trump's initiative by setting up",
+     "at0": 19.65,
+     "at1": 21.6
+    }
+   ]
+  },
+  {
+   "speaker": "Markwayne Mullin",
+   "text": "because of that task force, we've been able to see drug overdoses reduce throughout America by 30%.",
+   "at": 25.16,
+   "until": 31.55,
+   "who": "<b>Markwayne Mullin</b> Homeland Security Secretary",
+   "chips": [],
+   "short": "Overdoses down 30%",
+   "id": "overdoses-c2",
+   "claim": true,
+   "heat": 1.7,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": {
+    "label": "Citing the record",
+    "kind": "move",
+    "words": "drug overdoses reduce throughout America by 30%"
+   },
+   "appeal": "logos",
+   "use": "plain",
+   "marks": [
+    {
+     "words": "reduce throughout America by 30%.",
+     "at0": 29.15,
+     "at1": 31.36
+    }
+   ]
+  },
+  {
+   "speaker": "Markwayne Mullin",
+   "text": "We're seeing drug overdoses with fentanyl dropping down to by 45%, which that equals 47,000 deaths.",
+   "at": 31.6,
+   "until": 41.45,
+   "who": "<b>Markwayne Mullin</b> Homeland Security Secretary",
+   "chips": [],
+   "short": "Fentanyl deaths down 45%: 47,000",
+   "id": "overdoses-c3",
+   "claim": true,
+   "heat": 1.4,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": {
+    "label": "Citing the record",
+    "kind": "move",
+    "words": "dropping down to by 45%"
+   },
+   "appeal": "logos",
+   "use": "plain",
+   "marks": [
+    {
+     "words": "equals 47,000 deaths.",
+     "at0": 38.38,
+     "at1": 41.28
+    }
+   ]
+  },
+  {
+   "speaker": "Markwayne Mullin",
+   "text": "And it's because of President Trump's leadership and the team that he has put together that we're able to use the full force of the United States government.",
+   "at": 41.46,
+   "until": 49.7,
+   "who": "<b>Markwayne Mullin</b> Homeland Security Secretary",
+   "chips": [],
+   "short": "Because of Trump's leadership",
+   "id": "overdoses-c4",
+   "claim": true,
+   "heat": 2.6,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": "his own side's effort and the president's leadership",
+   "tag": {
+    "label": "Self-praise",
+    "kind": "move",
+    "words": "because of President Trump's leadership"
+   },
+   "appeal": "ethos",
+   "use": "bigger",
+   "marks": [
+    {
+     "words": "because of President Trump's leadership",
+     "at0": 41.69,
+     "at1": 43.39
+    }
+   ],
+   "call_at": 43.6,
+   "call_at_words": "because of President Trump's leadership"
+  }
+ ],
+ "card": {
+  "pages": [
+   {
+    "id": "lines",
+    "title": "Line by line",
+    "at": 0.0
+   },
+   {
+    "id": "used",
+    "title": "What he used",
+    "at": 10.0
+   },
+   {
+    "id": "how",
+    "title": "How he spoke",
+    "at": 18.0
+   }
+  ],
+  "columns": [
+   {
+    "speaker": "Markwayne Mullin",
+    "name": "Markwayne Mullin",
+    "role": "Homeland Security Secretary",
+    "answers": {
+     "ducked": 0,
+     "asked": 1
+    }
+   }
+  ],
+  "verdict": {
+   "Markwayne Mullin": {
+    "c": "u",
+    "stamp": "Played it up",
+    "line": "1 of 4 played it up."
+   }
+  },
+  "receipts": {
+   "Markwayne Mullin": []
+  },
+  "header": {
+   "label": "Lara Trump",
+   "text": "“…220 tons of meth, which is astronomical. Explain the difference that a bust of this size ultimately will make.”"
+  },
+  "answers_page": "how",
+  "parts": false,
+  "moves": true,
+  "lean": true,
+  "noUse": true,
+  "gap": 28
+ },
+ "target": {
+  "smaller": "",
+  "bigger": "Trump's leadership",
+  "source": "calls-3run.json: no line made smaller; what got bigger from video-readings.json inflates_what for overdoses-4",
+  "scope": "line",
+  "from_at": 41.46
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmustimes.com",
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered"
+ },
+ "hold": {
+  "secs": 24.0
+ },
+ "reference_note": "Built from pipeline/reference/spec-reference-v1.json (sample run lara-trump-mullin-20261213, friendly-interview format).",
+ "clips": [
+  {
+   "speaker": "Lara Trump",
+   "at": 0.3,
+   "question": true,
+   "label": "Lara Trump",
+   "who": "<b>Lara Trump</b> Fox News",
+   "answerer": "Markwayne Mullin",
+   "asked": "“…220 tons of meth, which is astronomical. Explain the difference that a bust of this size ultimately will make.”"
+  },
+  {
+   "speaker": "Markwayne Mullin",
+   "at": 18.55,
+   "label": "Lara Trump",
+   "who": "<b>Markwayne Mullin</b> Homeland Security Secretary",
+   "asked": "“…220 tons of meth, which is astronomical. Explain the difference that a bust of this size ultimately will make.”"
+  }
+ ],
+ "answer_row": {
+  "ducked": 0,
+  "answered": []
+ },
+ "deviations": {
+  "card.answers_page": "template-meter63+ structure",
+  "card.columns": "template-meter63+ structure",
+  "card.header": "template-meter63+ structure",
+  "card.parts": "template-meter63+ structure",
+  "card.receipts": "template-meter63+ structure",
+  "card.verdict": "template-meter63+ structure",
+  "lines[].chips": "template-meter63+ structure",
+  "lines[].short": "template-meter63+ structure",
+  "lines[].who": "template-meter63+ structure",
+  "lines[].id": "template-meter63+ structure",
+  "report.speakers": "template-meter63+ structure",
+  "clips": "one question clip (Lara Trump) and one answer clip; no cut",
+  "answer_row": "D1 duck reading: 0 Ducked of 4 (lines 2-3 answer, 1 and 4 aside)",
+  "template": "template-meter66.html",
+  "lines[].marks": "add_marks.py from picks.json",
+  "card.pages": "v63+ card pages; at = seconds after close (the card is not in final.mp4: the end screen replaces it)",
+  "standing": "F1 left-standing reading for the friendly-interview end screen (reference/method-F1.md); the reference predates the format",
+  "lines[].call_at": "template call_at (v27): the last claim's played-up call lands at clip 43.6, as 'leadership' ends, so it shows before the close",
+  "lines[].call_at_words": "the words the last claim's call lands on"
+ },
+ "asked": "Secretary Mullin, your team has estimated that those chemicals could have produced more than 220 tons of meth, which is astronomical. Explain the difference that a bust of this size ultimately will make out on our city streets and around towns here in the United States of America.",
+ "report": {
+  "style": "Credit to leadership, by the numbers",
+  "heat": 2.3,
+  "band": "Grounded",
+  "dims": [
+   [
+    "framing",
+    "How he framed it",
+    3,
+    true
+   ],
+   [
+    "language",
+    "Loaded words",
+    1.8,
+    false
+   ],
+   [
+    "sourcing",
+    "One-sided",
+    3,
+    false
+   ],
+   [
+    "fallacies",
+    "Faulty reasoning",
+    1.5,
+    false
+   ],
+   [
+    "structure",
+    "Built for effect",
+    1.8,
+    false
+   ]
+  ],
+  "fallacies": [],
+  "moves": [
+   {
+    "label": "Self-praise",
+    "n": 2,
+    "def": "Credit to his own side."
+   },
+   {
+    "label": "Citing the record",
+    "n": 2,
+    "def": "Points to numbers or a record."
+   }
+  ],
+  "appeals": {
+   "facts": 2,
+   "trust": 2,
+   "emotion": 0
+  },
+  "hottest": {
+   "score": 2.6,
+   "text": "And it's because of President Trump's leadership and the team that he has put together that we're able to use the full force of the United States government.",
+   "short": "…because of President Trump's leadership…"
+  },
+  "use": {
+   "numbers": 2,
+   "narrower": 0,
+   "credit": 0,
+   "bigger": 1,
+   "plain": 3
+  },
+  "run": {
+   "dial": "video-dial.json",
+   "readings": "video-readings.json",
+   "verdict": "verdict.json"
+  },
+  "speakers": {
+   "Markwayne Mullin": {
+    "style": "Credit to leadership, by the numbers",
+    "heat": 2.3,
+    "band": "Grounded",
+    "dims": [
+     [
+      "framing",
+      "How he framed it",
+      3,
+      true
+     ],
+     [
+      "language",
+      "Loaded words",
+      1.8,
+      false
+     ],
+     [
+      "sourcing",
+      "One-sided",
+      3,
+      false
+     ],
+     [
+      "fallacies",
+      "Faulty reasoning",
+      1.5,
+      false
+     ],
+     [
+      "structure",
+      "Built for effect",
+      1.8,
+      false
+     ]
+    ],
+    "fallacies": [],
+    "moves": [
+     {
+      "label": "Self-praise",
+      "n": 2,
+      "def": "Credit to his own side."
+     },
+     {
+      "label": "Citing the record",
+      "n": 2,
+      "def": "Points to numbers or a record."
+     }
+    ],
+    "appeals": {
+     "facts": 2,
+     "trust": 2,
+     "emotion": 0
+    },
+    "hottest": {
+     "score": 2.6,
+     "text": "And it's because of President Trump's leadership and the team that he has put together that we're able to use the full force of the United States government.",
+     "short": "…because of President Trump's leadership…"
+    },
+    "use": {
+     "numbers": 2,
+     "narrower": 0,
+     "credit": 0,
+     "bigger": 1,
+     "plain": 3
+    }
+   }
+  }
+ },
+ "standing": {
+  "source": "standing.json (F1, 3 runs, unanimous)",
+  "claims": 3,
+  "left_standing": 3
+ }
+}

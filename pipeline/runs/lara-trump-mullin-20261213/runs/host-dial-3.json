@@ -1,0 +1,46 @@
+{
+ "scored_at": "2026-12-13T03:39:04.062Z",
+ "cost_usd": 0,
+ "lines": {
+  "host-2": {
+   "status": "scored",
+   "score": 1.3,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A plain question asking about the effect of the bust, with no enlarging words.",
+   "reason": "a plain request for explanation with neutral wording",
+   "devices": [
+    "Direct ask"
+   ],
+   "device_detail": [
+    {
+     "label": "Direct ask",
+     "kind": "move",
+     "words": "Explain the difference"
+    }
+   ],
+   "appeal": "logos",
+   "text": "Explain the difference that a bust of this size ultimately will make out on our city streets and around towns here in the United States of America."
+  },
+  "host-1": {
+   "status": "scored",
+   "score": 2.6,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "The word astronomical adds a verdict on the size of the seizure beyond the cited estimate.",
+   "reason": "a sourced estimate topped with the host's own verdict word astronomical",
+   "devices": [
+    "Citing the record"
+   ],
+   "device_detail": [
+    {
+     "label": "Citing the record",
+     "kind": "move",
+     "words": "your team has estimated"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "Secretary Mullin, your team has estimated that those chemicals could have produced more than 220 tons of meth, which is astronomical."
+  }
+ }
+}
