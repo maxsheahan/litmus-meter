@@ -1,0 +1,66 @@
+{
+ "verdict": {
+  "score": 1.5,
+  "band": "Grounded",
+  "base": 1.53,
+  "raised": [],
+  "dims": {
+   "framing": 1.7,
+   "language": 2,
+   "sourcing": 1,
+   "fallacies": 1,
+   "structure": 1.3
+  },
+  "fallacies": []
+ },
+ "style_name": "Answers a different question, warmly",
+ "summary_text": "The speaker asked reporters to limit questions to the museum and to Stewart McLaurin. Asked for an update on Russia and Ukraine, the speaker said there was not much of an update and turned to the White House grounds. The speaker said the grass had been fully replaced using Scotts and that it had been in poor condition before. The speaker said a long-serving groundskeeper named Dale had planned to retire, and that the speaker asked him to stay another four years. The speaker offered to put reporters in touch with Dale and Todd Robinson for stories.",
+ "why": "The speaker set aside the treaty question with \"not much of an update\" and talked about grass and staff in plain, mildly warm words such as \"fantastic job\", with no attacks or alarm.",
+ "line_stats": {
+  "lines": 11,
+  "score": 1.5,
+  "band": "Grounded",
+  "counts": {
+   "Proportionate": 5,
+   "Grounded": 6,
+   "Mixed Signals": 0,
+   "Running Hot": 0,
+   "Hyperbolic": 0
+  },
+  "hottest": [
+   {
+    "seq": 11,
+    "text": "They did a fantastic job, elevated because",
+    "score": 2.2,
+    "reason": "The praise word \"fantastic job\" for the lawn work tilts it warmly, and the line trails off."
+   },
+   {
+    "seq": 5,
+    "text": "I could just say that the grounds of the White House have been brought up to a new level.",
+    "score": 2.1,
+    "reason": "Mild self-credit in \"brought up to a new level\" about the White House grounds, offered instead of the Ukraine update that was asked for."
+   },
+   {
+    "seq": 18,
+    "text": "He loved the idea of the ballroom, the whole thing.",
+    "score": 1.8,
+    "reason": "Relays one person's warm reaction to his ballroom project with a mild sweep in \"the whole thing\"."
+   }
+  ],
+  "calmest": [
+   {
+    "seq": 4,
+    "text": "Well, not much of an update.",
+    "score": 1.1,
+    "reason": "A plain, low-key admission that there is little new to report, with no loaded words."
+   },
+   {
+    "seq": 13,
+    "text": "And he was getting ready to retire.",
+    "score": 1.1,
+    "reason": "A plain biographical remark about Dale Haney with neutral wording."
+   }
+  ]
+ },
+ "cost_usd": 0
+}

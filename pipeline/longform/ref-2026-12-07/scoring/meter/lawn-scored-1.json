@@ -1,0 +1,200 @@
+{
+ "lines": [
+  {
+   "seq": 0,
+   "text": "But only questions on this, please.",
+   "score": 1,
+   "reason": "A plain procedural request to keep questions on the museum, with no loaded words.",
+   "status": "noclaim",
+   "devices": [],
+   "appeal": null
+  },
+  {
+   "seq": 1,
+   "text": "Do you have any questions for Stewart?",
+   "score": 1,
+   "reason": "A plain procedural question passing the floor to the museum's host.",
+   "status": "noclaim",
+   "devices": [],
+   "appeal": null
+  },
+  {
+   "seq": 2,
+   "text": "Right.",
+   "score": 1,
+   "reason": "The single word \"Right\" is filler and makes no claim.",
+   "status": "noclaim",
+   "devices": [],
+   "appeal": null
+  },
+  {
+   "seq": 3,
+   "text": "Yeah.",
+   "score": 1,
+   "reason": "A one-word interjection said during the question that asserts nothing.",
+   "status": "noclaim",
+   "devices": [],
+   "appeal": null
+  },
+  {
+   "seq": 4,
+   "text": "Well, not much of an update.",
+   "score": 1.1,
+   "reason": "A plain, flat statement that there is little new to report, with no loaded words.",
+   "status": "scored",
+   "devices": [],
+   "appeal": "logos"
+  },
+  {
+   "seq": 5,
+   "text": "I could just say that the grounds of the White House have been brought up to a new level.",
+   "score": 2,
+   "reason": "The vague praise \"brought up to a new level\" tilts the line toward credit for his own side, but the wording stays mild.",
+   "status": "scored",
+   "devices": [
+    "Selective answer",
+    "Self-praise"
+   ],
+   "appeal": "ethos"
+  },
+  {
+   "seq": 6,
+   "text": "You know, the grass has been completely replaced.",
+   "score": 1.3,
+   "reason": "A plain, checkable remark about the White House lawn, with no loaded words.",
+   "status": "scored",
+   "devices": [
+    "Selective answer"
+   ],
+   "appeal": "logos"
+  },
+  {
+   "seq": 7,
+   "text": "Grass, like people, has a life.",
+   "score": 1.3,
+   "reason": "A light aside comparing grass to people, with no loaded words and nothing about events or policy.",
+   "status": "noclaim",
+   "devices": [],
+   "appeal": null
+  },
+  {
+   "seq": 8,
+   "text": "You know that?",
+   "score": 1,
+   "reason": "A short rhetorical aside about grass that asserts nothing.",
+   "status": "noclaim",
+   "devices": [],
+   "appeal": null
+  },
+  {
+   "seq": 9,
+   "text": "And the grass was in very, very bad shape.",
+   "score": 1.7,
+   "reason": "A plain description of the lawn, made a little stronger by the doubled \"very, very\".",
+   "status": "scored",
+   "devices": [
+    "Selective answer"
+   ],
+   "appeal": "logos"
+  },
+  {
+   "seq": 10,
+   "text": "But we redid the entire grass using Scotts.",
+   "score": 1.4,
+   "reason": "A plain account of redoing the lawn with a named brand; \"entire\" adds only slight emphasis.",
+   "status": "scored",
+   "devices": [],
+   "appeal": "logos"
+  },
+  {
+   "seq": 11,
+   "text": "They did a fantastic job, elevated because",
+   "score": 2,
+   "reason": "The unsupported praise \"fantastic job\" tilts a plain remark about lawn work.",
+   "status": "scored",
+   "devices": [],
+   "appeal": "ethos"
+  },
+  {
+   "seq": 12,
+   "text": "Dale.",
+   "score": 1,
+   "reason": "A single name said under McLaurin's remark that asserts nothing.",
+   "status": "noclaim",
+   "devices": [],
+   "appeal": null
+  },
+  {
+   "seq": 13,
+   "text": "And he was getting ready to retire.",
+   "score": 1.1,
+   "reason": "A plain biographical remark about Dale Haney with no loaded words.",
+   "status": "scored",
+   "devices": [],
+   "appeal": "logos"
+  },
+  {
+   "seq": 14,
+   "text": "He takes care of the grounds, and I, I sort of fell in love with him.",
+   "score": 1.3,
+   "reason": "This is a warm personal aside about a groundskeeper. \"Sort of fell in love with him\" is affection, not steering.",
+   "status": "noclaim",
+   "devices": [],
+   "appeal": null
+  },
+  {
+   "seq": 15,
+   "text": "He's been there a long time, and I think he's in his 55th year or something.",
+   "score": 1.1,
+   "reason": "A plain, hedged remark about how long the groundskeeper has worked there, with no loaded words.",
+   "status": "scored",
+   "devices": [],
+   "appeal": "logos"
+  },
+  {
+   "seq": 16,
+   "text": "And I said why don't you stay for another four years?",
+   "score": 1.2,
+   "reason": "A light personal story about asking a groundskeeper to stay, told in plain words.",
+   "status": "noclaim",
+   "devices": [],
+   "appeal": null
+  },
+  {
+   "seq": 17,
+   "text": "And he liked what we were doing.",
+   "score": 1.6,
+   "reason": "Plain statement that the groundskeeper \"liked what we were doing\", with a mild tilt of self-credit",
+   "status": "scored",
+   "devices": [],
+   "appeal": "ethos"
+  },
+  {
+   "seq": 18,
+   "text": "He loved the idea of the ballroom, the whole thing.",
+   "score": 1.9,
+   "reason": "The warm verb \"loved\" and the sweeping \"the whole thing\" tilt a simple report of one person's approval of his ballroom.",
+   "status": "scored",
+   "devices": [],
+   "appeal": "ethos"
+  },
+  {
+   "seq": 19,
+   "text": "And him and Todd. You know Todd Robinson.",
+   "score": 1,
+   "reason": "A plain aside naming people, with no loaded words.",
+   "status": "noclaim",
+   "devices": [],
+   "appeal": null
+  },
+  {
+   "seq": 20,
+   "text": "They're some great people that I'll put you in touch with, and you'll get some very good stories.",
+   "score": 1.5,
+   "reason": "A friendly aside offering contacts, with the mild praise word \"great people\".",
+   "status": "scored",
+   "devices": [],
+   "appeal": null
+  }
+ ]
+}

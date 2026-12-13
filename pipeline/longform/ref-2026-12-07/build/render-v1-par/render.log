@@ -1,0 +1,18 @@
+start 17:41:11
+footage box (from .vbox): {"x":0,"y":0,"w":1920,"h":1080}
+worker 0: frames 0-2087, warm to 0 done at 0.0s
+worker 1: frames 2088-4176, warm to 2088 done at 1.1s
+worker 2: frames 4177-6265, warm to 4177 done at 1.6s
+worker 3: frames 6266-8354, warm to 6266 done at 2.1s
+worker 4: frames 8355-10442, warm to 8355 done at 2.7s
+worker 5: frames 10443-12531, warm to 10443 done at 3.3s
+worker 6: frames 12532-14620, warm to 12532 done at 3.7s
+worker 7: frames 14621-16709, warm to 14621 done at 4.5s
+render23w4: page.screenshot: Target page, context or browser has been closed
+Call log:
+[2m  - taking page screenshot[22m
+[2m  - waiting for fonts to load...[22m
+[2m  - fonts loaded[22m
+
+    at worker (/Users/maxsheahan/litmus-shorts-work/weekly-long-2026-12-07/build/tools/render23w4.mjs:166:26)
+    at /Users/maxsheahan/litmus-shorts-work/weekly-long-2026-12-07/build/async file:/Users/maxsheahan/litmus-shorts-work/weekly-long-2026-12-07/build/tools/render23w4.mjs:173:1

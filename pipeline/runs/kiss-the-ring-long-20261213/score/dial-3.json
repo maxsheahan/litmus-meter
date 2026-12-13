@@ -1,0 +1,478 @@
+{
+ "scored_at": "2026-12-13T16:24:00.859Z",
+ "cost_usd": 0,
+ "lines": {
+  "patriot-full-1": {
+   "status": "scored",
+   "score": 1.4,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "This line introduces a theme by naming \"the American dream\" and makes nothing bigger or smaller.",
+   "reason": "A plain lead-in to a theme, with only the casual idiom \"all the time\" and no loaded wording.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "pathos",
+   "text": "The American dream, we talk about it all the time."
+  },
+  "patriot-full-5": {
+   "status": "scored",
+   "score": 1.8,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A statement of national values at an awards introduction, with no failure or charge being enlarged or shrunk.",
+   "reason": "Patriotic praise with \"this great country\" and a sweeping \"defined,\" which is a mild ceremonial tilt.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "pathos",
+   "text": "Now for 250 years, that promise has defined this great country,"
+  },
+  "patriot-full-3": {
+   "status": "scored",
+   "score": 1.8,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A statement of values about hard work, faith and country, said as a shared ideal, not inflating any event or charge.",
+   "reason": "A common statement of values about the American dream, with mild warmth in \"this great land\" and \"anywhere\".",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "pathos",
+   "text": "that no matter where you start, hard work, faith, love of country can take you anywhere in this great land."
+  },
+  "patriot-full-2": {
+   "status": "scored",
+   "score": 1.6,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A statement of values setting up an introduction. Nothing is made bigger or smaller.",
+   "reason": "The line states a value about the American dream, with mild warmth in \"very simple yet very powerful\".",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "pathos",
+   "text": "It is built on one very simple yet very powerful promise,"
+  },
+  "patriot-full-4": {
+   "status": "scored",
+   "score": 2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A statement of values about America's promise in an award introduction, with no claim enlarged past what the line supports.",
+   "reason": "A warm, ceremonial statement of values; \"the beauty of America\" and the repeated \"That's\" add patriotic emphasis but steer only mildly.",
+   "devices": [
+    "Repetition"
+   ],
+   "device_detail": [
+    {
+     "label": "Repetition",
+     "kind": "move",
+     "words": "That's the beauty of America. That's the story"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "That's the beauty of America. That's the story of America."
+  },
+  "patriot-full-6": {
+   "status": "scored",
+   "score": 2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"Living proof\" is the usual warmth of an award introduction, not an absolute or a boast that makes anything bigger.",
+   "reason": "Ceremonial praise of the honoree as \"living proof\" the promise is \"alive and well\", warm but typical of an award introduction.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "pathos",
+   "text": "And tonight's Patriot of the Year is living proof that it is alive and well today,"
+  },
+  "patriot-full-8": {
+   "status": "scored",
+   "score": 1.2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "Plain biography, \"bartender\" and \"maid\", told as it is with nothing enlarged or shrunk.",
+   "reason": "A plain biographical fact about his parents' jobs, with no loaded adjectives.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "pathos",
+   "text": "His parents, his dad worked as a bartender, his mom as a maid,"
+  },
+  "agent-full-1": {
+   "status": "noclaim",
+   "score": 1.1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A simple ceremonial thank-you that neither enlarges nor shrinks anything.",
+   "reason": "A plain thank-you to law enforcement with no loaded wording.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "Thank you to the men and women of law enforcement."
+  },
+  "patriot-full-9": {
+   "status": "scored",
+   "score": 1.5,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "Family biography about parents working so their children could have a better life, told without any absolutes or enlargement.",
+   "reason": "Plain biography of the parents' jobs and their hope for a better life for their children, with a mild warm tilt.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "pathos",
+   "text": "so that their children and grandchildren could have a better life than they had."
+  },
+  "patriot-full-7": {
+   "status": "scored",
+   "score": 2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "Biography in an introduction: \"son of Cuban immigrants who fled tyranny\" describes family background without enlarging or shrinking anything.",
+   "reason": "Biographical description of Rubio as living proof of the promise, with the warm framing \"fled tyranny in search of freedom\" adding a mild tilt.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "pathos",
+   "text": "the son of Cuban immigrants who fled tyranny in search of freedom."
+  },
+  "patriot-full-10": {
+   "status": "scored",
+   "score": 2.6,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "\"Ultimate\" is a superlative that makes the parents' work as a bartender and a maid bigger than the line supports.",
+   "reason": "\"The ultimate sacrifice,\" a phrase usually used for giving one's life, is applied as a verdict to parents working as a bartender and a maid.",
+   "devices": [
+    "Unsupported superlative"
+   ],
+   "device_detail": [
+    {
+     "label": "Unsupported superlative",
+     "kind": "fallacy",
+     "words": "The ultimate sacrifice"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "The ultimate sacrifice."
+  },
+  "agent-full-2": {
+   "status": "scored",
+   "score": 3.6,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "\"Most historic, prolific\" and \"in United States history\" are sweeping, unsourced superlatives that boast about his own side's results.",
+   "reason": "The stacked, unsourced superlative \"most historic, prolific\" and \"in United States history\" turns a claim about crime into a verdict of record-setting triumph.",
+   "devices": [
+    "Unsupported superlative",
+    "Victory framing"
+   ],
+   "device_detail": [
+    {
+     "label": "Unsupported superlative",
+     "kind": "fallacy",
+     "words": "most historic, prolific reduction of violent crime"
+    },
+    {
+     "label": "Victory framing",
+     "kind": "move",
+     "words": "You have delivered the most historic"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "You have delivered the most historic, prolific reduction of violent crime in United States history."
+  },
+  "agent-full-4": {
+   "status": "scored",
+   "score": 1.6,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"we got your back\" is a plain promise of support and makes nothing bigger or smaller.",
+   "reason": "A warm, informal pledge of support, credited to the general, with no inflated adjectives.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "pathos",
+   "text": "And as the general stated, we got your back."
+  },
+  "agent-full-3": {
+   "status": "scored",
+   "score": 4,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "An absolute superlative, \"greatest... ever seen\", boasts about his own side's leader and credits him with the result.",
+   "reason": "An unsourced all-time superlative, \"the greatest commander in chief the United States has ever seen\", is offered as the reason crime fell.",
+   "devices": [
+    "Victory framing"
+   ],
+   "device_detail": [
+    {
+     "label": "Victory framing",
+     "kind": "move",
+     "words": "you have done that because"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "And you have done that because you have the backing and the resources of the greatest commander in chief the United States has ever seen for the men and women of law enforcement."
+  },
+  "agent-full-6": {
+   "status": "scored",
+   "score": 3.9,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "\"Put you down\" turns the response to any touch of an officer into a sweeping threat of force.",
+   "reason": "The phrase \"put you down\" is a blunt threat of force, a show of strength rather than a description of policy.",
+   "devices": [
+    "Strength display",
+    "Repetition"
+   ],
+   "device_detail": [
+    {
+     "label": "Strength display",
+     "kind": "move",
+     "words": "we're going to put you down"
+    },
+    {
+     "label": "Repetition",
+     "kind": "move",
+     "words": "touch a cop in this country"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "You touch a cop in this country, we're going to put you down."
+  },
+  "agent-full-5": {
+   "status": "scored",
+   "score": 3.2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "It is a firm statement of stance and warning, not a claim that makes any event or harm larger than stated.",
+   "reason": "The sweeping warning \"You don't get to touch a cop\" is a show of strength and a slogan, not a description of policy.",
+   "devices": [
+    "Strength display",
+    "Threat to the listener"
+   ],
+   "device_detail": [
+    {
+     "label": "Strength display",
+     "kind": "move",
+     "words": "You don't get to touch a cop"
+    },
+    {
+     "label": "Threat to the listener",
+     "kind": "move",
+     "words": "You don't get to touch"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "You don't get to touch a cop in this country."
+  },
+  "agent-full-8": {
+   "status": "noclaim",
+   "score": 1.2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A transition line, \"my great honor to introduce\", that makes nothing larger or smaller.",
+   "reason": "A ceremonial introduction formula that breaks off and asserts nothing.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "It is my great honor to introduce you to, but before I do,"
+  },
+  "agent-full-7": {
+   "status": "scored",
+   "score": 3.8,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "\"Greatest president we have ever seen\" is a sweeping verdict boasting about his own side, with no specifics behind it.",
+   "reason": "The unsupported superlative \"greatest president we have ever seen\" and the triple repetition of law enforcement turn this into praise, not information.",
+   "devices": [
+    "Unsupported superlative",
+    "Repetition"
+   ],
+   "device_detail": [
+    {
+     "label": "Unsupported superlative",
+     "kind": "fallacy",
+     "words": "the greatest president we have ever seen"
+    },
+    {
+     "label": "Repetition",
+     "kind": "move",
+     "words": "serve law enforcement, back law enforcement"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "We have the greatest president we have ever seen serve law enforcement, back law enforcement, resource law enforcement."
+  },
+  "agent-full-9": {
+   "status": "scored",
+   "score": 1.6,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A plain ceremonial statement that the president \"met all course requirements\", with nothing enlarged or shrunk.",
+   "reason": "A ceremonial certification in plain official words. The only tilt is the \"great honor\" framing in the lead-in.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "ethos",
+   "text": "as Director of the Federal Bureau of Investigation, I'm here to certify that the 45th and 47th President of the United States has met all course requirements to graduate with NA session 300."
+  },
+  "agent-full-10": {
+   "status": "scored",
+   "score": 3.4,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "\"The greatest president in U.S. history\" is a sweeping verdict praising his own side, well beyond what the ceremonial announcement supports.",
+   "reason": "The ceremonial announcement is plain, but \"the greatest president in U.S. history\" is an unsourced superlative in the speaker's own voice.",
+   "devices": [
+    "Unsupported superlative"
+   ],
+   "device_detail": [
+    {
+     "label": "Unsupported superlative",
+     "kind": "fallacy",
+     "words": "the greatest president in U.S. history"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "Furthermore, and it's only right that the greatest president in U.S. history that services law enforcement is now officially made a special agent of the Federal Bureau of Investigation."
+  },
+  "agent-full-11": {
+   "status": "noclaim",
+   "score": 1.3,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A plain introduction, \"Ladies and gentlemen, special agent\", that makes nothing larger or smaller.",
+   "reason": "A ceremonial introduction that uses the new honorary title and adds no adjectives or verdicts.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "Ladies and gentlemen, special agent, President Donald J. Trump."
+  },
+  "overdoses-full-1": {
+   "status": "scored",
+   "score": 1.9,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "Credits the task force for the results in plain words (\"you see it already\") without any superlative or sweeping boast.",
+   "reason": "\"you see it already\" asserts results without specifics and credits the President's initiative, a mild partisan tilt in otherwise plain wording.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "ethos",
+   "text": "Well, you see it already, President Trump's initiative by setting up the Homeland Security Task Force, which is what all of us are a part of right now."
+  },
+  "overdoses-full-3": {
+   "status": "scored",
+   "score": 1.7,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "States percentages and a death count plainly, with no absolutes or boast words, in answer to a question about impact rather than a charge.",
+   "reason": "Cites specific figures, \"dropping down to by 45%\" and \"47,000 deaths\", in plain words, with only a mild lean toward giving his side credit.",
+   "devices": [
+    "Citing the record"
+   ],
+   "device_detail": [
+    {
+     "label": "Citing the record",
+     "kind": "move",
+     "words": "fentanyl dropping down to by 45%"
+    }
+   ],
+   "appeal": "logos",
+   "text": "We're seeing drug overdoses with fentanyl dropping down to by 45%, which that equals 47,000 deaths,"
+  },
+  "overdoses-full-2": {
+   "status": "scored",
+   "score": 2.2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "It gives a specific 30% figure and credits the task force for it, but uses no sweeping or judgment word that would make it a boast.",
+   "reason": "A specific 30% figure stated plainly, but the opening \"Because of that task force\" gives his own side full credit for a nationwide drop.",
+   "devices": [
+    "Citing the record",
+    "Self-praise"
+   ],
+   "device_detail": [
+    {
+     "label": "Citing the record",
+     "kind": "move",
+     "words": "drug overdoses reduce throughout America by 30%"
+    },
+    {
+     "label": "Self-praise",
+     "kind": "move",
+     "words": "Because of that task force"
+    }
+   ],
+   "appeal": "logos",
+   "text": "Because of that task force, we've been able to see drug overdoses reduce throughout America by 30%."
+  },
+  "overdoses-full-7": {
+   "status": "scored",
+   "score": 1.4,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"we work with our partners in other countries\" describes how the operation runs, without enlarging or shrinking anything.",
+   "reason": "A plain description of how the team works with foreign partners; \"forward facing\" is a mild, approving label.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "and because of that team that is forward facing, we work with our partners in other countries,"
+  },
+  "overdoses-full-5": {
+   "status": "scored",
+   "score": 2.2,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "\"A great judge\" and \"understands it well\" are verdicts on the quality of his own team, a small boast.",
+   "reason": "Warm praise of a colleague, \"a great judge\", plus a repeated \"understands\" that vouches for her without giving specifics.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "ethos",
+   "text": "And then we have a great judge that understands this and understands it well,"
+  },
+  "overdoses-full-6": {
+   "status": "scored",
+   "score": 1.1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "The words \"headed up by HSI\" just say which agency leads the work, with no enlargement.",
+   "reason": "Plainly names the agency leading the operation and spells out the acronym, with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "and it all is headed up by HSI, which is Homeland Security Investigations,"
+  },
+  "overdoses-full-4": {
+   "status": "scored",
+   "score": 2.8,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "This boasts about his own side. It gives a single cause, \"President Trump's leadership\", and calls the effort \"the full force\" of government.",
+   "reason": "The line credits the overdose figures entirely to \"President Trump's leadership\" and claims the \"full force\" of government, which steers toward praise more than it informs.",
+   "devices": [
+    "Self-praise",
+    "Strength display"
+   ],
+   "device_detail": [
+    {
+     "label": "Self-praise",
+     "kind": "move",
+     "words": "because of President Trump's leadership"
+    },
+    {
+     "label": "Strength display",
+     "kind": "move",
+     "words": "the full force of the United States government"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "and it's because of President Trump's leadership and the team that he has put together, that we're able to use the full force of the United States government."
+  },
+  "overdoses-full-8": {
+   "status": "scored",
+   "score": 1.3,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "It describes the process of getting the paperwork drawn up and to the judge's desk in plain words. No failure or charge is being answered.",
+   "reason": "A plain account of how HSI's work with foreign partners feeds information to the Attorney General and then the judge, with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "we're able to provide that information to allow the Attorney General to get the paperwork drawn up and be able to make it to the judge's desk."
+  }
+ }
+}

@@ -1,0 +1,840 @@
+{
+ "video": null,
+ "video_md5": null,
+ "spec": "/Users/maxsheahan/litmus-shorts-work/weekly-long-2026-12-07/build/spec-lf4e.json",
+ "spec_md5": "5c57860e5ab1ef064c66c05196b11a20",
+ "template": "tools/template-wide04-lf3.html",
+ "mode": "gates",
+ "mix": "/Users/maxsheahan/litmus-shorts-work/weekly-long-2026-12-07/build/mix-lf4e/mix.wav",
+ "checked_at": "2026-12-07 18:46:38",
+ "runtime_s": 185.3,
+ "whisper_runs": 607,
+ "whisper_cache_hits": 14,
+ "item_secs": {
+  "1": 57.3,
+  "28": 0.0,
+  "20": 4.5,
+  "14": 0.5,
+  "36": 0.0,
+  "37": 1.4,
+  "31": 0.5,
+  "5": 114.6,
+  "6": 0.0,
+  "4": 0.0,
+  "40": 0.0,
+  "7": 0.0,
+  "8": 0.0,
+  "25": 0.0,
+  "26": 0.0,
+  "33": 0.0,
+  "41": 0.0,
+  "48": 0.1,
+  "43": 0.0,
+  "45": 0.0,
+  "42": 0.0,
+  "9": 0.1,
+  "10": 0.0,
+  "11": 0.0,
+  "13": 0.5,
+  "17": 5.8,
+  "18": 0.0,
+  "35": 0.0,
+  "38": 0.0,
+  "29": 0.0,
+  "19": 0.0,
+  "34": 0.1,
+  "30": 0.0,
+  "23": 0.0,
+  "22": 0.0,
+  "39": 0.0
+ },
+ "timing": [
+  "onsets: 79 words in 106.0 s, 4 parallel"
+ ],
+ "overall": "GATES FAIL",
+ "exit_code": 1,
+ "fails": 1,
+ "not_measured": 8,
+ "not_applicable": 0,
+ "rows": [
+  {
+   "item": 1,
+   "title": "Clip joins: flash/foreign frames, clicks, words cut at edits, sync",
+   "status": "NOT-MEASURED",
+   "evidence": [
+    "NOT-MEASURED: (stills) flash frames, frame match to the source and sync need the rendered video (clicks and words cut at edits are measured below on the mix); the whole-thought judgment stays with the audit",
+    "click scan at 33 edit points: 0.40 0.42x, 4.53 0.24x, 5.53 0.17x, 5.93 0.52x, 13.26 0.20x, 68.67 0.10x, 83.77 0.19x, 85.20 0.77x, 99.41 0.28x, 100.43 0.08x, 223.67 0.23x, 245.28 0.15x, 246.70 0.20x, 254.14 0.22x, 255.17 0.24x, 322.10 0.24x, 343.53 0.14x, 344.93 0.19x, 356.50 0.20x, 357.53 0.17x, 425.67 0.09x, 445.42 0.26x, 446.83 0.46x, 453.74 0.18x, 454.77 0.29x, 529.10 0.83x, 539.17 0.09x, 540.60 0.23x, 550.90 0.09x, 557.93 0.07x, 572.80 0.02x, 573.00 0.62x, 578.02 0.04x",
+    "speech at the audio edit 100.432: -78.8 dBFS over +-20 ms (a word is cut above -30)",
+    "speech at the audio edit 255.165: -57.9 dBFS over +-20 ms (a word is cut above -30)",
+    "speech at the audio edit 357.532: -65.0 dBFS over +-20 ms (a word is cut above -30)",
+    "speech at the audio edit 454.765: -40.5 dBFS over +-20 ms (a word is cut above -30)",
+    "speech at the audio edit 557.932: -55.3 dBFS over +-20 ms (a word is cut above -30)",
+    "speech at the audio edit 572.800: -180.0 dBFS over +-20 ms (a word is cut above -30)"
+   ],
+   "fails": [],
+   "partial": "left to the judgment audit: whole thought at every in/out (judgment-items.md)"
+  },
+  {
+   "item": 4,
+   "title": "Word onsets measured (sliding whisper + RMS)",
+   "status": "PASS",
+   "evidence": [
+    "79 word onsets on the video's audio (RMS on the speech stem) (latest 2.2 s whisper window start that still hears the word first or second, 0.05 s steps, then the RMS rise): 'thinning' 24.293 (w 24.133; RMS rise 23.860 is inside the word before, faster-whisper word start used); 'out' 24.083 (w 24.143; RMS rise 23.860 is inside the word before, faster-whisper word start used); 'i'm' 27.950 (w 27.943); 'guy' 28.123 (w 28.123); 'entire' 32.020 (w 32.008); 'industry' 32.223 (w 32.383; RMS rise 32.020 is inside the word before, faster-whisper word start used); 'most' 38.300 (w 38.383); 'people' 39.120 (w 39.143); 'all' 48.010 (w 48.018); 'back' 48.360 (w 48.498); 'record' 52.880 (w 53.003); 'numbers' 53.320 (w 53.378); 'best' 57.660 (w 57.673); 'ever' 57.920 (w 57.908); 'business' 16.310 (w 16.288); 'what' 60.210 (w 60.243); 'done' 60.630 (w 60.673); 'guess' 65.423 (w 65.423); 'me' 66.000 (w 65.983); 'thank' 146.100 (w 146.083); 'you' 146.068 (w 146.068); 'can't' 150.363 (w 150.363); 'comment' 150.630 (w 150.613); 'thanks' 164.600 (w 164.603); 'again' 165.390 (w 165.383); 'not' 166.140 (w 166.163); 'aware' 166.650 (w 166.823); 'investigation' 168.108 (w 168.108); 'my' 173.610 (w 173.693); 'purview' 173.930 (w 173.948); 'if' 176.603 (w 176.603); 'investigation' 176.800 (w 176.948); 'special' 190.860 (w 190.838); 'section' 191.190 (w 191.163); 'over' 199.223 (w 199.223); '50' 199.530 (w 199.523); 'san' 204.970 (w 205.013); 'diego' 205.180 (w 205.173); 'still' 221.533 (w 221.533); 'investigation' 222.450 (w 222.473); 'well' 255.590 (w 255.578); 'welcome' 255.938 (w 255.938); 'are' 257.330 (w 257.443); 'most' 269.530 (w 269.628); 'powerful' 270.420 (w 270.408); 'don't' 278.780 (w 278.858); 'believe' 279.310 (w 279.293); 'capitol' 256.928 (w 256.928); 'guess' 279.773 (w 279.773); 'non' 383.383 (w 383.343; RMS rise 383.160 is inside the word before, faster-whisper word start used); 'agreement' 385.320 (w 385.313); 'mellanox' 386.520 (w 386.663); 'wanted' 395.823 (w 395.923; RMS rise 395.720 is inside the word before, faster-whisper word start used); '2' 401.660 (w 401.728); 'people' 402.190 (w 402.163); 'about' 403.320 (w 403.338); '000' 403.648 (w 403.648); 'build' 410.880 (w 410.853); 'site' 411.260 (w 411.323); 'they' 423.080 (w 423.218); 'it' 423.273 (w 423.273); 'not' 472.920 (w 473.013); 'much' 473.190 (w 473.193); 'grounds' 475.500 (w 475.568); 'level' 478.433 (w 478.513; RMS rise 478.290 is inside the word before, faster-whisper word start used); 'completely' 480.078 (w 480.078); 'replaced' 480.418 (w 480.418); 'has' 482.878 (w 482.918; RMS rise 482.680 is inside the word before, faster-whisper word start used); 'life' 483.160 (w 483.188); 'and' 484.518 (w 484.518); 'the' 485.633 (w 485.633); 'using' 489.268 (w 489.268); 'scotts' 489.740 (w 489.883); 'fantastic' 492.383 (w 492.383); 'job' 492.393 (w 492.393); 'he' 507.123 (w 507.003; RMS rise 506.740 is inside the word before, faster-whisper word start used); 'ballroom' 519.973 (w 519.973); 'issued' 570.453 (w 570.453); 'illegally' 571.943 (w 571.903; RMS rise 571.720 is inside the word before, faster-whisper word start used); 607 whisper runs"
+   ],
+   "fails": []
+  },
+  {
+   "item": 5,
+   "title": "Nothing lands before its words",
+   "status": "FAIL",
+   "evidence": [
+    "note 'Repeats it: \u201cthinning out\u201d.' first visible 24.367 vs 'thinning out' (the note's first underlined words) onset 24.293 (whisper 24.133, RMS 23.86): after by 0.07 s",
+    "u 'thinning out' first visible 24.367 vs 'thinning out' (its own words) onset 24.293 (whisper 24.133, RMS 23.86): after by 0.07 s",
+    "note 'Praises himself: \u201cI'm a smart guy\u201d.' first visible 28.000 vs 'I'm a smart guy' (the note's first underlined words) onset 27.950 (whisper 27.943, RMS 27.95): after by 0.05 s",
+    "u 'I'm a smart guy' first visible 28.000 vs 'I'm a smart guy' (its own words) onset 27.950 (whisper 27.943, RMS 27.95): after by 0.05 s",
+    "note 'Goes big: \u201cthat entire industry\u201d.' first visible 32.100 vs 'that entire industry' (the note's first underlined words) onset 32.020 measured on 'entire', allowing 0.2 s for untimed 'that' (whisper 32.008, RMS 32.02): after by 0.08 s",
+    "u 'that entire industry' first visible 32.100 vs 'that entire industry' (its own words) onset 32.020 measured on 'entire', allowing 0.2 s for untimed 'that' (whisper 32.008, RMS 32.02): after by 0.08 s",
+    "note 'Goes big: \u201cMost talented people\u201d.' first visible 38.433 vs 'Most talented people' (the note's first underlined words) onset 38.300 (whisper 38.383, RMS 38.3): after by 0.13 s",
+    "u 'Most talented people' first visible 38.433 vs 'Most talented people' (its own words) onset 38.300 (whisper 38.383, RMS 38.3): after by 0.13 s",
+    "note 'Claims a win: \u201call coming back\u201d.' first visible 48.067 vs 'all coming back' (the note's first underlined words) onset 48.010 (whisper 48.018, RMS 48.01): after by 0.06 s",
+    "u 'all coming back' first visible 48.067 vs 'all coming back' (its own words) onset 48.010 (whisper 48.018, RMS 48.01): after by 0.06 s",
+    "note 'Claims a record: \u201crecord numbers\u201d.' first visible 52.933 vs 'record numbers' (the note's first underlined words) onset 52.880 (whisper 53.003, RMS 52.88): after by 0.05 s",
+    "u 'record numbers' first visible 52.933 vs 'record numbers' (its own words) onset 52.880 (whisper 53.003, RMS 52.88): after by 0.05 s",
+    "note 'Goes bigger: \u201cbest ever\u201d.' first visible 57.700 vs 'best ever' (the note's first underlined words) onset 57.660 (whisper 57.673, RMS 57.66): after by 0.04 s",
+    "u 'best ever' first visible 57.700 vs 'best ever' (its own words) onset 57.660 (whisper 57.673, RMS 57.66): after by 0.04 s",
+    "chip 'Unsupported superlative' lands 58.033: names no words in the spec, so it has no words to land after (by design; the audit judges its moment)",
+    "badge '\u25b2 Played up' first visible 58.467 vs 'business,' (the claim's last word) onset 16.310 (whisper 16.288, RMS 16.31): after by 42.16 s",
+    "tag 'That morning's jobs report: 6,000 jobs l' first visible 58.767 vs 'ever,' (the claim's last word) onset 57.920 (whisper 57.908, RMS 57.92): after by 0.85 s",
+    "note 'Takes the credit: \u201cwhat I've done\u201d.' first visible 60.267 vs 'what I've done' (the note's first underlined words) onset 60.210 (whisper 60.243, RMS 60.21): after by 0.06 s",
+    "u 'what I've done' first visible 60.267 vs 'what I've done' (its own words) onset 60.210 (whisper 60.243, RMS 60.21): after by 0.06 s",
+    "note 'Credits himself again: \u201cI guess because ' first visible 65.533 vs 'I guess because of me' (the note's first underlined words) onset 65.423 measured on 'guess', allowing 0.2 s for untimed 'i' (whisper 65.423, RMS None): after by 0.11 s",
+    "u 'I guess because of me' first visible 65.533 vs 'I guess because of me' (its own words) onset 65.423 measured on 'guess', allowing 0.2 s for untimed 'i' (whisper 65.423, RMS None): after by 0.11 s",
+    "note 'Thanks him first.' first visible 146.133 vs 'Thank you' (its sentence start (no underline)) onset 146.100 (whisper 146.083, RMS 146.1): after by 0.03 s",
+    "note 'Refuses: \u201ccan't comment\u201d.' first visible 150.467 vs 'can't comment' (the note's first underlined words) onset 150.363 (whisper 150.363, RMS None): after by 0.10 s",
+    "u 'can't comment' first visible 150.467 vs 'can't comment' (its own words) onset 150.363 (whisper 150.363, RMS None): after by 0.10 s",
+    "note 'Thanks him again.' first visible 164.733 vs 'Thanks again,' (its sentence start (no underline)) onset 164.600 (whisper 164.603, RMS 164.6): after by 0.13 s",
+    "note 'Says he doesn't know: \u201cnot actually awar' first visible 166.200 vs 'not actually aware' (the note's first underlined words) onset 166.140 (whisper 166.163, RMS 166.14): after by 0.06 s",
+    "u 'not actually aware' first visible 166.200 vs 'not actually aware' (its own words) onset 166.140 (whisper 166.163, RMS 166.14): after by 0.06 s",
+    "chip 'Ducked the question' first visible 166.567 vs 'not actually aware' (the dodge it names (first underlined words of the answer)) onset 166.140 (whisper 166.163, RMS 166.14): after by 0.43 s",
+    "tag 'Says he hasn't heard of it' first visible 168.733 vs 'investigation.' (the claim's last word) onset 168.108 (whisper 168.108, RMS None): after by 0.63 s",
+    "note 'Says it is outside his role: \u201cmy purview' first visible 173.667 vs 'my purview' (the note's first underlined words) onset 173.610 (whisper 173.693, RMS 173.61): after by 0.06 s",
+    "u 'my purview' first visible 173.667 vs 'my purview' (its own words) onset 173.610 (whisper 173.693, RMS 173.61): after by 0.06 s",
+    "note 'Makes it a maybe: \u201cIf there is an invest' first visible 176.667 vs 'If there is an investigation' (the note's first underlined words) onset 176.603 (whisper 176.603, RMS None): after by 0.06 s",
+    "u 'If there is an investigation' first visible 176.667 vs 'If there is an investigation' (its own words) onset 176.603 (whisper 176.603, RMS None): after by 0.06 s",
+    "note 'Answers in general: \u201ca special section\u201d.' first visible 190.933 vs 'a special section' (the note's first underlined words) onset 190.860 measured on 'special', allowing 0.2 s for untimed 'a' (whisper 190.838, RMS 190.86): after by 0.07 s",
+    "u 'a special section' first visible 190.933 vs 'a special section' (its own words) onset 190.860 measured on 'special', allowing 0.2 s for untimed 'a' (whisper 190.838, RMS 190.86): after by 0.07 s",
+    "note 'Cites a record: \u201cover 50\u201d.' first visible 199.300 vs 'over 50' (the note's first underlined words) onset 199.223 (whisper 199.223, RMS None): after by 0.08 s",
+    "u 'over 50' first visible 199.300 vs 'over 50' (its own words) onset 199.223 (whisper 199.223, RMS None): after by 0.08 s",
+    "note 'Picks one case: \u201cSan Diego\u201d.' first visible 205.033 vs 'San Diego' (the note's first underlined words) onset 204.970 (whisper 205.013, RMS 204.97): after by 0.06 s",
+    "u 'San Diego' first visible 205.033 vs 'San Diego' (its own words) onset 204.970 (whisper 205.013, RMS 204.97): after by 0.06 s",
+    "u 'still under investigation' first visible 221.600 vs 'still under investigation' (its own words) onset 221.533 (whisper 221.533, RMS None): after by 0.07 s",
+    "note 'Still open: \u201cstill under investigation\u201d.' first visible 221.633 vs 'still under investigation' (the note's first underlined words) onset 221.533 (whisper 221.533, RMS None): after by 0.10 s",
+    "note 'A welcome, over boos.' first visible 255.600 vs 'Well, welcome' (its sentence start (no underline)) onset 255.590 (whisper 255.578, RMS 255.59): after by 0.01 s",
+    "note 'Keeps welcoming.' first visible 257.333 vs 'We are' (its sentence start (no underline)) onset 257.330 measured on 'are', allowing 0.2 s for untimed 'we' (whisper 257.443, RMS 257.33): after by 0.00 s",
+    "note 'Goes big: \u201cthe most powerful\u201d.' first visible 269.600 vs 'the most powerful' (the note's first underlined words) onset 269.530 measured on 'most', allowing 0.2 s for untimed 'the' (whisper 269.628, RMS 269.53): after by 0.07 s",
+    "u 'the most powerful' first visible 269.600 vs 'the most powerful' (its own words) onset 269.530 measured on 'most', allowing 0.2 s for untimed 'the' (whisper 269.628, RMS 269.53): after by 0.07 s",
+    "note 'Gives the booing a motive: \u201cdon't really' first visible 278.833 vs 'don't really believe' (the note's first underlined words) onset 278.780 (whisper 278.858, RMS 278.78): after by 0.05 s",
+    "u 'don't really believe' first visible 278.833 vs 'don't really believe' (its own words) onset 278.780 (whisper 278.858, RMS 278.78): after by 0.05 s",
+    "chip 'Us vs. them' lands 279.200: names no words in the spec, so it has no words to land after (by design; the audit judges its moment)",
+    "badge '\u25b2 Played up' first visible 280.000 vs 'Capitol.' (the claim's last word) onset 256.928 (whisper 256.928, RMS None): after by 23.07 s",
+    "tag 'Booed by anti-war protesters' first visible 280.300 vs 'guess.' (the claim's last word) onset 279.773 (whisper 279.773, RMS None): after by 0.53 s",
+    "note 'Swaps the word: \u201cnon-public agreement\u201d.' first visible 383.433 vs 'non-public agreement' (the note's first underlined words) onset 383.383 (whisper 383.343, RMS 383.16): after by 0.05 s",
+    "u 'non-public agreement' first visible 383.433 vs 'non-public agreement' (its own words) onset 383.383 (whisper 383.343, RMS 383.16): after by 0.05 s",
+    "chip 'Selective answer' lands 383.800: names no words in the spec, so it has no words to land after (by design; the audit judges its moment)",
+    "badge '\u25bc Played down' first visible 386.800 vs 'agreement.' (the claim's last word) onset 385.320 (whisper 385.313, RMS 385.32): after by 1.48 s",
+    "tag 'Called it \u201cnon-public\u201d' first visible 387.100 vs 'agreement.' (the claim's last word) onset 385.320 (whisper 385.313, RMS 385.32): after by 1.78 s",
+    "note 'Says the engineers were in Israel.' first visible 387.467 vs 'The Mellanox' (its sentence start (no underline)) onset 386.520 measured on 'mellanox', allowing 0.2 s for untimed 'the' (whisper 386.663, RMS 386.52): after by 0.95 s",
+    "note 'Makes it his own wish: \u201cwe wanted\u201d.' first visible 395.800 vs 'we wanted' (the note's first underlined words) onset 395.823 measured on 'wanted', allowing 0.2 s for untimed 'we' (whisper 395.923, RMS 395.72): EARLY by 0.02 s",
+    "u 'we wanted' first visible 395.800 vs 'we wanted' (its own words) onset 395.823 measured on 'wanted', allowing 0.2 s for untimed 'we' (whisper 395.923, RMS 395.72): EARLY by 0.02 s",
+    "FAIL: note 'Gives a head count: \u201c2,500 people\u201d.' first visible 401.533 vs '2,500 people' (the note's first underlined words) onset 401.660 (whisper 401.728, RMS 401.66): EARLY by 0.13 s",
+    "FAIL: u '2,500 people' first visible 401.533 vs '2,500 people' (its own words) onset 401.660 (whisper 401.728, RMS 401.66): EARLY by 0.13 s",
+    "note 'Cites growth: \u201cabout 7,000\u201d.' first visible 403.400 vs 'about 7,000' (the note's first underlined words) onset 403.320 (whisper 403.338, RMS 403.32): after by 0.08 s",
+    "u 'about 7,000' first visible 403.400 vs 'about 7,000' (its own words) onset 403.320 (whisper 403.338, RMS 403.32): after by 0.08 s",
+    "note 'Talks plans: \u201cbuild that site\u201d.' first visible 410.933 vs 'build that site' (the note's first underlined words) onset 410.880 (whisper 410.853, RMS 410.88): after by 0.05 s",
+    "u 'build that site' first visible 410.933 vs 'build that site' (its own words) onset 410.880 (whisper 410.853, RMS 410.88): after by 0.05 s",
+    "note 'Puts it on others: \u201cthey describe it\u201d.' first visible 423.200 vs 'they describe it' (the note's first underlined words) onset 423.080 (whisper 423.218, RMS 423.08): after by 0.12 s",
+    "u 'they describe it' first visible 423.200 vs 'they describe it' (its own words) onset 423.080 (whisper 423.218, RMS 423.08): after by 0.12 s",
+    "note 'Has nothing to give: \u201cnot much\u201d.' first visible 473.000 vs 'not much' (the note's first underlined words) onset 472.920 (whisper 473.013, RMS 472.92): after by 0.08 s",
+    "u 'not much' first visible 473.000 vs 'not much' (its own words) onset 472.920 (whisper 473.013, RMS 472.92): after by 0.08 s",
+    "note 'Changes the subject: \u201cthe grounds\u201d.' first visible 475.567 vs 'the grounds' (the note's first underlined words) onset 475.500 measured on 'grounds', allowing 0.2 s for untimed 'the' (whisper 475.568, RMS 475.5): after by 0.07 s",
+    "u 'the grounds' first visible 475.567 vs 'the grounds' (its own words) onset 475.500 measured on 'grounds', allowing 0.2 s for untimed 'the' (whisper 475.568, RMS 475.5): after by 0.07 s",
+    "chip 'Ducked the question' first visible 475.933 vs 'not much' (the dodge it names (first underlined words of the answer)) onset 472.920 (whisper 473.013, RMS 472.92): after by 3.01 s",
+    "tag 'Asked about Ukraine. Talks lawn.' first visible 479.033 vs 'level.' (the claim's last word) onset 478.433 (whisper 478.513, RMS 478.29): after by 0.60 s",
+    "note 'On the lawn: \u201ccompletely replaced\u201d.' first visible 480.200 vs 'completely replaced' (the note's first underlined words) onset 480.078 (whisper 480.078, RMS None): after by 0.12 s",
+    "u 'completely replaced' first visible 480.200 vs 'completely replaced' (its own words) onset 480.078 (whisper 480.078, RMS None): after by 0.12 s",
+    "note 'An aside: \u201chas a life\u201d.' first visible 482.933 vs 'has a life' (the note's first underlined words) onset 482.878 (whisper 482.918, RMS 482.68): after by 0.06 s",
+    "u 'has a life' first visible 482.933 vs 'has a life' (its own words) onset 482.878 (whisper 482.918, RMS 482.68): after by 0.06 s",
+    "note 'Still the lawn.' first visible 484.733 vs 'And the' (its sentence start (no underline)) onset 484.518 (whisper 484.518, RMS None): after by 0.22 s",
+    "note 'Brand: \u201cScotts\u201d.' first visible 489.233 vs 'using Scotts' (the note's first underlined words) onset 489.268 (whisper 489.268, RMS None): EARLY by 0.03 s",
+    "u 'using Scotts' first visible 489.233 vs 'using Scotts' (its own words) onset 489.268 (whisper 489.268, RMS None): EARLY by 0.03 s",
+    "note 'Praises the work: \u201cfantastic job\u201d.' first visible 492.467 vs 'fantastic job' (the note's first underlined words) onset 492.383 (whisper 492.383, RMS None): after by 0.08 s",
+    "u 'fantastic job' first visible 492.467 vs 'fantastic job' (its own words) onset 492.383 (whisper 492.383, RMS None): after by 0.08 s",
+    "note 'Still not Ukraine: the groundskeeper.' first visible 507.033 vs 'And he' (its sentence start (no underline)) onset 507.123 measured on 'he', allowing 0.2 s for untimed 'and' (whisper 507.003, RMS 506.74): EARLY by 0.09 s",
+    "note 'Then the ballroom: \u201cthe ballroom\u201d.' first visible 520.067 vs 'the ballroom' (the note's first underlined words) onset 519.973 measured on 'ballroom', allowing 0.2 s for untimed 'the' (whisper 519.973, RMS None): after by 0.09 s",
+    "u 'the ballroom' first visible 520.067 vs 'the ballroom' (its own words) onset 519.973 measured on 'ballroom', allowing 0.2 s for untimed 'the' (whisper 519.973, RMS None): after by 0.09 s",
+    "u 'issued a CDL illegally' first visible 570.533 vs 'issued a CDL illegally' (its own words) onset 570.453 (whisper 570.453, RMS None): after by 0.08 s",
+    "chip 'Ducked the question' first visible 570.900 vs 'issued a CDL illegally' (the dodge it names (first underlined words of the answer)) onset 570.453 (whisper 570.453, RMS None): after by 0.45 s"
+   ],
+   "fails": [
+    "note 'Gives a head count: \u201c2,500 people\u201d.' first visible 401.533 vs '2,500 people' (the note's first underlined words) onset 401.660 (whisper 401.728, RMS 401.66): EARLY by 0.13 s",
+    "u '2,500 people' first visible 401.533 vs '2,500 people' (its own words) onset 401.660 (whisper 401.728, RMS 401.66): EARLY by 0.13 s"
+   ]
+  },
+  {
+   "item": 6,
+   "title": "Underlines: right words, start/end on them, share",
+   "status": "PASS",
+   "evidence": [
+    "underline 'thinning out' 24.367 -> complete 25.000; words 24.293 -> last word 24.083",
+    "underline 'that entire industry' 32.100 -> complete 33.167; words 32.020 -> last word 32.223",
+    "underline 'Most talented people' 38.433 -> complete 39.533; words 38.300 -> last word 39.120",
+    "underline 'all coming back' 48.067 -> complete 48.667; words 48.010 -> last word 48.360",
+    "underline 'best ever' 57.700 -> complete 58.500; words 57.660 -> last word 57.920",
+    "underline 'what I've done' 60.267 -> complete 61.233; words 60.210 -> last word 60.630",
+    "underline 'I guess because of me' 65.533 -> complete 66.433; words 65.423 -> last word 66.000",
+    "underline 'can't comment' 150.467 -> complete 150.833; words 150.363 -> last word 150.630",
+    "underline 'not actually aware' 166.200 -> complete 167.333; words 166.140 -> last word 166.650",
+    "underline 'my purview' 173.667 -> complete 174.267; words 173.610 -> last word 173.930",
+    "underline 'If there is an investigation' 176.667 -> complete 177.967; words 176.603 -> last word 176.800",
+    "underline 'a special section' 190.933 -> complete 191.867; words 190.860 -> last word 191.190",
+    "underline 'over 50' 199.300 -> complete 199.933; words 199.223 -> last word 199.530",
+    "underline 'San Diego' 205.033 -> complete 205.633; words 204.970 -> last word 205.180",
+    "underline 'still under investigation' 221.600 -> complete 222.900; words 221.533 -> last word 222.450",
+    "underline 'the most powerful' 269.600 -> complete 270.867; words 269.530 -> last word 270.420",
+    "underline 'don't really believe' 278.833 -> complete 279.767; words 278.780 -> last word 279.310",
+    "underline 'non-public agreement' 383.433 -> complete 385.900; words 383.383 -> last word 385.320",
+    "underline 'we wanted' 395.800 -> complete 396.533; words 395.823 -> last word 395.823",
+    "underline '2,500 people' 401.533 -> complete 402.767; words 401.660 -> last word 402.190",
+    "underline 'about 7,000' 403.400 -> complete 404.400; words 403.320 -> last word 403.648",
+    "underline 'build that site' 410.933 -> complete 411.833; words 410.880 -> last word 411.260",
+    "underline 'they describe it' 423.200 -> complete 423.867; words 423.080 -> last word 423.273",
+    "underline 'not much' 473.000 -> complete 473.533; words 472.920 -> last word 473.190",
+    "underline 'the grounds' 475.567 -> complete 476.333; words 475.500 -> last word 475.500",
+    "underline 'completely replaced' 480.200 -> complete 481.733; words 480.078 -> last word 480.418",
+    "underline 'has a life' 482.933 -> complete 483.600; words 482.878 -> last word 483.160",
+    "underline 'using Scotts' 489.233 -> complete 490.667; words 489.268 -> last word 489.740",
+    "underline 'fantastic job' 492.467 -> complete 493.367; words 492.383 -> last word 492.393",
+    "underline 'the ballroom' 520.067 -> complete 520.733; words 519.973 -> last word 519.973",
+    "underline 'issued a CDL illegally' 570.533 -> complete 572.367; words 570.453 -> last word 571.943",
+    "underlined 88 of 879 answer words = 10% (max 25%)"
+   ],
+   "fails": []
+  },
+  {
+   "item": 7,
+   "title": "Chip-row: no same frame, no hiding, no covering",
+   "status": "PASS",
+   "evidence": [
+    "no two chip-row/note items land in one frame, none hidden and re-shown on camera, no overlay box overlaps another"
+   ],
+   "fails": []
+  },
+  {
+   "item": 8,
+   "title": "Calls with their man, clear before the cut",
+   "status": "PASS",
+   "evidence": [
+    "call '\u25b2 Played up' up 58.467-68.267 with Donald Trump; his clip ends 100.432",
+    "call '\u25b2 Played up' up 280.000-321.700 with Mike Johnson; his clip ends 357.532",
+    "call '\u25bc Played down' up 386.800-412.733 with Jensen Huang; his clip ends 412.732"
+   ],
+   "fails": []
+  },
+  {
+   "item": 9,
+   "title": "Needle",
+   "status": "PASS",
+   "evidence": [
+    "Trump 14.27-100.43: needle swings 51.8 deg (10th to 90th percentile, min 4) while he talks",
+    "Zandi 145.71-153.48: needle swings 7.8 deg (10th to 90th percentile, min 4) while he talks",
+    "Zandi 164.50-179.72: needle swings 7.6 deg (10th to 90th percentile, min 4) while he talks",
+    "Zandi 186.79-216.87: needle swings 7.7 deg (10th to 90th percentile, min 4) while he talks",
+    "Zandi 220.57-255.17: under 1 s between his first marked words (221.60) and the settle before the needle hides; swing not judged there",
+    "Johnson 255.17-357.53: needle swings 65.5 deg (10th to 90th percentile, min 4) while he talks",
+    "Huang 382.22-412.73: needle swings 9.1 deg (10th to 90th percentile, min 4) while he talks",
+    "Huang 422.24-454.77: under 1 s between his first marked words (423.18) and the settle before the needle hides; swing not judged there",
+    "Trump 454.77-458.19: needle swings 8.5 deg (10th to 90th percentile, min 4) while he talks",
+    "Trump 471.79-557.93: needle swings 9.2 deg (10th to 90th percentile, min 4) while he talks",
+    "Mullin 563.91-572.80: needle swings 7.2 deg (10th to 90th percentile, min 4) while he talks",
+    "needle before it hides at 68.27: still over the last 0.8 s (largest move 0.00 deg, rests at 51.8)",
+    "needle before it hides at 153.50: still over the last 0.8 s (largest move 0.00 deg, rests at 0.0)",
+    "needle before it hides at 179.73: still over the last 0.8 s (largest move 0.00 deg, rests at 0.0)",
+    "needle before it hides at 216.90: still over the last 0.8 s (largest move 0.00 deg, rests at 0.0)",
+    "needle before it hides at 223.27: still over the last 0.8 s (largest move 0.00 deg, rests at 0.0)",
+    "needle before it hides at 321.70: still over the last 0.8 s (largest move 0.00 deg, rests at 34.6)",
+    "needle before it hides at 412.73: still over the last 0.8 s (largest move 0.00 deg, rests at -68.4)",
+    "needle before it hides at 425.27: still over the last 0.8 s (largest move 0.02 deg, rests at -65.2)",
+    "needle before it hides at 458.20: still over the last 0.8 s (largest move 0.00 deg, rests at 0.0)",
+    "needle before it hides at 528.70: still over the last 0.8 s (largest move 0.00 deg, rests at 0.0)",
+    "needle before it hides at 572.47: still over the last 0.8 s (largest move 0.00 deg, rests at 0.0)",
+    "needle before it hides at 572.83: still over the last 0.8 s (largest move 0.00 deg, rests at 0.0)",
+    "largest needle step inside a clip 13.1 deg at 293.200 (max 20)",
+    "Trump: needle within 0.0 deg of center before his first marked words at 15.629 (max 2)",
+    "Zandi: needle within 0.0 deg of center before his first marked words at 146.168 (max 2)",
+    "Zandi 164.50: a later answer in his segment; the needle holds the segment's reading from his earlier answer (template v45 (7); checker-wide N5)",
+    "Zandi 186.79: a later answer in his segment; the needle holds the segment's reading from his earlier answer (template v45 (7); checker-wide N5)",
+    "Zandi 220.57: a later answer in his segment; the needle holds the segment's reading from his earlier answer (template v45 (7); checker-wide N5)",
+    "Johnson: needle within 0.0 deg of center before his first marked words at 256.061 (max 2)",
+    "Huang: needle within 0.0 deg of center before his first marked words at 383.428 (max 2)",
+    "Huang 422.24: a later answer in his segment; the needle holds the segment's reading from his earlier answer (template v45 (7); checker-wide N5)",
+    "Trump: needle within 0.0 deg of center before his first marked words at 454.996 (max 2)",
+    "Trump 471.79: a later answer in his segment; the needle holds the segment's reading from his earlier answer (template v45 (7); checker-wide N5)"
+   ],
+   "fails": [],
+   "partial": "only center-before-first-mark and step size; bounce and settle are judgment"
+  },
+  {
+   "item": 10,
+   "title": "Heat bars",
+   "status": "PASS",
+   "evidence": [
+    "TRUMP peak box within 1 segment of the top lit segment in 83% of 5272 frames (min 60%)",
+    "ZANDI peak box within 1 segment of the top lit segment in 93% of 2630 frames (min 60%)",
+    "JOHNSON peak box within 1 segment of the top lit segment in 90% of 3071 frames (min 60%)",
+    "HUANG peak box within 1 segment of the top lit segment in 90% of 1890 frames (min 60%)",
+    "MULLIN peak box within 1 segment of the top lit segment in 93% of 255 frames (min 60%)"
+   ],
+   "fails": [],
+   "partial": "only peak-box riding and mark-heat ceilings; 'driven by rhetoric' is judgment"
+  },
+  {
+   "item": 11,
+   "title": "Live heat equals card heat",
+   "status": "NOT-MEASURED",
+   "evidence": [
+    "NOT-MEASURED: live heat readout or card heat value not found in the DOM (live {'Donald Trump': '1.5', 'Matthew Zandi': '1.2', 'Mike Johnson': '1.8', 'Jensen Huang': '1.3', 'Markwayne Mullin': '2.0'}, card {})"
+   ],
+   "fails": []
+  },
+  {
+   "item": 13,
+   "title": "Spoken numbers equal the screen",
+   "status": "PASS",
+   "evidence": [
+    "counting numbers with no matching number on screen, listed for the audit, not failed: 'five' (5) at 1.44, screen shows no whole number; 'five' (5) at 6.72, screen shows no whole number; '6000' (6000) at 75.78, screen shows no whole number; 'four' (4) at 85.79, screen shows no whole number; 'one' (1) at 235.75, screen shows no whole number; '50' (50) at 239.26, screen shows no whole number; 'three' (3) at 247.36, screen shows no whole number; 'two' (2) at 345.59, screen shows no whole number; 'one' (1) at 428.09, screen shows no whole number; 'one' (1) at 447.66, screen shows no whole number; 'seven' (7) at 535.30, screen shows no whole number; '60' (60) at 538.29, screen shows no whole number; 'five' (5) at 540.70, screen shows no whole number; 'five' (5) at 541.74, screen shows no whole number",
+    "parsed: decimals (two point two, 2.2), percentages (forty percent, 40%), 'N of M' / 'N out of M', and cardinals spelled to the billions or in digits; not parsed: ordinals (first, 1st), fractions (half, a third, quarter), 'dozen', 'a couple', ranges, and spoken years (twenty twenty-six is read as 20 and 26)"
+   ],
+   "fails": [],
+   "partial": "decimals, percentages and 'N of M' must be on screen; plain counting numbers are listed, not failed; see the row for what is not parsed"
+  },
+  {
+   "item": 14,
+   "title": "Narration on its page, holds",
+   "status": "PASS",
+   "evidence": [
+    "take ../vo-v1/01.wav words 0.420-4.440 on 'opening' (up 0.000-5.533, until below half opacity): hold after the last word 1.09 s (min 0.9)",
+    "take ../vo-v3/02.wav words 5.930-13.050 on 'slate 5 number card' (up 5.575-14.225, until below half opacity): hold after the last word 1.18 s (min 0.9)",
+    "take ../vo-v1/03.wav words 68.700-83.700 on 'slate 5 verdict' (up 68.308-84.759, until below half opacity): hold after the last word 1.06 s (min 0.9)",
+    "take ../vo-v3/04.wav words 85.230-99.330 on 'slate 4 number card' (up 84.841-100.392, until below half opacity): hold after the last word 1.06 s (min 0.9)",
+    "take ../vo-v1/05.wav words 223.700-245.200 on 'slate 4 verdict' (up 223.308-246.259, until below half opacity): hold after the last word 1.06 s (min 0.9)",
+    "take ../vo-v3/06.wav words 246.720-254.040 on 'slate 3 number card' (up 246.341-255.125, until below half opacity): hold after the last word 1.09 s (min 0.9)",
+    "take ../vo-v1/07.wav words 322.130-343.430 on 'slate 3 verdict' (up 321.741-344.492, until below half opacity): hold after the last word 1.06 s (min 0.9)",
+    "take ../vo-v3/08.wav words 344.940-356.420 on 'slate 2 number card' (up 344.575-357.492, until below half opacity): hold after the last word 1.07 s (min 0.9)",
+    "take ../vo-v1/09.wav words 425.700-444.920 on 'slate 2 verdict' (up 425.308-446.392, until below half opacity): hold after the last word 1.47 s (min 0.9)",
+    "take ../vo-v3/10.wav words 446.830-453.670 on 'slate 1 number card' (up 446.475-454.725, until below half opacity): hold after the last word 1.06 s (min 0.9)",
+    "take ../vo-v3/11.wav words 529.130-538.850 on 'slate 1 verdict' (up 528.741-540.159, until below half opacity): hold after the last word 1.31 s (min 0.9)",
+    "take ../vo-v3/12.wav words 540.650-550.820 on 'slate  number card' (up 540.241-554.892, until below half opacity): hold after the last word 4.07 s (min 0.9)"
+   ],
+   "fails": []
+  },
+  {
+   "item": 17,
+   "title": "Layout: safe box, clipping, overlap, touching (1080 and 320)",
+   "status": "PASS",
+   "evidence": [
+    "no text outside the safe box, clipped, overlapping, or touching (ink < 5 px; painted overlay boxes < 5 px) in 1174 half-second frames at 1080 and on the 640 px phone render; text floor 21 px",
+    "phone render: 1174 half-second frames rasterized at 640 px wide (device scale 640/1080); smallest text there 'Markwayne Mullin' 6 px tall (27 px at 1080) at 564.03; 'Markwayne Mullin' 6 px tall (27 px at 1080) at 564.53; 'Markwayne Mullin' 6 px tall (27 px at 1080) at 565.03. Checklist 17 sets no size floor at 320, so these heights are listed for the audit; clipping, wash-out and touching at 320 are failed above when found"
+   ],
+   "fails": []
+  },
+  {
+   "item": 18,
+   "title": "Dashboard text >= 37 px",
+   "status": "PASS",
+   "evidence": [
+    "every dashboard text run >= 32 px"
+   ],
+   "fails": []
+  },
+  {
+   "item": 19,
+   "title": "Header clear of footage; no half-empty page",
+   "status": "PASS",
+   "evidence": [
+    "header-gap N/A: full-frame footage, the header sits on its own paper over it (checker-wide G5)"
+   ],
+   "fails": []
+  },
+  {
+   "item": 20,
+   "title": "Loudness, true peak, bed per section, ending",
+   "status": "PASS",
+   "evidence": [
+    "integrated -14.5 LUFS (range -15.5 to -13.5), LRA 5.7 LU",
+    "true peak -5.2 dBTP (limit -2.0)",
+    "after the last word (577.940) the mix is audible (>= -45 dBFS, 50 ms RMS) until 591.940: 0.46 s quiet before the end (max 0.5)",
+    "answer Trump 14.27-100.43: speech -14.8 LUFS, bed -34.0 LUFS, 19.2 LU under (range 17-22; stem r 0.99)",
+    "question Sanders 100.43-145.71: speech -16.4 LUFS, bed -35.7 LUFS, 19.3 LU under (range 17-22; stem r 0.99)",
+    "answer Zandi 145.71-153.48: speech -15.2 LUFS, bed -34.3 LUFS, 19.1 LU under (range 17-22; stem r 0.99)",
+    "question Sanders 153.48-164.50: speech -15.6 LUFS, bed -34.9 LUFS, 19.4 LU under (range 17-22; stem r 0.99)",
+    "answer Zandi 164.50-179.72: speech -15.9 LUFS, bed -35.2 LUFS, 19.2 LU under (range 17-22; stem r 0.99)",
+    "question Sanders 179.72-186.79: speech -16.4 LUFS, bed -35.6 LUFS, 19.2 LU under (range 17-22; stem r 0.99)",
+    "answer Zandi 186.79-216.87: speech -14.9 LUFS, bed -34.0 LUFS, 19.1 LU under (range 17-22; stem r 0.99)",
+    "question Sanders 216.87-220.57: speech -15.4 LUFS, bed -34.6 LUFS, 19.2 LU under (range 17-22; stem r 0.99)",
+    "answer Zandi 220.57-255.17: speech -13.3 LUFS, bed -32.9 LUFS, 19.5 LU under (range 17-22; stem r 0.99)",
+    "answer Johnson 255.17-357.53: speech -15.1 LUFS, bed -34.3 LUFS, 19.2 LU under (range 17-22; stem r 0.99)",
+    "question Banks 357.53-382.22: speech -16.0 LUFS, bed -35.1 LUFS, 19.1 LU under (range 17-22; stem r 0.99)",
+    "answer Huang 382.22-412.73: speech -15.1 LUFS, bed -34.4 LUFS, 19.3 LU under (range 17-22; stem r 0.99)",
+    "question Banks 412.73-422.24: speech -15.9 LUFS, bed -35.1 LUFS, 19.3 LU under (range 17-22; stem r 0.99)",
+    "answer Huang 422.24-454.77: speech -13.5 LUFS, bed -33.0 LUFS, 19.5 LU under (range 17-22; stem r 0.99)",
+    "answer Trump 454.77-458.19: speech -15.2 LUFS, bed -34.5 LUFS, 19.3 LU under (range 17-22; stem r 0.99)",
+    "question Reporter 458.19-471.79: speech -16.4 LUFS, bed -35.9 LUFS, 19.4 LU under (range 17-22; stem r 1.00)",
+    "answer Trump 471.79-557.93: speech -14.8 LUFS, bed -34.1 LUFS, 19.2 LU under (range 17-22; stem r 1.00)",
+    "question Reporter 557.93-563.91: speech -15.8 LUFS, bed -34.7 LUFS, 18.9 LU under (range 17-22; stem r 0.99)",
+    "answer Mullin 563.91-572.40: speech -16.3 LUFS, bed -35.5 LUFS, 19.2 LU under (range 17-22; stem r 0.99)"
+   ],
+   "fails": []
+  },
+  {
+   "item": 22,
+   "title": "Package and social lints",
+   "status": "NOT-MEASURED",
+   "evidence": [
+    "NOT-MEASURED: no --social given"
+   ],
+   "fails": [],
+   "partial": "only dashes, banned words, spelling, scoring line, X length; quote exactness stays with the audit"
+  },
+  {
+   "item": 23,
+   "title": "Description numbers equal the video",
+   "status": "PASS",
+   "evidence": [
+    "no decimal number in the package"
+   ],
+   "fails": []
+  },
+  {
+   "item": 25,
+   "title": "Nothing on screen under its read time",
+   "status": "PASS",
+   "evidence": [
+    "every chip, call, tag, note and header readable for its words / 3.5 wps (min 0.8 s)"
+   ],
+   "fails": []
+  },
+  {
+   "item": 26,
+   "title": "No element shifts when another arrives",
+   "status": "PASS",
+   "evidence": [
+    "no chip, call, tag, note or underline moves more than 1.5 px while it is up"
+   ],
+   "fails": []
+  },
+  {
+   "item": 28,
+   "title": "No frozen or held frames",
+   "status": "NOT-MEASURED",
+   "evidence": [
+    "NOT-MEASURED: (stills) frozen or held frames need the rendered video"
+   ],
+   "fails": []
+  },
+  {
+   "item": 29,
+   "title": "Card columns line up",
+   "status": "PASS",
+   "evidence": [
+    "matching card rows start within 7 px across the columns"
+   ],
+   "fails": [],
+   "partial": "only row alignment; 'fits two men' wording is judgment"
+  },
+  {
+   "item": 30,
+   "title": "Package names the version",
+   "status": "NOT-MEASURED",
+   "evidence": [
+    "NOT-MEASURED: (stills) no rendered video yet for the package to name",
+    "left to the judgment audit, every tag names something in this cut: 32 tags; not word-for-word in the cut (captions, overlays, card, narration), for the audit to judge: full exchange"
+   ],
+   "fails": [],
+   "partial": "left to the judgment audit: every tag names something in this cut (judgment-items.md); tags not word-for-word in the cut are listed in this row"
+  },
+  {
+   "item": 31,
+   "title": "Bed per card page",
+   "status": "NOT-MEASURED",
+   "evidence": [
+    "page window 'opening' 0.00-5.53: speech -13.1 LUFS, bed -32.5 LUFS, 19.4 LU under (range 17-22; stem r 0.99)",
+    "page window 'slate 5 number card' 5.57-14.23: speech -13.0 LUFS, bed -32.5 LUFS, 19.4 LU under (range 17-22; stem r 0.99)",
+    "page window 'slate 5 verdict' 68.31-84.76: speech -13.6 LUFS, bed -33.0 LUFS, 19.4 LU under (range 17-22; stem r 0.99)",
+    "page window 'slate 4 number card' 84.84-100.39: speech -13.0 LUFS, bed -32.8 LUFS, 19.8 LU under (range 17-22; stem r 0.99)",
+    "page window 'slate 4 verdict' 223.31-246.26: speech -13.1 LUFS, bed -32.8 LUFS, 19.7 LU under (range 17-22; stem r 0.99)",
+    "page window 'slate 3 number card' 246.34-255.13: speech -13.5 LUFS, bed -32.9 LUFS, 19.4 LU under (range 17-22; stem r 0.99)",
+    "page window 'slate 3 verdict' 321.74-344.49: speech -13.3 LUFS, bed -32.6 LUFS, 19.4 LU under (range 17-22; stem r 0.99)",
+    "page window 'slate 2 number card' 344.57-357.49: speech -13.2 LUFS, bed -32.6 LUFS, 19.5 LU under (range 17-22; stem r 0.99)",
+    "page window 'slate 2 verdict' 425.31-446.39: speech -13.4 LUFS, bed -33.1 LUFS, 19.7 LU under (range 17-22; stem r 0.99)",
+    "page window 'slate 1 number card' 446.47-454.73: speech -13.0 LUFS, bed -32.5 LUFS, 19.5 LU under (range 17-22; stem r 0.99)",
+    "page window 'slate 1 verdict' 528.74-540.16: speech -13.0 LUFS, bed -32.3 LUFS, 19.3 LU under (range 17-22; stem r 0.99)",
+    "page window 'slate  number card' 540.24-554.89: speech -13.3 LUFS, bed -32.7 LUFS, 19.5 LU under (range 17-22; stem r 0.99)",
+    "NOT-MEASURED: page window 'slate BONUS number card' 554.97-557.89: no speech stem that matches the mix here (needs --stems)",
+    "page window 'end card' 572.50-592.40: speech -13.4 LUFS, bed -32.4 LUFS, 19.0 LU under (range 17-22; stem r 0.97)"
+   ],
+   "fails": []
+  },
+  {
+   "item": 33,
+   "title": "Footage-to-card switch",
+   "status": "NOT-MEASURED",
+   "evidence": [
+    "last chip-row item of the last clip, chip 'Ducked the question', at full opacity from 571.000: 1.40 s before the fade starts at 572.400 (min 1.2)",
+    "NOT-MEASURED: (stills) the dark-box scan and the footage-vs-overlay fade need the rendered video (the last item's full-opacity time is measured above from the DOM)"
+   ],
+   "fails": []
+  },
+  {
+   "item": 34,
+   "title": "Dated notes no later than write time",
+   "status": "PASS",
+   "evidence": [
+    "package: 2 clock stamps, none later than its write time 2026-12-07 18:03",
+    "spec: 0 clock stamps, none later than its write time 2026-12-07 18:41"
+   ],
+   "fails": []
+  },
+  {
+   "item": 35,
+   "title": "Card scale labels >= 26 px; card text >= 24 px",
+   "status": "PASS",
+   "evidence": [
+    "card scale labels >= 23 px, card text >= 21 px"
+   ],
+   "fails": []
+  },
+  {
+   "item": 36,
+   "title": "End card hold, music audible, fade <= 0.5 s",
+   "status": "PASS",
+   "evidence": [
+    "take ../vo-v2/13.wav words 573.000-577.940 on 'end card' (up 572.500-592.400, file end): hold after the last word 14.46 s (min 0.9)",
+    "after the last word (577.940) the mix is audible (>= -45 dBFS, 50 ms RMS) until 591.940: 0.46 s quiet before the end (max 0.5)",
+    "music over the end hold: median -35.8 dBFS; final fade 0.51 s (591.890 to the end; max 0.5)"
+   ],
+   "fails": []
+  },
+  {
+   "item": 37,
+   "title": "Bed under the voice; gap swell",
+   "status": "PASS",
+   "evidence": [
+    "under the voice, take 01.wav 0.42-4.44: speech -12.8 LUFS, bed -32.7 LUFS, 19.9 LU under (range 17-22; stem r 1.00)",
+    "under the voice, take 02.wav 5.93-13.05: speech -12.9 LUFS, bed -32.5 LUFS, 19.6 LU under (range 17-22; stem r 0.99)",
+    "under the voice, take 03.wav 68.70-83.70: speech -13.5 LUFS, bed -33.0 LUFS, 19.5 LU under (range 17-22; stem r 0.99)",
+    "under the voice, take 04.wav 85.23-99.33: speech -13.0 LUFS, bed -32.8 LUFS, 19.8 LU under (range 17-22; stem r 0.99)",
+    "under the voice, take 05.wav 223.70-245.20: speech -13.1 LUFS, bed -32.8 LUFS, 19.7 LU under (range 17-22; stem r 0.99)",
+    "under the voice, take 06.wav 246.72-254.04: speech -13.5 LUFS, bed -33.0 LUFS, 19.6 LU under (range 17-22; stem r 0.99)",
+    "under the voice, take 07.wav 322.13-343.43: speech -13.2 LUFS, bed -32.6 LUFS, 19.5 LU under (range 17-22; stem r 0.99)",
+    "under the voice, take 08.wav 344.94-356.42: speech -13.0 LUFS, bed -32.6 LUFS, 19.6 LU under (range 17-22; stem r 0.99)",
+    "under the voice, take 09.wav 425.70-444.92: speech -13.4 LUFS, bed -33.1 LUFS, 19.7 LU under (range 17-22; stem r 0.99)",
+    "under the voice, take 10.wav 446.83-453.67: speech -12.8 LUFS, bed -32.5 LUFS, 19.7 LU under (range 17-22; stem r 0.99)",
+    "under the voice, take 11.wav 529.13-538.85: speech -12.8 LUFS, bed -32.3 LUFS, 19.5 LU under (range 17-22; stem r 0.99)",
+    "under the voice, take 12.wav 540.65-550.82: speech -13.0 LUFS, bed -32.7 LUFS, 19.7 LU under (range 17-22; stem r 0.99)",
+    "under the voice, take 13.wav 573.00-577.94: speech -13.2 LUFS, bed -32.6 LUFS, 19.4 LU under (range 17-22; stem r 0.99)",
+    "gap 4.49-5.88 between takes: bed -31.3 LUFS, 1.4 LU above the bed under take 01.wav (max 8)",
+    "gap 13.10-68.65 between takes: bed -34.7 LUFS, -2.2 LU above the bed under take 02.wav (max 8)",
+    "gap 83.75-85.18 between takes: bed -32.7 LUFS, 0.3 LU above the bed under take 03.wav (max 8)",
+    "gap 99.38-223.65 between takes: bed -34.8 LUFS, -2.1 LU above the bed under take 04.wav (max 8)",
+    "gap 245.25-246.67 between takes: bed -32.4 LUFS, 0.4 LU above the bed under take 05.wav (max 8)",
+    "gap 254.09-322.08 between takes: bed -35.4 LUFS, -2.4 LU above the bed under take 06.wav (max 8)",
+    "gap 343.48-344.89 between takes: bed -32.6 LUFS, 0.0 LU above the bed under take 07.wav (max 8)",
+    "gap 356.47-425.65 between takes: bed -34.7 LUFS, -2.0 LU above the bed under take 08.wav (max 8)",
+    "gap 444.97-446.78 between takes: bed -32.6 LUFS, 0.5 LU above the bed under take 09.wav (max 8)",
+    "gap 453.72-529.08 between takes: bed -35.0 LUFS, -2.5 LU above the bed under take 10.wav (max 8)",
+    "gap 538.90-540.60 between takes: bed -32.5 LUFS, -0.2 LU above the bed under take 11.wav (max 8)",
+    "gap 550.87-572.95 between takes: bed -34.6 LUFS, -1.8 LU above the bed under take 12.wav (max 8)"
+   ],
+   "fails": []
+  },
+  {
+   "item": 38,
+   "title": "Card column gutter >= 24 px",
+   "status": "PASS",
+   "evidence": [
+    "card column text >= 21 px apart"
+   ],
+   "fails": []
+  },
+  {
+   "item": 39,
+   "title": "Item 34 on RULINGS.md",
+   "status": "NOT-MEASURED",
+   "evidence": [
+    "NOT-MEASURED: no RULINGS.md"
+   ],
+   "fails": []
+  },
+  {
+   "item": 40,
+   "title": "Chips >= 0.3 s apart on their words",
+   "status": "PASS",
+   "evidence": [
+    "Trump chip row lands Unsupported superlative 58.033, \u25b2 Played up 58.467, That morning's jobs repo 58.767",
+    "Zandi chip row lands Ducked the question 166.567, Says he hasn't heard of  168.733",
+    "Johnson chip row lands Us vs. them 279.200, \u25b2 Played up 280.000, Booed by anti-war protes 280.300",
+    "Huang chip row lands Selective answer 383.800, \u25bc Played down 386.800, Called it \u201cnon-public\u201d 387.100",
+    "Trump chip row lands Ducked the question 475.933, Asked about Ukraine. Tal 479.033",
+    "Mullin chip row lands Ducked the question 570.900"
+   ],
+   "fails": []
+  },
+  {
+   "item": 41,
+   "title": "Header stays until its footage is gone",
+   "status": "PASS",
+   "evidence": [
+    "the question header stays until the footage is gone (572.200-572.967 checked; footage opacity from the DOM (stills))"
+   ],
+   "fails": []
+  },
+  {
+   "item": 42,
+   "title": "",
+   "status": "PASS",
+   "evidence": [
+    "no initials on screen outside 25 known ones and spec.plain_words_ok ['SPAN'] (captions and quoted words not judged; the wording itself is still the audit's)"
+   ],
+   "fails": []
+  },
+  {
+   "item": 43,
+   "title": "",
+   "status": "PASS",
+   "evidence": [
+    "a header label is up whenever footage plays (5.53-572.80)"
+   ],
+   "fails": []
+  },
+  {
+   "item": 45,
+   "title": "",
+   "status": "PASS",
+   "evidence": [
+    "every caption sits under its own speaker's name line (unnamed speakers such as 'Reporter' not judged)"
+   ],
+   "fails": []
+  },
+  {
+   "item": 48,
+   "title": "",
+   "status": "PASS",
+   "evidence": [
+    "name lines carry no web address and no initials outside the known list"
+   ],
+   "fails": []
+  }
+ ],
+ "notes": [
+  "gates: audio items measured on mix-lf4e/mix.wav encoded as the render encodes it (AAC 160k): /Users/maxsheahan/litmus-shorts-work/weekly-long-2026-12-07/build/check-lf4e/work-spec-lf4e-gates/mix-aac160.m4a",
+  "STILLS: no video. Template template-wide04-lf3.html; opening 5.533 s = 166 frames; footage fade starts 572.400, cut 572.800, end card 572.400; the page timeline (592.400 s) stands in for the file length; narration takes sit at their spec times",
+  "stems mix-lf4e: speech.wav + bed.wav; speech stem sits 0 samples behind the mix, gain 0.738, r 0.990 over the footage",
+  "take ../vo-v1/01.wav placed at 0.400 (spec 0.400, envelope r 0.94): words 0.420-4.440",
+  "take ../vo-v3/02.wav placed at 5.930 (spec 5.933, envelope r 0.93): words 5.930-13.050",
+  "take ../vo-v1/03.wav placed at 68.670 (spec 68.667, envelope r 0.93): words 68.700-83.700",
+  "take ../vo-v3/04.wav placed at 85.200 (spec 85.200, envelope r 0.94): words 85.230-99.330",
+  "take ../vo-v1/05.wav placed at 223.670 (spec 223.667, envelope r 0.92): words 223.700-245.200",
+  "take ../vo-v3/06.wav placed at 246.700 (spec 246.700, envelope r 0.95): words 246.720-254.040",
+  "take ../vo-v1/07.wav placed at 322.100 (spec 322.100, envelope r 0.96): words 322.130-343.430",
+  "take ../vo-v3/08.wav placed at 344.930 (spec 344.933, envelope r 0.93): words 344.940-356.420",
+  "take ../vo-v1/09.wav placed at 425.670 (spec 425.667, envelope r 0.93): words 425.700-444.920",
+  "take ../vo-v3/10.wav placed at 446.830 (spec 446.833, envelope r 0.93): words 446.830-453.670",
+  "take ../vo-v3/11.wav placed at 529.100 (spec 529.100, envelope r 0.95): words 529.130-538.850",
+  "take ../vo-v3/12.wav placed at 540.600 (spec 540.600, envelope r 0.95): words 540.650-550.820",
+  "take ../vo-v2/13.wav placed at 573.000 (spec 573.000, envelope r 0.95): words 573.000-577.940",
+  "bed.wav cross-check under take ../vo-v1/01.wav: bed.wav -32.8 LUFS vs mix-minus-speech -32.7 LUFS (a gap over ~1.5 LU means the stems are another version's)"
+ ],
+ "not_covered": {
+  "2": "questions on screen vs tape (wording judgment)",
+  "3": "N/A for a kind C compilation (no pair)",
+  "12": "N/A for a kind C compilation (no narrator)",
+  "15": "card shows only what the Short shows (judgment + rulings)",
+  "16": "style lines plain and not disprovable (judgment)",
+  "21": "thumbnail claims (judgment)",
+  "24": "graphics self-explanatory (judgment)",
+  "27": "captions clean verbatim (needs the source captions)",
+  "32": "every factual claim sourced (judgment)",
+  "44": "no empty footage box on slates (video)",
+  "46": "running count settles >= 1 s before the slate (audit)",
+  "47": "headers add no unsourced fact (judgment)"
+ },
+ "thresholds": {
+  "FPS": 30,
+  "OPEN_DEFAULT_S": 0.0,
+  "SAFE_BOX": [
+   54,
+   1866,
+   54,
+   1026
+  ],
+  "TEXT_MIN_PX": 21.33,
+  "DASH_MIN_PX": 32.89,
+  "CARD_SCALE_MIN_PX": 23.11,
+  "OVERLAP_MIN_PX": 1.78,
+  "INK_GAP_MIN_PX": 5.33,
+  "INK_DELTA": 60,
+  "CLIP_BAND_PX": 1.78,
+  "NEAR_PX": 21.33,
+  "ELEM_GAP_MIN_PX": 5.33,
+  "PHONE_W": 640,
+  "WIDE": true,
+  "CARD_TOP_WIDE": 202,
+  "SLATE_HALF": 0.04125989480318004,
+  "PHONE_INK_GAP_MIN_PX": 1,
+  "PHONE_CLIP_BAND_PX": 1,
+  "COL_GAP_MIN_PX": 21.33,
+  "ROW_ALIGN_PX": 7.11,
+  "HEADER_GAP_MIN_PX": 5.33,
+  "PAGE_BLANK_MAX": 0.4,
+  "PAGE_BLANK_MIN_S": 5.0,
+  "EARLY_TOL_S": 0.1,
+  "UL_LATE_TOL_S": 0.25,
+  "UL_SHARE_MAX": 0.25,
+  "UL_SENTENCE_MAX": 0.5,
+  "CHIP_GAP_S": 0.3,
+  "VIS_OP": 0.05,
+  "READ_OP": 0.5,
+  "FULL_OP": 0.95,
+  "READ_WPS": 3.5,
+  "READ_MIN_S": 0.8,
+  "LAST_FULL_MIN_S": 1.2,
+  "FADE_SYNC_MAX": 0.2,
+  "ALPHA_MIN_CONTRAST": 20.0,
+  "DARK_MARGIN": 30,
+  "SHIFT_MAX_PX": 1.5,
+  "HOLD_MIN_S": 0.9,
+  "FADE_MAX_S": 0.5,
+  "FADE_REF_DB": 3.0,
+  "TAIL_SILENT_MAX_S": 0.5,
+  "BED_AUDIBLE_LUFS": -40.0,
+  "AUDIBLE_DBFS": -45.0,
+  "LUFS_MIN": -15.5,
+  "LUFS_MAX": -13.5,
+  "TP_MAX": -2.0,
+  "BED_MIN_LU": 17.0,
+  "BED_MAX_LU": 22.0,
+  "GAP_SWELL_MAX_LU": 8.0,
+  "STEM_MATCH_R": 0.8,
+  "FLASH_MAX_FRAMES": 2,
+  "CUT_DIFF": 20.0,
+  "INITIALS_OK": [
+   "ABC",
+   "AI",
+   "CALM",
+   "CBS",
+   "CEO",
+   "CIA",
+   "CNN",
+   "EU",
+   "FBI",
+   "GOP",
+   "HOT",
+   "ICE",
+   "LITMUS",
+   "NATO",
+   "NBA",
+   "NBC",
+   "NFL",
+   "NPR",
+   "OK",
+   "PBS",
+   "TV",
+   "UK",
+   "UN",
+   "US",
+   "USA"
+  ],
+  "NEEDLE_SWING_MIN_DEG": 4.0,
+  "NEEDLE_CENTER_DEG": 10.0,
+  "NEEDLE_SETTLE_S": 0.8,
+  "NEEDLE_STILL_DEG": 0.5,
+  "ABA_STEP": 10.0,
+  "ABA_MAX_S": 0.5,
+  "ABA_BACK_FRAC": 0.5,
+  "JOIN_WIN_FRAMES": 3,
+  "WORD_CLOSE": 0.75,
+  "NEAR_STATIC_SRC": 0.2,
+  "EDGE_QUIET_DBFS": -50.0,
+  "FREEZE_DIFF": 0.03,
+  "SYNC_MAX_FRAMES": 1,
+  "SRC_MATCH_MARGIN": 1.0,
+  "CLICK_RATIO": 2.0,
+  "CLICK_EDIT_WIN_S": 0.03,
+  "EDGE_SPEECH_DBFS": -30.0,
+  "NEEDLE_STEP_MAX_DEG": 20.0,
+  "NEEDLE_REST_DEG": 2.0,
+  "PEAK_RIDE_MIN": 0.6,
+  "MARK_HEAT_SLACK_SEG": 1,
+  "WHISPER_JOBS": 4,
+  "ONSET_WIN_S": 2.2,
+  "ONSET_SEARCH_S": 0.8,
+  "ONSET_STEP_S": 0.05,
+  "ONSET_RMS_BACK_S": 0.45,
+  "ONSET_RMS_FWD_S": 0.03,
+  "ONSET_FW_CHECK_S": 0.15,
+  "ONSET_FW_TOL_S": 0.1,
+  "ONSET_FW_MODEL": "medium.en",
+  "ONSET_STOP": [
+   "a",
+   "an",
+   "and",
+   "at",
+   "i",
+   "in",
+   "is",
+   "it",
+   "of",
+   "on",
+   "or",
+   "so",
+   "that",
+   "the",
+   "to",
+   "was",
+   "we",
+   "which"
+  ],
+  "ONSET_SKIP_ALLOW_S": 0.2,
+  "ONSET_SCAN_S": 0.1,
+  "ONSET_DIP_DB": 6.0,
+  "NUM_TOL": 0.05,
+  "DOM_MATCH_MAX": 12.0,
+  "BANNED": [
+   "spy",
+   "lied",
+   "accurate",
+   "calibrated",
+   "unproven"
+  ],
+  "SPELLING_MODULE": "/Users/maxsheahan/.claude/hooks/american_spelling.py",
+  "GENERIC_TAGS": [
+   "how to spot spin",
+   "litmus",
+   "litmus meter",
+   "litmustimes",
+   "media literacy",
+   "news",
+   "news analysis",
+   "played down",
+   "played up",
+   "political language",
+   "politics",
+   "shorts"
+  ],
+  "SCORING_LINE": "better than it was, but not perfect",
+  "X_MAX_CHARS": 280,
+  "X_URL_CHARS": 23,
+  "CHECKLIST_ITEMS": 48,
+  "NUM_UNPARSED": "not parsed: ordinals (first, 1st), fractions (half, a third, quarter), 'dozen', 'a couple', ranges, and spoken years (twenty twenty-six is read as 20 and 26)"
+ }
+}

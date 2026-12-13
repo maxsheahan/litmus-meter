@@ -1,0 +1,11 @@
+loop {"bpm": 181.79, "bar_s": 1.3202, "k_bars": 51, "repeats": 7, "jump_from_song": 113.278, "jump_to_song": 45.947, "loop_sim": 0.773, "start_trim_s": 3.596, "jumps_at_video": [109.682, 177.013, 244.344, 311.675, 379.005, 446.336, 513.667], "song_end_at_video": 592.933, "video_end": 592.533}
+pass 1 regions 37 cap min gain dB -22.8 outside 19-20: [["A Zandi", 152.27, 153.21, -51.6, -34.5, -17.1], ["end slate", 572.93, 577.96, -13.2, -56.7, 43.5], ["end tail", 578.26, 592.23, -13.2, -36.3, 23.1]]
+pass 2 regions 37 cap min gain dB -22.8 outside 19-20: [["A Zandi", 152.27, 153.21, -51.6, -53.6, 2.0]]
+pass 3 regions 37 cap min gain dB -22.9 outside 19-20: [["A Zandi", 152.27, 153.21, -51.6, -61.3, 9.6]]
+pass 4 regions 37 cap min gain dB -22.9 outside 19-20: [["A Zandi", 152.27, 153.21, -51.6, -67.1, 15.5]]
+pass 5 regions 37 cap min gain dB -22.9 outside 19-20: [["A Zandi", 152.27, 153.21, -51.6, -69.5, 17.9]]
+pass 6 regions 37 cap min gain dB -22.9 outside 19-20: []
+cap -31.0 min gain dB -22.9
+final {'vol_db': -2.6, 'I': -14.5, 'TP': -4.5, 'total': 592.5333}
+wrote mix-lf5a/mix.wav mix-lf5a/mix.m4a
+exit 0

@@ -1,0 +1,82 @@
+{
+ "verdict": {
+  "score": 3.4,
+  "band": "Mixed Signals",
+  "base": 3.43,
+  "raised": [],
+  "dims": {
+   "framing": 3.5,
+   "language": 4,
+   "sourcing": 3,
+   "fallacies": 3,
+   "structure": 3
+  },
+  "fallacies": [
+   {
+    "name": "Unsupported superlative",
+    "words": "You have delivered the most historic, prolific reduction of violent crime in United States history.",
+    "def": "A 'most ever' with nothing to check it against."
+   }
+  ]
+ },
+ "style_name": "Ceremonial praise built on superlatives",
+ "summary_text": "The speaker told the graduates that they had delivered the largest reduction of violent crime in United States history. He credited this to the backing and resources of the president, whom he called the greatest commander in chief for law enforcement. He said that anyone who touches a police officer in the country would be put down. He certified that the president had met the course requirements to graduate with National Academy session 300. He also announced that the president was being made an honorary special agent of the FBI.",
+ "why": "Repeated superlatives such as \"the greatest president we have ever seen\" with no supporting figures, plus the threat \"we're going to put you down\", drove the language and framing scores.",
+ "line_stats": {
+  "lines": 8,
+  "score": 3.1,
+  "band": "Mixed Signals",
+  "counts": {
+   "Proportionate": 0,
+   "Grounded": 2,
+   "Mixed Signals": 1,
+   "Running Hot": 5,
+   "Hyperbolic": 0
+  },
+  "hottest": [
+   {
+    "seq": 2,
+    "text": "And you have done that because you have the backing and the resources of the greatest commander in chief the United States has ever seen for the men and women of law enforcement.",
+    "score": 4,
+    "reason": "An unsupported all-time superlative, \"the greatest commander in chief the United States has ever seen,\" is used to credit the crime drop to the president."
+   },
+   {
+    "seq": 5,
+    "text": "You touch a cop in this country, we're going to put you down.",
+    "score": 3.9,
+    "reason": "\"we're going to put you down\" is a blunt, violent-sounding threat that works as a show of force, not a description of policy"
+   },
+   {
+    "seq": 6,
+    "text": "We have the greatest president we have ever seen serve law enforcement, back law enforcement, resource law enforcement.",
+    "score": 3.8,
+    "reason": "The unsupported superlative \"the greatest president we have ever seen\" carries the line, and the triple repetition of law enforcement adds praise rather than fact."
+   }
+  ],
+  "calmest": [
+   {
+    "seq": 3,
+    "text": "And as the general stated, we got your back.",
+    "score": 1.6,
+    "reason": "\"we got your back\" is a warm, informal pledge of support, credited to the general, with no inflated claim."
+   },
+   {
+    "seq": 8,
+    "text": "as Director of the Federal Bureau of Investigation, I'm here to certify that the 45th and 47th President of the United States has met all course requirements to graduate with NA session 300.",
+    "score": 1.6,
+    "reason": "A ceremonial certification in plain official wording, with only a light honorific tilt in \"my great honor\" and \"45th and 47th President.\""
+   }
+  ]
+ },
+ "cost_usd": 0,
+ "verdict_runs": [
+  3.4,
+  3.4,
+  3.5
+ ],
+ "style_runs": [
+  "Ceremonial praise built on superlatives",
+  "Ceremonial praise built on superlatives",
+  "Ceremonial tribute built on superlatives"
+ ]
+}

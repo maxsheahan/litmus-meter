@@ -1,0 +1,14 @@
+footage box (from .vbox): {"x":0,"y":0,"w":1920,"h":1080}
+worker 0: frames 2234-2383, warm to 2234 done at 0.7s
+worker 1: frames 2384-2533, warm to 2384 done at 1.0s
+worker 2: frames 2534-2683, warm to 2534 done at 1.0s
+worker 3: frames 2684-2833, warm to 2684 done at 1.0s
+worker 0: shot 150 frames, done at 10.4s
+worker 1: shot 150 frames, done at 10.6s
+worker 2: shot 150 frames, done at 11.0s
+worker 3: shot 150 frames, done at 11.1s
+shoot done at 11.1s
+rgba: 337 opaque frames in 1 runs converted, all 600 frames RGBA, at 11.8s
+encode done at 16.9s
+{"out":"sync-w4/win-80-100.mp4","seconds":562.5,"close":525.8,"endcard":542.5,"frames":16710,"lines":100,"mode":"voice+video","workers":4,"range":[2234,2834],"wall_s":17}
+exit 0

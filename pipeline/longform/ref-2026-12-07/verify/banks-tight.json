@@ -1,0 +1,197 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/Users/maxsheahan/litmus-shorts-work/models-extra/ggml-large-v3-turbo.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:06,240"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 6240
+			},
+			"text": " Mr. Wang, yesterday your general counsel, who you just defended moments ago,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,160",
+				"to": "00:00:13,320"
+			},
+			"offsets": {
+				"from": 7160,
+				"to": 13320
+			},
+			"text": " revealed that NVIDIA made a secret agreement with the Chinese Communist Party"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:13,320",
+				"to": "00:00:18,560"
+			},
+			"offsets": {
+				"from": 13320,
+				"to": 18560
+			},
+			"text": " not to onshore critical technology to the United States"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:18,560",
+				"to": "00:00:21,940"
+			},
+			"offsets": {
+				"from": 18560,
+				"to": 21940
+			},
+			"text": " as a condition of its acquisition of Mellanox."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:22,140",
+				"to": "00:00:22,820"
+			},
+			"offsets": {
+				"from": 22140,
+				"to": 22820
+			},
+			"text": " What does that mean?"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:24,160",
+				"to": "00:00:28,020"
+			},
+			"offsets": {
+				"from": 24160,
+				"to": 28020
+			},
+			"text": " It wasn't a secret. It was a non-public agreement."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:29,020",
+				"to": "00:00:34,280"
+			},
+			"offsets": {
+				"from": 29020,
+				"to": 34280
+			},
+			"text": " The Mellanox is a company based in Israel, and their engineers were based in Israel."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:35,940",
+				"to": "00:00:40,700"
+			},
+			"offsets": {
+				"from": 35940,
+				"to": 40700
+			},
+			"text": " When we purchased Mellanox, we wanted to keep the engineers in Israel."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:40,700",
+				"to": "00:00:44,900"
+			},
+			"offsets": {
+				"from": 40700,
+				"to": 44900
+			},
+			"text": " When we purchased Mellanox, we had 2,500 people."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:45,120",
+				"to": "00:00:49,240"
+			},
+			"offsets": {
+				"from": 45120,
+				"to": 49240
+			},
+			"text": " We now have about 7,000 employees in Israel, and they're excellent engineers."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:49,380",
+				"to": "00:00:51,040"
+			},
+			"offsets": {
+				"from": 49380,
+				"to": 51040
+			},
+			"text": " They're really good at networking."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:51,220",
+				"to": "00:00:54,380"
+			},
+			"offsets": {
+				"from": 51220,
+				"to": 54380
+			},
+			"text": " They're really good at cybersecurity, and we want to build that site there."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:55,120",
+				"to": "00:01:01,620"
+			},
+			"offsets": {
+				"from": 55120,
+				"to": 61620
+			},
+			"text": " Not a secret agreement, but what you're calling a non-public agreement with the Chinese Communist Party?"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:01,800",
+				"to": "00:01:02,940"
+			},
+			"offsets": {
+				"from": 61800,
+				"to": 62940
+			},
+			"text": " That's how you assess it?"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:04,520",
+				"to": "00:01:06,480"
+			},
+			"offsets": {
+				"from": 64520,
+				"to": 66480
+			},
+			"text": " That's the way they describe it."
+		}
+	]
+}

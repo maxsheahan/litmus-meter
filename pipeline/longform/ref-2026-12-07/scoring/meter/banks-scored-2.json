@@ -1,0 +1,96 @@
+{
+ "lines": [
+  {
+   "seq": 0,
+   "text": "It wasn't a secret, it was a non-public agreement.",
+   "score": 2.4,
+   "reason": "Calm wording, but swapping \"secret\" for \"non-public\" is a framing choice that softens the label.",
+   "status": "scored",
+   "devices": [
+    "Selective answer"
+   ],
+   "appeal": "logos"
+  },
+  {
+   "seq": 1,
+   "text": "The Mellanox is a company based in Israel and their engineers were based in Israel.",
+   "score": 1.2,
+   "reason": "A plain statement of where the company and its engineers were based, with neutral verbs and no loaded words.",
+   "status": "scored",
+   "devices": [],
+   "appeal": "logos"
+  },
+  {
+   "seq": 2,
+   "text": "We wanted, when we purchased Mellanox, we wanted to keep the engineers in Israel.",
+   "score": 1.3,
+   "reason": "Plain statement of the company's intent with neutral verbs and no loaded words.",
+   "status": "scored",
+   "devices": [
+    "Selective answer"
+   ],
+   "appeal": "logos"
+  },
+  {
+   "seq": 3,
+   "text": "We now have some 70, when we purchased Mellanox, we had 2,500 people.",
+   "score": 1.3,
+   "reason": "Plain headcount figures, \"we had 2,500 people,\" with no loaded words.",
+   "status": "scored",
+   "devices": [
+    "Selective answer"
+   ],
+   "appeal": "logos"
+  },
+  {
+   "seq": 4,
+   "text": "We now have about 7,000 employees in Israel, and they're excellent engineers.",
+   "score": 1.6,
+   "reason": "A plain headcount from 2,500 to about 7,000, with one warm word in \"excellent engineers\"",
+   "status": "scored",
+   "devices": [
+    "Selective answer",
+    "Citing the record"
+   ],
+   "appeal": "logos"
+  },
+  {
+   "seq": 5,
+   "text": "They're really good at networking.",
+   "score": 1.5,
+   "reason": "Plain praise of the Israeli engineers; \"really good\" adds only a mild warm tilt.",
+   "status": "scored",
+   "devices": [],
+   "appeal": "logos"
+  },
+  {
+   "seq": 6,
+   "text": "They're really good at cybersecurity, and we want to build that site there.",
+   "score": 1.4,
+   "reason": "A plain statement of a plan, with mild praise in \"really good\" for the Israeli staff.",
+   "status": "scored",
+   "devices": [
+    "Selective answer"
+   ],
+   "appeal": "logos"
+  },
+  {
+   "seq": 7,
+   "text": "That's the way they describe it.",
+   "score": 1.2,
+   "reason": "A plain attribution, \"the way they describe it,\" with no loaded words.",
+   "status": "scored",
+   "devices": [],
+   "appeal": "logos"
+  },
+  {
+   "seq": 8,
+   "text": "I don't think it's the way we describe it.",
+   "score": 1.3,
+   "reason": "A plain, hedged disagreement with a label, with no loaded words.",
+   "status": "scored",
+   "devices": [],
+   "appeal": "logos"
+  }
+ ]
+}

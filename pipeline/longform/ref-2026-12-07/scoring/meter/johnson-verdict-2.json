@@ -1,0 +1,74 @@
+{
+ "verdict": {
+  "score": 1.8,
+  "band": "Grounded",
+  "base": 1.79,
+  "raised": [
+   "1 distinct logical fallacy: Straw man"
+  ],
+  "dims": {
+   "framing": 1.8,
+   "language": 1.9,
+   "sourcing": 1.2,
+   "fallacies": 2.5,
+   "structure": 1.4
+  },
+  "fallacies": [
+   {
+    "name": "Straw man",
+    "words": "I apologize on behalf of these folks who don't really believe in that, I guess.",
+    "def": "Answers a weaker version of the other side."
+   }
+  ]
+ },
+ "style_name": "Ceremonial welcome with one jab at hecklers",
+ "summary_text": "The speaker welcomed the crowd to the Capitol Christmas tree lighting and greeted Secretary Rollins and the Idaho congressional delegation. He apologized to the crowd for the people booing and said they did not seem to believe in the Christmas spirit. He thanked the Architect of the Capitol, the U.S. Forest Service chief, and the workers, volunteers, students and drivers who brought the tree. He said the crowd was the largest he had seen at the event. He said the tradition shows the best of the American spirit, including free speech.",
+ "why": "Mostly plain ceremonial thanks, with one quick jab that the protesters \"don't really believe in that\" and warm praise for the Idaho delegation as \"the most powerful\".",
+ "line_stats": {
+  "lines": 5,
+  "score": 2.1,
+  "band": "Grounded",
+  "counts": {
+   "Proportionate": 0,
+   "Grounded": 3,
+   "Mixed Signals": 2,
+   "Running Hot": 0,
+   "Hyperbolic": 0
+  },
+  "hottest": [
+   {
+    "seq": 4,
+    "text": "To all of you that are here to celebrate the Christmas spirit, I apologize on behalf of these folks who don't really believe in that, I guess.",
+    "score": 3,
+    "reason": "The sarcastic \"I apologize on behalf of these folks\" sorts the crowd into two camps and pins on the protesters a disbelief in the Christmas spirit. \"I guess\" softens it a little."
+   },
+   {
+    "seq": 3,
+    "text": "The, the Idaho delegation, the senators and the representatives are some of the most powerful, the most important, most effective members of Congress.",
+    "score": 2.6,
+    "reason": "Ceremonial compliment stacked with unsupported superlatives: most powerful, most important, most effective."
+   },
+   {
+    "seq": 10,
+    "text": "The tradition really does capture the very best of the American spirit, and even free speech.",
+    "score": 1.9,
+    "reason": "Ceremonial praise with a mild superlative, \"the very best,\" and a light wry nod to the booing with \"even free speech.\""
+   }
+  ],
+  "calmest": [
+   {
+    "seq": 2,
+    "text": "It's so great to be with Secretary Rollins and this incredible delegation.",
+    "score": 1.5,
+    "reason": "A ceremonial welcome with the warm words \"so great\" and \"incredible delegation\" that asserts nothing."
+   },
+   {
+    "seq": 7,
+    "text": "And I want to tell you that this is the largest crowd we've had since I've been involved, so thank you for being here.",
+    "score": 1.7,
+    "reason": "A superlative tied to his own four ceremonies, followed by a plain thank-you, with only a mild warm tilt."
+   }
+  ]
+ },
+ "cost_usd": 0
+}

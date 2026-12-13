@@ -1,0 +1,37 @@
+page state hashed: 17607 body frames in 10.4s
+segments: 33, to render: 33 (s00-open, s01-f00000, s02-f00262, s03-f01882, s04-f02378, s05-f02847, s06-f04205, s07-f04438, s08-f04769, s09-f05226, s10-f05438, s11-f06340, s12-f06451, s13-f06532, s14-f07223, s15-f07489, s16-f09485, s17-f10170, s18-f10560, s19-f11301, s20-f12216, s21-f12501, s22-f12592, s23-f13227, s24-f13477, s25-f13580, s26-f13988, s27-f15695, s28-f16040, s29-f16482, s30-f16572, s31-f16751, s32-f17006), cached: 0
+rendered s00-open (166 frames) in 0.6s
+rendered s01-f00000 (262 frames) in 18.3s
+rendered s04-f02378 (469 frames) in 39.3s
+rendered s03-f01882 (496 frames) in 42.6s
+rendered s06-f04205 (233 frames) in 25.1s
+rendered s07-f04438 (331 frames) in 32.4s
+rendered s09-f05226 (212 frames) in 21.7s
+rendered s08-f04769 (457 frames) in 42.2s
+rendered s11-f06340 (111 frames) in 22.9s
+rendered s02-f00262 (1620 frames) in 132.3s
+rendered s05-f02847 (1358 frames) in 114.3s
+rendered s12-f06451 (81 frames) in 15.1s
+rendered s14-f07223 (266 frames) in 29.4s
+rendered s10-f05438 (902 frames) in 81.1s
+rendered s13-f06532 (691 frames) in 63.1s
+rendered s17-f10170 (390 frames) in 44.8s
+rendered s16-f09485 (685 frames) in 67.9s
+rendered s18-f10560 (741 frames) in 73.6s
+rendered s20-f12216 (285 frames) in 41.2s
+rendered s21-f12501 (91 frames) in 22.9s
+rendered s19-f11301 (915 frames) in 95.4s
+rendered s15-f07489 (1996 frames) in 190.7s
+rendered s23-f13227 (250 frames) in 62.6s
+rendered s24-f13477 (103 frames) in 48.1s
+rendered s22-f12592 (635 frames) in 96.2s
+rendered s25-f13580 (408 frames) in 61.8s
+rendered s27-f15695 (345 frames) in 63.1s
+rendered s29-f16482 (90 frames) in 51.0s
+rendered s28-f16040 (442 frames) in 85.8s
+rendered s30-f16572 (179 frames) in 43.1s
+rendered s31-f16751 (255 frames) in 44.9s
+rendered s32-f17006 (601 frames) in 73.6s
+rendered s26-f13988 (1707 frames) in 192.8s
+{"out":"render-w5/weekly-long-w5a.mp4","segments":33,"rendered":["s00-open","s01-f00000","s02-f00262","s03-f01882","s04-f02378","s05-f02847","s06-f04205","s07-f04438","s08-f04769","s09-f05226","s10-f05438","s11-f06340","s12-f06451","s13-f06532","s14-f07223","s15-f07489","s16-f09485","s17-f10170","s18-f10560","s19-f11301","s20-f12216","s21-f12501","s22-f12592","s23-f13227","s24-f13477","s25-f13580","s26-f13988","s27-f15695","s28-f16040","s29-f16482","s30-f16572","s31-f16751","s32-f17006"],"cached":0,"frames":17773,"pts_step":"all 1/30 s","video_s":592.433333,"audio_s":592.4,"av_delta_frames":1,"wall_s":559.1}
+exit 0

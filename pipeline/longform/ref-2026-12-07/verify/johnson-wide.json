@@ -1,0 +1,252 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/Users/maxsheahan/litmus-shorts-work/models-extra/ggml-large-v3-turbo.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:04,600"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 4600
+			},
+			"text": " Well, welcome to the United States Capitol. We are so happy to welcome you all here"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,580",
+				"to": "00:00:09,560"
+			},
+			"offsets": {
+				"from": 5580,
+				"to": 9560
+			},
+			"text": " It's so great to be with Secretary Rollins in this incredible delegation"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:10,080",
+				"to": "00:00:15,160"
+			},
+			"offsets": {
+				"from": 10080,
+				"to": 15160
+			},
+			"text": " The the IHO delegation the senators and the representatives are some of the most powerful"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:15,840",
+				"to": "00:00:18,380"
+			},
+			"offsets": {
+				"from": 15840,
+				"to": 18380
+			},
+			"text": " the most important most effective members of Congress"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:19,120",
+				"to": "00:00:21,680"
+			},
+			"offsets": {
+				"from": 19120,
+				"to": 21680
+			},
+			"text": " To all of you that are here to celebrate the Christmas spirit"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:21,680",
+				"to": "00:00:25,040"
+			},
+			"offsets": {
+				"from": 21680,
+				"to": 25040
+			},
+			"text": " I apologize on behalf of these folks who don't really believe in that I guess I"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:26,340",
+				"to": "00:00:30,520"
+			},
+			"offsets": {
+				"from": 26340,
+				"to": 30520
+			},
+			"text": " Want to extend my gratitude to everyone who helped make this evening possible our"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:31,440",
+				"to": "00:00:33,440"
+			},
+			"offsets": {
+				"from": 31440,
+				"to": 33440
+			},
+			"text": " architect of the capital Thomas Austin"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:34,020",
+				"to": "00:00:41,400"
+			},
+			"offsets": {
+				"from": 34020,
+				"to": 41400
+			},
+			"text": " Chief Tom Schultz of the US Forest Service and all the workers and volunteers and students and of course the wonderful drivers who"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:41,400",
+				"to": "00:00:43,800"
+			},
+			"offsets": {
+				"from": 41400,
+				"to": 43800
+			},
+			"text": " Shepherded this tree all across the country"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:44,700",
+				"to": "00:00:50,720"
+			},
+			"offsets": {
+				"from": 44700,
+				"to": 50720
+			},
+			"text": " We're so glad to have the proud members of the Vandal Marching Band here. They're amazing and joining us all the way from the University of"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:50,720",
+				"to": "00:00:52,720"
+			},
+			"offsets": {
+				"from": 50720,
+				"to": 52720
+			},
+			"text": " Idaho, yes"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:56,340",
+				"to": "00:00:59,200"
+			},
+			"offsets": {
+				"from": 56340,
+				"to": 59200
+			},
+			"text": " Your friends and family and fellow students are all very proud of you"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:59,880",
+				"to": "00:01:04,320"
+			},
+			"offsets": {
+				"from": 59880,
+				"to": 64320
+			},
+			"text": " This is the fourth time I've had the privilege of hosting the official lighting of the people's tree"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:04,320",
+				"to": "00:01:11,280"
+			},
+			"offsets": {
+				"from": 64320,
+				"to": 71280
+			},
+			"text": " I'm the 56th speaker and this happens to be the 56th anniversary of this great tradition that we're doing and I want to tell you that"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:11,280",
+				"to": "00:01:17,520"
+			},
+			"offsets": {
+				"from": 71280,
+				"to": 77520
+			},
+			"text": " This is the largest crowd we've had since I've been involved. So thank you for being here. That's a great testament to Idaho as well"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:17,520",
+				"to": "00:01:19,520"
+			},
+			"offsets": {
+				"from": 77520,
+				"to": 79520
+			},
+			"text": " I know"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:21,300",
+				"to": "00:01:24,040"
+			},
+			"offsets": {
+				"from": 81300,
+				"to": 84040
+			},
+			"text": " Of all the responsibilities that come with being speaker of the house"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:24,040",
+				"to": "00:01:30,220"
+			},
+			"offsets": {
+				"from": 84040,
+				"to": 90220
+			},
+			"text": " This is one of the ones that we look forward to every year the tradition really does capture the very best of the American spirit and"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:30,660",
+				"to": "00:01:32,160"
+			},
+			"offsets": {
+				"from": 90660,
+				"to": 92160
+			},
+			"text": " Even free speech"
+		}
+	]
+}

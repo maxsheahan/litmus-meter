@@ -1,0 +1,264 @@
+{
+ "groups": [
+  {
+   "group": "z1-zandi",
+   "setting": "Senate HELP Committee hearing, Wednesday Dec. 2, 2026, on the nomination of Matthew Zandi to the Equal Employment Opportunity Commission. Zandi now works at the Justice Department's Civil Rights Division. Sen. Bernie Sanders, just before: \"...37-year-old mother of three children, was driving away from a masked ICE officer when she was fatally shot. Your office did not investigate the officer who shot her. In fact, it shut down the standard investigation that is conducted any time a federal officer uses force. Instead, your office opened an investigation into Ms. Good's widow.\"",
+   "said_before": "President Trump called Ms. Good a, quote, professional agitator, end of quote. Mr. Zandi, do you believe that Ms. Good was a professional agitator?",
+   "note": "The whole answer. Sanders then says \"Really?\" and asks the next question (whether opening an investigation into Ms. Good's widow is appropriate).",
+   "lines": [
+    {
+     "id": "z1-1",
+     "text": "Thank you for that question, Senator.",
+     "about": "whether Ms. Good was a professional agitator"
+    },
+    {
+     "id": "z1-2",
+     "text": "Since that's an active investigation by the Department of Justice, I can't comment on that, Senator.",
+     "about": "whether Ms. Good was a professional agitator"
+    }
+   ]
+  },
+  {
+   "group": "z2-zandi",
+   "setting": "Senate HELP Committee hearing, Wednesday Dec. 2, 2026, on the nomination of Matthew Zandi to the Equal Employment Opportunity Commission. Zandi now works at the Justice Department's Civil Rights Division. Sen. Bernie Sanders, just before: \"...37-year-old mother of three children, was driving away from a masked ICE officer when she was fatally shot. Your office did not investigate the officer who shot her. In fact, it shut down the standard investigation that is conducted any time a federal officer uses force. Instead, your office opened an investigation into Ms. Good's widow.\" Then the first question (was Ms. Good a professional agitator?) and his answer (\"Since that's an active investigation by the Department of Justice, I can't comment on that, Senator.\").",
+   "said_before": "Really? Do you believe opening an investigation into the widow, the widow, the bereaved widow of someone killed by ICE officers is appropriate?",
+   "note": "Sanders cuts in between z2-3 and z2-4: \"You're not? The whole world is.\" After z2-5 Sanders asks a new question: \"Do you think the Department of Justice should investigate officers who shoot unarmed citizens?\"",
+   "lines": [
+    {
+     "id": "z2-1",
+     "text": "Thanks again, Senator.",
+     "about": "the investigation into Ms. Good's widow"
+    },
+    {
+     "id": "z2-2",
+     "text": "Again, I'm not actually aware of that investigation.",
+     "about": "the investigation into Ms. Good's widow"
+    },
+    {
+     "id": "z2-3",
+     "text": "I'm not, but",
+     "about": "the investigation into Ms. Good's widow"
+    },
+    {
+     "id": "z2-4",
+     "text": "That's not something within my purview, but again, I can't comment on it.",
+     "about": "the investigation into Ms. Good's widow"
+    },
+    {
+     "id": "z2-5",
+     "text": "If there is an investigation, I cannot comment on an active investigation.",
+     "about": "the investigation into Ms. Good's widow"
+    }
+   ]
+  },
+  {
+   "group": "z3-zandi",
+   "setting": "Senate HELP Committee hearing, Wednesday Dec. 2, 2026, on the nomination of Matthew Zandi to the Equal Employment Opportunity Commission. Zandi now works at the Justice Department's Civil Rights Division.",
+   "context_before": "Sanders, setting up his questions: \"Mr. Zandi, nearly one year ago, Renée Good, a 37-year-old mother of three children, was driving away from a masked ICE officer when she was fatally shot. Your office did not investigate the officer who shot her. In fact, it shut down the standard investigation that is conducted any time a federal officer uses force. Instead, your office opened an investigation into Ms. Good's widow. President Trump called Ms. Good a, quote, professional agitator, end of quote.\" Sanders: \"Mr. Zandi, do you believe that Ms. Good was a professional agitator?\" Zandi: \"Thank you for that question, Senator. Since that's an active investigation by the Department of Justice, I can't comment on that, Senator.\" Sanders: \"Really? Do you believe opening an investigation into the widow, the widow, the bereaved widow of someone killed by ICE officers is appropriate?\" Zandi: \"Thanks again, Senator. Again, I'm not actually aware of that investigation. I'm not, but\" Sanders: \"You're not? The whole world is.\" Zandi: \"That's not something within my purview, but again, I can't comment on it. If there is an investigation, I cannot comment on an active investigation.\"",
+   "said_before": "Do you think the Department of Justice should investigate officers who shoot unarmed citizens?",
+   "note": "Sanders cuts him off in the middle of z3-5 (\"But if I may, not in the case of Ms. Good's.\"), and Zandi answers that in the next group.",
+   "lines": [
+    {
+     "id": "z3-1",
+     "text": "Senator, thank you.",
+     "about": "whether the Department of Justice should investigate officers who shoot unarmed citizens"
+    },
+    {
+     "id": "z3-2",
+     "text": "Actually, at the Civil Rights Department, we have a special section for that, our Special Litigation Section and our Criminal Section, which investigate officer shootings.",
+     "about": "whether the Department of Justice should investigate officers who shoot unarmed citizens"
+    },
+    {
+     "id": "z3-3",
+     "text": "I can tell you, in the past year and a half while I have been there, over 50 police officers and prison guards have been prosecuted.",
+     "about": "whether the Department of Justice should investigate officers who shoot unarmed citizens"
+    },
+    {
+     "id": "z3-4",
+     "text": "In particular, we had a scenario in San Diego when an unarmed individual was shot by a police officer in the back, and we tried that case, Senator, three times.",
+     "about": "whether the Department of Justice should investigate officers who shoot unarmed citizens"
+    },
+    {
+     "id": "z3-5",
+     "text": "The first two times, the jury came back and it was a hung",
+     "about": "whether the Department of Justice should investigate officers who shoot unarmed citizens"
+    }
+   ]
+  },
+  {
+   "group": "z4-zandi",
+   "setting": "Senate HELP Committee hearing, Wednesday Dec. 2, 2026, on the nomination of Matthew Zandi to the Equal Employment Opportunity Commission. Zandi now works at the Justice Department's Civil Rights Division.",
+   "context_before": "Sanders: \"Do you think the Department of Justice should investigate officers who shoot unarmed citizens?\" Zandi: \"Senator, thank you. Actually, at the Civil Rights Department, we have a special section for that, our Special Litigation Section and our Criminal Section, which investigate officer shootings. I can tell you, in the past year and a half while I have been there, over 50 police officers and prison guards have been prosecuted. In particular, we had a scenario in San Diego when an unarmed individual was shot by a police officer in the back, and we tried that case, Senator, three times. The first two times, the jury came back and it was a hung\" (cut off). Earlier in the round Sanders had said Zandi's office did not investigate the officer who shot Ms. Good and opened an investigation into her widow.",
+   "said_before": "But if I may, not in the case of Ms. Good's.",
+   "note": "The whole answer. Sanders then says \"All right.\" and moves to a different case (Alex Pretti).",
+   "lines": [
+    {
+     "id": "z4-1",
+     "text": "Ms. Good's case is still under investigation.",
+     "about": "whether the Department of Justice investigated the officer who shot Ms. Good"
+    }
+   ]
+  },
+  {
+   "group": "b1-huang-banks",
+   "setting": "Senate Banking Committee hearing, Thursday Dec. 3, 2026. Sen. Jim Banks questions Jensen Huang, Nvidia CEO, under oath.",
+   "said_before": "Mr. Huang, yesterday your general counsel, who you just defended moments ago, revealed that Nvidia made a secret agreement with the Chinese Communist Party not to onshore critical technology to the United States as a condition of its acquisition of Mellanox. What does that mean?",
+   "note": "The whole answer; it is Banks's first question of his round (the chair has just called on him). Banks then says: \"Not a secret agreement, but what you're calling a non-public agreement with the Chinese Communist Party? That's how you assess it?\"",
+   "lines": [
+    {
+     "id": "b1-1",
+     "text": "It wasn't a secret, it was a non-public agreement.",
+     "about": "Nvidia's agreement with the Chinese Communist Party, made as a condition of its Mellanox acquisition, not to move critical technology to the United States"
+    },
+    {
+     "id": "b1-2",
+     "text": "The Mellanox is a company based in Israel and their engineers were based in Israel.",
+     "about": "Nvidia's agreement with the Chinese Communist Party, made as a condition of its Mellanox acquisition, not to move critical technology to the United States"
+    },
+    {
+     "id": "b1-3",
+     "text": "We wanted, when we purchased Mellanox, we wanted to keep the engineers in Israel.",
+     "about": "Nvidia's agreement with the Chinese Communist Party, made as a condition of its Mellanox acquisition, not to move critical technology to the United States"
+    },
+    {
+     "id": "b1-4",
+     "text": "We now have some 70, when we purchased Mellanox, we had 2,500 people.",
+     "about": "Nvidia's agreement with the Chinese Communist Party, made as a condition of its Mellanox acquisition, not to move critical technology to the United States"
+    },
+    {
+     "id": "b1-5",
+     "text": "We now have about 7,000 employees in Israel, and they're excellent engineers.",
+     "about": "Nvidia's agreement with the Chinese Communist Party, made as a condition of its Mellanox acquisition, not to move critical technology to the United States"
+    },
+    {
+     "id": "b1-6",
+     "text": "They're really good at networking.",
+     "about": "Nvidia's agreement with the Chinese Communist Party, made as a condition of its Mellanox acquisition, not to move critical technology to the United States"
+    },
+    {
+     "id": "b1-7",
+     "text": "They're really good at cybersecurity, and we want to build that site there.",
+     "about": "Nvidia's agreement with the Chinese Communist Party, made as a condition of its Mellanox acquisition, not to move critical technology to the United States"
+    }
+   ]
+  },
+  {
+   "group": "b2-huang-banks",
+   "setting": "Senate Banking Committee hearing, Thursday Dec. 3, 2026. Sen. Jim Banks questions Jensen Huang, Nvidia CEO, under oath.",
+   "context_before": "Banks: \"Mr. Huang, yesterday your general counsel, who you just defended moments ago, revealed that Nvidia made a secret agreement with the Chinese Communist Party not to onshore critical technology to the United States as a condition of its acquisition of Mellanox. What does that mean?\" Huang: \"It wasn't a secret, it was a non-public agreement. The Mellanox is a company based in Israel and their engineers were based in Israel. We wanted, when we purchased Mellanox, we wanted to keep the engineers in Israel. We now have some 70, when we purchased Mellanox, we had 2,500 people. We now have about 7,000 employees in Israel, and they're excellent engineers. They're really good at networking. They're really good at cybersecurity, and we want to build that site there.\"",
+   "said_before": "Not a secret agreement, but what you're calling a non-public agreement with the Chinese Communist Party? That's how you assess it?",
+   "note": "b2-2 is a low aside Huang says under Banks's next words, right after b2-1. Banks then moves on to a CNBC article about Nvidia chips and Iran.",
+   "lines": [
+    {
+     "id": "b2-1",
+     "text": "That's the way they describe it.",
+     "about": "whether Huang himself assesses the agreement with the Chinese Communist Party as non-public rather than secret"
+    },
+    {
+     "id": "b2-2",
+     "text": "I don't think it's the way we describe it.",
+     "about": "whether Huang himself assesses the agreement with the Chinese Communist Party as non-public rather than secret"
+    }
+   ]
+  },
+  {
+   "group": "l1-trump-lawn",
+   "setting": "President Donald Trump, press tour of The People's House museum, Washington, Wednesday Dec. 2, 2026. A reporter asks; he answers. Seconds before, Trump had said \"only questions on this, please\" (about the museum).",
+   "context_before": "Just before, reporters asked Trump about Howard Lutnick and about a person whose name the recording does not settle; Stewart McLaurin, president of the White House Historical Association, said: \"Why don't we take these questions back to the White House\". Trump: \"I think we'll take them at a different point. But I have very strong feelings. What we've done is incredible. And the market's been up by trillions of dollars since I put him back. And as I say, he's Babe Ruth. And whether you like it or not, he's Babe Ruth of the chip business. But only questions on this, please. Do you have any questions for Stuart?\" During the question below, after \"the history of treaties being signed\", Trump says \"Right.\"",
+   "said_before": "Are you planning it to replicate the helipad and the ballroom when it's complete? And then, Mr. President, you talked about the treaties, the history of treaties being signed in the White House. I know Russia and Ukraine has been one that's elusive. Can you give us an update on that as well?",
+   "note": "Between l1-9 and l1-10 McLaurin cuts in: \"And using wonderful people like Dale Haney\" (l1-10, Trump's \"Dale.\", is said under it) \"who's been at the White House grounds crew since 1972. And that's an example of the continuity from president to president that really works with you to take care of that.\" After l1-18 McLaurin thanks him and goes back to the museum; the next question is about something else. He never answers the helipad and ballroom part.",
+   "lines": [
+    {
+     "id": "l1-1",
+     "text": "Yeah.",
+     "about": "the state of Russia-Ukraine peace efforts"
+    },
+    {
+     "id": "l1-2",
+     "text": "Well, not much of an update.",
+     "about": "the state of Russia-Ukraine peace efforts"
+    },
+    {
+     "id": "l1-3",
+     "text": "I could just say that the grounds of the White House have been brought up to a new level.",
+     "about": "the state of Russia-Ukraine peace efforts"
+    },
+    {
+     "id": "l1-4",
+     "text": "You know, the grass has been completely replaced.",
+     "about": "the state of Russia-Ukraine peace efforts"
+    },
+    {
+     "id": "l1-5",
+     "text": "Grass, like people, has a life.",
+     "about": "the state of Russia-Ukraine peace efforts"
+    },
+    {
+     "id": "l1-6",
+     "text": "You know that?",
+     "about": "the state of Russia-Ukraine peace efforts"
+    },
+    {
+     "id": "l1-7",
+     "text": "And the grass was in very, very bad shape.",
+     "about": "the state of Russia-Ukraine peace efforts"
+    },
+    {
+     "id": "l1-8",
+     "text": "But we redid the entire grass using Scotts.",
+     "about": "the state of Russia-Ukraine peace efforts"
+    },
+    {
+     "id": "l1-9",
+     "text": "They did a fantastic job, elevated because",
+     "about": "the state of Russia-Ukraine peace efforts"
+    },
+    {
+     "id": "l1-10",
+     "text": "Dale.",
+     "about": "the state of Russia-Ukraine peace efforts"
+    },
+    {
+     "id": "l1-11",
+     "text": "And he was getting ready to retire.",
+     "about": "the state of Russia-Ukraine peace efforts"
+    },
+    {
+     "id": "l1-12",
+     "text": "He takes care of the grounds, and I, I sort of fell in love with him.",
+     "about": "the state of Russia-Ukraine peace efforts"
+    },
+    {
+     "id": "l1-13",
+     "text": "He's been there a long time, and I think he's in his 55th year or something.",
+     "about": "the state of Russia-Ukraine peace efforts"
+    },
+    {
+     "id": "l1-14",
+     "text": "And I said why don't you stay for another four years?",
+     "about": "the state of Russia-Ukraine peace efforts"
+    },
+    {
+     "id": "l1-15",
+     "text": "And he liked what we were doing.",
+     "about": "the state of Russia-Ukraine peace efforts"
+    },
+    {
+     "id": "l1-16",
+     "text": "He loved the idea of the ballroom, the whole thing.",
+     "about": "the state of Russia-Ukraine peace efforts"
+    },
+    {
+     "id": "l1-17",
+     "text": "And him and Todd. You know Todd Robinson.",
+     "about": "the state of Russia-Ukraine peace efforts"
+    },
+    {
+     "id": "l1-18",
+     "text": "They're some great people that I'll put you in touch with, and you'll get some very good stories.",
+     "about": "the state of Russia-Ukraine peace efforts"
+    }
+   ]
+  }
+ ]
+}

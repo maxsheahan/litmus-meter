@@ -1,0 +1,3 @@
+{
+ "error": "node:fs:440\n    return binding.readFileUtf8(path, stringToFlags(options.flag));\n                   ^\n\nError: ENOENT: no such file or directory, open '/private/tmp/claude-501/s/616726883508/scratchpad/lm/repo/pipeline/runs/kiss-the-ring-long-20261213/score/video-scored.json'\n    at readFileSync (node:fs:440:20)\n    at file:///private/tmp/claude-501/s/616726883508/scratchpad/lm/repo/scripts/shorts/verdict-clip.mjs:11:26\n    at process.processTicksAndRejections (node:internal/process/task_queues:10"
+}

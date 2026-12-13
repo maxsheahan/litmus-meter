@@ -1,0 +1,417 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/Users/maxsheahan/litmus-shorts-work/models-extra/ggml-large-v3-turbo.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:02,080"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 2080
+			},
+			"text": " How would you describe Alice Wong?"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,220",
+				"to": "00:00:04,760"
+			},
+			"offsets": {
+				"from": 3220,
+				"to": 4760
+			},
+			"text": " Why don't we take these questions back to the White House?"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,760",
+				"to": "00:00:06,460"
+			},
+			"offsets": {
+				"from": 4760,
+				"to": 6460
+			},
+			"text": " I think we'll take them at a different point."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,520",
+				"to": "00:00:07,620"
+			},
+			"offsets": {
+				"from": 6520,
+				"to": 7620
+			},
+			"text": " And stick with it."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,980",
+				"to": "00:00:10,820"
+			},
+			"offsets": {
+				"from": 7980,
+				"to": 10820
+			},
+			"text": " But I have very strong feelings."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:10,940",
+				"to": "00:00:12,460"
+			},
+			"offsets": {
+				"from": 10940,
+				"to": 12460
+			},
+			"text": " What we've done is incredible."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:13,140",
+				"to": "00:00:18,180"
+			},
+			"offsets": {
+				"from": 13140,
+				"to": 18180
+			},
+			"text": " And the market's been up by trillions of dollars since I put him back."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:19,000",
+				"to": "00:00:20,500"
+			},
+			"offsets": {
+				"from": 19000,
+				"to": 20500
+			},
+			"text": " And as I say, he's Babe Ruth."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:20,720",
+				"to": "00:00:23,440"
+			},
+			"offsets": {
+				"from": 20720,
+				"to": 23440
+			},
+			"text": " And whether you like it or not, he's Babe Ruth of the chip business."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:23,760",
+				"to": "00:00:25,320"
+			},
+			"offsets": {
+				"from": 23760,
+				"to": 25320
+			},
+			"text": " But only questions on this, please."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:25,360",
+				"to": "00:00:26,540"
+			},
+			"offsets": {
+				"from": 25360,
+				"to": 26540
+			},
+			"text": " Do you have any questions for Stuart?"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:27,040",
+				"to": "00:00:31,340"
+			},
+			"offsets": {
+				"from": 27040,
+				"to": 31340
+			},
+			"text": " Are you planning to replicate the helipad and the vulgar when it's complete?"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:31,340",
+				"to": "00:00:36,520"
+			},
+			"offsets": {
+				"from": 31340,
+				"to": 36520
+			},
+			"text": " And then, Mr. President, you talked about the treaties, the history of treaties being signed in the White House."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:36,720",
+				"to": "00:00:38,600"
+			},
+			"offsets": {
+				"from": 36720,
+				"to": 38600
+			},
+			"text": " I know Russia and Ukraine has been one that's elusive."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:38,720",
+				"to": "00:00:40,220"
+			},
+			"offsets": {
+				"from": 38720,
+				"to": 40220
+			},
+			"text": " Can you give us an update on that as well?"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:40,620",
+				"to": "00:00:42,840"
+			},
+			"offsets": {
+				"from": 40620,
+				"to": 42840
+			},
+			"text": " Well, not much of an update."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:42,940",
+				"to": "00:00:47,660"
+			},
+			"offsets": {
+				"from": 42940,
+				"to": 47660
+			},
+			"text": " I could just say that the grounds of the White House have been brought up to a new level."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:47,840",
+				"to": "00:00:49,820"
+			},
+			"offsets": {
+				"from": 47840,
+				"to": 49820
+			},
+			"text": " You know the grass has been completely replaced."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:50,860",
+				"to": "00:00:52,480"
+			},
+			"offsets": {
+				"from": 50860,
+				"to": 52480
+			},
+			"text": " Grass, like people, has a life."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:52,660",
+				"to": "00:00:53,180"
+			},
+			"offsets": {
+				"from": 52660,
+				"to": 53180
+			},
+			"text": " You know that?"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:53,420",
+				"to": "00:00:56,160"
+			},
+			"offsets": {
+				"from": 53420,
+				"to": 56160
+			},
+			"text": " And the grass was in very, very bad shape."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:56,220",
+				"to": "00:00:59,560"
+			},
+			"offsets": {
+				"from": 56220,
+				"to": 59560
+			},
+			"text": " Well, we redid the entire grass using Scots."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:00,420",
+				"to": "00:01:02,080"
+			},
+			"offsets": {
+				"from": 60420,
+				"to": 62080
+			},
+			"text": " They did a fantastic job."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:02,880",
+				"to": "00:01:03,280"
+			},
+			"offsets": {
+				"from": 62880,
+				"to": 63280
+			},
+			"text": " Elevated."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:03,460",
+				"to": "00:01:08,160"
+			},
+			"offsets": {
+				"from": 63460,
+				"to": 68160
+			},
+			"text": " And you've seen wonderful people like Dale Haney, who's been at the White House grounds crew since 1972."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:09,100",
+				"to": "00:01:14,500"
+			},
+			"offsets": {
+				"from": 69100,
+				"to": 74500
+			},
+			"text": " And that's an example of the continuity from president to president that really works with you to take care of the house."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:14,500",
+				"to": "00:01:15,900"
+			},
+			"offsets": {
+				"from": 74500,
+				"to": 75900
+			},
+			"text": " And he was getting ready to retire."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:15,980",
+				"to": "00:01:17,040"
+			},
+			"offsets": {
+				"from": 75980,
+				"to": 77040
+			},
+			"text": " He takes care of the grounds."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:17,180",
+				"to": "00:01:19,340"
+			},
+			"offsets": {
+				"from": 77180,
+				"to": 79340
+			},
+			"text": " And I sort of fell in love with him."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:19,400",
+				"to": "00:01:20,400"
+			},
+			"offsets": {
+				"from": 79400,
+				"to": 80400
+			},
+			"text": " He's been there a long time."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:20,980",
+				"to": "00:01:23,180"
+			},
+			"offsets": {
+				"from": 80980,
+				"to": 83180
+			},
+			"text": " And I think he said it was 55th year or something."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:23,360",
+				"to": "00:01:26,180"
+			},
+			"offsets": {
+				"from": 83360,
+				"to": 86180
+			},
+			"text": " And I said, why don't you stay for another four years?"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:26,660",
+				"to": "00:01:27,960"
+			},
+			"offsets": {
+				"from": 86660,
+				"to": 87960
+			},
+			"text": " And he liked what we were doing."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:28,040",
+				"to": "00:01:29,980"
+			},
+			"offsets": {
+				"from": 88040,
+				"to": 89980
+			},
+			"text": " He loved the idea of the ballroom, the whole thing."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:30,160",
+				"to": "00:01:37,300"
+			},
+			"offsets": {
+				"from": 90160,
+				"to": 97300
+			},
+			"text": " And him and Todd, you know Todd Robinson, there's some great people that I'll put you in touch with and you'll get some very good stories."
+		}
+	]
+}

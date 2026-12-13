@@ -1,0 +1,6 @@
+# Frames used by the long-form thumbnails v1 (real frames from src/, one frame each, no edit; the HTML crops and scales them)
+Pulled 2026-12-07 with ffmpeg -ss <t> -frames:v 1 -q:v 1.
+- lawn-hero-v1.jpg: src/1-trump-lawn/vimeo-1252185305-1110-1305.mp4 at 88.0 s = Factba.se Vimeo 1252185305 at 1198.0 s (same recording as The White House YouTube XRVQMbPGzGI). Trump during "we redid the entire grass, using Scotts" (1193.2 to 1200.3). Same moment as the Short's trump-grass-hero.jpg (about 1198 s).
+- huang-hero-v1.jpg: src/2-huang-banks/huang-banks-9681-10152.mp4 at 51.5 s = Senate Banking banking120326 at about 9732.5 s (2:42:12.5). Huang during "It wasn't a secret, it was a non-public agreement." (file 47.44 to 52.06).
+- best-hero-v1.jpg: src/5-trump-best-ever/reagan-jn6VTOXm2Q-3210-3480.mp4 at 131.0 s = Reagan Foundation YouTube -jn6VTOXm2Q at 3341.0 s. Trump during "Our country's financial and jobs numbers are the best ever, best ever." (3339.36 to 3343.90).
+- best-hero-v2.jpg (used; replaces v1 in the builder, 2026-12-07 15:44 PST): same file at 130.4 s = YouTube -jn6VTOXm2Q at 3340.4 s, inside the same "best ever, best ever" line; picked because his mouth is open on the word (in v1 his eyes and mouth are near closed). He looks down at his text in every frame of this line.

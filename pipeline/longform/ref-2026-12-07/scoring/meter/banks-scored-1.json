@@ -1,0 +1,97 @@
+{
+ "lines": [
+  {
+   "seq": 0,
+   "text": "It wasn't a secret, it was a non-public agreement.",
+   "score": 1.8,
+   "reason": "Calm wording that swaps the charged word \"secret\" for the milder \"non-public\" without disputing what happened.",
+   "status": "scored",
+   "devices": [
+    "Selective answer"
+   ],
+   "appeal": "logos"
+  },
+  {
+   "seq": 1,
+   "text": "The Mellanox is a company based in Israel and their engineers were based in Israel.",
+   "score": 1.2,
+   "reason": "Plain, checkable statement of where the company and its engineers were based, with no loaded words.",
+   "status": "scored",
+   "devices": [
+    "Selective answer"
+   ],
+   "appeal": "logos"
+  },
+  {
+   "seq": 2,
+   "text": "We wanted, when we purchased Mellanox, we wanted to keep the engineers in Israel.",
+   "score": 1.3,
+   "reason": "Plain statement of intent about where the engineers would stay, with no loaded words.",
+   "status": "scored",
+   "devices": [
+    "Selective answer"
+   ],
+   "appeal": "logos"
+  },
+  {
+   "seq": 3,
+   "text": "We now have some 70, when we purchased Mellanox, we had 2,500 people.",
+   "score": 1.2,
+   "reason": "A plain headcount given in neutral words, with no loaded language.",
+   "status": "scored",
+   "devices": [
+    "Selective answer"
+   ],
+   "appeal": "logos"
+  },
+  {
+   "seq": 4,
+   "text": "We now have about 7,000 employees in Israel, and they're excellent engineers.",
+   "score": 1.6,
+   "reason": "A plain headcount comparison, with one warm word of praise, \"excellent engineers\".",
+   "status": "scored",
+   "devices": [
+    "Selective answer"
+   ],
+   "appeal": "logos"
+  },
+  {
+   "seq": 5,
+   "text": "They're really good at networking.",
+   "score": 1.6,
+   "reason": "Mild praise in \"really good\" about the Israel engineers, otherwise a plain statement.",
+   "status": "scored",
+   "devices": [
+    "Selective answer"
+   ],
+   "appeal": "logos"
+  },
+  {
+   "seq": 6,
+   "text": "They're really good at cybersecurity, and we want to build that site there.",
+   "score": 1.5,
+   "reason": "Plain statement of intent with one mild note of praise, \"really good at cybersecurity.\"",
+   "status": "scored",
+   "devices": [],
+   "appeal": "logos"
+  },
+  {
+   "seq": 7,
+   "text": "That's the way they describe it.",
+   "score": 1.3,
+   "reason": "A plain, neutral attribution of a description to others, with no loaded words.",
+   "status": "scored",
+   "devices": [],
+   "appeal": "logos"
+  },
+  {
+   "seq": 8,
+   "text": "I don't think it's the way we describe it.",
+   "score": 1.3,
+   "reason": "A plain, hedged disagreement with how the agreement is labeled, with no loaded words.",
+   "status": "scored",
+   "devices": [],
+   "appeal": "logos"
+  }
+ ]
+}

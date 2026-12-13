@@ -1,0 +1,66 @@
+{
+ "verdict": {
+  "score": 1.2,
+  "band": "Proportionate",
+  "base": 1.23,
+  "raised": [],
+  "dims": {
+   "framing": 1.3,
+   "language": 1.1,
+   "sourcing": 1.2,
+   "fallacies": 1.2,
+   "structure": 1.4
+  },
+  "fallacies": []
+ },
+ "style_name": "Declines to comment, then cites record",
+ "summary_text": "The speaker said he could not comment on the first question because it involved an active Department of Justice investigation. Asked about an investigation into the widow, he said he was not aware of that investigation, that it was not within his purview, and that he could not comment on an active investigation. On whether the department should investigate officer shootings, the speaker said the Civil Rights Division has a Special Litigation Section and a Criminal Section that investigate them. He said more than 50 police officers and prison guards had been prosecuted during his time there, and he described a San Diego case that he said the department tried three times. He said Ms. Good's case is still under investigation.",
+ "why": "The speaker used plain, procedural words, repeatedly saying \"I cannot comment on an active investigation,\" and then cited his division's prosecution record without loaded language, attacks or alarm.",
+ "line_stats": {
+  "lines": 9,
+  "score": 1.2,
+  "band": "Proportionate",
+  "counts": {
+   "Proportionate": 8,
+   "Grounded": 1,
+   "Mixed Signals": 0,
+   "Running Hot": 0,
+   "Hyperbolic": 0
+  },
+  "hottest": [
+   {
+    "seq": 9,
+    "text": "I can tell you, in the past year and a half while I have been there, over 50 police officers and prison guards have been prosecuted.",
+    "score": 1.5,
+    "reason": "A plain, checkable count of prosecutions with a neutral verb and no loaded adjectives."
+   },
+   {
+    "seq": 10,
+    "text": "In particular, we had a scenario in San Diego when an unarmed individual was shot by a police officer in the back, and we tried that case, Senator, three times.",
+    "score": 1.4,
+    "reason": "Plain account of one case with neutral verbs like \"shot\" and \"tried\"; the only emphasis is the count \"three times\"."
+   },
+   {
+    "seq": 8,
+    "text": "Actually, at the Civil Rights Department, we have a special section for that, our Special Litigation Section and our Criminal Section, which investigate officer shootings.",
+    "score": 1.3,
+    "reason": "Plain institutional description naming the sections, with no loaded words in the speaker's voice."
+   }
+  ],
+  "calmest": [
+   {
+    "seq": 1,
+    "text": "Since that's an active investigation by the Department of Justice, I can't comment on that, Senator.",
+    "score": 1.1,
+    "reason": "A plain, procedural refusal to comment, citing an active investigation, with no loaded words."
+   },
+   {
+    "seq": 11,
+    "text": "The first two times, the jury came back and it was a hung",
+    "score": 1.1,
+    "reason": "Plain procedural detail, \"the jury came back and it was a hung,\" with no loaded words."
+   }
+  ]
+ },
+ "cost_usd": 0
+}

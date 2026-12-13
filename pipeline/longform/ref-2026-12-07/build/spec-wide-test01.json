@@ -1,0 +1,1754 @@
+{
+ "template": "template-wide01.html",
+ "count_segs": [
+  5,
+  3,
+  2
+ ],
+ "kind": "C",
+ "speaker": "Five moments, Dec. 1-7, 2026",
+ "occasion": "Week of Dec. 1, 2026",
+ "voice": {
+  "file": "seg-v21/joined-v21L.mov",
+  "video": "seg-v21/joined-v21L.mov",
+  "level_note": "kept segments carry seg-v9/level-v9L.json; Johnson spans leveled to the same -23.1 LUFS target (seg-v21/level-v21.json, tools/tape_v18.py)",
+  "start": 0.0,
+  "end": 154.8333,
+  "fade_out": 0.04,
+  "cut_note": "tools/cut-v21.sh + tools/tape_v21.py: kept segments frame-exact from seg-v9/joined-v10pL.mov, Johnson cut by output seeking with 40 ms fades, 2.0 s paper gap after each segment"
+ },
+ "source_line": "Video: Reagan Foundation, Senate Health, Education, Labor and Pensions Committee, C-SPAN, Senate Banking Committee, Factba.se.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "Donald Trump",
+   "text": "Jobs and businesses are coming back in record numbers.",
+   "at": 0.51,
+   "until": 3.0,
+   "claim": true,
+   "heat": 3.3,
+   "status": "scored",
+   "call": "overplaying",
+   "tag": null,
+   "reading_id": "s2-1",
+   "note": "Claims a record: “record numbers”.",
+   "marks": [
+    {
+     "words": "record numbers",
+     "at0": 2.33,
+     "at1": 3.19,
+     "kind": "note",
+     "source": "tools/onsets2.py latest-clean-start (else onsets.py + 0.15 s) on joined-v1.wav",
+     "gate_b": "+0.190 s (check-v12 onset)"
+    }
+   ],
+   "id": "trump-best-1",
+   "appeal": "ethos",
+   "call_at": 2.9,
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "trump-best-1",
+    "heat": 3.3,
+    "heats": [
+     3.3,
+     3.3,
+     3.2
+    ],
+    "dial": "overplaying",
+    "dials": [
+     "overplaying",
+     "overplaying",
+     "overplaying"
+    ],
+    "appeal": "ethos",
+    "devices": [
+     {
+      "label": "Unsupported superlative",
+      "kind": "fallacy",
+      "words": "coming back in record numbers",
+      "runs": 3
+     },
+     {
+      "label": "Victory framing",
+      "kind": "move",
+      "words": "Jobs and businesses are coming back",
+      "runs": 3
+     }
+    ],
+    "source": "meter-run/meter-combined.json (3 runs, $0 local meter)"
+   },
+   "call_source": "Max 2026-12-07 'Build it.': one call per segment (lead relay)"
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "Our country's financial and jobs numbers are the best ever, best ever,",
+   "at": 3.13,
+   "until": 8.1,
+   "claim": true,
+   "heat": 4.2,
+   "status": "scored",
+   "call": "overplaying",
+   "tag": null,
+   "reading_id": "s2-2",
+   "note": "Goes bigger: “best ever”.",
+   "marks": [
+    {
+     "words": "best ever",
+     "at0": 6.933,
+     "at1": 7.553,
+     "kind": "note",
+     "source": "tools/onsets2.py latest-clean-start (else onsets.py + 0.15 s) on joined-v1.wav",
+     "gate_b": "+0.093 s (check-v12 onset)"
+    }
+   ],
+   "id": "trump-best-2",
+   "appeal": "ethos",
+   "call_at": 7.95,
+   "chips": [
+    {
+     "label": "Unsupported superlative",
+     "kind": "fallacy",
+     "at": 7.283,
+     "source": "meter move tag, 3 of 3 runs (meter-run/meter-combined.json trump-best-2)",
+     "kind_was": "move",
+     "kind_source": "meter tagged 'Unsupported superlative' a fallacy on 3 of 3 runs; drawn amber (DASHBOARD-BRIEF section 4, 2026-12-07)"
+    }
+   ],
+   "calltag": "That morning's jobs report: 6,000 jobs lost",
+   "why": "Called the jobs numbers the best ever. That morning's jobs report: 6,000 jobs lost.",
+   "short": "That morning's jobs report: 6,000 jobs lost",
+   "badge": true,
+   "meter": {
+    "key": "trump-best-2",
+    "heat": 4.2,
+    "heats": [
+     4,
+     4.2,
+     4.2
+    ],
+    "dial": "overplaying",
+    "dials": [
+     "overplaying",
+     "overplaying",
+     "overplaying"
+    ],
+    "appeal": "ethos",
+    "devices": [
+     {
+      "label": "Unsupported superlative",
+      "kind": "fallacy",
+      "words": "numbers are the best ever, best ever",
+      "runs": 3
+     },
+     {
+      "label": "Self-praise",
+      "kind": "move",
+      "words": "all because of what I've done",
+      "runs": 3
+     }
+    ],
+    "source": "meter-run/meter-combined.json (3 runs, $0 local meter)"
+   },
+   "call_source": "Max 2026-12-07: Trump best ever PLAYED IT UP; S4 callers r1+r2 and finders r1+r2 Overplaying; meter dial overplaying 3 of 3",
+   "key": true
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "all because of what I've done, because of our great election on November 3rd,",
+   "at": 8.21,
+   "until": 13.3,
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "reading_id": "s2-2",
+   "note": "Takes the credit: “what I've done”.",
+   "marks": [
+    {
+     "words": "what I've done",
+     "at0": 9.457,
+     "at1": 10.157,
+     "kind": "note",
+     "source": "tools/onsets2.py latest-clean-start (else onsets.py + 0.15 s) on joined-v1.wav",
+     "gate_b": "+0.037 s (check-v12 onset)"
+    }
+   ]
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "and because of tariffs, and I guess because of me, because you have to have somebody sell it.",
+   "at": 13.36,
+   "until": 17.399,
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "reading_id": "s2-2",
+   "note": "Credits himself again: “I guess because of me”.",
+   "marks": [
+    {
+     "words": "I guess because of me",
+     "at0": 14.86,
+     "at1": 15.635,
+     "kind": "note",
+     "source": "tools/onsets2.py latest-clean-start (else onsets.py + 0.15 s) on joined-v1.wav"
+    }
+   ]
+  },
+  {
+   "speaker": "Bernie Sanders",
+   "text": "Mr. Zandi, do you believe that Ms. Good was a professional agitator?",
+   "at": 19.8837,
+   "until": 26.3037,
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "question": true,
+   "source": "whisper small.en + turbo; Senate caption track (sources/5-zandi.md)"
+  },
+  {
+   "speaker": "Matthew Zandi",
+   "text": "Thank you for that question, Senator.",
+   "at": 26.6237,
+   "until": 27.9537,
+   "claim": true,
+   "heat": 1,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "s3a-1",
+   "note": "Thanks him first.",
+   "id": "zandi-a-1",
+   "appeal": null,
+   "call_at": 27.7037,
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "zandi-a-1",
+    "heat": 1,
+    "heats": [
+     1,
+     1,
+     1
+    ],
+    "dial": "straight",
+    "dials": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "appeal": null,
+    "devices": [],
+    "source": "meter-run/meter-combined.json (3 runs, $0 local meter)"
+   },
+   "call_source": "Max 2026-12-07 'Build it.': one call per segment (lead relay)"
+  },
+  {
+   "speaker": "Matthew Zandi",
+   "text": "Since that's an active investigation by the Department of Justice, I can't comment on that, Senator.",
+   "at": 28.0937,
+   "until": 32.2037,
+   "claim": true,
+   "heat": 1.2,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "s3a-2",
+   "note": "Refuses: “can't comment”.",
+   "marks": [
+    {
+     "words": "can't comment",
+     "at0": 30.9007,
+     "at1": 31.4907,
+     "kind": "note",
+     "source": "tools/onsets2.py latest-clean-start (else onsets.py + 0.15 s) on joined-v1.wav",
+     "gate_b": "+0.107 s (check-v12 onset)"
+    }
+   ],
+   "id": "zandi-a-2",
+   "appeal": "logos",
+   "call_at": 32.0537,
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "zandi-a-2",
+    "heat": 1.2,
+    "heats": [
+     1.1,
+     1.3,
+     1.2
+    ],
+    "dial": "straight",
+    "dials": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "appeal": "logos",
+    "devices": [],
+    "source": "meter-run/meter-combined.json (3 runs, $0 local meter)"
+   },
+   "call_source": "Max 2026-12-07 'Build it.': one call per segment (lead relay)"
+  },
+  {
+   "speaker": "Bernie Sanders",
+   "text": "Really? Do you believe opening an investigation into the widow, the widow, the bereaved widow of someone killed by ICE officers is appropriate?",
+   "at": 32.3037,
+   "until": 44.9537,
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "question": true,
+   "source": "whisper small.en + turbo"
+  },
+  {
+   "speaker": "Matthew Zandi",
+   "text": "Thanks again, Senator.",
+   "at": 45.0137,
+   "until": 46.0037,
+   "claim": true,
+   "heat": 1,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "s3b-1",
+   "note": "Thanks him again.",
+   "id": "zandi-b-1",
+   "appeal": null,
+   "call_at": 45.9537,
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "zandi-b-1",
+    "heat": 1,
+    "heats": [
+     1,
+     1,
+     1
+    ],
+    "dial": "straight",
+    "dials": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "appeal": null,
+    "devices": [],
+    "source": "meter-run/meter-combined.json (3 runs, $0 local meter)"
+   },
+   "call_source": "Max 2026-12-07 'Build it.': one call per segment (lead relay)",
+   "gate_b": "-0.12 s (check-v12d: note was +0.26 s late)"
+  },
+  {
+   "speaker": "Matthew Zandi",
+   "text": "Again, I'm not actually aware of that investigation.",
+   "at": 46.2337,
+   "until": 48.9537,
+   "claim": true,
+   "heat": 1.2,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "s3b-2",
+   "note": "Says he doesn't know: “not actually aware”.",
+   "marks": [
+    {
+     "words": "not actually aware",
+     "at0": 46.5637,
+     "at1": 47.7137,
+     "kind": "note",
+     "source": "tools/onsets2.py latest-clean-start (else onsets.py + 0.15 s) on joined-v1.wav"
+    }
+   ],
+   "id": "zandi-b-2",
+   "appeal": "logos",
+   "call_at": 48.7237,
+   "chips": [
+    {
+     "label": "Ducked the question",
+     "kind": "duck",
+     "at": 46.9137,
+     "source": "D1 ducked reading, two blind Opus reads agree (readings/duck/r1, r2; audit/AUDIT-readings-v2.md): s3b-2 Ducked (says does not know)"
+    }
+   ],
+   "calltag": "Says he hasn't heard of it",
+   "why": "Asked if investigating a widow is appropriate. Said he hadn't heard of it.",
+   "short": "Says he hasn't heard of it",
+   "badge": false,
+   "meter": {
+    "key": "zandi-b-2",
+    "heat": 1.2,
+    "heats": [
+     1.2,
+     1.2,
+     1.3
+    ],
+    "dial": "downplaying",
+    "dials": [
+     "straight",
+     "downplaying",
+     "downplaying"
+    ],
+    "appeal": "logos",
+    "devices": [
+     {
+      "label": "Selective answer",
+      "kind": "move",
+      "words": "I'm not actually aware of that investigation",
+      "runs": 2
+     }
+    ],
+    "source": "meter-run/meter-combined.json (3 runs, $0 local meter)"
+   },
+   "call_source": "Max 2026-12-07: Zandi DUCKED; 'Zandi played down' removed (one call per segment)",
+   "key": true
+  },
+  {
+   "speaker": "Matthew Zandi",
+   "text": "I'm not, but",
+   "at": 49.0837,
+   "until": 50.0037,
+   "claim": true,
+   "heat": 1.1,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "s3b-3",
+   "id": "zandi-b-3",
+   "appeal": null,
+   "call_at": 49.7037,
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "zandi-b-3",
+    "heat": 1.1,
+    "heats": [
+     1.1,
+     1.1,
+     1.1
+    ],
+    "dial": "downplaying",
+    "dials": [
+     "downplaying",
+     "downplaying",
+     "downplaying"
+    ],
+    "appeal": null,
+    "devices": [],
+    "source": "meter-run/meter-combined.json (3 runs, $0 local meter)"
+   },
+   "call_source": "Max 2026-12-07 'Build it.': one call per segment (lead relay)"
+  },
+  {
+   "speaker": "Bernie Sanders",
+   "text": "You're not? The whole world is.",
+   "at": 50.0537,
+   "until": 52.0537,
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "host": true,
+   "source": "whisper small.en + turbo; Senate captions",
+   "who": "<b>Sen. Bernie Sanders</b> · Senate hearing · Dec. 2"
+  },
+  {
+   "speaker": "Matthew Zandi",
+   "text": "That's not something within my purview, but again, I can't comment on it.",
+   "at": 52.8337,
+   "until": 56.8537,
+   "claim": true,
+   "heat": 1.2,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "s3b-4",
+   "note": "Not his department: “my purview”.",
+   "marks": [
+    {
+     "words": "my purview",
+     "at0": 54.1337,
+     "at1": 54.7837,
+     "kind": "note",
+     "source": "tools/onsets2.py latest-clean-start (else onsets.py + 0.15 s) on joined-v1.wav",
+     "gate_b": "v13 +0.980 s (check-full-v12 item 6 on the mix)"
+    }
+   ],
+   "id": "zandi-b-4",
+   "appeal": "logos",
+   "call_at": 56.4037,
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "zandi-b-4",
+    "heat": 1.2,
+    "heats": [
+     1.2,
+     1.2,
+     1.3
+    ],
+    "dial": "straight",
+    "dials": [
+     "straight",
+     "straight",
+     "downplaying"
+    ],
+    "appeal": "logos",
+    "devices": [],
+    "source": "meter-run/meter-combined.json (3 runs, $0 local meter)"
+   },
+   "call_source": "Max 2026-12-07 'Build it.': one call per segment (lead relay)"
+  },
+  {
+   "speaker": "Matthew Zandi",
+   "text": "If there is an investigation, I cannot comment on an active investigation.",
+   "at": 56.9837,
+   "until": 60.0187,
+   "claim": true,
+   "heat": 1.2,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "s3b-5",
+   "note": "Makes it a maybe: “If there is an investigation”.",
+   "marks": [
+    {
+     "words": "If there is an investigation",
+     "at0": 57.1237,
+     "at1": 58.0537,
+     "kind": "note",
+     "source": "tools/onsets2.py latest-clean-start (else onsets.py + 0.15 s) on joined-v1.wav",
+     "gate_b": "+0.090 s (check-v12 onset)"
+    }
+   ],
+   "id": "zandi-b-5",
+   "appeal": "logos",
+   "call_at": 60.0187,
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "zandi-b-5",
+    "heat": 1.2,
+    "heats": [
+     1.2,
+     1.2,
+     1.2
+    ],
+    "dial": "straight",
+    "dials": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "appeal": "logos",
+    "devices": [],
+    "source": "meter-run/meter-combined.json (3 runs, $0 local meter)"
+   },
+   "call_source": "Max 2026-12-07 'Build it.': one call per segment (lead relay)"
+  },
+  {
+   "speaker": "Mike Johnson",
+   "text": "Well, welcome to the United States Capitol.",
+   "at": 62.707,
+   "until": 64.467,
+   "claim": true,
+   "heat": 1,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "johnson-1",
+   "note": "A welcome, over boos.",
+   "id": "johnson-1",
+   "appeal": null,
+   "call_at": 64.367,
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "johnson-1",
+    "heat": 1,
+    "heats": [
+     1,
+     1,
+     1
+    ],
+    "dial": "straight",
+    "dials": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "appeal": null,
+    "devices": [],
+    "source": "meter-run-johnson/meter-combined.json (3 runs, $0 local meter)"
+   },
+   "call_source": "Max 2026-12-07 picked 'Johnson booed' for the open slot; call PLAYED IT UP from the meter: dial overplaying 3 of 3 runs on johnson-3, inflates 3 of 3 (meter-run-johnson)",
+   "source": "faster-whisper medium.en on C-SPAN's clip (no caption track could be fetched: HTTP 429); wording agrees with the transcript in CANDIDATES.md entry 8"
+  },
+  {
+   "speaker": "Mike Johnson",
+   "text": "We are so happy to welcome you all here.",
+   "at": 64.767,
+   "until": 66.917,
+   "claim": true,
+   "heat": 1.1,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "johnson-2",
+   "note": "Keeps welcoming.",
+   "id": "johnson-2",
+   "appeal": null,
+   "call_at": 66.767,
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "johnson-2",
+    "heat": 1.1,
+    "heats": [
+     1.1,
+     1.1,
+     1.1
+    ],
+    "dial": "straight",
+    "dials": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "appeal": null,
+    "devices": [],
+    "source": "meter-run-johnson/meter-combined.json (3 runs, $0 local meter)"
+   },
+   "call_source": "Max 2026-12-07 picked 'Johnson booed' for the open slot; call PLAYED IT UP from the meter: dial overplaying 3 of 3 runs on johnson-3, inflates 3 of 3 (meter-run-johnson)",
+   "source": "faster-whisper medium.en on C-SPAN's clip (no caption track could be fetched: HTTP 429); wording agrees with the transcript in CANDIDATES.md entry 8"
+  },
+  {
+   "speaker": "Mike Johnson",
+   "text": "To all of you that are here to celebrate the Christmas spirit,",
+   "at": 68.327,
+   "until": 70.817,
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "reading_id": "johnson-3",
+   "source": "faster-whisper medium.en on C-SPAN's clip (no caption track could be fetched: HTTP 429); wording agrees with the transcript in CANDIDATES.md entry 8"
+  },
+  {
+   "speaker": "Mike Johnson",
+   "text": "I apologize on behalf of these folks who don't really believe in that, I guess.",
+   "at": 70.867,
+   "until": 75.367,
+   "claim": true,
+   "heat": 3,
+   "status": "scored",
+   "call": "overplaying",
+   "tag": null,
+   "reading_id": "johnson-3",
+   "note": "Gives the booing a motive: “don't really believe”.",
+   "marks": [
+    {
+     "words": "don't really believe",
+     "at0": 72.747,
+     "at1": 73.327,
+     "kind": "note",
+     "source": "faster-whisper medium.en word start on the source (src-v20), mapped through the cut; checked by Gate B on the mix"
+    }
+   ],
+   "id": "johnson-3",
+   "appeal": "pathos",
+   "call_at": 73.887,
+   "chips": [
+    {
+     "label": "Us vs. them",
+     "kind": "move",
+     "at": 73.117,
+     "source": "meter tag, 3 of 3 runs (meter-run-johnson/meter-combined.json johnson-3)"
+    }
+   ],
+   "calltag": "Booed by anti-war protesters",
+   "why": "Booed by anti-war protesters. Said they “don’t really believe” in the Christmas spirit.",
+   "short": "Booed by anti-war protesters",
+   "badge": true,
+   "meter": {
+    "key": "johnson-3",
+    "heat": 3,
+    "heats": [
+     3,
+     3,
+     3
+    ],
+    "dial": "overplaying",
+    "dials": [
+     "overplaying",
+     "overplaying",
+     "overplaying"
+    ],
+    "appeal": "pathos",
+    "devices": [
+     {
+      "label": "Us vs. them",
+      "kind": "move",
+      "words": "these folks who don't really believe",
+      "runs": 3
+     },
+     {
+      "label": "Poisoning the well",
+      "kind": "fallacy",
+      "words": "I apologize on behalf of these folks",
+      "runs": 2
+     }
+    ],
+    "source": "meter-run-johnson/meter-combined.json (3 runs, $0 local meter)"
+   },
+   "call_source": "Max 2026-12-07 picked 'Johnson booed' for the open slot; call PLAYED IT UP from the meter: dial overplaying 3 of 3 runs on johnson-3, inflates 3 of 3 (meter-run-johnson)",
+   "key": true,
+   "source": "faster-whisper medium.en on C-SPAN's clip (no caption track could be fetched: HTTP 429); wording agrees with the transcript in CANDIDATES.md entry 8"
+  },
+  {
+   "speaker": "Jim Banks",
+   "text": "Mr. Huang, yesterday your general counsel, who you just defended moments ago, revealed that Nvidia made a secret agreement with the Chinese Communist Party",
+   "at": 77.8063,
+   "until": 91.2963,
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "question": true,
+   "source": "whisper small.en, isolated passes; the '...' clause is not settled by the audio",
+   "text_source": "Senate captions + audio; word confirmed by Max 2026-12-07"
+  },
+  {
+   "speaker": "Jim Banks",
+   "text": "not to onshore critical technology to the United States as a condition of its acquisition of Mellanox. What does that mean?",
+   "at": 91.3463,
+   "until": 101.0463,
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "question": true,
+   "source": "whisper small.en, isolated passes; the '...' clause is not settled by the audio"
+  },
+  {
+   "speaker": "Jensen Huang",
+   "text": "It wasn't a secret, it was a non-public agreement.",
+   "at": 102.1863,
+   "until": 105.9463,
+   "claim": true,
+   "heat": 1.8,
+   "status": "scored",
+   "call": "downplaying",
+   "tag": null,
+   "reading_id": "s2-1",
+   "note": "Swaps the word: “non-public agreement”.",
+   "marks": [
+    {
+     "words": "non-public agreement",
+     "at0": 103.3073,
+     "at1": 105.6573,
+     "kind": "note",
+     "source": "whisper small.en word onsets on src/huang-banks-9695-9760-av.mov (cuts-v10/banks-words.json)",
+     "gate_b": "+0.194 s (check-v12 onset); v13 -0.133 s (check-full-v12 item 6 on the mix)"
+    }
+   ],
+   "id": "banks-1",
+   "appeal": "logos",
+   "call_at": 105.6963,
+   "chips": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "at": 103.7903,
+     "source": "meter move tag, 3 of 3 runs (meter-run-banks/meter-combined.json banks-1)"
+    }
+   ],
+   "calltag": "Called it “non-public”",
+   "why": "Asked about a China deal a senator called secret. Called it “non-public.”",
+   "short": "Called it “non-public”",
+   "badge": true,
+   "meter": {
+    "key": "meter-run-banks/banks-1",
+    "heat": 1.8,
+    "heats": [
+     1.8,
+     2.4,
+     1.8
+    ],
+    "dial": "downplaying",
+    "dials": [
+     "downplaying",
+     "downplaying",
+     "downplaying"
+    ],
+    "appeal": "logos",
+    "devices": [
+     {
+      "label": "Selective answer",
+      "kind": "move",
+      "words": "it was a non-public agreement",
+      "runs": 3
+     }
+    ],
+    "source": "meter-run-banks/meter-combined.json (3 runs, $0 local meter)"
+   },
+   "call_source": "Max 2026-12-07 (lead relay): either call is fine, 'Played it down is fine too'; the one call the readings support. in-house readings-v11 (Opus, $0): S4 callers r1+r2 Downplaying on s2-1 and s2-3, Straight on s2-2; finders r1+r2 kept both (facts F1, F2, F9 of sheets-build/out/s2-huang-banks.checked.json, checked by a separate checker); D1 duck reads split (r1 none, r2 Ducked)",
+   "key": true
+  },
+  {
+   "speaker": "Jensen Huang",
+   "text": "The Mellanox is a company based in Israel and their engineers were based in Israel.",
+   "at": 106.5463,
+   "until": 112.1963,
+   "claim": true,
+   "heat": 1.2,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "s2-2",
+   "note": "Says the engineers were in Israel.",
+   "id": "banks-2",
+   "appeal": "logos",
+   "call_at": 112.1463,
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "meter-run-banks/banks-2",
+    "heat": 1.2,
+    "heats": [
+     1.2,
+     1.2,
+     1.2
+    ],
+    "dial": "downplaying",
+    "dials": [
+     "downplaying",
+     "downplaying",
+     "downplaying"
+    ],
+    "appeal": "logos",
+    "devices": [
+     {
+      "label": "Selective answer",
+      "kind": "move",
+      "words": "a company based in Israel",
+      "runs": 2
+     }
+    ],
+    "source": "meter-run-banks/meter-combined.json (3 runs, $0 local meter)"
+   },
+   "call_source": "in-house readings-v11: S4 callers r1+r2 Straight (same)"
+  },
+  {
+   "speaker": "Jensen Huang",
+   "text": "We wanted, when we purchased Mellanox, we wanted to keep the engineers in Israel.",
+   "at": 113.1063,
+   "until": 118.2263,
+   "claim": true,
+   "heat": 1.3,
+   "status": "scored",
+   "call": "downplaying",
+   "tag": null,
+   "reading_id": "s2-3",
+   "note": "Makes it his own wish: “we wanted”.",
+   "marks": [
+    {
+     "words": "we wanted",
+     "at0": 115.7963,
+     "at1": 116.0663,
+     "kind": "note",
+     "source": "whisper small.en word onsets on src/huang-banks-9695-9760-av.mov (cuts-v10/banks-words.json)",
+     "nth": 2
+    }
+   ],
+   "id": "banks-3",
+   "appeal": "logos",
+   "call_at": 117.1833,
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "meter-run-banks/banks-3",
+    "heat": 1.3,
+    "heats": [
+     1.3,
+     1.3,
+     1.3
+    ],
+    "dial": "downplaying",
+    "dials": [
+     "downplaying",
+     "downplaying",
+     "downplaying"
+    ],
+    "appeal": "logos",
+    "devices": [
+     {
+      "label": "Selective answer",
+      "kind": "move",
+      "words": "we wanted to keep the engineers in Israel",
+      "runs": 3
+     }
+    ],
+    "source": "meter-run-banks/meter-combined.json (3 runs, $0 local meter)"
+   },
+   "call_source": "Max 2026-12-07 (lead relay): either call is fine, 'Played it down is fine too'; the one call the readings support. in-house readings-v11 (Opus, $0): S4 callers r1+r2 Downplaying on s2-1 and s2-3, Straight on s2-2; finders r1+r2 kept both (facts F1, F2, F9 of sheets-build/out/s2-huang-banks.checked.json, checked by a separate checker); D1 duck reads split (r1 none, r2 Ducked)",
+   "call_at_was": 118.1963
+  },
+  {
+   "speaker": "Reporter",
+   "text": "Are you planning it to replicate the helipad and the ballroom when it's complete?",
+   "at": 120.6663,
+   "until": 124.3463,
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "question": true,
+   "source": "factba.se transcript 00:19:27 (Roll Call), times whisper on the Vimeo source"
+  },
+  {
+   "speaker": "Reporter",
+   "text": "And then, Mr. President, you talked about the treaties, the history of treaties being signed in the White House.",
+   "at": 124.4663,
+   "until": 129.6463,
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "question": true,
+   "source": "factba.se transcript 00:19:27 (Roll Call), times whisper on the Vimeo source"
+  },
+  {
+   "speaker": "Reporter",
+   "text": "I know Russia and Ukraine has been one that's elusive. Can you give us an update on that as well?",
+   "at": 129.7263,
+   "until": 134.2833,
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "question": true,
+   "source": "Factba.se timed transcript (sources/1-trump-grass.md) = whisper"
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "Well, not much of an update.",
+   "at": 134.5033,
+   "until": 136.0333,
+   "claim": true,
+   "heat": 1.1,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "sb-1",
+   "note": "Has nothing to give: “not much”.",
+   "marks": [
+    {
+     "words": "not much",
+     "at0": 135.0753,
+     "at1": 135.6003,
+     "kind": "note",
+     "source": "tools/onsets2.py latest-clean-start (else onsets.py + 0.15 s) on joined-v1.wav",
+     "gate_b": "+0.133 s (check-v12 onset); v13 -0.066 s (check-full-v12 item 6 on the mix)"
+    }
+   ],
+   "id": "trump-grass-1",
+   "appeal": "logos",
+   "call_at": 135.9033,
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "trump-grass-1",
+    "heat": 1.1,
+    "heats": [
+     1.1,
+     1.1,
+     1.1
+    ],
+    "dial": "straight",
+    "dials": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "appeal": "logos",
+    "devices": [],
+    "source": "meter-run/meter-combined.json (3 runs, $0 local meter)"
+   },
+   "call_source": "Max 2026-12-07 'Build it.': one call per segment (lead relay)"
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "I can just say that the grounds of the White House have been brought up to a new level.",
+   "at": 136.2633,
+   "until": 140.8333,
+   "claim": true,
+   "heat": 2.1,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "sb-2",
+   "note": "Changes the subject: “the grounds”.",
+   "marks": [
+    {
+     "words": "the grounds",
+     "at0": 137.6973,
+     "at1": 138.2673,
+     "kind": "note",
+     "source": "tools/onsets2.py latest-clean-start (else onsets.py + 0.15 s) on joined-v1.wav",
+     "gate_b": "+0.234 s (check-v12 onset)"
+    }
+   ],
+   "id": "trump-grass-2",
+   "appeal": "ethos",
+   "call_at": 140.6833,
+   "chips": [
+    {
+     "label": "Ducked the question",
+     "kind": "duck",
+     "at": 138.0473,
+     "source": "D1 ducked reading, two blind Opus reads agree (readings/duck/r1, r2; audit/AUDIT-readings-v2.md): sb-1 Ducked (has nothing on it), sb-2 Ducked (changes the subject), carried to sb-8"
+    }
+   ],
+   "calltag": "Asked about Ukraine. Talks lawn.",
+   "why": "Asked about Russia and Ukraine. Talked about the lawn.",
+   "short": "Asked about Ukraine. Talks lawn.",
+   "badge": false,
+   "meter": {
+    "key": "trump-grass-2",
+    "heat": 2.1,
+    "heats": [
+     2,
+     2.1,
+     2.1
+    ],
+    "dial": "downplaying",
+    "dials": [
+     "downplaying",
+     "downplaying",
+     "downplaying"
+    ],
+    "appeal": "ethos",
+    "devices": [
+     {
+      "label": "Selective answer",
+      "kind": "move",
+      "words": "the grounds of the White House",
+      "runs": 3
+     },
+     {
+      "label": "Self-praise",
+      "kind": "move",
+      "words": "brought up to a new level",
+      "runs": 3
+     }
+    ],
+    "source": "meter-run/meter-combined.json (3 runs, $0 local meter)"
+   },
+   "call_source": "Max 2026-12-07: Trump grass DUCKED (No. 2); both D1 reads Ducked 8 of 8",
+   "key": true,
+   "text_source": "Factba.se transcript 'I can just say' (sources/1-trump-grass.md line 34); whisper split (medium.en can; small.en, large-v3 could); captions win"
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "You know, the grass has been completely replaced.",
+   "at": 140.9633,
+   "until": 144.1333,
+   "claim": true,
+   "heat": 1.3,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "sb-3",
+   "note": "On the lawn: “completely replaced”.",
+   "marks": [
+    {
+     "words": "completely replaced",
+     "at0": 142.2393,
+     "at1": 143.7993,
+     "kind": "note",
+     "source": "tools/onsets2.py latest-clean-start (else onsets.py + 0.15 s) on joined-v1.wav",
+     "gate_b": "+0.166 s (check-v12 onset)"
+    }
+   ],
+   "id": "trump-grass-3",
+   "appeal": "logos",
+   "call_at": 144.0333,
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "trump-grass-3",
+    "heat": 1.3,
+    "heats": [
+     1.3,
+     1.3,
+     1.3
+    ],
+    "dial": "downplaying",
+    "dials": [
+     "downplaying",
+     "downplaying",
+     "downplaying"
+    ],
+    "appeal": "logos",
+    "devices": [
+     {
+      "label": "Selective answer",
+      "kind": "move",
+      "words": "the grass has been completely replaced",
+      "runs": 3
+     }
+    ],
+    "source": "meter-run/meter-combined.json (3 runs, $0 local meter)"
+   },
+   "call_source": "Max 2026-12-07 'Build it.': one call per segment (lead relay)"
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "Grass, like people, has a life.",
+   "at": 144.3833,
+   "until": 145.6333,
+   "claim": true,
+   "heat": 1.3,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "sb-4",
+   "note": "An aside: “has a life”.",
+   "marks": [
+    {
+     "words": "has a life",
+     "at0": 144.9163,
+     "at1": 145.6663,
+     "kind": "note",
+     "source": "tools/onsets2.py latest-clean-start (else onsets.py + 0.15 s) on joined-v1.wav",
+     "gate_b": "+0.093 s (check-v12 onset)",
+     "at0_was3": 144.7663,
+     "gate_v25": "+0.15 s: item 5 on spec-v23 read 0.12 s early; onset 146.90-146.92 output (two whisper models), band dip 146.85"
+    }
+   ],
+   "id": "trump-grass-4",
+   "appeal": null,
+   "call_at": 145.5333,
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "trump-grass-4",
+    "heat": 1.3,
+    "heats": [
+     1.3,
+     1.3,
+     1.1
+    ],
+    "dial": "straight",
+    "dials": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "appeal": null,
+    "devices": [],
+    "source": "meter-run/meter-combined.json (3 runs, $0 local meter)"
+   },
+   "call_source": "Max 2026-12-07 'Build it.': one call per segment (lead relay)"
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "You know that?",
+   "at": 145.8403,
+   "until": 146.6833,
+   "claim": true,
+   "heat": 1,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "sb-5",
+   "id": "trump-grass-5",
+   "appeal": null,
+   "call_at": 146.5333,
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "trump-grass-5",
+    "heat": 1,
+    "heats": [
+     1,
+     1,
+     1
+    ],
+    "dial": "straight",
+    "dials": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "appeal": null,
+    "devices": [],
+    "source": "meter-run/meter-combined.json (3 runs, $0 local meter)"
+   },
+   "call_source": "Max 2026-12-07 'Build it.': one call per segment (lead relay)",
+   "gate_b": "+0.087 s (check-v12c sentence onset)",
+   "note_was3": "Asks the room."
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "And the grass was in very, very bad shape.",
+   "at": 146.5833,
+   "until": 149.7333,
+   "claim": true,
+   "heat": 1.6,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "sb-6",
+   "note": "Still the lawn.",
+   "id": "trump-grass-6",
+   "appeal": "logos",
+   "call_at": 149.5333,
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "trump-grass-6",
+    "heat": 1.6,
+    "heats": [
+     1.7,
+     1.6,
+     1.6
+    ],
+    "dial": "straight",
+    "dials": [
+     "downplaying",
+     "straight",
+     "straight"
+    ],
+    "appeal": "logos",
+    "devices": [],
+    "source": "meter-run/meter-combined.json (3 runs, $0 local meter)"
+   },
+   "call_source": "Max 2026-12-07 'Build it.': one call per segment (lead relay)",
+   "gate_b": "-0.32 s (check-v12d: note was +0.46 s late)"
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "But we redid the entire grass using Scotts.",
+   "at": 149.9333,
+   "until": 152.7333,
+   "claim": true,
+   "heat": 1.4,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "sb-7",
+   "note": "Brand: “Scotts”.",
+   "marks": [
+    {
+     "words": "using Scotts",
+     "at0": 151.5433,
+     "at1": 152.5333,
+     "kind": "note",
+     "source": "tools/onsets2.py latest-clean-start (else onsets.py + 0.15 s) on joined-v1.wav",
+     "gate_b": "v13 +0.400 s (check-full-v12 item 6 on the mix); v16: /s/ onset 157.66 output by >4 kHz energy on stems-v12/speech.wav (4 -> 24 dB at 157.65-157.66); note as late as leaves 0.8 s to read before the card at 158.40",
+     "at0_was": 151.9333,
+     "at0_was2": 151.9933
+    }
+   ],
+   "id": "trump-grass-7",
+   "appeal": "logos",
+   "call_at": 152.4333,
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "trump-grass-7",
+    "heat": 1.4,
+    "heats": [
+     1.4,
+     1.6,
+     1.4
+    ],
+    "dial": "straight",
+    "dials": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "appeal": "logos",
+    "devices": [],
+    "source": "meter-run/meter-combined.json (3 runs, $0 local meter)"
+   },
+   "call_source": "Max 2026-12-07 'Build it.': one call per segment (lead relay)",
+   "note_was": "Names the brand: “Scotts”. (v12; shortened for read time, item 25)",
+   "note_was2": "Brand name: “Scotts”."
+  }
+ ],
+ "clips": [
+  {
+   "at": 0.0,
+   "seg": 5,
+   "num": "5",
+   "label": "No. 5 · In a speech",
+   "asked": "",
+   "who": "<b>Donald Trump</b> · Reagan Foundation · Dec. 4",
+   "speaker": "Donald Trump",
+   "src": "Reagan Foundation YouTube -jn6VTOXm2Q (Reagan National Defense Forum), section 3315-3370 s, local 21.215-38.64"
+  },
+  {
+   "at": 19.4327,
+   "seg": 4,
+   "num": "4",
+   "label": "No. 4 · Asked",
+   "asked": "Was Ms. Good a “professional agitator”?",
+   "who": "<b>Sen. Bernie Sanders</b> · Senate hearing · Dec. 2",
+   "speaker": "Bernie Sanders",
+   "question": true,
+   "answerer": "Matthew Zandi",
+   "src": "Senate ISVP help120226, section 2030-2130 s, local 34.15-74.775",
+   "asked_source": "Sanders on tape: 'do you believe that Ms. Good was a professional agitator?'"
+  },
+  {
+   "at": 26.3037,
+   "seg": 4,
+   "num": "4",
+   "label": "No. 4 · Asked",
+   "asked": "Was Ms. Good a “professional agitator”?",
+   "who": "<b>Matthew Zandi</b> · Nominee, job-discrimination agency · Dec. 2",
+   "speaker": "Matthew Zandi",
+   "src": "Senate ISVP help120226, section 2030-2130 s, local 34.15-74.775",
+   "asked_source": "Sanders on tape: 'do you believe that Ms. Good was a professional agitator?'"
+  },
+  {
+   "at": 32.2537,
+   "seg": 4,
+   "num": "4",
+   "label": "No. 4 · Asked again",
+   "asked": "Is investigating her widow appropriate?",
+   "who": "<b>Sen. Bernie Sanders</b> · Senate hearing · Dec. 2",
+   "speaker": "Bernie Sanders",
+   "question": true,
+   "answerer": "Matthew Zandi",
+   "src": "Senate ISVP help120226, section 2030-2130 s, local 34.15-74.775"
+  },
+  {
+   "at": 44.9537,
+   "seg": 4,
+   "num": "4",
+   "label": "No. 4 · Asked again",
+   "asked": "Is investigating her widow appropriate?",
+   "who": "<b>Matthew Zandi</b> · Nominee, job-discrimination agency · Dec. 2",
+   "speaker": "Matthew Zandi",
+   "src": "Senate ISVP help120226, section 2030-2130 s, local 34.15-74.775"
+  },
+  {
+   "at": 62.0667,
+   "seg": 3,
+   "num": "3",
+   "label": "No. 3 · To a booing crowd",
+   "asked": "",
+   "who": "<b>Speaker Mike Johnson</b> · R-La. · C-SPAN · Dec. 2",
+   "speaker": "Mike Johnson",
+   "src": "C-SPAN YouTube p4_V--xye8w ('House Speaker Johnson (R-LA) Heckled by Anti-Iran War Protestors at Christmas Tree Lighting'), source 0.60-6.40 and 19.60-27.20"
+  },
+  {
+   "at": 77.4663,
+   "seg": 2,
+   "num": "2",
+   "label": "No. 2 · Asked",
+   "asked": "What was the China deal a senator called secret?",
+   "who": "<b>Sen. Jim Banks</b> · Senate Banking · Dec. 3",
+   "speaker": "Jim Banks",
+   "question": true,
+   "answerer": "Jensen Huang",
+   "src": "Senate Banking archive banking120326 (official), full hearing 9695-9760 s by output seeking, local 8.72-49.51 (hearing 2:41:43.7-2:42:24.5)",
+   "asked_source": "Banks on tape: 'a secret agreement'; sources.huang_record (alleged)"
+  },
+  {
+   "at": 102.1463,
+   "seg": 2,
+   "num": "2",
+   "label": "No. 2 · Asked",
+   "asked": "What was the China deal a senator called secret?",
+   "who": "<b>Jensen Huang</b> · Nvidia CEO · Senate Banking · Dec. 3",
+   "speaker": "Jensen Huang",
+   "camera_note": "Banks stays on camera until 34.23 s (original edit); Huang from 34.23",
+   "src": "Senate Banking archive banking120326 (official), full hearing 9695-9760 s by output seeking, local 8.72-49.51 (hearing 2:41:43.7-2:42:24.5)",
+   "asked_source": "Banks on tape: 'a secret agreement'; sources.huang_record (alleged)"
+  },
+  {
+   "at": 120.2663,
+   "seg": 1,
+   "num": "1",
+   "label": "No. 1 · Asked",
+   "asked": "Can you give us an update on Russia and Ukraine?",
+   "who": "<b>Reporter</b> · White House · Dec. 2",
+   "speaker": "Reporter",
+   "question": true,
+   "answerer": "Donald Trump",
+   "src": "Factba.se Vimeo 1252185305 (White House museum tour), section 1160-1215 s, local 7.72-40.27"
+  },
+  {
+   "at": 134.2833,
+   "seg": 1,
+   "num": "1",
+   "label": "No. 1 · Asked",
+   "asked": "Can you give us an update on Russia and Ukraine?",
+   "who": "<b>Donald Trump</b> · White House · Dec. 2",
+   "speaker": "Donald Trump",
+   "src": "Factba.se Vimeo 1252185305 (White House museum tour), section 1160-1215 s, local 7.72-40.27"
+  },
+  {
+   "at": 144.1833,
+   "seg": 1,
+   "num": "1",
+   "label": "No. 1 · Asked",
+   "asked": "Can you give us an update on Russia and Ukraine?",
+   "who": "<b>Donald Trump</b> · White House · Dec. 2",
+   "speaker": "Donald Trump",
+   "note_split": "second clip entry so the notes box holds <= 4 (one note per sentence, 7 sentences)",
+   "src": "Factba.se Vimeo 1252185305 (White House museum tour), section 1160-1215 s, local 7.72-40.27"
+  }
+ ],
+ "slates": [
+  {
+   "at": 17.4333,
+   "secs": 2.0,
+   "num": "5",
+   "name": "Donald Trump",
+   "role": "President",
+   "rows": [
+    {
+     "stamp": "Played it up",
+     "c": "u"
+    }
+   ],
+   "line": "Called the jobs numbers the best ever. That morning's jobs report: 6,000 jobs lost."
+  },
+  {
+   "at": 60.0667,
+   "secs": 2.0,
+   "num": "4",
+   "name": "Matthew Zandi",
+   "role": "Nominee, U.S. job-discrimination agency",
+   "rows": [
+    {
+     "stamp": "Ducked the question"
+    }
+   ],
+   "line": "Asked if investigating a widow is appropriate. Said he hadn't heard of it."
+  },
+  {
+   "at": 75.4667,
+   "secs": 2.0,
+   "num": "3",
+   "name": "Mike Johnson",
+   "role": "House Speaker, R-La.",
+   "rows": [
+    {
+     "stamp": "Played it up",
+     "c": "u"
+    }
+   ],
+   "line": "Booed by anti-war protesters. Said they “don’t really believe” in the Christmas spirit."
+  },
+  {
+   "secs": 2.0,
+   "name": "Jensen Huang",
+   "role": "Nvidia CEO",
+   "rows": [
+    {
+     "stamp": "Played it down",
+     "c": "d"
+    }
+   ],
+   "line": "Asked about a China deal a senator called secret. Called it “non-public.”",
+   "at": 118.2667,
+   "num": "2"
+  },
+  {
+   "at": 152.8333,
+   "secs": 2.0,
+   "num": "1",
+   "name": "Donald Trump",
+   "role": "President",
+   "rows": [
+    {
+     "stamp": "Ducked the question"
+    }
+   ],
+   "line": "Asked about Russia and Ukraine. Talked about the lawn."
+  }
+ ],
+ "hold": {
+  "secs": 0.0
+ },
+ "endcard": {
+  "lead": "LITMUS scores the language, whatever the side.",
+  "url": "litmustimes.com",
+  "secs": 5.0,
+  "note": "launch-preview wording (Max 2026-12-04: 'scores the language, whatever the side'); no story to send readers to, so no 'Read the full story'"
+ },
+ "music": {
+  "bed": "music/litmus-reading-swing-2m05.m4a",
+  "card": null,
+  "note": "Max 2026-12-07: the swing Cover for the countdown (memory funniest-week-countdown); 125.2 s against a 164.6 s video (render23 total, stills-v7), so the render needs a loop or tail decision"
+ },
+ "sources": {
+  "zandi": "Senate HELP hearing, Dec. 2, senate.gov ISVP help120226 (sources/5-zandi.md)",
+  "trump_best": "Reagan National Defense Forum, Dec. 4, Reagan Foundation YouTube -jn6VTOXm2Q",
+  "trump_grass": "Factba.se Vimeo 1252185305, Dec. 2 (sources/1-trump-grass.md)",
+  "huang": "Senate Banking hearing, Dec. 3, banking120326 (official archive), Sen. Jim Banks' questions, hearing 2:41:43-2:42:24",
+  "bls": "BLS Employment Situation released Dec. 4: -6,000 jobs (CANDIDATES.md, Trump best ever)",
+  "huang_record": "readings-v11/sheets-build/out/s2-huang-banks.checked.json: 'secret agreement' is Rep. Moolenaar's account of the general counsel's Dec. 2 interview (alleged); China's regulator kept two of seven Mellanox approval conditions confidential (Reuters via The Next Web, established); the counsel's own words are not public",
+  "johnson": "C-SPAN YouTube p4_V--xye8w, Dec. 2, C-SPAN's description: 'House Speaker Mike Johnson (R-LA) was booed by anti-Iran war protestors during his remarks at the annual Christmas tree lighting ceremony at the United States Capitol.' (speaker's office, party and state, the booing and who booed all come from that line)",
+  "huang_title": "Jensen Huang, Nvidia CEO: the Senate Banking hearing record (sources.huang) and readings-v11/sheets-build/out/s2-huang-banks.checked.json",
+  "trump_grass_name_line": "name line 'White House · Dec. 2' is Max's wording (BRIEF-v14 item 9: FACTBA.SE -> White House); the remarks are the President's own event, a tour of The People's House museum (sources/1-trump-grass.md); the footage archive is credited on the end card and in the description"
+ },
+ "build_notes": {
+  "builder": "tools/build_spec_v12.py (from spec-v9.json)",
+  "template": "tools/make48.py from the plugin's frozen 44A",
+  "meter": "meter-run/run-meter.sh, verdicts.sh, combine.py ($0 local meter, 120 calls)",
+  "v16": "tools/patch_v16.py on spec-v15.json: BRIEF-v14 items 3-11",
+  "v17": "spec-v16b + template 51 + end-card credit spelled out (Max on v14, 2026-12-07, before 13:07 PST)",
+  "v20": "tools/patch_v21.py on spec-v17b: new order and the Johnson segment (Max 2026-12-07, RULINGS.md); v18 (Van Hollen) was rendered as v16 and dropped",
+  "v22": "tools/patch_v22.py on spec-v21: template-meter56 (new dashboard), Trump's 'Unsupported superlative' chip move -> fallacy, answer_row (Ducked on 4 and 1, Answered on none). No time, tape or mix change.",
+  "v23": "tools/patch_v23.py on spec-v22: template-meter57 only. No time, tape, mix or text change.",
+  "v24": "spec-v23 with template-meter58 only (centered call box). No time, tape, mix or text change.",
+  "v25": "tools/patch_v25.py on spec-v24: template-meter59; trump-grass-4 'has a life' at0 +0.15 s. No tape or mix change.",
+  "v26": "spec-v25 with template-meter60 (no answer row). No tape, mix or text change.",
+  "v27": "spec-v26 with template-meter61 (CALM/HOT back). No tape, mix or text change."
+ },
+ "report": {
+  "run": "meter-run/meter-combined.json and meter-run-banks/meter-combined.json (heat, appeal, moves); readings/duck r1+r2 (ducks); readings-v11 (Huang Banks size and duck reads); the calls are Max's 2026-12-07 lineup",
+  "note": "no report card in a countdown: the slates carry the one call and its why"
+ },
+ "opening": {
+  "secs": 2.0,
+  "footage": "seg-v18/open-v18.mov",
+  "footage_src": "Reagan Foundation YouTube -jn6VTOXm2Q, Trump before the line (local 19.0-21.0), muted",
+  "top": "The week's<br>top 5 non-answers",
+  "top_note": "lead's proposal on Max's 'top five non-answers', pending his yes; single field",
+  "bottom": "Every one <em>scored</em>."
+ },
+ "target": {
+  "scope": "answer",
+  "smaller": null,
+  "bigger": null,
+  "source": "none shown (countdown: one call per segment)"
+ },
+ "readings": {
+  "source": "readings/: D1 duck/r1+r2 (agree), audit/AUDIT-readings-v2.md; meter-run/meter-combined.json: three $0 local-meter runs (heat, appeal, moves)",
+  "calls": "Max 2026-12-07 'Build it.' (lead relay): 5 Meeks DUCKED, 4 Zandi DUCKED, 3 Trump best ever PLAYED IT UP; then ~11:15 'Non-public agreement, add it': 2 Huang (Banks) PLAYED IT DOWN, the call the in-house readings support (Max: either call is fine), 1 Trump grass DUCKED (lead's order call on Max's suggestion); Schumer out; no button; Max 2026-12-07 (session 40b58cbf, RULINGS.md): Trump best ever opens (No. 5); Speaker Johnson booed takes No. 3 (PLAYED IT UP, the meter's call) after Meeks and Van Hollen came out",
+  "heat_appeal_moves": "meter-run/meter-combined.json: median heat, majority appeal, moves in >= 2 of 3 runs (combine.py, copy of blanche-mccaul/meter-run/combine.py)",
+  "duck": "D1 two blind reads, identical on all lines (compute-v2, feat/scoring-rebuild 80f9af0, local only)",
+  "huang_banks": "in-house readings-v11 (Opus, $0): S4 callers r1+r2 Downplaying on s2-1 and s2-3, Straight on s2-2; finders r1+r2 kept both (facts F1, F2, F9 of sheets-build/out/s2-huang-banks.checked.json, checked by a separate checker); D1 duck reads split (r1 none, r2 Ducked)",
+  "johnson": "meter-run-johnson (3 runs, $0 local meter): johnson-3 heat 3.0, dial overplaying 3 of 3, inflates 3 of 3; no duck reading (no question was asked)"
+ },
+ "deviations": {
+  "template": "template-meter48.html: 44A + kind C edits (1)-(10) in its header (tools/make48.py); v16: template-meter50 = 49b + (13) host name line, (14) verdict card color matches the tape's gap frames, (15) needle at rest 0.85 s before it hides; v17: template-meter51 = 50 + (16) full reading rests inside the arc, (17) bounce from the first scored line; v20: template-meter54 = 51 + (18) talk bounce 0.085, (19) surnames, (20) key call stays up across clip entries, (21) 7-letter names fitted; v22: template-meter56 = 55 + (22) the new dashboard (DASHBOARD-BRIEF-2026-12-07.md); v23: template-meter57 = 56 + (23) light call box (Max, RULINGS.md 14:34 PST); v24: template-meter58 = 57 + (24) call box lines centered (Max, RULINGS.md); v25: template-meter59 = 58 + (25) 37 px answer chips (Max, RULINGS.md); v26: template-meter60 = 59 + (26) no answer row (Max, RULINGS.md); v27: template-meter61 = 60 + (27) CALM/HOT back in place (Max, RULINGS.md)",
+  "count_segs": "count only on the played-up segment (lead relay of Max, 2026-12-07)",
+  "voice.level_note": "per-span leveling",
+  "opening.top_note": "wording status",
+  "clips[].seg/num": "countdown segments and number badges",
+  "slates": "per-segment verdict card: the one call and its one-line why",
+  "card": "no report card (one call per segment; verdict slates instead)",
+  "narration": "none (Max: 'No narrator for countdowns')",
+  "lines[].badge": "false on duck segments: one call, shown as the 'Ducked the question' chip",
+  "lines[].key": "the segment's one call; its chips stay up for the rest of the answer",
+  "lines[].reading_id": "the readings line id behind each caption",
+  "lines[].host": "an interviewer cutting in mid-answer",
+  "lines[].call_source": "the ruling behind each call",
+  "clips": "five segments from five sources, each with its number badge (clips[].seg, clips[].num)",
+  "kind": "kind C compilation, the plugin's first",
+  "readings": "where heat, appeal, moves and ducks came from",
+  "endcard.lead": "countdown has no single story to send readers to",
+  "endcard.secs": "5.0 s: no narration line to cover",
+  "endcard.note": "this video's own note",
+  "hold.secs": "0: no report card",
+  "opening.top": "countdown opening",
+  "opening.bottom": "countdown opening",
+  "opening.footage": "this video's opening footage",
+  "opening.footage_src": "this video's opening footage",
+  "opening.secs": "2.0 s: no voice line to fit",
+  "music": "swing Cover, Max's countdown music",
+  "clips[].camera_note": "where the camera and the speaker differ in the original edit",
+  "music.bed": "swing Cover",
+  "music.card": "no card",
+  "sources": "this video's sources",
+  "build_notes": "this video's build",
+  "report.answers": "no card",
+  "report.counts": "no card",
+  "report.recompute": "no card",
+  "report.speakers": "no card",
+  "report.note": "no card",
+  "build_notes.template": "this video's own build notes, not the reference's",
+  "build_notes.lines[].tag": "this video's own build notes, not the reference's",
+  "build_notes.builder": "this video's own build notes, not the reference's",
+  "build_notes.lines[].use": "this video's own build notes, not the reference's",
+  "build_notes.meter": "this video's own build notes, not the reference's",
+  "build_notes.clips[4].asked_source": "this video's own build notes, not the reference's",
+  "build_notes.lines[].duck": "this video's own build notes, not the reference's",
+  "build_notes.report.ducked": "this video's own build notes, not the reference's",
+  "build_notes.hold.secs": "this video's own build notes, not the reference's",
+  "build_notes.lines[].appeal": "this video's own build notes, not the reference's",
+  "build_notes.lines[].heat": "this video's own build notes, not the reference's",
+  "sources.bls": "this video's own sources, not the reference's",
+  "sources.huang": "this video's own sources, not the reference's",
+  "sources.blanche_party": "this video's own sources, not the reference's",
+  "sources.trump_best": "this video's own sources, not the reference's",
+  "sources.zandi": "this video's own sources, not the reference's",
+  "sources.trump_grass": "this video's own sources, not the reference's",
+  "music.note": "this video's music note",
+  "env": "template-meter48 edit (10): the tape's measured speech envelope drives the needle bounce (Max on render 1: bounce with the talk on every segment)",
+  "sources.huang_record": "the fact record behind the played-down call (attribution of 'secret')",
+  "lines[].marks[].nth": "44A's own m.nth: the second of two equal phrases in one line (Huang: 'we wanted')",
+  "lines[].marks[].gate_b": "Gate B record: how far a mark was moved to land after its measured onset",
+  "lines[].gate_b": "Gate B record on a line start",
+  "segment_order": "countdown order, one list (segment-order-v12.json)",
+  "lines[].note_was": "v13 record of a note shortened for read time",
+  "lines[].text_source": "where a restored caption's words come from",
+  "picture_patches": "declared picture patch over a 0.2 s source switcher flash (cuts-v13/cuts.json)",
+  "lines[].who": "name line for a host line inside an answer clip (template edit 13)",
+  "lines[].call_at_was": "v16 record of a moved call time",
+  "lines[].note_was2": "v16 record of a shortened note",
+  "lines[].marks[].at0_was": "v16 record of a moved mark",
+  "clips[].asked_source": "where a header's words come from",
+  "build_notes.v16": "this video's own build notes, not the reference's",
+  "source_line": "this video's credit, committee named in full (Max: no initials on screen, HELP)",
+  "build_notes.v17": "this video's own build notes, not the reference's",
+  "sources.johnson": "this video's own sources, not the reference's",
+  "sources.huang_title": "this video's own sources, not the reference's",
+  "sources.trump_grass_name_line": "this video's own sources, not the reference's",
+  "lines[].note_was3": "v20 record of a note dropped so the call row and three notes fit (the key call now stays up, template 54)",
+  "lines[].marks[].at0_was2": "v18 record of a moved mark",
+  "plain_words_ok": "this video's own cleared term",
+  "build_notes.v20": "this video's own build notes, not the reference's",
+  "lines[].chips[].kind_was": "v22 record of a chip re-tagged move -> fallacy",
+  "lines[].chips[].kind_source": "v22 source of the re-tag",
+  "answer_row": "this video's own dashboard data (template 56)",
+  "build_notes.v22": "this video's own build notes, not the reference's",
+  "build_notes.v23": "this video's own build notes, not the reference's",
+  "build_notes.v24": "this video's own build notes, not the reference's",
+  "lines[].marks[].at0_was3": "v25 record of a moved mark",
+  "lines[].marks[].gate_v25": "v25 reason for the move",
+  "build_notes.v25": "this video's own build notes, not the reference's",
+  "build_notes.v26": "this video's own build notes, not the reference's",
+  "build_notes.v27": "this video's own build notes, not the reference's"
+ },
+ "segment_order": [
+  "best",
+  "zandi",
+  "johnson",
+  "huang",
+  "grass"
+ ],
+ "env": {
+  "fps": 15,
+  "src": "seg-v21/joined-v21L.mov RMS per 1/15 s, (dB+45)/25*9 clipped 0-9",
+  "v": "599985675897786576757867589966779758379779958728955996400000989875788769998549849997988799762894750000797569677400000000069997867999876897425998974998766410006779798996799889956989889597793999842110006777798793799987899497474988858986400000046606756868767777652000000000000000000000000000000000000013164998983779698999415953974599764000000000000867804278243169849817298578737713342100000000000169888799779667788888600389998996988649888757798788766398858768880763872887543314499630000000000000000000000000000000899899999983200079939998578738843699855775305861797796799996307000000000076999524568883449998604229868631998514874486232980535620000086837910450000000000000000000001977886788952799984040899996796689879986786388605877656797578637657777753981989928999899995986665410477636500076326774888879888858657671666328778688306758985067663762787656620089396898999647775554626776226555345323422132231243000000000000000000000000000000001200031199999386889527998797599769799877999947998287577799387889997699983100011999853112454354543399998897997999979989765976775999987789998996869896899769978999799989999898979954435631344434443454543200000000000000000000000000000000000558789975200000000058976999988999995001469999806686666644004556400001662418884787576477763000000000000898499997898598529999989998588799999758980762000000000261458866500655168988877378687660599664100000003998079969996679972339874986000000004927999954776100000000368779978686666256509876887400000006877596688876666147765452027750017677466510000000000000000000000000000999999998797887899862587742000000000026877108588876000021000056599872000000000799999997768855879497589775200000000000056775988989998585871766332000310000000378661027999999981799930029977899977657300000099998679981000684699050897986772008677500000000000000000000000000000046999878899999866787899888866886777787788998788899999997989999978999999999999999999999999999989999999999999889999999999999999999999999899999999999999999999999999998899899999999999999999999998999999999999899999999999999999999999999989998887988898897877878688889999997878898888767868875755556668999879899899987799998899987878978778999976898756756776666778987999987998699887878898666559889998666889998999999998999999999999999999999998999998979788789888987579977559876666667769977776589978766000000000000000000000000000000"
+ },
+ "picture_patches": [
+  {
+   "tape": "seg-v21/joined-v21L.mov",
+   "from_tape": "seg-v9/joined-v10pL.mov (patch carried inside the Zandi piece)",
+   "frames": [
+    981,
+    986
+   ],
+   "tape_s": [
+    32.7,
+    32.9
+   ],
+   "output_s": [
+    34.7,
+    34.9
+   ],
+   "what": "source switcher flash covered, 0.2 s, audio unchanged",
+   "detail": "Senate HELP feed cuts Zandi -> Sanders for 6 frames -> Zandi; frames 967-972 replaced by a yuv420p dissolve of tape frames 966 and 973 (k/7), tools/patch_flash_pipe.py",
+   "verified": "frame steps 966>973: 0.32 0.58 0.40 0.85 0.39 0.64 0.36 (normal Zandi-shot steps max 1.27 at 480x270; at full res within the shot's own range), no exact repeats, audio s16le md5 e8a728ca... identical to joined-v9L, 4752 frames, 158.400 s",
+   "check_treatment": "short-check 0.1.10 has no patch field; its frame match compares the render to spec.voice.video, which is this patched tape, so the 6 frames match their source by construction"
+  }
+ ],
+ "plain_words_ok": {
+  "SPAN": "C-SPAN is the network's own name, the one viewers know it by; it has no plain-word form"
+ },
+ "answer_row": {
+  "answered": [],
+  "ducked": [
+   1,
+   4
+  ],
+  "why": {
+   "5": "Trump best ever: dark (no question asked; no question is asked (a speech))",
+   "4": "Sanders and Zandi: dark (final label Ducked; reads mark 'answers' on 0 of 7 / 0 of 7; readings/duck r1/r2, groups s3a-zandi + s3b-zandi)",
+   "3": "Speaker Johnson: dark (no question asked; no question is asked (remarks to a crowd))",
+   "2": "Huang and Banks: dark (final label not Ducked; reads mark 'answers' on 1 of 3 / 0 of 3; readings-v11/duck r1/r2, group s2)",
+   "1": "Trump lawn: dark (final label Ducked; reads mark 'answers' on 0 of 8 / 0 of 8; readings/duck r1/r2, group sb-trump-grass)"
+  },
+  "rule": "Answered lights only when a question was asked, the final duck label is not Ducked, and both blind duck reads mark at least one of the answerer's lines 'answers'. The assistant's rule, untested against Max's marks; needs his examples and a blind test before it lights on any published video (DASHBOARD-BRIEF-2026-12-07.md, Provenance).",
+  "shown": false,
+  "shown_note": "Max 2026-12-07 dropped the row from this video (duplicate ducks); data kept for the record"
+ }
+}

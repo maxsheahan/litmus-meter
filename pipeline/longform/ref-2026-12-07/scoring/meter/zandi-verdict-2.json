@@ -1,0 +1,66 @@
+{
+ "verdict": {
+  "score": 1.3,
+  "band": "Proportionate",
+  "base": 1.26,
+  "raised": [],
+  "dims": {
+   "framing": 1.4,
+   "language": 1.1,
+   "sourcing": 1.2,
+   "fallacies": 1.3,
+   "structure": 1.3
+  },
+  "fallacies": []
+ },
+ "style_name": "Declines to comment, then cites record",
+ "summary_text": "The speaker said he could not comment on Ms. Good because the matter is an active Department of Justice investigation. He said he was not aware of an investigation into the widow and that the matter was not within his purview. He said the Civil Rights Division has a Special Litigation Section and a Criminal Section that investigate officer shootings. He said that more than 50 police officers and prison guards had been prosecuted in the year and a half he has been there, and he described a San Diego case that was tried three times. He said Ms. Good's case is still under investigation.",
+ "why": "The speaker used plain procedural language, repeating that he \"cannot comment on an active investigation\" and citing his office's record without charged words, verdicts or attacks.",
+ "line_stats": {
+  "lines": 9,
+  "score": 1.3,
+  "band": "Proportionate",
+  "counts": {
+   "Proportionate": 9,
+   "Grounded": 0,
+   "Mixed Signals": 0,
+   "Running Hot": 0,
+   "Hyperbolic": 0
+  },
+  "hottest": [
+   {
+    "seq": 9,
+    "text": "I can tell you, in the past year and a half while I have been there, over 50 police officers and prison guards have been prosecuted.",
+    "score": 1.4,
+    "reason": "A plain count of prosecutions with a time frame and neutral verbs; the only tilt is offering a favorable number."
+   },
+   {
+    "seq": 10,
+    "text": "In particular, we had a scenario in San Diego when an unarmed individual was shot by a police officer in the back, and we tried that case, Senator, three times.",
+    "score": 1.4,
+    "reason": "A plain, specific account of one case and how many times it was tried, with no loaded adjectives."
+   },
+   {
+    "seq": 1,
+    "text": "Since that's an active investigation by the Department of Justice, I can't comment on that, Senator.",
+    "score": 1.3,
+    "reason": "A plain, procedural refusal citing an active investigation, with no loaded words."
+   }
+  ],
+  "calmest": [
+   {
+    "seq": 11,
+    "text": "The first two times, the jury came back and it was a hung",
+    "score": 1.1,
+    "reason": "Plain procedural account of a trial outcome, \"the jury came back and it was a hung,\" with no loaded words."
+   },
+   {
+    "seq": 3,
+    "text": "Again, I'm not actually aware of that investigation.",
+    "score": 1.2,
+    "reason": "A plain, calm statement that he doesn't know about the investigation, with no loaded words."
+   }
+  ]
+ },
+ "cost_usd": 0
+}

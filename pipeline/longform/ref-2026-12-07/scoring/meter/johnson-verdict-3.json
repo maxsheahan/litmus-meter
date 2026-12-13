@@ -1,0 +1,75 @@
+{
+ "verdict": {
+  "score": 2.1,
+  "band": "Grounded",
+  "base": 2.14,
+  "raised": [
+   "loaded framing",
+   "1 distinct logical fallacy: Ad hominem"
+  ],
+  "dims": {
+   "framing": 3,
+   "language": 2,
+   "sourcing": 1,
+   "fallacies": 2.5,
+   "structure": 1.5
+  },
+  "fallacies": [
+   {
+    "name": "Ad hominem",
+    "words": "I apologize on behalf of these folks who don't really believe in that, I guess.",
+    "def": "Attacks the person, not the argument."
+   }
+  ]
+ },
+ "style_name": "Ceremonial welcome with a passing jab",
+ "summary_text": "The speaker welcomed the crowd to the Capitol Christmas tree lighting and greeted Secretary Rollins and the Idaho congressional delegation. He described that delegation as some of the most effective members of Congress. While part of the crowd booed, he apologized to the other attendees on behalf of the people booing and said they did not seem to believe in the Christmas spirit. He thanked the Architect of the Capitol, the U.S. Forest Service, the workers, the volunteers and the drivers who brought the tree. He said the crowd was the largest he had seen at the event and said the tradition reflects the American spirit, including free speech.",
+ "why": "The speech was mostly ceremonial thanks, and the one charged moment was a single remark about the people booing, saying they \"don't really believe in that, I guess.\"",
+ "line_stats": {
+  "lines": 5,
+  "score": 2.1,
+  "band": "Grounded",
+  "counts": {
+   "Proportionate": 0,
+   "Grounded": 3,
+   "Mixed Signals": 2,
+   "Running Hot": 0,
+   "Hyperbolic": 0
+  },
+  "hottest": [
+   {
+    "seq": 4,
+    "text": "To all of you that are here to celebrate the Christmas spirit, I apologize on behalf of these folks who don't really believe in that, I guess.",
+    "score": 3,
+    "reason": "\"who don't really believe in that\" splits the crowd into celebrants and protesters and pins a motive on the protesters, though \"I guess\" softens it."
+   },
+   {
+    "seq": 3,
+    "text": "The, the Idaho delegation, the senators and the representatives are some of the most powerful, the most important, most effective members of Congress.",
+    "score": 2.6,
+    "reason": "Ceremonial praise for guests, stacked unsupported superlatives \"most powerful, the most important, most effective\"."
+   },
+   {
+    "seq": 7,
+    "text": "And I want to tell you that this is the largest crowd we've had since I've been involved, so thank you for being here.",
+    "score": 1.7,
+    "reason": "The superlative about crowd size is tied to his own tenure and followed by a plain thank-you, so the tilt is mild."
+   }
+  ],
+  "calmest": [
+   {
+    "seq": 8,
+    "text": "That's a, a great testament to Idaho as well, I know.",
+    "score": 1.5,
+    "reason": "A warm ceremonial compliment to Idaho, \"a great testament,\" that asserts nothing substantive."
+   },
+   {
+    "seq": 10,
+    "text": "The tradition really does capture the very best of the American spirit, and even free speech.",
+    "score": 1.7,
+    "reason": "Ceremonial praise in \"the very best of the American spirit\" plus a light, wry nod to the booing with \"even free speech\"."
+   }
+  ]
+ },
+ "cost_usd": 0
+}

@@ -1,0 +1,1044 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/Users/maxsheahan/litmus-shorts-work/models-extra/ggml-large-v3-turbo.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:04,460"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 4460
+			},
+			"text": " CDL-related individuals off our streets in just a year."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,080",
+				"to": "00:00:09,960"
+			},
+			"offsets": {
+				"from": 6080,
+				"to": 9960
+			},
+			"text": " We could clean this up tomorrow at the state of California,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:10,100",
+				"to": "00:00:11,880"
+			},
+			"offsets": {
+				"from": 10100,
+				"to": 11880
+			},
+			"text": " at the state of Illinois, at the state of New York,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:11,880",
+				"to": "00:00:16,380"
+			},
+			"offsets": {
+				"from": 11880,
+				"to": 16380
+			},
+			"text": " and all the other sanctuary states that were giving out these fake CDLs"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:16,380",
+				"to": "00:00:18,180"
+			},
+			"offsets": {
+				"from": 16380,
+				"to": 18180
+			},
+			"text": " would rescind them now."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:19,160",
+				"to": "00:00:19,800"
+			},
+			"offsets": {
+				"from": 19160,
+				"to": 19800
+			},
+			"text": " It's easy."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:20,740",
+				"to": "00:00:22,040"
+			},
+			"offsets": {
+				"from": 20740,
+				"to": 22040
+			},
+			"text": " Take them off our roads."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:23,040",
+				"to": "00:00:26,940"
+			},
+			"offsets": {
+				"from": 23040,
+				"to": 26940
+			},
+			"text": " If they didn't qualify to be a commercial driver's license,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:27,360",
+				"to": "00:00:29,420"
+			},
+			"offsets": {
+				"from": 27360,
+				"to": 29420
+			},
+			"text": " to have a CDL, take them off the road."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:30,000",
+				"to": "00:00:32,760"
+			},
+			"offsets": {
+				"from": 30000,
+				"to": 32760
+			},
+			"text": " You can do it."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:33,560",
+				"to": "00:00:34,920"
+			},
+			"offsets": {
+				"from": 33560,
+				"to": 34920
+			},
+			"text": " You've got the registry of it."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:34,980",
+				"to": "00:00:35,760"
+			},
+			"offsets": {
+				"from": 34980,
+				"to": 35760
+			},
+			"text": " It's in your hands."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:36,440",
+				"to": "00:00:38,960"
+			},
+			"offsets": {
+				"from": 36440,
+				"to": 38960
+			},
+			"text": " You can do it today if you wanted to,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:38,960",
+				"to": "00:00:42,080"
+			},
+			"offsets": {
+				"from": 38960,
+				"to": 42080
+			},
+			"text": " but let's see if any of them actually stand up and do it"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:42,080",
+				"to": "00:00:46,160"
+			},
+			"offsets": {
+				"from": 42080,
+				"to": 46160
+			},
+			"text": " because it's not about doing what's right to them."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:46,400",
+				"to": "00:00:48,560"
+			},
+			"offsets": {
+				"from": 46400,
+				"to": 48560
+			},
+			"text": " It's about playing politics,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:48,560",
+				"to": "00:00:51,980"
+			},
+			"offsets": {
+				"from": 48560,
+				"to": 51980
+			},
+			"text": " and you're playing politics with people's lives."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:52,260",
+				"to": "00:00:54,180"
+			},
+			"offsets": {
+				"from": 52260,
+				"to": 54180
+			},
+			"text": " I'm not playing politics."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:54,860",
+				"to": "00:00:56,520"
+			},
+			"offsets": {
+				"from": 54860,
+				"to": 56520
+			},
+			"text": " I'm trying to protect the homeland."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:57,340",
+				"to": "00:01:02,480"
+			},
+			"offsets": {
+				"from": 57340,
+				"to": 62480
+			},
+			"text": " I'm trying to prevent another angel family from having to stand in front of you."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:04,320",
+				"to": "00:01:08,660"
+			},
+			"offsets": {
+				"from": 64320,
+				"to": 68660
+			},
+			"text": " And all our 22 components want to do is do that every single day."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:08,920",
+				"to": "00:01:13,620"
+			},
+			"offsets": {
+				"from": 68920,
+				"to": 73620
+			},
+			"text": " We enforce the laws that these career politicians have made."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:17,160",
+				"to": "00:01:18,180"
+			},
+			"offsets": {
+				"from": 77160,
+				"to": 78180
+			},
+			"text": " Think about that."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:18,240",
+				"to": "00:01:21,960"
+			},
+			"offsets": {
+				"from": 78240,
+				"to": 81960
+			},
+			"text": " They're complaining about the laws we're enforcing."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:22,080",
+				"to": "00:01:26,480"
+			},
+			"offsets": {
+				"from": 82080,
+				"to": 86480
+			},
+			"text": " They have the ability to change it if they really want to change it."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:26,820",
+				"to": "00:01:27,740"
+			},
+			"offsets": {
+				"from": 86820,
+				"to": 87740
+			},
+			"text": " Why don't they change it?"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:27,780",
+				"to": "00:01:28,800"
+			},
+			"offsets": {
+				"from": 87780,
+				"to": 88800
+			},
+			"text": " Because it's politics."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:29,940",
+				"to": "00:01:31,900"
+			},
+			"offsets": {
+				"from": 89940,
+				"to": 91900
+			},
+			"text": " They want to change how we're operating,"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:32,600",
+				"to": "00:01:35,160"
+			},
+			"offsets": {
+				"from": 92600,
+				"to": 95160
+			},
+			"text": " change the laws that you pass for us to enforce."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:35,880",
+				"to": "00:01:36,760"
+			},
+			"offsets": {
+				"from": 95880,
+				"to": 96760
+			},
+			"text": " And guess what?"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:37,100",
+				"to": "00:01:40,360"
+			},
+			"offsets": {
+				"from": 97100,
+				"to": 100360
+			},
+			"text": " We'll enforce those laws because we're law enforcement."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:40,800",
+				"to": "00:01:42,760"
+			},
+			"offsets": {
+				"from": 100800,
+				"to": 102760
+			},
+			"text": " We'll enforce our nation's laws regardless."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:45,640",
+				"to": "00:01:46,480"
+			},
+			"offsets": {
+				"from": 105640,
+				"to": 106480
+			},
+			"text": " Help us."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:49,220",
+				"to": "00:01:50,840"
+			},
+			"offsets": {
+				"from": 109220,
+				"to": 110840
+			},
+			"text": " And the media plays a role in that too"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:50,840",
+				"to": "00:01:53,760"
+			},
+			"offsets": {
+				"from": 110840,
+				"to": 113760
+			},
+			"text": " because you can tell the real story rather than telling a narrative"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:53,760",
+				"to": "00:01:56,880"
+			},
+			"offsets": {
+				"from": 113760,
+				"to": 116880
+			},
+			"text": " because too often we hear narratives, not journalism."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:57,300",
+				"to": "00:02:00,780"
+			},
+			"offsets": {
+				"from": 117300,
+				"to": 120780
+			},
+			"text": " With that, I'll stop and open up for questions."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:01,440",
+				"to": "00:02:01,860"
+			},
+			"offsets": {
+				"from": 121440,
+				"to": 121860
+			},
+			"text": " Yes, ma'am."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:02,860",
+				"to": "00:02:19,160"
+			},
+			"offsets": {
+				"from": 122860,
+				"to": 139160
+			},
+			"text": " Are you levying any consequences against employers who have employed the nearly 5,200 people that you have since arrested?"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:19,300",
+				"to": "00:02:21,680"
+			},
+			"offsets": {
+				"from": 139300,
+				"to": 141680
+			},
+			"text": " And what does that part of this look like?"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:22,060",
+				"to": "00:02:24,280"
+			},
+			"offsets": {
+				"from": 142060,
+				"to": 144280
+			},
+			"text": " Let me have DOT talk about that."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:24,540",
+				"to": "00:02:25,180"
+			},
+			"offsets": {
+				"from": 144540,
+				"to": 145180
+			},
+			"text": " You want to take that question?"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:26,520",
+				"to": "00:02:32,580"
+			},
+			"offsets": {
+				"from": 146520,
+				"to": 152580
+			},
+			"text": " So we are doing investigations with these regulatory investigations on these motor carriers"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:32,580",
+				"to": "00:02:37,060"
+			},
+			"offsets": {
+				"from": 152580,
+				"to": 157060
+			},
+			"text": " to make sure that they have the right qualified people in these jobs and so forth."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:37,140",
+				"to": "00:02:39,100"
+			},
+			"offsets": {
+				"from": 157140,
+				"to": 159100
+			},
+			"text": " So we do the regulatory piece."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:39,320",
+				"to": "00:02:43,440"
+			},
+			"offsets": {
+				"from": 159320,
+				"to": 163440
+			},
+			"text": " And as a part of our regulatory investigation, we find things criminal that go on."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:43,720",
+				"to": "00:02:46,400"
+			},
+			"offsets": {
+				"from": 163720,
+				"to": 166400
+			},
+			"text": " Then we will return that over to our Office of Inspector General"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:46,400",
+				"to": "00:02:48,860"
+			},
+			"offsets": {
+				"from": 166400,
+				"to": 168860
+			},
+			"text": " and Homeland Security as well for further investigation."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:49,200",
+				"to": "00:02:51,180"
+			},
+			"offsets": {
+				"from": 169200,
+				"to": 171180
+			},
+			"text": " But that is happening as we speak today."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:51,580",
+				"to": "00:02:53,100"
+			},
+			"offsets": {
+				"from": 171580,
+				"to": 173100
+			},
+			"text": " Is the Justice Department also involved?"
+		},
+		{
+			"timestamps": {
+				"from": "00:02:53,460",
+				"to": "00:02:55,940"
+			},
+			"offsets": {
+				"from": 173460,
+				"to": 175940
+			},
+			"text": " If there's criminal charges that would be brought, they would be in, yes."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:56,520",
+				"to": "00:02:59,360"
+			},
+			"offsets": {
+				"from": 176520,
+				"to": 179360
+			},
+			"text": " Yes, ma'am."
+		},
+		{
+			"timestamps": {
+				"from": "00:03:01,360",
+				"to": "00:03:03,160"
+			},
+			"offsets": {
+				"from": 181360,
+				"to": 183160
+			},
+			"text": " Hi, Rebecca from the Associated Press."
+		},
+		{
+			"timestamps": {
+				"from": "00:03:03,600",
+				"to": "00:03:09,180"
+			},
+			"offsets": {
+				"from": 183600,
+				"to": 189180
+			},
+			"text": " Can you clarify, of those 5,200 arrests, roughly, are any of them, are they all immigrants?"
+		},
+		{
+			"timestamps": {
+				"from": "00:03:09,420",
+				"to": "00:03:17,860"
+			},
+			"offsets": {
+				"from": 189420,
+				"to": 197860
+			},
+			"text": " Yes, the ones that we're talking about, the 5,188, were all, in my opinion, issued a CDO illegally."
+		},
+		{
+			"timestamps": {
+				"from": "00:03:18,780",
+				"to": "00:03:23,080"
+			},
+			"offsets": {
+				"from": 198780,
+				"to": 203080
+			},
+			"text": " Can you explain, though, why aren't any of them company executives, managers?"
+		},
+		{
+			"timestamps": {
+				"from": "00:03:23,320",
+				"to": "00:03:24,100"
+			},
+			"offsets": {
+				"from": 203320,
+				"to": 204100
+			},
+			"text": " I mean, all of these drivers."
+		},
+		{
+			"timestamps": {
+				"from": "00:03:24,100",
+				"to": "00:03:25,920"
+			},
+			"offsets": {
+				"from": 204100,
+				"to": 205920
+			},
+			"text": " I think we just discussed that here."
+		},
+		{
+			"timestamps": {
+				"from": "00:03:25,920",
+				"to": "00:03:27,040"
+			},
+			"offsets": {
+				"from": 205920,
+				"to": 207040
+			},
+			"text": " I just wanted to follow up on that."
+		},
+		{
+			"timestamps": {
+				"from": "00:03:27,040",
+				"to": "00:03:32,980"
+			},
+			"offsets": {
+				"from": 207040,
+				"to": 212980
+			},
+			"text": " Like, these people are being employed by companies, presumably American-owned, operated companies."
+		},
+		{
+			"timestamps": {
+				"from": "00:03:33,700",
+				"to": "00:03:37,460"
+			},
+			"offsets": {
+				"from": 213700,
+				"to": 217460
+			},
+			"text": " Is there not an effort to investigate them and arrest them as well?"
+		},
+		{
+			"timestamps": {
+				"from": "00:03:37,460",
+				"to": "00:03:38,040"
+			},
+			"offsets": {
+				"from": 217460,
+				"to": 218040
+			},
+			"text": " There is."
+		},
+		{
+			"timestamps": {
+				"from": "00:03:38,100",
+				"to": "00:03:43,480"
+			},
+			"offsets": {
+				"from": 218100,
+				"to": 223480
+			},
+			"text": " If we can tell they were joining in in the cover-up and knew these people weren't qualified,"
+		},
+		{
+			"timestamps": {
+				"from": "00:03:43,640",
+				"to": "00:03:49,400"
+			},
+			"offsets": {
+				"from": 223640,
+				"to": 229400
+			},
+			"text": " you've got to think about, as a business owner, most of the time you're just checking to see if they got a CDO or are they qualified to drive."
+		},
+		{
+			"timestamps": {
+				"from": "00:03:49,640",
+				"to": "00:03:50,460"
+			},
+			"offsets": {
+				"from": 229640,
+				"to": 230460
+			},
+			"text": " You know, do they have a CDO?"
+		},
+		{
+			"timestamps": {
+				"from": "00:03:50,540",
+				"to": "00:03:51,200"
+			},
+			"offsets": {
+				"from": 230540,
+				"to": 231200
+			},
+			"text": " Somebody issued them."
+		},
+		{
+			"timestamps": {
+				"from": "00:03:51,200",
+				"to": "00:03:58,260"
+			},
+			"offsets": {
+				"from": 231200,
+				"to": 238260
+			},
+			"text": " You assume that when they got the issue of the CDO that they went through the tests that everybody else has for decades."
+		},
+		{
+			"timestamps": {
+				"from": "00:03:58,260",
+				"to": "00:03:59,380"
+			},
+			"offsets": {
+				"from": 238260,
+				"to": 239380
+			},
+			"text": " But there's criminal activity."
+		},
+		{
+			"timestamps": {
+				"from": "00:03:59,380",
+				"to": "00:04:11,380"
+			},
+			"offsets": {
+				"from": 239380,
+				"to": 251380
+			},
+			"text": " And I think that's what was referred to, just a CDO, is if there's criminal activity taking place inside of these businesses, then we're going after those businesses, too."
+		},
+		{
+			"timestamps": {
+				"from": "00:04:11,380",
+				"to": "00:04:19,660"
+			},
+			"offsets": {
+				"from": 251380,
+				"to": 259660
+			},
+			"text": " We know that they're hiring people that are not qualified, that they're in cahoots with a driving school that's falsely giving the information to let them go down there and get their driver's license."
+		},
+		{
+			"timestamps": {
+				"from": "00:04:19,780",
+				"to": "00:04:20,440"
+			},
+			"offsets": {
+				"from": 259780,
+				"to": 260440
+			},
+			"text": " We've seen this."
+		},
+		{
+			"timestamps": {
+				"from": "00:04:20,940",
+				"to": "00:04:23,960"
+			},
+			"offsets": {
+				"from": 260940,
+				"to": 263960
+			},
+			"text": " Derek alluded a little bit of that, and that's where the DOJ will get involved."
+		},
+		{
+			"timestamps": {
+				"from": "00:04:24,340",
+				"to": "00:04:29,160"
+			},
+			"offsets": {
+				"from": 264340,
+				"to": 269160
+			},
+			"text": " There is an all-of-government approach when we discuss this."
+		},
+		{
+			"timestamps": {
+				"from": "00:04:29,260",
+				"to": "00:04:31,560"
+			},
+			"offsets": {
+				"from": 269260,
+				"to": 271560
+			},
+			"text": " President Trump is very involved in this."
+		},
+		{
+			"timestamps": {
+				"from": "00:04:31,680",
+				"to": "00:04:34,300"
+			},
+			"offsets": {
+				"from": 271680,
+				"to": 274300
+			},
+			"text": " He wants to keep our streets safe."
+		},
+		{
+			"timestamps": {
+				"from": "00:04:35,080",
+				"to": "00:04:37,460"
+			},
+			"offsets": {
+				"from": 275080,
+				"to": 277460
+			},
+			"text": " This is part of the whole Make America Great Again."
+		},
+		{
+			"timestamps": {
+				"from": "00:04:37,760",
+				"to": "00:04:42,440"
+			},
+			"offsets": {
+				"from": 277760,
+				"to": 282440
+			},
+			"text": " People have got to trust what's going on in our country, and we can't allow politics to get in the way."
+		},
+		{
+			"timestamps": {
+				"from": "00:04:42,960",
+				"to": "00:04:53,740"
+			},
+			"offsets": {
+				"from": 282960,
+				"to": 293740
+			},
+			"text": " And so when you start talking about investigating the company, or the companies, too, it's not just DHS that's involved in it, it's not just DOT, it's DOJ and all of us working together."
+		},
+		{
+			"timestamps": {
+				"from": "00:04:54,080",
+				"to": "00:04:57,280"
+			},
+			"offsets": {
+				"from": 294080,
+				"to": 297280
+			},
+			"text": " And there is a task force stood up that's handling this on a regular basis."
+		},
+		{
+			"timestamps": {
+				"from": "00:04:57,280",
+				"to": "00:05:06,820"
+			},
+			"offsets": {
+				"from": 297280,
+				"to": 306820
+			},
+			"text": " I think Secretary – or I'm sorry, Todd Blanch and I, we have – the Attorney General, we have had a press conference about this same thing."
+		},
+		{
+			"timestamps": {
+				"from": "00:05:07,380",
+				"to": "00:05:07,780"
+			},
+			"offsets": {
+				"from": 307380,
+				"to": 307780
+			},
+			"text": " Yes, ma'am."
+		},
+		{
+			"timestamps": {
+				"from": "00:05:08,800",
+				"to": "00:05:12,220"
+			},
+			"offsets": {
+				"from": 308800,
+				"to": 312220
+			},
+			"text": " Thank you, sir, and thank you to the Angel parents for sharing their stories today."
+		},
+		{
+			"timestamps": {
+				"from": "00:05:12,820",
+				"to": "00:05:15,900"
+			},
+			"offsets": {
+				"from": 312820,
+				"to": 315900
+			},
+			"text": " The President told us earlier this week that he wants to clean up Fairfax."
+		},
+		{
+			"timestamps": {
+				"from": "00:05:16,000",
+				"to": "00:05:19,480"
+			},
+			"offsets": {
+				"from": 316000,
+				"to": 319480
+			},
+			"text": " Do you have any updates for us on whether ICE will be surging in Fairfax?"
+		},
+		{
+			"timestamps": {
+				"from": "00:05:19,480",
+				"to": "00:05:27,460"
+			},
+			"offsets": {
+				"from": 319480,
+				"to": 327460
+			},
+			"text": " And have you spoken to Abigail Spanberger or Steve Descano about the way that Democrat policies in the state are putting illegals back on the streets?"
+		},
+		{
+			"timestamps": {
+				"from": "00:05:27,660",
+				"to": "00:05:33,660"
+			},
+			"offsets": {
+				"from": 327660,
+				"to": 333660
+			},
+			"text": " I'll take part of this question, and I'll have our acting director, David, talk about this, too."
+		},
+		{
+			"timestamps": {
+				"from": "00:05:34,060",
+				"to": "00:05:42,680"
+			},
+			"offsets": {
+				"from": 334060,
+				"to": 342680
+			},
+			"text": " First of all, I just want to remind people that the report that came out that said 50 percent of the deaths in Fairfax County have been at the"
+		},
+		{
+			"timestamps": {
+				"from": "00:05:42,680",
+				"to": "00:05:44,760"
+			},
+			"offsets": {
+				"from": 342680,
+				"to": 344760
+			},
+			"text": " in the hands of the hands of an illegal – that's accurate."
+		},
+		{
+			"timestamps": {
+				"from": "00:05:44,760",
+				"to": "00:05:46,480"
+			},
+			"offsets": {
+				"from": 344760,
+				"to": 346480
+			},
+			"text": " In fact, that number used to be higher than that."
+		},
+		{
+			"timestamps": {
+				"from": "00:05:46,480",
+				"to": "00:05:53,860"
+			},
+			"offsets": {
+				"from": 346480,
+				"to": 353860
+			},
+			"text": " It was one incident to where there was multiple people that was killed, and that brought that"
+		},
+		{
+			"timestamps": {
+				"from": "00:05:53,860",
+				"to": "00:05:54,860"
+			},
+			"offsets": {
+				"from": 353860,
+				"to": 354860
+			},
+			"text": " number down."
+		},
+		{
+			"timestamps": {
+				"from": "00:05:54,860",
+				"to": "00:06:00,020"
+			},
+			"offsets": {
+				"from": 354860,
+				"to": 360020
+			},
+			"text": " But just think about that – 50 percent of the murderers committed in Fairfax County."
+		}
+	]
+}

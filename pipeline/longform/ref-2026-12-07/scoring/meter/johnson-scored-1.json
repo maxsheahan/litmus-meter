@@ -1,0 +1,109 @@
+{
+ "lines": [
+  {
+   "seq": 0,
+   "text": "Well, welcome to the United States Capitol.",
+   "score": 1,
+   "reason": "A plain greeting, \"welcome to the United States Capitol,\" with no loaded words.",
+   "status": "noclaim",
+   "devices": [],
+   "appeal": null
+  },
+  {
+   "seq": 1,
+   "text": "We are so happy to welcome you all here.",
+   "score": 1.1,
+   "reason": "A plain ceremonial greeting with no claim and no loaded words.",
+   "status": "noclaim",
+   "devices": [],
+   "appeal": null
+  },
+  {
+   "seq": 2,
+   "text": "It's so great to be with Secretary Rollins and this incredible delegation.",
+   "score": 1.4,
+   "reason": "A ceremonial compliment to guests; \"so great\" and \"incredible\" are courtesy words, not claims.",
+   "status": "noclaim",
+   "devices": [],
+   "appeal": null
+  },
+  {
+   "seq": 3,
+   "text": "The, the Idaho delegation, the senators and the representatives are some of the most powerful, the most important, most effective members of Congress.",
+   "score": 2.4,
+   "reason": "Ceremonial praise for guests in the room, stacked with unsourced superlatives like most powerful, most important, most effective.",
+   "status": "scored",
+   "devices": [
+    "Unsupported superlative",
+    "Repetition"
+   ],
+   "appeal": "pathos"
+  },
+  {
+   "seq": 4,
+   "text": "To all of you that are here to celebrate the Christmas spirit, I apologize on behalf of these folks who don't really believe in that, I guess.",
+   "score": 3,
+   "reason": "\"who don't really believe in that\" sets the protesters against the crowd and assigns them a belief, softened by a sarcastic \"I guess\".",
+   "status": "scored",
+   "devices": [
+    "Us vs. them",
+    "Poisoning the well"
+   ],
+   "appeal": "pathos"
+  },
+  {
+   "seq": 5,
+   "text": "I want to extend my gratitude to everyone who helped make this evening possible.",
+   "score": 1,
+   "reason": "A plain thank-you to the event organizers with no loaded words.",
+   "status": "noclaim",
+   "devices": [],
+   "appeal": null
+  },
+  {
+   "seq": 6,
+   "text": "Our Architect of the Capitol, Thomas Austin, Chief Tom Schultz of the U.S. Forest Service, and all the workers and volunteers and students, and of course, the wonderful drivers who shepherded this tree all across the country.",
+   "score": 1.1,
+   "reason": "A plain list of thanks to named officials and helpers; \"wonderful drivers\" is a courtesy, not steering.",
+   "status": "noclaim",
+   "devices": [],
+   "appeal": null
+  },
+  {
+   "seq": 7,
+   "text": "And I want to tell you that this is the largest crowd we've had since I've been involved, so thank you for being here.",
+   "score": 1.8,
+   "reason": "The phrase \"largest crowd we've had since I've been involved\" is a superlative limited to his own tenure, and the rest is a plain thank-you.",
+   "status": "scored",
+   "devices": [],
+   "appeal": "ethos"
+  },
+  {
+   "seq": 8,
+   "text": "That's a, a great testament to Idaho as well, I know.",
+   "score": 1.5,
+   "reason": "A short warm compliment to the tree's home state, with only the mild praise word \"great testament\".",
+   "status": "scored",
+   "devices": [],
+   "appeal": null
+  },
+  {
+   "seq": 9,
+   "text": "Of all the responsibilities that come with being Speaker of the House, this is one of the ones that we look forward to every year.",
+   "score": 1.1,
+   "reason": "A ceremonial pleasantry about looking forward to the event, in plain words with no loaded language.",
+   "status": "noclaim",
+   "devices": [],
+   "appeal": null
+  },
+  {
+   "seq": 10,
+   "text": "The tradition really does capture the very best of the American spirit, and even free speech.",
+   "score": 1.8,
+   "reason": "Ceremonial praise, \"the very best of the American spirit\", plus a wry nod to the booing in \"and even free speech\".",
+   "status": "scored",
+   "devices": [],
+   "appeal": "pathos"
+  }
+ ]
+}

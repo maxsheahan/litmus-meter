@@ -1,0 +1,131 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/Users/maxsheahan/litmus-shorts-work/models-extra/ggml-large-v3-turbo.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:06,980"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 6980
+			},
+			"text": " Instead, your office opened an investigation into Ms. Good's widow."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,980",
+				"to": "00:00:13,460"
+			},
+			"offsets": {
+				"from": 6980,
+				"to": 13460
+			},
+			"text": " President Trump called Ms. Good a \"professional agitator.\""
+		},
+		{
+			"timestamps": {
+				"from": "00:00:13,460",
+				"to": "00:00:19,880"
+			},
+			"offsets": {
+				"from": 13460,
+				"to": 19880
+			},
+			"text": " Mr. Zandy, do you believe that Ms. Good was a professional agitator?"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:19,880",
+				"to": "00:00:26,240"
+			},
+			"offsets": {
+				"from": 19880,
+				"to": 26240
+			},
+			"text": " Thank you for that question, Senator. Since that's an active investigation by the Department of Justice, I can't comment on that, Senator."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:26,240",
+				"to": "00:00:38,020"
+			},
+			"offsets": {
+				"from": 26240,
+				"to": 38020
+			},
+			"text": " Do you believe opening an investigation into the widow, the widow, the bereaved widow of someone killed by ICE officers, is appropriate?"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:38,020",
+				"to": "00:00:43,400"
+			},
+			"offsets": {
+				"from": 38020,
+				"to": 43400
+			},
+			"text": " Thanks again, Senator. Again, I'm not actually aware of that investigation."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:43,400",
+				"to": "00:00:45,840"
+			},
+			"offsets": {
+				"from": 43400,
+				"to": 45840
+			},
+			"text": " You're not? The whole world is."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:45,840",
+				"to": "00:00:50,900"
+			},
+			"offsets": {
+				"from": 45840,
+				"to": 50900
+			},
+			"text": " That's not something between my preview, but again, I can't comment on it."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:50,900",
+				"to": "00:00:54,420"
+			},
+			"offsets": {
+				"from": 50900,
+				"to": 54420
+			},
+			"text": " If there is an investigation, I cannot comment on an active investigation."
+		}
+	]
+}

@@ -1,0 +1,36 @@
+/* Long-form format wide04 (2026-12-07) = template-wide02 (template-meter63 on 1920x1080) with the footage FULL FRAME and every part laid
+   over it. Max: "It seems like there can be an elegant fix where the video is full screen, because that looks really good." His earlier pick
+   stands: the dashboard is a full-width band across the bottom ("Full-width band"), and "Use the meter from today's short."
+   DOM, ids, classes and the whole script are wide02's byte for byte except one added statement, (K) (make_wide04.py asserts it); every
+   other change is the last style block ("wide04"). Every part, color, type style, animation, timing and rule of the meter is template-meter63's. Numbered edits:
+   (A) Paper backings. The page background is transparent (render23w3 lays it over the footage) except one solid paper band, 0-1920 x
+       {BAND_Y}-1080 ({BAND_PX} px), drawn by the body's own background so it never dims: the dashboard's question dimming (.dash.q, 30%)
+       still dims every part of the meter, not the paper under it. It is a solid fill (a one-color linear-gradient image), no blur, no fade.
+   (B) Footage box .vbox = 0,0 1920x1080 (render23w3 reads the box from this element), its ink fill made transparent.
+   (C) Header: a paper panel at the top left (54,54), as wide as its words (max 1300 px), drawn at 1.125: number box, label, the LITMUS
+       mark at the panel's right end (48 px gap), the asked question under them. The header rule and number box unchanged.
+   (D) Name line and caption: one paper panel from x 0 to 1100 sitting on the band, name line {WHO_Y}-{CAP_Y} (drawn at 1.125, text from
+       x 54), caption box {CAP_Y}-{BAND_Y} (110 px, drawn at 1.0, the call bar on x 54, text from x 86, lines centered in the box, sizes
+       52/46/42/38/34/32 px by the template's own fit).
+   (E) Text box: chips, tag line and notes flush to the right margin (x 1866), top {TAG_Y}-60 = 54, tag {TAG_Y}, notes {NOTE_Y}, each
+       row on its own paper strip as wide as its words (widest {TW} px), drawn at 1.0386 as in wide02. The chips strip is clear when the
+       row is empty; the tag strip's paper margin is a box-shadow so the tag's own fit (TAG_SIZES vs its box) is unchanged.
+       Side: RIGHT, every segment. No. 5 Trump (speech) stands center, right is backdrop; No. 4 Zandi sits center, right is the room
+       above the aide's head; No. 3 Johnson center, right is the tree; No. 2 Huang left of center, right is the gallery; No. 1 Trump
+       stands left, right is the window and the seated man (not the speaker). The questioners (Sanders, Banks) sit right, but the text
+       box is empty while a question plays.
+   (F) Dashboard: the band. .dash runs x 0-1920 (its 8 px ink rule full bleed), drawn at 0.735 (the meter's 37 px text = 27.2 px, the
+       9 px-at-640 floor), content x 54-1866, from {BAND_Y} + 5.9 rule + 8.8 pad, content bottom 1056 (24 px of paper under it).
+   (G) Call box (#vbx) beside the gauge, not under it: left 54/0.735 + 362, top 53 (level with the gauge, bottom level with the feet).
+   (H) Right of the call box, in order: "Heat · line by line" over the sound bar (names left of it, CALM / HOT under it, in their template
+       place), then Heat and Leaned on side by side (170 + 290 px), tops level with the headings. The sound bar is longer by WIDER
+       cells: still 16 cells (N=16, the script is unchanged), each about 58 px of the meter's own px wide instead of about 13; the
+       cell-to-heat mapping (heatAt), the band colors and the peak-hold box (one cell wide plus 2 px a side) are the script's own.
+   (I) Unchanged from wide02: slates (full frame, footage off), opening (footage under the opening layer), end card, report card slot.
+   (K) Script, one statement added in frame(), after SEG is set: document.body.dataset.seg = the segment on screen ("" if none). It
+       draws nothing; it lets (L) place parts per segment.
+   (L) No. 1 only (Trump stands at the top left of the White House shot, where the header would cover his face): the header panel
+       moves to the top right (right edge 1866) and the text box sits under it, chips {SEG1_Y}, tag +60, notes +110. Every other
+       segment keeps the header at the top left. This block names this week's segment, like the template's own NOTE_CUT strings.
+   (J) Superseded: wide02's geometry notes below (footage 54,202 928x522; right column) and its script value T.voice.video (w1), which
+       render23w3 overrides from .vbox. */
