@@ -55,6 +55,12 @@ body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#23
 .hl .who{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .chip{font-family:A;font-weight:900;font-size:30px;letter-spacing:.08em;color:#fff;padding:6px 14px;border-radius:4px;text-transform:uppercase}
 mark{background:none;color:inherit;box-shadow:inset 0 -16px 0 rgba(192,90,22,.45)}
+/* in their words (footage) */
+#qbox{position:absolute;left:0;width:1080px;top:330px;height:880px;background:#111}
+.qcap{position:absolute;left:60px;width:828px;top:1236px}
+.qcap .ser{font-size:60px;line-height:1.08}
+.qcap .who{font-family:A;font-weight:900;font-stretch:80%;font-size:34px;letter-spacing:.08em;text-transform:uppercase;margin-top:14px;color:var(--paper)}
+.qcap .srcl{font-family:I;font-weight:600;font-size:28px;color:#B9BABD;margin-top:8px}
 /* loaded word */
 .lw{position:absolute;left:60px;width:828px;top:360px}
 .lw .word{font-family:A;font-weight:900;font-stretch:72%;font-size:150px;line-height:.95;text-transform:uppercase;color:var(--paper)}
@@ -92,6 +98,10 @@ mark{background:none;color:inherit;box-shadow:inset 0 -16px 0 rgba(192,90,22,.45
 <div class=seg id=s3><div class=tag><b></b><span id=twolab></span></div>
   <div class=hl id=hlA style="top:360px"><div class=who><span class=small id=hlAw></span><span class=chip id=hlAc></span></div><div class=ser id=hlAt></div></div>
   <div class=hl id=hlB style="top:860px"><div class=who><span class=small id=hlBw></span><span class=chip id=hlBc></span></div><div class=ser id=hlBt></div></div>
+</div>
+<!-- SQ in their words (footage is laid into #qbox by story_clip.py) -->
+<div class=seg id=sq><div class=tag><b></b><span id=qlab>IN HIS WORDS</span></div><div id=qbox></div>
+  <div class=qcap id=qcap><div class=ser id=qt></div><div class=who id=qw></div><div class=srcl id=qs></div></div>
 </div>
 <!-- SW loaded word -->
 <div class=seg id=sw><div class=tag><b></b><span>THE LOADED WORD</span></div>
@@ -150,6 +160,7 @@ window.setData=function(d){D=d;
   $("pdBl").textContent=`From ${d.played.knowFrom}, you'd also know:`;
   $("pdBt").innerHTML=(d.played.photo?`<div class=mini style="background-image:url('${d.played.photo}')"></div>`:"")+esc(d.played.know);
   fit($("pdAt"),330,36);fit($("pdBt"),520,36);const pa=$("pdA").getBoundingClientRect();$("pdB").style.top=(pa.bottom+50)+"px";fit($("pdBt"),1500-(pa.bottom+50)-120,32);}
+ if(d.quote){$("qlab").textContent=d.quote.label||"IN THEIR WORDS";$("qt").textContent="“"+d.quote.text+"”";$("qw").textContent=d.quote.who;$("qs").textContent="Video: "+d.quote.source;fit($("qt"),200,40);}
  if(d.loaded){$("lwW").textContent="“"+d.loaded.word+"”";$("lwM").textContent=d.loaded.means;$("lwB").textContent=d.loaded.by?("Whose word: "+d.loaded.by):"";
   {const w=$("lwW");let fs=150;while(w.scrollWidth>828&&fs>70){fs-=6;w.style.fontSize=fs+"px";}}
   const lb=$("lw").getBoundingClientRect();let y=lb.bottom+40;const col={"own voice":"var(--up)","attributed":"#B08A5A","quoted":"var(--down)","absent":"var(--mute)"};
@@ -159,7 +170,7 @@ window.setData=function(d){D=d;
  {const b=$("next").querySelector(".big");let fs=230;while(b.scrollWidth>828&&fs>90){fs-=6;b.style.fontSize=fs+"px";}fit($("next").querySelector(".ftx"),560,40);}
  // segment plan in beats: intro 8, each fact 6, heat 4+lanes+6, two 10, played 14, next 8, end 8 (+ tail)
  let k=0;T=[];const seg=(id,beats)=>{beats=Math.max(beats,(d.beats||{})[id]||0);T.push({id,k0:k,k1:k+beats});k+=beats;};
- seg("s0",10);d.facts.forEach((_,i)=>seg("f"+i,6));if(d.loaded)seg("sw",4+2*d.loaded.rows.length);seg("s2",4+Math.ceil(n/2)+6);seg("s3",10);if(d.played)seg("s4",14);seg("s5",7);seg("s6",8);
+ seg("s0",10);if(d.quote)seg("sq",Math.ceil((d.quote.secs+0.5)/BT)+1);d.facts.forEach((_,i)=>seg("f"+i,6));if(d.loaded)seg("sw",4+2*d.loaded.rows.length);seg("s2",4+Math.ceil(n/2)+6);seg("s3",10);if(d.played)seg("s4",14);seg("s5",7);seg("s6",8);
  TOTAL=B(k)+0.03+(d.tail||2.0);return TOTAL;};
 function inSeg(t,s){const last=s===T[T.length-1];return t>=B(s.k0)-0.02&&(last||t<B(s.k1)-0.02);}
 function slideIn(el,t,t0,dx,dy,dur=0.32){const k=back((t-t0)/dur,1.4);el.style.opacity=t>=t0?1:0;el.style.transform=`translate(${(dx*(1-k)).toFixed(1)}px,${(dy*(1-k)).toFixed(1)}px)`;}
@@ -181,6 +192,7 @@ window.frame=function(t){if(!D)return;document.body.style.transform="";$("flash"
     L.querySelector(".bar").style.width=(pct*kk).toFixed(2)+"%";const dot=L.querySelector(".dot");dot.style.left=(pct*kk).toFixed(2)+"%";L.querySelector(".v").style.left=(pct*kk).toFixed(2)+"%";
     L.querySelector(".v").style.opacity=clamp((t-ti-0.3)/0.15);});
    slideIn($("pull"),t,t0+BT*(2+Math.ceil(o.length/2)),0,500);}
+  else if(s.id==="sq"){$("sq").style.opacity=1;slideIn($("qcap"),t,t0+BT,0,60);}
   else if(s.id==="sw"){$("sw").style.opacity=1;pop($("lwW"),t,t0,1.5,0.24);$("lwW").style.transformOrigin="0 70%";slideIn($("lwM"),t,t0+BT,0,60);slideIn($("lwB"),t,t0+2*BT,0,40);
    [...$("uses").children].forEach((e,i)=>slideIn(e,t,t0+BT*(3+i*1.5),-900,0));}
   else if(s.id==="s3"){$("s3").style.opacity=1;slideIn($("hlA"),t,t0,-900,0);slideIn($("hlB"),t,t0+4*BT,900,0);}

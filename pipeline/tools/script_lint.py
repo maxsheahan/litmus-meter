@@ -63,9 +63,11 @@ def lint(brief, lines):
                 if w not in terms:
                     errs.append(f"{s}: {w!r} is a loaded term: add it to brief terms with what it means here")
                 else:
-                    near = " ".join(x for _, x in said[max(0, i - 1):i + 2]).lower()
+                    near = " ".join(x for _, x in said[max(0, i - 1):i + 2]).lower() + " " + (by.get("sw") or "").lower()
                     if terms[w].lower().rstrip(".") not in near:
                         errs.append(f"{s}: {w!r} used without its meaning read in this line or the next")
+    if brief.get("loaded_word") and "sw" not in by:
+        errs.append("sw: the loaded-word beat needs its line (the word, what it means, how the outlets used it)")
     nx = brief.get("next") or {}
     s5 = by.get("s5", "")
     why = (nx.get("why") or "").strip().rstrip(".")

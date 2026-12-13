@@ -1,29 +1,115 @@
-{"_note": "One-shot example for the deep-dive recipe (Part A steps 2-3). The Vance G20 story of 2026-12-13, rewritten after Max's review. Every number and claim is from the story's own eventStatement/assessment. Facts stay identical across outlets; only framing is described.",
+{
+ "_note": "One-shot example for the deep-dive recipe (Part A steps 2-3): the Vance G20 story of 2026-12-13 as rebuilt after Max's review (video kept the narrator and the two-headline beat; added footage of the line, the loaded word, a closing beat that pays off). Every number and claim is from the story's own eventStatement/assessment. Part B adds quote clip/secs/crop and photos.",
  "brief": {
   "kicker": "Daily Deep Dive",
   "story_words": "Vance at the G20",
   "headline": "JD Vance tells G20 business leaders the era of globalism is over",
-  "people": [{"name": "JD Vance", "who": "Vice President"}, {"name": "Zohran Mamdani", "who": "New York City Mayor"}],
-  "terms": [{"word": "globalism", "means": "the opposite of what he calls economic patriotism, putting American workers first"},
-            {"word": "the movement", "means": "the socialist left Vance was attacking"}],
-  "facts": [{"big": "Dec. 12", "text": "Vance spoke to a G20 Business Roundtable in Doral, Florida."},
-            {"big": "Workers", "text": "He urged executives to put American workers first."},
-            {"big": "Mamdani", "text": "He said socialists are selling retribution and named New York's mayor."},
-            {"big": "2028", "text": "The Hill and the Washington Examiner report he is weighing a run."}],
-  "next": {"big": "2028", "text": "Vance is weighing a run for president.",
-           "why": "This speech is the populist pitch he would run on"},
-  "two_marks": {"A": ["rips"]}
+  "people": [
+   {
+    "name": "JD Vance",
+    "who": "Vice President"
+   },
+   {
+    "name": "Zohran Mamdani",
+    "who": "New York City Mayor"
+   }
+  ],
+  "terms": [
+   {
+    "word": "globalism",
+    "means": "his word for the opposite of putting American workers first"
+   },
+   {
+    "word": "the movement",
+    "means": "the socialist left Vance was attacking"
+   }
+  ],
+  "quote": {
+   "text": "the era of globalism is over",
+   "who": "JD Vance · Doral, Fla., Dec. 12",
+   "source": "Fox News",
+   "label": "IN HIS WORDS"
+  },
+  "loaded_word": {
+   "word": "globalism",
+   "by": "JD Vance"
+  },
+  "facts": [
+   {
+    "big": "Dec. 12",
+    "text": "Vance spoke to G20 business leaders in Doral, Florida."
+   },
+   {
+    "big": "Workers",
+    "text": "He urged executives to put American workers first."
+   },
+   {
+    "big": "Mamdani",
+    "text": "He said socialists are selling retribution."
+   },
+   {
+    "big": "2028",
+    "text": "Two outlets report he is weighing a run."
+   }
+  ],
+  "next": {
+   "big": "2028",
+   "text": "Vance is weighing a run for president.",
+   "why": "This speech is the populist pitch he would run on."
+  },
+  "two_marks": {
+   "A": [
+    "rips"
+   ]
+  },
+  "played_think": "whose campaign he says wants to go after white people",
+  "played_know": "The campaign plan spoke of shifting a tax burden to richer and whiter neighborhoods. Mamdani told NBC News it was not driven by race.",
+  "played_person": "Zohran Mamdani"
  },
  "lines": [
-  {"seg": "s0", "text": "Vice President JD Vance told G twenty business leaders that the era of globalism is over, which he set as the opposite of what he calls economic patriotism, putting American workers first. Here is the story, and how the news told it."},
-  {"seg": "f0", "text": "Vance spoke on December twelfth, to a G twenty business roundtable in Doral, Florida."},
-  {"seg": "f1", "text": "He urged executives to put American workers first."},
-  {"seg": "f2", "text": "He said socialists are selling retribution, and he singled out New York City Mayor Zohran Mamdani."},
-  {"seg": "f3", "text": "The Hill and the Washington Examiner report that he is weighing a run for president in twenty twenty-eight."},
-  {"seg": "s2", "text": "Six outlets covered it. The Hill told it calmest. The New York Post told it hottest, writing that the movement is peddling retribution, meaning the socialist left Vance was attacking."},
-  {"seg": "s3", "text": "Same speech, two headlines. The Hill: Vance draws Trump-Reagan economic parallels. The New York Post: Vance rips Mamdani's tax the rich agenda."},
-  {"seg": "s4", "text": "Five of six reports played it down. The Washington Examiner printed Vance's charge that Mamdani's campaign wants to go after whites. The Hill also reported the campaign's own words about richer and whiter neighborhoods, and that Mamdani says the tax is not driven by race."},
-  {"seg": "s5", "text": "What comes next: Vance is weighing a run for president. This speech is the populist pitch he would run on."},
-  {"seg": "s6", "text": "LITMUS. Litmustimes dot com."}
+  {
+   "seg": "s0",
+   "text": "Vice President JD Vance told G twenty business leaders an economic era is over. Here is the story, and how the news told it."
+  },
+  {
+   "seg": "f0",
+   "text": "He spoke December twelfth, in Doral, Florida."
+  },
+  {
+   "seg": "f1",
+   "text": "He urged executives to put American workers first."
+  },
+  {
+   "seg": "f2",
+   "text": "He said socialists are selling retribution, naming New York City Mayor Zohran Mamdani."
+  },
+  {
+   "seg": "f3",
+   "text": "Two outlets report he is weighing a run for president."
+  },
+  {
+   "seg": "sw",
+   "text": "The loaded word is globalism, his word for the opposite of putting American workers first. Breitbart wrote it as fact. Fox News put it in quotes."
+  },
+  {
+   "seg": "s2",
+   "text": "Six outlets covered it. The New York Post ran hottest, writing that the movement is peddling retribution, meaning the socialist left Vance was attacking."
+  },
+  {
+   "seg": "s3",
+   "text": "Same speech, two headlines. The Hill: Vance draws Trump-Reagan parallels. The New York Post: Vance rips Mamdani."
+  },
+  {
+   "seg": "s4",
+   "text": "Five of six reports played it down. The Washington Examiner printed Vance's charge about whites. The Hill added that Mamdani says his tax is not driven by race."
+  },
+  {
+   "seg": "s5",
+   "text": "What comes next: Vance is weighing a run for president. This speech is the populist pitch he would run on."
+  },
+  {
+   "seg": "s6",
+   "text": "LITMUS. Litmustimes dot com."
+  }
  ]
 }

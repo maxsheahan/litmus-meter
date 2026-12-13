@@ -147,6 +147,19 @@ def build(story, brief):
                   "from": outlet(re_["outlet"]), "think": think, "knowFrom": re_["knowFrom"], "know": know,
                   "photo": brief.get("played_photo")}
 
+    # footage of the person saying the line (Max 2026-12-13: "Footage when it exists ... never wait on footage")
+    quote = None
+    q = brief.get("quote")
+    if q:
+        if q.get("text", "").lower().strip(" .") not in src.lower():
+            errs.append("quote.text: the caption must be words the story itself quotes (eventStatement or assessment)")
+        for k in ("who", "source", "clip", "secs", "crop"):
+            if not q.get(k):
+                errs.append(f"quote.{k}: missing")
+        if q.get("secs") and not 5 <= float(q["secs"]) <= 16:
+            errs.append("quote.secs: 5 to 16 seconds")
+        quote = {k: q.get(k) for k in ("text", "who", "source", "clip", "secs", "crop", "label")}
+
     # the loaded word (Max 2026-12-13): its meaning from the brief, how each outlet used it from loaded_word.py (Part A)
     loaded = None
     lw = brief.get("loaded_word")
@@ -161,7 +174,7 @@ def build(story, brief):
         if means and rec:
             by = lw.get("by", "")
             labels = [("own voice", "Wrote it as fact"), ("attributed", f"Credited it to {by.split()[-1]}" if by else "Credited it to the speaker"),
-                      ("quoted", "Put it in quotes"), ("absent", "Didn't use it")]
+                      ("quoted", "Put it in quotes"), ("absent", "Not in what we scored")]
             rows = []
             for use, label in labels:
                 outs = [outlet(x["outlet"]) for x in rec["outlets"] if x["use"] == use]
@@ -173,7 +186,7 @@ def build(story, brief):
 
     data = {"format": "deep-dive", "slug": story["slug"], "kicker": brief.get("kicker") or "The story",
             "headline": brief["headline"], "people": brief.get("people", []), "facts": brief["facts"],
-            "outlets": outlets, "hot": hot, "two": two, "played": played, "next": brief["next"], "loaded": loaded, "bg": brief.get("bg"),
+            "outlets": outlets, "hot": hot, "two": two, "played": played, "next": brief["next"], "loaded": loaded, "quote": quote, "bg": brief.get("bg"),
             "beats": brief.get("beats") or {}, "tail": brief.get("tail", 2.0)}
     return data, errs
 
