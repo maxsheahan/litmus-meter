@@ -1,6 +1,6 @@
 # Kiss the Ring long form, 2026-12-13 (draft; not uploaded)
 
-Title: Kiss the Ring in full: the week's top 5 glazes, from Patel to Pirro
+Title: Kiss the Ring in full: Patel, Dolan, Pirro, Mullin and Hannity, the week's top 5 glazes
 
 Description:
 The week's top five glazes, each one in full: who got flattered, the line, and how the LITMUS meter read every sentence.
@@ -17,6 +17,8 @@ The week's top five glazes, each one in full: who got flattered, the line, and h
 3:47 No. 2 Markwayne Mullin
 5:12 No. 1 Kash Patel
 6:35 The scoreboard
+
+The Short: https://youtube.com/shorts/1nDih9RKgCI
 
 Video: Fox News. LITMUS scores the language, whatever the side. litmustimes.com
 
