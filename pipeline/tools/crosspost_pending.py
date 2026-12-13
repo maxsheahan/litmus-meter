@@ -38,7 +38,8 @@ def main():
         done = ledger.get(v["id"], {})
         missing = [p for p in PLATFORMS if "url" not in done.get(p, {})]
         if missing:
-            pending.append({"video_id": v["id"], "title": v["snippet"]["title"], "missing": missing})
+            pending.append({"video_id": v["id"], "title": v["snippet"]["title"], "missing": missing,
+                            "published": v["snippet"].get("publishedAt")})
     print(json.dumps({"pending": pending, "checked": len(ids)}))
 
 
