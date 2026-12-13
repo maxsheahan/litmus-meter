@@ -79,8 +79,11 @@ def build(story, brief):
     for k, v in (("next", brief["next"]["text"]), ("next.why", why)):
         if re.search(r"\bwas (set|expected|scheduled|due|slated) to\b", v, re.I):
             errs.append(f"{k}: say what comes next in the present or future tense, not 'was set to'")
-    if not 2 <= len(brief["facts"]) <= 4:
-        errs.append("facts: 2 to 4 facts")
+    # Max 2026-12-13 ("a tighter, cleaner, more intentional video"): when the clip or the loaded word already carries
+    # what he said, one fact is enough; never repeat on a fact card what the voice just said
+    lo = 1 if (brief.get("quote") or brief.get("loaded_word")) else 2
+    if not lo <= len(brief["facts"]) <= 4:
+        errs.append(f"facts: {lo} to 4 facts")
     for p in brief.get("people", []):
         last = p["name"].split()[-1]
         if last not in src:
@@ -106,7 +109,8 @@ def build(story, brief):
         hot_line = best["text"].strip()
     if not hot_line:
         hot_line = hot_m["title"]
-    hot = {"outlet": outlet(hot_m["outletName"]), "heat": round(float(hot_m["composite"]), 1), "line": hot_line, "opinion": is_opinion(hot_m)}
+    hot = {"outlet": outlet(hot_m["outletName"]), "heat": round(float(hot_m["composite"]), 1), "line": hot_line, "opinion": is_opinion(hot_m),
+           "note": next((f"\u201c{t['word']}\u201d = {t['means']}" for t in brief.get("terms", []) if t["word"].lower() in hot_line.lower()), None)}
 
     # two headlines: the hottest and calmest NEWS report (opinion pieces are already in the heat lanes)
     news = [m for m in members if not is_opinion(m)] or members

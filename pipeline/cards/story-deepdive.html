@@ -49,6 +49,7 @@ body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#23
 .pull{position:absolute;left:60px;width:828px;top:1060px;background:var(--paper);color:var(--ink);border-left:16px solid var(--up);padding:22px 26px}
 .pull .ser{font-size:50px}
 .pull .small{margin-bottom:8px}
+.pull .pnote{font-family:A;font-weight:800;font-size:30px;letter-spacing:.04em;color:var(--up);margin-top:12px;text-transform:uppercase}
 /* headlines */
 .hl{position:absolute;left:60px;width:828px;background:var(--paper);color:var(--ink);padding:20px 26px 26px;border-top:12px solid var(--ink)}
 .hl .ser{font-size:62px}
@@ -92,7 +93,7 @@ mark{background:none;color:inherit;box-shadow:inset 0 -16px 0 rgba(192,90,22,.45
 <!-- S2 heat -->
 <div class=seg id=s2><div class=tag><b></b><span id=heatlab></span></div>
   <div id=axis><div id=scale><span style="color:var(--down)">CALM</span><span style="color:var(--up)">HOT</span></div></div>
-  <div class=pull id=pull><div class=small id=pullwho></div><div class=ser id=pulltx></div></div>
+  <div class=pull id=pull><div class=small id=pullwho></div><div class=ser id=pulltx></div><div class=pnote id=pullnote></div></div>
 </div>
 <!-- S3 headlines -->
 <div class=seg id=s3><div class=tag><b></b><span id=twolab></span></div>
@@ -148,7 +149,7 @@ window.setData=function(d){D=d;
  $("axis").insertAdjacentHTML("beforeend",o.map((x,i)=>`<div class=lane id=ln${i} style="top:${(i*gap).toFixed(0)}px"><div class=nm>${esc(x.name)}</div><div class=tr><div class=bar style="background:${heatColor(x.heat)}"></div><div class=dot style="background:${heatColor(x.heat)}"></div><div class=v>${x.heat.toFixed(1)}</div></div></div>`).join(""));
  $("axis").style.height=(n*gap)+"px";$("pull").style.top=(470+n*gap+40)+"px";
  $("pullwho").textContent=`Hottest: ${d.hot.outlet}${d.hot.opinion?" (opinion)":""} · ${d.hot.heat.toFixed(1)}`;
- $("pulltx").innerHTML="“"+esc(d.hot.line)+"”";fit($("pull"),1500-(470+n*gap+40),34);
+ $("pulltx").innerHTML="“"+esc(d.hot.line)+"”";$("pullnote").textContent=d.hot.note||"";fit($("pull"),1500-(470+n*gap+40),34);
  // two headlines
  $("twolab").textContent=d.two.label||"SAME STORY, TWO HEADLINES";
  [["A",d.two.a],["B",d.two.b]].forEach(([k,h])=>{$("hl"+k+"w").textContent=h.outlet;$("hl"+k+"c").textContent="Heat "+h.heat.toFixed(1);$("hl"+k+"c").style.background=heatColor(h.heat);$("hl"+k+"c").style.color=h.heat<2.5?"#1E1F22":"#fff";$("hl"+k+"t").innerHTML=hiMark(h.title,h.mark);});
@@ -161,16 +162,18 @@ window.setData=function(d){D=d;
   $("pdBt").innerHTML=(d.played.photo?`<div class=mini style="background-image:url('${d.played.photo}')"></div>`:"")+esc(d.played.know);
   fit($("pdAt"),330,36);fit($("pdBt"),520,36);const pa=$("pdA").getBoundingClientRect();$("pdB").style.top=(pa.bottom+50)+"px";fit($("pdBt"),1500-(pa.bottom+50)-120,32);}
  if(d.quote){$("qlab").textContent=d.quote.label||"IN THEIR WORDS";$("qt").textContent="“"+d.quote.text+"”";$("qw").textContent=d.quote.who;$("qs").textContent="Video: "+d.quote.source;fit($("qt"),200,40);}
- if(d.loaded){$("lwW").textContent="“"+d.loaded.word+"”";$("lwM").textContent=d.loaded.means;$("lwB").textContent=d.loaded.by?("Whose word: "+d.loaded.by):"";
+ if(d.loaded){$("lwW").textContent="“"+d.loaded.word+"”";$("lwM").textContent=d.loaded.means;$("lwB").textContent="";
   {const w=$("lwW");let fs=150;while(w.scrollWidth>828&&fs>70){fs-=6;w.style.fontSize=fs+"px";}}
   const lb=$("lw").getBoundingClientRect();let y=lb.bottom+40;const col={"own voice":"var(--up)","attributed":"#B08A5A","quoted":"var(--down)","absent":"var(--mute)"};
-  $("uses").innerHTML=d.loaded.rows.map(r=>`<div class=use style="border-left-color:${col[r.use]}"><div class=k>${esc(r.label)}</div><div class=o>${esc(r.outlets.join(", "))}</div></div>`).join("");
+  $("uses").innerHTML=d.loaded.rows.filter(r=>r.use!=="absent").map(r=>`<div class=use style="border-left-color:${col[r.use]}"><div class=k>${esc(r.label)}</div><div class=o>${esc(r.outlets.join(", "))}</div></div>`).join("");
   [...$("uses").children].forEach(e=>{e.style.top=y+"px";y+=e.getBoundingClientRect().height+18;});}
  $("next").innerHTML=`<div class=big>${esc(d.next.big)}</div><div class=ftx>${esc(d.next.text)}</div>`+(d.next.why?`<div class=why data-why>${esc(d.next.why)}</div>`:"");
  {const b=$("next").querySelector(".big");let fs=230;while(b.scrollWidth>828&&fs>90){fs-=6;b.style.fontSize=fs+"px";}fit($("next").querySelector(".ftx"),560,40);}
- // segment plan in beats: intro 8, each fact 6, heat 4+lanes+6, two 10, played 14, next 8, end 8 (+ tail)
+ // every tag fits the safe box: tighten the spacing, then the size (s3's "SAME STORY, TWO HEADLINES" ran past 889 px)
+ document.querySelectorAll(".tag").forEach(g=>{if(g.scrollWidth>828)g.classList.add("long");let fs=40;while(g.scrollWidth>828&&fs>28){fs-=2;g.style.fontSize=fs+"px";}});
+ // segment plan in beats (Max 2026-12-13 "tighter, cleaner": the loaded word is explained right after he says it, before the facts): intro 8, each fact 6, heat 4+lanes+6, two 10, played 14, next 8, end 8 (+ tail)
  let k=0;T=[];const seg=(id,beats)=>{beats=Math.max(beats,(d.beats||{})[id]||0);T.push({id,k0:k,k1:k+beats});k+=beats;};
- seg("s0",10);if(d.quote)seg("sq",Math.ceil((d.quote.secs+0.5)/BT)+1);d.facts.forEach((_,i)=>seg("f"+i,6));if(d.loaded)seg("sw",4+2*d.loaded.rows.length);seg("s2",4+Math.ceil(n/2)+6);seg("s3",10);if(d.played)seg("s4",14);seg("s5",7);seg("s6",8);
+ seg("s0",10);if(d.quote)seg("sq",Math.ceil((d.quote.secs+0.5)/BT)+1);if(d.loaded)seg("sw",4+2*d.loaded.rows.filter(r=>r.use!=="absent").length);d.facts.forEach((_,i)=>seg("f"+i,6));seg("s2",4+Math.ceil(n/2)+6);seg("s3",10);if(d.played)seg("s4",14);seg("s5",7);seg("s6",8);
  TOTAL=B(k)+0.03+(d.tail||2.0);return TOTAL;};
 function inSeg(t,s){const last=s===T[T.length-1];return t>=B(s.k0)-0.02&&(last||t<B(s.k1)-0.02);}
 function slideIn(el,t,t0,dx,dy,dur=0.32){const k=back((t-t0)/dur,1.4);el.style.opacity=t>=t0?1:0;el.style.transform=`translate(${(dx*(1-k)).toFixed(1)}px,${(dy*(1-k)).toFixed(1)}px)`;}

@@ -52,6 +52,14 @@ class T(unittest.TestCase):
         _, e = build(story(), brief(next={"big": "Jan. 3", "text": "The vote was set to happen", "why": "Democrats take over."}))
         self.assertTrue(any("tense" in x for x in e))
 
+    def test_one_fact_only_when_clip_or_word_carries_it(self):
+        one = [{"big": "82-14", "text": "Senate passes it"}]
+        _, e = build(story(), brief(facts=one))
+        self.assertTrue(any("2 to 4 facts" in x for x in e))
+        _, e = build(story(), brief(facts=one, loaded_word={"word": "stopgap", "by": "John Thune"},
+                                    terms=[{"word": "stopgap", "means": "a short-term funding bill"}]))
+        self.assertFalse(any("facts" in x for x in e))
+
     def test_number_not_in_story(self):
         _, e = build(story(), brief(facts=[{"big": "4 hours", "text": "to spare"}, {"big": "82-14", "text": "x"}]))
         self.assertTrue(any("'4'" in x for x in e))

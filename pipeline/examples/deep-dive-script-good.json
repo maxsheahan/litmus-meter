@@ -1,5 +1,5 @@
 {
- "_note": "One-shot example for the deep-dive recipe (Part A steps 2-3): the Vance G20 story of 2026-12-13 as rebuilt after Max's review (video kept the narrator and the two-headline beat; added footage of the line, the loaded word, a closing beat that pays off). Every number and claim is from the story's own eventStatement/assessment. Part B adds quote clip/secs/crop and photos.",
+ "_note": "One-shot example for the deep-dive recipe (Part A steps 2-3): the Vance G20 story of 2026-12-13 as rebuilt after Max's review (video kept the narrator and the two-headline beat; added footage of the line, the loaded word, a closing beat that pays off). Every number and claim is from the story's own eventStatement/assessment. Part B adds quote clip/secs/crop and photos. v3 (Max 2026-12-13 8:10 AM PT: \"too messy ... hard to see the headline and then have to depend on the audio\"): the voice says what the screen shows (intro headline, the fact, both headlines word for word, the hottest line, what the report left out), the loaded word is explained right after the clip, and nothing on a fact card repeats what was just said. `screen` holds the card text script_lint checks against.",
  "brief": {
   "kicker": "Daily Deep Dive",
   "story_words": "Vance at the G20",
@@ -7,11 +7,13 @@
   "people": [
    {
     "name": "JD Vance",
-    "who": "Vice President"
+    "who": "Vice President",
+    "photo": "jd-vance.jpg"
    },
    {
     "name": "Zohran Mamdani",
-    "who": "New York City Mayor"
+    "who": "New York City Mayor",
+    "photo": "Zohran-Mamdani.jpg"
    }
   ],
   "terms": [
@@ -28,6 +30,9 @@
    "text": "the era of globalism is over",
    "who": "JD Vance · Doral, Fla., Dec. 12",
    "source": "Fox News",
+   "clip": "clip.mp4",
+   "secs": 13.9,
+   "crop": "560:460:360:40",
    "label": "IN HIS WORDS"
   },
   "loaded_word": {
@@ -36,20 +41,8 @@
   },
   "facts": [
    {
-    "big": "Dec. 12",
-    "text": "Vance spoke to G20 business leaders in Doral, Florida."
-   },
-   {
-    "big": "Workers",
-    "text": "He urged executives to put American workers first."
-   },
-   {
     "big": "Mamdani",
-    "text": "He said socialists are selling retribution."
-   },
-   {
-    "big": "2028",
-    "text": "Two outlets report he is weighing a run."
+    "text": "He said socialists like Mayor Zohran Mamdani are selling retribution."
    }
   ],
   "next": {
@@ -63,45 +56,44 @@
    ]
   },
   "played_think": "whose campaign he says wants to go after white people",
-  "played_know": "The campaign plan spoke of shifting a tax burden to richer and whiter neighborhoods. Mamdani told NBC News it was not driven by race.",
-  "played_person": "Zohran Mamdani"
+  "played_know": "Mamdani told NBC News the plan was not driven by race.",
+  "played_person": "Zohran Mamdani",
+  "tail": 0.5,
+  "beats": {
+   "s0": 14,
+   "sw": 19,
+   "f0": 10,
+   "s2": 19,
+   "s3": 29,
+   "s4": 25,
+   "s5": 12,
+   "s6": 9
+  }
  },
  "lines": [
   {
    "seg": "s0",
-   "text": "Vice President JD Vance told G twenty business leaders an economic era is over. Here is the story, and how the news told it."
-  },
-  {
-   "seg": "f0",
-   "text": "He spoke December twelfth, in Doral, Florida."
-  },
-  {
-   "seg": "f1",
-   "text": "He urged executives to put American workers first."
-  },
-  {
-   "seg": "f2",
-   "text": "He said socialists are selling retribution, naming New York City Mayor Zohran Mamdani."
-  },
-  {
-   "seg": "f3",
-   "text": "Two outlets report he is weighing a run for president."
+   "text": "Vice President JD Vance told G twenty business leaders the era of globalism is over. Here is how the news told it."
   },
   {
    "seg": "sw",
-   "text": "The loaded word is globalism, his word for the opposite of putting American workers first. Breitbart wrote it as fact. Fox News put it in quotes."
+   "text": "Globalism is his word for the opposite of putting American workers first. Breitbart wrote it as fact. The Hill credited it to Vance. Fox News put it in quotes."
+  },
+  {
+   "seg": "f0",
+   "text": "He said socialists like New York City Mayor Zohran Mamdani are selling retribution."
   },
   {
    "seg": "s2",
-   "text": "Six outlets covered it. The New York Post ran hottest, writing that the movement is peddling retribution, meaning the socialist left Vance was attacking."
+   "text": "The New York Post ran hottest. It wrote that the movement is peddling retribution rather than prosperity. The movement means the socialist left Vance was attacking."
   },
   {
    "seg": "s3",
-   "text": "Same speech, two headlines. The Hill: Vance draws Trump-Reagan parallels. The New York Post: Vance rips Mamdani."
+   "text": "Same speech, two headlines. The New York Post: Vance rips Mamdani's tax the rich agenda, warns socialists are selling retribution during fiery speech. The Hill: Vance draws Trump-Reagan economic parallels, says globalism era is over."
   },
   {
    "seg": "s4",
-   "text": "Five of six reports played it down. The Washington Examiner printed Vance's charge about whites. The Hill added that Mamdani says his tax is not driven by race."
+   "text": "Five of six reports played it down. The Washington Examiner wrote of Mamdani, whose campaign Vance says wants to go after white people. The Hill added: Mamdani told NBC News the plan was not driven by race."
   },
   {
    "seg": "s5",
@@ -111,5 +103,76 @@
    "seg": "s6",
    "text": "LITMUS. Litmustimes dot com."
   }
- ]
+ ],
+ "screen": {
+  "two": {
+   "label": "SAME STORY, TWO HEADLINES",
+   "a": {
+    "outlet": "New York Post",
+    "heat": 2.8,
+    "title": "Vance rips Mamdani’s ‘tax the rich’ agenda, warns socialists are selling ‘retribution’ during fiery speech",
+    "mark": [
+     "rips"
+    ]
+   },
+   "b": {
+    "outlet": "The Hill",
+    "heat": 1.0,
+    "title": "Vance draws Trump-Reagan economic parallels, says globalism era ‘is over’",
+    "mark": []
+   }
+  },
+  "hot": {
+   "outlet": "New York Post",
+   "heat": 2.8,
+   "line": "the movement is peddling retribution rather than prosperity",
+   "opinion": false,
+   "note": "“the movement” = the socialist left Vance was attacking"
+  },
+  "played": {
+   "label": "5 OF 6 REPORTS PLAYED IT DOWN",
+   "from": "Wash. Examiner",
+   "think": "“whose campaign he says wants to go after white people”",
+   "knowFrom": "The Hill",
+   "know": "Mamdani told NBC News the plan was not driven by race.",
+   "photo": null
+  },
+  "loaded": {
+   "word": "globalism",
+   "means": "His word for the opposite of putting American workers first",
+   "by": "JD Vance",
+   "rows": [
+    {
+     "use": "own voice",
+     "label": "Wrote it as fact",
+     "outlets": [
+      "Breitbart"
+     ]
+    },
+    {
+     "use": "attributed",
+     "label": "Credited it to Vance",
+     "outlets": [
+      "The Hill"
+     ]
+    },
+    {
+     "use": "quoted",
+     "label": "Put it in quotes",
+     "outlets": [
+      "Fox News"
+     ]
+    },
+    {
+     "use": "absent",
+     "label": "Not in what we scored",
+     "outlets": [
+      "NBC News",
+      "Wash. Examiner",
+      "New York Post"
+     ]
+    }
+   ]
+  }
+ }
 }

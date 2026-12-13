@@ -62,14 +62,22 @@ yours the way the good one is written. Max 2026-12-13 kept: the narrator (the an
    - `quote` (optional, never wait for it; Part B fills the clip): `{"text": "<the line, words the story itself quotes>",
      "who": "<Name · place, date>", "source": "<the network or office whose player it came from>", "label": "IN HIS WORDS" /
      "IN HER WORDS" / "IN THEIR WORDS"}`.
-3. **Narration lines** `lines`: `[{"seg": "s0", "text": ...}, {"seg": "f0"}, ... one per fact ..., {"seg": "sw"} (when there is a loaded word), {"seg": "s2"}, {"seg": "s3"},
+3. **Narration lines** `lines`: `[{"seg": "s0", "text": ...}, {"seg": "sw"} (when there is a loaded word: it plays right after the clip, before the facts), {"seg": "f0"}, ... one per fact ..., {"seg": "s2"}, {"seg": "s3"},
    {"seg": "s4"} (only when the story has a played-down pair), {"seg": "s5"}, {"seg": "s6", "text": "LITMUS. Litmustimes dot com."}]`.
-   One or two plain sentences per card, saying only what that card shows: s0 what happened in one line and "Here is the
-   story, and how the news told it."; each fact; s2 how many outlets, which told it calmest and which hottest (say "an
+   **The voice says what the screen shows (Max 2026-12-13: "it's hard to see the headline and then have to depend on the
+   audio to explain what he's referring to ... a tighter, cleaner, more intentional video"):** s0 reads the brief headline
+   nearly word for word, then "Here is how the news told it."; sw says "<Word> is his/her word for <means>." then names
+   every outlet on each row ("Breitbart wrote it as fact. The Hill credited it to Vance. Fox News put it in quotes.");
+   each fact line says the fact card's words; s2 reads the hottest line word for word and, when it holds a loaded term,
+   "<term> means <means>." (the card shows the same note); s3 reads BOTH headlines word for word after their outlets;
+   s4 says the played-down report's words and the "you'd also know" words. Never paraphrase a card. Facts: 1 to 4, and
+   none repeats what the clip or the loaded-word card already said (one fact is enough when they carry the story).
+   One or two plain sentences per card, saying only what that card shows: s0 what happened in one line and "Here is how
+   the news told it."; each fact; s2 how many outlets, which told it calmest and which hottest (say "an
    opinion column at <outlet>" when it is one) and the hottest line's words; s3 "Same <event>, two headlines." and both
    headlines with their outlets; s4 how many reports played it down (the `sagaRead` count when there is one, with "on the <saga topic>", else the story's own), who played it down, what that report said, and what the others reported; s5 "What comes next:" then
    `next.text` and `next.why` as one or two full plain sentences, the date said in words; s6 the sign-off only. Numbers spelled as said ("eighty-two to fourteen", "March nineteenth"). Never "spin", "accurate", "calibrated" or
-   "unproven"; "played it down" is allowed. At most 1,100 characters in all.
+   "unproven"; "played it down" is allowed. At most 1,200 characters in all (reading both headlines takes room; cut facts first).
    **Anti-patterns (gate: `python3 pipeline/tools/script_lint.py brief.json lines.json` must PASS; Part B runs it again
    before voicing):** no line promises something the video does not show ("Next,", "up next", "coming up", "later",
    "we'll"); every line is a complete sentence; every person is introduced with who they are; every loaded term is
@@ -107,7 +115,9 @@ paper by 05:15` and stop. Everything below must be uploaded by 05:40.
    sentence (5 to 16 s, ending on the line), save `$R/clip.mp4`, and set quote `clip`, `secs`, and `crop` ("w:h:x:y" in
    the source's pixels that keeps the speaker and cuts the network's logo bug and chyron; LOOK at a frame). No clip found:
    delete `quote` from the brief and go on. Never commit clip.mp4 itself (the network's footage); final.mp4 carries it.
-2. Script gate: `python3 $X/script_lint.py $R/brief.json $R/vo/lines.json` must PASS (on a failure rewrite only the
+2. Script gate: `python3 $X/story_data.py $R/story.json $R/brief.json $R/data.json` then
+   `python3 $X/script_lint.py $R/brief.json $R/vo/lines.json $R/data.json` must PASS (the third argument turns on the
+   screen-equals-voice check: headlines 80% of their words spoken, every other card 60%, every loaded-word row's outlet named) (on a failure rewrite only the
    failing lines or brief fields, by the examples, at most twice). Voice: `python3 $X/story_vo.py $R/vo` (ElevenLabs is a network secret here: leave ELEVENLABS_API_KEY unset). Put
    `vo/beats.json` in the brief as `"beats"`, and `"tail": 0.5`.
 3. Build and gates (on a failure fix the brief or lines, never the card or tools, and rebuild, at most twice):

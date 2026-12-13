@@ -15,7 +15,11 @@ promise of more, then the sign-off came. These checks stop that class of script:
      attacked was its boogeyman; that context matters).
   5. The closing beat pays off: s5 says next.text's subject and reads next.why; it names no place the narration has not
      already named, unless next.why explains it.
-Usage: python3 script_lint.py <brief.json> <lines.json>; exit 1 lists every problem.
+  6. Screen and voice say the same thing (Max 2026-12-13: "it's hard to see the headline and then have to depend on
+     the audio to explain what he's referring to"): with data.json given, most content words of each card's main text
+     (intro headline, each fact, both headlines, next) are spoken in that card's line, and each loaded-word row the
+     screen shows names an outlet the line names.
+Usage: python3 script_lint.py <brief.json> <lines.json> [data.json]; exit 1 lists every problem.
 """
 import json, re, sys
 
@@ -24,7 +28,28 @@ LOADED = ("globalism", "globalist", "socialism", "woke", "elites", "the movement
           "deep state", "open borders", "regime", "amnesty", "mob")
 
 
-def lint(brief, lines):
+STOP = set("a an the of to in on at for and or but is are was were be by with as that this it its his her their he she they from".split())
+
+
+def content(t):
+    # numbers and dates are read out in words ("G twenty", "December twelfth"), so only words are matched
+    ws = [w.strip("'") for w in re.findall(r"[a-z0-9']+", t.lower().replace("\u2019", "'").replace("\u2018", "'"))]
+    return [w for w in ws if w not in STOP and len(w) > 2 and not re.search(r"\d", w)]
+
+
+def echo(label, screen, said, need=0.6):
+    w = content(screen)
+    if not w:
+        return None
+    s = set(content(said))
+    got = sum(1 for x in w if x in s or x.rstrip("s") in s or x + "s" in s)
+    if got / len(w) < need:
+        miss = [x for x in w if x not in s]
+        return f"{label}: the screen says what the voice does not ({', '.join(miss[:6])}); say the screen's words or change the screen"
+    return None
+
+
+def lint(brief, lines, data=None):
     errs = []
     by = {x["seg"]: x["text"] for x in lines}
     for x in lines:
@@ -77,13 +102,34 @@ def lint(brief, lines):
     for place in re.findall(r"\bin ([A-Z][a-z]+(?: [A-Z][a-z]+)?)", s5):
         if place not in before and place not in why:
             errs.append(f"s5: {place!r} is new at the end; say why it matters or leave it out")
+    if data:
+        sp = lambda k: by.get(k, "")
+        # headlines are read nearly word for word (0.8); fact, hot line, left-out and next cards need most words (0.6)
+        checks = [("s0 headline", brief["headline"], sp("s0"), 0.8)]
+        checks += [(f"f{i}", f["text"], sp(f"f{i}")) for i, f in enumerate(brief["facts"])]
+        if data.get("two"):
+            checks += [("s3 headline A", data["two"]["a"]["title"], sp("s3"), 0.8), ("s3 headline B", data["two"]["b"]["title"], sp("s3"), 0.8)]
+        if data.get("hot"):
+            checks.append(("s2 hottest line", data["hot"]["line"], sp("s2")))
+        if data.get("played"):
+            checks.append(("s4 what the report left out", data["played"]["know"], sp("s4")))
+        checks.append(("s5", nx.get("text", ""), sp("s5")))
+        for c in checks:
+            e = echo(*c)
+            if e:
+                errs.append(e)
+        if data.get("loaded"):
+            for r in data["loaded"]["rows"]:
+                if r["use"] != "absent" and not any(o.split()[0] in sp("sw") for o in r["outlets"]):
+                    errs.append(f"sw: the screen shows {r['outlets']} ({r['label']}) and the voice does not name them")
     return errs
 
 
 def main():
-    if len(sys.argv) != 3:
-        sys.exit("usage: script_lint.py <brief.json> <lines.json>")
-    errs = lint(json.load(open(sys.argv[1])), json.load(open(sys.argv[2])))
+    if len(sys.argv) not in (3, 4):
+        sys.exit("usage: script_lint.py <brief.json> <lines.json> [data.json]")
+    data = json.load(open(sys.argv[3])) if len(sys.argv) == 4 else None
+    errs = lint(json.load(open(sys.argv[1])), json.load(open(sys.argv[2])), data)
     if errs:
         print("SCRIPT LINT FAILED:\n  " + "\n  ".join(errs)); sys.exit(1)
     print("script_lint: PASS")
