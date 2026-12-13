@@ -29,6 +29,14 @@ class T(unittest.TestCase):
         p = dict(PKG, title="How three outlets told the deal")
         self.assertTrue(any("Daily Deep Dive" in e for e in check(STORY, DATA, THUMB, p, LINES)))
 
+    def test_one_face_thumbnail_passes(self):  # 2026-12-13 layout: no tally, no heat lane
+        t = {"layout": "deepdive", "words": "Senate passes *the stopgap*", "panels": [{"photo": "a.jpg", "name": "THUNE"}]}
+        self.assertEqual(check(STORY, DATA, t, PKG, LINES), [])
+
+    def test_thumbnail_face_must_be_named_in_title(self):
+        t = {"layout": "deepdive", "words": "Senate passes *the stopgap*", "panels": [{"photo": "a.jpg", "name": "SCHUMER"}]}
+        self.assertTrue(any("SCHUMER" in e for e in check(STORY, DATA, t, PKG, LINES)))
+
 
 if __name__ == "__main__":
     unittest.main()

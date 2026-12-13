@@ -12,6 +12,8 @@ Built 2026-12-03 for Max's ruling on the always-on pipeline: the Scout picks on 
 
 **narration-bad.md.** Twelve rejected or corrected lines with the old line, the reason (his words where they exist), and the replacement. Eight public-copy rules that bind narration: the 2026-10-08 scoring-claims ruling, tone judges the writer, heat apart from played down, allegations as the asker's charge, counts that say what they count, and others. Two conflicts in the record that need Max: "played it down" against "made smaller", and "not the side" against "whatever the side". Count: 12 + 8 + 2.
 
+**humor-guide.md.** How to rank candidates for laughs (Max, 2026-12-13: "The humor is in the dodges"): research with sources, our view numbers, Max's grades as ground truth (with a place for new ones), what counts and what does not, a scoring block every candidate fills in, and two worked examples (Trump's grass, Huckabee's Potomac line). Read by scout.md, scout-compilation.md and producer-compilation.md.
+
 ## Gaps: where the record is too thin, so ask Max for more
 
 1. **Scout good examples rest on two stories and one hearing.** Five published examples, but four come from the Huang hearing on one day, and all are hostile questioning of one witness. There is no published example of a TV interview other than Hassett, none of a Democrat answering, none of a press briefing, and none where the meter read mostly straight. The Scout has no example of balance across sides. Ask Max for 3 to 5 exchanges he would have wanted, ideally from a different party and format.

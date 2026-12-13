@@ -66,8 +66,9 @@ paper by 05:15` and stop. Everything below must be uploaded by 05:40.
 0. Setup (the Shorts setup already ran for the paper Short; if not, `bash pipeline/setup.sh && source ~/shorts-env/env.sh`):
    `X=$PWD/pipeline/tools; MUSIC=$PWD/pipeline/music; R=pipeline/runs/deepdive-<slug short>-<yyyymmdd>; mkdir -p $R/vo`;
    `F` from env.sh. Split the hand-off: `story.json`, `brief.json` (the brief without `title`/`summary`), `vo/lines.json`.
-1. Photos: `python3 $X/portraits.py $R <each brief.people name>` (public-domain congressional portraits; anyone else gets
-   no photo and the card shows the name). Put each returned `photo` on its person; `played_photo` = the photo of
+1. Photos: `python3 $X/portraits.py $R <each brief.people name>` (public domain: White House official portraits for the
+   president and vice president, then current and former members of Congress; anyone else gets no photo and the card
+   shows the name; never generate an image of a real person, Max 2026-12-13). Put the person the story is about FIRST in brief.people. Put each returned `photo` on its person; `played_photo` = the photo of
    `played_person`, if any.
 2. Voice: `python3 $X/story_vo.py $R/vo` (ElevenLabs is a network secret here: leave ELEVENLABS_API_KEY unset). Put
    `vo/beats.json` in the brief as `"beats"`, and `"tail": 0.5`.
@@ -81,12 +82,16 @@ paper by 05:15` and stop. Everything below must be uploaded by 05:40.
    python3 $X/end_tail.py $R/final.mp4 none ""                               # GATE: PASS (music under the end card to the end)
    ```
    LOOK at a contact sheet of final.mp4 (one frame per segment): every word readable, no box over another, faces not covered.
-4. Thumbnails (the Daily Deep Dive design, Max 2026-12-12 "New thumbnails too"): `$R/thumb.json` = `{"layout": "deepdive",
-   "series": "Daily Deep Dive", "headline": "<story_words, last word wrapped *like this* for orange>", "heat": {"dots": [<each
-   outlet's heat from data.json outlets>]}, "tally": "_<n> of <N>_ played it down" (the same count as the video, from
-   data.json played.label; leave tally out when there is no played-down read), "panels": [1 to 4 people with a photo, last
-   name only]}`; `node $X/thumb_card.mjs $R/thumb.json $F $R/thumb.jpg` must exit 0 (no photos at all: one panel is
-   required, so use a frame 1 s into the first fact as the thumbnail instead). For the paper's page: `ffmpeg -ss <s0 end - 0.2> -i final.mp4 -frames:v 1 -vf scale=540:960 $R/thumb-540.jpg`.
+4. Thumbnails (one face, the name, a few words; Max 2026-12-13 "Deep dive sucks too": the 12-12 card packed in a
+   series tag, story words, a row of faces, a heat lane and a count, and with no photos it fell back to a video frame).
+   `$R/thumb.json` = `{"layout": "deepdive", "series": "Daily Deep Dive", "words": "<the story in 3 to 5 plain words, the
+   key words wrapped *like this* for orange, e.g. Tells G20 *globalism is over*>", "panels": [{"photo": <the photo of the
+   person the story is about: the first brief.people name portraits.py found a photo for>, "name": "<LAST NAME>"}]}`.
+   That person's last name must be in the title (page_match checks it). No heat lane, no count on the thumbnail.
+   `node $X/thumb_card.mjs $R/thumb.json $F $R/thumb.jpg` must exit 0; LOOK at it. If portraits.py found no photo for
+   anyone, do not fall back to a video frame: write `status: failed no portrait for <names>` in SHORT.txt and ALERT.
+   For the paper's page the card image is the same design: `ffmpeg -i $R/thumb.jpg -vf scale=540:960 $R/thumb-540.jpg`
+   (never a frame of the video: on 12-13 that put three empty face boxes on the front page).
 5. Upload: `package.json` = `{"title": <brief title>, "description": "https://litmustimes.com/\n\n<summary> LITMUS scored how
    <N> outlets told it.\n\nLITMUS scores the language, whatever the side.\nNarrated by the LITMUS anchor (synthetic voice).",
    "tags": ["LITMUS", "news", <the people's names>], "category_id": "25", "social_text": "<title>\n<n> of <N> reports played it down (the video's count).
@@ -96,6 +101,8 @@ paper by 05:15` and stop. Everything below must be uploaded by 05:40.
    incl. the saga sum, outlet count, calmest/hottest heat, the Daily Deep Dive title). On a mismatch fix the brief, lines or
    thumb.json and rebuild (at most twice); never upload a mismatch, and never upload twice to replace a video: a failed
    gate means `status: failed page_match <reasons>` in SHORT.txt and an ALERT, not an upload.
+   Open on the thumbnail (Max 2026-12-13, yes; YouTube's Shorts swipe feed shows a video frame, not the custom thumbnail):
+   `python3 $X/thumb_open.py $R/final.mp4 $R/thumb.jpg $R/final-open.mp4 && mv $R/final-open.mp4 $R/final.mp4` (GATE: exit 0).
    `LITMUS_UPLOAD_PRIVACY=unlisted python3 $X/upload_youtube.py $R/final.mp4 $R/package.json $R/thumb.jpg | tee $R/upload.json`.
    The 06:35 task makes it public once the live paper carries it.
 6. Hand back: `SHORT.txt` in `$R`: line 1 `slot: deep-dive`, line 2 `LITMUS-SHORT <id> unlisted <whole seconds> "<title>"
