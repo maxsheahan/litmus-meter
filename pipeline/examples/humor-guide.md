@@ -53,7 +53,17 @@ These outrank everything above. When this table and the research disagree, the t
 | 2026-12-07 | Speaker Johnson booed at the tree lighting | Picked in | chose "Johnson booed" |
 | 2026-12-03 | Kennedy red flags | Picked for a Short | "his is the most engaging part" |
 | 2026-12-13 | Huckabee, asked for a message to Netanyahu, tells the Potomac joke about Trump | The joke is not the laugh; the pandering may be. Not ruled out. | "Huckabee's jokes aren't funny"; "the humor is ... the reason why he's telling the joke" |
-| 2026-12-13 | Clips page from "Make top 5 of the week" (nine candidates) | **Pending: add Max's marks here when he grades them**, with his words and the date | |
+| 2026-12-13 | Kiss the Ring round 1 (theme changed by Max 7:40 AM PT to "Kiss the ring, top 5 glazes") | Page verdict | "there aren't five funny and kiss ass clips in there. A lot of 2020 stuff and non kiss ass"; on D4: "A lot of these are just clips we have not kissed ups." |
+| 2026-12-13 | Pirro to Kayleigh McEnany, Fox (asked how SHE did the bust, credits Trump) | yes | |
+| 2026-12-13 | Mullin to Lara Trump, Fox ("because of President Trump's leadership", to Trump's daughter-in-law) | yes | |
+| 2026-12-13 | Hannity introducing Rubio, Patriot Awards ("living proof") | yes | |
+| 2026-12-13 | Conway on Waltz, Fox & Friends ("brilliant and surprising pick") | maybe | |
+| 2026-12-13 | Trump praising Hannity ("Academy Awards") and Rubio ("best in history") | no | the boss praising others is not the glaze he wants |
+| 2026-12-13 | Huckabee, Potomac joke | no | |
+| 2026-12-13 | Dodges as glaze candidates: D'Avanzo, Carter, Leverette/Gallego, Warsh "did not receive one of those emails", Chamberlain, Trump on Huang | no (all six) | not glazes; 2020-vote clips too old |
+| 2026-12-13 | Unmarked in round 1: Beckman on Melania, Rubio "I love this job", Warsh "very good relationship", Behar on Vance, Trump on AOC, Trump on Eisenkot | no mark | |
+
+Reading of the 12-13 marks (the thread's, not Max's words): a glaze that lands is someone lower down praising a boss or ally in earnest on a friendly stage; the boss praising others, a prepared joke, or a dodge is not one.
 
 Each time Max grades a clip (yes, no, maybe, rank, or a remark), add a row here in the same PR as the build it came from. After ten new rows, compare his yes/no with the scores below and adjust the weights in the scoring step in a PR that says what changed and why.
 
