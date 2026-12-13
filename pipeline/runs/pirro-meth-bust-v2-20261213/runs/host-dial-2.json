@@ -1,0 +1,50 @@
+{
+ "scored_at": "2026-12-13T12:58:41.569Z",
+ "cost_usd": 0,
+ "lines": {
+  "host-1": {
+   "status": "noclaim",
+   "score": 1.3,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"quite busy lately\" is a mild conversational opener to the guest that makes nothing larger or smaller.",
+   "reason": "A friendly opener to the guest, \"quite busy lately\", that asserts almost nothing.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "You have been quite busy lately."
+  },
+  "host-3": {
+   "status": "noclaim",
+   "score": 1.3,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A plain question inviting the guest to explain the bust, with no sizing words.",
+   "reason": "A short, open question to the guest that only assumes the bust was successful.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "How did you do it?"
+  },
+  "host-2": {
+   "status": "scored",
+   "score": 1.4,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "The superlative \"largest in United States history\" is tied to a measurable record and introduces the topic with a plain verb.",
+   "reason": "A plain report of the seizure; \"largest in United States history\" is a superlative tied to a checkable record.",
+   "devices": [
+    "Citing the record"
+   ],
+   "device_detail": [
+    {
+     "label": "Citing the record",
+     "kind": "move",
+     "words": "largest meth precursor bust in United States history"
+    }
+   ],
+   "appeal": "logos",
+   "text": "We learned this week about the largest meth precursor bust in United States history."
+  }
+ }
+}

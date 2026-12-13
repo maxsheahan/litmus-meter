@@ -1,0 +1,396 @@
+{
+ "scored_at": "2026-12-13T15:53:00Z",
+ "cost_usd": 0,
+ "scorer": "queue (session subagent; claude -p not signed in), rubric a92e398",
+ "lines": {
+  "bust-1": {
+   "status": "scored",
+   "score": 1.15,
+   "dial": "straight",
+   "move": "none",
+   "dial_reason": "A setup line that only says where and when, \"a year ago I was in Houston\", with no size claimed.",
+   "reason": "plain setup naming a time and place, \"a year ago I was in Houston\"",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "Well, the interesting part of this, Kayleigh, is that a year ago I was in Houston,"
+  },
+  "bust-2": {
+   "status": "scored",
+   "score": 2.2,
+   "dial": "overplaying",
+   "move": "none",
+   "dial_reason": "A record, 'the largest ... in American history', is claimed for her own side without naming who measured it.",
+   "reason": "Claims 'the largest ... bust in American history' for her own side with no outside measure named.",
+   "devices": [
+    "Self-praise",
+    "Unsupported superlative"
+   ],
+   "device_detail": [
+    {
+     "label": "Self-praise",
+     "kind": "move",
+     "words": "we had just had the largest"
+    },
+    {
+     "label": "Unsupported superlative",
+     "kind": "fallacy",
+     "words": "bust in American history"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "saying that we had just had the largest precursor of methamphetamine bust in American history,"
+  },
+  "bust-3": {
+   "status": "scored",
+   "score": 2.8,
+   "dial": "overplaying",
+   "move": "none",
+   "dial_reason": "Claims her own side broke its own record, with shattered and no outside source named for the ranking.",
+   "reason": "Shattered turns her office's own repeat record into a victory claim with no outside measure named.",
+   "devices": [
+    "Self-praise",
+    "Victory framing"
+   ],
+   "device_detail": [
+    {
+     "label": "Self-praise",
+     "kind": "move",
+     "words": "we went back and shattered it"
+    },
+    {
+     "label": "Victory framing",
+     "kind": "move",
+     "words": "shattered it"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "and this year we went back and shattered it."
+  },
+  "bust-4": {
+   "status": "scored",
+   "score": 2.2,
+   "dial": "overplaying",
+   "move": "none",
+   "dial_reason": "Doubled is a multiplier claimed for the speaker's own side's results with no outside source named.",
+   "reason": "Short own-side multiplier claim adding size to the prior boast about the seizure.",
+   "devices": [
+    "Self-praise"
+   ],
+   "device_detail": [
+    {
+     "label": "Self-praise",
+     "kind": "move",
+     "words": "We doubled it"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "We doubled it."
+  },
+  "bust-5": {
+   "status": "noclaim",
+   "score": 1.2,
+   "dial": "overplaying",
+   "move": "none",
+   "dial_reason": "A transition inside the stretch boasting the office shattered and doubled its own record, so it takes that call.",
+   "reason": "A neutral transition that sets up a point and asserts nothing yet.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "none",
+   "text": "And it's an indication of two things."
+  },
+  "bust-6": {
+   "status": "scored",
+   "score": 2,
+   "dial": "straight",
+   "move": "none",
+   "dial_reason": "A firm charge about the cartels' determination, made in plain words without a boast about her own side.",
+   "reason": "Plain charge against the cartels with one emphatic word, relentless.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "It's an indication that the cartels are relentless in their determination to try to get these drugs to the United States,"
+  },
+  "bust-7": {
+   "status": "scored",
+   "score": 3.2,
+   "dial": "overplaying",
+   "move": "none",
+   "dial_reason": "Calls the drugs \"the poison\" headed for \"our families, our schools\", enlarging the threat into homes and schools past the seizure being asked about.",
+   "reason": "The whole thought pairs \"relentless\" cartels with \"the poison\" reaching \"our families, our schools\", a fear-laden list aimed at the listener's home.",
+   "devices": [
+    "Threat to the listener",
+    "Appeal to fear"
+   ],
+   "device_detail": [
+    {
+     "label": "Threat to the listener",
+     "kind": "move",
+     "words": "into our neighborhoods, our families, our schools"
+    },
+    {
+     "label": "Appeal to fear",
+     "kind": "fallacy",
+     "words": "to get the poison into"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "to get the poison into our neighborhoods, our families, our schools."
+  },
+  "bust-8": {
+   "status": "scored",
+   "score": 2.2,
+   "dial": "overplaying",
+   "move": "none",
+   "dial_reason": "Gives the speaker's own side, President Trump and his designation, credit for the seizure with no link shown in the line.",
+   "reason": "Credits the result to President Trump's designation, a warm framing choice in otherwise plain words.",
+   "devices": [
+    "Self-praise"
+   ],
+   "device_detail": [
+    {
+     "label": "Self-praise",
+     "kind": "move",
+     "words": "with President Trump and his creation of"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "And it also is an indication that with President Trump and his creation of and designation of these cartels as transnational organizations, foreign terrorist organizations,"
+  },
+  "bust-9": {
+   "status": "scored",
+   "score": 2,
+   "dial": "overplaying",
+   "move": "none",
+   "dial_reason": "Names a legal mechanism, the terrorist designation, as the reason \"we have the ability to seize\"; the link is shown in the thought.",
+   "reason": "Finishes the thought crediting President Trump's designation with giving the power to seize; plain verbs with a mild tilt toward the president.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "we have the ability to seize these precursor chemicals."
+  },
+  "bust-10": {
+   "status": "scored",
+   "score": 1.4,
+   "dial": "straight",
+   "move": "none",
+   "dial_reason": "Gives a count and describes how the seizure happened, with no record, ranking or credit claim in the line.",
+   "reason": "a specific count and a plain account of the seizure, with mild emphasis in \"forced them into a port\"",
+   "devices": [
+    "Citing the record"
+   ],
+   "device_detail": [
+    {
+     "label": "Citing the record",
+     "kind": "move",
+     "words": "there was 468,000 kilograms from the high seas"
+    }
+   ],
+   "appeal": "logos",
+   "text": "Here there was 468,000 kilograms from the high seas, forced them into a port so that we can take these precursor chemicals,"
+  },
+  "bust-11": {
+   "status": "scored",
+   "score": 2.2,
+   "dial": "overplaying",
+   "move": "none",
+   "dial_reason": "Adds an unsourced size, \"two and a half billion individual doses\", to her own office's seizure result.",
+   "reason": "Finishes the seizure description by converting the haul into \"two and a half billion individual doses\", a size framing that adds weight.",
+   "devices": [
+    "Raising the stakes"
+   ],
+   "device_detail": [
+    {
+     "label": "Raising the stakes",
+     "kind": "move",
+     "words": "two and a half billion individual doses"
+    }
+   ],
+   "appeal": "logos",
+   "text": "that in the end, Kayleigh, amount to two and a half billion individual doses."
+  },
+  "bust-12": {
+   "status": "scored",
+   "score": 3,
+   "dial": "straight",
+   "move": "none",
+   "dial_reason": "Answers 'how did you do it' by enlarging the threat with 'poison' and 'murder, to torture, to kidnap'.",
+   "reason": "Calls the chemicals 'a poison' and stacks 'murder, to torture, to kidnap' to raise alarm about the cartels.",
+   "devices": [
+    "Raising the stakes",
+    "Appeal to fear"
+   ],
+   "device_detail": [
+    {
+     "label": "Raising the stakes",
+     "kind": "move",
+     "words": "willing, these cartels, to murder, to torture"
+    },
+    {
+     "label": "Appeal to fear",
+     "kind": "fallacy",
+     "words": "that is a poison"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "You know, that is a poison, that they are willing, these cartels, to murder, to torture, to kidnap."
+  },
+  "bust-13": {
+   "status": "scored",
+   "score": 2.6,
+   "dial": "overplaying",
+   "move": "none",
+   "dial_reason": "Claims credit for her own side with we are on top of it and calls the violence inevitable, with no link shown.",
+   "reason": "Calls violence inevitable and claims we are on top of it, an absolute and a self-credit stated as verdicts.",
+   "devices": [
+    "Self-praise",
+    "Raising the stakes"
+   ],
+   "device_detail": [
+    {
+     "label": "Self-praise",
+     "kind": "move",
+     "words": "we are on top of it"
+    },
+    {
+     "label": "Raising the stakes",
+     "kind": "move",
+     "words": "The violence is inevitable"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "The violence is inevitable in these sales, and we are on top of it because of the ability."
+  },
+  "bust-14": {
+   "status": "scored",
+   "score": 2.6,
+   "dial": "overplaying",
+   "move": "none",
+   "dial_reason": "Claims an unsourced first for her own side's leader, 'the first person to recognize', crediting him for the approach.",
+   "reason": "'the first person to recognize' credits the president with an unsourced first, steering praise toward her own side.",
+   "devices": [
+    "Unsupported superlative"
+   ],
+   "device_detail": [
+    {
+     "label": "Unsupported superlative",
+     "kind": "fallacy",
+     "words": "President Trump was the first person to recognize"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "And you know, President Trump was the first person to recognize that we can not only get these drugs when they're here,"
+  },
+  "bust-15": {
+   "status": "scored",
+   "score": 2.6,
+   "dial": "overplaying",
+   "move": "none",
+   "dial_reason": "Finishes a claim that Trump was the first person to see this, an unsourced first credited to the speaker's own side.",
+   "reason": "the whole thought credits President Trump as the first person to recognize the approach, an unsourced first",
+   "devices": [
+    "Self-praise"
+   ],
+   "device_detail": [
+    {
+     "label": "Self-praise",
+     "kind": "move",
+     "words": "get them before they come to our shores"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "but get them before they come to our shores."
+  },
+  "bust-16": {
+   "status": "scored",
+   "score": 1.7,
+   "dial": "straight",
+   "move": "none",
+   "dial_reason": "Working so hard is a judgment word about her own side's effort, a mild boast following the credit given to the president.",
+   "reason": "a mild warm self-description, working so hard, around a plain statement of opportunity",
+   "devices": [
+    "Self-praise"
+   ],
+   "device_detail": [
+    {
+     "label": "Self-praise",
+     "kind": "move",
+     "words": "we are working so hard"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "And that's why we are working so hard, because now we have the opportunity to stop it."
+  },
+  "bust-17": {
+   "status": "scored",
+   "score": 2.6,
+   "dial": "overplaying",
+   "move": "none",
+   "dial_reason": "A record, \"lower than ever\", claimed for her own side's results with no outside source named.",
+   "reason": "\"lower than ever\" is an unsourced superlative claimed as a result for his own side's work.",
+   "devices": [
+    "Unsupported superlative"
+   ],
+   "device_detail": [
+    {
+     "label": "Unsupported superlative",
+     "kind": "fallacy",
+     "words": "fentanyl deaths are lower than ever"
+    }
+   ],
+   "appeal": "logos",
+   "text": "And fentanyl deaths are lower than ever,"
+  },
+  "bust-18": {
+   "status": "scored",
+   "score": 2.8,
+   "dial": "overplaying",
+   "move": "none",
+   "dial_reason": "Claims a record, \"lower than ever\", for her own side's results without naming who measured it.",
+   "reason": "Completes \"fentanyl deaths are lower than ever, meth deaths are lower than ever\", an unsourced record claimed as the side's result.",
+   "devices": [
+    "Unsupported superlative",
+    "Repetition"
+   ],
+   "device_detail": [
+    {
+     "label": "Unsupported superlative",
+     "kind": "fallacy",
+     "words": "meth deaths are lower than ever"
+    },
+    {
+     "label": "Repetition",
+     "kind": "move",
+     "words": "lower than ever"
+    }
+   ],
+   "appeal": "logos",
+   "text": "meth deaths are lower than ever."
+  },
+  "bust-19": {
+   "status": "scored",
+   "score": 2.2,
+   "dial": "overplaying",
+   "move": "none",
+   "dial_reason": "Own-side credit: \"it's working\" claims the policy caused the lower deaths with no link shown in the line.",
+   "reason": "A short verdict, it's working, credits the effort without showing the link.",
+   "devices": [
+    "Self-praise"
+   ],
+   "device_detail": [
+    {
+     "label": "Self-praise",
+     "kind": "move",
+     "words": "it's working, Kayleigh"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "I mean, it's working, Kayleigh."
+  }
+ },
+ "combined_from": [
+  "runs/dial-1.json",
+  "runs/dial-2.json",
+  "runs/dial-3.json"
+ ]
+}

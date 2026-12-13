@@ -1,0 +1,857 @@
+{
+ "template": "template-meter66.html",
+ "speaker": "Jeanine Pirro",
+ "occasion": "Fox News, Saturday in America · Dec. 12, 2026",
+ "voice": {
+  "file": "clip.mp4",
+  "video": "clip.mp4",
+  "start": 0.3,
+  "end": 102.4,
+  "fade_out": 0.04,
+  "cut_note": "clip.mp4 = Fox News's own video, 'Cartels are relentless in their efforts to get drugs into US, Jeanine Pirro says' (foxnews.com/video/6409620324112, published Dec. 12, 2026; the page's own HLS stream, 1280x720, 30 fps), source seconds about 73.58 to 181.98 (only source 45 to 200 was downloaded, as src.mp4; clip second t = src.mp4 second 28.58 + t, and src.mp4 starts at about source 45). Sound untouched up to clip 101.975. Footage in clip 0.30 (5 ms RMS dips under -40 dB at src 28.865 to 28.895, between Pirro's 'Thank you for having me' and McEnany's 'You have been quite busy lately'; the two speak back to back, so the in-point is a short dip, not a full silence). From clip 101.98 the last frame is HELD by LITMUS and the sound is silence (0.025 s fade from 101.975): Pirro's 'Kayleigh.' ends about clip 101.97 (under -55 dB from 101.975 to 102.04) and McEnany's reply, 'It is, and that FTO designation ... It's an incredible accomplishment', starts at clip 102.045 and is outside; the end screen quotes it. Footage out clip 102.40 (the template closes 0.4 s earlier, at 102.00). No internal cut by LITMUS: one continuous take of the question and the whole answer. Dropped before the in point: McEnany's report on the seizure and her welcome. Dropped after: McEnany's reply and the rest of the interview (scam centers, the Jacky Liang case)."
+ },
+ "source_line": "Video and audio: Fox News, Saturday in America, December 12, 2026. Scored by the LITMUS meter on December 13.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "Kayleigh McEnany",
+   "text": "You have been quite busy lately.",
+   "at": 0.32,
+   "until": 2.22,
+   "who": "<b>Kayleigh McEnany</b> Fox News"
+  },
+  {
+   "speaker": "Kayleigh McEnany",
+   "text": "We learned this week about the largest meth precursor bust in United States history.",
+   "at": 2.24,
+   "until": 8.08,
+   "who": "<b>Kayleigh McEnany</b> Fox News"
+  },
+  {
+   "speaker": "Kayleigh McEnany",
+   "text": "How did you do it?",
+   "at": 8.12,
+   "until": 9.08,
+   "who": "<b>Kayleigh McEnany</b> Fox News"
+  },
+  {
+   "speaker": "Jeanine Pirro",
+   "text": "Well, the interesting part of this, Kayleigh, is that a year ago I was in Houston,",
+   "at": 9.12,
+   "until": 12.93,
+   "who": "<b>Jeanine Pirro</b> U.S. Attorney for D.C.",
+   "chips": [],
+   "short": "A year ago in Houston",
+   "id": "bust-c1",
+   "claim": true,
+   "heat": 1.15,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain",
+   "call_at": 12.93
+  },
+  {
+   "speaker": "Jeanine Pirro",
+   "text": "saying that we had just had the largest precursor of methamphetamine bust in American history,",
+   "at": 12.93,
+   "until": 19.5,
+   "who": "<b>Jeanine Pirro</b> U.S. Attorney for D.C.",
+   "chips": [],
+   "short": "Largest bust in history",
+   "id": "bust-c2",
+   "claim": true,
+   "heat": 2.2,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": "her side's earlier drug precursor bust",
+   "tag": {
+    "label": "Unsupported superlative",
+    "kind": "fallacy",
+    "words": "bust in American history"
+   },
+   "appeal": "ethos",
+   "use": "bigger",
+   "marks": [
+    {
+     "words": "largest precursor of methamphetamine bust",
+     "at0": 14.62,
+     "at1": 17.82
+    }
+   ]
+  },
+  {
+   "speaker": "Jeanine Pirro",
+   "text": "and this year we went back and shattered it.",
+   "at": 19.56,
+   "until": 21.64,
+   "who": "<b>Jeanine Pirro</b> U.S. Attorney for D.C.",
+   "chips": [],
+   "short": "“We went back and shattered it”",
+   "id": "bust-c3",
+   "claim": true,
+   "heat": 2.8,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": "her own side's record-breaking seizure",
+   "tag": {
+    "label": "Self-praise",
+    "kind": "move",
+    "words": "we went back and shattered it"
+   },
+   "appeal": "ethos",
+   "use": "bigger",
+   "marks": [
+    {
+     "words": "shattered it",
+     "at0": 20.89,
+     "at1": 21.66
+    }
+   ]
+  },
+  {
+   "speaker": "Jeanine Pirro",
+   "text": "We doubled it.",
+   "at": 21.66,
+   "until": 22.98,
+   "who": "<b>Jeanine Pirro</b> U.S. Attorney for D.C.",
+   "chips": [],
+   "short": "“We doubled it”",
+   "id": "bust-c4",
+   "claim": true,
+   "heat": 2.2,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": null,
+   "tag": {
+    "label": "Self-praise",
+    "kind": "move",
+    "words": "We doubled it"
+   },
+   "appeal": "ethos",
+   "use": "bigger",
+   "marks": [
+    {
+     "words": "doubled",
+     "at0": 21.85,
+     "at1": 22.51
+    }
+   ]
+  },
+  {
+   "speaker": "Jeanine Pirro",
+   "text": "And it's an indication of two things.",
+   "at": 23.0,
+   "until": 24.78,
+   "who": "<b>Jeanine Pirro</b> U.S. Attorney for D.C.",
+   "chips": [],
+   "short": "An indication of two things",
+   "id": "bust-c5",
+   "claim": false,
+   "heat": 1.2,
+   "status": "noclaim",
+   "call": null,
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "none",
+   "use": null
+  },
+  {
+   "speaker": "Jeanine Pirro",
+   "text": "It's an indication that the cartels are relentless in their determination to try to get these drugs to the United States,",
+   "at": 24.8,
+   "until": 32.7,
+   "who": "<b>Jeanine Pirro</b> U.S. Attorney for D.C.",
+   "chips": [],
+   "short": "Cartels are relentless",
+   "id": "bust-c6",
+   "claim": true,
+   "heat": 2,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": "the cartels' drive to push drugs into the U.S.",
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain",
+   "call_at": 32.7
+  },
+  {
+   "speaker": "Jeanine Pirro",
+   "text": "to get the poison into our neighborhoods, our families, our schools.",
+   "at": 32.72,
+   "until": 37.4,
+   "who": "<b>Jeanine Pirro</b> U.S. Attorney for D.C.",
+   "chips": [],
+   "short": "Poison into our neighborhoods",
+   "id": "bust-c7",
+   "claim": true,
+   "heat": 3.2,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": "the cartel drug threat to American homes and schools",
+   "tag": {
+    "label": "Threat to the listener",
+    "kind": "move",
+    "words": "into our neighborhoods, our families, our schools"
+   },
+   "appeal": "pathos",
+   "use": "bigger",
+   "marks": [
+    {
+     "words": "the poison into our neighborhoods",
+     "at0": 33.44,
+     "at1": 35.25
+    }
+   ]
+  },
+  {
+   "speaker": "Jeanine Pirro",
+   "text": "And it also is an indication that with President Trump and his creation of and designation of these cartels as transnational organizations, foreign terrorist organizations,",
+   "at": 37.44,
+   "until": 48.78,
+   "who": "<b>Jeanine Pirro</b> U.S. Attorney for D.C.",
+   "chips": [],
+   "short": "Trump's cartel designation",
+   "id": "bust-c8",
+   "claim": true,
+   "heat": 2.2,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": null,
+   "tag": {
+    "label": "Self-praise",
+    "kind": "move",
+    "words": "with President Trump and his creation of"
+   },
+   "appeal": "ethos",
+   "use": "bigger",
+   "marks": [
+    {
+     "words": "with President Trump",
+     "at0": 39.57,
+     "at1": 40.92
+    }
+   ]
+  },
+  {
+   "speaker": "Jeanine Pirro",
+   "text": "we have the ability to seize these precursor chemicals.",
+   "at": 48.8,
+   "until": 53.2,
+   "who": "<b>Jeanine Pirro</b> U.S. Attorney for D.C.",
+   "chips": [],
+   "short": "The ability to seize",
+   "id": "bust-c9",
+   "claim": true,
+   "heat": 2,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "bigger",
+   "marks": [
+    {
+     "words": "the ability to seize",
+     "at0": 49.23,
+     "at1": 50.84
+    }
+   ]
+  },
+  {
+   "speaker": "Jeanine Pirro",
+   "text": "Here there was 468,000 kilograms from the high seas, force them into a port so that we can take these precursor chemicals,",
+   "at": 53.24,
+   "until": 62.27,
+   "who": "<b>Jeanine Pirro</b> U.S. Attorney for D.C.",
+   "chips": [],
+   "short": "468,000 kilograms",
+   "id": "bust-c10",
+   "claim": true,
+   "heat": 1.4,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": {
+    "label": "Citing the record",
+    "kind": "move",
+    "words": "there was 468,000 kilograms from the high seas"
+   },
+   "appeal": "logos",
+   "use": "plain",
+   "marks": [
+    {
+     "words": "468,000 kilograms",
+     "at0": 54.23,
+     "at1": 56.61
+    }
+   ]
+  },
+  {
+   "speaker": "Jeanine Pirro",
+   "text": "that in the end, Kayleigh, amount to two and a half billion individual doses.",
+   "at": 62.29,
+   "until": 67.4,
+   "who": "<b>Jeanine Pirro</b> U.S. Attorney for D.C.",
+   "chips": [],
+   "short": "Two and a half billion doses",
+   "id": "bust-c11",
+   "claim": true,
+   "heat": 2.2,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": null,
+   "tag": {
+    "label": "Raising the stakes",
+    "kind": "move",
+    "words": "two and a half billion individual doses"
+   },
+   "appeal": "logos",
+   "use": "bigger",
+   "marks": [
+    {
+     "words": "two and a half billion individual doses",
+     "at0": 64.51,
+     "at1": 67.44
+    }
+   ]
+  },
+  {
+   "speaker": "Jeanine Pirro",
+   "text": "You know, that is a poison, that they are willing, these cartels, to murder, to torture, to kidnap.",
+   "at": 67.44,
+   "until": 74.12,
+   "who": "<b>Jeanine Pirro</b> U.S. Attorney for D.C.",
+   "chips": [],
+   "short": "Cartels: murder, torture, kidnap",
+   "id": "bust-c12",
+   "claim": true,
+   "heat": 3,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": "the danger of the seized chemicals and the cartels",
+   "tag": {
+    "label": "Raising the stakes",
+    "kind": "move",
+    "words": "willing, these cartels, to murder, to torture"
+   },
+   "appeal": "pathos",
+   "use": "plain",
+   "marks": [
+    {
+     "words": "to murder, to torture",
+     "at0": 71.49,
+     "at1": 73.16
+    }
+   ]
+  },
+  {
+   "speaker": "Jeanine Pirro",
+   "text": "The violence is inevitable in these sales, and we are on top of it because of the ability.",
+   "at": 74.16,
+   "until": 80.5,
+   "who": "<b>Jeanine Pirro</b> U.S. Attorney for D.C.",
+   "chips": [],
+   "short": "“We are on top of it”",
+   "id": "bust-c13",
+   "claim": true,
+   "heat": 2.6,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": "her side's command of the cartel threat",
+   "tag": {
+    "label": "Self-praise",
+    "kind": "move",
+    "words": "we are on top of it"
+   },
+   "appeal": "ethos",
+   "use": "bigger",
+   "marks": [
+    {
+     "words": "we are on top of it",
+     "at0": 77.45,
+     "at1": 78.31
+    }
+   ]
+  },
+  {
+   "speaker": "Jeanine Pirro",
+   "text": "And you know, President Trump was the first person to recognize that we can not only get these drugs when they're here,",
+   "at": 80.6,
+   "until": 88.68,
+   "who": "<b>Jeanine Pirro</b> U.S. Attorney for D.C.",
+   "chips": [],
+   "short": "Trump the first to recognize it",
+   "id": "bust-c14",
+   "claim": true,
+   "heat": 2.6,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": "President Trump's role in the drug crackdown",
+   "tag": {
+    "label": "Unsupported superlative",
+    "kind": "fallacy",
+    "words": "President Trump was the first person to recognize"
+   },
+   "appeal": "ethos",
+   "use": "bigger",
+   "marks": [
+    {
+     "words": "the first person to recognize",
+     "at0": 82.36,
+     "at1": 85.09
+    }
+   ]
+  },
+  {
+   "speaker": "Jeanine Pirro",
+   "text": "but get them before they come to our shores.",
+   "at": 88.7,
+   "until": 91.44,
+   "who": "<b>Jeanine Pirro</b> U.S. Attorney for D.C.",
+   "chips": [],
+   "short": "Before they reach our shores",
+   "id": "bust-c15",
+   "claim": true,
+   "heat": 2.6,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": "Trump's role as first to see the strategy",
+   "tag": {
+    "label": "Self-praise",
+    "kind": "move",
+    "words": "get them before they come to our shores"
+   },
+   "appeal": "ethos",
+   "use": "bigger",
+   "marks": [
+    {
+     "words": "before they come",
+     "at0": 89.58,
+     "at1": 90.48
+    }
+   ]
+  },
+  {
+   "speaker": "Jeanine Pirro",
+   "text": "And that's why we are working so hard, because now we have the opportunity to stop it.",
+   "at": 91.48,
+   "until": 96.16,
+   "who": "<b>Jeanine Pirro</b> U.S. Attorney for D.C.",
+   "chips": [],
+   "short": "The opportunity to stop it",
+   "id": "bust-c16",
+   "claim": true,
+   "heat": 1.7,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": {
+    "label": "Self-praise",
+    "kind": "move",
+    "words": "we are working so hard"
+   },
+   "appeal": "ethos",
+   "use": "plain",
+   "call_at": 96.16
+  },
+  {
+   "speaker": "Jeanine Pirro",
+   "text": "And fentanyl deaths are lower than ever,",
+   "at": 96.2,
+   "until": 98.86,
+   "who": "<b>Jeanine Pirro</b> U.S. Attorney for D.C.",
+   "chips": [],
+   "short": "Fentanyl deaths lower than ever",
+   "id": "bust-c17",
+   "claim": true,
+   "heat": 2.6,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": "the drop in fentanyl deaths under her side's efforts",
+   "tag": {
+    "label": "Unsupported superlative",
+    "kind": "fallacy",
+    "words": "fentanyl deaths are lower than ever"
+   },
+   "appeal": "logos",
+   "use": "bigger",
+   "marks": [
+    {
+     "words": "lower than ever",
+     "at0": 97.27,
+     "at1": 98.88
+    }
+   ]
+  },
+  {
+   "speaker": "Jeanine Pirro",
+   "text": "meth deaths are lower than ever.",
+   "at": 98.88,
+   "until": 100.22,
+   "who": "<b>Jeanine Pirro</b> U.S. Attorney for D.C.",
+   "chips": [],
+   "short": "Meth deaths lower than ever",
+   "id": "bust-c18",
+   "claim": true,
+   "heat": 2.8,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": "the drop in meth deaths",
+   "tag": {
+    "label": "Unsupported superlative",
+    "kind": "fallacy",
+    "words": "meth deaths are lower than ever"
+   },
+   "appeal": "logos",
+   "use": "bigger",
+   "marks": [
+    {
+     "words": "lower than ever",
+     "at0": 99.48,
+     "at1": 100.24
+    }
+   ]
+  },
+  {
+   "speaker": "Jeanine Pirro",
+   "text": "I mean, it's working, Kayleigh.",
+   "at": 100.24,
+   "until": 102.02,
+   "who": "<b>Jeanine Pirro</b> U.S. Attorney for D.C.",
+   "chips": [],
+   "short": "“It's working”",
+   "id": "bust-c19",
+   "claim": true,
+   "heat": 2.2,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": "the success of her own side's drug enforcement",
+   "tag": {
+    "label": "Self-praise",
+    "kind": "move",
+    "words": "it's working, Kayleigh"
+   },
+   "appeal": "ethos",
+   "use": "bigger",
+   "marks": [
+    {
+     "words": "it's working",
+     "at0": 100.67,
+     "at1": 101.49
+    }
+   ],
+   "call_at": 101.0,
+   "call_at_words": "it's working"
+  }
+ ],
+ "card": {
+  "pages": [
+   {
+    "id": "lines",
+    "title": "Line by line",
+    "at": 0.0
+   },
+   {
+    "id": "used",
+    "title": "What she used",
+    "at": 10.0
+   },
+   {
+    "id": "how",
+    "title": "How she spoke",
+    "at": 18.0
+   }
+  ],
+  "columns": [
+   {
+    "speaker": "Jeanine Pirro",
+    "name": "Jeanine Pirro",
+    "role": "U.S. Attorney for D.C.",
+    "answers": {
+     "ducked": 0,
+     "asked": 1
+    }
+   }
+  ],
+  "verdict": {
+   "Jeanine Pirro": {
+    "c": "u",
+    "stamp": "Played it up",
+    "line": "13 of 18 played it up."
+   }
+  },
+  "receipts": {
+   "Jeanine Pirro": []
+  },
+  "header": {
+   "label": "Kayleigh McEnany",
+   "text": "“How did you do it?” [the record meth bust]"
+  },
+  "answers_page": "how",
+  "parts": false,
+  "moves": true,
+  "lean": true,
+  "noUse": true,
+  "gap": 28
+ },
+ "target": {
+  "smaller": "",
+  "bigger": "the cartel drug threat to American homes and schools",
+  "source": "calls-3run.json: no line reads as made smaller by the strict rule, so there is no 'made smaller' text. What got bigger, word for word from video-readings.json inflates_what for bust-7 ('to get the poison into our neighborhoods, our families, our schools.'), the hottest played-up line (3.0).",
+  "scope": "line",
+  "from_at": 32.72
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmustimes.com",
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered"
+ },
+ "hold": {
+  "secs": 24.0
+ },
+ "reference_note": "Built from pipeline/reference/spec-reference-v1.json (Producer run pirro-meth-bust-v2-20261213, rescored with the own-side credit rule, litmus-meter a92e398; was pirro-meth-bust-20261213, friendly-interview format). Rebuild 2 (audit v1): the caption of line 10 reads 'force them into a port' (13 of 17 short Whisper windows on the audio; the scored text in the plan said 'forced', one unreleased consonant, same meaning). Rebuild 1: timing fixes after the stills check; header shortened to the question's last sentence, with what 'it' is added in brackets, to clear the footage (check_short item 19); the footage ends on Pirro's last word and McEnany's reply is quoted on the end screen. v2 (2026-12-13, Max 'Yes to both' 8:03 AM PT): rescored with the own-side credit rule (litmus-meter PR 43, a92e398): dial 3 new runs through the queue, readings, standing, host and duck readings reused from v1; verdict re-run (2.9). Count 13 of 18 (v1: 7 of 18).",
+ "clips": [
+  {
+   "speaker": "Kayleigh McEnany",
+   "at": 0.3,
+   "question": true,
+   "label": "Kayleigh McEnany",
+   "who": "<b>Kayleigh McEnany</b> Fox News",
+   "answerer": "Jeanine Pirro",
+   "asked": "“How did you do it?” [the record meth bust]"
+  },
+  {
+   "speaker": "Jeanine Pirro",
+   "at": 9.12,
+   "label": "Kayleigh McEnany",
+   "who": "<b>Jeanine Pirro</b> U.S. Attorney for D.C.",
+   "asked": "“How did you do it?” [the record meth bust]"
+  }
+ ],
+ "answer_row": {
+  "ducked": 0,
+  "answered": []
+ },
+ "deviations": {
+  "card.answers_page": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.columns": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.header": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.parts": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.receipts": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.verdict": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].chips": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].short": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].who": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].id": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "report.speakers": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.pages": "v63+ card pages; at = seconds after close (the card is not in final.mp4: the friendly end screen replaces it)",
+  "clips": "v63 clips array: one question clip (McEnany's question) and one answer clip; no cut",
+  "answer_row": "D1 duck reading (duck-read.mjs on duck-plan.json, which adds line ids and said_before): 0 Ducked of 19 lines",
+  "template": "template-meter66.html, the template producer.md names; the reference file still says 65",
+  "lines[].marks": "the underlines, written by add_marks.py from picks.json and whisper word times (producer.md step 5a; the reference predates it); rebuild 1: eight underlines' at0 moved to the onsets check_short measured on the audio (whisper word times ran up to 0.5 s early or 0.7 s late there)",
+  "standing": "F1 left-standing reading for the friendly-interview end screen (reference/method-F1.md); the reference predates the format",
+  "lines[].call_at": "template call_at (v27): claims with no underlined words land their call at their last word (the default), stated so check_short item 9 counts the needle from them; the last claim's call lands at clip 101.0, as 'it's working' ends, a second before the close",
+  "lines[].call_at_words": "the words the last claim's early call lands on (check_short item 5)"
+ },
+ "asked": "You have been quite busy lately. We learned this week about the largest meth precursor bust in United States history. How did you do it?",
+ "report": {
+  "style": "Record numbers, then credit to the president",
+  "heat": 2.9,
+  "band": "Mixed Signals",
+  "dims": [
+   [
+    "framing",
+    "How he framed it",
+    3,
+    false
+   ],
+   [
+    "language",
+    "Loaded words",
+    3,
+    false
+   ],
+   [
+    "sourcing",
+    "One-sided",
+    3,
+    false
+   ],
+   [
+    "fallacies",
+    "Faulty reasoning",
+    2.5,
+    false
+   ],
+   [
+    "structure",
+    "Built for effect",
+    2.5,
+    false
+   ]
+  ],
+  "fallacies": [
+   {
+    "name": "Unsupported superlative",
+    "words": "President Trump was the first person to recognize that we can not only get these drugs when they're here",
+    "def": "A 'most ever' left unchecked."
+   }
+  ],
+  "moves": [
+   {
+    "label": "Self-praise",
+    "n": 7,
+    "def": "Credit to her own side."
+   },
+   {
+    "label": "Raising the stakes",
+    "n": 2,
+    "def": "Makes the matter sound bigger."
+   },
+   {
+    "label": "Threat to the listener",
+    "n": 1,
+    "def": "Warns that the danger reaches you and your family."
+   },
+   {
+    "label": "Citing the record",
+    "n": 1,
+    "def": "Points to numbers or a record."
+   }
+  ],
+  "appeals": {
+   "facts": 7,
+   "trust": 9,
+   "emotion": 2
+  },
+  "hottest": {
+   "score": 3.2,
+   "text": "to get the poison into our neighborhoods, our families, our schools.",
+   "short": "…the poison into our neighborhoods, our families, our schools."
+  },
+  "use": {
+   "numbers": 7,
+   "narrower": 0,
+   "credit": 0,
+   "bigger": 13,
+   "plain": 5
+  },
+  "run": {
+   "dial": "video-dial.json",
+   "readings": "video-readings.json",
+   "verdict": "verdict.json"
+  },
+  "speakers": {
+   "Jeanine Pirro": {
+    "style": "Record numbers, then credit to the president",
+    "heat": 2.9,
+    "band": "Mixed Signals",
+    "dims": [
+     [
+      "framing",
+      "How he framed it",
+      3,
+      false
+     ],
+     [
+      "language",
+      "Loaded words",
+      3,
+      false
+     ],
+     [
+      "sourcing",
+      "One-sided",
+      3,
+      false
+     ],
+     [
+      "fallacies",
+      "Faulty reasoning",
+      2.5,
+      false
+     ],
+     [
+      "structure",
+      "Built for effect",
+      2.5,
+      false
+     ]
+    ],
+    "fallacies": [
+     {
+      "name": "Unsupported superlative",
+      "words": "President Trump was the first person to recognize that we can not only get these drugs when they're here",
+      "def": "A 'most ever' left unchecked."
+     }
+    ],
+    "moves": [
+     {
+      "label": "Self-praise",
+      "n": 7,
+      "def": "Credit to her own side."
+     },
+     {
+      "label": "Raising the stakes",
+      "n": 2,
+      "def": "Makes the matter sound bigger."
+     },
+     {
+      "label": "Threat to the listener",
+      "n": 1,
+      "def": "Warns that the danger reaches you and your family."
+     },
+     {
+      "label": "Citing the record",
+      "n": 1,
+      "def": "Points to numbers or a record."
+     }
+    ],
+    "appeals": {
+     "facts": 7,
+     "trust": 9,
+     "emotion": 2
+    },
+    "hottest": {
+     "score": 3.2,
+     "text": "to get the poison into our neighborhoods, our families, our schools.",
+     "short": "…the poison into our neighborhoods, our families, our schools."
+    },
+    "use": {
+     "numbers": 7,
+     "narrower": 0,
+     "credit": 0,
+     "bigger": 13,
+     "plain": 5
+    }
+   }
+  }
+ },
+ "standing": {
+  "source": "standing.json (F1, 3 runs, majority)",
+  "claims": 13,
+  "left_standing": 13
+ }
+}

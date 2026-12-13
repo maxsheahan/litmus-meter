@@ -1,0 +1,42 @@
+{
+ "scored_at": "2026-12-13T12:58:16.095Z",
+ "cost_usd": 0,
+ "lines": {
+  "host-1": {
+   "status": "noclaim",
+   "score": 1.3,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"Quite busy lately\" is a casual remark to the guest that neither enlarges nor shrinks anything.",
+   "reason": "A friendly opener to the guest, \"quite busy lately\", that asserts nothing loaded.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "You have been quite busy lately."
+  },
+  "host-2": {
+   "status": "scored",
+   "score": 1.3,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"Largest meth precursor bust in United States history\" is a superlative tied to a checkable record and frames the question plainly.",
+   "reason": "Neutral \"we learned\" with a superlative tied to a specific record, the largest bust in U.S. history.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "We learned this week about the largest meth precursor bust in United States history."
+  },
+  "host-3": {
+   "status": "noclaim",
+   "score": 1.3,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A plain question asking how the bust was done; it neither enlarges nor shrinks anything.",
+   "reason": "A short, plain question to the guest with no loaded words; it only assumes the bust was her office's work.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "How did you do it?"
+  }
+ }
+}

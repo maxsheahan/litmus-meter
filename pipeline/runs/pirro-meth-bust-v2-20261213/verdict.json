@@ -1,0 +1,82 @@
+{
+ "verdict": {
+  "score": 2.9,
+  "band": "Mixed Signals",
+  "base": 2.86,
+  "raised": [],
+  "dims": {
+   "framing": 3,
+   "language": 3,
+   "sourcing": 3,
+   "fallacies": 2.5,
+   "structure": 2.5
+  },
+  "fallacies": [
+   {
+    "name": "Unsupported superlative",
+    "words": "President Trump was the first person to recognize that we can not only get these drugs when they're here",
+    "def": "A 'most ever' with nothing to check it against."
+   }
+  ]
+ },
+ "style_name": "Record numbers, then credit to the president",
+ "summary_text": "The speaker said that a year ago she announced the largest seizure of methamphetamine precursor chemicals in American history, and that this year her office doubled that amount. She said 468,000 kilograms were taken from a ship on the high seas and forced into port, and that the chemicals amounted to two and a half billion doses. The speaker said the seizure was possible because President Trump designated the cartels as foreign terrorist organizations. She said the cartels commit murder, torture and kidnapping, and she claimed that fentanyl and methamphetamine deaths are lower than ever.",
+ "why": "Victory and threat framing such as \"we went back and shattered it\" and \"the poison into our neighborhoods\" sits beside a credit claim for the president with no other view offered.",
+ "line_stats": {
+  "lines": 18,
+  "score": 2.3,
+  "band": "Grounded",
+  "counts": {
+   "Proportionate": 2,
+   "Grounded": 8,
+   "Mixed Signals": 8,
+   "Running Hot": 0,
+   "Hyperbolic": 0
+  },
+  "hottest": [
+   {
+    "seq": 6,
+    "text": "to get the poison into our neighborhoods, our families, our schools.",
+    "score": 3.2,
+    "reason": "The whole thought pairs \"relentless\" cartels with \"the poison\" reaching \"our families, our schools\", a fear-laden list aimed at the listener's home."
+   },
+   {
+    "seq": 11,
+    "text": "You know, that is a poison, that they are willing, these cartels, to murder, to torture, to kidnap.",
+    "score": 3,
+    "reason": "Calls the chemicals 'a poison' and stacks 'murder, to torture, to kidnap' to raise alarm about the cartels."
+   },
+   {
+    "seq": 2,
+    "text": "and this year we went back and shattered it.",
+    "score": 2.8,
+    "reason": "Shattered turns her office's own repeat record into a victory claim with no outside measure named."
+   }
+  ],
+  "calmest": [
+   {
+    "seq": 0,
+    "text": "Well, the interesting part of this, Kayleigh, is that a year ago I was in Houston,",
+    "score": 1.15,
+    "reason": "plain setup naming a time and place, \"a year ago I was in Houston\""
+   },
+   {
+    "seq": 9,
+    "text": "Here there was 468,000 kilograms from the high seas, forced them into a port so that we can take these precursor chemicals,",
+    "score": 1.4,
+    "reason": "a specific count and a plain account of the seizure, with mild emphasis in \"forced them into a port\""
+   }
+  ]
+ },
+ "cost_usd": 0,
+ "verdict_runs": [
+  2.9,
+  2.9,
+  3
+ ],
+ "style_runs": [
+  "Record bust credited to the president",
+  "Record numbers, then credit to the president",
+  "Record numbers, credit to the president"
+ ]
+}
