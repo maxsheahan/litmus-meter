@@ -10,6 +10,10 @@ makes a video public.
 
 Usage: upload_youtube.py <video.mp4> <package.json> [thumbnail.jpg|png]
 Env LITMUS_UPLOAD_PRIVACY: "private" (default) or "unlisted".
+Env LITMUS_UPLOAD_HOLD=1: add the tag litmus-hold. publish_due.py never makes a held video public unless a run names
+  its id in --ids (2026-12-13: the hand-approved Kiss the Ring countdown, uploaded unlisted, went public by itself
+  with the day's sweep; "An upload meant to be unlisted must not go public by itself"). Use it for every upload that
+  is not a scheduled daily Short: hand-approved cuts, countdowns, long forms.
   package.json = {"title": "...", "description": "...", "tags": ["..."], "category_id": "25"}
 Env (never printed): YT_CLIENT_ID, YT_REFRESH_TOKEN, and YT_CLIENT_SECRET only when running outside the cloud.
 In the "LITMUS Shorts" cloud environment the client secret is a network secret: the proxy adds HTTP Basic client
@@ -25,6 +29,7 @@ import json, os, sys, urllib.error, urllib.parse, urllib.request
 ALLOWED_PRIVACY = ("private", "unlisted")  # never "public"; see docstring
 MAX_SHORT_SECONDS = 180
 AUTO_TAG = "litmus-auto"
+HOLD_TAG = "litmus-hold"  # publish_due.py skips it unless its id is named in --ids
 
 
 def die(msg):
@@ -38,6 +43,14 @@ def upload_privacy(env=None):
     if value not in ALLOWED_PRIVACY:
         die(f"LITMUS_UPLOAD_PRIVACY={value!r} refused: only private or unlisted (going public is publish_due.py at 6 PM PT)")
     return value
+
+
+def upload_tags(tags, env=None):
+    """The tags to upload with: the package's, then litmus-auto, then litmus-hold when LITMUS_UPLOAD_HOLD is set."""
+    env = os.environ if env is None else env
+    hold = (env.get("LITMUS_UPLOAD_HOLD") or "").strip().lower() in ("1", "true", "yes")
+    out = [t for t in tags if t not in (AUTO_TAG, HOLD_TAG)] + [AUTO_TAG]
+    return out + [HOLD_TAG] if hold else out
 
 
 def access_token():
@@ -70,7 +83,7 @@ def main():
     title, desc, tags = pkg.get("title", ""), pkg.get("description", ""), pkg.get("tags", [])
     # Marker for the cross-post watcher (Max 2026-12-04: cross-post only after he makes the Short Public). Tags are
     # visible only to the channel owner and the API; Shorts uploaded any other way never carry it, so never double-post.
-    tags = [t for t in tags if t != AUTO_TAG] + [AUTO_TAG]
+    tags = upload_tags(tags)
     if not title or len(title) > 100:
         die("title must be 1-100 characters")
     if len(desc.encode()) > 5000:

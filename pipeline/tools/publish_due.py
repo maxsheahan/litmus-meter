@@ -8,7 +8,9 @@ that going public at 6 PM also counts as his cross-post approval, so crosspost_p
 A video is due only when ALL of these hold, read from YouTube itself:
   - it is on the LITMUS channel's uploads and carries the owner-only tag litmus-auto (set by upload_youtube.py);
   - it is UNLISTED now (a private video is waiting for Max's own review and is never touched);
-  - YouTube's publishedAt (the upload time) falls on today's Pacific date.
+  - YouTube's publishedAt (the upload time) falls on today's Pacific date;
+  - it does NOT carry litmus-hold (upload_youtube.py with LITMUS_UPLOAD_HOLD=1), unless this run names its id in
+    --ids. 2026-12-13: a hand-approved countdown uploaded unlisted went public by itself with the day's sweep.
 Nothing else is changed: the script sets privacyStatus to public and keeps the other status fields as they were.
 
 Usage: publish_due.py [--dry-run] [--date YYYY-MM-DD] [--ids ID,ID]     (default date: today, Pacific)
@@ -23,7 +25,7 @@ import json, os, sys, urllib.error, urllib.parse, urllib.request
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from upload_youtube import AUTO_TAG, access_token  # noqa: E402
+from upload_youtube import AUTO_TAG, HOLD_TAG, access_token  # noqa: E402
 
 API = "https://www.googleapis.com/youtube/v3/"
 PACIFIC = ZoneInfo("America/Los_Angeles")
@@ -43,7 +45,10 @@ def due_ids(videos, date, only=None):
         if only is not None and v["id"] not in only:
             continue
         snip, status = v.get("snippet") or {}, v.get("status") or {}
-        if AUTO_TAG not in (snip.get("tags") or []):
+        tags = snip.get("tags") or []
+        if AUTO_TAG not in tags:
+            continue
+        if HOLD_TAG in tags and (only is None or v["id"] not in only):
             continue
         if status.get("privacyStatus") != "unlisted":
             continue
