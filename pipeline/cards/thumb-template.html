@@ -99,23 +99,16 @@ const L = {
     if (d.tally) h += `<div class="hl" data-text style="left:56px;top:${560 + Math.ceil(rest.length / 2) * 440 + 20}px;font-size:76px;font-stretch:80%">${acc(d.tally)}</div>`;
     return h;
   },
+  // Daily Deep Dive (Max 2026-12-13 "Deep dive sucks too": the 12-12 card packed in series tag, story words, a row of
+  // faces, heat lane and played-down count). Now: one big face, the name, and the story in 3 to 5 plain words.
   deepdive(d) {
-    const P = d.panels; let h = BRAND;
+    const p = d.panels[0];
+    let h = `<div class="ph" style="left:0;top:0;width:1080px;height:1320px;background-image:url('${p.photo}');background-size:cover;background-position:${p.focus || "50% 20%"}"></div>`;
+    h += `<div class="fade" style="top:860px;height:460px;background:linear-gradient(transparent,var(--ink))"></div>` + TOPFADE + BRAND;
     h += `<div class="series" data-text>${esc(d.series || "Daily Deep Dive")}</div>`;
-    h += `<div class="hl" data-text style="left:56px;top:270px;font-size:${d.headline.replace(/[*_]/g, "").length > 12 ? 168 : 230}px;white-space:normal;width:980px">${acc(d.headline).replace(/\n/g, "<br>")}</div>`;
-    const y = 600, H = 680, n = P.length, W = Math.floor((1040 - (n - 1) * 12) / n);
-    P.forEach((p, i) => {
-      const x = 20 + i * (W + 12);
-      h += photo(p, x, y, W, H, `background-size:cover;background-position:${p.focus || "50% 15%"}`);
-      h += `<div class="name" data-text style="left:${x}px;top:${y + H - 4}px;width:${W}px;font-size:${n > 3 ? 40 : 50}px;text-align:center">${esc(p.name)}</div>`;
-    });
-    const ly = 1580, dots = d.heat.dots, lo = Math.min(...dots), hi = Math.max(...dots);
-    h += `<div class="lane" style="top:${ly}px"></div>`;
-    dots.forEach((v) => { const c = v >= 2.5 ? "var(--up2)" : v <= 1.5 ? "var(--down2)" : "#d7a27a";
-      h += `<div class="dot" style="left:${60 + (v - 1) / 4 * 960}px;top:${ly - 12}px;background:${c}"></div>`; });
-    h += `<div class="sc" data-text style="left:60px;top:${ly + 56}px;color:var(--down2)">Calm ${lo.toFixed(1)}</div>`;
-    h += `<div class="sc" data-text style="right:60px;top:${ly + 56}px;color:var(--up2)">Hot ${hi.toFixed(1)}</div>`;
-    if (d.tally) h += `<div class="hl" data-text style="left:56px;top:1410px;font-size:84px;font-stretch:80%">${acc(d.tally)}</div>`;
+    h += `<div class="hl" data-text style="left:50px;top:1130px;font-size:${fit(p.name.length, 300, 170, 1800)}px">${esc(p.name)}</div>`;
+    const w = d.words.replace(/[*_]/g, "").length;
+    h += `<div class="hl" data-text style="left:56px;top:1420px;font-size:${w > 22 ? 118 : 140}px;font-stretch:80%;line-height:.92;white-space:normal;width:970px">${acc(d.words)}</div>`;
     return h;
   },
 };
