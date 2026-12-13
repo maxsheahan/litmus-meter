@@ -82,7 +82,7 @@ if os.environ.get("GAIN_INIT"):   # lf1e: start from an earlier mix's converged 
     g0 = {float(k_): v_ for k_, v_ in json.load(open(os.environ["GAIN_INIT"]))["gains_db"].items()}
     for a_ in gain:
         n_ = min(g0, key=lambda k_: abs(k_ - a_))
-        if abs(n_ - a_) < 0.02: gain[a_] = g0[n_]
+        if abs(n_ - a_) < 0.02 and not any(r_[1] == a_ and r_[0].split()[0] in NOSPEECH for r_ in REG): gain[a_] = g0[n_]
 ADJ = json.load(open(os.environ["GATE_D_ADJ"])) if os.environ.get("GATE_D_ADJ") else {}
 def bps():
     pts = [(0.0, gain[REG[0][1]])]
@@ -112,8 +112,9 @@ for it in range(16):
     BW, mg = duck(); res = []
     for n, a, b in REG:
         i0, i1 = int(a * SR), int(b * SR); sp, bd = CK.lufs(SPW[i0:i1].mean(1)), CK.lufs(BW[i0:i1].mean(1))
+        if n.split()[0] in NOSPEECH:   # ktr: cards have no speech; the bed comes up to CARD_LUFS there (checked before the speech test, which skips them)
+            bd_ = bd if np.isfinite(bd) else -70.0; res.append((n, round(a, 2), round(b, 2), None, round(bd_, 1), None)); gain[a] += min(12.0, CARD_LUFS - bd_); continue
         if not np.isfinite(sp) or not np.isfinite(bd): res.append((n, round(a, 2), round(b, 2), None, None, None)); continue
-        if n.split()[0] in NOSPEECH: res.append((n, round(a, 2), round(b, 2), None, round(bd, 1), None)); gain[a] += CARD_LUFS - bd; continue   # ktr: cards have no speech; the bed comes up to CARD_LUFS there
         res.append((n, round(a, 2), round(b, 2), round(sp, 1), round(bd, 1), round(sp - bd, 1))); gain[a] += (sp - bd) - 19.5
     bad = [r for r in res if (r[5] is not None and not 19.0 <= r[5] <= 20.0) or (r[5] is None and r[4] is not None and abs(r[4] - CARD_LUFS) > 0.6)]
     print("pass", it + 1, "regions", len(res), "cap min gain dB", round(mg, 1), "outside 19-20:", json.dumps(bad[:8]))

@@ -592,6 +592,7 @@ svg.sg{height:176px}   /* (M13) */
 .vbx.off{visibility:hidden}   /* (K2) no empty call box before a segment's first call (Hannity has none) */
 .lg.nocall .lghd,.lg.nocall .lrw{grid-template-columns:64px 196px 330px 330px minmax(0,1fr)}   /* (K3) scoreboard without a Call column (Max: who glazed whom + the line) */
 .slate .ln{font-size:52px;line-height:1.2}   /* (K4) the glaze line is the slate's headline now */
+body:has(.vbx.off) .reads .rd:first-child{visibility:hidden}   /* (K5) heat readout hidden until the segment's first call lights, as the Short (v66k) */
 </style>
 <script>
 const RAMP=["#C0C9CE","#B7AE8E","#C1893C","#C05A16","#AD3118"];

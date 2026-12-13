@@ -50,11 +50,11 @@ for L in lines:
 P={p['seg']+p['kind']:p for p in tape['pieces']}
 def sl(seg,kind): return P[seg+kind]['at'],P[seg+kind]['secs']
 # Max 2026-12-13 8:53 AM (card "Who glazed whom + the line"): no verdict stamp; each slate names who was glazed and quotes the line
-V={'pirro':("Jeanine Pirro","To her boss, President Trump","“President Trump was the first person to recognize that we can … get them before they come to our shores.”"),
-   'hannity':("Sean Hannity","To Marco Rubio, Patriot of the Year","“Tonight's Patriot of the Year is living proof that it is alive and well today.”"),
-   'dolan':("James Dolan","To President Trump, with a ring","“First time ever that a president has received one of these rings.”"),
-   'mullin':("Markwayne Mullin","To his boss, President Trump","“It's because of President Trump's leadership and the team that he has put together.”"),
-   'patel':("Kash Patel","To his boss, President Trump","“The greatest president in U.S. history … is now officially made a special agent.”")}
+V={'pirro':("Jeanine Pirro","On Trump","“President Trump was the first person to recognize…”"),
+   'hannity':("Sean Hannity","On Rubio, his Patriot of the Year","“living proof”"),
+   'dolan':("James Dolan","To Trump","“First time ever that a president has received one of these rings.”"),
+   'mullin':("Markwayne Mullin","On his boss","“because of President Trump's leadership”"),
+   'patel':("Kash Patel","To his boss","“the greatest president in U.S. history”")}   # word for word as the Short's slates (top-5 thread, 2026-12-13 17:08Z)
 NC={'pirro':("Jeanine Pirro","U.S. attorney for D.C. · With Kayleigh McEnany on Fox News · Dec. 12"),
     'hannity':("Sean Hannity","Fox News host · Introducing Marco Rubio, Patriot of the Year · Dec. 10"),
     'dolan':("James Dolan","Knicks owner · Bringing President Trump a ring · White House · Dec. 7"),
@@ -71,11 +71,11 @@ def thumb(t,crop):
     return "data:image/jpeg;base64,"+base64.b64encode(open(f,'rb').read()).decode()
 TH={'pirro':(P['pirroPart' if False else 'pirropart']['at']+60,"1152:648:600:120"),'hannity':(P['hannitypart']['at']+30,"1152:648:384:60"),'dolan':(P['dolanpart']['at']+12,"1152:648:384:200"),
     'mullin':(P['mullinpart']['at']+20,"1152:648:600:100"),'patel':(P['patelpart']['at']+62,"1152:648:384:120")}
-LED=[('5','Jeanine Pirro','U.S. attorney for D.C.','Her boss, President Trump',"“President Trump was the first”"),
-     ('4','Sean Hannity','Fox News host','Marco Rubio',"“Living proof” of the American dream"),
-     ('3','James Dolan','Knicks owner','President Trump',"“First time ever” a president got the ring"),
-     ('2','Markwayne Mullin','Homeland Security Secretary','His boss, President Trump',"“President Trump's leadership”"),
-     ('1','Kash Patel','FBI director','His boss, President Trump',"“The greatest president in U.S. history”")]
+LED=[('5','Jeanine Pirro','U.S. attorney for D.C.','Trump',"“President Trump was the first person to recognize…”"),
+     ('4','Sean Hannity','Fox News host','Rubio, his Patriot of the Year',"“living proof”"),
+     ('3','James Dolan','Knicks owner','Trump',"“First time ever that a president has received one of these rings.”"),
+     ('2','Markwayne Mullin','Homeland Security Secretary','His boss, Trump',"“because of President Trump's leadership”"),
+     ('1','Kash Patel','FBI director','His boss, Trump',"“the greatest president in U.S. history”")]
 segn={'5':'pirro','4':'hannity','3':'dolan','2':'mullin','1':'patel'}
 a,s=sl('ledger','ledger')
 slates.append(dict(at=a,secs=s,kind="ledger",num="",name="",kicker="LITMUS · Report card",title="Kiss the Ring: the week's top 5 glazes",cols=["No.","","Who","Glazing","The line"],nocall=True,
