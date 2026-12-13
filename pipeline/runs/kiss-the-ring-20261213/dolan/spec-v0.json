@@ -1,0 +1,177 @@
+{
+ "template": "template-meter66.html",
+ "speaker": "James Dolan",
+ "occasion": "White House Oval Office \u00b7 Dec. 7, 2026",
+ "voice": {
+  "file": "clip-clean.mp4",
+  "video": "clip-clean.mp4",
+  "start": 0.0,
+  "end": 16.05,
+  "fade_out": 0.04,
+  "cut_note": "clip.mp4 = Fox News's own vertical clip of the Knicks' White House visit (foxnews.com/video/6409432957112, 324x576, the only form found), source seconds 9.0 to 25.05, clip t = source 9.0 + t; the clip used is clip-clean.mp4, the same frames with Fox's burned-in word captions removed (ffmpeg delogo x=40 y=360 w=250 h=42). In at clip 0.0, after Trump's 'long time.' Out at clip 16.05 in the dip before Trump's 'That's pretty impressive' (source 25.05-25.10 at -41 dB; a whisper of the tail from 25.05 starts 'That's pretty impressive'). The visit was Monday Dec. 7 (Fox's page is dated Dec. 8). No internal cut."
+ },
+ "source_line": "Video and audio: Fox News, White House, December 7, 2026. Scored by the LITMUS meter on December 13.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "James Dolan",
+   "text": "On behalf of myself and the entire Knicks organization, we would love to present President Trump with a genuine player championship ring.",
+   "at": 0.0,
+   "until": 11.5,
+   "who": "<b>James Dolan</b> New York Knicks owner",
+   "chips": [],
+   "short": "A genuine player championship ring",
+   "id": "ring-c1",
+   "claim": false,
+   "heat": 1.2,
+   "status": "noclaim",
+   "call": null,
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": null,
+   "use": null
+  },
+  {
+   "speaker": "James Dolan",
+   "text": "First time ever that a president has received one of these rings.",
+   "at": 11.6,
+   "until": 15.95,
+   "who": "<b>James Dolan</b> New York Knicks owner",
+   "chips": [],
+   "short": "\u201cFirst time ever\u201d",
+   "id": "ring-c2",
+   "claim": true,
+   "heat": 1.8,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": "the significance of the ring given to the president",
+   "tag": null,
+   "appeal": "ethos",
+   "use": "bigger"
+  }
+ ],
+ "card": {
+  "pages": [
+   {
+    "id": "lines",
+    "title": "Line by line",
+    "at": 0.0
+   }
+  ],
+  "columns": [
+   {
+    "speaker": "James Dolan",
+    "name": "James Dolan",
+    "role": "New York Knicks owner",
+    "answers": {
+     "ducked": 0,
+     "asked": 0
+    }
+   }
+  ],
+  "verdict": {},
+  "receipts": {
+   "James Dolan": []
+  },
+  "header": {
+   "label": "Oval Office, Dec. 7",
+   "text": "Dolan gives Trump a Knicks championship ring"
+  },
+  "parts": false,
+  "moves": true,
+  "lean": true,
+  "noUse": true,
+  "gap": 28
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmustimes.com",
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered"
+ },
+ "hold": {
+  "secs": 6.2
+ },
+ "reference_note": "Built for the Kiss the Ring countdown (kiss-the-ring-20261213); kind A segment, no question was asked.",
+ "clips": [
+  {
+   "speaker": "James Dolan",
+   "at": 0.0,
+   "label": "Oval Office, Dec. 7",
+   "who": "<b>James Dolan</b> New York Knicks owner",
+   "asked": "Dolan gives Trump a Knicks championship ring"
+  }
+ ],
+ "answer_row": {
+  "ducked": 0,
+  "answered": []
+ },
+ "deviations": {
+  "clips": "one clip, no question: a prepared remark, not an exchange",
+  "card": "kind C segments show no report card",
+  "answer_row": "no question asked, so no duck reading (D1 not applicable)",
+  "template": "template-meter66.html"
+ },
+ "asked": "Dolan gives Trump a Knicks championship ring",
+ "report": {
+  "style": "not scored",
+  "heat": 1.8,
+  "band": "Proportionate",
+  "dims": [
+   [
+    "framing",
+    "How he framed it",
+    1.8,
+    false
+   ],
+   [
+    "language",
+    "Loaded words",
+    1.8,
+    false
+   ],
+   [
+    "sourcing",
+    "One-sided",
+    1.8,
+    false
+   ],
+   [
+    "fallacies",
+    "Faulty reasoning",
+    1.8,
+    false
+   ],
+   [
+    "structure",
+    "Built for effect",
+    1.8,
+    false
+   ]
+  ],
+  "fallacies": [],
+  "moves": [],
+  "appeals": {
+   "facts": 0,
+   "trust": 1,
+   "emotion": 0
+  },
+  "hottest": {
+   "score": 1.8,
+   "text": "First time ever that a president has received one of these rings."
+  },
+  "use": {
+   "numbers": 0,
+   "narrower": 0,
+   "credit": 0,
+   "bigger": 1,
+   "plain": 0
+  },
+  "run": {
+   "dial": "video-dial.json",
+   "readings": "video-readings.json",
+   "verdict": "verdict.json"
+  }
+ }
+}

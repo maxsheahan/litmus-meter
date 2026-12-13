@@ -1,0 +1,98 @@
+{
+ "template": "template-meter66.html",
+ "speaker": "Kash Patel",
+ "occasion": "FBI National Academy graduation, Quantico · Dec. 10, 2026",
+ "voice": {
+  "file": "clip.mp4",
+  "video": "clip.mp4",
+  "start": 0.0,
+  "end": 13.6,
+  "fade_out": 0.04,
+  "cut_note": "clip.mp4 = Fox News's own video of the FBI National Academy graduation remarks (foxnews.com/video/6409519102112, 1280x720, the page's HLS stream), source seconds 110.0 to 124.2, clip t = source 110.0 + t. Starts after six seconds of applause; Patel's 'Furthermore' begins clip 0.04. Out at clip 13.6, after 'Trump.' (ends 13.36), before the crowd. No internal cut. Dropped before: Patel certifying the president met the course requirements. Dropped after: applause and Trump's reply."
+ },
+ "source_line": "Video and audio: Fox News, FBI National Academy graduation, December 10, 2026. Scored by the LITMUS meter on December 13.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "Kash Patel",
+   "text": "Furthermore, and it's only right that the greatest president in U.S. history that services law enforcement is now officially made a special agent of the Federal Bureau of Investigation.",
+   "at": 0.04,
+   "until": 9.58,
+   "who": "<b>Kash Patel</b> FBI Director",
+   "chips": [],
+   "short": "“The greatest president in U.S. history”",
+   "id": "agent-c1"
+  },
+  {
+   "speaker": "Kash Patel",
+   "text": "Ladies and gentlemen, special agent, President Donald J. Trump.",
+   "at": 9.6,
+   "until": 13.36,
+   "who": "<b>Kash Patel</b> FBI Director",
+   "chips": [],
+   "short": "“Special agent, President Donald J. Trump”",
+   "id": "agent-c2"
+  }
+ ],
+ "card": {
+  "pages": [
+   {
+    "id": "lines",
+    "title": "Line by line",
+    "at": 0.0
+   }
+  ],
+  "columns": [
+   {
+    "speaker": "Kash Patel",
+    "name": "Kash Patel",
+    "role": "FBI Director",
+    "answers": {
+     "ducked": 0,
+     "asked": 0
+    }
+   }
+  ],
+  "verdict": {},
+  "receipts": {
+   "Kash Patel": []
+  },
+  "header": {
+   "label": "FBI Academy graduation",
+   "text": "Patel introduces President Trump"
+  },
+  "parts": false,
+  "moves": true,
+  "lean": true,
+  "noUse": true,
+  "gap": 28
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmustimes.com",
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered"
+ },
+ "hold": {
+  "secs": 24.0
+ },
+ "reference_note": "Built for the Kiss the Ring countdown (kiss-the-ring-20261213); kind A segment, no question was asked.",
+ "clips": [
+  {
+   "speaker": "Kash Patel",
+   "at": 0.04,
+   "label": "FBI Academy graduation",
+   "who": "<b>Kash Patel</b> FBI Director",
+   "asked": "Patel introduces President Trump"
+  }
+ ],
+ "answer_row": {
+  "ducked": 0,
+  "answered": []
+ },
+ "deviations": {
+  "clips": "one clip, no question: a prepared remark, not an exchange",
+  "card": "kind C segments show no report card",
+  "answer_row": "no question asked, so no duck reading (D1 not applicable)",
+  "template": "template-meter66.html"
+ }
+}

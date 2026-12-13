@@ -1,0 +1,51 @@
+{
+ "format": "countdown",
+ "scored_on": "December 12 and 13",
+ "slate_secs": 3.0,
+ "occasion": "Kiss the Ring: the week's top 5 glazes",
+ "segments": [
+  {
+   "spec": "pirro/spec-v1.json",
+   "credit": "Fox News, Saturday in America",
+   "window": [
+    80.55,
+    102.4
+   ],
+   "name": "Jeanine Pirro",
+   "role": "U.S. Attorney for D.C.",
+   "why": "Credits Trump first, then says deaths are lower than ever."
+  },
+  {
+   "spec": "hannity/spec-v1.json",
+   "credit": "Fox Nation, Patriot Awards",
+   "name": "Sean Hannity",
+   "role": "Fox News host",
+   "why": "Warm words for Rubio. No claim stretched."
+  },
+  {
+   "spec": "dolan/spec-v1.json",
+   "credit": "Fox News",
+   "name": "James Dolan",
+   "role": "New York Knicks owner",
+   "why": "Hands Trump a player's ring. Calls it a first."
+  },
+  {
+   "spec": "mullin/spec-v1.json",
+   "credit": "Fox News, My View with Lara Trump",
+   "window": [
+    31.57,
+    49.74
+   ],
+   "name": "Markwayne Mullin",
+   "role": "Homeland Security Secretary",
+   "why": "Credits the drop in overdoses to Trump's leadership."
+  },
+  {
+   "spec": "patel/spec-v1.json",
+   "credit": "Fox News",
+   "name": "Kash Patel",
+   "role": "FBI Director",
+   "why": "Calls Trump the greatest president in U.S. history."
+  }
+ ]
+}
