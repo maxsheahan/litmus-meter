@@ -6,7 +6,12 @@ Flow (developers.facebook.com/docs/video-api/guides/reels-publishing): POST /{pa
 upload the bytes to rupload.facebook.com, POST /{page}/video_reels upload_phase=finish video_state=PUBLISHED.
 Meta caps API Reels at 30 per Page per rolling 24 h.
 
-Usage: crosspost_facebook.py <final.mp4> <caption.txt>   (caption = package.json social_text, checked by social_text.py)
+Usage: crosspost_facebook.py <final.mp4> <caption.txt> [--as reel|video|link] [--file-url URL] [--link URL]
+  reel   (default) the Reels API above; Meta allows 3 to 90 s there.
+  video  a Page video of any length, fetched by Facebook from --file-url (the run file's public raw GitHub URL):
+         POST /{page}/videos file_url + description (Max 2026-12-13 "Cross post always": deep dives run past 90 s).
+  link   no file (long form over 50 MB is not committed): POST /{page}/feed message + link (the YouTube URL).
+(caption = package.json social_text, checked by social_text.py)
 Token: in the "LITMUS Shorts" cloud environment the Page token is a network secret (the proxy adds it), so leave
 FB_PAGE_TOKEN unset there; set it locally. FB_PAGE_ID defaults to the Litmus News Page.
 Prints one JSON line: {"platform": "facebook", "video_id", "url"}. Stdlib only.
@@ -39,13 +44,41 @@ def graph_auth():
     return {"Authorization": "Bearer " + TOKEN} if TOKEN else {}
 
 
+def opt(args, name):
+    if name in args:
+        i = args.index(name)
+        if i + 1 >= len(args):
+            die(f"{name} needs a value")
+        val = args[i + 1]
+        del args[i:i + 2]
+        return val
+    return None
+
+
 def main():
-    if len(sys.argv) != 3:
-        die("usage: crosspost_facebook.py <final.mp4> <caption.txt>")
-    video, caption = sys.argv[1], open(sys.argv[2]).read().strip()
+    args = sys.argv[1:]
+    mode = opt(args, "--as") or "reel"
+    file_url, link = opt(args, "--file-url"), opt(args, "--link")
+    if len(args) != 2 or mode not in ("reel", "video", "link"):
+        die("usage: crosspost_facebook.py <final.mp4> <caption.txt> [--as reel|video|link] [--file-url URL] [--link URL]")
+    video, caption = args[0], open(args[1]).read().strip()
     problems = check(caption)
     if problems:
         die("refusing to post without proper words: " + "; ".join(problems))
+    if mode == "video":
+        if not (file_url or "").startswith("https://"):
+            die("--as video needs --file-url https://...")
+        r = call(GRAPH + f"{PAGE}/videos", {"file_url": file_url, "description": caption, "published": "true"}, graph_auth())
+        vid = r.get("id") or die(f"no id in /videos response: {r}")
+        print(json.dumps({"platform": "facebook", "video_id": vid, "as": "video", "url": f"https://www.facebook.com/{PAGE}/videos/{vid}"}))
+        return
+    if mode == "link":
+        if not (link or "").startswith("https://"):
+            die("--as link needs --link https://...")
+        r = call(GRAPH + f"{PAGE}/feed", {"message": caption, "link": link}, graph_auth())
+        pid = r.get("id") or die(f"no id in /feed response: {r}")
+        print(json.dumps({"platform": "facebook", "post_id": pid, "as": "link", "url": f"https://www.facebook.com/{pid}"}))
+        return
     size = os.path.getsize(video)
     start = call(GRAPH + f"{PAGE}/video_reels", {"upload_phase": "start"}, graph_auth())
     vid = start.get("video_id") or die(f"no video_id in start response: {start}")
