@@ -153,7 +153,7 @@ paper by 05:15` and stop. Everything below must be uploaded by 05:40.
    gate means `status: failed page_match <reasons>` in SHORT.txt and an ALERT, not an upload.
    Open on the thumbnail (Max 2026-12-13, yes; YouTube's Shorts swipe feed shows a video frame, not the custom thumbnail):
    `python3 $X/thumb_open.py $R/final.mp4 $R/thumb.jpg $R/final-open.mp4 && mv $R/final-open.mp4 $R/final.mp4` (GATE: exit 0).
-   `LITMUS_UPLOAD_PRIVACY=unlisted python3 $X/upload_youtube.py $R/final.mp4 $R/package.json $R/thumb.jpg | tee $R/upload.json`.
+   `LITMUS_UPLOAD_PRIVACY=unlisted python3 $X/upload_youtube.py $R/final.mp4 $R/package.json $R/thumb.jpg | tee $R/upload.json`. GATE: upload.json `thumbnail` must be `"set after processing"` (Max 2026-12-13: a thumbnail set during processing showed in Studio as a mid-video card); anything else = `python3 $X/set_thumbnail.py <id> $R/thumb.jpg` once processing has finished, and say so in REPORT.md.
    The 06:35 task makes it public once the live paper carries it.
 6. Hand back: `SHORT.txt` in `$R`: line 1 `slot: deep-dive`, line 2 `LITMUS-SHORT <id> unlisted <whole seconds> "<title>"
    about: lead: <the lead's headline>` (or `status: failed <step and why>`). Commit the run folder (no mp4 over 50 MB, no
