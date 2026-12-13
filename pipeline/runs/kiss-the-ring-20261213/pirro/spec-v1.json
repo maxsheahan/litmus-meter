@@ -1,5 +1,5 @@
 {
- "template": "template-meter66.html",
+ "template": "template-meter66k.html",
  "speaker": "Jeanine Pirro",
  "occasion": "Fox News, Saturday in America · Dec. 12, 2026",
  "voice": {
@@ -641,7 +641,7 @@
   "card.pages": "v63+ card pages; at = seconds after close (the card is not in final.mp4: the friendly end screen replaces it)",
   "clips": "v63 clips array: one question clip (McEnany's question) and one answer clip; no cut",
   "answer_row": "D1 duck reading (duck-read.mjs on duck-plan.json, which adds line ids and said_before): 0 Ducked of 19 lines",
-  "template": "template-meter66.html, the template producer.md names; the reference file still says 65",
+  "template": "template-meter66k.html (v66 + dashboard options, Kiss the Ring)",
   "lines[].marks": "the underlines, written by add_marks.py from picks.json and whisper word times (producer.md step 5a; the reference predates it); rebuild 1: eight underlines' at0 moved to the onsets check_short measured on the audio (whisper word times ran up to 0.5 s early or 0.7 s late there)",
   "standing": "F1 left-standing reading for the friendly-interview end screen (reference/method-F1.md); the reference predates the format",
   "lines[].call_at": "template call_at (v27): claims with no underlined words land their call at their last word (the default), stated so check_short item 9 counts the needle from them; the last claim's call lands at clip 101.0, as 'it's working' ends, a second before the close",

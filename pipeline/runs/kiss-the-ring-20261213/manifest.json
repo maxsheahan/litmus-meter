@@ -13,21 +13,21 @@
    ],
    "name": "Jeanine Pirro",
    "role": "U.S. Attorney for D.C.",
-   "why": "Credits Trump first, then says deaths are lower than ever."
+   "why": "On Trump: “President Trump was the first person to recognize…”"
   },
   {
    "spec": "hannity/spec-v1.json",
    "credit": "Fox Nation, Patriot Awards",
    "name": "Sean Hannity",
    "role": "Fox News host",
-   "why": "Warm words for Rubio. No claim stretched."
+   "why": "On Rubio, his Patriot of the Year: “living proof”"
   },
   {
    "spec": "dolan/spec-v1.json",
    "credit": "Fox News",
    "name": "James Dolan",
    "role": "New York Knicks owner",
-   "why": "Hands Trump a player's ring. Calls it a first."
+   "why": "To Trump: “First time ever that a president has received one of these rings.”"
   },
   {
    "spec": "mullin/spec-v1.json",
@@ -38,14 +38,21 @@
    ],
    "name": "Markwayne Mullin",
    "role": "Homeland Security Secretary",
-   "why": "Credits the drop in overdoses to Trump's leadership."
+   "why": "On his boss: “because of President Trump's leadership”"
   },
   {
    "spec": "patel/spec-v1.json",
    "credit": "Fox News",
    "name": "Kash Patel",
    "role": "FBI Director",
-   "why": "Calls Trump the greatest president in U.S. history."
+   "why": "To his boss: “the greatest president in U.S. history”"
   }
- ]
+ ],
+ "stamps": false,
+ "dash": {
+  "lean": false,
+  "emptyBox": false,
+  "emptyHeat": false,
+  "straightChip": false
+ }
 }
