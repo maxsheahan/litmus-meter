@@ -11,8 +11,11 @@ import { fileURLToPath } from "node:url";
 const [dataPath, out, fonts, flag, ...stills] = process.argv.slice(2);
 if (!dataPath || !out || !fonts) { console.error("usage: node focus_end_render.mjs <data.json> <out.mp4> <fontsource-dir>"); process.exit(2); }
 const here = dirname(fileURLToPath(import.meta.url));
-const page = join(mkdtempSync(join(tmpdir(), "fe-")), "focus-end.html");
-writeFileSync(page, readFileSync(join(here, "..", "cards", "focus-end.html"), "utf8").replaceAll("FONTS", "file://" + resolve(fonts)));
+// data.card picks another end card from pipeline/cards (end-friendly.html for the friendly-interview format, 2026-12-13); default focus-end.html
+const CARD = JSON.parse(readFileSync(dataPath, "utf8")).card || "focus-end.html";
+if (!/^[a-z0-9-]+\.html$/.test(CARD)) { console.error("focus_end_render: bad card name"); process.exit(2); }
+const page = join(mkdtempSync(join(tmpdir(), "fe-")), CARD);
+writeFileSync(page, readFileSync(join(here, "..", "cards", CARD), "utf8").replaceAll("FONTS", "file://" + resolve(fonts)));
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
 const errs = []; p.on("pageerror", (e) => errs.push(String(e)));
 await p.goto("file://" + page); await p.evaluate(() => document.fonts.ready);

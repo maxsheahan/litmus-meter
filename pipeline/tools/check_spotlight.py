@@ -9,7 +9,7 @@ end-data.json, render.log (render23's last line gives the body close).
 Items (each PASS / FAIL with what was measured):
  S1 file: 1080x1920, 30 fps, under 180 s, length = intro + body close + end (within 2 frames)
  S2 order: the first frames are the intro, then the body, then the end screen (luma against each part's own render)
- S3 question on screen: did-they-answer intro shows a question (ends in "?"), pivot names what was asked and the turn; the
+ S3 question on screen: did-they-answer intro shows a question (ends in "?"), pivot names what was asked and the turn, friendly shows the host's words found verbatim in spec-v1.json; the
     end screen's "Did he answer?" beat carries the question when it plays. Max 2026-12-11: "what's the question?"
  S4 intro on the beat: the bed under the intro is the Straight bed starting at file 0, unshifted (the take B hits, beats at
     0.465 + k*0.661 s, are cut to it), measured by onset cross-correlation
@@ -97,6 +97,13 @@ def main(argv):
     if fmt == "pivot":
         okq = bool((idata.get("about") or "").strip()) and bool((idata.get("turn") or "").strip())
         qmsg = "pivot intro: asked about %r, talked about %r" % (idata.get("about"), idata.get("turn"))
+    elif fmt == "friendly":   # the host's words, verbatim, need not end in "?" ("Explain the difference..."); 2026-12-13
+        nm = lambda x: re.sub(r"\s+", " ", re.sub(r"[^a-z0-9%' ]", " ", (x or "").lower().replace("\u2019", "'"))).strip()
+        q = (idata.get("asked") or "").strip()
+        sp = json.load(open(os.path.join(run, "spec-v1.json"))) if os.path.exists(os.path.join(run, "spec-v1.json")) else {}
+        host = " ".join(l["text"] for l in sp.get("lines", []) if not l.get("id"))
+        okq = len(q.split()) >= 4 and bool(host) and nm(q) in nm(host)
+        qmsg = "friendly intro: host's words %r %s in the spec's host lines" % (q, "found" if okq else "NOT found")
     else:
         q = (idata.get("asked") or "").strip(); okq = q.endswith("?") and len(q.split()) >= 4
         qmsg = "intro question: %r" % q
