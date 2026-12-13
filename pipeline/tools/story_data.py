@@ -8,7 +8,7 @@ Two inputs:
   story.json  one entry of the built snapshot's `stories` (the deep dive the paper picked): outlets, heat per report,
               markers, played-down read. Everything about HOW outlets told it comes from here, mechanically, verbatim.
   brief.json  the few lines a person or the run writes (the straight telling): kicker, headline, people (name + photo),
-              facts [{big, text}], next {big, text}, optional two_marks {A: [...], B: [...]}, optional played_think /
+              facts [{big, text}], next {big, text, why}, optional two_marks {A: [...], B: [...]}, optional played_think /
               played_know (a shorter wording of the paper's own played-down pair, same facts).
 
 Gates (exit 1, nothing written): every number in a fact, the next line and the headline appears in the story's own
@@ -67,6 +67,18 @@ def build(story, brief):
     for i, f in enumerate(brief["facts"]):
         check_text(f"fact {i+1}", f["big"] + " " + f["text"])
     check_text("next", brief["next"]["big"] + " " + brief["next"]["text"])
+    # Max 2026-12-13 ("Why are we talking about Doral?"): the closing beat must say why the next event matters to THIS
+    # story, not only where and when, and in present or future tense.
+    why = (brief["next"].get("why") or "").strip()
+    if not why:
+        errs.append("next.why: say why what comes next matters to this story (one plain sentence, at most 16 words)")
+    else:
+        check_text("next.why", why)
+        if len(why.split()) > 16:
+            errs.append("next.why: at most 16 words")
+    for k, v in (("next", brief["next"]["text"]), ("next.why", why)):
+        if re.search(r"\bwas (set|expected|scheduled|due|slated) to\b", v, re.I):
+            errs.append(f"{k}: say what comes next in the present or future tense, not 'was set to'")
     if not 2 <= len(brief["facts"]) <= 4:
         errs.append("facts: 2 to 4 facts")
     for p in brief.get("people", []):

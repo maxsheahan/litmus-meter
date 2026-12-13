@@ -34,6 +34,7 @@ body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#23
 /* facts */
 .fact{position:absolute;left:60px;width:828px;top:420px}
 .big{font-family:A;font-weight:900;font-stretch:72%;font-size:230px;line-height:.9;color:var(--paper);white-space:nowrap}
+.why{font-family:N;font-weight:500;font-size:52px;line-height:1.12;color:var(--paper);opacity:.92;margin-top:28px}
 .ftx{font-family:A;font-weight:800;font-stretch:85%;font-size:66px;line-height:1.02;color:var(--paper);margin-top:18px;text-transform:uppercase}
 .src{font-family:I;font-weight:600;font-size:30px;color:#B9BABD;margin-top:22px}
 /* heat */
@@ -136,7 +137,7 @@ window.setData=function(d){D=d;
   $("pdBl").textContent=`From ${d.played.knowFrom}, you'd also know:`;
   $("pdBt").innerHTML=(d.played.photo?`<div class=mini style="background-image:url('${d.played.photo}')"></div>`:"")+esc(d.played.know);
   fit($("pdAt"),330,36);fit($("pdBt"),520,36);const pa=$("pdA").getBoundingClientRect();$("pdB").style.top=(pa.bottom+50)+"px";fit($("pdBt"),1500-(pa.bottom+50)-120,32);}
- $("next").innerHTML=`<div class=big>${esc(d.next.big)}</div><div class=ftx>${esc(d.next.text)}</div>`;
+ $("next").innerHTML=`<div class=big>${esc(d.next.big)}</div><div class=ftx>${esc(d.next.text)}</div>`+(d.next.why?`<div class=why data-why>${esc(d.next.why)}</div>`:"");
  {const b=$("next").querySelector(".big");let fs=230;while(b.scrollWidth>828&&fs>90){fs-=6;b.style.fontSize=fs+"px";}fit($("next").querySelector(".ftx"),560,40);}
  // segment plan in beats: intro 8, each fact 6, heat 4+lanes+6, two 10, played 14, next 8, end 8 (+ tail)
  let k=0;T=[];const seg=(id,beats)=>{beats=Math.max(beats,(d.beats||{})[id]||0);T.push({id,k0:k,k1:k+beats});k+=beats;};
