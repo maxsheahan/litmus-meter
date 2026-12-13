@@ -1,0 +1,890 @@
+# Weekly long-form reference build, 2026-12-07
+
+"The week's top 5 non-answers in full", YouTube EEx1t0tDt18 (public 2026-12-07 20:10 PST), 9:52 (592.533 s, 17776 frames at 30 fps, 1920x1080).
+Final file: render 4b, `build/render-v4/weekly-long-v4b.mp4`, md5 d38b39fb292246951653617791834b92. Package: `package/PACKAGE-long-v5.md`.
+Copied read-only on 2026-12-13 from `~/litmus-shorts-work/weekly-long-2026-12-07/` on Max's Mac, with the folder layout kept so the scripts' relative paths still line up.
+Left out: source footage, tapes, mixes, renders, narration audio, music, every file over 5 MB, and checker work folders (thousands of frame dumps).
+No credentials are in these files: the TTS scripts read a key from a local `.dev.vars`, and the publisher reads YT_CLIENT_SECRET / YT_REFRESH_TOKEN from the environment or the macOS keychain.
+
+## How the video was built (the final chain, render 4b)
+
+The scripts sit in `build/tools/` and run from `build/`. Each lf5 script is the lf4 one plus named edits, and the lf4 one is the lf3 one plus edits, and so on. Every file's header says what it changed. `build/STATUS.md` is the minute-by-minute log; steps 28 to 41 are this chain.
+The commands below are reconstructed from the scripts' usage lines and STATUS.md. The session did not keep a shell history.
+
+0. Sources (Mac only): one clip per segment under `src/<n>-<name>/` (yt-dlp / official video), with `EXCHANGE.md` and `words.json` (whisper word timings).
+1. Score (see `scoring/COMMANDS.md`, which has the exact lines):
+   `python3 scoring/build_inputs.py` -> `bash scoring/meter/run-meter.sh` (local meter: `node --experimental-transform-types ~/litmus-shorts-work/huang-long/local/local-meter.mjs`) -> `bash scoring/meter/verdicts.sh` -> `python3 scoring/meter/combine.py` -> `scoring/meter/meter-combined.json`. Mullin bonus: `scoring/meter-mullin/run-mullin.sh` + `combine-mullin.py`. The duck readings are in `scoring/duck*/r1,r2/out/ducked.json`.
+2. Narration (anchor voice, ElevenLabs): `python3 vo-v1/gen.py`, then `vo-v2/gen.py` and `vo-v3/gen.py` for replaced lines. lf4_plan picks the vo-v3 take where one exists, vo-v2 for take 13, and vo-v1 for the rest. Lines are in `vo-v*/lines.md`.
+3. Tape (footage timeline with paper gaps):
+   `python3 tools/tape_lf1.py` (cuts every part frame-exact from src) -> `python3 tools/level_lf1.py seg-lf1/joined-lf1.mov spec-lf1a.json seg-lf1/joined-lf1L.mov seg-lf1/level-lf1.json` -> `python3 tools/tape_lf4.py` (adds the Mullin bonus, writes the seg-lf4 pieces) -> `python3 tools/tape_lf5.py` (splits the Zandi piece around the broadcast flash and concat-copies to `seg-lf5/joined-lf5L.mov`). The timeline comes from `tools/lf5_plan.py`, which imports lf4_plan.
+4. Ledger thumbnails: `python3 tools/ledger_thumbs_lf2.py` -> `ledger-thumbs/thumbs-v1.json`.
+5. Template: `python3 tools/make_wide04_lf5.py` -> `template/template-wide04-lf5.html`. This is the chain wide01 -> wide04 -> lf1..lf5 of make_* patches over the Short's template-meter63.
+6. Spec: `python3 tools/build_spec_lf5.py spec-lf5f.json`. It reads the Short's spec `~/litmus-shorts-work/funniest-week-2026-12-07/build/spec-v29.json` (copy in `deps/`), meter-combined, ducked.json, gate_b_lf5d.json marks, the tape and the takes.
+7. Mix (audio built and measured before any picture): `python3 tools/mix_lf5.py spec-lf5a.json mix-lf5a/` -> `mix-lf5a/mix.m4a` (-14.5 LUFS integrated, -4.5 dBTP; bed = `~/litmus-shorts-work/music/litmus-reading-swing-2m05.m4a`). Marks-only spec changes (lf5b to lf5f) reused this mix.
+8. Pre-render gates: `python3 tools/checker-wide/check_short.py . --spec spec-lf5f.json --gates --mix mix-lf5a/mix.m4a --template template/template-wide04-lf5.html` (`--stills` for the DOM-only pass).
+9. Render: `NODE_PATH=<dir with playwright> node tools/render23w5b.mjs spec-lf5f.json render-v4/weekly-long-v4b.mp4 fonts --mix mix-lf5a/mix.m4a --workers 4 --seg-dir render-v4/segments`. It renders 33 segments with a segment cache keyed by `.hash`, and each segment runs `render23w4w.mjs --from A --to B`. Render 4 was spec-lf5e. 4b changed one mark, so only s02 re-rendered (134 s wall).
+10. Video check: `python3 tools/checker-wide/check_short.py . --spec spec-lf5f.json --video render-v4/weekly-long-v4b.mp4 --template template/template-wide04-lf5.html --stems mix-lf5a` and `python3 tools/sync_proof_lf5.py <render.mp4> seg-lf5/joined-lf5L.mov <open frames> <body frames...>`. By STATUS step 41, 4b itself got no check, gates or preview, on the lead's word. The last full check was on render 3 (check-v3); the render-4 fixes were made against that check.
+11. Package and publish: `node package/make-thumbs-long-v1.mjs` (thumbnail A was used) -> `python3 package/tools/package_to_json.py package/PACKAGE-long-v5.md --video build/render-v4/weekly-long-v4b.mp4 --out package/publish-v4b` -> `python3 package/tools/yt_publish_long-v2.py package/publish-v4b/package.json --check <check.json> --audit <audit.md>` (private upload, thumbnail, playlist) -> `... --make-public --max-word "<Max's words>"` (public + comment; pinned in Chrome; end screen set in Studio).
+
+## Left on the Mac (not in git), under ~/litmus-shorts-work/weekly-long-2026-12-07/ unless shown
+
+| Path | Bytes |
+|---|---|
+| build/render-v4/weekly-long-v4b.mp4 (FINAL, md5 d38b39fb...) | 140,252,511 |
+| build/render-v4/weekly-long-v4.mp4 | 140,253,156 |
+| build/render-v4/segments/*.mp4 (33 cached segments) | in the 19 GB build/ |
+| build/seg-lf5/joined-lf5L.mov (final tape) | 466,174,415 |
+| build/seg-lf5/04-zandi-p0.mov, 04-zandi-p1.mov | 52,365,729 / 67,710,229 |
+| build/seg-lf4/*.mov (19 pieces + joined-lf4L.mov 465,472,797) | ~931 MB |
+| build/seg-lf1/joined-lf1L.mov (leveled tape v1) / open-lf1.mov (opening) | 445,658,015 / 2,654,550 |
+| build/mix-lf5a/mix.m4a (FINAL mix) | 12,328,859 |
+| build/mix-lf5a/{mix,speech,speech-raw,bed,bed-raw,bed-ducked,voice-render,swing}.wav (stems) | ~108-114 MB each, swing 24,041,164 |
+| ~/litmus-shorts-work/music/litmus-reading-swing-2m05.m4a (music bed) | 2,204,367 |
+| vo-v1/, vo-v2/, vo-v3/ (narration .wav/.mp3/.m4a) | 19 MB / 11 MB / 8.5 MB |
+| src/1-trump-lawn/whitehouse-yt-XRVQMbPGzGI-1105-1310.mp4 | 77,482,018 |
+| src/1-trump-lawn/vimeo-1252185305-1110-1305.mp4 | 112,435,029 |
+| src/2-huang-banks/huang-banks-9681-10152.mp4 | 41,342,440 |
+| src/3-johnson/thehill-7LesgV41Omo-2240-2730-streamcopy.mp4 | 27,974,553 |
+| src/4-sanders-zandi/senate-help120226-1980-2340.mp4 (+ ts/ HLS segments) | 31,589,940 |
+| src/5-trump-best-ever/reagan-jn6VTOXm2Q-3210-3480.mp4 (also the opening footage) | 58,909,679 |
+| src/6-mullin-bonus/dhs-WheCXZQFY2s-3800-4400-v1.mp4 | 43,811,858 |
+| src/*/*48k-mono.wav (per-source audio for whisper) | 18-45 MB each |
+| whole folder | ~20 GB (build/ 19 GB, mostly checker frame dumps and segments) |
+
+## Files
+
+Paths are relative to `pipeline/longform/`.
+
+- `ref-2026-12-07/AUDIT-script-v3.md`: Independent audit of script v3
+- `ref-2026-12-07/RULINGS.md`: Max's rulings for this video, dated; line 46 records the publish of EEx1t0tDt18 (render 4b, md5 d38b39fb)
+- `ref-2026-12-07/build/AUDIT-BRIEF-long-v1.md`: Brief for the independent audit
+- `ref-2026-12-07/build/AUDIT-BRIEF-long-v2.md`: Brief for the independent audit
+- `ref-2026-12-07/build/AUDIT-weekly-long-v2.md`: Independent audit report of render 2
+- `ref-2026-12-07/build/BRIEF-v1.md`: Original build brief for the weekly long-form
+- `ref-2026-12-07/build/BRIEF-v2.md`: Build brief revision
+- `ref-2026-12-07/build/BRIEF-v3.md`: Build brief revision
+- `ref-2026-12-07/build/BRIEF-v4.md`: Build brief revision
+- `ref-2026-12-07/build/BRIEF-v4b.md`: Build brief revision
+- `ref-2026-12-07/build/BRIEF-v5.md`: Build brief revision
+- `ref-2026-12-07/build/RENDER23W4-NOTES.md`: Renderer notes: window mode, RGB->RGBA fix, sync proof
+- `ref-2026-12-07/build/STATUS.md`: Build log, step by step with times (PST), render 1 to 4b
+- `ref-2026-12-07/build/check-lf1a/run.log`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-lf1b/check-spec-lf1a-gates.json`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-lf1b/check-spec-lf1a-gates.md`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-lf1b/run.log`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-lf1c/check-spec-lf1b-gates.json`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-lf1c/check-spec-lf1b-gates.md`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-lf1c/run.log`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-lf1d/check-spec-lf1c-gates.json`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-lf1d/check-spec-lf1c-gates.md`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-lf1d/run.log`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-lf1e/check-spec-lf1d-gates.json`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-lf1e/check-spec-lf1d-gates.md`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-lf1e/run.log`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-lf1f/check-spec-lf1e-gates.json`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-lf1f/check-spec-lf1e-gates.md`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-lf1f/run.log`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-lf1g/check-spec-lf1f-gates.json`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-lf1g/check-spec-lf1f-gates.md`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-lf1g/run.log`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-lf4b/check-spec-lf4b-gates.json`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-lf4b/check-spec-lf4b-gates.md`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-lf4b/run.log`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-lf4c/check-spec-lf4c-gates.json`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-lf4c/check-spec-lf4c-gates.md`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-lf4c/run.log`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-lf4d/check-spec-lf4d-gates.json`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-lf4d/check-spec-lf4d-gates.md`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-lf4d/run.log`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-lf4e/check-spec-lf4e-gates.json`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-lf4e/check-spec-lf4e-gates.md`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-lf4e/run.log`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-lf4f/run.log`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-lf5a/check-spec-lf5a-gates.json`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-lf5a/check-spec-lf5a-gates.md`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-lf5a/run.log`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-lf5b/check-spec-lf5b-gates.json`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-lf5b/check-spec-lf5b-gates.md`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-lf5b/run.log`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-lf5c/check-spec-lf5c-gates.json`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-lf5c/check-spec-lf5c-gates.md`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-lf5c/run.log`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-lf5d/check-spec-lf5d-gates.json`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-lf5d/check-spec-lf5d-gates.md`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-lf5d/run.log`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-lf5e/check-spec-lf5e-gates.json`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-lf5e/check-spec-lf5e-gates.md`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-lf5e/run.log`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-lf5e/run2.log`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-lf5f/check-spec-lf5f-gates.json`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-lf5f/check-spec-lf5f-gates.md`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-lf5f/run.log`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-v1/check-weekly-long-v1.json`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-v1/check-weekly-long-v1.md`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-v1/run.log`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-v2/check-weekly-long-v2.json`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-v2/check-weekly-long-v2.md`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-v2/run.log`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-v2/run2.log`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-v3/check-weekly-long-v3.json`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-v3/check-weekly-long-v3.md`: Checker report for that spec/render
+- `ref-2026-12-07/build/check-v3/run.log`: Checker report for that spec/render
+- `ref-2026-12-07/build/gain-init-lf5.json`: Initial gains for the mix
+- `ref-2026-12-07/build/gate_b_lf1-run1.json`: Gate marks/adjustments revision
+- `ref-2026-12-07/build/gate_b_lf1.json`: Gate marks/adjustments revision
+- `ref-2026-12-07/build/gate_b_lf2.json`: Gate marks/adjustments revision
+- `ref-2026-12-07/build/gate_b_lf3.json`: Gate marks/adjustments revision
+- `ref-2026-12-07/build/gate_b_lf4.json`: Gate marks/adjustments revision
+- `ref-2026-12-07/build/gate_b_lf4b.json`: Gate marks/adjustments revision
+- `ref-2026-12-07/build/gate_b_lf4c.json`: Gate marks/adjustments revision
+- `ref-2026-12-07/build/gate_b_lf4d.json`: Gate marks/adjustments revision
+- `ref-2026-12-07/build/gate_b_lf5.json`: Gate marks/adjustments revision
+- `ref-2026-12-07/build/gate_b_lf5b.json`: Gate marks/adjustments revision
+- `ref-2026-12-07/build/gate_b_lf5c.json`: Gate marks/adjustments revision
+- `ref-2026-12-07/build/gate_b_lf5d.json`: FINAL word-onset marks (gate B) the spec reads
+- `ref-2026-12-07/build/gate_d_adj_lf4d.json`: Gate marks/adjustments revision
+- `ref-2026-12-07/build/knownbad-lf1/check-bed10/check-spec-lf1c-gates.json`: Checker report for that spec/render
+- `ref-2026-12-07/build/knownbad-lf1/check-bed10/check-spec-lf1c-gates.md`: Checker report for that spec/render
+- `ref-2026-12-07/build/knownbad-lf1/check-bed10/run.log`: Checker report for that spec/render
+- `ref-2026-12-07/build/knownbad-lf1/check-capoff/check-spec-lf1b-stills.json`: Checker report for that spec/render
+- `ref-2026-12-07/build/knownbad-lf1/check-capoff/check-spec-lf1b-stills.md`: Checker report for that spec/render
+- `ref-2026-12-07/build/knownbad-lf1/check-capoff/run.log`: Checker report for that spec/render
+- `ref-2026-12-07/build/ledger-thumbs/cand/c140.jpg`: Ledger end-card thumbnail (render input)
+- `ref-2026-12-07/build/ledger-thumbs/cand/c153.jpg`: Ledger end-card thumbnail (render input)
+- `ref-2026-12-07/build/ledger-thumbs/cand/c180.jpg`: Ledger end-card thumbnail (render input)
+- `ref-2026-12-07/build/ledger-thumbs/cand/c242.jpg`: Ledger end-card thumbnail (render input)
+- `ref-2026-12-07/build/ledger-thumbs/cand/c255.jpg`: Ledger end-card thumbnail (render input)
+- `ref-2026-12-07/build/ledger-thumbs/cand/c290.jpg`: Ledger end-card thumbnail (render input)
+- `ref-2026-12-07/build/ledger-thumbs/cand/c30.jpg`: Ledger end-card thumbnail (render input)
+- `ref-2026-12-07/build/ledger-thumbs/cand/c35.jpg`: Ledger end-card thumbnail (render input)
+- `ref-2026-12-07/build/ledger-thumbs/cand/c360.jpg`: Ledger end-card thumbnail (render input)
+- `ref-2026-12-07/build/ledger-thumbs/cand/c381.jpg`: Ledger end-card thumbnail (render input)
+- `ref-2026-12-07/build/ledger-thumbs/cand/c395.jpg`: Ledger end-card thumbnail (render input)
+- `ref-2026-12-07/build/ledger-thumbs/cand/c440.jpg`: Ledger end-card thumbnail (render input)
+- `ref-2026-12-07/build/ledger-thumbs/cand/c452.jpg`: Ledger end-card thumbnail (render input)
+- `ref-2026-12-07/build/ledger-thumbs/cand/c470.jpg`: Ledger end-card thumbnail (render input)
+- `ref-2026-12-07/build/ledger-thumbs/cand/c50.jpg`: Ledger end-card thumbnail (render input)
+- `ref-2026-12-07/build/ledger-thumbs/thumb-1-v1.jpg`: Ledger end-card thumbnail (render input)
+- `ref-2026-12-07/build/ledger-thumbs/thumb-2-v1.jpg`: Ledger end-card thumbnail (render input)
+- `ref-2026-12-07/build/ledger-thumbs/thumb-3-v1.jpg`: Ledger end-card thumbnail (render input)
+- `ref-2026-12-07/build/ledger-thumbs/thumb-4-v1.jpg`: Ledger end-card thumbnail (render input)
+- `ref-2026-12-07/build/ledger-thumbs/thumb-5-v1.jpg`: Ledger end-card thumbnail (render input)
+- `ref-2026-12-07/build/ledger-thumbs/thumbs-v1.json`: Ledger thumbnails manifest the spec reads
+- `ref-2026-12-07/build/mix-lf1a/mix-lf1-report.json`: Mix report/log
+- `ref-2026-12-07/build/mix-lf1b/mix-lf1-report.json`: Mix report/log
+- `ref-2026-12-07/build/mix-lf1c/mix-lf1-report.json`: Mix report/log
+- `ref-2026-12-07/build/mix-lf1d/mix-lf1-report.json`: Mix report/log
+- `ref-2026-12-07/build/mix-lf1e/mix-lf1-report.json`: Mix report/log
+- `ref-2026-12-07/build/mix-lf4a/mix-lf1-report.json`: Mix report/log
+- `ref-2026-12-07/build/mix-lf4a/mix.log`: Mix report/log
+- `ref-2026-12-07/build/mix-lf4d/mix-lf1-report.json`: Mix report/log
+- `ref-2026-12-07/build/mix-lf4d/mix.log`: Mix report/log
+- `ref-2026-12-07/build/mix-lf4e/mix-lf1-report.json`: Mix report/log
+- `ref-2026-12-07/build/mix-lf4e/mix.log`: Mix report/log
+- `ref-2026-12-07/build/mix-lf5a/mix-lf1-report.json`: Mix report/log
+- `ref-2026-12-07/build/mix-lf5a/mix.log`: Mix report/log
+- `ref-2026-12-07/build/r23w4-tests/psnr-e2e.log`: Scratch measurement or test from the layout and renderer work
+- `ref-2026-12-07/build/r23w4-tests/psnr-w4.log`: Scratch measurement or test from the layout and renderer work
+- `ref-2026-12-07/build/render-v1-par/render.log`: Earlier render log / dry-run / segment hash
+- `ref-2026-12-07/build/render-v1/render.log`: Earlier render log / dry-run / segment hash
+- `ref-2026-12-07/build/render-v2/render.log`: Earlier render log / dry-run / segment hash
+- `ref-2026-12-07/build/render-v3/dry/a.json`: Earlier render log / dry-run / segment hash
+- `ref-2026-12-07/build/render-v3/dry/b.json`: Earlier render log / dry-run / segment hash
+- `ref-2026-12-07/build/render-v3/dry/static.json`: Earlier render log / dry-run / segment hash
+- `ref-2026-12-07/build/render-v3/proof/run.log`: Earlier render log / dry-run / segment hash
+- `ref-2026-12-07/build/render-v3/proof/s17-f10162-render3.hash`: Earlier render log / dry-run / segment hash
+- `ref-2026-12-07/build/render-v3/render.log`: Earlier render log / dry-run / segment hash
+- `ref-2026-12-07/build/render-v3/segments/s00-open.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v3/segments/s01-f00000.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v3/segments/s02-f00262.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v3/segments/s03-f01882.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v3/segments/s04-f02378.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v3/segments/s05-f02847.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v3/segments/s06-f04205.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v3/segments/s07-f04430.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v3/segments/s08-f04761.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v3/segments/s09-f05218.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v3/segments/s10-f05430.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v3/segments/s11-f06332.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v3/segments/s12-f06443.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v3/segments/s13-f06524.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v3/segments/s14-f07215.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v3/segments/s15-f07481.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v3/segments/s16-f09477.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v3/segments/s17-f10162.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v3/segments/s18-f10552.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v3/segments/s19-f11293.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v3/segments/s20-f12208.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v3/segments/s21-f12493.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v3/segments/s22-f12584.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v3/segments/s23-f13219.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v3/segments/s24-f13469.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v3/segments/s25-f13572.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v3/segments/s26-f13980.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v3/segments/s27-f15687.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v3/segments/s28-f16032.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v3/segments/s29-f16474.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v3/segments/s30-f16564.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v3/segments/s31-f16743.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v3/segments/s32-f16998.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v3/segments/static.json`: Earlier render log / dry-run / segment hash
+- `ref-2026-12-07/build/render-v4/dry.json`: Render 4/4b log, dry-run cut plan
+- `ref-2026-12-07/build/render-v4/dry/cuts.json`: Render 4/4b log, dry-run cut plan
+- `ref-2026-12-07/build/render-v4/dry/static.json`: Render 4/4b log, dry-run cut plan
+- `ref-2026-12-07/build/render-v4/render-2.log`: Render 4/4b log, dry-run cut plan
+- `ref-2026-12-07/build/render-v4/render-v4b.log`: Render 4/4b log, dry-run cut plan
+- `ref-2026-12-07/build/render-v4/render.log`: Render 4/4b log, dry-run cut plan
+- `ref-2026-12-07/build/render-v4/segments/s00-open.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v4/segments/s01-f00000.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v4/segments/s02-f00262.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v4/segments/s03-f01882.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v4/segments/s04-f02378.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v4/segments/s05-f02847.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v4/segments/s06-f04205.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v4/segments/s07-f04430.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v4/segments/s08-f04761.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v4/segments/s09-f05218.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v4/segments/s10-f05430.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v4/segments/s11-f06332.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v4/segments/s12-f06443.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v4/segments/s13-f06524.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v4/segments/s14-f07215.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v4/segments/s15-f07481.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v4/segments/s16-f09477.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v4/segments/s17-f10162.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v4/segments/s18-f10552.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v4/segments/s19-f11293.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v4/segments/s20-f12208.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v4/segments/s21-f12493.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v4/segments/s22-f12584.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v4/segments/s23-f13219.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v4/segments/s24-f13469.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v4/segments/s25-f13572.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v4/segments/s26-f13980.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v4/segments/s27-f15687.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v4/segments/s28-f16032.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v4/segments/s29-f16474.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v4/segments/s30-f16564.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v4/segments/s31-f16743.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v4/segments/s32-f16998.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-v4/segments/static.json`: Render 4/4b log, dry-run cut plan
+- `ref-2026-12-07/build/render-w5/dry/a.json`: Earlier render log / dry-run / segment hash
+- `ref-2026-12-07/build/render-w5/dry/b.json`: Earlier render log / dry-run / segment hash
+- `ref-2026-12-07/build/render-w5/dry/static.json`: Earlier render log / dry-run / segment hash
+- `ref-2026-12-07/build/render-w5/run-a.log`: Earlier render log / dry-run / segment hash
+- `ref-2026-12-07/build/render-w5/run-b.log`: Earlier render log / dry-run / segment hash
+- `ref-2026-12-07/build/render-w5/s17-f10170-runA.hash`: Earlier render log / dry-run / segment hash
+- `ref-2026-12-07/build/render-w5/segments/s00-open.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-w5/segments/s01-f00000.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-w5/segments/s02-f00262.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-w5/segments/s03-f01882.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-w5/segments/s04-f02378.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-w5/segments/s05-f02847.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-w5/segments/s06-f04205.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-w5/segments/s07-f04438.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-w5/segments/s08-f04769.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-w5/segments/s09-f05226.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-w5/segments/s10-f05438.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-w5/segments/s11-f06340.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-w5/segments/s12-f06451.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-w5/segments/s13-f06532.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-w5/segments/s14-f07223.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-w5/segments/s15-f07489.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-w5/segments/s16-f09485.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-w5/segments/s17-f10170.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-w5/segments/s18-f10560.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-w5/segments/s19-f11301.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-w5/segments/s20-f12216.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-w5/segments/s21-f12501.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-w5/segments/s22-f12592.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-w5/segments/s23-f13227.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-w5/segments/s24-f13477.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-w5/segments/s25-f13580.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-w5/segments/s26-f13988.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-w5/segments/s27-f15695.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-w5/segments/s28-f16040.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-w5/segments/s29-f16482.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-w5/segments/s30-f16572.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-w5/segments/s31-f16751.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-w5/segments/s32-f17006.hash`: Segment cache hash
+- `ref-2026-12-07/build/render-w5/segments/static.json`: Earlier render log / dry-run / segment hash
+- `ref-2026-12-07/build/report-card-mock/f1.jpg`: Ledger/report card design mock
+- `ref-2026-12-07/build/report-card-mock/f2.jpg`: Ledger/report card design mock
+- `ref-2026-12-07/build/report-card-mock/f3.jpg`: Ledger/report card design mock
+- `ref-2026-12-07/build/report-card-mock/f4.jpg`: Ledger/report card design mock
+- `ref-2026-12-07/build/report-card-mock/f5.jpg`: Ledger/report card design mock
+- `ref-2026-12-07/build/report-card-mock/ledger-mock-v5.png`: Ledger/report card design mock
+- `ref-2026-12-07/build/report-card-mock/ledger-v5.html`: Ledger/report card design mock
+- `ref-2026-12-07/build/scratch-wide01/measure-try2.json`: Scratch measurement or test from the layout and renderer work
+- `ref-2026-12-07/build/scratch-wide01/try3/measure-wide01.json`: Scratch measurement or test from the layout and renderer work
+- `ref-2026-12-07/build/scratch-wide03/d2/measure.json`: Scratch measurement or test from the layout and renderer work
+- `ref-2026-12-07/build/scratch-wide03/head-draft.txt`: Scratch measurement or test from the layout and renderer work
+- `ref-2026-12-07/build/scratch-wide03/head-wide04.txt`: Scratch measurement or test from the layout and renderer work
+- `ref-2026-12-07/build/scratch-wide03/p1.json`: Scratch measurement or test from the layout and renderer work
+- `ref-2026-12-07/build/scratch-wide03/spec-w04-draft1.json`: Scratch measurement or test from the layout and renderer work
+- `ref-2026-12-07/build/scratch-wide03/spec-w04-draft2.json`: Scratch measurement or test from the layout and renderer work
+- `ref-2026-12-07/build/seg-lf1/concat.txt`: Tape concat list / level report / log
+- `ref-2026-12-07/build/seg-lf1/level-lf1.json`: Tape concat list / level report / log
+- `ref-2026-12-07/build/seg-lf1/tape-lf1.json`: Tape plan/proof JSON
+- `ref-2026-12-07/build/seg-lf1/tape-lf2.json`: Tape plan/proof JSON
+- `ref-2026-12-07/build/seg-lf1/tape-lf2.log`: Tape concat list / level report / log
+- `ref-2026-12-07/build/seg-lf3/concat.txt`: Tape concat list / level report / log
+- `ref-2026-12-07/build/seg-lf3/tape-lf3.json`: Tape plan/proof JSON
+- `ref-2026-12-07/build/seg-lf4.log`: Build step log
+- `ref-2026-12-07/build/seg-lf4/concat.txt`: Tape concat list / level report / log
+- `ref-2026-12-07/build/seg-lf4/tape-lf4.json`: Tape plan/proof JSON
+- `ref-2026-12-07/build/seg-lf5/concat.txt`: Tape concat list / level report / log
+- `ref-2026-12-07/build/seg-lf5/tape-lf5.json`: Tape plan/proof JSON
+- `ref-2026-12-07/build/seg-v18/_vh.json`: Tape concat list / level report / log
+- `ref-2026-12-07/build/seg-v18/level-v18.json`: Tape concat list / level report / log
+- `ref-2026-12-07/build/seg-v18/vh-fw-words.json`: Tape concat list / level report / log
+- `ref-2026-12-07/build/seg-v21/level-v21.json`: Tape concat list / level report / log
+- `ref-2026-12-07/build/slate-check-v1/md5.txt`: Scratch measurement or test from the layout and renderer work
+- `ref-2026-12-07/build/spec-lf1a.json`: Spec revision (superseded)
+- `ref-2026-12-07/build/spec-lf1b-pre1ms.json`: Spec revision (superseded)
+- `ref-2026-12-07/build/spec-lf1b.json`: Spec revision (superseded)
+- `ref-2026-12-07/build/spec-lf1c.json`: Spec revision (superseded)
+- `ref-2026-12-07/build/spec-lf1d.json`: Spec revision (superseded)
+- `ref-2026-12-07/build/spec-lf1e.json`: Spec revision (superseded)
+- `ref-2026-12-07/build/spec-lf1f.json`: Spec revision (superseded)
+- `ref-2026-12-07/build/spec-lf1g.json`: Spec revision (superseded)
+- `ref-2026-12-07/build/spec-lf3a.json`: Spec revision (superseded)
+- `ref-2026-12-07/build/spec-lf3b.json`: Spec revision (superseded)
+- `ref-2026-12-07/build/spec-lf4a.json`: Spec revision (superseded)
+- `ref-2026-12-07/build/spec-lf4b.json`: Spec revision (superseded)
+- `ref-2026-12-07/build/spec-lf4c.json`: Spec revision (superseded)
+- `ref-2026-12-07/build/spec-lf4d.json`: Spec revision (superseded)
+- `ref-2026-12-07/build/spec-lf4e.json`: Spec revision (superseded)
+- `ref-2026-12-07/build/spec-lf4f-w5test.json`: Spec revision (superseded)
+- `ref-2026-12-07/build/spec-lf4f.json`: Spec revision (superseded)
+- `ref-2026-12-07/build/spec-lf5a.json`: Spec revision (superseded)
+- `ref-2026-12-07/build/spec-lf5b.json`: Spec revision (superseded)
+- `ref-2026-12-07/build/spec-lf5c-w5test.json`: Spec revision (superseded)
+- `ref-2026-12-07/build/spec-lf5c.json`: Spec revision (superseded)
+- `ref-2026-12-07/build/spec-lf5d.json`: Spec revision (superseded)
+- `ref-2026-12-07/build/spec-lf5e.json`: Spec for render 4 (one mark differs from lf5f)
+- `ref-2026-12-07/build/spec-lf5f.json`: FINAL spec rendered as 4b (template-wide04-lf5, whole-phrase underline)
+- `ref-2026-12-07/build/spec-wide-test01.json`: Spec revision (superseded)
+- `ref-2026-12-07/build/spec-wide-test02.json`: Spec revision (superseded)
+- `ref-2026-12-07/build/spec-wide-test04.json`: Spec revision (superseded)
+- `ref-2026-12-07/build/stills-lf4a.log`: Build step log
+- `ref-2026-12-07/build/stills-wide01/measure-wide01.json`: Scratch measurement or test from the layout and renderer work
+- `ref-2026-12-07/build/stills-wide04/measure-wide04.json`: Scratch measurement or test from the layout and renderer work
+- `ref-2026-12-07/build/sync-w4/run.log`: Scratch measurement or test from the layout and renderer work
+- `ref-2026-12-07/build/template/render23.mjs`: The Short's renderer (render23) the wide renderer descends from
+- `ref-2026-12-07/build/template/template-meter61.html`: The Short's template the wide template descends from
+- `ref-2026-12-07/build/template/template-meter63.html`: The Short's template the wide template descends from
+- `ref-2026-12-07/build/template/template-wide01-draft1.html`: Template revision (superseded)
+- `ref-2026-12-07/build/template/template-wide01-draft2.html`: Template revision (superseded)
+- `ref-2026-12-07/build/template/template-wide01-draft3.html`: Template revision (superseded)
+- `ref-2026-12-07/build/template/template-wide01.html`: Template revision (superseded)
+- `ref-2026-12-07/build/template/template-wide02.html`: Template revision (superseded)
+- `ref-2026-12-07/build/template/template-wide03-draft1.html`: Template revision (superseded)
+- `ref-2026-12-07/build/template/template-wide04-draft1.html`: Template revision (superseded)
+- `ref-2026-12-07/build/template/template-wide04-draft2.html`: Template revision (superseded)
+- `ref-2026-12-07/build/template/template-wide04-draft3.html`: Template revision (superseded)
+- `ref-2026-12-07/build/template/template-wide04-lf1.html`: Template revision (superseded)
+- `ref-2026-12-07/build/template/template-wide04-lf1b.html`: Template revision (superseded)
+- `ref-2026-12-07/build/template/template-wide04-lf1c.html`: Template revision (superseded)
+- `ref-2026-12-07/build/template/template-wide04-lf1d.html`: Template revision (superseded)
+- `ref-2026-12-07/build/template/template-wide04-lf1e.html`: Template revision (superseded)
+- `ref-2026-12-07/build/template/template-wide04-lf1f.html`: Template revision (superseded)
+- `ref-2026-12-07/build/template/template-wide04-lf2.html`: Template revision (superseded)
+- `ref-2026-12-07/build/template/template-wide04-lf3.html`: Template revision (superseded)
+- `ref-2026-12-07/build/template/template-wide04-lf4.html`: Template revision (superseded)
+- `ref-2026-12-07/build/template/template-wide04-lf5.html`: FINAL page template (1920x1080) used by render 4b
+- `ref-2026-12-07/build/template/template-wide04.html`: Template revision (superseded)
+- `ref-2026-12-07/build/tools/RENDER23W4-NOTES.md`: Renderer notes: window mode, RGB->RGBA fix, sync proof
+- `ref-2026-12-07/build/tools/build_spec_lf1.py`: Spec builder revision
+- `ref-2026-12-07/build/tools/build_spec_lf1a.py`: Spec builder revision
+- `ref-2026-12-07/build/tools/build_spec_lf1b.py`: Spec builder revision
+- `ref-2026-12-07/build/tools/build_spec_lf1c.py`: Spec builder revision
+- `ref-2026-12-07/build/tools/build_spec_lf1d.py`: Spec builder revision
+- `ref-2026-12-07/build/tools/build_spec_lf1e.py`: Spec builder revision
+- `ref-2026-12-07/build/tools/build_spec_lf2.py`: Spec builder revision
+- `ref-2026-12-07/build/tools/build_spec_lf3.py`: Spec builder revision
+- `ref-2026-12-07/build/tools/build_spec_lf4.py`: Spec builder revision
+- `ref-2026-12-07/build/tools/build_spec_lf5.py`: FINAL spec builder (argv[1] = output spec name)
+- `ref-2026-12-07/build/tools/checker-wide/av.py`: Checker support file (1920x1080 copy)
+- `ref-2026-12-07/build/tools/checker-wide/check_short.py`: Checker adapted to 1920x1080: --gates (pre-render) and full check of the mp4
+- `ref-2026-12-07/build/tools/checker-wide/dom_timeline.mjs`: Checker support file (1920x1080 copy)
+- `ref-2026-12-07/build/tools/checker-wide/package_to_json.py`: Package markdown -> package.json
+- `ref-2026-12-07/build/tools/checker-wide/yt_publish.py`: YouTube publisher (earlier copy)
+- `ref-2026-12-07/build/tools/contact_lf1.py`: Layout measurement / contact-sheet helper
+- `ref-2026-12-07/build/tools/coverage_wide04.mjs`: Layout measurement / contact-sheet helper
+- `ref-2026-12-07/build/tools/geom_wide03.mjs`: Layout measurement / contact-sheet helper
+- `ref-2026-12-07/build/tools/ledger_thumbs_lf2.py`: Makes the ledger end-card thumbnails from the tape
+- `ref-2026-12-07/build/tools/level_lf1.py`: Levels each tape span to -23.55 LUFS
+- `ref-2026-12-07/build/tools/lf1_plan.py`: Timeline plan revision (lf5 imports lf4, which imports earlier)
+- `ref-2026-12-07/build/tools/lf2_plan.py`: Timeline plan revision (lf5 imports lf4, which imports earlier)
+- `ref-2026-12-07/build/tools/lf3_plan.py`: Timeline plan revision (lf5 imports lf4, which imports earlier)
+- `ref-2026-12-07/build/tools/lf4_plan.py`: Timeline plan revision (lf5 imports lf4, which imports earlier)
+- `ref-2026-12-07/build/tools/lf5_plan.py`: FINAL timeline plan (imports lf4_plan for takes/segments)
+- `ref-2026-12-07/build/tools/make_checker_wide.py`: Template/checker/renderer patch script (asserted edits)
+- `ref-2026-12-07/build/tools/make_checker_wide_a.py`: Template/checker/renderer patch script (asserted edits)
+- `ref-2026-12-07/build/tools/make_checker_wide_b.py`: Template/checker/renderer patch script (asserted edits)
+- `ref-2026-12-07/build/tools/make_render23w-draft1.py`: Template/checker/renderer patch script (asserted edits)
+- `ref-2026-12-07/build/tools/make_render23w.py`: Template/checker/renderer patch script (asserted edits)
+- `ref-2026-12-07/build/tools/make_render23w2.py`: Template/checker/renderer patch script (asserted edits)
+- `ref-2026-12-07/build/tools/make_render23w3.py`: Template/checker/renderer patch script (asserted edits)
+- `ref-2026-12-07/build/tools/make_wide01.py`: Template/checker/renderer patch script (asserted edits)
+- `ref-2026-12-07/build/tools/make_wide02.py`: Template/checker/renderer patch script (asserted edits)
+- `ref-2026-12-07/build/tools/make_wide03.py`: Template/checker/renderer patch script (asserted edits)
+- `ref-2026-12-07/build/tools/make_wide04.py`: Template/checker/renderer patch script (asserted edits)
+- `ref-2026-12-07/build/tools/make_wide04_lf1.py`: Template/checker/renderer patch script (asserted edits)
+- `ref-2026-12-07/build/tools/make_wide04_lf1b.py`: Template/checker/renderer patch script (asserted edits)
+- `ref-2026-12-07/build/tools/make_wide04_lf1c.py`: Template/checker/renderer patch script (asserted edits)
+- `ref-2026-12-07/build/tools/make_wide04_lf1d.py`: Template/checker/renderer patch script (asserted edits)
+- `ref-2026-12-07/build/tools/make_wide04_lf1e.py`: Template/checker/renderer patch script (asserted edits)
+- `ref-2026-12-07/build/tools/make_wide04_lf1f.py`: Template/checker/renderer patch script (asserted edits)
+- `ref-2026-12-07/build/tools/make_wide04_lf2.py`: Template/checker/renderer patch script (asserted edits)
+- `ref-2026-12-07/build/tools/make_wide04_lf3.py`: Template/checker/renderer patch script (asserted edits)
+- `ref-2026-12-07/build/tools/make_wide04_lf4.py`: Template/checker/renderer patch script (asserted edits)
+- `ref-2026-12-07/build/tools/make_wide04_lf5.py`: Makes template-wide04-lf5 from lf4 (edit M22)
+- `ref-2026-12-07/build/tools/measure_wide01.mjs`: Layout measurement / contact-sheet helper
+- `ref-2026-12-07/build/tools/mix_lf1.py`: Mix builder revision
+- `ref-2026-12-07/build/tools/mix_lf1a.py`: Mix builder revision
+- `ref-2026-12-07/build/tools/mix_lf3.py`: Mix builder revision
+- `ref-2026-12-07/build/tools/mix_lf4.py`: Mix builder revision
+- `ref-2026-12-07/build/tools/mix_lf5.py`: FINAL mix builder: speech stem + narration + swing bed, ducked, -14.5 LUFS
+- `ref-2026-12-07/build/tools/plugin-0.1.11b/av.py`: Short checker plugin 0.1.11b as frozen (source of checker-wide)
+- `ref-2026-12-07/build/tools/plugin-0.1.11b/check_short.py`: Short checker plugin 0.1.11b as frozen (source of checker-wide)
+- `ref-2026-12-07/build/tools/plugin-0.1.11b/dom_timeline.mjs`: Short checker plugin 0.1.11b as frozen (source of checker-wide)
+- `ref-2026-12-07/build/tools/plugin-0.1.11b/package_to_json.py`: Package markdown -> package.json
+- `ref-2026-12-07/build/tools/plugin-0.1.11b/yt_publish.py`: YouTube publisher (earlier copy)
+- `ref-2026-12-07/build/tools/render23w-draft1.mjs`: Renderer revision (superseded)
+- `ref-2026-12-07/build/tools/render23w.mjs`: Renderer revision (superseded)
+- `ref-2026-12-07/build/tools/render23w2.mjs`: Renderer revision (superseded)
+- `ref-2026-12-07/build/tools/render23w3.mjs`: Renderer revision (superseded)
+- `ref-2026-12-07/build/tools/render23w3r.mjs`: Renderer revision (superseded)
+- `ref-2026-12-07/build/tools/render23w4.mjs`: Renderer revision (superseded)
+- `ref-2026-12-07/build/tools/render23w4s.mjs`: Renderer revision (superseded)
+- `ref-2026-12-07/build/tools/render23w4w.mjs`: FINAL per-window frame renderer (Playwright + ffmpeg), called by render23w5b
+- `ref-2026-12-07/build/tools/render23w5.mjs`: Renderer revision (superseded)
+- `ref-2026-12-07/build/tools/render23w5b.mjs`: FINAL renderer entry: segment cache, calls render23w4w per segment
+- `ref-2026-12-07/build/tools/sync_proof_lf5.py`: Sync proof by sequential frame index, render vs tape
+- `ref-2026-12-07/build/tools/tape_lf1.py`: Tape builder v1: cuts parts frame-exact from src footage
+- `ref-2026-12-07/build/tools/tape_lf2.py`: Tape builder revision (lf5 reuses lf4 pieces)
+- `ref-2026-12-07/build/tools/tape_lf3.py`: Tape builder revision (lf5 reuses lf4 pieces)
+- `ref-2026-12-07/build/tools/tape_lf4.py`: Tape builder revision (lf5 reuses lf4 pieces)
+- `ref-2026-12-07/build/tools/tape_lf5.py`: FINAL tape builder: seg-lf5/joined-lf5L.mov from seg-lf4 pieces
+- `ref-2026-12-07/build/tools/template-wide01.html`: Template copy beside the tools (same as template/)
+- `ref-2026-12-07/build/tools/template-wide02.html`: Template copy beside the tools (same as template/)
+- `ref-2026-12-07/build/tools/template-wide03-draft1.html`: Template copy beside the tools (same as template/)
+- `ref-2026-12-07/build/tools/template-wide04-draft1.html`: Template copy beside the tools (same as template/)
+- `ref-2026-12-07/build/tools/template-wide04-draft2.html`: Template copy beside the tools (same as template/)
+- `ref-2026-12-07/build/tools/template-wide04-lf1.html`: Template copy beside the tools (same as template/)
+- `ref-2026-12-07/build/tools/template-wide04-lf1b.html`: Template copy beside the tools (same as template/)
+- `ref-2026-12-07/build/tools/template-wide04-lf1c.html`: Template copy beside the tools (same as template/)
+- `ref-2026-12-07/build/tools/template-wide04-lf1d.html`: Template copy beside the tools (same as template/)
+- `ref-2026-12-07/build/tools/template-wide04-lf1e.html`: Template copy beside the tools (same as template/)
+- `ref-2026-12-07/build/tools/template-wide04-lf1f.html`: Template copy beside the tools (same as template/)
+- `ref-2026-12-07/build/tools/template-wide04-lf2.html`: Template copy beside the tools (same as template/)
+- `ref-2026-12-07/build/tools/template-wide04-lf3.html`: Template copy beside the tools (same as template/)
+- `ref-2026-12-07/build/tools/template-wide04-lf4.html`: Template copy beside the tools (same as template/)
+- `ref-2026-12-07/build/tools/template-wide04-lf5.html`: Template copy beside the tools (same as template/)
+- `ref-2026-12-07/build/tools/template-wide04.html`: Template copy beside the tools (same as template/)
+- `ref-2026-12-07/build/tools/wide01-draft1.css`: CSS for the first wide layout drafts
+- `ref-2026-12-07/build/tools/wide01-draft2.css`: CSS for the first wide layout drafts
+- `ref-2026-12-07/build/tools/wide01-draft3.css`: CSS for the first wide layout drafts
+- `ref-2026-12-07/build/tools/wide01.css`: CSS for the first wide layout drafts
+- `ref-2026-12-07/cut-list-and-script-v1-DRAFT.md`: Cut list + narration script draft (superseded)
+- `ref-2026-12-07/cut-list-and-script-v2-DRAFT.md`: Cut list + narration script draft (superseded)
+- `ref-2026-12-07/cut-list-and-script-v3-DRAFT.md`: Cut list + narration script draft (superseded)
+- `ref-2026-12-07/cut-list-and-script-v4-DRAFT.html`: Cut list + narration script draft (superseded)
+- `ref-2026-12-07/cut-list-and-script-v5-APPROVED.html`: Cut list + narration script, the version Max approved (who/where/when per segment)
+- `ref-2026-12-07/cut-list-and-script-v5-DRAFT.html`: Cut list + narration script draft (superseded)
+- `ref-2026-12-07/cut-list-and-script-v6-DRAFT.html`: Cut list + narration script draft (superseded)
+- `ref-2026-12-07/cut-list-and-script-v6b-DRAFT.html`: Cut list + narration script draft (superseded)
+- `ref-2026-12-07/cut-list-and-script-v6c-DRAFT.html`: Cut list + narration script draft (superseded)
+- `ref-2026-12-07/deps/funniest-week-2026-12-07/build/spec-v29.json`: Spec revision (superseded)
+- `ref-2026-12-07/package/PACKAGE-long-v1.md`: Package draft (superseded by v5)
+- `ref-2026-12-07/package/PACKAGE-long-v2.md`: Package draft (superseded by v5)
+- `ref-2026-12-07/package/PACKAGE-long-v3.md`: Package draft (superseded by v5)
+- `ref-2026-12-07/package/PACKAGE-long-v4.md`: Package draft (superseded by v5)
+- `ref-2026-12-07/package/PACKAGE-long-v5.md`: FINAL package as published: title, description, chapters, tags, pinned comment
+- `ref-2026-12-07/package/frames/FRAMES-v1.md`: Real video frames used on the thumbnails (FRAMES-v1.md lists sources)
+- `ref-2026-12-07/package/frames/best-hero-v1.jpg`: Real video frames used on the thumbnails (FRAMES-v1.md lists sources)
+- `ref-2026-12-07/package/frames/best-hero-v2.jpg`: Real video frames used on the thumbnails (FRAMES-v1.md lists sources)
+- `ref-2026-12-07/package/frames/huang-hero-v1.jpg`: Real video frames used on the thumbnails (FRAMES-v1.md lists sources)
+- `ref-2026-12-07/package/frames/lawn-hero-v1.jpg`: Real video frames used on the thumbnails (FRAMES-v1.md lists sources)
+- `ref-2026-12-07/package/make-thumbs-long-v1.mjs`: Thumbnail renderer (headless Chromium, 1280x720) for A/B/C
+- `ref-2026-12-07/package/publish-v4b/package.json`: package.json uploaded (from PACKAGE-long-v5 via package_to_json.py): title, description, chapters, tags, comment
+- `ref-2026-12-07/package/publish-v4b/package.state.json`: Publish state: video id EEx1t0tDt18, public 2026-12-07 20:10 PST
+- `ref-2026-12-07/package/thumb-long-A-v1.html`: Thumbnail A (the one on YouTube) and its HTML design source
+- `ref-2026-12-07/package/thumb-long-A-v1.jpg`: Thumbnail A (the one on YouTube) and its HTML design source
+- `ref-2026-12-07/package/thumb-long-A-v1.png`: Thumbnail A (the one on YouTube) and its HTML design source
+- `ref-2026-12-07/package/thumb-long-B-v1.html`: Thumbnail variant (not used) and its HTML design source
+- `ref-2026-12-07/package/thumb-long-B-v1.jpg`: Thumbnail variant (not used) and its HTML design source
+- `ref-2026-12-07/package/thumb-long-B-v1.png`: Thumbnail variant (not used) and its HTML design source
+- `ref-2026-12-07/package/thumb-long-C-v1.html`: Thumbnail variant (not used) and its HTML design source
+- `ref-2026-12-07/package/thumb-long-C-v1.jpg`: Thumbnail variant (not used) and its HTML design source
+- `ref-2026-12-07/package/thumb-long-C-v1.png`: Thumbnail variant (not used) and its HTML design source
+- `ref-2026-12-07/package/thumbs-long-contact-v1.html`: Contact sheet of the three thumbnails
+- `ref-2026-12-07/package/thumbs-long-contact-v1.png`: Contact sheet of the three thumbnails
+- `ref-2026-12-07/package/tools/LONG-MODE-TESTS-v1.md`: Tests of the publisher's long-form mode
+- `ref-2026-12-07/package/tools/package_to_json.py`: Package markdown -> package.json
+- `ref-2026-12-07/package/tools/yt_publish.py`: YouTube publisher (earlier copy)
+- `ref-2026-12-07/package/tools/yt_publish_long-v1.py`: YouTube publisher (earlier copy)
+- `ref-2026-12-07/package/tools/yt_publish_long-v2.py`: YouTube publisher used for the long-form (private upload, thumbnail, playlist, then public + comment)
+- `ref-2026-12-07/scoring-v1-snapshot/COMMANDS.md`: Exact commands used to score the five exchanges with the meter
+- `ref-2026-12-07/scoring-v1-snapshot/LINES.md`: Scored lines per segment, human-readable
+- `ref-2026-12-07/scoring-v1-snapshot/build_inputs-v1.py`: Builds meter inputs (lines) from each segment's EXCHANGE.md + words.json
+- `ref-2026-12-07/scoring-v1-snapshot/build_inputs.py`: Builds meter inputs (lines) from each segment's EXCHANGE.md + words.json
+- `ref-2026-12-07/scoring-v1-snapshot/duck/MANIFEST-r1.sha256`: Checksums of the duck-reading kit run
+- `ref-2026-12-07/scoring-v1-snapshot/duck/MANIFEST-r2.sha256`: Checksums of the duck-reading kit run
+- `ref-2026-12-07/scoring-v1-snapshot/duck/r1/METHOD.md`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring-v1-snapshot/duck/r1/README.md`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring-v1-snapshot/duck/r1/kit/litmus-server/package.json`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring-v1-snapshot/duck/r1/kit/scripts/inhouse/METHOD-v2.md`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring-v1-snapshot/duck/r1/kit/scripts/inhouse/v2/audit-gate.mts`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring-v1-snapshot/duck/r1/kit/scripts/inhouse/v2/compute-heatq.mts`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring-v1-snapshot/duck/r1/kit/scripts/inhouse/v2/compute-spoken.mts`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring-v1-snapshot/duck/r1/kit/scripts/inhouse/v2/compute-v2.mts`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring-v1-snapshot/duck/r1/kit/scripts/inhouse/v2/edition-report.mts`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring-v1-snapshot/duck/r1/lines.json`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring-v1-snapshot/duck/r2/METHOD.md`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring-v1-snapshot/duck/r2/README.md`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring-v1-snapshot/duck/r2/kit/litmus-server/package.json`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring-v1-snapshot/duck/r2/kit/scripts/inhouse/METHOD-v2.md`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring-v1-snapshot/duck/r2/kit/scripts/inhouse/v2/audit-gate.mts`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring-v1-snapshot/duck/r2/kit/scripts/inhouse/v2/compute-heatq.mts`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring-v1-snapshot/duck/r2/kit/scripts/inhouse/v2/compute-spoken.mts`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring-v1-snapshot/duck/r2/kit/scripts/inhouse/v2/compute-v2.mts`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring-v1-snapshot/duck/r2/kit/scripts/inhouse/v2/edition-report.mts`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring-v1-snapshot/duck/r2/lines.json`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring-v1-snapshot/lines-table.json`: Scored lines table (machine)
+- `ref-2026-12-07/scoring-v1-snapshot/meter/carried.json`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring-v1-snapshot/meter/combine.py`: Combines meter runs into meter-combined.json
+- `ref-2026-12-07/scoring-v1-snapshot/meter/run-meter.sh`: Runs the meter (3 runs, dial + readings) against the local meter
+- `ref-2026-12-07/scoring-v1-snapshot/meter/seed-carried.py`: Seeds lines carried over from the Short's own meter runs
+- `ref-2026-12-07/scoring-v1-snapshot/meter/verdicts.sh`: Whole-answer verdict per segment, 3 runs
+- `ref-2026-12-07/scoring-v1-snapshot/meter/video-plan.json`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/COMMANDS.md`: Exact commands used to score the five exchanges with the meter
+- `ref-2026-12-07/scoring/LINES.md`: Scored lines per segment, human-readable
+- `ref-2026-12-07/scoring/build_inputs-v1.py`: Builds meter inputs (lines) from each segment's EXCHANGE.md + words.json
+- `ref-2026-12-07/scoring/build_inputs.py`: Builds meter inputs (lines) from each segment's EXCHANGE.md + words.json
+- `ref-2026-12-07/scoring/duck-mullin/MANIFEST-r1.sha256`: Checksums of the duck-reading kit run
+- `ref-2026-12-07/scoring/duck-mullin/MANIFEST-r2.sha256`: Checksums of the duck-reading kit run
+- `ref-2026-12-07/scoring/duck-mullin/r1/METHOD.md`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/duck-mullin/r1/README.md`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/duck-mullin/r1/kit/litmus-server/package.json`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/duck-mullin/r1/kit/scripts/inhouse/METHOD-v2.md`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/duck-mullin/r1/kit/scripts/inhouse/v2/audit-gate.mts`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/duck-mullin/r1/kit/scripts/inhouse/v2/compute-heatq.mts`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/duck-mullin/r1/kit/scripts/inhouse/v2/compute-spoken.mts`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/duck-mullin/r1/kit/scripts/inhouse/v2/compute-v2.mts`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/duck-mullin/r1/kit/scripts/inhouse/v2/edition-report.mts`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/duck-mullin/r1/lines.json`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/duck-mullin/r1/out/ducked.json`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/duck-mullin/r1/out/ducks.json`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/duck-mullin/r1/out/first-run.txt`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/duck-mullin/r2/METHOD.md`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/duck-mullin/r2/README.md`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/duck-mullin/r2/kit/litmus-server/package.json`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/duck-mullin/r2/kit/scripts/inhouse/METHOD-v2.md`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/duck-mullin/r2/kit/scripts/inhouse/v2/audit-gate.mts`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/duck-mullin/r2/kit/scripts/inhouse/v2/compute-heatq.mts`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/duck-mullin/r2/kit/scripts/inhouse/v2/compute-spoken.mts`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/duck-mullin/r2/kit/scripts/inhouse/v2/compute-v2.mts`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/duck-mullin/r2/kit/scripts/inhouse/v2/edition-report.mts`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/duck-mullin/r2/lines.json`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/duck-mullin/r2/out/ducked.json`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/duck-mullin/r2/out/ducks.json`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/duck-mullin/r2/out/first-run.txt`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/duck/MANIFEST-r1.sha256`: Checksums of the duck-reading kit run
+- `ref-2026-12-07/scoring/duck/MANIFEST-r2.sha256`: Checksums of the duck-reading kit run
+- `ref-2026-12-07/scoring/duck/r1/METHOD.md`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/duck/r1/README.md`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/duck/r1/kit/litmus-server/package.json`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/duck/r1/kit/scripts/inhouse/METHOD-v2.md`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/duck/r1/kit/scripts/inhouse/v2/audit-gate.mts`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/duck/r1/kit/scripts/inhouse/v2/compute-heatq.mts`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/duck/r1/kit/scripts/inhouse/v2/compute-spoken.mts`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/duck/r1/kit/scripts/inhouse/v2/compute-v2.mts`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/duck/r1/kit/scripts/inhouse/v2/edition-report.mts`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/duck/r1/lines.json`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/duck/r1/out/ducked.json`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/duck/r1/out/ducks.json`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/duck/r1/out/first-run.txt`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/duck/r2/METHOD.md`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/duck/r2/README.md`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/duck/r2/kit/litmus-server/package.json`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/duck/r2/kit/scripts/inhouse/METHOD-v2.md`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/duck/r2/kit/scripts/inhouse/v2/audit-gate.mts`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/duck/r2/kit/scripts/inhouse/v2/compute-heatq.mts`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/duck/r2/kit/scripts/inhouse/v2/compute-spoken.mts`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/duck/r2/kit/scripts/inhouse/v2/compute-v2.mts`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/duck/r2/kit/scripts/inhouse/v2/edition-report.mts`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/duck/r2/lines.json`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/duck/r2/out/ducked.json`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/duck/r2/out/ducks.json`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/duck/r2/out/first-run.txt`: Duck (did they answer?) reading run output/kit
+- `ref-2026-12-07/scoring/lines-table.json`: Scored lines table (machine)
+- `ref-2026-12-07/scoring/meter-mullin/combine-mullin.py`: Combines meter runs into meter-combined.json
+- `ref-2026-12-07/scoring/meter-mullin/dial-1.json`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter-mullin/dial-1.log`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter-mullin/dial-2.json`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter-mullin/dial-2.log`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter-mullin/dial-3.json`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter-mullin/dial-3.log`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter-mullin/local-meter.out`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter-mullin/meter-combined.json`: Final meter reading used by the spec
+- `ref-2026-12-07/scoring/meter-mullin/readings-1.json`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter-mullin/readings-1.log`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter-mullin/readings-2.json`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter-mullin/readings-2.log`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter-mullin/readings-3.json`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter-mullin/readings-3.log`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter-mullin/run-mullin.sh`: Runs the meter (3 runs, dial + readings) against the local meter
+- `ref-2026-12-07/scoring/meter-mullin/video-plan.json`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/banks-scored-1.json`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/banks-scored-2.json`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/banks-scored-3.json`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/banks-verdict-1.err`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/banks-verdict-1.json`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/banks-verdict-2.err`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/banks-verdict-2.json`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/banks-verdict-3.err`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/banks-verdict-3.json`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/best-scored-1.json`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/best-scored-2.json`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/best-scored-3.json`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/best-verdict-1.err`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/best-verdict-1.json`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/best-verdict-2.err`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/best-verdict-2.json`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/best-verdict-3.err`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/best-verdict-3.json`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/carried.json`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/combine.py`: Combines meter runs into meter-combined.json
+- `ref-2026-12-07/scoring/meter/dial-1.json`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/dial-1.log`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/dial-2.json`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/dial-2.log`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/dial-3.json`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/dial-3.log`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/johnson-scored-1.json`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/johnson-scored-2.json`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/johnson-scored-3.json`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/johnson-verdict-1.err`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/johnson-verdict-1.json`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/johnson-verdict-2.err`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/johnson-verdict-2.json`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/johnson-verdict-3.err`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/johnson-verdict-3.json`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/lawn-scored-1.json`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/lawn-scored-2.json`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/lawn-scored-3.json`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/lawn-verdict-1.err`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/lawn-verdict-1.json`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/lawn-verdict-2.err`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/lawn-verdict-2.json`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/lawn-verdict-3.err`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/lawn-verdict-3.json`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/local-meter.out`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/meter-combined.json`: Final meter reading used by the spec
+- `ref-2026-12-07/scoring/meter/readings-1.json`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/readings-1.log`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/readings-2.json`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/readings-2.log`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/readings-3.json`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/readings-3.log`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/run-meter.out`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/run-meter.sh`: Runs the meter (3 runs, dial + readings) against the local meter
+- `ref-2026-12-07/scoring/meter/seed-carried.py`: Seeds lines carried over from the Short's own meter runs
+- `ref-2026-12-07/scoring/meter/verdicts.out`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/verdicts.sh`: Whole-answer verdict per segment, 3 runs
+- `ref-2026-12-07/scoring/meter/video-plan.json`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/zandi-scored-1.json`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/zandi-scored-2.json`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/zandi-scored-3.json`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/zandi-verdict-1.err`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/zandi-verdict-1.json`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/zandi-verdict-2.err`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/zandi-verdict-2.json`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/zandi-verdict-3.err`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/scoring/meter/zandi-verdict-3.json`: Meter run output (dial / readings / verdicts / logs)
+- `ref-2026-12-07/src/1-trump-lawn/EXCHANGE.md`: Exchange transcript with source timestamps (question + answer)
+- `ref-2026-12-07/src/1-trump-lawn/factbase-transcript-window.json`: Source download log/metadata/transcript
+- `ref-2026-12-07/src/1-trump-lawn/subs.log`: Source download log/metadata/transcript
+- `ref-2026-12-07/src/1-trump-lawn/vimeo-1252185305-full.en-x-autogen.vtt`: Source captions
+- `ref-2026-12-07/src/1-trump-lawn/vimeo.log`: Source download log/metadata/transcript
+- `ref-2026-12-07/src/1-trump-lawn/wh-yt.log`: Source download log/metadata/transcript
+- `ref-2026-12-07/src/1-trump-lawn/whitehouse-yt-XRVQMbPGzGI-full.en-US.vtt`: Source captions
+- `ref-2026-12-07/src/1-trump-lawn/whitehouse-yt-XRVQMbPGzGI-full.en-orig.vtt`: Source captions
+- `ref-2026-12-07/src/1-trump-lawn/words.json`: Word-level transcript timings of the source clip
+- `ref-2026-12-07/src/2-huang-banks/EXCHANGE.md`: Exchange transcript with source timestamps (question + answer)
+- `ref-2026-12-07/src/2-huang-banks/FACTS.md`: Fact check notes for the segment
+- `ref-2026-12-07/src/2-huang-banks/captions/captions-flat.txt`: Source captions
+- `ref-2026-12-07/src/2-huang-banks/captions/text_1_00803.vtt`: Source captions
+- `ref-2026-12-07/src/2-huang-banks/captions/text_1_00804.vtt`: Source captions
+- `ref-2026-12-07/src/2-huang-banks/captions/text_1_00805.vtt`: Source captions
+- `ref-2026-12-07/src/2-huang-banks/captions/text_1_00806.vtt`: Source captions
+- `ref-2026-12-07/src/2-huang-banks/captions/text_1_00807.vtt`: Source captions
+- `ref-2026-12-07/src/2-huang-banks/captions/text_1_00808.vtt`: Source captions
+- `ref-2026-12-07/src/2-huang-banks/captions/text_1_00809.vtt`: Source captions
+- `ref-2026-12-07/src/2-huang-banks/captions/text_1_00810.vtt`: Source captions
+- `ref-2026-12-07/src/2-huang-banks/captions/text_1_00811.vtt`: Source captions
+- `ref-2026-12-07/src/2-huang-banks/captions/text_1_00812.vtt`: Source captions
+- `ref-2026-12-07/src/2-huang-banks/captions/text_1_00813.vtt`: Source captions
+- `ref-2026-12-07/src/2-huang-banks/captions/text_1_00814.vtt`: Source captions
+- `ref-2026-12-07/src/2-huang-banks/captions/text_1_00815.vtt`: Source captions
+- `ref-2026-12-07/src/2-huang-banks/captions/text_1_00816.vtt`: Source captions
+- `ref-2026-12-07/src/2-huang-banks/captions/text_1_00817.vtt`: Source captions
+- `ref-2026-12-07/src/2-huang-banks/captions/text_1_00818.vtt`: Source captions
+- `ref-2026-12-07/src/2-huang-banks/captions/text_1_00819.vtt`: Source captions
+- `ref-2026-12-07/src/2-huang-banks/captions/text_1_00820.vtt`: Source captions
+- `ref-2026-12-07/src/2-huang-banks/captions/text_1_00821.vtt`: Source captions
+- `ref-2026-12-07/src/2-huang-banks/captions/text_1_00822.vtt`: Source captions
+- `ref-2026-12-07/src/2-huang-banks/captions/text_1_00823.vtt`: Source captions
+- `ref-2026-12-07/src/2-huang-banks/captions/text_1_00824.vtt`: Source captions
+- `ref-2026-12-07/src/2-huang-banks/captions/text_1_00825.vtt`: Source captions
+- `ref-2026-12-07/src/2-huang-banks/captions/text_1_00826.vtt`: Source captions
+- `ref-2026-12-07/src/2-huang-banks/captions/text_1_00827.vtt`: Source captions
+- `ref-2026-12-07/src/2-huang-banks/captions/text_1_00828.vtt`: Source captions
+- `ref-2026-12-07/src/2-huang-banks/captions/text_1_00829.vtt`: Source captions
+- `ref-2026-12-07/src/2-huang-banks/captions/text_1_00830.vtt`: Source captions
+- `ref-2026-12-07/src/2-huang-banks/captions/text_1_00831.vtt`: Source captions
+- `ref-2026-12-07/src/2-huang-banks/captions/text_1_00832.vtt`: Source captions
+- `ref-2026-12-07/src/2-huang-banks/captions/text_1_00833.vtt`: Source captions
+- `ref-2026-12-07/src/2-huang-banks/captions/text_1_00834.vtt`: Source captions
+- `ref-2026-12-07/src/2-huang-banks/captions/text_1_00835.vtt`: Source captions
+- `ref-2026-12-07/src/2-huang-banks/captions/text_1_00836.vtt`: Source captions
+- `ref-2026-12-07/src/2-huang-banks/captions/text_1_00837.vtt`: Source captions
+- `ref-2026-12-07/src/2-huang-banks/captions/text_1_00838.vtt`: Source captions
+- `ref-2026-12-07/src/2-huang-banks/captions/text_1_00839.vtt`: Source captions
+- `ref-2026-12-07/src/2-huang-banks/captions/text_1_00840.vtt`: Source captions
+- `ref-2026-12-07/src/2-huang-banks/captions/text_1_00841.vtt`: Source captions
+- `ref-2026-12-07/src/2-huang-banks/captions/text_1_00842.vtt`: Source captions
+- `ref-2026-12-07/src/2-huang-banks/captions/text_1_00843.vtt`: Source captions
+- `ref-2026-12-07/src/2-huang-banks/captions/text_1_00844.vtt`: Source captions
+- `ref-2026-12-07/src/2-huang-banks/captions/text_1_00845.vtt`: Source captions
+- `ref-2026-12-07/src/2-huang-banks/captions/text_1_00846.vtt`: Source captions
+- `ref-2026-12-07/src/2-huang-banks/captions/text_1_00847.vtt`: Source captions
+- `ref-2026-12-07/src/2-huang-banks/captions/text_1_00848.vtt`: Source captions
+- `ref-2026-12-07/src/2-huang-banks/captions/text_1_00849.vtt`: Source captions
+- `ref-2026-12-07/src/2-huang-banks/captions/text_1_00850.vtt`: Source captions
+- `ref-2026-12-07/src/2-huang-banks/captions/text_1_00851.vtt`: Source captions
+- `ref-2026-12-07/src/2-huang-banks/captions/text_1_00852.vtt`: Source captions
+- `ref-2026-12-07/src/2-huang-banks/lines.json`: Source download log/metadata/transcript
+- `ref-2026-12-07/src/2-huang-banks/words.json`: Word-level transcript timings of the source clip
+- `ref-2026-12-07/src/2-huang-banks/words.turbo.json`: Word-level transcript timings of the source clip
+- `ref-2026-12-07/src/3-johnson/EXCHANGE.md`: Exchange transcript with source timestamps (question + answer)
+- `ref-2026-12-07/src/3-johnson/captions-thehill-window.json`: Source captions
+- `ref-2026-12-07/src/3-johnson/dl-copy.log`: Source download log/metadata/transcript
+- `ref-2026-12-07/src/3-johnson/dl-copy2.log`: Source download log/metadata/transcript
+- `ref-2026-12-07/src/3-johnson/dl.log`: Source download log/metadata/transcript
+- `ref-2026-12-07/src/3-johnson/envelope-gaps.json`: Source download log/metadata/transcript
+- `ref-2026-12-07/src/3-johnson/subs.log`: Source download log/metadata/transcript
+- `ref-2026-12-07/src/3-johnson/thehill-7LesgV41Omo.en-orig.json3`: Source captions
+- `ref-2026-12-07/src/3-johnson/wh-small.log`: Source download log/metadata/transcript
+- `ref-2026-12-07/src/3-johnson/wh-turbo.log`: Source download log/metadata/transcript
+- `ref-2026-12-07/src/3-johnson/whisper-small.json`: Source download log/metadata/transcript
+- `ref-2026-12-07/src/3-johnson/whisper-turbo.json`: Source download log/metadata/transcript
+- `ref-2026-12-07/src/3-johnson/words.json`: Word-level transcript timings of the source clip
+- `ref-2026-12-07/src/4-sanders-zandi/EXCHANGE.md`: Exchange transcript with source timestamps (question + answer)
+- `ref-2026-12-07/src/4-sanders-zandi/FACTS.md`: Fact check notes for the segment
+- `ref-2026-12-07/src/4-sanders-zandi/captions/text_1_00166.vtt`: Source captions
+- `ref-2026-12-07/src/4-sanders-zandi/captions/text_1_00167.vtt`: Source captions
+- `ref-2026-12-07/src/4-sanders-zandi/captions/text_1_00168.vtt`: Source captions
+- `ref-2026-12-07/src/4-sanders-zandi/captions/text_1_00169.vtt`: Source captions
+- `ref-2026-12-07/src/4-sanders-zandi/captions/text_1_00170.vtt`: Source captions
+- `ref-2026-12-07/src/4-sanders-zandi/captions/text_1_00171.vtt`: Source captions
+- `ref-2026-12-07/src/4-sanders-zandi/captions/text_1_00172.vtt`: Source captions
+- `ref-2026-12-07/src/4-sanders-zandi/captions/text_1_00173.vtt`: Source captions
+- `ref-2026-12-07/src/4-sanders-zandi/captions/text_1_00174.vtt`: Source captions
+- `ref-2026-12-07/src/4-sanders-zandi/captions/text_1_00175.vtt`: Source captions
+- `ref-2026-12-07/src/4-sanders-zandi/captions/text_1_00176.vtt`: Source captions
+- `ref-2026-12-07/src/4-sanders-zandi/captions/text_1_00177.vtt`: Source captions
+- `ref-2026-12-07/src/4-sanders-zandi/captions/text_1_00178.vtt`: Source captions
+- `ref-2026-12-07/src/4-sanders-zandi/captions/text_1_00179.vtt`: Source captions
+- `ref-2026-12-07/src/4-sanders-zandi/captions/text_1_00180.vtt`: Source captions
+- `ref-2026-12-07/src/4-sanders-zandi/captions/text_1_00181.vtt`: Source captions
+- `ref-2026-12-07/src/4-sanders-zandi/captions/text_1_00182.vtt`: Source captions
+- `ref-2026-12-07/src/4-sanders-zandi/captions/text_1_00183.vtt`: Source captions
+- `ref-2026-12-07/src/4-sanders-zandi/captions/text_1_00184.vtt`: Source captions
+- `ref-2026-12-07/src/4-sanders-zandi/captions/text_1_00185.vtt`: Source captions
+- `ref-2026-12-07/src/4-sanders-zandi/captions/text_1_00186.vtt`: Source captions
+- `ref-2026-12-07/src/4-sanders-zandi/captions/text_1_00187.vtt`: Source captions
+- `ref-2026-12-07/src/4-sanders-zandi/captions/text_1_00188.vtt`: Source captions
+- `ref-2026-12-07/src/4-sanders-zandi/captions/text_1_00189.vtt`: Source captions
+- `ref-2026-12-07/src/4-sanders-zandi/captions/text_1_00190.vtt`: Source captions
+- `ref-2026-12-07/src/4-sanders-zandi/captions/text_1_00191.vtt`: Source captions
+- `ref-2026-12-07/src/4-sanders-zandi/captions/text_1_00192.vtt`: Source captions
+- `ref-2026-12-07/src/4-sanders-zandi/captions/text_1_00193.vtt`: Source captions
+- `ref-2026-12-07/src/4-sanders-zandi/captions/text_1_00194.vtt`: Source captions
+- `ref-2026-12-07/src/4-sanders-zandi/captions/text_1_00195.vtt`: Source captions
+- `ref-2026-12-07/src/4-sanders-zandi/senate-help120226-1980-2340.official-captions.collapsed.txt`: Source captions
+- `ref-2026-12-07/src/4-sanders-zandi/senate-help120226-1980-2340.official-captions.vtt`: Source captions
+- `ref-2026-12-07/src/4-sanders-zandi/words.json`: Word-level transcript timings of the source clip
+- `ref-2026-12-07/src/5-trump-best-ever/EXCHANGE.md`: Exchange transcript with source timestamps (question + answer)
+- `ref-2026-12-07/src/5-trump-best-ever/captions-words.json`: Source captions
+- `ref-2026-12-07/src/5-trump-best-ever/reagan-jn6VTOXm2Q-3210-3480.en-orig.vtt`: Source captions
+- `ref-2026-12-07/src/5-trump-best-ever/reagan-jn6VTOXm2Q-3210-3480.en.vtt`: Source captions
+- `ref-2026-12-07/src/5-trump-best-ever/reagan.log`: Source download log/metadata/transcript
+- `ref-2026-12-07/src/5-trump-best-ever/whisper-raw.json`: Source download log/metadata/transcript
+- `ref-2026-12-07/src/5-trump-best-ever/whisper.log`: Source download log/metadata/transcript
+- `ref-2026-12-07/src/5-trump-best-ever/words.json`: Word-level transcript timings of the source clip
+- `ref-2026-12-07/src/5-trump-best-ever/youtube-metadata.txt`: Source download log/metadata/transcript
+- `ref-2026-12-07/src/6-mullin-bonus/EXCHANGE.md`: Exchange transcript with source timestamps (question + answer)
+- `ref-2026-12-07/src/6-mullin-bonus/FACTS.md`: Fact check notes for the segment
+- `ref-2026-12-07/src/6-mullin-bonus/dhs-WheCXZQFY2s-meta-v1.en-orig.vtt`: Source captions
+- `ref-2026-12-07/src/6-mullin-bonus/dhs-WheCXZQFY2s-meta-v1.en.vtt`: Source captions
+- `ref-2026-12-07/src/6-mullin-bonus/dhs-WheCXZQFY2s-meta-v1.info.json`: Source download log/metadata/transcript
+- `ref-2026-12-07/src/6-mullin-bonus/whisper-segs-v1.json`: Source download log/metadata/transcript
+- `ref-2026-12-07/src/6-mullin-bonus/whisper-segs-v1.log`: Source download log/metadata/transcript
+- `ref-2026-12-07/src/6-mullin-bonus/whisper-words-v1.json`: Source download log/metadata/transcript
+- `ref-2026-12-07/src/6-mullin-bonus/whisper-words-v1.log`: Source download log/metadata/transcript
+- `ref-2026-12-07/verify/banks-tight-after.json`: Cut-point listening/verification measurement (before/after JSON or script)
+- `ref-2026-12-07/verify/banks-tight-before.json`: Cut-point listening/verification measurement (before/after JSON or script)
+- `ref-2026-12-07/verify/banks-tight.json`: Cut-point listening/verification measurement (before/after JSON or script)
+- `ref-2026-12-07/verify/banks-wide-after.json`: Cut-point listening/verification measurement (before/after JSON or script)
+- `ref-2026-12-07/verify/banks-wide-before.json`: Cut-point listening/verification measurement (before/after JSON or script)
+- `ref-2026-12-07/verify/banks-wide.json`: Cut-point listening/verification measurement (before/after JSON or script)
+- `ref-2026-12-07/verify/best-tight-after.json`: Cut-point listening/verification measurement (before/after JSON or script)
+- `ref-2026-12-07/verify/best-tight-before.json`: Cut-point listening/verification measurement (before/after JSON or script)
+- `ref-2026-12-07/verify/best-tight.json`: Cut-point listening/verification measurement (before/after JSON or script)
+- `ref-2026-12-07/verify/best-wide-after.json`: Cut-point listening/verification measurement (before/after JSON or script)
+- `ref-2026-12-07/verify/best-wide-before.json`: Cut-point listening/verification measurement (before/after JSON or script)
+- `ref-2026-12-07/verify/best-wide.json`: Cut-point listening/verification measurement (before/after JSON or script)
+- `ref-2026-12-07/verify/cuts-a.json`: Cut-point listening/verification measurement (before/after JSON or script)
+- `ref-2026-12-07/verify/cuts-b.json`: Cut-point listening/verification measurement (before/after JSON or script)
+- `ref-2026-12-07/verify/cuts-c.json`: Cut-point listening/verification measurement (before/after JSON or script)
+- `ref-2026-12-07/verify/cuts-d.json`: Cut-point listening/verification measurement (before/after JSON or script)
+- `ref-2026-12-07/verify/johnson-tight-after.json`: Cut-point listening/verification measurement (before/after JSON or script)
+- `ref-2026-12-07/verify/johnson-tight-before.json`: Cut-point listening/verification measurement (before/after JSON or script)
+- `ref-2026-12-07/verify/johnson-tight.json`: Cut-point listening/verification measurement (before/after JSON or script)
+- `ref-2026-12-07/verify/johnson-wide-after.json`: Cut-point listening/verification measurement (before/after JSON or script)
+- `ref-2026-12-07/verify/johnson-wide-before.json`: Cut-point listening/verification measurement (before/after JSON or script)
+- `ref-2026-12-07/verify/johnson-wide.json`: Cut-point listening/verification measurement (before/after JSON or script)
+- `ref-2026-12-07/verify/lawn-tight-after.json`: Cut-point listening/verification measurement (before/after JSON or script)
+- `ref-2026-12-07/verify/lawn-tight-before.json`: Cut-point listening/verification measurement (before/after JSON or script)
+- `ref-2026-12-07/verify/lawn-tight.json`: Cut-point listening/verification measurement (before/after JSON or script)
+- `ref-2026-12-07/verify/lawn-wide-after.json`: Cut-point listening/verification measurement (before/after JSON or script)
+- `ref-2026-12-07/verify/lawn-wide-before.json`: Cut-point listening/verification measurement (before/after JSON or script)
+- `ref-2026-12-07/verify/lawn-wide.json`: Cut-point listening/verification measurement (before/after JSON or script)
+- `ref-2026-12-07/verify/listen.py`: Cut-point listening/verification measurement (before/after JSON or script)
+- `ref-2026-12-07/verify/zandi-tight-a-after.json`: Cut-point listening/verification measurement (before/after JSON or script)
+- `ref-2026-12-07/verify/zandi-tight-a-before.json`: Cut-point listening/verification measurement (before/after JSON or script)
+- `ref-2026-12-07/verify/zandi-tight-a.json`: Cut-point listening/verification measurement (before/after JSON or script)
+- `ref-2026-12-07/verify/zandi-tight-b-after.json`: Cut-point listening/verification measurement (before/after JSON or script)
+- `ref-2026-12-07/verify/zandi-tight-b-before.json`: Cut-point listening/verification measurement (before/after JSON or script)
+- `ref-2026-12-07/verify/zandi-tight-b.json`: Cut-point listening/verification measurement (before/after JSON or script)
+- `ref-2026-12-07/verify/zandi-wide-after.json`: Cut-point listening/verification measurement (before/after JSON or script)
+- `ref-2026-12-07/verify/zandi-wide-before.json`: Cut-point listening/verification measurement (before/after JSON or script)
+- `ref-2026-12-07/verify/zandi-wide.json`: Cut-point listening/verification measurement (before/after JSON or script)
+- `ref-2026-12-07/vo-v1/durations.txt`: Measured take durations
+- `ref-2026-12-07/vo-v1/gen.py`: ElevenLabs TTS generator for the takes (reads the key from a local .dev.vars; no key in file)
+- `ref-2026-12-07/vo-v1/lines.md`: Narration lines (anchor voice) for this take set
+- `ref-2026-12-07/vo-v1/regen12.py`: Regenerates narration take 12
+- `ref-2026-12-07/vo-v2/durations.txt`: Measured take durations
+- `ref-2026-12-07/vo-v2/gen.py`: ElevenLabs TTS generator for the takes (reads the key from a local .dev.vars; no key in file)
+- `ref-2026-12-07/vo-v2/lines.md`: Narration lines (anchor voice) for this take set
+- `ref-2026-12-07/vo-v2/whisper-check.txt`: Whisper read-back of the takes vs the script
+- `ref-2026-12-07/vo-v3/durations.txt`: Measured take durations
+- `ref-2026-12-07/vo-v3/gen.py`: ElevenLabs TTS generator for the takes (reads the key from a local .dev.vars; no key in file)
+- `ref-2026-12-07/vo-v3/lines.md`: Narration lines (anchor voice) for this take set
+- `ref-2026-12-07/vo-v3/whisper-check.txt`: Whisper read-back of the takes vs the script
+- `ref-huang/render.mjs`: Huang long-form renderer (huang-long/render/render.mjs) whose resume cache render23w5 ports
+- `ref-2026-12-07/build/fonts/` (582 files, families: archivo, instrument-sans, jetbrains-mono, newsreader): fontsource OFL fonts the renderer loads (third argument)

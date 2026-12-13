@@ -1,0 +1,66 @@
+{
+ "verdict": {
+  "score": 1.5,
+  "band": "Grounded",
+  "base": 1.49,
+  "raised": [],
+  "dims": {
+   "framing": 1.8,
+   "language": 1.4,
+   "sourcing": 1.3,
+   "fallacies": 1.3,
+   "structure": 1.4
+  },
+  "fallacies": []
+ },
+ "style_name": "Relabels the term, then explains context",
+ "summary_text": "The speaker said the agreement was not secret but non-public. He said Mellanox is based in Israel and its engineers worked there. He said Nvidia wanted to keep those engineers in Israel after the purchase. He said the company had about 2,500 people when it bought Mellanox and now has about 7,000 employees in Israel, whom he described as strong in networking and cybersecurity. When asked again, he said the description of the agreement was the way others described it and not the way Nvidia described it.",
+ "why": "The answer used plain, measured words, offering a distinction (\"it was a non-public agreement\") and staffing figures without epithets, alarm or attacks on the questioner.",
+ "line_stats": {
+  "lines": 9,
+  "score": 1.4,
+  "band": "Proportionate",
+  "counts": {
+   "Proportionate": 5,
+   "Grounded": 4,
+   "Mixed Signals": 0,
+   "Running Hot": 0,
+   "Hyperbolic": 0
+  },
+  "hottest": [
+   {
+    "seq": 0,
+    "text": "It wasn't a secret, it was a non-public agreement.",
+    "score": 1.8,
+    "reason": "Calm wording that swaps the charged word \"secret\" for the milder \"non-public\" without disputing what happened."
+   },
+   {
+    "seq": 4,
+    "text": "We now have about 7,000 employees in Israel, and they're excellent engineers.",
+    "score": 1.6,
+    "reason": "A plain headcount comparison, with one warm word of praise, \"excellent engineers\"."
+   },
+   {
+    "seq": 5,
+    "text": "They're really good at networking.",
+    "score": 1.6,
+    "reason": "Mild praise in \"really good\" about the Israel engineers, otherwise a plain statement."
+   }
+  ],
+  "calmest": [
+   {
+    "seq": 1,
+    "text": "The Mellanox is a company based in Israel and their engineers were based in Israel.",
+    "score": 1.2,
+    "reason": "Plain, checkable statement of where the company and its engineers were based, with no loaded words."
+   },
+   {
+    "seq": 3,
+    "text": "We now have some 70, when we purchased Mellanox, we had 2,500 people.",
+    "score": 1.2,
+    "reason": "A plain headcount given in neutral words, with no loaded language."
+   }
+  ]
+ },
+ "cost_usd": 0
+}

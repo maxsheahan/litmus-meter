@@ -1,0 +1,164 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/Users/maxsheahan/litmus-shorts-work/models-extra/ggml-large-v3-turbo.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:07,120"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 7120
+			},
+			"text": " If you take a look at one industry, the furniture business, I did a lot of hotels and I go to North Carolina, buy furniture for years."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,540",
+				"to": "00:00:10,580"
+			},
+			"offsets": {
+				"from": 7540,
+				"to": 10580
+			},
+			"text": " And all of a sudden I see it thinning out, thinning out, thinning out."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:10,960",
+				"to": "00:00:14,380"
+			},
+			"offsets": {
+				"from": 10960,
+				"to": 14380
+			},
+			"text": " This was before I was in politics, but I'm a smart guy."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:14,480",
+				"to": "00:00:22,100"
+			},
+			"offsets": {
+				"from": 14480,
+				"to": 22100
+			},
+			"text": " I saw what was happening and all the furniture, that entire industry moved to China and North Carolina furniture."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:22,100",
+				"to": "00:00:25,100"
+			},
+			"offsets": {
+				"from": 22100,
+				"to": 25100
+			},
+			"text": " It was the capital of the world, most talented people."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:25,220",
+				"to": "00:00:28,200"
+			},
+			"offsets": {
+				"from": 25220,
+				"to": 28200
+			},
+			"text": " They could make a chair, just carve it right in front of your eyes."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:28,260",
+				"to": "00:00:30,260"
+			},
+			"offsets": {
+				"from": 28260,
+				"to": 30260
+			},
+			"text": " I'd like to have a little higher back, bum, bum, bum."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:30,840",
+				"to": "00:00:32,620"
+			},
+			"offsets": {
+				"from": 30840,
+				"to": 32620
+			},
+			"text": " It was an amazing place."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:33,260",
+				"to": "00:00:36,320"
+			},
+			"offsets": {
+				"from": 33260,
+				"to": 36320
+			},
+			"text": " And now it's all coming back because we're charging tariffs in reverse."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:36,640",
+				"to": "00:00:39,400"
+			},
+			"offsets": {
+				"from": 36640,
+				"to": 39400
+			},
+			"text": " Jobs and businesses are coming back in record numbers."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:39,540",
+				"to": "00:00:43,920"
+			},
+			"offsets": {
+				"from": 39540,
+				"to": 43920
+			},
+			"text": " Our country's financial and jobs numbers are the best ever, best ever."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:44,320",
+				"to": "00:00:54,000"
+			},
+			"offsets": {
+				"from": 44320,
+				"to": 54000
+			},
+			"text": " All because of what I've done, because of our great election on November 3rd, and because of tariffs, and I guess because of me, because you have to have somebody sell it."
+		}
+	]
+}

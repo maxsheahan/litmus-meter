@@ -1,0 +1,77 @@
+{
+ "verdict": {
+  "score": 3.1,
+  "band": "Mixed Signals",
+  "base": 3.13,
+  "raised": [],
+  "dims": {
+   "framing": 3.2,
+   "language": 3,
+   "sourcing": 3.5,
+   "fallacies": 3.2,
+   "structure": 2.8
+  },
+  "fallacies": [
+   {
+    "name": "Anecdote as evidence",
+    "words": "I did a lot of hotels and I go to North Carolina, buy furniture, for years.",
+    "def": "One story offered as proof of a general claim."
+   },
+   {
+    "name": "Unsupported superlative",
+    "words": "Our country's financial and jobs numbers are the best ever, best ever",
+    "def": "A 'most ever' with nothing to check it against."
+   }
+  ]
+ },
+ "style_name": "Personal anecdote to self-credited superlative",
+ "summary_text": "The speaker told a story about buying furniture in North Carolina for his hotels before he entered politics. He said he saw the furniture industry thin out and move to China. He described North Carolina as having been the furniture capital of the world, with skilled craftspeople. He claimed the industry is now coming back because of tariffs. He said jobs and businesses are returning in record numbers and that the country's financial and jobs numbers are the best ever, and he credited this to his actions, the November 3 election, tariffs and himself.",
+ "why": "A personal furniture story is used to support a sweeping claim that jobs numbers are the \"best ever, best ever,\" credited \"all because of what I've done,\" with no other view offered.",
+ "line_stats": {
+  "lines": 11,
+  "score": 2.4,
+  "band": "Grounded",
+  "counts": {
+   "Proportionate": 0,
+   "Grounded": 7,
+   "Mixed Signals": 3,
+   "Running Hot": 1,
+   "Hyperbolic": 0
+  },
+  "hottest": [
+   {
+    "seq": 11,
+    "text": "Our country's financial and jobs numbers are the best ever, best ever, all because of what I've done, because of our great election on November 3rd, and because of tariffs, and I guess because of me, because you have to have somebody sell it.",
+    "score": 4,
+    "reason": "The repeated \"best ever\" has no source, and \"all because of what I've done\" gives him sole credit, so the line is mostly a boast."
+   },
+   {
+    "seq": 10,
+    "text": "Jobs and businesses are coming back in record numbers.",
+    "score": 3.3,
+    "reason": "The unsourced superlative \"record numbers\" turns a broad economic claim into a verdict of triumph."
+   },
+   {
+    "seq": 9,
+    "text": "And now it's all coming back because we're charging tariffs in reverse.",
+    "score": 3,
+    "reason": "\"it's all coming back\" sweepingly credits his tariffs with a full recovery, a verdict the line does not support with specifics"
+   }
+  ],
+  "calmest": [
+   {
+    "seq": 0,
+    "text": "If you take a look at one industry, the furniture business, I did a lot of hotels and I go to North Carolina, buy furniture, for years.",
+    "score": 1.6,
+    "reason": "Plain personal story introducing the furniture industry as an example; \"I did a lot of hotels\" adds a mild personal credential."
+   },
+   {
+    "seq": 1,
+    "text": "And all of a sudden I see it thinning out, thinning out, thinning out.",
+    "score": 1.8,
+    "reason": "A personal story about furniture buying trips, with \"thinning out\" repeated three times for emphasis and no charged verdict"
+   }
+  ]
+ },
+ "cost_usd": 0
+}

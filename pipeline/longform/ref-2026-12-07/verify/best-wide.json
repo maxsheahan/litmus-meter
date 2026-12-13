@@ -1,0 +1,296 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/Users/maxsheahan/litmus-shorts-work/models-extra/ggml-large-v3-turbo.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:05,680"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 5680
+			},
+			"text": " For years, the USA was said to be run by stupid people, with the exception, of course, of Ronald Reagan."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,020",
+				"to": "00:00:08,100"
+			},
+			"offsets": {
+				"from": 6020,
+				"to": 8100
+			},
+			"text": " All right? I want to clear that up immediately."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:08,840",
+				"to": "00:00:19,620"
+			},
+			"offsets": {
+				"from": 8840,
+				"to": 19620
+			},
+			"text": " The whole world was killing us with tariffs, and worse, China, Japan, every country, South Korea, Mexico, and Canada."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:19,760",
+				"to": "00:00:22,480"
+			},
+			"offsets": {
+				"from": 19760,
+				"to": 22480
+			},
+			"text": " They were killing us with tariffs no longer."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:23,200",
+				"to": "00:00:30,060"
+			},
+			"offsets": {
+				"from": 23200,
+				"to": 30060
+			},
+			"text": " There was a flight of jobs out of the USA because, again, they were forcing us out."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:30,280",
+				"to": "00:00:37,380"
+			},
+			"offsets": {
+				"from": 30280,
+				"to": 37380
+			},
+			"text": " If you take a look at one industry, the furniture business, I did a lot of hotels, and I go to North Carolina, buy furniture for years."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:38,020",
+				"to": "00:00:40,840"
+			},
+			"offsets": {
+				"from": 38020,
+				"to": 40840
+			},
+			"text": " And all of a sudden, I see it thinning out, thinning out, thinning out."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:41,220",
+				"to": "00:00:44,640"
+			},
+			"offsets": {
+				"from": 41220,
+				"to": 44640
+			},
+			"text": " This was before I was in politics, but I'm a smart guy."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:44,640",
+				"to": "00:00:45,820"
+			},
+			"offsets": {
+				"from": 44640,
+				"to": 45820
+			},
+			"text": " I saw what was happening."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:46,580",
+				"to": "00:00:52,360"
+			},
+			"offsets": {
+				"from": 46580,
+				"to": 52360
+			},
+			"text": " And all the furniture, that entire industry moved to China and North Carolina furniture."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:52,560",
+				"to": "00:00:55,360"
+			},
+			"offsets": {
+				"from": 52560,
+				"to": 55360
+			},
+			"text": " It was the capital of the world, most talented people."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:55,460",
+				"to": "00:00:58,460"
+			},
+			"offsets": {
+				"from": 55460,
+				"to": 58460
+			},
+			"text": " They could make a chair, just carve it right in front of your eyes."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:58,520",
+				"to": "00:01:00,540"
+			},
+			"offsets": {
+				"from": 58520,
+				"to": 60540
+			},
+			"text": " I'd like to have a little higher back, bum, bum, bum."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:01,100",
+				"to": "00:01:02,880"
+			},
+			"offsets": {
+				"from": 61100,
+				"to": 62880
+			},
+			"text": " It was an amazing place."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:03,520",
+				"to": "00:01:06,580"
+			},
+			"offsets": {
+				"from": 63520,
+				"to": 66580
+			},
+			"text": " And now it's all coming back because we're charging tariffs in reverse."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:06,880",
+				"to": "00:01:09,660"
+			},
+			"offsets": {
+				"from": 66880,
+				"to": 69660
+			},
+			"text": " Jobs and businesses are coming back in record numbers."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:09,660",
+				"to": "00:01:13,320"
+			},
+			"offsets": {
+				"from": 69660,
+				"to": 73320
+			},
+			"text": " Our country's financial and jobs numbers are the best ever."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:13,620",
+				"to": "00:01:14,180"
+			},
+			"offsets": {
+				"from": 73620,
+				"to": 74180
+			},
+			"text": " Best ever."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:14,820",
+				"to": "00:01:22,380"
+			},
+			"offsets": {
+				"from": 74820,
+				"to": 82380
+			},
+			"text": " All because of what I've done, because of our great election on November 3rd, and because of tariffs, and I guess because of me."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:22,560",
+				"to": "00:01:24,220"
+			},
+			"offsets": {
+				"from": 82560,
+				"to": 84220
+			},
+			"text": " Because you have to have somebody sell it."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:24,320",
+				"to": "00:01:31,140"
+			},
+			"offsets": {
+				"from": 84320,
+				"to": 91140
+			},
+			"text": " If you don't have somebody, if you don't have the right leader, tell you what, we don't win that election, November 3rd."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:31,140",
+				"to": "00:01:32,900"
+			},
+			"offsets": {
+				"from": 91140,
+				"to": 92900
+			},
+			"text": " We don't have a country any longer."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:33,060",
+				"to": "00:01:39,300"
+			},
+			"offsets": {
+				"from": 93060,
+				"to": 99300
+			},
+			"text": " And you people know it because I know the thought process, I know your policies almost better than you do."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:39,860",
+				"to": "00:01:42,860"
+			},
+			"offsets": {
+				"from": 99860,
+				"to": 102860
+			},
+			"text": " We would not have a country left by this time."
+		}
+	]
+}

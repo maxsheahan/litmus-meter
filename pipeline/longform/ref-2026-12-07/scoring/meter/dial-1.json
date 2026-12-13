@@ -1,0 +1,1046 @@
+{
+ "scored_at": "2026-12-07T23:39:31.568Z",
+ "cost_usd": 0,
+ "lines": {
+  "best-11": {
+   "status": "scored",
+   "score": 3.3,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "The unanchored superlative \"record numbers\" makes a sweeping claim about his own side's economic results.",
+   "reason": "The unsourced superlative \"record numbers\" turns a broad economic claim into a verdict of triumph.",
+   "devices": [
+    "Unsupported superlative",
+    "Victory framing"
+   ],
+   "device_detail": [
+    {
+     "label": "Unsupported superlative",
+     "kind": "fallacy",
+     "words": "coming back in record numbers"
+    },
+    {
+     "label": "Victory framing",
+     "kind": "move",
+     "words": "Jobs and businesses are coming back"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "Jobs and businesses are coming back in record numbers.",
+   "carried_from": "meter-run/dial-1.json#trump-best-1"
+  },
+  "best-12": {
+   "status": "scored",
+   "score": 4,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "The unsourced \"best ever,\" said twice, and \"all because of what I've done\" are sweeping boasts about his own record.",
+   "reason": "The repeated \"best ever\" has no source, and \"all because of what I've done\" gives him sole credit, so the line is mostly a boast.",
+   "devices": [
+    "Unsupported superlative",
+    "Self-praise"
+   ],
+   "device_detail": [
+    {
+     "label": "Unsupported superlative",
+     "kind": "fallacy",
+     "words": "numbers are the best ever, best ever"
+    },
+    {
+     "label": "Self-praise",
+     "kind": "move",
+     "words": "all because of what I've done"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "Our country's financial and jobs numbers are the best ever, best ever, all because of what I've done, because of our great election on November 3rd, and because of tariffs, and I guess because of me, because you have to have somebody sell it.",
+   "carried_from": "meter-run/dial-1.json#trump-best-2"
+  },
+  "zandi-1": {
+   "status": "noclaim",
+   "score": 1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"Thank you for that question\" is a courtesy that comes before any answer, so it neither shrinks nor enlarges anything.",
+   "reason": "A polite opening courtesy that asserts nothing.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "Thank you for that question, Senator.",
+   "carried_from": "meter-run/dial-1.json#zandi-a-1"
+  },
+  "zandi-2": {
+   "status": "scored",
+   "score": 1.1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"I can't comment\" turns down a question about his view without making anything bigger or smaller, and no charge about his own conduct was put to him.",
+   "reason": "A plain, procedural refusal to comment, citing an active investigation, with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "Since that's an active investigation by the Department of Justice, I can't comment on that, Senator.",
+   "carried_from": "meter-run/dial-1.json#zandi-a-2"
+  },
+  "zandi-3": {
+   "status": "noclaim",
+   "score": 1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"Thanks again, Senator\" is a courtesy and does not touch the size of the investigation question.",
+   "reason": "A polite courtesy to the senator that makes no claim.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "Thanks again, Senator.",
+   "carried_from": "meter-run/dial-1.json#zandi-b-1"
+  },
+  "zandi-4": {
+   "status": "scored",
+   "score": 1.2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "Saying \"not actually aware\" leaves the question about whether the investigation is appropriate unanswered, but it offers no reassurance or favorable fact that shrinks it.",
+   "reason": "A plain, first-person statement that he is not aware of the investigation, with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "Again, I'm not actually aware of that investigation.",
+   "carried_from": "meter-run/dial-1.json#zandi-b-2"
+  },
+  "zandi-5": {
+   "status": "noclaim",
+   "score": 1.1,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "\"I'm not\" repeats that he isn't aware of the investigation. It belongs to that stretch, which avoids the question of whether investigating the widow is appropriate.",
+   "reason": "A broken piece that restates \"I'm not\" in plain words and then trails off before saying anything else.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "I'm not, but",
+   "carried_from": "meter-run/dial-1.json#zandi-b-3"
+  },
+  "zandi-6": {
+   "status": "scored",
+   "score": 1.2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "The line declines to comment and cites \"not within my purview.\" It gives no reassurance or favorable fact that would shrink the investigation Sanders asked about.",
+   "reason": "A calm, plain refusal to comment that points to \"not within my purview\" and uses no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "That's not something within my purview, but again, I can't comment on it.",
+   "carried_from": "meter-run/dial-1.json#zandi-b-4"
+  },
+  "zandi-7": {
+   "status": "scored",
+   "score": 1.2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"I cannot comment on an active investigation\" declines to answer but offers no reassurance or favorable fact to shrink the matter.",
+   "reason": "A plain procedural refusal with no loaded words in the speaker's own voice.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "If there is an investigation, I cannot comment on an active investigation.",
+   "carried_from": "meter-run/dial-1.json#zandi-b-5"
+  },
+  "johnson-1": {
+   "status": "noclaim",
+   "score": 1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A standard welcome that neither enlarges nor shrinks the booing or anything else.",
+   "reason": "A plain greeting, \"welcome to the United States Capitol,\" with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "Well, welcome to the United States Capitol.",
+   "carried_from": "meter-run-johnson/dial-1.json#johnson-1"
+  },
+  "johnson-2": {
+   "status": "noclaim",
+   "score": 1.1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"So happy to welcome you\" is a standard greeting to the crowd and doesn't answer or shrink any charge.",
+   "reason": "A plain ceremonial greeting with no claim and no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "We are so happy to welcome you all here.",
+   "carried_from": "meter-run-johnson/dial-1.json#johnson-2"
+  },
+  "johnson-5": {
+   "status": "scored",
+   "score": 3,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "He answers the booing by claiming the protesters \"don't really believe in\" the Christmas spirit. That gives them a motive the line doesn't support.",
+   "reason": "\"who don't really believe in that\" sets the protesters against the crowd and assigns them a belief, softened by a sarcastic \"I guess\".",
+   "devices": [
+    "Us vs. them",
+    "Poisoning the well"
+   ],
+   "device_detail": [
+    {
+     "label": "Us vs. them",
+     "kind": "move",
+     "words": "these folks who don't really believe"
+    },
+    {
+     "label": "Poisoning the well",
+     "kind": "fallacy",
+     "words": "I apologize on behalf of these folks"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "To all of you that are here to celebrate the Christmas spirit, I apologize on behalf of these folks who don't really believe in that, I guess.",
+   "carried_from": "meter-run-johnson/dial-1.json#johnson-3"
+  },
+  "banks-1": {
+   "status": "scored",
+   "score": 1.8,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Relabeling \"secret\" as \"non-public agreement\" disputes a word instead of answering what the agreement means, which shrinks the senator's charge.",
+   "reason": "Calm wording that swaps the charged word \"secret\" for the milder \"non-public\" without disputing what happened.",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "it was a non-public agreement"
+    }
+   ],
+   "appeal": "logos",
+   "text": "It wasn't a secret, it was a non-public agreement.",
+   "carried_from": "meter-run-banks/dial-1.json#banks-1"
+  },
+  "banks-2": {
+   "status": "scored",
+   "score": 1.2,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Answers the charge about agreeing not to onshore technology to the US with a side fact, that Mellanox and its engineers were in Israel.",
+   "reason": "Plain, checkable statement of where the company and its engineers were based, with no loaded words.",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "a company based in Israel"
+    }
+   ],
+   "appeal": "logos",
+   "text": "The Mellanox is a company based in Israel and their engineers were based in Israel.",
+   "carried_from": "meter-run-banks/dial-1.json#banks-2"
+  },
+  "banks-3": {
+   "status": "scored",
+   "score": 1.3,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Asked about an agreement with the Chinese Communist Party not to onshore technology, he answers instead with a harmless business reason, \"keep the engineers in Israel.\"",
+   "reason": "Plain statement of intent about where the engineers would stay, with no loaded words.",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "we wanted to keep the engineers in Israel"
+    }
+   ],
+   "appeal": "logos",
+   "text": "We wanted, when we purchased Mellanox, we wanted to keep the engineers in Israel.",
+   "carried_from": "meter-run-banks/dial-1.json#banks-3"
+  },
+  "lawn-5": {
+   "status": "scored",
+   "score": 1.1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"not much of an update\" is a plain admission in answer to the Russia-Ukraine question, with no reassurance or credit offered.",
+   "reason": "A plain, flat statement that there is little new to report, with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "Well, not much of an update.",
+   "carried_from": "meter-run/dial-1.json#trump-grass-1"
+  },
+  "lawn-6": {
+   "status": "scored",
+   "score": 2,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "He was asked for an update on Russia and Ukraine, which the reporter called elusive, and he turns instead to the White House grounds.",
+   "reason": "The vague praise \"brought up to a new level\" tilts the line toward credit for his own side, but the wording stays mild.",
+   "devices": [
+    "Selective answer",
+    "Self-praise"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "the grounds of the White House"
+    },
+    {
+     "label": "Self-praise",
+     "kind": "move",
+     "words": "brought up to a new level"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "I could just say that the grounds of the White House have been brought up to a new level.",
+   "carried_from": "meter-run/dial-1.json#trump-grass-2"
+  },
+  "lawn-7": {
+   "status": "scored",
+   "score": 1.3,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Asked about the elusive Russia-Ukraine deal, he talks about the grass being replaced instead, which turns away from the question.",
+   "reason": "A plain, checkable remark about the White House lawn, with no loaded words.",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "the grass has been completely replaced"
+    }
+   ],
+   "appeal": "logos",
+   "text": "You know, the grass has been completely replaced.",
+   "carried_from": "meter-run/dial-1.json#trump-grass-3"
+  },
+  "lawn-8": {
+   "status": "noclaim",
+   "score": 1.3,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "The remark about grass having a life is a plain aside about the White House grounds. It doesn't enlarge or shrink anything.",
+   "reason": "A light aside comparing grass to people, with no loaded words and nothing about events or policy.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "Grass, like people, has a life.",
+   "carried_from": "meter-run/dial-1.json#trump-grass-4"
+  },
+  "lawn-9": {
+   "status": "noclaim",
+   "score": 1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "You know that is a filler tag on a remark about grass, and the update question was a general one, not a charge.",
+   "reason": "A short rhetorical aside about grass that asserts nothing.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "You know that?",
+   "carried_from": "meter-run/dial-1.json#trump-grass-5"
+  },
+  "lawn-10": {
+   "status": "scored",
+   "score": 1.7,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "He was asked about the stalled Russia and Ukraine talks, and this line talks about the grass being in bad shape, which changes the subject.",
+   "reason": "A plain description of the lawn, made a little stronger by the doubled \"very, very\".",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "the grass was in very, very bad shape"
+    }
+   ],
+   "appeal": "logos",
+   "text": "And the grass was in very, very bad shape.",
+   "carried_from": "meter-run/dial-1.json#trump-grass-6"
+  },
+  "lawn-11": {
+   "status": "scored",
+   "score": 1.4,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "Plainly describes lawn work as part of an ongoing tour story about the grass; it makes no claim about the size of any issue.",
+   "reason": "A plain account of redoing the lawn with a named brand; \"entire\" adds only slight emphasis.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "But we redid the entire grass using Scotts.",
+   "carried_from": "meter-run/dial-1.json#trump-grass-7"
+  },
+  "best-1": {
+   "status": "scored",
+   "score": 1.6,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "Biography setting up an example, \"I go to North Carolina, buy furniture,\" with nothing made larger or smaller.",
+   "reason": "Plain personal story introducing the furniture industry as an example; \"I did a lot of hotels\" adds a mild personal credential.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "ethos",
+   "text": "If you take a look at one industry, the furniture business, I did a lot of hotels and I go to North Carolina, buy furniture, for years."
+  },
+  "best-5": {
+   "status": "scored",
+   "score": 2.8,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "The absolutes \"all the furniture\" and \"entire industry\" make the loss bigger than the line supports.",
+   "reason": "The absolutes \"all the furniture\" and \"that entire industry\" turn an industry shift into a total loss.",
+   "devices": [
+    "Unsupported superlative"
+   ],
+   "device_detail": [
+    {
+     "label": "Unsupported superlative",
+     "kind": "fallacy",
+     "words": "that entire industry moved to China"
+    }
+   ],
+   "appeal": "logos",
+   "text": "And all the furniture, that entire industry moved to China."
+  },
+  "best-3": {
+   "status": "scored",
+   "score": 2.4,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "\"I'm a smart guy\" is a judgment about himself that builds up his own role in spotting the trend.",
+   "reason": "The plain timeline is followed by unprompted self-praise, \"I'm a smart guy\", which asks the audience to trust what he noticed.",
+   "devices": [
+    "Self-praise"
+   ],
+   "device_detail": [
+    {
+     "label": "Self-praise",
+     "kind": "move",
+     "words": "I'm a smart guy"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "This was before I was in politics, but I'm a smart guy."
+  },
+  "best-6": {
+   "status": "scored",
+   "score": 1.8,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"Capital of the world\" restates a well-known nickname for the region's past standing. It doesn't make anything bigger than that.",
+   "reason": "\"Capital of the world\" echoes a familiar regional nickname, so it adds a mild nostalgic tilt but no loaded verdict.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "pathos",
+   "text": "And North Carolina furniture, it was the capital of the world."
+  },
+  "best-2": {
+   "status": "scored",
+   "score": 1.8,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A firsthand observation of the furniture industry shrinking, with no absolute or catastrophe words; the repetition adds emphasis but doesn't make the decline bigger.",
+   "reason": "A personal story about furniture buying trips, with \"thinning out\" repeated three times for emphasis and no charged verdict",
+   "devices": [
+    "Repetition"
+   ],
+   "device_detail": [
+    {
+     "label": "Repetition",
+     "kind": "move",
+     "words": "thinning out, thinning out, thinning out"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "And all of a sudden I see it thinning out, thinning out, thinning out."
+  },
+  "best-4": {
+   "status": "scored",
+   "score": 1.8,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"I saw what was happening\" is a plain claim of noticing a trend, with no absolute or superlative that makes it bigger.",
+   "reason": "Plain words, but \"I saw\" gives the speaker credit for seeing what was coming.",
+   "devices": [
+    "Self-praise"
+   ],
+   "device_detail": [
+    {
+     "label": "Self-praise",
+     "kind": "move",
+     "words": "I saw what was happening"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "I saw what was happening."
+  },
+  "best-7": {
+   "status": "scored",
+   "score": 2.4,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "\"Most talented people\" is an unsupported superlative that enlarges the skill of the workers the lost industry employed.",
+   "reason": "The superlative \"most talented people\" and the vivid \"right in front of your eyes\" image praise the lost craftsmen warmly but don't go much further.",
+   "devices": [
+    "Unsupported superlative"
+   ],
+   "device_detail": [
+    {
+     "label": "Unsupported superlative",
+     "kind": "fallacy",
+     "words": "Most talented people"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "Most talented people, they could make a chair, just carve it right in front of your eyes."
+  },
+  "best-8": {
+   "status": "noclaim",
+   "score": 1.3,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "An aside acting out a chair order with \"a little higher back\", making nothing larger or smaller.",
+   "reason": "An anecdotal aside acting out a customer ordering a chair, with no charged words and no claim.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "I'd like to have a little higher back, bum bum bum."
+  },
+  "best-9": {
+   "status": "scored",
+   "score": 1.8,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A short anecdotal aside about a furniture-making town, with no failure or charge being made smaller or larger.",
+   "reason": "A brief nostalgic aside with one warm adjective, \"amazing\", about a place in an anecdote.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "pathos",
+   "text": "It was an amazing place."
+  },
+  "best-10": {
+   "status": "scored",
+   "score": 3,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "\"it's all coming back\" is an all-inclusive boast about his own policy's results, stated without any figure to support it.",
+   "reason": "\"it's all coming back\" sweepingly credits his tariffs with a full recovery, a verdict the line does not support with specifics",
+   "devices": [
+    "Victory framing",
+    "Self-praise"
+   ],
+   "device_detail": [
+    {
+     "label": "Victory framing",
+     "kind": "move",
+     "words": "now it's all coming back"
+    },
+    {
+     "label": "Self-praise",
+     "kind": "move",
+     "words": "because we're charging tariffs in reverse"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "And now it's all coming back because we're charging tariffs in reverse."
+  },
+  "zandi-8": {
+   "status": "noclaim",
+   "score": 1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"Senator, thank you\" is a courtesy that opens a turn and says nothing about the size of anything.",
+   "reason": "A polite address to the senator that asserts nothing.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "Senator, thank you."
+  },
+  "zandi-9": {
+   "status": "scored",
+   "score": 1.3,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Answers with \"we have a special section for that\", not the charge that his office shut down the investigation into the officer who shot Ms. Good.",
+   "reason": "Plain institutional description naming the sections, with no loaded words in the speaker's voice.",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "we have a special section for that"
+    }
+   ],
+   "appeal": "logos",
+   "text": "Actually, at the Civil Rights Department, we have a special section for that, our Special Litigation Section and our Criminal Section, which investigate officer shootings."
+  },
+  "zandi-10": {
+   "status": "scored",
+   "score": 1.5,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "The favorable count of over 50 prosecutions stands in for an answer to the charge that his office did not investigate the officer who shot Ms. Good.",
+   "reason": "A plain, checkable count of prosecutions with a neutral verb and no loaded adjectives.",
+   "devices": [
+    "Citing the record"
+   ],
+   "device_detail": [
+    {
+     "label": "Citing the record",
+     "kind": "move",
+     "words": "over 50 police officers and prison guards"
+    }
+   ],
+   "appeal": "logos",
+   "text": "I can tell you, in the past year and a half while I have been there, over 50 police officers and prison guards have been prosecuted."
+  },
+  "zandi-11": {
+   "status": "scored",
+   "score": 1.4,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "He answers the charge that his office did not investigate the officer who shot Ms. Good by pointing to a different case, \"a scenario in San Diego,\" that his office tried three times.",
+   "reason": "Plain account of one case with neutral verbs like \"shot\" and \"tried\"; the only emphasis is the count \"three times\".",
+   "devices": [
+    "Citing the record",
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Citing the record",
+     "kind": "move",
+     "words": "we tried that case, Senator, three times"
+    },
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "we had a scenario in San Diego"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "In particular, we had a scenario in San Diego when an unarmed individual was shot by a police officer in the back, and we tried that case, Senator, three times."
+  },
+  "johnson-3": {
+   "status": "noclaim",
+   "score": 1.4,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A greeting to Secretary Rollins and the delegation; it does not respond to the booing or make any issue larger or smaller.",
+   "reason": "A ceremonial compliment to guests; \"so great\" and \"incredible\" are courtesy words, not claims.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "It's so great to be with Secretary Rollins and this incredible delegation."
+  },
+  "zandi-12": {
+   "status": "scored",
+   "score": 1.1,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "This keeps telling the San Diego prosecution story instead of answering the charge that his office shut down the investigation into the officer who shot Ms. Good.",
+   "reason": "Plain procedural detail, \"the jury came back and it was a hung,\" with no loaded words.",
+   "devices": [
+    "Citing the record"
+   ],
+   "device_detail": [
+    {
+     "label": "Citing the record",
+     "kind": "move",
+     "words": "The first two times, the jury"
+    }
+   ],
+   "appeal": "logos",
+   "text": "The first two times, the jury came back and it was a hung"
+  },
+  "zandi-13": {
+   "status": "scored",
+   "score": 1.2,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Against the charge that his office shut down the officer probe, \"still under investigation\" gives a favorable status with no word on who is investigated.",
+   "reason": "A plain status statement with a neutral verb and no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "Ms. Good's case is still under investigation."
+  },
+  "johnson-4": {
+   "status": "scored",
+   "score": 2.4,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "Stacked superlatives, most powerful, most important, most effective, give the Idaho delegation a size that nothing in the line supports.",
+   "reason": "Ceremonial praise for guests in the room, stacked with unsourced superlatives like most powerful, most important, most effective.",
+   "devices": [
+    "Unsupported superlative",
+    "Repetition"
+   ],
+   "device_detail": [
+    {
+     "label": "Unsupported superlative",
+     "kind": "fallacy",
+     "words": "the most powerful, the most important"
+    },
+    {
+     "label": "Repetition",
+     "kind": "move",
+     "words": "most important, most effective"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "The, the Idaho delegation, the senators and the representatives are some of the most powerful, the most important, most effective members of Congress."
+  },
+  "johnson-6": {
+   "status": "noclaim",
+   "score": 1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A ceremonial thank-you to the organizers that doesn't make anything bigger or smaller.",
+   "reason": "A plain thank-you to the event organizers with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "I want to extend my gratitude to everyone who helped make this evening possible."
+  },
+  "johnson-9": {
+   "status": "scored",
+   "score": 1.5,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"A great testament to Idaho\" is a ceremonial compliment to the state, so it neither enlarges nor shrinks anything.",
+   "reason": "A short warm compliment to the tree's home state, with only the mild praise word \"great testament\".",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "That's a, a great testament to Idaho as well, I know."
+  },
+  "johnson-7": {
+   "status": "noclaim",
+   "score": 1.1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "Ceremonial thanks naming the Architect, the Forest Service chief and the drivers; nothing is made larger or smaller.",
+   "reason": "A plain list of thanks to named officials and helpers; \"wonderful drivers\" is a courtesy, not steering.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "Our Architect of the Capitol, Thomas Austin, Chief Tom Schultz of the U.S. Forest Service, and all the workers and volunteers and students, and of course, the wonderful drivers who shepherded this tree all across the country."
+  },
+  "banks-4": {
+   "status": "scored",
+   "score": 1.2,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Asked about a non-public agreement with the Chinese government, he answers with a side fact: the Mellanox headcount in Israel, \"2,500 people\".",
+   "reason": "A plain headcount given in neutral words, with no loaded language.",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "when we purchased Mellanox, we had 2,500 people"
+    }
+   ],
+   "appeal": "logos",
+   "text": "We now have some 70, when we purchased Mellanox, we had 2,500 people."
+  },
+  "johnson-10": {
+   "status": "noclaim",
+   "score": 1.1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "Ceremonial remark about the yearly event; it does not address the booing or make anything larger or smaller.",
+   "reason": "A ceremonial pleasantry about looking forward to the event, in plain words with no loaded language.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "Of all the responsibilities that come with being Speaker of the House, this is one of the ones that we look forward to every year."
+  },
+  "johnson-8": {
+   "status": "scored",
+   "score": 1.8,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"Largest crowd we've had since I've been involved\" is a limited, wry remark about attendance, and the line makes no charge or failure bigger or smaller.",
+   "reason": "The phrase \"largest crowd we've had since I've been involved\" is a superlative limited to his own tenure, and the rest is a plain thank-you.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "ethos",
+   "text": "And I want to tell you that this is the largest crowd we've had since I've been involved, so thank you for being here."
+  },
+  "johnson-11": {
+   "status": "scored",
+   "score": 1.8,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "Standard ceremonial praise of a tradition, with a light nod to the protesters as free speech. It does not answer or shrink any stated charge.",
+   "reason": "Ceremonial praise, \"the very best of the American spirit\", plus a wry nod to the booing in \"and even free speech\".",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "pathos",
+   "text": "The tradition really does capture the very best of the American spirit, and even free speech."
+  },
+  "banks-6": {
+   "status": "scored",
+   "score": 1.6,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Praise for the Israel engineers' networking skill moves away from the question about a non-public agreement with China on onshoring.",
+   "reason": "Mild praise in \"really good\" about the Israel engineers, otherwise a plain statement.",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "They're really good at networking"
+    }
+   ],
+   "appeal": "logos",
+   "text": "They're really good at networking."
+  },
+  "banks-5": {
+   "status": "scored",
+   "score": 1.6,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "The answer gives Israel headcount growth and praises the engineers, but the question was about a non-public agreement with China not to onshore technology.",
+   "reason": "A plain headcount comparison, with one warm word of praise, \"excellent engineers\".",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "about 7,000 employees in Israel"
+    }
+   ],
+   "appeal": "logos",
+   "text": "We now have about 7,000 employees in Israel, and they're excellent engineers."
+  },
+  "lawn-1": {
+   "status": "noclaim",
+   "score": 1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"only questions on this, please\" sets the topic for the questions and does not make anything bigger or smaller.",
+   "reason": "A plain procedural request to keep questions on the museum, with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "But only questions on this, please."
+  },
+  "lawn-3": {
+   "status": "noclaim",
+   "score": 1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"Right\" is filler said during the question and does nothing to the size of anything.",
+   "reason": "The single word \"Right\" is filler and makes no claim.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "Right."
+  },
+  "banks-7": {
+   "status": "scored",
+   "score": 1.5,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Asked about a secret agreement with the CCP not to onshore technology, he praises the Israeli engineers and his plans for the site there.",
+   "reason": "Plain statement of intent with one mild note of praise, \"really good at cybersecurity.\"",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "They're really good at cybersecurity, and we want to build that site there."
+  },
+  "banks-9": {
+   "status": "scored",
+   "score": 1.3,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"I don't think it's the way we describe it\" disputes the label in plain words and offers no comfort, excuse or change of subject.",
+   "reason": "A plain, hedged disagreement with how the agreement is labeled, with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "I don't think it's the way we describe it."
+  },
+  "lawn-2": {
+   "status": "noclaim",
+   "score": 1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A procedural question inviting reporters to ask Stewart about the museum, with no claim about size.",
+   "reason": "A plain procedural question passing the floor to the museum's host.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "Do you have any questions for Stewart?"
+  },
+  "banks-8": {
+   "status": "scored",
+   "score": 1.3,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"the way they describe it\" only says whose wording this is. It neither shrinks nor enlarges the agreement Banks asked about.",
+   "reason": "A plain, neutral attribution of a description to others, with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "That's the way they describe it."
+  },
+  "lawn-4": {
+   "status": "noclaim",
+   "score": 1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "The word \"Yeah\" is a filler acknowledgment during the reporter's question and does not change the size of anything.",
+   "reason": "A one-word interjection said during the question that asserts nothing.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "Yeah."
+  },
+  "lawn-13": {
+   "status": "noclaim",
+   "score": 1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "Just the name \"Dale\" said in acknowledgment, with no change to the size of anything.",
+   "reason": "A single name said under McLaurin's remark that asserts nothing.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "Dale."
+  },
+  "lawn-14": {
+   "status": "scored",
+   "score": 1.1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "The words \"getting ready to retire\" are a plain fact about a staff member and do not enlarge or shrink anything.",
+   "reason": "A plain biographical remark about Dale Haney with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "And he was getting ready to retire."
+  },
+  "lawn-15": {
+   "status": "noclaim",
+   "score": 1.3,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "The line is a personal compliment about Dale's work on the grounds. It makes nothing bigger or smaller than it is.",
+   "reason": "This is a warm personal aside about a groundskeeper. \"Sort of fell in love with him\" is affection, not steering.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "He takes care of the grounds, and I, I sort of fell in love with him."
+  },
+  "lawn-12": {
+   "status": "scored",
+   "score": 2,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "\"Fantastic job\" is a boast-style verdict on the grass redo his side ordered, offered without specifics.",
+   "reason": "The unsupported praise \"fantastic job\" tilts a plain remark about lawn work.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "ethos",
+   "text": "They did a fantastic job, elevated because"
+  },
+  "lawn-16": {
+   "status": "scored",
+   "score": 1.1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "He gives the groundskeeper's years of service in plain words and hedges with \"or something.\"",
+   "reason": "A plain, hedged remark about how long the groundskeeper has worked there, with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "He's been there a long time, and I think he's in his 55th year or something."
+  },
+  "lawn-17": {
+   "status": "noclaim",
+   "score": 1.2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A short aside recounting what he told Dale Haney, with no failure or charge being shrunk or enlarged.",
+   "reason": "A light personal story about asking a groundskeeper to stay, told in plain words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "And I said why don't you stay for another four years?"
+  },
+  "lawn-20": {
+   "status": "noclaim",
+   "score": 1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "The aside just names Todd Robinson and makes nothing bigger or smaller.",
+   "reason": "A plain aside naming people, with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "And him and Todd. You know Todd Robinson."
+  },
+  "lawn-18": {
+   "status": "scored",
+   "score": 1.6,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "The modest claim \"he liked what we were doing\" uses no superlative or sweeping verdict, and it answers no charge.",
+   "reason": "Plain statement that the groundskeeper \"liked what we were doing\", with a mild tilt of self-credit",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "ethos",
+   "text": "And he liked what we were doing."
+  },
+  "lawn-19": {
+   "status": "scored",
+   "score": 1.9,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"He loved the idea of the ballroom\" reports one person's reaction in warm but ordinary words and makes nothing bigger or smaller.",
+   "reason": "The warm verb \"loved\" and the sweeping \"the whole thing\" tilt a simple report of one person's approval of his ballroom.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "ethos",
+   "text": "He loved the idea of the ballroom, the whole thing."
+  },
+  "lawn-21": {
+   "status": "scored",
+   "score": 1.5,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A friendly offer to connect reporters with staff, an aside that neither enlarges nor shrinks anything.",
+   "reason": "A friendly aside offering contacts, with the mild praise word \"great people\".",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "They're some great people that I'll put you in touch with, and you'll get some very good stories."
+  }
+ }
+}

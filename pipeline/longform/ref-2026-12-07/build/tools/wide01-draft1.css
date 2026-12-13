@@ -1,0 +1,25 @@
+
+/* ===== wide01: 16:9 page layout (1920x1080). Positions and drawing scale only; no type style, color or rule changes. ===== */
+:root{--ls:1.125;--rs:1.03865}
+body{width:1920px;height:1080px}
+/* header: full width over both columns */
+.asked{top:54px;left:54px;right:auto;width:1610.67px;transform:scale(var(--ls));transform-origin:0 0}
+/* left column: footage, name line, caption */
+.vbox{top:172px;left:54px;width:928px;height:522px}
+.who{top:701px;left:54px;right:auto;width:824.9px;transform:scale(var(--ls));transform-origin:0 0}
+.cap{top:730px;left:54px;right:auto;width:824.9px;height:262px;justify-content:flex-start;transform:scale(var(--ls));transform-origin:0 0}
+/* right column: the Short's text box and dashboard, 828 px design width */
+.chips,.fpill{top:172px;left:1006px;right:auto;width:828px;transform:scale(var(--rs));transform-origin:0 0}
+.tag{top:226px;left:1006px;transform:scale(var(--rs));transform-origin:0 0}
+.note{top:274px;left:1006px;transform:scale(var(--rs));transform-origin:0 0}
+.dash{top:398px;left:1006px;transform:scale(var(--rs));transform-origin:0 0}
+/* report card (spec.card), when a spec carries one: under the header, full width */
+#hold{top:172px;padding:0 54px}
+.page{left:54px;width:1812px}
+/* slates: the full frame (render23w leaves the footage off while a slate is up) */
+.slate{padding:0 0 0 0;justify-content:center;align-items:flex-start}
+.slate>*{width:1200px;margin-left:360px}
+/* opening and end card */
+#open{padding:54px}
+.end{padding-right:0}
+.end .small{max-width:1300px}

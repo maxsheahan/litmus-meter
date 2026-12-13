@@ -1,0 +1,36 @@
+{
+ "base": "joined-lf1L.mov",
+ "base_frames": 15620,
+ "gap_s": 53.7,
+ "frames": 17231,
+ "end": 574.3666666666667,
+ "pieces": [
+  {
+   "kind": "gap",
+   "role": "ledger",
+   "seg": "ledger",
+   "num": "ledger",
+   "take": null,
+   "t0": 520.6666666666666,
+   "d": 20.7
+  },
+  {
+   "kind": "gap",
+   "role": "pre",
+   "seg": "bonus",
+   "num": "bonus",
+   "take": null,
+   "t0": 541.3666666666667,
+   "d": 3.0
+  },
+  {
+   "kind": "gap",
+   "role": "placeholder",
+   "seg": "bonusP",
+   "num": "bonusP",
+   "take": null,
+   "t0": 544.3666666666667,
+   "d": 30.0
+  }
+ ]
+}

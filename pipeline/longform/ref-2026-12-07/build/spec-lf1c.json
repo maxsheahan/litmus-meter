@@ -1,0 +1,5190 @@
+{
+ "template": "template-wide04-lf1b.html",
+ "count_segs": [
+  5,
+  3,
+  2
+ ],
+ "kind": "C",
+ "speaker": "Five exchanges, Dec. 1-7, 2026",
+ "occasion": "Week of Dec. 1, 2026",
+ "voice": {
+  "file": "seg-lf1/joined-lf1L.mov",
+  "video": "seg-lf1/joined-lf1L.mov",
+  "start": 0.0,
+  "end": 520.6667,
+  "fade_out": 0.04,
+  "cut_note": "tools/tape_lf1.py: parts frame-exact from the sources at BRIEF-v1 item 4, card gaps in the template gap color",
+  "level_note": "tools/level_lf1.py: each speaker span to the answer median -23.55 LUFS, 40 ms ramps (seg-lf1/level-lf1.json)"
+ },
+ "source_line": "Video: Reagan Foundation, Senate Health, Education, Labor and Pensions Committee, The Hill, Senate Banking Committee, Factba.se.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "Donald Trump",
+   "text": "If you take a look at one industry, the furniture business,",
+   "at": 6.0197,
+   "until": 8.5797,
+   "source_s": [
+    3299.72,
+    3302.28
+   ],
+   "claim": true,
+   "heat": 1.4,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "best-1",
+   "id": "best-1",
+   "appeal": "ethos",
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "best-1",
+    "heat": 1.4,
+    "heats": [
+     1.6,
+     1.4,
+     1.4
+    ],
+    "dial": "straight",
+    "dials": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "appeal": "ethos",
+    "devices": [],
+    "carried_from": null,
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "meter dial straight (straight/straight/straight)",
+   "call_at": 8.53
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "I did a lot of hotels and I go to North Carolina, buy furniture, for years.",
+   "at": 8.7297,
+   "until": 13.7997,
+   "source_s": [
+    3302.43,
+    3307.5
+   ],
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "reading_id": "best-1",
+   "part_of": "best-1"
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "And all of a sudden I see it thinning out, thinning out, thinning out.",
+   "at": 13.7997,
+   "until": 16.9997,
+   "source_s": [
+    3307.5,
+    3310.7
+   ],
+   "claim": true,
+   "heat": 2,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "best-2",
+   "id": "best-2",
+   "appeal": "ethos",
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "best-2",
+    "heat": 2,
+    "heats": [
+     1.8,
+     2,
+     2
+    ],
+    "dial": "straight",
+    "dials": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "appeal": "ethos",
+    "devices": [
+     {
+      "label": "Repetition",
+      "kind": "move",
+      "words": "thinning out, thinning out, thinning out",
+      "runs": 3
+     }
+    ],
+    "carried_from": null,
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "meter dial straight (straight/straight/straight)",
+   "note": "Repeats it: “thinning out”.",
+   "note_source": "",
+   "marks": [
+    {
+     "words": "thinning out",
+     "at0": 16.06,
+     "at1": 16.71,
+     "kind": "note",
+     "source": "whisper small.en word times (../src/best words.json); at0 = --gates onset 21.543 + 0.05, at1 >= last word 21.333 + 0.15 (gate_b_lf1.json)",
+     "at0_whisper": 14.8497
+    }
+   ],
+   "call_at": 16.95
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "This was before I was in politics, but I'm a smart guy.",
+   "at": 16.9997,
+   "until": 20.7797,
+   "source_s": [
+    3310.7,
+    3314.48
+   ],
+   "claim": true,
+   "heat": 2.4,
+   "status": "scored",
+   "call": "overplaying",
+   "tag": null,
+   "reading_id": "best-3",
+   "id": "best-3",
+   "appeal": "ethos",
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "best-3",
+    "heat": 2.4,
+    "heats": [
+     2.4,
+     2.4,
+     2.4
+    ],
+    "dial": "overplaying",
+    "dials": [
+     "overplaying",
+     "overplaying",
+     "overplaying"
+    ],
+    "appeal": "ethos",
+    "devices": [
+     {
+      "label": "Self-praise",
+      "kind": "move",
+      "words": "I'm a smart guy",
+      "runs": 3
+     }
+    ],
+    "carried_from": null,
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "meter dial overplaying (overplaying/overplaying/overplaying)",
+   "note": "Praises himself: “I'm a smart guy”.",
+   "note_source": "",
+   "marks": [
+    {
+     "words": "I'm a smart guy",
+     "at0": 19.697,
+     "at1": 20.78,
+     "kind": "note",
+     "source": "whisper small.en word times (../src/best words.json); at0 = --gates onset 25.180 + 0.05, at1 >= last word 25.400 + 0.15 (gate_b_lf1.json)",
+     "at0_whisper": 19.3897
+    }
+   ],
+   "call_at": 20.73
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "I saw what was happening.",
+   "at": 20.7797,
+   "until": 22.1997,
+   "source_s": [
+    3314.48,
+    3315.9
+   ],
+   "claim": true,
+   "heat": 1.8,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "best-4",
+   "id": "best-4",
+   "appeal": "ethos",
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "best-4",
+    "heat": 1.8,
+    "heats": [
+     1.8,
+     1.7,
+     1.8
+    ],
+    "dial": "straight",
+    "dials": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "appeal": "ethos",
+    "devices": [
+     {
+      "label": "Self-praise",
+      "kind": "move",
+      "words": "I saw what was happening",
+      "runs": 2
+     }
+    ],
+    "carried_from": null,
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "meter dial straight (straight/straight/straight)",
+   "call_at": 22.15
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "And all the furniture, that entire industry moved to China.",
+   "at": 22.1997,
+   "until": 25.5797,
+   "source_s": [
+    3315.9,
+    3319.28
+   ],
+   "claim": true,
+   "heat": 2.8,
+   "status": "scored",
+   "call": "overplaying",
+   "tag": null,
+   "reading_id": "best-5",
+   "id": "best-5",
+   "appeal": "logos",
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "best-5",
+    "heat": 2.8,
+    "heats": [
+     2.8,
+     2.8,
+     2.8
+    ],
+    "dial": "overplaying",
+    "dials": [
+     "overplaying",
+     "overplaying",
+     "overplaying"
+    ],
+    "appeal": "logos",
+    "devices": [
+     {
+      "label": "Unsupported superlative",
+      "kind": "fallacy",
+      "words": "that entire industry moved to China",
+      "runs": 3
+     }
+    ],
+    "carried_from": null,
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "meter dial overplaying (overplaying/overplaying/overplaying)",
+   "note": "Goes big: “that entire industry”.",
+   "note_source": "",
+   "marks": [
+    {
+     "words": "that entire industry",
+     "at0": 23.767,
+     "at1": 24.857,
+     "kind": "note",
+     "source": "whisper small.en word times (../src/best words.json); at0 = --gates onset 29.250 + 0.05, at1 >= last word 29.613 + 0.15 (gate_b_lf1.json)",
+     "at0_whisper": 23.3897
+    }
+   ],
+   "call_at": 25.53
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "And North Carolina furniture, it was the capital of the world.",
+   "at": 25.5797,
+   "until": 30.0197,
+   "source_s": [
+    3319.28,
+    3323.72
+   ],
+   "claim": true,
+   "heat": 1.8,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "best-6",
+   "id": "best-6",
+   "appeal": "pathos",
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "best-6",
+    "heat": 1.8,
+    "heats": [
+     1.8,
+     1.8,
+     1.8
+    ],
+    "dial": "straight",
+    "dials": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "appeal": "pathos",
+    "devices": [],
+    "carried_from": null,
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "meter dial straight (straight/straight/straight)",
+   "call_at": 29.97
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "Most talented people, they could make a chair, just carve it right in front of your eyes.",
+   "at": 30.0197,
+   "until": 34.1797,
+   "source_s": [
+    3323.72,
+    3327.88
+   ],
+   "claim": true,
+   "heat": 2.4,
+   "status": "scored",
+   "call": "overplaying",
+   "tag": null,
+   "reading_id": "best-7",
+   "id": "best-7",
+   "appeal": "pathos",
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "best-7",
+    "heat": 2.4,
+    "heats": [
+     2.4,
+     2.4,
+     2.6
+    ],
+    "dial": "overplaying",
+    "dials": [
+     "overplaying",
+     "overplaying",
+     "overplaying"
+    ],
+    "appeal": "pathos",
+    "devices": [
+     {
+      "label": "Unsupported superlative",
+      "kind": "fallacy",
+      "words": "Most talented people",
+      "runs": 3
+     }
+    ],
+    "carried_from": null,
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "meter dial overplaying (overplaying/overplaying/overplaying)",
+   "note": "Goes big: “Most talented people”.",
+   "note_source": "",
+   "marks": [
+    {
+     "words": "Most talented people",
+     "at0": 30.107,
+     "at1": 31.227,
+     "kind": "note",
+     "source": "whisper small.en word times (../src/best words.json); at0 = --gates onset 35.590 + 0.05, at1 >= last word 36.380 + 0.15 (gate_b_lf1.json)",
+     "at0_whisper": 30.0197
+    }
+   ],
+   "call_at": 34.13
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "I'd like to have a little higher back, bum bum bum.",
+   "at": 34.1797,
+   "until": 36.8597,
+   "source_s": [
+    3327.88,
+    3330.56
+   ],
+   "claim": true,
+   "heat": 1.3,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "best-8",
+   "id": "best-8",
+   "appeal": null,
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "best-8",
+    "heat": 1.3,
+    "heats": [
+     1.3,
+     1.3,
+     1.3
+    ],
+    "dial": "straight",
+    "dials": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "appeal": null,
+    "devices": [],
+    "carried_from": null,
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "meter dial straight (straight/straight/straight)",
+   "call_at": 36.81
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "It was an amazing place.",
+   "at": 36.8597,
+   "until": 39.2597,
+   "source_s": [
+    3330.56,
+    3332.96
+   ],
+   "claim": true,
+   "heat": 1.8,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "best-9",
+   "id": "best-9",
+   "appeal": "pathos",
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "best-9",
+    "heat": 1.8,
+    "heats": [
+     1.8,
+     1.8,
+     1.8
+    ],
+    "dial": "straight",
+    "dials": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "appeal": "pathos",
+    "devices": [],
+    "carried_from": null,
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "meter dial straight (straight/straight/straight)",
+   "call_at": 39.21
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "And now it's all coming back because we're charging tariffs in reverse.",
+   "at": 39.2597,
+   "until": 42.4997,
+   "source_s": [
+    3332.96,
+    3336.2
+   ],
+   "claim": true,
+   "heat": 3,
+   "status": "scored",
+   "call": "overplaying",
+   "tag": null,
+   "reading_id": "best-10",
+   "id": "best-10",
+   "appeal": "ethos",
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "best-10",
+    "heat": 3,
+    "heats": [
+     3,
+     3,
+     3
+    ],
+    "dial": "overplaying",
+    "dials": [
+     "overplaying",
+     "overplaying",
+     "overplaying"
+    ],
+    "appeal": "ethos",
+    "devices": [
+     {
+      "label": "Victory framing",
+      "kind": "move",
+      "words": "now it's all coming back",
+      "runs": 3
+     }
+    ],
+    "carried_from": null,
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "meter dial overplaying (overplaying/overplaying/overplaying)",
+   "note": "Claims a win: “all coming back”.",
+   "note_source": "",
+   "marks": [
+    {
+     "words": "all coming back",
+     "at0": 39.767,
+     "at1": 40.377,
+     "kind": "note",
+     "source": "whisper small.en word times (../src/best words.json); at0 = --gates onset 45.250 + 0.05, at1 >= last word 45.713 + 0.15 (gate_b_lf1.json)",
+     "at0_whisper": 39.7997
+    }
+   ],
+   "call_at": 42.45
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "Jobs and businesses are coming back in record numbers.",
+   "at": 42.4997,
+   "until": 45.6597,
+   "source_s": [
+    3336.2,
+    3339.36
+   ],
+   "claim": true,
+   "heat": 3.3,
+   "status": "scored",
+   "call": "overplaying",
+   "tag": null,
+   "reading_id": "best-11",
+   "id": "best-11",
+   "appeal": "ethos",
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "best-11",
+    "heat": 3.3,
+    "heats": [
+     3.3,
+     3.3,
+     3.2
+    ],
+    "dial": "overplaying",
+    "dials": [
+     "overplaying",
+     "overplaying",
+     "overplaying"
+    ],
+    "appeal": "ethos",
+    "devices": [
+     {
+      "label": "Unsupported superlative",
+      "kind": "fallacy",
+      "words": "coming back in record numbers",
+      "runs": 3
+     },
+     {
+      "label": "Victory framing",
+      "kind": "move",
+      "words": "Jobs and businesses are coming back",
+      "runs": 3
+     }
+    ],
+    "carried_from": "meter-run/meter-combined.json#trump-best-1",
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "meter dial overplaying (overplaying/overplaying/overplaying)",
+   "note": "Claims a record: “record numbers”.",
+   "marks": [
+    {
+     "words": "record numbers",
+     "at0": 44.825,
+     "at1": 45.66,
+     "kind": "note",
+     "source": "whisper small.en word times (../src/best words.json); at0 = --gates onset 50.308 + 0.05 (gate_b_lf1.json)",
+     "at0_whisper": 44.6197
+    }
+   ],
+   "carried_from": "funniest-week spec-v29 trump-best-1",
+   "call_at": 45.61
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "Our country's financial and jobs numbers are the best ever, best ever,",
+   "at": 45.6597,
+   "until": 50.1997,
+   "source_s": [
+    3339.36,
+    3343.9
+   ],
+   "claim": true,
+   "heat": 4.2,
+   "status": "scored",
+   "call": "overplaying",
+   "tag": null,
+   "reading_id": "best-12",
+   "id": "best-12",
+   "appeal": "ethos",
+   "chips": [
+    {
+     "label": "Unsupported superlative",
+     "kind": "fallacy",
+     "at": 49.757,
+     "source": "meter move tag, 3 of 3 runs (meter-run/meter-combined.json trump-best-2)",
+     "kind_was": "move",
+     "kind_source": "meter tagged 'Unsupported superlative' a fallacy on 3 of 3 runs; drawn amber (DASHBOARD-BRIEF section 4, 2026-12-07)"
+    }
+   ],
+   "calltag": "That morning's jobs report: 6,000 jobs lost",
+   "why": "Called the jobs numbers the best ever. That morning's jobs report: 6,000 jobs lost.",
+   "short": "That morning's jobs report: 6,000 jobs lost",
+   "badge": true,
+   "meter": {
+    "key": "best-12",
+    "heat": 4.2,
+    "heats": [
+     4,
+     4.2,
+     4.2
+    ],
+    "dial": "overplaying",
+    "dials": [
+     "overplaying",
+     "overplaying",
+     "overplaying"
+    ],
+    "appeal": "ethos",
+    "devices": [
+     {
+      "label": "Unsupported superlative",
+      "kind": "fallacy",
+      "words": "numbers are the best ever, best ever",
+      "runs": 3
+     },
+     {
+      "label": "Self-praise",
+      "kind": "move",
+      "words": "all because of what I've done",
+      "runs": 3
+     }
+    ],
+    "carried_from": "meter-run/meter-combined.json#trump-best-2",
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "meter dial overplaying (overplaying/overplaying/overplaying)",
+   "note": "Goes bigger: “best ever”.",
+   "key": true,
+   "marks": [
+    {
+     "words": "best ever",
+     "at0": 49.407,
+     "at1": 50.2,
+     "kind": "note",
+     "source": "whisper small.en word times (../src/best words.json); at0 = --gates onset 54.890 + 0.05, at1 >= last word 55.123 + 0.15 (gate_b_lf1.json)",
+     "at0_whisper": 48.3397
+    }
+   ],
+   "carried_from": "funniest-week spec-v29 trump-best-2",
+   "call_at": 50.15
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "all because of what I've done, because of our great election on November 3rd,",
+   "at": 50.3797,
+   "until": 55.8397,
+   "source_s": [
+    3344.08,
+    3349.54
+   ],
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "reading_id": "best-12",
+   "carried_from": "funniest-week spec-v29 row",
+   "note": "Takes the credit: “what I've done”.",
+   "marks": [
+    {
+     "words": "what I've done",
+     "at0": 51.957,
+     "at1": 52.927,
+     "kind": "note",
+     "source": "whisper small.en word times (../src/best words.json); at0 = --gates onset 57.440 + 0.05, at1 >= last word 57.870 + 0.15 (gate_b_lf1.json)",
+     "at0_whisper": 51.6197
+    }
+   ],
+   "id": "best-12",
+   "id_note": "lf1b: id = its own head, so the template's headFor() does not point it at the next segment's first head"
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "and because of tariffs, and I guess because of me, because you have to have somebody sell it.",
+   "at": 55.8397,
+   "until": 59.8997,
+   "source_s": [
+    3349.54,
+    3353.6
+   ],
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "reading_id": "best-12",
+   "carried_from": "funniest-week spec-v29 row",
+   "note": "Credits himself again: “I guess because of me”.",
+   "marks": [
+    {
+     "words": "I guess because of me",
+     "at0": 57.227,
+     "at1": 58.137,
+     "kind": "note",
+     "source": "whisper small.en word times (../src/best words.json); at0 = --gates onset 62.710 + 0.05, at1 >= last word 63.230 + 0.15 (gate_b_lf1.json)",
+     "at0_whisper": 57.1397
+    }
+   ],
+   "id": "best-12",
+   "id_note": "lf1b: id = its own head, so the template's headFor() does not point it at the next segment's first head"
+  },
+  {
+   "speaker": "Bernie Sanders",
+   "text": "Mr. Zandi, nearly one year ago, Renée Good, a 37-year-old mother of three children,",
+   "at": 86.005,
+   "until": 92.885,
+   "source_s": [
+    2025.82,
+    2032.7
+   ],
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "question": true,
+   "source": "EXCHANGE.md + words.json"
+  },
+  {
+   "speaker": "Bernie Sanders",
+   "text": "was driving away from a masked ICE officer when she was fatally shot.",
+   "at": 92.885,
+   "until": 98.285,
+   "source_s": [
+    2032.7,
+    2038.1
+   ],
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "question": true,
+   "source": "EXCHANGE.md + words.json"
+  },
+  {
+   "speaker": "Bernie Sanders",
+   "text": "Your office did not investigate the officer who shot her.",
+   "at": 99.615,
+   "until": 103.105,
+   "source_s": [
+    2039.43,
+    2042.92
+   ],
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "question": true,
+   "source": "EXCHANGE.md + words.json"
+  },
+  {
+   "speaker": "Bernie Sanders",
+   "text": "In fact, it shut down the standard investigation that is conducted any time a federal officer uses force.",
+   "at": 103.955,
+   "until": 110.375,
+   "source_s": [
+    2043.77,
+    2050.19
+   ],
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "question": true,
+   "source": "EXCHANGE.md + words.json"
+  },
+  {
+   "speaker": "Bernie Sanders",
+   "text": "Instead, your office opened an investigation into Ms. Good's widow.",
+   "at": 111.175,
+   "until": 116.485,
+   "source_s": [
+    2050.99,
+    2056.3
+   ],
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "question": true,
+   "source": "EXCHANGE.md + words.json"
+  },
+  {
+   "speaker": "Bernie Sanders",
+   "text": "President Trump called Ms. Good a, quote, “professional agitator,” end of quote.",
+   "at": 118.145,
+   "until": 123.805,
+   "source_s": [
+    2057.96,
+    2063.62
+   ],
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "question": true,
+   "source": "EXCHANGE.md + words.json"
+  },
+  {
+   "speaker": "Bernie Sanders",
+   "text": "Mr. Zandi, do you believe that Ms. Good was a professional agitator?",
+   "at": 124.775,
+   "until": 130.305,
+   "source_s": [
+    2064.59,
+    2070.12
+   ],
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "question": true,
+   "source": "EXCHANGE.md + words.json"
+  },
+  {
+   "speaker": "Matthew Zandi",
+   "text": "Thank you for that question, Senator.",
+   "at": 131.367,
+   "until": 132.685,
+   "source_s": [
+    2070.94,
+    2072.5
+   ],
+   "claim": true,
+   "heat": 1,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "z1-1",
+   "id": "zandi-1",
+   "appeal": null,
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "zandi-1",
+    "heat": 1,
+    "heats": [
+     1,
+     1,
+     1
+    ],
+    "dial": "straight",
+    "dials": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "appeal": null,
+    "devices": [],
+    "carried_from": "meter-run/meter-combined.json#zandi-a-1",
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "duck segment: heads straight so the needle rests at center, as the Short (spec-v29); meter dial straight",
+   "duck": {
+    "id": "z1-1",
+    "r1": [
+     "aside",
+     null,
+     null
+    ],
+    "r2": [
+     "aside",
+     null,
+     null
+    ],
+    "source": "../scoring/duck/r1,r2/out/ducked.json"
+   },
+   "note": "Thanks him first.",
+   "carried_from": "funniest-week spec-v29 zandi-a-1",
+   "at_whisper": 131.125,
+   "at_source": "--gates onset 136.900 of its first words (gate_b_lf1.json)",
+   "call_at": 132.635
+  },
+  {
+   "speaker": "Matthew Zandi",
+   "text": "Since that's an active investigation by the Department of Justice, I can't comment on that, Senator.",
+   "at": 132.685,
+   "until": 136.435,
+   "source_s": [
+    2072.5,
+    2076.25
+   ],
+   "claim": true,
+   "heat": 1.2,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "z1-2",
+   "id": "zandi-2",
+   "appeal": "logos",
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "zandi-2",
+    "heat": 1.2,
+    "heats": [
+     1.1,
+     1.3,
+     1.2
+    ],
+    "dial": "straight",
+    "dials": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "appeal": "logos",
+    "devices": [],
+    "carried_from": "meter-run/meter-combined.json#zandi-a-2",
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "duck segment: heads straight so the needle rests at center, as the Short (spec-v29); meter dial straight",
+   "duck": {
+    "id": "z1-2",
+    "r1": [
+     "ducks",
+     "Ducked",
+     "refuses"
+    ],
+    "r2": [
+     "ducks",
+     "Ducked",
+     "refuses"
+    ],
+    "source": "../scoring/duck/r1,r2/out/ducked.json"
+   },
+   "note": "Refuses: “can't comment”.",
+   "marks": [
+    {
+     "words": "can't comment",
+     "at0": 135.717,
+     "at1": 136.097,
+     "kind": "note",
+     "source": "whisper small.en word times (../src/zandi words.json); at0 = --gates onset 141.200 + 0.05, at1 >= last word 141.380 + 0.15 (gate_b_lf1.json)",
+     "at0_whisper": 135.515
+    }
+   ],
+   "carried_from": "funniest-week spec-v29 zandi-a-2",
+   "call_at": 136.385
+  },
+  {
+   "speaker": "Bernie Sanders",
+   "text": "Really?",
+   "at": 136.485,
+   "until": 136.805,
+   "source_s": [
+    2076.3,
+    2076.62
+   ],
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "host": true,
+   "who": "<b>Sen. Bernie Sanders</b> · I-Vt. · Senate hearing · Dec. 2"
+  },
+  {
+   "speaker": "Bernie Sanders",
+   "text": "Do you believe opening an investigation into the widow,",
+   "at": 138.845,
+   "until": 143.685,
+   "source_s": [
+    2078.66,
+    2083.5
+   ],
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "question": true,
+   "source": "EXCHANGE.md + words.json"
+  },
+  {
+   "speaker": "Bernie Sanders",
+   "text": "the widow, the bereaved widow of someone killed by ICE officers is appropriate?",
+   "at": 143.685,
+   "until": 148.415,
+   "source_s": [
+    2083.5,
+    2088.23
+   ],
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "question": true,
+   "source": "EXCHANGE.md + words.json"
+  },
+  {
+   "speaker": "Matthew Zandi",
+   "text": "Thanks again, Senator.",
+   "at": 149.997,
+   "until": 150.645,
+   "source_s": [
+    2089.67,
+    2090.46
+   ],
+   "claim": true,
+   "heat": 1,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "z2-1",
+   "id": "zandi-3",
+   "appeal": null,
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "zandi-3",
+    "heat": 1,
+    "heats": [
+     1,
+     1,
+     1
+    ],
+    "dial": "straight",
+    "dials": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "appeal": null,
+    "devices": [],
+    "carried_from": "meter-run/meter-combined.json#zandi-b-1",
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "duck segment: heads straight so the needle rests at center, as the Short (spec-v29); meter dial straight",
+   "duck": {
+    "id": "z2-1",
+    "r1": [
+     "aside",
+     null,
+     null
+    ],
+    "r2": [
+     "aside",
+     null,
+     null
+    ],
+    "source": "../scoring/duck/r1,r2/out/ducked.json"
+   },
+   "note": "Thanks him again.",
+   "carried_from": "funniest-week spec-v29 zandi-b-1",
+   "at_whisper": 149.855,
+   "at_source": "--gates onset 155.530 of its first words (gate_b_lf1.json)",
+   "call_at": 150.595
+  },
+  {
+   "speaker": "Matthew Zandi",
+   "text": "Again, I'm not actually aware of that investigation.",
+   "at": 150.645,
+   "until": 153.735,
+   "source_s": [
+    2090.46,
+    2093.55
+   ],
+   "claim": true,
+   "heat": 1.2,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "z2-2",
+   "id": "zandi-4",
+   "appeal": "logos",
+   "chips": [
+    {
+     "label": "Ducked the question",
+     "kind": "duck",
+     "at": 151.807,
+     "source": "D1 ducked reading, two blind Opus reads agree (readings/duck/r1, r2; audit/AUDIT-readings-v2.md): s3b-2 Ducked (says does not know)"
+    }
+   ],
+   "calltag": "Says he hasn't heard of it",
+   "why": "Asked if investigating a widow is appropriate. Said he hadn't heard of it.",
+   "short": "Says he hasn't heard of it",
+   "badge": false,
+   "meter": {
+    "key": "zandi-4",
+    "heat": 1.2,
+    "heats": [
+     1.2,
+     1.2,
+     1.3
+    ],
+    "dial": "downplaying",
+    "dials": [
+     "straight",
+     "downplaying",
+     "downplaying"
+    ],
+    "appeal": "logos",
+    "devices": [
+     {
+      "label": "Selective answer",
+      "kind": "move",
+      "words": "I'm not actually aware of that investigation",
+      "runs": 2
+     }
+    ],
+    "carried_from": "meter-run/meter-combined.json#zandi-b-2",
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "duck segment: heads straight so the needle rests at center, as the Short (spec-v29); meter dial downplaying",
+   "duck": {
+    "id": "z2-2",
+    "r1": [
+     "ducks",
+     "Ducked",
+     "says does not know"
+    ],
+    "r2": [
+     "ducks",
+     "Ducked",
+     "says does not know"
+    ],
+    "source": "../scoring/duck/r1,r2/out/ducked.json"
+   },
+   "note": "Says he doesn't know: “not actually aware”.",
+   "key": true,
+   "marks": [
+    {
+     "words": "not actually aware",
+     "at0": 151.457,
+     "at1": 152.597,
+     "kind": "note",
+     "source": "whisper small.en word times (../src/zandi words.json); at0 = --gates onset 156.940 + 0.05, at1 >= last word 157.563 + 0.15 (gate_b_lf1.json)",
+     "at0_whisper": 151.345
+    }
+   ],
+   "carried_from": "funniest-week spec-v29 zandi-b-2",
+   "call_at": 153.685
+  },
+  {
+   "speaker": "Matthew Zandi",
+   "text": "I'm not, but",
+   "at": 154.045,
+   "until": 154.885,
+   "source_s": [
+    2093.86,
+    2094.7
+   ],
+   "claim": true,
+   "heat": 1.1,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "z2-3",
+   "id": "zandi-5",
+   "appeal": null,
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "zandi-5",
+    "heat": 1.1,
+    "heats": [
+     1.1,
+     1.1,
+     1.1
+    ],
+    "dial": "downplaying",
+    "dials": [
+     "downplaying",
+     "downplaying",
+     "downplaying"
+    ],
+    "appeal": null,
+    "devices": [],
+    "carried_from": "meter-run/meter-combined.json#zandi-b-3",
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "duck segment: heads straight so the needle rests at center, as the Short (spec-v29); meter dial downplaying",
+   "duck": {
+    "id": "z2-3",
+    "r1": [
+     "aside",
+     "Ducked",
+     null
+    ],
+    "r2": [
+     "aside",
+     "Ducked",
+     null
+    ],
+    "source": "../scoring/duck/r1,r2/out/ducked.json"
+   },
+   "carried_from": "funniest-week spec-v29 zandi-b-3",
+   "call_at": 154.835
+  },
+  {
+   "speaker": "Bernie Sanders",
+   "text": "You're not? The whole world is.",
+   "at": 154.985,
+   "until": 157.125,
+   "source_s": [
+    2094.8,
+    2096.94
+   ],
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "host": true,
+   "who": "<b>Sen. Bernie Sanders</b> · I-Vt. · Senate hearing · Dec. 2"
+  },
+  {
+   "speaker": "Matthew Zandi",
+   "text": "That's not something within my purview, but again, I can't comment on it.",
+   "at": 157.445,
+   "until": 161.385,
+   "source_s": [
+    2097.26,
+    2101.2
+   ],
+   "claim": true,
+   "heat": 1.2,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "z2-4",
+   "id": "zandi-6",
+   "appeal": "logos",
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "zandi-6",
+    "heat": 1.2,
+    "heats": [
+     1.2,
+     1.2,
+     1.3
+    ],
+    "dial": "straight",
+    "dials": [
+     "straight",
+     "straight",
+     "downplaying"
+    ],
+    "appeal": "logos",
+    "devices": [],
+    "carried_from": "meter-run/meter-combined.json#zandi-b-4",
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "duck segment: heads straight so the needle rests at center, as the Short (spec-v29); meter dial straight",
+   "duck": {
+    "id": "z2-4",
+    "r1": [
+     "ducks",
+     "Ducked",
+     "refuses"
+    ],
+    "r2": [
+     "ducks",
+     "Ducked",
+     "refuses"
+    ],
+    "source": "../scoring/duck/r1,r2/out/ducked.json"
+   },
+   "note": "Says it is outside his role: “my purview”.",
+   "marks": [
+    {
+     "words": "my purview",
+     "at0": 158.927,
+     "at1": 159.537,
+     "kind": "note",
+     "source": "whisper small.en word times (../src/zandi words.json); at0 = --gates onset 164.410 + 0.05, at1 >= last word 164.730 + 0.15 (gate_b_lf1.json)",
+     "at0_whisper": 158.895
+    }
+   ],
+   "carried_from": "funniest-week spec-v29 zandi-b-4",
+   "note_source": "",
+   "call_at": 161.335
+  },
+  {
+   "speaker": "Matthew Zandi",
+   "text": "If there is an investigation, I cannot comment on an active investigation.",
+   "at": 161.555,
+   "until": 164.845,
+   "source_s": [
+    2101.37,
+    2104.66
+   ],
+   "claim": true,
+   "heat": 1.2,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "z2-5",
+   "id": "zandi-7",
+   "appeal": "logos",
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "zandi-7",
+    "heat": 1.2,
+    "heats": [
+     1.2,
+     1.2,
+     1.2
+    ],
+    "dial": "straight",
+    "dials": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "appeal": "logos",
+    "devices": [],
+    "carried_from": "meter-run/meter-combined.json#zandi-b-5",
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "duck segment: heads straight so the needle rests at center, as the Short (spec-v29); meter dial straight",
+   "duck": {
+    "id": "z2-5",
+    "r1": [
+     "ducks",
+     "Ducked",
+     "refuses"
+    ],
+    "r2": [
+     "ducks",
+     "Ducked",
+     "refuses"
+    ],
+    "source": "../scoring/duck/r1,r2/out/ducked.json"
+   },
+   "note": "Makes it a maybe: “If there is an investigation”.",
+   "marks": [
+    {
+     "words": "If there is an investigation",
+     "at0": 161.85,
+     "at1": 163.17,
+     "kind": "note",
+     "source": "whisper small.en word times (../src/zandi words.json); at0 = --gates onset 167.333 + 0.05, at1 >= last word 167.600 + 0.15 (gate_b_lf1.json)",
+     "at0_whisper": 161.555
+    }
+   ],
+   "carried_from": "funniest-week spec-v29 zandi-b-5",
+   "call_at": 164.795
+  },
+  {
+   "speaker": "Bernie Sanders",
+   "text": "Do you think the Department of Justice should investigate officers who shoot unarmed citizens?",
+   "at": 165.025,
+   "until": 171.415,
+   "source_s": [
+    2104.84,
+    2111.23
+   ],
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "question": true,
+   "source": "EXCHANGE.md + words.json"
+  },
+  {
+   "speaker": "Matthew Zandi",
+   "text": "Senator, thank you.",
+   "at": 172.025,
+   "until": 173.205,
+   "source_s": [
+    2111.84,
+    2113.02
+   ],
+   "claim": true,
+   "heat": 1,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "z3-1",
+   "id": "zandi-8",
+   "appeal": null,
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "zandi-8",
+    "heat": 1,
+    "heats": [
+     1,
+     1,
+     1
+    ],
+    "dial": "straight",
+    "dials": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "appeal": null,
+    "devices": [],
+    "carried_from": null,
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "duck segment: heads straight so the needle rests at center, as the Short (spec-v29); meter dial straight",
+   "duck": {
+    "id": "z3-1",
+    "r1": [
+     "aside",
+     null,
+     null
+    ],
+    "r2": [
+     "aside",
+     null,
+     null
+    ],
+    "source": "../scoring/duck/r1,r2/out/ducked.json"
+   },
+   "call_at": 173.155
+  },
+  {
+   "speaker": "Matthew Zandi",
+   "text": "Actually, at the Civil Rights Department, we have a special section for that,",
+   "at": 173.205,
+   "until": 177.205,
+   "source_s": [
+    2113.02,
+    2117.02
+   ],
+   "claim": true,
+   "heat": 1.3,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "z3-2",
+   "id": "zandi-9",
+   "appeal": "logos",
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "zandi-9",
+    "heat": 1.3,
+    "heats": [
+     1.3,
+     1.3,
+     1.3
+    ],
+    "dial": "downplaying",
+    "dials": [
+     "downplaying",
+     "downplaying",
+     "downplaying"
+    ],
+    "appeal": "logos",
+    "devices": [
+     {
+      "label": "Selective answer",
+      "kind": "move",
+      "words": "we have a special section for that",
+      "runs": 3
+     }
+    ],
+    "carried_from": null,
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "duck segment: heads straight so the needle rests at center, as the Short (spec-v29); meter dial downplaying",
+   "duck": {
+    "id": "z3-2",
+    "r1": [
+     "ducks",
+     "Ducked",
+     "answers a different question"
+    ],
+    "r2": [
+     "ducks",
+     "Ducked",
+     "answers a different question"
+    ],
+    "source": "../scoring/duck/r1,r2/out/ducked.json"
+   },
+   "note": "Answers in general: “a special section”.",
+   "note_source": "meter devices: Selective answer 'we have a special section for that' 3 of 3 runs; dial downplaying 3/3; D1 r1+r2 z3-2 Ducked (answers a different question)",
+   "marks": [
+    {
+     "words": "a special section",
+     "at0": 176.177,
+     "at1": 177.137,
+     "kind": "note",
+     "source": "whisper small.en word times (../src/zandi words.json); at0 = --gates onset 181.660 + 0.05, at1 >= last word 181.990 + 0.15 (gate_b_lf1.json)",
+     "at0_whisper": 175.635
+    }
+   ],
+   "call_at": 177.155
+  },
+  {
+   "speaker": "Matthew Zandi",
+   "text": "our Special Litigation Section and our Criminal Section, which investigate officer shootings.",
+   "at": 177.205,
+   "until": 181.385,
+   "source_s": [
+    2117.02,
+    2121.2
+   ],
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "reading_id": "zandi-9",
+   "part_of": "zandi-9"
+  },
+  {
+   "speaker": "Matthew Zandi",
+   "text": "I can tell you, in the past year and a half while I have been there,",
+   "at": 181.485,
+   "until": 184.345,
+   "source_s": [
+    2121.3,
+    2124.16
+   ],
+   "claim": true,
+   "heat": 1.4,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "z3-3",
+   "id": "zandi-10",
+   "appeal": "logos",
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "zandi-10",
+    "heat": 1.4,
+    "heats": [
+     1.5,
+     1.4,
+     1.4
+    ],
+    "dial": "downplaying",
+    "dials": [
+     "downplaying",
+     "downplaying",
+     "downplaying"
+    ],
+    "appeal": "logos",
+    "devices": [
+     {
+      "label": "Citing the record",
+      "kind": "move",
+      "words": "over 50 police officers and prison guards",
+      "runs": 3
+     },
+     {
+      "label": "Selective answer",
+      "kind": "move",
+      "words": "have been prosecuted",
+      "runs": 2
+     }
+    ],
+    "carried_from": null,
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "duck segment: heads straight so the needle rests at center, as the Short (spec-v29); meter dial downplaying",
+   "duck": {
+    "id": "z3-3",
+    "r1": [
+     "aside",
+     "Ducked",
+     null
+    ],
+    "r2": [
+     "aside",
+     "Ducked",
+     null
+    ],
+    "source": "../scoring/duck/r1,r2/out/ducked.json"
+   },
+   "call_at": 184.295
+  },
+  {
+   "speaker": "Matthew Zandi",
+   "text": "over 50 police officers and prison guards have been prosecuted.",
+   "at": 184.345,
+   "until": 188.035,
+   "source_s": [
+    2124.16,
+    2127.85
+   ],
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "reading_id": "zandi-10",
+   "part_of": "zandi-10",
+   "marks": [
+    {
+     "words": "over 50",
+     "at0": 184.575,
+     "at1": 185.225,
+     "kind": "note",
+     "source": "whisper small.en word times (../src/zandi words.json); at0 = --gates onset 190.058 + 0.05, at1 >= last word 190.330 + 0.15 (gate_b_lf1.json)",
+     "at0_whisper": 184.345
+    }
+   ],
+   "note": "Cites a record: “over 50”.",
+   "note_source": "meter devices: Citing the record 'over 50 police officers and prison guards' 3 of 3 runs"
+  },
+  {
+   "speaker": "Matthew Zandi",
+   "text": "In particular, we had a scenario in San Diego when an unarmed individual was shot by a police officer in the back,",
+   "at": 188.345,
+   "until": 195.105,
+   "source_s": [
+    2128.16,
+    2134.92
+   ],
+   "claim": true,
+   "heat": 1.4,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "z3-4",
+   "id": "zandi-11",
+   "appeal": "ethos",
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "zandi-11",
+    "heat": 1.4,
+    "heats": [
+     1.4,
+     1.4,
+     1.3
+    ],
+    "dial": "downplaying",
+    "dials": [
+     "downplaying",
+     "downplaying",
+     "downplaying"
+    ],
+    "appeal": "ethos",
+    "devices": [
+     {
+      "label": "Citing the record",
+      "kind": "move",
+      "words": "we tried that case, Senator, three times",
+      "runs": 3
+     },
+     {
+      "label": "Selective answer",
+      "kind": "move",
+      "words": "we had a scenario in San Diego",
+      "runs": 3
+     }
+    ],
+    "carried_from": null,
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "duck segment: heads straight so the needle rests at center, as the Short (spec-v29); meter dial downplaying",
+   "duck": {
+    "id": "z3-4",
+    "r1": [
+     "aside",
+     "Ducked",
+     null
+    ],
+    "r2": [
+     "aside",
+     "Ducked",
+     null
+    ],
+    "source": "../scoring/duck/r1,r2/out/ducked.json"
+   },
+   "note": "Picks one case: “San Diego”.",
+   "note_source": "meter devices: Selective answer 'we had a scenario in San Diego' 3 of 3 runs",
+   "marks": [
+    {
+     "words": "San Diego",
+     "at0": 190.287,
+     "at1": 190.887,
+     "kind": "note",
+     "source": "whisper small.en word times (../src/zandi words.json); at0 = --gates onset 195.770 + 0.05 (gate_b_lf1.json)",
+     "at0_whisper": 190.605
+    }
+   ],
+   "call_at": 195.055
+  },
+  {
+   "speaker": "Matthew Zandi",
+   "text": "and we tried that case, Senator, three times.",
+   "at": 195.535,
+   "until": 197.785,
+   "source_s": [
+    2135.35,
+    2137.6
+   ],
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "reading_id": "zandi-11",
+   "part_of": "zandi-11"
+  },
+  {
+   "speaker": "Matthew Zandi",
+   "text": "The first two times, the jury came back and it was a hung...",
+   "at": 197.805,
+   "until": 202.185,
+   "source_s": [
+    2137.62,
+    2142.0
+   ],
+   "claim": true,
+   "heat": 1.1,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "z3-5",
+   "id": "zandi-12",
+   "appeal": "logos",
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "zandi-12",
+    "heat": 1.1,
+    "heats": [
+     1.1,
+     1.1,
+     1.1
+    ],
+    "dial": "downplaying",
+    "dials": [
+     "downplaying",
+     "downplaying",
+     "downplaying"
+    ],
+    "appeal": "logos",
+    "devices": [
+     {
+      "label": "Citing the record",
+      "kind": "move",
+      "words": "The first two times, the jury",
+      "runs": 3
+     }
+    ],
+    "carried_from": null,
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "duck segment: heads straight so the needle rests at center, as the Short (spec-v29); meter dial downplaying",
+   "duck": {
+    "id": "z3-5",
+    "r1": [
+     "aside",
+     "Ducked",
+     null
+    ],
+    "r2": [
+     "aside",
+     "Ducked",
+     null
+    ],
+    "source": "../scoring/duck/r1,r2/out/ducked.json"
+   },
+   "call_at": 202.135
+  },
+  {
+   "speaker": "Bernie Sanders",
+   "text": "But, if I may, not in the case of Ms. Good?",
+   "at": 202.265,
+   "until": 204.735,
+   "source_s": [
+    2142.08,
+    2144.55
+   ],
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "question": true,
+   "source": "EXCHANGE.md + words.json"
+  },
+  {
+   "speaker": "Matthew Zandi",
+   "text": "Ms. Good's case is still under investigation.",
+   "at": 205.985,
+   "until": 208.155,
+   "source_s": [
+    2145.8,
+    2147.97
+   ],
+   "claim": true,
+   "heat": 1.2,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "z4-1",
+   "id": "zandi-13",
+   "appeal": "logos",
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "zandi-13",
+    "heat": 1.2,
+    "heats": [
+     1.2,
+     1.2,
+     1.2
+    ],
+    "dial": "downplaying",
+    "dials": [
+     "downplaying",
+     "downplaying",
+     "downplaying"
+    ],
+    "appeal": "logos",
+    "devices": [],
+    "carried_from": null,
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "duck segment: heads straight so the needle rests at center, as the Short (spec-v29); meter dial downplaying",
+   "duck": {
+    "id": "z4-1",
+    "r1": [
+     "answers",
+     null,
+     null
+    ],
+    "r2": [
+     "answers",
+     null,
+     null
+    ],
+    "source": "../scoring/duck/r1,r2/out/ducked.json"
+   },
+   "note": "Still open: “still under investigation”.",
+   "note_source": "meter dial downplaying 3/3; D1 r1+r2 z4-1 answers",
+   "marks": [
+    {
+     "words": "still under investigation",
+     "at0": 206.865,
+     "at1": 208.155,
+     "kind": "note",
+     "source": "whisper small.en word times (../src/zandi words.json); at0 = --gates onset 212.348 + 0.05, at1 >= last word 213.353 + 0.15 (gate_b_lf1.json)",
+     "at0_whisper": 206.525
+    }
+   ],
+   "call_at": 208.105
+  },
+  {
+   "speaker": "Mike Johnson",
+   "text": "Well, welcome to the United States Capitol.",
+   "at": 238.4383,
+   "until": 240.1783,
+   "source_s": [
+    59.1,
+    60.84
+   ],
+   "claim": true,
+   "heat": 1,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "johnson-1",
+   "id": "johnson-1",
+   "appeal": null,
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "johnson-1",
+    "heat": 1,
+    "heats": [
+     1,
+     1,
+     1
+    ],
+    "dial": "straight",
+    "dials": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "appeal": null,
+    "devices": [],
+    "carried_from": "meter-run-johnson/meter-combined.json#johnson-1",
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "meter dial straight (straight/straight/straight)",
+   "note": "A welcome, over boos.",
+   "carried_from": "funniest-week spec-v29 johnson-1",
+   "call_at": 240.128
+  },
+  {
+   "speaker": "Mike Johnson",
+   "text": "We are so happy to welcome you all here.",
+   "at": 240.1783,
+   "until": 242.6483,
+   "source_s": [
+    60.84,
+    63.31
+   ],
+   "claim": true,
+   "heat": 1.1,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "johnson-2",
+   "id": "johnson-2",
+   "appeal": null,
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "johnson-2",
+    "heat": 1.1,
+    "heats": [
+     1.1,
+     1.1,
+     1.1
+    ],
+    "dial": "straight",
+    "dials": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "appeal": null,
+    "devices": [],
+    "carried_from": "meter-run-johnson/meter-combined.json#johnson-2",
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "meter dial straight (straight/straight/straight)",
+   "note": "Keeps welcoming.",
+   "carried_from": "funniest-week spec-v29 johnson-2",
+   "call_at": 242.598
+  },
+  {
+   "speaker": "Mike Johnson",
+   "text": "It's so great to be with Secretary Rollins and this incredible delegation.",
+   "at": 243.7583,
+   "until": 247.5383,
+   "source_s": [
+    64.42,
+    68.2
+   ],
+   "claim": true,
+   "heat": 1.4,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "johnson-3",
+   "id": "johnson-3",
+   "appeal": null,
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "johnson-3",
+    "heat": 1.4,
+    "heats": [
+     1.4,
+     1.5,
+     1.4
+    ],
+    "dial": "straight",
+    "dials": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "appeal": null,
+    "devices": [],
+    "carried_from": null,
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "meter dial straight (straight/straight/straight)",
+   "call_at": 247.488
+  },
+  {
+   "speaker": "Mike Johnson",
+   "text": "The, the Idaho delegation, the senators and the representatives are some of the most powerful,",
+   "at": 248.5283,
+   "until": 253.7383,
+   "source_s": [
+    69.19,
+    74.4
+   ],
+   "claim": true,
+   "heat": 2.6,
+   "status": "scored",
+   "call": "overplaying",
+   "tag": null,
+   "reading_id": "johnson-4",
+   "id": "johnson-4",
+   "appeal": "pathos",
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "johnson-4",
+    "heat": 2.6,
+    "heats": [
+     2.4,
+     2.6,
+     2.6
+    ],
+    "dial": "overplaying",
+    "dials": [
+     "overplaying",
+     "overplaying",
+     "overplaying"
+    ],
+    "appeal": "pathos",
+    "devices": [
+     {
+      "label": "Unsupported superlative",
+      "kind": "fallacy",
+      "words": "the most powerful, the most important",
+      "runs": 3
+     },
+     {
+      "label": "Repetition",
+      "kind": "move",
+      "words": "most powerful, the most important, most effective",
+      "runs": 3
+     }
+    ],
+    "carried_from": null,
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "meter dial overplaying (overplaying/overplaying/overplaying)",
+   "note": "Goes big: “the most powerful”.",
+   "note_source": "meter devices: Unsupported superlative 'the most powerful, the most important' 3 of 3 runs; dial overplaying 3/3",
+   "marks": [
+    {
+     "words": "the most powerful",
+     "at0": 252.447,
+     "at1": 253.738,
+     "kind": "note",
+     "source": "whisper small.en word times (../src/johnson words.json); at0 = --gates onset 257.930 + 0.05, at1 >= last word 258.820 + 0.15 (gate_b_lf1.json)",
+     "at0_whisper": 252.4383
+    }
+   ],
+   "call_at": 253.688
+  },
+  {
+   "speaker": "Mike Johnson",
+   "text": "the most important, most effective members of Congress.",
+   "at": 254.0883,
+   "until": 256.4983,
+   "source_s": [
+    74.75,
+    77.16
+   ],
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "reading_id": "johnson-4",
+   "part_of": "johnson-4"
+  },
+  {
+   "speaker": "Mike Johnson",
+   "text": "To all of you that are here to celebrate the Christmas spirit,",
+   "at": 257.3583,
+   "until": 259.8483,
+   "source_s": [
+    78.02,
+    80.51
+   ],
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "reading_id": "johnson-5",
+   "carried_from": "funniest-week spec-v29 row"
+  },
+  {
+   "speaker": "Mike Johnson",
+   "text": "I apologize on behalf of these folks who don't really believe in that, I guess.",
+   "at": 259.8483,
+   "until": 262.9083,
+   "source_s": [
+    80.51,
+    83.57
+   ],
+   "claim": true,
+   "heat": 3,
+   "status": "scored",
+   "call": "overplaying",
+   "tag": null,
+   "reading_id": "johnson-5",
+   "id": "johnson-5",
+   "appeal": "pathos",
+   "chips": [
+    {
+     "label": "Us vs. them",
+     "kind": "move",
+     "at": 262.047,
+     "source": "meter tag, 3 of 3 runs (meter-run-johnson/meter-combined.json johnson-3)"
+    }
+   ],
+   "calltag": "Booed by anti-war protesters",
+   "why": "Booed by anti-war protesters. Said they “don’t really believe” in the Christmas spirit.",
+   "short": "Booed by anti-war protesters",
+   "badge": true,
+   "meter": {
+    "key": "johnson-5",
+    "heat": 3,
+    "heats": [
+     3,
+     3,
+     3
+    ],
+    "dial": "overplaying",
+    "dials": [
+     "overplaying",
+     "overplaying",
+     "overplaying"
+    ],
+    "appeal": "pathos",
+    "devices": [
+     {
+      "label": "Us vs. them",
+      "kind": "move",
+      "words": "these folks who don't really believe",
+      "runs": 3
+     },
+     {
+      "label": "Poisoning the well",
+      "kind": "fallacy",
+      "words": "I apologize on behalf of these folks",
+      "runs": 2
+     }
+    ],
+    "carried_from": "meter-run-johnson/meter-combined.json#johnson-3",
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "meter dial overplaying (overplaying/overplaying/overplaying)",
+   "note": "Gives the booing a motive: “don't really believe”.",
+   "key": true,
+   "marks": [
+    {
+     "words": "don't really believe",
+     "at0": 261.697,
+     "at1": 262.617,
+     "kind": "note",
+     "source": "whisper small.en word times (../src/johnson words.json); at0 = --gates onset 267.180 + 0.05, at1 >= last word 267.710 + 0.15 (gate_b_lf1.json)",
+     "at0_whisper": 261.3583
+    }
+   ],
+   "carried_from": "funniest-week spec-v29 johnson-3",
+   "call_at": 262.858
+  },
+  {
+   "speaker": "Mike Johnson",
+   "text": "I want to extend my gratitude to everyone who helped make this evening possible.",
+   "at": 264.6383,
+   "until": 268.3583,
+   "source_s": [
+    85.3,
+    89.02
+   ],
+   "claim": true,
+   "heat": 1,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "johnson-6",
+   "id": "johnson-6",
+   "appeal": null,
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "johnson-6",
+    "heat": 1,
+    "heats": [
+     1,
+     1,
+     1
+    ],
+    "dial": "straight",
+    "dials": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "appeal": null,
+    "devices": [],
+    "carried_from": null,
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "meter dial straight (straight/straight/straight)",
+   "call_at": 268.308
+  },
+  {
+   "speaker": "Mike Johnson",
+   "text": "Our Architect of the Capitol, Thomas Austin, Chief Tom Schultz of the U.S. Forest Service,",
+   "at": 268.9983,
+   "until": 274.4383,
+   "source_s": [
+    89.66,
+    95.1
+   ],
+   "claim": true,
+   "heat": 1.2,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "johnson-7",
+   "id": "johnson-7",
+   "appeal": null,
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "johnson-7",
+    "heat": 1.2,
+    "heats": [
+     1.1,
+     1.2,
+     1.2
+    ],
+    "dial": "straight",
+    "dials": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "appeal": null,
+    "devices": [],
+    "carried_from": null,
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "meter dial straight (straight/straight/straight)",
+   "call_at": 274.388
+  },
+  {
+   "speaker": "Mike Johnson",
+   "text": "and all the workers and volunteers and students,",
+   "at": 275.0983,
+   "until": 277.1783,
+   "source_s": [
+    95.76,
+    97.84
+   ],
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "reading_id": "johnson-7",
+   "part_of": "johnson-7"
+  },
+  {
+   "speaker": "Mike Johnson",
+   "text": "and of course, the wonderful drivers who shepherded this tree all across the country.",
+   "at": 277.1783,
+   "until": 281.8483,
+   "source_s": [
+    97.84,
+    102.51
+   ],
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "reading_id": "johnson-7",
+   "part_of": "johnson-7"
+  },
+  {
+   "speaker": "Mike Johnson",
+   "text": "And I want to tell you that this is the largest crowd we've had since I've been involved,",
+   "at": 283.03,
+   "until": 286.63,
+   "source_s": [
+    129.29,
+    132.89
+   ],
+   "claim": true,
+   "heat": 1.7,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "johnson-8",
+   "id": "johnson-8",
+   "appeal": "ethos",
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "johnson-8",
+    "heat": 1.7,
+    "heats": [
+     1.8,
+     1.7,
+     1.7
+    ],
+    "dial": "straight",
+    "dials": [
+     "straight",
+     "straight",
+     "downplaying"
+    ],
+    "appeal": "ethos",
+    "devices": [],
+    "carried_from": null,
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "meter dial straight (straight/straight/downplaying)",
+   "call_at": 286.58
+  },
+  {
+   "speaker": "Mike Johnson",
+   "text": "so thank you for being here.",
+   "at": 286.63,
+   "until": 287.92,
+   "source_s": [
+    132.89,
+    134.18
+   ],
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "reading_id": "johnson-8",
+   "part_of": "johnson-8"
+  },
+  {
+   "speaker": "Mike Johnson",
+   "text": "That's a, a great testament to Idaho as well, I know.",
+   "at": 287.92,
+   "until": 290.36,
+   "source_s": [
+    134.18,
+    136.62
+   ],
+   "claim": true,
+   "heat": 1.5,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "johnson-9",
+   "id": "johnson-9",
+   "appeal": null,
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "johnson-9",
+    "heat": 1.5,
+    "heats": [
+     1.5,
+     1.4,
+     1.5
+    ],
+    "dial": "straight",
+    "dials": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "appeal": null,
+    "devices": [],
+    "carried_from": null,
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "meter dial straight (straight/straight/straight)",
+   "call_at": 290.31
+  },
+  {
+   "speaker": "Mike Johnson",
+   "text": "Of all the responsibilities that come with being Speaker of the House,",
+   "at": 294.04,
+   "until": 296.67,
+   "source_s": [
+    140.3,
+    142.93
+   ],
+   "claim": true,
+   "heat": 1.2,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "johnson-10",
+   "id": "johnson-10",
+   "appeal": null,
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "johnson-10",
+    "heat": 1.2,
+    "heats": [
+     1.1,
+     1.3,
+     1.2
+    ],
+    "dial": "straight",
+    "dials": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "appeal": null,
+    "devices": [],
+    "carried_from": null,
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "meter dial straight (straight/straight/straight)",
+   "call_at": 296.62
+  },
+  {
+   "speaker": "Mike Johnson",
+   "text": "this is one of the ones that we look forward to every year.",
+   "at": 296.67,
+   "until": 299.04,
+   "source_s": [
+    142.93,
+    145.3
+   ],
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "reading_id": "johnson-10",
+   "part_of": "johnson-10"
+  },
+  {
+   "speaker": "Mike Johnson",
+   "text": "The tradition really does capture the very best of the American spirit,",
+   "at": 299.06,
+   "until": 302.47,
+   "source_s": [
+    145.32,
+    148.73
+   ],
+   "claim": true,
+   "heat": 1.8,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "johnson-11",
+   "id": "johnson-11",
+   "appeal": "pathos",
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "johnson-11",
+    "heat": 1.8,
+    "heats": [
+     1.8,
+     1.9,
+     1.7
+    ],
+    "dial": "straight",
+    "dials": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "appeal": "pathos",
+    "devices": [],
+    "carried_from": null,
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "meter dial straight (straight/straight/straight)",
+   "call_at": 302.42
+  },
+  {
+   "speaker": "Mike Johnson",
+   "text": "and even free speech.",
+   "at": 303.3,
+   "until": 304.34,
+   "source_s": [
+    149.56,
+    150.6
+   ],
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "reading_id": "johnson-11",
+   "part_of": "johnson-11"
+  },
+  {
+   "speaker": "Jim Banks",
+   "text": "Mr. Huang, yesterday your general counsel, who you just defended moments ago,",
+   "at": 335.0333,
+   "until": 341.0433,
+   "source_s": [
+    9704.03,
+    9710.04
+   ],
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "question": true,
+   "source": "EXCHANGE.md + words.json"
+  },
+  {
+   "speaker": "Jim Banks",
+   "text": "revealed that Nvidia made a secret agreement with the Chinese Communist Party",
+   "at": 341.8233,
+   "until": 348.1033,
+   "source_s": [
+    9710.82,
+    9717.1
+   ],
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "question": true,
+   "source": "EXCHANGE.md + words.json"
+  },
+  {
+   "speaker": "Jim Banks",
+   "text": "not to onshore critical technology to the United States as a condition of its acquisition of Mellanox. What does that mean?",
+   "at": 348.6133,
+   "until": 357.5633,
+   "source_s": [
+    9717.61,
+    9726.56
+   ],
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "question": true,
+   "source": "EXCHANGE.md + words.json"
+  },
+  {
+   "speaker": "Jensen Huang",
+   "text": "It wasn't a secret, it was a non-public agreement.",
+   "at": 359.4233,
+   "until": 364.0433,
+   "source_s": [
+    9728.42,
+    9733.04
+   ],
+   "claim": true,
+   "heat": 1.8,
+   "status": "scored",
+   "call": "downplaying",
+   "tag": null,
+   "reading_id": "b1-1",
+   "id": "banks-1",
+   "appeal": "logos",
+   "chips": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "at": 360.96,
+     "source": "meter move tag, 3 of 3 runs (meter-run-banks/meter-combined.json banks-1)"
+    }
+   ],
+   "calltag": "Called it “non-public”",
+   "why": "Asked about a China deal a senator called secret. Called it “non-public.”",
+   "short": "Called it “non-public”",
+   "badge": true,
+   "meter": {
+    "key": "banks-1",
+    "heat": 1.8,
+    "heats": [
+     1.8,
+     2.4,
+     1.8
+    ],
+    "dial": "downplaying",
+    "dials": [
+     "downplaying",
+     "downplaying",
+     "downplaying"
+    ],
+    "appeal": "logos",
+    "devices": [
+     {
+      "label": "Selective answer",
+      "kind": "move",
+      "words": "it was a non-public agreement",
+      "runs": 3
+     }
+    ],
+    "carried_from": "meter-run-banks/meter-combined.json#banks-1",
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "meter dial downplaying (downplaying/downplaying/downplaying)",
+   "duck": {
+    "id": "b1-1",
+    "r1": [
+     "ducks",
+     "Ducked",
+     "answers a different question"
+    ],
+    "r2": [
+     "ducks",
+     "Ducked",
+     "answers a different question"
+    ],
+    "source": "../scoring/duck/r1,r2/out/ducked.json"
+   },
+   "note": "Swaps the word: “non-public agreement”.",
+   "key": true,
+   "marks": [
+    {
+     "words": "non-public agreement",
+     "at0": 360.61,
+     "at1": 363.08,
+     "kind": "note",
+     "source": "whisper small.en word times (../src/banks words.json); at0 = --gates onset 366.093 + 0.05 (gate_b_lf1.json)",
+     "at0_whisper": 361.8733
+    }
+   ],
+   "carried_from": "funniest-week spec-v29 banks-1",
+   "call_at": 363.993
+  },
+  {
+   "speaker": "Jensen Huang",
+   "text": "The Mellanox is a company based in Israel and their engineers were based in Israel.",
+   "at": 364.6533,
+   "until": 369.3533,
+   "source_s": [
+    9733.65,
+    9738.35
+   ],
+   "claim": true,
+   "heat": 1.2,
+   "status": "scored",
+   "call": "downplaying",
+   "tag": null,
+   "reading_id": "b1-2",
+   "id": "banks-2",
+   "appeal": "logos",
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "banks-2",
+    "heat": 1.2,
+    "heats": [
+     1.2,
+     1.2,
+     1.2
+    ],
+    "dial": "downplaying",
+    "dials": [
+     "downplaying",
+     "downplaying",
+     "downplaying"
+    ],
+    "appeal": "logos",
+    "devices": [
+     {
+      "label": "Selective answer",
+      "kind": "move",
+      "words": "a company based in Israel",
+      "runs": 2
+     }
+    ],
+    "carried_from": "meter-run-banks/meter-combined.json#banks-2",
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "meter dial downplaying (downplaying/downplaying/downplaying)",
+   "duck": {
+    "id": "b1-2",
+    "r1": [
+     "aside",
+     "Ducked",
+     null
+    ],
+    "r2": [
+     "aside",
+     "Ducked",
+     null
+    ],
+    "source": "../scoring/duck/r1,r2/out/ducked.json"
+   },
+   "note": "Says the engineers were in Israel.",
+   "carried_from": "funniest-week spec-v29 banks-2",
+   "call_at": 369.303
+  },
+  {
+   "speaker": "Jensen Huang",
+   "text": "We wanted, when we purchased Mellanox, we wanted to keep the engineers in Israel.",
+   "at": 369.8733,
+   "until": 375.5033,
+   "source_s": [
+    9738.87,
+    9744.5
+   ],
+   "claim": true,
+   "heat": 1.3,
+   "status": "scored",
+   "call": "downplaying",
+   "tag": null,
+   "reading_id": "b1-3",
+   "id": "banks-3",
+   "appeal": "logos",
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "banks-3",
+    "heat": 1.3,
+    "heats": [
+     1.3,
+     1.3,
+     1.3
+    ],
+    "dial": "downplaying",
+    "dials": [
+     "downplaying",
+     "downplaying",
+     "downplaying"
+    ],
+    "appeal": "logos",
+    "devices": [
+     {
+      "label": "Selective answer",
+      "kind": "move",
+      "words": "we wanted to keep the engineers in Israel",
+      "runs": 3
+     }
+    ],
+    "carried_from": "meter-run-banks/meter-combined.json#banks-3",
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "meter dial downplaying (downplaying/downplaying/downplaying)",
+   "duck": {
+    "id": "b1-3",
+    "r1": [
+     "aside",
+     "Ducked",
+     null
+    ],
+    "r2": [
+     "aside",
+     "Ducked",
+     null
+    ],
+    "source": "../scoring/duck/r1,r2/out/ducked.json"
+   },
+   "note": "Makes it his own wish: “we wanted”.",
+   "marks": [
+    {
+     "words": "we wanted",
+     "nth": 2,
+     "at0": 373.09,
+     "at1": 373.82,
+     "kind": "note",
+     "source": "whisper small.en word times (../src/banks words.json); at0 = --gates onset 378.573 + 0.05, at1 >= last word 378.573 + 0.15 (gate_b_lf1.json)",
+     "at0_whisper": 372.6743
+    }
+   ],
+   "carried_from": "funniest-week spec-v29 banks-3",
+   "call_at": 375.453
+  },
+  {
+   "speaker": "Jensen Huang",
+   "text": "We now have some 70, when we purchased Mellanox, we had 2,500 people.",
+   "at": 375.5033,
+   "until": 380.3433,
+   "source_s": [
+    9744.5,
+    9749.34
+   ],
+   "claim": true,
+   "heat": 1.3,
+   "status": "scored",
+   "call": "downplaying",
+   "tag": null,
+   "reading_id": "b1-4",
+   "id": "banks-4",
+   "appeal": "logos",
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "banks-4",
+    "heat": 1.3,
+    "heats": [
+     1.2,
+     1.3,
+     1.3
+    ],
+    "dial": "downplaying",
+    "dials": [
+     "downplaying",
+     "downplaying",
+     "downplaying"
+    ],
+    "appeal": "logos",
+    "devices": [
+     {
+      "label": "Selective answer",
+      "kind": "move",
+      "words": "when we purchased Mellanox, we had 2,500",
+      "runs": 3
+     }
+    ],
+    "carried_from": null,
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "meter dial downplaying (downplaying/downplaying/downplaying)",
+   "duck": {
+    "id": "b1-4",
+    "r1": [
+     "aside",
+     "Ducked",
+     null
+    ],
+    "r2": [
+     "aside",
+     "Ducked",
+     null
+    ],
+    "source": "../scoring/duck/r1,r2/out/ducked.json"
+   },
+   "note": "Gives a head count: “2,500 people”.",
+   "note_source": "meter devices: Selective answer 'when we purchased Mellanox, we had 2,500' 3 of 3 runs; dial downplaying 3/3",
+   "marks": [
+    {
+     "words": "2,500 people",
+     "at0": 378.725,
+     "at1": 379.975,
+     "kind": "note",
+     "source": "whisper small.en word times (../src/banks words.json); at0 = --gates onset 384.208 + 0.05, at1 >= last word 384.920 + 0.15 (gate_b_lf1.json)",
+     "at0_whisper": 378.7043
+    }
+   ],
+   "call_at": 380.293
+  },
+  {
+   "speaker": "Jensen Huang",
+   "text": "We now have about 7,000 employees in Israel, and they're excellent engineers.",
+   "at": 380.4233,
+   "until": 384.0233,
+   "source_s": [
+    9749.42,
+    9753.02
+   ],
+   "claim": true,
+   "heat": 1.6,
+   "status": "scored",
+   "call": "downplaying",
+   "tag": null,
+   "reading_id": "b1-5",
+   "id": "banks-5",
+   "appeal": "logos",
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "banks-5",
+    "heat": 1.6,
+    "heats": [
+     1.6,
+     1.6,
+     1.6
+    ],
+    "dial": "downplaying",
+    "dials": [
+     "downplaying",
+     "downplaying",
+     "downplaying"
+    ],
+    "appeal": "logos",
+    "devices": [
+     {
+      "label": "Selective answer",
+      "kind": "move",
+      "words": "about 7,000 employees in Israel",
+      "runs": 3
+     },
+     {
+      "label": "Citing the record",
+      "kind": "move",
+      "words": "We now have about 7,000 employees",
+      "runs": 2
+     }
+    ],
+    "carried_from": null,
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "meter dial downplaying (downplaying/downplaying/downplaying)",
+   "duck": {
+    "id": "b1-5",
+    "r1": [
+     "aside",
+     "Ducked",
+     null
+    ],
+    "r2": [
+     "aside",
+     "Ducked",
+     null
+    ],
+    "source": "../scoring/duck/r1,r2/out/ducked.json"
+   },
+   "note": "Cites growth: “about 7,000”.",
+   "note_source": "meter devices: Citing the record 'We now have about 7,000 employees' 2 of 3; Selective answer 3 of 3; dial downplaying 3/3",
+   "marks": [
+    {
+     "words": "about 7,000",
+     "at0": 380.507,
+     "at1": 381.537,
+     "kind": "note",
+     "source": "whisper small.en word times (../src/banks words.json); at0 = --gates onset 385.990 + 0.05, at1 >= last word 386.260 + 0.15 (gate_b_lf1.json)",
+     "at0_whisper": 380.9133
+    }
+   ],
+   "call_at": 383.973
+  },
+  {
+   "speaker": "Jensen Huang",
+   "text": "They're really good at networking.",
+   "at": 384.0233,
+   "until": 384.8133,
+   "source_s": [
+    9753.02,
+    9753.81
+   ],
+   "claim": true,
+   "heat": 1.6,
+   "status": "scored",
+   "call": "downplaying",
+   "tag": null,
+   "reading_id": "b1-6",
+   "id": "banks-6",
+   "appeal": "logos",
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "banks-6",
+    "heat": 1.6,
+    "heats": [
+     1.6,
+     1.5,
+     1.6
+    ],
+    "dial": "downplaying",
+    "dials": [
+     "downplaying",
+     "downplaying",
+     "downplaying"
+    ],
+    "appeal": "logos",
+    "devices": [
+     {
+      "label": "Selective answer",
+      "kind": "move",
+      "words": "They're really good at networking",
+      "runs": 2
+     }
+    ],
+    "carried_from": null,
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "meter dial downplaying (downplaying/downplaying/downplaying)",
+   "duck": {
+    "id": "b1-6",
+    "r1": [
+     "aside",
+     "Ducked",
+     null
+    ],
+    "r2": [
+     "aside",
+     "Ducked",
+     null
+    ],
+    "source": "../scoring/duck/r1,r2/out/ducked.json"
+   },
+   "call_at": 384.763
+  },
+  {
+   "speaker": "Jensen Huang",
+   "text": "They're really good at cybersecurity, and we want to build that site there.",
+   "at": 385.2133,
+   "until": 389.8733,
+   "source_s": [
+    9754.21,
+    9758.87
+   ],
+   "claim": true,
+   "heat": 1.5,
+   "status": "scored",
+   "call": "downplaying",
+   "tag": null,
+   "reading_id": "b1-7",
+   "id": "banks-7",
+   "appeal": "logos",
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "banks-7",
+    "heat": 1.5,
+    "heats": [
+     1.5,
+     1.4,
+     1.6
+    ],
+    "dial": "downplaying",
+    "dials": [
+     "downplaying",
+     "downplaying",
+     "downplaying"
+    ],
+    "appeal": "logos",
+    "devices": [
+     {
+      "label": "Selective answer",
+      "kind": "move",
+      "words": "we want to build that site there",
+      "runs": 2
+     }
+    ],
+    "carried_from": null,
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "meter dial downplaying (downplaying/downplaying/downplaying)",
+   "duck": {
+    "id": "b1-7",
+    "r1": [
+     "aside",
+     "Ducked",
+     null
+    ],
+    "r2": [
+     "aside",
+     "Ducked",
+     null
+    ],
+    "source": "../scoring/duck/r1,r2/out/ducked.json"
+   },
+   "note": "Talks plans: “build that site”.",
+   "note_source": "meter devices: Selective answer 'we want to build that site there' 2 of 3 runs; dial downplaying 3/3",
+   "marks": [
+    {
+     "words": "build that site",
+     "at0": 388.137,
+     "at1": 389.037,
+     "kind": "note",
+     "source": "whisper small.en word times (../src/banks words.json); at0 = --gates onset 393.620 + 0.05, at1 >= last word 393.990 + 0.15 (gate_b_lf1.json)",
+     "at0_whisper": 387.5833
+    }
+   ],
+   "call_at": 389.823
+  },
+  {
+   "speaker": "Jim Banks",
+   "text": "Not a secret agreement, but what you're calling a non-public agreement with the Chinese Communist Party?",
+   "at": 389.9333,
+   "until": 396.4233,
+   "source_s": [
+    9758.93,
+    9765.42
+   ],
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "question": true,
+   "source": "EXCHANGE.md + words.json"
+  },
+  {
+   "speaker": "Jim Banks",
+   "text": "That's how you assess it?",
+   "at": 396.7433,
+   "until": 397.6033,
+   "source_s": [
+    9765.74,
+    9766.6
+   ],
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "question": true,
+   "source": "EXCHANGE.md + words.json"
+  },
+  {
+   "speaker": "Jensen Huang",
+   "text": "That's the way they describe it.",
+   "at": 399.4433,
+   "until": 401.0633,
+   "source_s": [
+    9768.44,
+    9770.06
+   ],
+   "claim": true,
+   "heat": 1.2,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "b2-1",
+   "id": "banks-8",
+   "appeal": "logos",
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "banks-8",
+    "heat": 1.2,
+    "heats": [
+     1.3,
+     1.2,
+     1.2
+    ],
+    "dial": "straight",
+    "dials": [
+     "straight",
+     "straight",
+     "downplaying"
+    ],
+    "appeal": "logos",
+    "devices": [],
+    "carried_from": null,
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "meter dial straight (straight/straight/downplaying)",
+   "duck": {
+    "id": "b2-1",
+    "r1": [
+     "ducks",
+     null,
+     "defers to someone else"
+    ],
+    "r2": [
+     "ducks",
+     "Ducked",
+     "defers to someone else"
+    ],
+    "source": "../scoring/duck/r1,r2/out/ducked.json"
+   },
+   "note": "Puts it on others: “they describe it”.",
+   "note_source": "D1 r1+r2 b2-1 'defers to someone else' (r2 Ducked, r1 not: no duck claim, BRIEF-v1 item 6); meter dial straight 2/3",
+   "marks": [
+    {
+     "words": "they describe it",
+     "at0": 400.377,
+     "at1": 401.063,
+     "kind": "note",
+     "source": "whisper small.en word times (../src/banks words.json); at0 = --gates onset 405.860 + 0.05, at1 >= last word 406.040 + 0.15 (gate_b_lf1.json)",
+     "at0_whisper": 400.4133
+    }
+   ],
+   "call_at": 401.013
+  },
+  {
+   "speaker": "Jensen Huang",
+   "text": "I don't think it's the way we describe it.",
+   "at": 401.2833,
+   "until": 402.4033,
+   "source_s": [
+    9770.28,
+    9771.4
+   ],
+   "claim": true,
+   "heat": 1.3,
+   "status": "scored",
+   "call": "downplaying",
+   "tag": null,
+   "reading_id": "b2-2",
+   "id": "banks-9",
+   "appeal": "logos",
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "banks-9",
+    "heat": 1.3,
+    "heats": [
+     1.3,
+     1.3,
+     1.3
+    ],
+    "dial": "downplaying",
+    "dials": [
+     "straight",
+     "downplaying",
+     "downplaying"
+    ],
+    "appeal": "logos",
+    "devices": [],
+    "carried_from": null,
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "meter dial downplaying (straight/downplaying/downplaying)",
+   "duck": {
+    "id": "b2-2",
+    "r1": [
+     "answers",
+     null,
+     null
+    ],
+    "r2": [
+     "aside",
+     "Ducked",
+     null
+    ],
+    "source": "../scoring/duck/r1,r2/out/ducked.json"
+   },
+   "text_source": "Max's ear, RULINGS 2026-12-07 15:36",
+   "call_at": 402.353
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "But only questions on this, please.",
+   "at": 430.14,
+   "until": 431.48,
+   "source_s": [
+    1164.36,
+    1165.7
+   ],
+   "claim": true,
+   "heat": 1,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "lawn-1",
+   "id": "lawn-1",
+   "appeal": null,
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "lawn-1",
+    "heat": 1,
+    "heats": [
+     1,
+     1,
+     1
+    ],
+    "dial": "straight",
+    "dials": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "appeal": null,
+    "devices": [],
+    "carried_from": null,
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "duck segment: heads straight so the needle rests at center, as the Short (spec-v29); meter dial straight",
+   "call_at": 431.43
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "Do you have any questions for Stewart?",
+   "at": 431.62,
+   "until": 433.38,
+   "source_s": [
+    1165.84,
+    1167.6
+   ],
+   "claim": true,
+   "heat": 1,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "lawn-2",
+   "id": "lawn-2",
+   "appeal": null,
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "lawn-2",
+    "heat": 1,
+    "heats": [
+     1,
+     1,
+     1
+    ],
+    "dial": "straight",
+    "dials": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "appeal": null,
+    "devices": [],
+    "carried_from": null,
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "duck segment: heads straight so the needle rests at center, as the Short (spec-v29); meter dial straight",
+   "call_at": 433.33
+  },
+  {
+   "speaker": "Reporter",
+   "text": "Are you planning it to replicate the helipad and the ballroom when it's complete?",
+   "at": 433.62,
+   "until": 437.7,
+   "source_s": [
+    1167.84,
+    1171.92
+   ],
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "question": true,
+   "source": "EXCHANGE.md + words.json"
+  },
+  {
+   "speaker": "Reporter",
+   "text": "And then, Mr. President, you talked about the treaties, the history of treaties being signed",
+   "at": 437.7,
+   "until": 442.06,
+   "source_s": [
+    1171.92,
+    1176.28
+   ],
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "question": true,
+   "source": "EXCHANGE.md + words.json"
+  },
+  {
+   "speaker": "Reporter",
+   "text": "in the White House. I know Russia and Ukraine has been one that's elusive. Can you give us an update on that as well?",
+   "at": 442.16,
+   "until": 446.98,
+   "source_s": [
+    1176.38,
+    1181.2
+   ],
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "question": true,
+   "source": "EXCHANGE.md + words.json"
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "Yeah. Well, not much of an update.",
+   "at": 447.06,
+   "until": 449.14,
+   "source_s": [
+    1181.28,
+    1183.4
+   ],
+   "claim": true,
+   "heat": 1.1,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "l1-2",
+   "id": "lawn-5",
+   "appeal": "logos",
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "lawn-5",
+    "heat": 1.1,
+    "heats": [
+     1.1,
+     1.1,
+     1.1
+    ],
+    "dial": "straight",
+    "dials": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "appeal": "logos",
+    "devices": [],
+    "carried_from": "meter-run/meter-combined.json#trump-grass-1",
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "duck segment: heads straight so the needle rests at center, as the Short (spec-v29); meter dial straight",
+   "duck": {
+    "id": "l1-2",
+    "r1": [
+     "ducks",
+     "Ducked",
+     "has nothing on it"
+    ],
+    "r2": [
+     "ducks",
+     "Ducked",
+     "has nothing on it"
+    ],
+    "source": "../scoring/duck/r1,r2/out/ducked.json"
+   },
+   "folded": "lawn-4 ('Yeah.', 0.08 s) captioned with this line; its own reading (heat 1, straight) is not a separate head on screen",
+   "note": "Has nothing to give: “not much”.",
+   "marks": [
+    {
+     "words": "not much",
+     "at0": 448.197,
+     "at1": 448.737,
+     "kind": "note",
+     "source": "whisper small.en word times (../src/lawn words.json); at0 = --gates onset 453.680 + 0.05, at1 >= last word 454.023 + 0.15 (gate_b_lf1.json)",
+     "at0_whisper": 447.6
+    }
+   ],
+   "carried_from": "funniest-week spec-v29 trump-grass-1",
+   "call_at": 449.09,
+   "until_source_overlap": 449.18
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "I can just say that the grounds of the White House have been brought up to a new level.",
+   "at": 449.14,
+   "until": 453.98,
+   "source_s": [
+    1183.36,
+    1188.2
+   ],
+   "claim": true,
+   "heat": 2.1,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "l1-3",
+   "id": "lawn-6",
+   "appeal": "ethos",
+   "chips": [
+    {
+     "label": "Ducked the question",
+     "kind": "duck",
+     "at": 451.137,
+     "source": "D1 ducked reading, two blind Opus reads agree (readings/duck/r1, r2; audit/AUDIT-readings-v2.md): sb-1 Ducked (has nothing on it), sb-2 Ducked (changes the subject), carried to sb-8"
+    }
+   ],
+   "calltag": "Asked about Ukraine. Talks lawn.",
+   "why": "Asked about Russia and Ukraine. Talked about the lawn.",
+   "short": "Asked about Ukraine. Talks lawn.",
+   "badge": false,
+   "meter": {
+    "key": "lawn-6",
+    "heat": 2.1,
+    "heats": [
+     2,
+     2.1,
+     2.1
+    ],
+    "dial": "downplaying",
+    "dials": [
+     "downplaying",
+     "downplaying",
+     "downplaying"
+    ],
+    "appeal": "ethos",
+    "devices": [
+     {
+      "label": "Selective answer",
+      "kind": "move",
+      "words": "the grounds of the White House",
+      "runs": 3
+     },
+     {
+      "label": "Self-praise",
+      "kind": "move",
+      "words": "brought up to a new level",
+      "runs": 3
+     }
+    ],
+    "carried_from": "meter-run/meter-combined.json#trump-grass-2",
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "duck segment: heads straight so the needle rests at center, as the Short (spec-v29); meter dial downplaying",
+   "duck": {
+    "id": "l1-3",
+    "r1": [
+     "ducks",
+     "Ducked",
+     "changes the subject"
+    ],
+    "r2": [
+     "ducks",
+     "Ducked",
+     "changes the subject"
+    ],
+    "source": "../scoring/duck/r1,r2/out/ducked.json"
+   },
+   "note": "Changes the subject: “the grounds”.",
+   "key": true,
+   "marks": [
+    {
+     "words": "the grounds",
+     "at0": 450.787,
+     "at1": 451.567,
+     "kind": "note",
+     "source": "whisper small.en word times (../src/lawn words.json); at0 = --gates onset 456.270 + 0.05, at1 >= last word 456.270 + 0.15 (gate_b_lf1.json)",
+     "at0_whisper": 450.44
+    }
+   ],
+   "carried_from": "funniest-week spec-v29 trump-grass-2",
+   "call_at": 453.93
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "You know, the grass has been completely replaced.",
+   "at": 454.08,
+   "until": 457.22,
+   "source_s": [
+    1188.3,
+    1191.44
+   ],
+   "claim": true,
+   "heat": 1.3,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "l1-4",
+   "id": "lawn-7",
+   "appeal": "logos",
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "lawn-7",
+    "heat": 1.3,
+    "heats": [
+     1.3,
+     1.3,
+     1.3
+    ],
+    "dial": "downplaying",
+    "dials": [
+     "downplaying",
+     "downplaying",
+     "downplaying"
+    ],
+    "appeal": "logos",
+    "devices": [
+     {
+      "label": "Selective answer",
+      "kind": "move",
+      "words": "the grass has been completely replaced",
+      "runs": 3
+     }
+    ],
+    "carried_from": "meter-run/meter-combined.json#trump-grass-3",
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "duck segment: heads straight so the needle rests at center, as the Short (spec-v29); meter dial downplaying",
+   "duck": {
+    "id": "l1-4",
+    "r1": [
+     "aside",
+     "Ducked",
+     null
+    ],
+    "r2": [
+     "aside",
+     "Ducked",
+     null
+    ],
+    "source": "../scoring/duck/r1,r2/out/ducked.json"
+   },
+   "note": "On the lawn: “completely replaced”.",
+   "marks": [
+    {
+     "words": "completely replaced",
+     "at0": 455.34,
+     "at1": 456.89,
+     "kind": "note",
+     "source": "whisper small.en word times (../src/lawn words.json); at0 = --gates onset 460.823 + 0.05 (gate_b_lf1.json)",
+     "at0_whisper": 455.65
+    }
+   ],
+   "carried_from": "funniest-week spec-v29 trump-grass-3",
+   "call_at": 457.17
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "Grass, like people, has a life.",
+   "at": 457.22,
+   "until": 458.88,
+   "source_s": [
+    1191.44,
+    1193.1
+   ],
+   "claim": true,
+   "heat": 1.3,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "l1-5",
+   "id": "lawn-8",
+   "appeal": null,
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "lawn-8",
+    "heat": 1.3,
+    "heats": [
+     1.3,
+     1.3,
+     1.1
+    ],
+    "dial": "straight",
+    "dials": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "appeal": null,
+    "devices": [],
+    "carried_from": "meter-run/meter-combined.json#trump-grass-4",
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "duck segment: heads straight so the needle rests at center, as the Short (spec-v29); meter dial straight",
+   "duck": {
+    "id": "l1-5",
+    "r1": [
+     "aside",
+     "Ducked",
+     null
+    ],
+    "r2": [
+     "aside",
+     "Ducked",
+     null
+    ],
+    "source": "../scoring/duck/r1,r2/out/ducked.json"
+   },
+   "note": "An aside: “has a life”.",
+   "marks": [
+    {
+     "words": "has a life",
+     "at0": 458.175,
+     "at1": 458.835,
+     "kind": "note",
+     "source": "whisper small.en word times (../src/lawn words.json); at0 = --gates onset 463.658 + 0.05, at1 >= last word 463.930 + 0.15 (gate_b_lf1.json)",
+     "at0_whisper": 458.28
+    }
+   ],
+   "carried_from": "funniest-week spec-v29 trump-grass-4",
+   "call_at": 458.83
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "You know that?",
+   "at": 458.94,
+   "until": 459.88,
+   "source_s": [
+    1193.16,
+    1194.1
+   ],
+   "claim": true,
+   "heat": 1,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "l1-6",
+   "id": "lawn-9",
+   "appeal": null,
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "lawn-9",
+    "heat": 1,
+    "heats": [
+     1,
+     1,
+     1
+    ],
+    "dial": "straight",
+    "dials": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "appeal": null,
+    "devices": [],
+    "carried_from": "meter-run/meter-combined.json#trump-grass-5",
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "duck segment: heads straight so the needle rests at center, as the Short (spec-v29); meter dial straight",
+   "duck": {
+    "id": "l1-6",
+    "r1": [
+     "aside",
+     "Ducked",
+     null
+    ],
+    "r2": [
+     "aside",
+     "Ducked",
+     null
+    ],
+    "source": "../scoring/duck/r1,r2/out/ducked.json"
+   },
+   "carried_from": "funniest-week spec-v29 trump-grass-5",
+   "call_at": 459.83
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "And the grass was in very, very bad shape.",
+   "at": 459.94,
+   "until": 462.4,
+   "source_s": [
+    1194.16,
+    1196.62
+   ],
+   "claim": true,
+   "heat": 1.6,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "l1-7",
+   "id": "lawn-10",
+   "appeal": "logos",
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "lawn-10",
+    "heat": 1.6,
+    "heats": [
+     1.7,
+     1.6,
+     1.6
+    ],
+    "dial": "straight",
+    "dials": [
+     "downplaying",
+     "straight",
+     "straight"
+    ],
+    "appeal": "logos",
+    "devices": [],
+    "carried_from": "meter-run/meter-combined.json#trump-grass-6",
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "duck segment: heads straight so the needle rests at center, as the Short (spec-v29); meter dial straight",
+   "duck": {
+    "id": "l1-7",
+    "r1": [
+     "aside",
+     "Ducked",
+     null
+    ],
+    "r2": [
+     "aside",
+     "Ducked",
+     null
+    ],
+    "source": "../scoring/duck/r1,r2/out/ducked.json"
+   },
+   "note": "Still the lawn.",
+   "carried_from": "funniest-week spec-v29 trump-grass-6",
+   "call_at": 462.35
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "But we redid the entire grass using Scotts.",
+   "at": 462.46,
+   "until": 466.08,
+   "source_s": [
+    1196.68,
+    1200.3
+   ],
+   "claim": true,
+   "heat": 1.4,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "l1-8",
+   "id": "lawn-11",
+   "appeal": "logos",
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "lawn-11",
+    "heat": 1.4,
+    "heats": [
+     1.4,
+     1.6,
+     1.4
+    ],
+    "dial": "straight",
+    "dials": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "appeal": "logos",
+    "devices": [],
+    "carried_from": "meter-run/meter-combined.json#trump-grass-7",
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "duck segment: heads straight so the needle rests at center, as the Short (spec-v29); meter dial straight",
+   "duck": {
+    "id": "l1-8",
+    "r1": [
+     "aside",
+     "Ducked",
+     null
+    ],
+    "r2": [
+     "aside",
+     "Ducked",
+     null
+    ],
+    "source": "../scoring/duck/r1,r2/out/ducked.json"
+   },
+   "note": "Brand: “Scotts”.",
+   "marks": [
+    {
+     "words": "using Scotts",
+     "at0": 465.027,
+     "at1": 466.08,
+     "kind": "note",
+     "source": "whisper small.en word times (../src/lawn words.json); at0 = --gates onset 470.510 + 0.05, at1 >= last word 471.000 + 0.15 (gate_b_lf1.json)",
+     "at0_whisper": 464.94
+    }
+   ],
+   "carried_from": "funniest-week spec-v29 trump-grass-7",
+   "call_at": 466.03
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "They did a fantastic job, elevated because...",
+   "at": 467.14,
+   "until": 469.63,
+   "source_s": [
+    1201.36,
+    1203.85
+   ],
+   "claim": true,
+   "heat": 2.2,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "l1-9",
+   "id": "lawn-12",
+   "appeal": "ethos",
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "lawn-12",
+    "heat": 2.2,
+    "heats": [
+     2,
+     2.2,
+     2.2
+    ],
+    "dial": "overplaying",
+    "dials": [
+     "overplaying",
+     "overplaying",
+     "overplaying"
+    ],
+    "appeal": "ethos",
+    "devices": [],
+    "carried_from": null,
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "duck segment: heads straight so the needle rests at center, as the Short (spec-v29); meter dial overplaying",
+   "duck": {
+    "id": "l1-9",
+    "r1": [
+     "aside",
+     "Ducked",
+     null
+    ],
+    "r2": [
+     "aside",
+     "Ducked",
+     null
+    ],
+    "source": "../scoring/duck/r1,r2/out/ducked.json"
+   },
+   "note": "Praises the work: “fantastic job”.",
+   "note_source": "meter dial overplaying 3/3 (no device named); D1 r1+r2 l1-9 Ducked (carried from l1-3, changes the subject)",
+   "marks": [
+    {
+     "words": "fantastic job",
+     "at0": 467.63,
+     "at1": 468.56,
+     "kind": "note",
+     "source": "whisper small.en word times (../src/lawn words.json); at0 = --gates onset 473.113 + 0.05, at1 >= last word 473.148 + 0.15 (gate_b_lf1.json)",
+     "at0_whisper": 467.75
+    }
+   ],
+   "call_at": 469.58
+  },
+  {
+   "speaker": "Stewart McLaurin",
+   "text": "And using wonderful people like Dale Haney...",
+   "at": 469.74,
+   "until": 471.2,
+   "source_s": [
+    1203.96,
+    1205.42
+   ],
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "host": true,
+   "who": "<b>Stewart McLaurin</b> · Host · Dec. 2"
+  },
+  {
+   "speaker": "Stewart McLaurin",
+   "text": "Who's been at the White House grounds crew since 1972.",
+   "at": 471.74,
+   "until": 475.38,
+   "source_s": [
+    1205.96,
+    1209.6
+   ],
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "host": true,
+   "who": "<b>Stewart McLaurin</b> · Host · Dec. 2"
+  },
+  {
+   "speaker": "Stewart McLaurin",
+   "text": "And that's an example of the continuity from president to president that really works with you to take care of that.",
+   "at": 475.38,
+   "until": 480.73,
+   "source_s": [
+    1209.6,
+    1214.95
+   ],
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "tag": null,
+   "host": true,
+   "who": "<b>Stewart McLaurin</b> · Host · Dec. 2"
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "He takes care of the grounds, and I, I sort of fell in love with him.",
+   "at": 482.22,
+   "until": 482.42,
+   "source_s": [
+    1216.44,
+    1219.7
+   ],
+   "claim": true,
+   "heat": 1.3,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "l1-12",
+   "id": "lawn-15",
+   "appeal": null,
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "lawn-15",
+    "heat": 1.3,
+    "heats": [
+     1.3,
+     1.3,
+     1.3
+    ],
+    "dial": "straight",
+    "dials": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "appeal": null,
+    "devices": [],
+    "carried_from": null,
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "duck segment: heads straight so the needle rests at center, as the Short (spec-v29); meter dial straight",
+   "duck": {
+    "id": "l1-12",
+    "r1": [
+     "aside",
+     "Ducked",
+     null
+    ],
+    "r2": [
+     "aside",
+     "Ducked",
+     null
+    ],
+    "source": "../scoring/duck/r1,r2/out/ducked.json"
+   },
+   "call_at": 482.37,
+   "until_source_overlap": 485.48
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "And he was getting ready to retire.",
+   "at": 482.237,
+   "until": 482.18,
+   "source_s": [
+    1215.04,
+    1216.4
+   ],
+   "claim": true,
+   "heat": 1.1,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "l1-11",
+   "id": "lawn-14",
+   "appeal": "logos",
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "lawn-14",
+    "heat": 1.1,
+    "heats": [
+     1.1,
+     1.1,
+     1.1
+    ],
+    "dial": "straight",
+    "dials": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "appeal": "logos",
+    "devices": [],
+    "carried_from": null,
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "duck segment: heads straight so the needle rests at center, as the Short (spec-v29); meter dial straight",
+   "duck": {
+    "id": "l1-11",
+    "r1": [
+     "aside",
+     "Ducked",
+     null
+    ],
+    "r2": [
+     "aside",
+     "Ducked",
+     null
+    ],
+    "source": "../scoring/duck/r1,r2/out/ducked.json"
+   },
+   "note": "Still not Ukraine: the groundskeeper.",
+   "note_source": "D1 r1+r2 l1-11 Ducked (carried from l1-3, changes the subject); meter dial straight 3/3",
+   "at_whisper": 480.82,
+   "at_source": "--gates onset 487.770 of its first words (gate_b_lf1.json)",
+   "call_at": 482.13
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "He's been there a long time, and I think he's in his 55th year or something.",
+   "at": 485.62,
+   "until": 489.48,
+   "source_s": [
+    1219.84,
+    1223.7
+   ],
+   "claim": true,
+   "heat": 1.1,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "l1-13",
+   "id": "lawn-16",
+   "appeal": "logos",
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "lawn-16",
+    "heat": 1.1,
+    "heats": [
+     1.1,
+     1.2,
+     1.1
+    ],
+    "dial": "straight",
+    "dials": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "appeal": "logos",
+    "devices": [],
+    "carried_from": null,
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "duck segment: heads straight so the needle rests at center, as the Short (spec-v29); meter dial straight",
+   "duck": {
+    "id": "l1-13",
+    "r1": [
+     "aside",
+     "Ducked",
+     null
+    ],
+    "r2": [
+     "aside",
+     "Ducked",
+     null
+    ],
+    "source": "../scoring/duck/r1,r2/out/ducked.json"
+   },
+   "call_at": 489.43
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "And I said why don't you stay for another four years?",
+   "at": 489.58,
+   "until": 492.98,
+   "source_s": [
+    1223.8,
+    1227.2
+   ],
+   "claim": true,
+   "heat": 1.1,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "l1-14",
+   "id": "lawn-17",
+   "appeal": null,
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "lawn-17",
+    "heat": 1.1,
+    "heats": [
+     1.2,
+     1.1,
+     1.1
+    ],
+    "dial": "straight",
+    "dials": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "appeal": null,
+    "devices": [],
+    "carried_from": null,
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "duck segment: heads straight so the needle rests at center, as the Short (spec-v29); meter dial straight",
+   "duck": {
+    "id": "l1-14",
+    "r1": [
+     "aside",
+     "Ducked",
+     null
+    ],
+    "r2": [
+     "aside",
+     "Ducked",
+     null
+    ],
+    "source": "../scoring/duck/r1,r2/out/ducked.json"
+   },
+   "call_at": 492.93
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "And he liked what we were doing.",
+   "at": 493.1,
+   "until": 494.23,
+   "source_s": [
+    1227.32,
+    1228.45
+   ],
+   "claim": true,
+   "heat": 1.6,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "l1-15",
+   "id": "lawn-18",
+   "appeal": "ethos",
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "lawn-18",
+    "heat": 1.6,
+    "heats": [
+     1.6,
+     1.6,
+     1.6
+    ],
+    "dial": "straight",
+    "dials": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "appeal": "ethos",
+    "devices": [],
+    "carried_from": null,
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "duck segment: heads straight so the needle rests at center, as the Short (spec-v29); meter dial straight",
+   "duck": {
+    "id": "l1-15",
+    "r1": [
+     "aside",
+     "Ducked",
+     null
+    ],
+    "r2": [
+     "aside",
+     "Ducked",
+     null
+    ],
+    "source": "../scoring/duck/r1,r2/out/ducked.json"
+   },
+   "call_at": 494.18
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "He loved the idea of the ballroom, the whole thing.",
+   "at": 494.3,
+   "until": 496.18,
+   "source_s": [
+    1228.52,
+    1230.4
+   ],
+   "claim": true,
+   "heat": 1.9,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "l1-16",
+   "id": "lawn-19",
+   "appeal": "ethos",
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "lawn-19",
+    "heat": 1.9,
+    "heats": [
+     1.9,
+     2,
+     1.8
+    ],
+    "dial": "straight",
+    "dials": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "appeal": "ethos",
+    "devices": [],
+    "carried_from": null,
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "duck segment: heads straight so the needle rests at center, as the Short (spec-v29); meter dial straight",
+   "duck": {
+    "id": "l1-16",
+    "r1": [
+     "aside",
+     "Ducked",
+     null
+    ],
+    "r2": [
+     "aside",
+     "Ducked",
+     null
+    ],
+    "source": "../scoring/duck/r1,r2/out/ducked.json"
+   },
+   "note": "Then the ballroom: “the ballroom”.",
+   "note_source": "D1 r1+r2 l1-16 Ducked (carried from l1-3); meter dial straight 3/3",
+   "marks": [
+    {
+     "words": "the ballroom",
+     "at0": 495.297,
+     "at1": 495.947,
+     "kind": "note",
+     "source": "whisper small.en word times (../src/lawn words.json); at0 = --gates onset 500.780 + 0.05, at1 >= last word 500.780 + 0.15 (gate_b_lf1.json)",
+     "at0_whisper": 495.05
+    }
+   ],
+   "call_at": 496.13
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "And him and Todd. You know Todd Robinson.",
+   "at": 496.26,
+   "until": 499.09,
+   "source_s": [
+    1230.48,
+    1233.31
+   ],
+   "claim": true,
+   "heat": 1,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "l1-17",
+   "id": "lawn-20",
+   "appeal": null,
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "lawn-20",
+    "heat": 1,
+    "heats": [
+     1,
+     1,
+     1
+    ],
+    "dial": "straight",
+    "dials": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "appeal": null,
+    "devices": [],
+    "carried_from": null,
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "duck segment: heads straight so the needle rests at center, as the Short (spec-v29); meter dial straight",
+   "duck": {
+    "id": "l1-17",
+    "r1": [
+     "aside",
+     "Ducked",
+     null
+    ],
+    "r2": [
+     "aside",
+     "Ducked",
+     null
+    ],
+    "source": "../scoring/duck/r1,r2/out/ducked.json"
+   },
+   "call_at": 499.04
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "They're some great people that I'll put you in touch with, and you'll get some very good stories.",
+   "at": 499.7,
+   "until": 503.88,
+   "source_s": [
+    1233.92,
+    1238.1
+   ],
+   "claim": true,
+   "heat": 1.5,
+   "status": "scored",
+   "call": "straight",
+   "tag": null,
+   "reading_id": "l1-18",
+   "id": "lawn-21",
+   "appeal": null,
+   "chips": [],
+   "calltag": null,
+   "why": null,
+   "short": null,
+   "badge": false,
+   "meter": {
+    "key": "lawn-21",
+    "heat": 1.5,
+    "heats": [
+     1.5,
+     1.5,
+     1.5
+    ],
+    "dial": "straight",
+    "dials": [
+     "straight",
+     "straight",
+     "straight"
+    ],
+    "appeal": null,
+    "devices": [],
+    "carried_from": null,
+    "source": "../scoring/meter/meter-combined.json (3 runs, $0 local Opus meter)"
+   },
+   "call_source": "duck segment: heads straight so the needle rests at center, as the Short (spec-v29); meter dial straight",
+   "duck": {
+    "id": "l1-18",
+    "r1": [
+     "aside",
+     "Ducked",
+     null
+    ],
+    "r2": [
+     "aside",
+     "Ducked",
+     null
+    ],
+    "source": "../scoring/duck/r1,r2/out/ducked.json"
+   },
+   "call_at": 503.83
+  }
+ ],
+ "clips": [
+  {
+   "at": 5.965,
+   "seg": 5,
+   "num": "5",
+   "label": "No. 5 · In a speech",
+   "asked": "",
+   "who": "<b>Donald Trump</b> · Reagan Foundation · Dec. 4",
+   "speaker": "Donald Trump",
+   "src": "Reagan Foundation YouTube -jn6VTOXm2Q (Reagan National Defense Forum), source 3299.667-3353.667"
+  },
+  {
+   "at": 85.699,
+   "seg": 4,
+   "num": "4",
+   "label": "No. 4 · Asked",
+   "asked": "Was Ms. Good a “professional agitator”?",
+   "who": "<b>Sen. Bernie Sanders</b> · I-Vt. · Senate hearing · Dec. 2",
+   "speaker": "Bernie Sanders",
+   "src": "Senate HELP ISVP help120226, hearing 2025.515-2148.360",
+   "question": true,
+   "answerer": "Matthew Zandi"
+  },
+  {
+   "at": 130.974,
+   "seg": 4,
+   "num": "4",
+   "label": "No. 4 · Asked",
+   "asked": "Was Ms. Good a “professional agitator”?",
+   "who": "<b>Matthew Zandi</b> · Nominee, job-discrimination agency · Dec. 2",
+   "speaker": "Matthew Zandi",
+   "src": "Senate HELP ISVP help120226, hearing 2025.515-2148.360"
+  },
+  {
+   "at": 138.744,
+   "seg": 4,
+   "num": "4",
+   "label": "No. 4 · Asked again",
+   "asked": "Is investigating her widow appropriate?",
+   "who": "<b>Sen. Bernie Sanders</b> · I-Vt. · Senate hearing · Dec. 2",
+   "speaker": "Bernie Sanders",
+   "src": "Senate HELP ISVP help120226, hearing 2025.515-2148.360",
+   "question": true,
+   "answerer": "Matthew Zandi"
+  },
+  {
+   "at": 149.764,
+   "seg": 4,
+   "num": "4",
+   "label": "No. 4 · Asked again",
+   "asked": "Is investigating her widow appropriate?",
+   "who": "<b>Matthew Zandi</b> · Nominee, job-discrimination agency · Dec. 2",
+   "speaker": "Matthew Zandi",
+   "src": "Senate HELP ISVP help120226, hearing 2025.515-2148.360"
+  },
+  {
+   "at": 164.984,
+   "seg": 4,
+   "num": "4",
+   "label": "No. 4 · Asked",
+   "asked": "Should officers who shoot unarmed citizens be investigated?",
+   "who": "<b>Sen. Bernie Sanders</b> · I-Vt. · Senate hearing · Dec. 2",
+   "speaker": "Bernie Sanders",
+   "src": "Senate HELP ISVP help120226, hearing 2025.515-2148.360",
+   "question": true,
+   "answerer": "Matthew Zandi"
+  },
+  {
+   "at": 172.054,
+   "seg": 4,
+   "num": "4",
+   "label": "No. 4 · Asked",
+   "asked": "Should officers who shoot unarmed citizens be investigated?",
+   "who": "<b>Matthew Zandi</b> · Nominee, job-discrimination agency · Dec. 2",
+   "speaker": "Matthew Zandi",
+   "src": "Senate HELP ISVP help120226, hearing 2025.515-2148.360"
+  },
+  {
+   "at": 202.134,
+   "seg": 4,
+   "num": "4",
+   "label": "No. 4 · Asked",
+   "asked": "Should officers who shoot unarmed citizens be investigated?",
+   "who": "<b>Sen. Bernie Sanders</b> · I-Vt. · Senate hearing · Dec. 2",
+   "speaker": "Bernie Sanders",
+   "src": "Senate HELP ISVP help120226, hearing 2025.515-2148.360",
+   "question": true,
+   "answerer": "Matthew Zandi"
+  },
+  {
+   "at": 205.834,
+   "seg": 4,
+   "num": "4",
+   "label": "No. 4 · Asked",
+   "asked": "Should officers who shoot unarmed citizens be investigated?",
+   "who": "<b>Matthew Zandi</b> · Nominee, job-discrimination agency · Dec. 2",
+   "speaker": "Matthew Zandi",
+   "src": "Senate HELP ISVP help120226, hearing 2025.515-2148.360"
+  },
+  {
+   "at": 238.032,
+   "seg": 3,
+   "num": "3",
+   "label": "No. 3 · Booed by protesters",
+   "asked": "",
+   "who": "<b>Speaker Mike Johnson</b> · R-La. · The Hill · Dec. 2",
+   "speaker": "Mike Johnson",
+   "src": "The Hill YouTube 7LesgV41Omo, file t 58.695-103.46 and 129.06-150.82 (upload = t + 1360)"
+  },
+  {
+   "at": 334.732,
+   "seg": 2,
+   "num": "2",
+   "label": "No. 2 · Asked",
+   "asked": "What was the China deal a senator called secret?",
+   "who": "<b>Sen. Jim Banks</b> · R-Ind. · Senate Banking · Dec. 3",
+   "speaker": "Jim Banks",
+   "src": "Senate Banking archive banking120326 (official), hearing 9703.73-9771.48",
+   "question": true,
+   "answerer": "Jensen Huang"
+  },
+  {
+   "at": 359.422,
+   "seg": 2,
+   "num": "2",
+   "label": "No. 2 · Asked",
+   "asked": "What was the China deal a senator called secret?",
+   "who": "<b>Jensen Huang</b> · Nvidia CEO · Senate Banking · Dec. 3",
+   "speaker": "Jensen Huang",
+   "src": "Senate Banking archive banking120326 (official), hearing 9703.73-9771.48"
+  },
+  {
+   "at": 389.932,
+   "seg": 2,
+   "num": "2",
+   "label": "No. 2 · Asked again",
+   "asked": "“That's how you assess it?”",
+   "who": "<b>Sen. Jim Banks</b> · R-Ind. · Senate Banking · Dec. 3",
+   "speaker": "Jim Banks",
+   "src": "Senate Banking archive banking120326 (official), hearing 9703.73-9771.48",
+   "question": true,
+   "answerer": "Jensen Huang"
+  },
+  {
+   "at": 399.442,
+   "seg": 2,
+   "num": "2",
+   "label": "No. 2 · Asked again",
+   "asked": "“That's how you assess it?”",
+   "who": "<b>Jensen Huang</b> · Nvidia CEO · Senate Banking · Dec. 3",
+   "speaker": "Jensen Huang",
+   "src": "Senate Banking archive banking120326 (official), hearing 9703.73-9771.48"
+  },
+  {
+   "at": 429.999,
+   "seg": 1,
+   "num": "1",
+   "label": "No. 1 · On a museum tour",
+   "asked": "",
+   "who": "<b>Donald Trump</b> · White House · Dec. 2",
+   "speaker": "Donald Trump",
+   "src": "Factba.se Vimeo 1252185305 (White House museum tour), source 1164.22-1238.15"
+  },
+  {
+   "at": 433.419,
+   "seg": 1,
+   "num": "1",
+   "label": "No. 1 · Asked",
+   "asked": "Can you give us an update on Russia and Ukraine?",
+   "who": "<b>Reporter</b> · White House · Dec. 2",
+   "speaker": "Reporter",
+   "src": "Factba.se Vimeo 1252185305 (White House museum tour), source 1164.22-1238.15",
+   "question": true,
+   "answerer": "Donald Trump"
+  },
+  {
+   "at": 447.019,
+   "seg": 1,
+   "num": "1",
+   "label": "No. 1 · Asked",
+   "asked": "Can you give us an update on Russia and Ukraine?",
+   "who": "<b>Donald Trump</b> · White House · Dec. 2",
+   "speaker": "Donald Trump",
+   "src": "Factba.se Vimeo 1252185305 (White House museum tour), source 1164.22-1238.15"
+  }
+ ],
+ "slates": [
+  {
+   "at": 0.0,
+   "secs": 5.9667,
+   "num": "5",
+   "name": "Donald Trump",
+   "role": "President · In a speech · Dec. 4",
+   "rows": [],
+   "kind_lf": "number card",
+   "narration": "02.wav",
+   "source": "cut-list-and-script-v5-APPROVED (who, where, when) + vo-v1 line 02"
+  },
+  {
+   "at": 59.96666666666667,
+   "secs": 16.5333,
+   "num": "5",
+   "name": "Donald Trump",
+   "role": "President",
+   "rows": [
+    {
+     "stamp": "Played it up",
+     "c": "u"
+    }
+   ],
+   "line": "Called the jobs numbers the best ever. That morning's jobs report: 6,000 jobs lost.",
+   "narration": "03.wav",
+   "kind_lf": "verdict slate (the Short's, spec-v29)"
+  },
+  {
+   "at": 76.5,
+   "secs": 9.2,
+   "num": "4",
+   "name": "Bernie Sanders and Matthew Zandi",
+   "role": "Senate hearing on Zandi's nomination · Dec. 2",
+   "rows": [],
+   "kind_lf": "number card",
+   "narration": "04.wav",
+   "source": "cut-list-and-script-v5-APPROVED (who, where, when) + vo-v1 line 04"
+  },
+  {
+   "at": 208.53333333333333,
+   "secs": 23.0333,
+   "num": "4",
+   "name": "Matthew Zandi",
+   "role": "Nominee, U.S. job-discrimination agency",
+   "rows": [
+    {
+     "stamp": "Ducked the question"
+    }
+   ],
+   "line": "Asked if investigating a widow is appropriate. Said he hadn't heard of it.",
+   "narration": "05.wav",
+   "kind_lf": "verdict slate (the Short's, spec-v29)"
+  },
+  {
+   "at": 231.56666666666666,
+   "secs": 6.4667,
+   "num": "3",
+   "name": "Mike Johnson",
+   "role": "House Speaker, R-La. · Capitol Christmas tree lighting · Dec. 2",
+   "rows": [],
+   "kind_lf": "number card",
+   "narration": "06.wav",
+   "source": "cut-list-and-script-v5-APPROVED (who, where, when) + vo-v1 line 06"
+  },
+  {
+   "at": 304.56666666666666,
+   "secs": 22.8333,
+   "num": "3",
+   "name": "Mike Johnson",
+   "role": "House Speaker, R-La.",
+   "rows": [
+    {
+     "stamp": "Played it up",
+     "c": "u"
+    }
+   ],
+   "line": "Booed by anti-war protesters. Said they “don’t really believe” in the Christmas spirit.",
+   "narration": "07.wav",
+   "kind_lf": "verdict slate (the Short's, spec-v29)"
+  },
+  {
+   "at": 327.4,
+   "secs": 7.3333,
+   "num": "2",
+   "name": "Jim Banks and Jensen Huang",
+   "role": "Senate Banking hearing · Dec. 3",
+   "rows": [],
+   "kind_lf": "number card",
+   "narration": "08.wav",
+   "source": "cut-list-and-script-v5-APPROVED (who, where, when) + vo-v1 line 08"
+  },
+  {
+   "secs": 21.1667,
+   "name": "Jensen Huang",
+   "role": "Nvidia CEO",
+   "rows": [
+    {
+     "stamp": "Played it down",
+     "c": "d"
+    }
+   ],
+   "line": "Asked about a China deal a senator called secret. Called it “non-public.”",
+   "at": 402.46666666666664,
+   "num": "2",
+   "narration": "09.wav",
+   "kind_lf": "verdict slate (the Short's, spec-v29)"
+  },
+  {
+   "at": 423.6333333333333,
+   "secs": 6.3667,
+   "num": "1",
+   "name": "Donald Trump",
+   "role": "President · Touring a museum next to the White House · Dec. 2",
+   "rows": [],
+   "kind_lf": "number card",
+   "narration": "10.wav",
+   "source": "cut-list-and-script-v5-APPROVED (who, where, when) + vo-v1 line 10"
+  },
+  {
+   "at": 503.93333333333334,
+   "secs": 16.7333,
+   "num": "1",
+   "name": "Donald Trump",
+   "role": "President",
+   "rows": [
+    {
+     "stamp": "Ducked the question"
+    }
+   ],
+   "line": "Asked about Russia and Ukraine. Talked about the lawn.",
+   "narration": "11.wav",
+   "kind_lf": "verdict slate (the Short's, spec-v29)"
+  }
+ ],
+ "hold": {
+  "secs": 16.7
+ },
+ "endcard": {
+  "lead": "LITMUS scores the language, whatever the side.",
+  "url": "litmustimes.com",
+  "secs": 20.0,
+  "note": "the Short's end card text; 20 s end slate for YouTube end-screen elements, text clear of a left-of-center video tile and a right-of-center subscribe circle (BRIEF-v2 item 4)"
+ },
+ "music": {
+  "bed": "music/litmus-reading-swing-2m05.m4a",
+  "card": null,
+  "note": "Max 2026-12-07: the swing Cover for the countdown; 125.2 s, looped on bar lines by tools/mix_lf1.py to the 562.5 s video (loop points in mix-lf1*/mix-lf1-report.json)"
+ },
+ "build_notes": {
+  "builder": "tools/build_spec_lf1.py from funniest-week spec-v29.json",
+  "plan": "tools/lf1_plan.py",
+  "tape": "tools/tape_lf1.py, tools/level_lf1.py",
+  "no2": "Max 2026-12-07 'Keep Played it down (Recommended)': D1 r1+r2 read b1 Ducked; shown as Played it down, the duck reading kept per line under 'duck'"
+ },
+ "opening": {
+  "secs": 5.5333,
+  "footage": "seg-lf1/open-lf1.mov",
+  "footage_src": "Reagan Foundation YouTube -jn6VTOXm2Q, Trump at the podium before No. 5's cut (source 3290.0 on), muted, as the Short's opening",
+  "top": "The week's<br>top 5 non-answers",
+  "bottom": "Every one <em>scored</em>.",
+  "top_note": "the Short's opening (BRIEF-v1 item 12)",
+  "narration": "01.wav"
+ },
+ "readings": {
+  "source": "../scoring/meter/meter-combined.json; ../scoring/duck/r1, r2 out/ducked.json",
+  "whole_answer": "../scoring/meter/*-verdict-*.json (meter-combined.json men)"
+ },
+ "segment_order": [
+  "best",
+  "zandi",
+  "johnson",
+  "banks",
+  "lawn"
+ ],
+ "env": {
+  "fps": 15,
+  "src": "seg-lf1/joined-lf1L.mov RMS per 1/15 s, (dB+45)/25*9 clipped 0-9",
+  "v": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000668989969899897976879599866838768776867889867936998756200000089699847969983798899875797199639875662657997200000000006798767686677767700877788177767755877777740000006768768499998764888736561860000000000036775996578889877888687698176640000000008998659998599885789977599998799778799346589977510000000000678763430000499559999988599876776787776993688778998730000007975698974828947697583893866889995587200079987479364798778888767595697889799975995119858974994201010000657857777777577532003897553000000000478996798377775887325275566886764889866778679877379997577498677667573887748994768967738968986873983798630000097986688875999755976998898839866498673000099748947620000000009999384899986699742699996499866630000759979699389898984698979879698499982110000768699798489998789879647498876998630000024751766786966767765000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003525588787300000001899998269989986155310000000000046678865886407675497687874687655124863773442000000000263199979888998400008775376678744400103875453007805367300000000054355332855433486000000000030000000006999994966400389799992089798528786588716267006447557300000000000046099802616799199998745898685748535488456664307788057400000588327777369577488052574046523205863540000000000049758499943300000000000000599993844697799799598644996588338548974199853300079985100000000000000000000000099568539941289999400898537997620199713999510000000642965778634883713742000000045210450000000000000013164998883779798999414952874499764000000000000766704278233169849706288478737713242100000000000259888789769667688787600289998996988649888757798787766298758767780763872887543312065200000000000000000000000000000000799799999883200079939998578738843689845765305861797696799986307000000000076999424468883449998604128867631998414874486231980535620000086826910450000000000000000000001966886778952799984040899996686689878986786388605877655797578637657777743981889927999899995886665410476636500076326773888779887858657661666228778688205758885067653762787656620089396898999646775454625775215555445223422131231243005608974766189437625974364320000004988697616799409992876774300197779982007965589976000002897540340000000003489999831998699719978999786879997746976765108777698788776408676776955738688777656896888698686876765513888679757773100076986996899984586588764757738888762676467665773178999767677610000029989649668379868766898761868778764010069899659885388883000067859699978898767889987643777878998763000007888862669999999896977877994984403765165239989948788675898420000078798669998933977898942799599745008499579488986866765086899982100000398599999868796886677877899997658689999868981799749974420828983088424400000000000300000017997896299888798862768777676456620000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002006997956465741489759757973767876589983568716634648826667788757987400000099974200467777878974982469777697482797799898778896763987678975897675356666456566669985399878779977986798877998767996896987688955798884777878986311320587872885354033389876976867996795749836476684887774333201134434444329998878799889996898985497577399898677999799676888777976997699977897999888887896433464123443344334443321001989985888969884897599759979789978889847946768967548856652111120002099985986859956574985566377665697537641000111211149864986569955899764897669978553111200001999897995897679997588756539999668843999651010009798848749988687567579958858762588862000029958964578566300000000000000009987865887878487662966996751097765733777534448547646885386189746628488767648458310659749846777888778856987868741134042303241444442234432434243344104342143404340524036948999798668759896848787319876778777755656548878788665777228944564008676788664899777987963367357610000069984885465878856662776300000000000688662686365156400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000548689964100000000059868999988999884002469999754775666643005455300002653318783787576477652000000000002897499995998697459899989997588799989549970751000000000351468766400635268878867378677650698654100000004998279969986689962239866986000000006807999945775000000000368789878686665156449766877300000016875694678866665247764451037740037577466400000000000000000000000000004898999996887977888853577632000000000026876008588875000020000056598871000000000899999987678736789596688674100000000000056777978889997686874765331001300000000377660038999999971799820029877899877657100000099996689870000683699052987985761008677578887958776578799981289950000888763799986458840014998858718679845888887303685888976787862476763077656756530000089969868998799985769998699860000004847869568677998986886672588770000059999995999993989950897505699339996068689998999882699300884899898069898884878359986776689974099589720200684787775664786754766540665420000057798877875650000000000000000000000000000999699969940299686498575000256554656879968773000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005689999859976887988865767998968878766656886565666454567998678999998766787899888757876767877788898788899989988888899988999999999989999999998999999879999999999999899999999999999999998999999899999999999999999999999999988998999999999999999999999998999999999999999999999999999999999999999978977878788887886767676778799999878787986887667777755745454669998788898998875898988789877779867778888866887555646666656778977999977997899877878997665688898997676899999999999998999999999999999999999989999989899888898979987789976589776666678779977766699997775565777776676765568866866887765678665677657679998987766478999889998777886786677876778799999999999989989999999898999999999999999999999989899678998797888678765676678879866757776656658766664656454667787668777768876899677756568998899998988999978889879866999888987877777666566564587798689998999886767777879878876786665766566789999777699987967867758988888798878899999999999999999999999899999986899999987777678778898899977888898988899999899999999999999999999999998778889889999878788999989998789889988868778767777899889999989889999788898799668788988878886777668888778898768888500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+ },
+ "plain_words_ok": {
+  "SPAN": "C-SPAN is the network's own name, the one viewers know it by; it has no plain-word form"
+ },
+ "answer_row": {
+  "answered": [],
+  "ducked": [
+   1,
+   4
+  ],
+  "why": {
+   "5": "Trump best ever: dark (no question asked; no question is asked (a speech))",
+   "4": "Sanders and Zandi: dark (final label Ducked; reads mark 'answers' on 0 of 7 / 0 of 7; readings/duck r1/r2, groups s3a-zandi + s3b-zandi)",
+   "3": "Speaker Johnson: dark (no question asked; no question is asked (remarks to a crowd))",
+   "2": "Huang and Banks: dark (final label not Ducked; reads mark 'answers' on 1 of 3 / 0 of 3; readings-v11/duck r1/r2, group s2)",
+   "1": "Trump lawn: dark (final label Ducked; reads mark 'answers' on 0 of 8 / 0 of 8; readings/duck r1/r2, group sb-trump-grass)"
+  },
+  "rule": "Answered lights only when a question was asked, the final duck label is not Ducked, and both blind duck reads mark at least one of the answerer's lines 'answers'. The assistant's rule, untested against Max's marks; needs his examples and a blind test before it lights on any published video (DASHBOARD-BRIEF-2026-12-07.md, Provenance).",
+  "shown": false,
+  "shown_note": "Max 2026-12-07 dropped the row from this video (duplicate ducks); data kept for the record"
+ },
+ "card": {
+  "header": {
+   "label": "Report card",
+   "text": "Across the five"
+  },
+  "parts": false,
+  "pages": [
+   {
+    "id": "points",
+    "title": "The week's top 5 non-answers",
+    "at": 0.0,
+    "stagger": 0.35
+   }
+  ],
+  "columns": [
+   {
+    "title": "Ducked",
+    "big": 2,
+    "items": [
+     {
+      "who": "Matthew Zandi",
+      "w": "“not actually aware”",
+      "q": "Asked about the investigation of Ms. Good's widow"
+     },
+     {
+      "who": "Donald Trump",
+      "w": "“the grounds of the White House”",
+      "q": "Asked about Russia and Ukraine"
+     }
+    ]
+   },
+   {
+    "title": "Played it up",
+    "big": 2,
+    "items": [
+     {
+      "who": "Donald Trump",
+      "w": "“best ever”"
+     },
+     {
+      "who": "Mike Johnson",
+      "w": "“don't really believe”"
+     }
+    ]
+   },
+   {
+    "title": "Played it down",
+    "big": 1,
+    "items": [
+     {
+      "who": "Jensen Huang",
+      "w": "“non-public”"
+     }
+    ]
+   },
+   {
+    "title": "Hottest line",
+    "big": "4.2",
+    "small": "/5",
+    "items": [
+     {
+      "who": "Donald Trump",
+      "w": "“best ever”"
+     }
+    ]
+   },
+   {
+    "title": "Leaned on",
+    "items": [
+     {
+      "who": "Reasoning · 24"
+     },
+     {
+      "who": "Trust · 13"
+     },
+     {
+      "who": "Emotion · 6"
+     },
+     {
+      "q": "43 of 63 scored lines leaned on one"
+     }
+    ]
+   },
+   {
+    "title": "Faulty reasoning",
+    "items": [
+     {
+      "who": "Unsupported superlative",
+      "w": "Donald Trump: “best ever”"
+     }
+    ]
+   }
+  ],
+  "source": "the five segments' final calls (slates), the meter heats (hottest), the heads' appeal (leaned on), the fallacy chips shown (faulty reasoning)"
+ },
+ "paired_short": "43KQipUa_Cc (BRIEF-v2 item 6)",
+ "note_breaks": [
+  {
+   "at": 25.58,
+   "seg": 5,
+   "why": "the notes box holds <= 4; a break clears it"
+  },
+  {
+   "at": 47.97,
+   "seg": 5,
+   "why": "the notes box holds <= 4; a break clears it (moved 2.31 s later so the note before it is read: gates check-lf1b item 25)"
+  },
+  {
+   "at": 375.503,
+   "seg": 2,
+   "why": "the notes box holds <= 4; a break clears it"
+  },
+  {
+   "at": 459.94,
+   "seg": 1,
+   "why": "the notes box holds <= 4; a break clears it"
+  },
+  {
+   "at": 482.187,
+   "seg": 1,
+   "why": "the notes box holds <= 4; a break clears it; on its line's measured start"
+  }
+ ],
+ "narration": {
+  "files": [
+   "../vo-v1/01.wav",
+   "../vo-v1/02.wav",
+   "../vo-v1/03.wav",
+   "../vo-v1/04.wav",
+   "../vo-v1/05.wav",
+   "../vo-v1/06.wav",
+   "../vo-v1/07.wav",
+   "../vo-v1/08.wav",
+   "../vo-v1/09.wav",
+   "../vo-v1/10.wav",
+   "../vo-v1/11.wav",
+   "../vo-v1/12.wav"
+  ],
+  "starts_after_close": [
+   -525.4,
+   -519.8667,
+   -459.9,
+   -443.3667,
+   -311.3333,
+   -288.3,
+   -215.3,
+   -192.4667,
+   -117.4,
+   -96.2333,
+   -15.9333,
+   0.45
+  ],
+  "output_starts": [
+   0.4,
+   5.9333,
+   65.9,
+   82.4333,
+   214.4667,
+   237.5,
+   310.5,
+   333.3333,
+   408.4,
+   429.5667,
+   509.8667,
+   526.25
+  ],
+  "note": "each take 0.4 s into its card: opening, number card, verdict slate, report card (BRIEF-v1 item 9; vo-v1, Anchorman R2 V3, script v5 APPROVED)"
+ },
+ "sources": {
+  "banks_party": "banks.senate.gov 'U.S. Senator for Indiana'; Ballotpedia: Republican (RULINGS 15:37)",
+  "sanders_party": "I-Vt. (RULINGS 15:36)",
+  "johnson_party": "R-La. (the Short)",
+  "jobs_report": "BLS November payrolls -6,000 reported Dec. 4 (the Short's slate, Max's ruling for it)",
+  "mclaurin": "Stewart McLaurin, host (BRIEF-v1 item 8; title not sourced in EXCHANGE.md, so 'Host')"
+ }
+}

@@ -1,0 +1,20 @@
+loop {"bpm": 181.79, "bar_s": 1.3202, "k_bars": 51, "repeats": 7, "jump_from_song": 113.278, "jump_to_song": 45.947, "loop_sim": 0.773, "start_trim_s": 3.73, "jumps_at_video": [109.549, 176.88, 244.21, 311.541, 378.872, 446.203, 513.534], "song_end_at_video": 592.8, "video_end": 592.4}
+pass 1 regions 35 cap min gain dB -22.1 outside 19-20: [["card 4 pre", 84.8, 100.43, -13.0, -33.2, 20.1], ["card 4 post", 223.27, 246.3, -13.1, -33.2, 20.1], ["end slate", 572.4, 578.32, -13.4, -40.5, 27.1]]
+pass 2 regions 35 cap min gain dB -22.2 outside 19-20: [["card 4 pre", 84.8, 100.43, -13.0, -33.2, 20.1], ["A Zandi", 145.71, 153.48, -15.2, -35.6, 20.4], ["card 4 post", 223.27, 246.3, -13.1, -33.2, 20.1]]
+pass 3 regions 35 cap min gain dB -22.3 outside 19-20: [["card 4 pre", 84.8, 100.43, -13.0, -33.1, 20.1], ["A Zandi", 145.71, 153.48, -15.2, -36.0, 20.8], ["card 4 post", 223.27, 246.3, -13.1, -33.2, 20.1]]
+pass 4 regions 35 cap min gain dB -22.3 outside 19-20: [["card 4 pre", 84.8, 100.43, -13.0, -33.1, 20.1], ["A Zandi", 145.71, 153.48, -15.2, -37.4, 22.2], ["card 4 post", 223.27, 246.3, -13.1, -33.2, 20.1]]
+pass 5 regions 35 cap min gain dB -22.4 outside 19-20: [["card 4 pre", 84.8, 100.43, -13.0, -33.1, 20.1], ["A Zandi", 145.71, 153.48, -15.2, -38.0, 22.8], ["card 4 post", 223.27, 246.3, -13.1, -33.2, 20.1]]
+pass 6 regions 35 cap min gain dB -22.4 outside 19-20: [["card 4 pre", 84.8, 100.43, -13.0, -33.1, 20.1], ["A Zandi", 145.71, 153.48, -15.2, -36.9, 21.7], ["card 4 post", 223.27, 246.3, -13.1, -33.2, 20.1]]
+pass 7 regions 35 cap min gain dB -22.5 outside 19-20: [["card 4 pre", 84.8, 100.43, -13.0, -33.1, 20.1], ["A Zandi", 145.71, 153.48, -15.2, -36.2, 20.9]]
+pass 8 regions 35 cap min gain dB -22.5 outside 19-20: [["card 4 pre", 84.8, 100.43, -13.0, -33.1, 20.1], ["A Zandi", 145.71, 153.48, -15.2, -35.6, 20.4]]
+pass 9 regions 35 cap min gain dB -22.6 outside 19-20: [["card 4 pre", 84.8, 100.43, -13.0, -33.1, 20.1], ["A Zandi", 145.71, 153.48, -15.2, -35.3, 20.1]]
+pass 10 regions 35 cap min gain dB -22.6 outside 19-20: [["card 4 pre", 84.8, 100.43, -13.0, -33.1, 20.1]]
+pass 11 regions 35 cap min gain dB -22.6 outside 19-20: [["card 4 pre", 84.8, 100.43, -13.0, -33.1, 20.1]]
+pass 12 regions 35 cap min gain dB -22.6 outside 19-20: [["card 4 pre", 84.8, 100.43, -13.0, -33.1, 20.1]]
+pass 13 regions 35 cap min gain dB -22.7 outside 19-20: [["card 4 pre", 84.8, 100.43, -13.0, -33.1, 20.1]]
+pass 14 regions 35 cap min gain dB -22.7 outside 19-20: [["card 4 pre", 84.8, 100.43, -13.0, -33.1, 20.1]]
+pass 15 regions 35 cap min gain dB -22.8 outside 19-20: [["card 4 pre", 84.8, 100.43, -13.0, -33.1, 20.1]]
+pass 16 regions 35 cap min gain dB -22.8 outside 19-20: [["card 4 pre", 84.8, 100.43, -13.0, -33.1, 20.1]]
+cap -31.0 min gain dB -22.8
+final {'vol_db': -2.6, 'I': -14.5, 'TP': -5.1, 'total': 592.4000000000001}
+wrote mix-lf4d/mix.wav mix-lf4d/mix.m4a

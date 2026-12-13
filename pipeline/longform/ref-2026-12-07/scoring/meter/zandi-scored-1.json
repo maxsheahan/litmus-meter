@@ -1,0 +1,130 @@
+{
+ "lines": [
+  {
+   "seq": 0,
+   "text": "Thank you for that question, Senator.",
+   "score": 1,
+   "reason": "A polite opening courtesy that asserts nothing.",
+   "status": "noclaim",
+   "devices": [],
+   "appeal": null
+  },
+  {
+   "seq": 1,
+   "text": "Since that's an active investigation by the Department of Justice, I can't comment on that, Senator.",
+   "score": 1.1,
+   "reason": "A plain, procedural refusal to comment, citing an active investigation, with no loaded words.",
+   "status": "scored",
+   "devices": [],
+   "appeal": "logos"
+  },
+  {
+   "seq": 2,
+   "text": "Thanks again, Senator.",
+   "score": 1,
+   "reason": "A polite courtesy to the senator that makes no claim.",
+   "status": "noclaim",
+   "devices": [],
+   "appeal": null
+  },
+  {
+   "seq": 3,
+   "text": "Again, I'm not actually aware of that investigation.",
+   "score": 1.2,
+   "reason": "A plain, first-person statement that he is not aware of the investigation, with no loaded words.",
+   "status": "scored",
+   "devices": [],
+   "appeal": "logos"
+  },
+  {
+   "seq": 4,
+   "text": "I'm not, but",
+   "score": 1.1,
+   "reason": "A broken piece that restates \"I'm not\" in plain words and then trails off before saying anything else.",
+   "status": "noclaim",
+   "devices": [],
+   "appeal": null
+  },
+  {
+   "seq": 5,
+   "text": "That's not something within my purview, but again, I can't comment on it.",
+   "score": 1.2,
+   "reason": "A calm, plain refusal to comment that points to \"not within my purview\" and uses no loaded words.",
+   "status": "scored",
+   "devices": [],
+   "appeal": "logos"
+  },
+  {
+   "seq": 6,
+   "text": "If there is an investigation, I cannot comment on an active investigation.",
+   "score": 1.2,
+   "reason": "A plain procedural refusal with no loaded words in the speaker's own voice.",
+   "status": "scored",
+   "devices": [],
+   "appeal": "logos"
+  },
+  {
+   "seq": 7,
+   "text": "Senator, thank you.",
+   "score": 1,
+   "reason": "A polite address to the senator that asserts nothing.",
+   "status": "noclaim",
+   "devices": [],
+   "appeal": null
+  },
+  {
+   "seq": 8,
+   "text": "Actually, at the Civil Rights Department, we have a special section for that, our Special Litigation Section and our Criminal Section, which investigate officer shootings.",
+   "score": 1.3,
+   "reason": "Plain institutional description naming the sections, with no loaded words in the speaker's voice.",
+   "status": "scored",
+   "devices": [
+    "Selective answer"
+   ],
+   "appeal": "logos"
+  },
+  {
+   "seq": 9,
+   "text": "I can tell you, in the past year and a half while I have been there, over 50 police officers and prison guards have been prosecuted.",
+   "score": 1.5,
+   "reason": "A plain, checkable count of prosecutions with a neutral verb and no loaded adjectives.",
+   "status": "scored",
+   "devices": [
+    "Citing the record"
+   ],
+   "appeal": "logos"
+  },
+  {
+   "seq": 10,
+   "text": "In particular, we had a scenario in San Diego when an unarmed individual was shot by a police officer in the back, and we tried that case, Senator, three times.",
+   "score": 1.4,
+   "reason": "Plain account of one case with neutral verbs like \"shot\" and \"tried\"; the only emphasis is the count \"three times\".",
+   "status": "scored",
+   "devices": [
+    "Citing the record",
+    "Selective answer"
+   ],
+   "appeal": "ethos"
+  },
+  {
+   "seq": 11,
+   "text": "The first two times, the jury came back and it was a hung",
+   "score": 1.1,
+   "reason": "Plain procedural detail, \"the jury came back and it was a hung,\" with no loaded words.",
+   "status": "scored",
+   "devices": [
+    "Citing the record"
+   ],
+   "appeal": "logos"
+  },
+  {
+   "seq": 12,
+   "text": "Ms. Good's case is still under investigation.",
+   "score": 1.2,
+   "reason": "A plain status statement with a neutral verb and no loaded words.",
+   "status": "scored",
+   "devices": [],
+   "appeal": "logos"
+  }
+ ]
+}

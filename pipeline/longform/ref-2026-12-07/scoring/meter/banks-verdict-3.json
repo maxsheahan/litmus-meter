@@ -1,0 +1,66 @@
+{
+ "verdict": {
+  "score": 1.4,
+  "band": "Proportionate",
+  "base": 1.4,
+  "raised": [],
+  "dims": {
+   "framing": 1.7,
+   "language": 1.4,
+   "sourcing": 1,
+   "fallacies": 1.3,
+   "structure": 1.3
+  },
+  "fallacies": []
+ },
+ "style_name": "Relabels the charge, then explains context",
+ "summary_text": "The speaker said the agreement was not secret but non-public. He said Mellanox was a company based in Israel, and its engineers were there. He said Nvidia wanted to keep those engineers in Israel when it bought the company. He said the workforce grew from 2,500 people at the time of purchase to about 7,000 now, and he described them as strong in networking and cybersecurity. When asked again, he said the description was how the other side described it, not how Nvidia did.",
+ "why": "The answer is calm and factual, swapping \"secret\" for \"a non-public agreement\" and then turning to headcount and engineering skills, with only mild praise such as \"they're excellent engineers\".",
+ "line_stats": {
+  "lines": 9,
+  "score": 1.4,
+  "band": "Proportionate",
+  "counts": {
+   "Proportionate": 5,
+   "Grounded": 4,
+   "Mixed Signals": 0,
+   "Running Hot": 0,
+   "Hyperbolic": 0
+  },
+  "hottest": [
+   {
+    "seq": 0,
+    "text": "It wasn't a secret, it was a non-public agreement.",
+    "score": 1.8,
+    "reason": "Calm wording that swaps the senator's word \"secret\" for the milder \"non-public\"."
+   },
+   {
+    "seq": 4,
+    "text": "We now have about 7,000 employees in Israel, and they're excellent engineers.",
+    "score": 1.6,
+    "reason": "A plain headcount with one warm word of praise, \"excellent engineers\"."
+   },
+   {
+    "seq": 5,
+    "text": "They're really good at networking.",
+    "score": 1.6,
+    "reason": "A plain compliment, \"really good at networking,\" with only mild warmth."
+   }
+  ],
+  "calmest": [
+   {
+    "seq": 1,
+    "text": "The Mellanox is a company based in Israel and their engineers were based in Israel.",
+    "score": 1.2,
+    "reason": "Plain, checkable statement of where Mellanox and its engineers were based, with no loaded words"
+   },
+   {
+    "seq": 7,
+    "text": "That's the way they describe it.",
+    "score": 1.2,
+    "reason": "A plain, short attribution of a description to others, with no loaded words."
+   }
+  ]
+ },
+ "cost_usd": 0
+}

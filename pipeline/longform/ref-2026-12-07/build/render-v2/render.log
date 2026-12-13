@@ -1,0 +1,13 @@
+footage box (from .vbox): {"x":0,"y":0,"w":1920,"h":1080}
+worker 0: frames 0-4400, warm to 0 done at 0.0s
+worker 1: frames 4401-8802, warm to 4401 done at 1.6s
+worker 2: frames 8803-13204, warm to 8803 done at 2.8s
+worker 3: frames 13205-17606, warm to 13205 done at 3.9s
+worker 0: shot 4401 frames, done at 293.7s
+worker 2: shot 4402 frames, done at 299.1s
+worker 1: shot 4402 frames, done at 299.5s
+worker 3: shot 4402 frames, done at 300.1s
+shoot done at 300.1s
+rgba: 5614 opaque frames in 7 runs converted, all 17607 frames RGBA, at 312.2s
+encode done at 418.0s
+{"out":"render-v2/weekly-long-v2-voice.mp4","seconds":592.4,"close":572.4,"endcard":572.4,"frames":17607,"lines":105,"mode":"voice+video","workers":4,"range":[0,17607],"wall_s":458.6}

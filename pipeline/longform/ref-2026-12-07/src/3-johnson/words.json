@@ -1,0 +1,8492 @@
+{
+ "source": "thehill-7LesgV41Omo-2240-2730-streamcopy.mp4",
+ "audio": "johnson-thehill-48k-mono.wav",
+ "time_base": "seconds from start of the downloaded section; The Hill upload time = t + 1360.00 (22:40.00); C-SPAN clip p4_V--xye8w time = t - 57.877",
+ "method": "text = captions + reading that makes sense; onsets = whisper-cli ggml-small.en (-ml 1 -sow), replaced by the median of turbo/captions/C-SPAN j-words when small was >0.30 s off, phrase-initial words snapped to the 1.5-5 kHz envelope onset (20 ms RMS, 10 ms hop, rise above -50 dBFS after >=120 ms below -52)",
+ "words": [
+  {
+   "w": "Ladies",
+   "start": 47.42,
+   "end": 47.72,
+   "t_upload": 1407.42,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -0.98",
+   "unsure": [
+    "sources spread 1.97 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 46.44,
+    "turbo": 48.2,
+    "caps": 48.41,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "and",
+   "start": 48.02,
+   "end": 48.32,
+   "t_upload": 1408.02,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -0.79",
+   "unsure": [
+    "sources spread 1.58 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 47.23,
+    "turbo": 48.2,
+    "caps": 48.81,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "gentlemen,",
+   "start": 48.47,
+   "end": 48.8,
+   "t_upload": 1408.47,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -0.64",
+   "unsure": [
+    "sources spread 1.28 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 47.83,
+    "turbo": 48.2,
+    "caps": 49.11,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "the",
+   "start": 49.3,
+   "end": 49.55,
+   "t_upload": 1409.3,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -0.51",
+   "unsure": [
+    "sources spread 1.01 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 48.8,
+    "turbo": 48.2,
+    "caps": 49.81,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "Honorable",
+   "start": 49.55,
+   "end": 50.4,
+   "t_upload": 1409.55,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -0.35",
+   "unsure": [
+    "sources spread 0.71 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 49.2,
+    "turbo": 48.2,
+    "caps": 49.91,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "Mike",
+   "start": 50.4,
+   "end": 50.71,
+   "t_upload": 1410.4,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 50.4,
+    "turbo": 48.2,
+    "caps": 50.51,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "Johnson,",
+   "start": 50.71,
+   "end": 51.3,
+   "t_upload": 1410.71,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 50.71,
+    "turbo": 48.22,
+    "caps": 50.81,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "Speaker",
+   "start": 51.3,
+   "end": 52.01,
+   "t_upload": 1411.3,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 51.3,
+    "turbo": 49.12,
+    "caps": 51.61,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "of",
+   "start": 52.01,
+   "end": 52.22,
+   "t_upload": 1412.01,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 52.01,
+    "turbo": 49.82,
+    "caps": 52.21,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "the",
+   "start": 52.22,
+   "end": 52.52,
+   "t_upload": 1412.22,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 52.22,
+    "turbo": 50.04,
+    "caps": 52.31,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "United",
+   "start": 52.52,
+   "end": 53.19,
+   "t_upload": 1412.52,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 52.52,
+    "turbo": 50.32,
+    "caps": 52.41,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "States",
+   "start": 53.19,
+   "end": 53.81,
+   "t_upload": 1413.19,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by +0.38",
+   "unsure": [
+    "sources spread 0.76 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 53.57,
+    "turbo": 50.92,
+    "caps": 52.81,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "House",
+   "start": 53.81,
+   "end": 54.4,
+   "t_upload": 1413.81,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by +0.71",
+   "unsure": [
+    "sources spread 1.41 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 54.52,
+    "turbo": 51.58,
+    "caps": 53.11,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "of",
+   "start": 54.4,
+   "end": 54.48,
+   "t_upload": 1414.4,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by +0.99",
+   "unsure": [
+    "sources spread 1.98 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 55.39,
+    "turbo": 52.22,
+    "caps": 53.41,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "Representatives.",
+   "start": 54.48,
+   "end": 54.56,
+   "t_upload": 1414.48,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by +1.09; whisper-small put it inside a measured silence (54.60), moved before the gap using captions/C-SPAN word time",
+   "unsure": [
+    "onset interpolated (sources out of order)",
+    "sources spread 2.18 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 55.69,
+    "turbo": 52.31,
+    "caps": 53.51,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "Well,",
+   "start": 59.1,
+   "end": 59.21,
+   "t_upload": 1419.1,
+   "env_checked": true,
+   "basis": "median(small/captions/cspan j-words); small off by -0.50; onset snapped to envelope (was 58.74)",
+   "unsure": [],
+   "src": {
+    "small": 58.24,
+    "turbo": 58.68,
+    "caps": 59.01,
+    "cspan_jwords": 58.737
+   }
+  },
+  {
+   "w": "welcome",
+   "start": 59.21,
+   "end": 59.51,
+   "t_upload": 1419.21,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -0.67",
+   "unsure": [
+    "sources spread 0.76 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 58.54,
+    "turbo": 58.68,
+    "caps": 59.21,
+    "cspan_jwords": 59.297000000000004
+   }
+  },
+  {
+   "w": "to",
+   "start": 59.51,
+   "end": 59.61,
+   "t_upload": 1419.51,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -0.40",
+   "unsure": [],
+   "src": {
+    "small": 59.11,
+    "turbo": 58.68,
+    "caps": 59.51,
+    "cspan_jwords": 59.537
+   }
+  },
+  {
+   "w": "the",
+   "start": 59.61,
+   "end": 59.91,
+   "t_upload": 1419.61,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -0.39",
+   "unsure": [],
+   "src": {
+    "small": 59.22,
+    "turbo": 58.68,
+    "caps": 59.61,
+    "cspan_jwords": 59.697
+   }
+  },
+  {
+   "w": "United",
+   "start": 59.91,
+   "end": 59.97,
+   "t_upload": 1419.91,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -0.49",
+   "unsure": [
+    "sources spread 0.52 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 59.42,
+    "turbo": 58.68,
+    "caps": 59.91,
+    "cspan_jwords": 59.937000000000005
+   }
+  },
+  {
+   "w": "States",
+   "start": 59.97,
+   "end": 60.4,
+   "t_upload": 1419.97,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 59.97,
+    "turbo": 58.68,
+    "caps": 60.21,
+    "cspan_jwords": 60.157000000000004
+   }
+  },
+  {
+   "w": "Capitol.",
+   "start": 60.4,
+   "end": 60.84,
+   "t_upload": 1420.4,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 60.4,
+    "turbo": 58.68,
+    "caps": 60.41,
+    "cspan_jwords": 60.477000000000004
+   }
+  },
+  {
+   "w": "We",
+   "start": 60.84,
+   "end": 61.02,
+   "t_upload": 1420.84,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 60.84,
+    "turbo": 59.02,
+    "caps": 60.81,
+    "cspan_jwords": 60.917
+   }
+  },
+  {
+   "w": "are",
+   "start": 61.02,
+   "end": 61.14,
+   "t_upload": 1421.02,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 61.02,
+    "turbo": 59.44,
+    "caps": 60.91,
+    "cspan_jwords": 60.957
+   }
+  },
+  {
+   "w": "so",
+   "start": 61.14,
+   "end": 61.6,
+   "t_upload": 1421.14,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 61.14,
+    "turbo": 59.74,
+    "caps": 61.01,
+    "cspan_jwords": 61.137
+   }
+  },
+  {
+   "w": "happy",
+   "start": 61.6,
+   "end": 61.93,
+   "t_upload": 1421.6,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 61.6,
+    "turbo": 59.88,
+    "caps": 61.51,
+    "cspan_jwords": 61.397000000000006
+   }
+  },
+  {
+   "w": "to",
+   "start": 61.93,
+   "end": 62.11,
+   "t_upload": 1421.93,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 61.93,
+    "turbo": 60.51,
+    "caps": 62.01,
+    "cspan_jwords": 61.937000000000005
+   }
+  },
+  {
+   "w": "welcome",
+   "start": 62.11,
+   "end": 62.75,
+   "t_upload": 1422.11,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 62.11,
+    "turbo": 60.74,
+    "caps": 62.11,
+    "cspan_jwords": 62.237
+   }
+  },
+  {
+   "w": "you",
+   "start": 62.75,
+   "end": 63.02,
+   "t_upload": 1422.75,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 62.75,
+    "turbo": 61.6,
+    "caps": 62.51,
+    "cspan_jwords": 62.557
+   }
+  },
+  {
+   "w": "all",
+   "start": 63.02,
+   "end": 63.1,
+   "t_upload": 1423.02,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 63.02,
+    "turbo": 61.97,
+    "caps": 62.71,
+    "cspan_jwords": 62.737
+   }
+  },
+  {
+   "w": "here.",
+   "start": 63.1,
+   "end": 64.05,
+   "t_upload": 1423.1,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by +0.31",
+   "unsure": [
+    "onset interpolated (sources out of order)"
+   ],
+   "src": {
+    "small": 63.29,
+    "turbo": 62.34,
+    "caps": 62.91,
+    "cspan_jwords": 62.977000000000004
+   }
+  },
+  {
+   "w": "It's",
+   "start": 64.42,
+   "end": 64.72,
+   "t_upload": 1424.42,
+   "env_checked": true,
+   "basis": "median(small/captions/cspan j-words); small off by -0.73",
+   "unsure": [],
+   "src": {
+    "small": 63.71,
+    "turbo": 64.34,
+    "caps": 64.61,
+    "cspan_jwords": 64.437
+   }
+  },
+  {
+   "w": "so",
+   "start": 64.81,
+   "end": 65.01,
+   "t_upload": 1424.81,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -0.79",
+   "unsure": [
+    "sources spread 0.90 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 64.02,
+    "turbo": 64.34,
+    "caps": 64.81,
+    "cspan_jwords": 64.917
+   }
+  },
+  {
+   "w": "great",
+   "start": 65.01,
+   "end": 65.21,
+   "t_upload": 1425.01,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -0.79",
+   "unsure": [
+    "sources spread 0.84 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 64.22,
+    "turbo": 64.34,
+    "caps": 65.01,
+    "cspan_jwords": 65.057
+   }
+  },
+  {
+   "w": "to",
+   "start": 65.21,
+   "end": 65.31,
+   "t_upload": 1425.21,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -0.51",
+   "unsure": [
+    "sources spread 0.56 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 64.7,
+    "turbo": 64.34,
+    "caps": 65.21,
+    "cspan_jwords": 65.257
+   }
+  },
+  {
+   "w": "be",
+   "start": 65.31,
+   "end": 65.51,
+   "t_upload": 1425.31,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -0.36",
+   "unsure": [],
+   "src": {
+    "small": 64.95,
+    "turbo": 64.34,
+    "caps": 65.31,
+    "cspan_jwords": 65.437
+   }
+  },
+  {
+   "w": "with",
+   "start": 65.51,
+   "end": 65.8,
+   "t_upload": 1425.51,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -0.49",
+   "unsure": [
+    "sources spread 0.54 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 65.02,
+    "turbo": 64.43,
+    "caps": 65.51,
+    "cspan_jwords": 65.557
+   }
+  },
+  {
+   "w": "Secretary",
+   "start": 65.8,
+   "end": 66.32,
+   "t_upload": 1425.8,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -0.41",
+   "unsure": [
+    "sources spread 0.52 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 65.39,
+    "turbo": 65.1,
+    "caps": 65.91,
+    "cspan_jwords": 65.797
+   }
+  },
+  {
+   "w": "Rollins",
+   "start": 66.32,
+   "end": 67.08,
+   "t_upload": 1426.32,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 66.32,
+    "turbo": 65.42,
+    "caps": 66.31,
+    "cspan_jwords": 66.257
+   }
+  },
+  {
+   "w": "and",
+   "start": 67.08,
+   "end": 67.16,
+   "t_upload": 1427.08,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 67.08,
+    "turbo": null,
+    "caps": 66.81,
+    "cspan_jwords": 66.717
+   }
+  },
+  {
+   "w": "this",
+   "start": 67.16,
+   "end": 67.24,
+   "t_upload": 1427.16,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 67.16,
+    "turbo": 66.1,
+    "caps": 66.91,
+    "cspan_jwords": 66.997
+   }
+  },
+  {
+   "w": "incredible",
+   "start": 67.24,
+   "end": 67.62,
+   "t_upload": 1427.24,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by +0.33",
+   "unsure": [
+    "onset interpolated (sources out of order)"
+   ],
+   "src": {
+    "small": 67.49,
+    "turbo": 66.4,
+    "caps": 67.11,
+    "cspan_jwords": 67.157
+   }
+  },
+  {
+   "w": "delegation.",
+   "start": 67.62,
+   "end": 69.19,
+   "t_upload": 1427.62,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by +0.71",
+   "unsure": [
+    "sources spread 0.72 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 68.33,
+    "turbo": 67.21,
+    "caps": 67.61,
+    "cspan_jwords": 67.617
+   }
+  },
+  {
+   "w": "The,",
+   "start": 69.19,
+   "end": 69.42,
+   "t_upload": 1429.19,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 69.19,
+    "turbo": 68.88,
+    "caps": 69.11,
+    "cspan_jwords": 69.477
+   }
+  },
+  {
+   "w": "the",
+   "start": 69.42,
+   "end": 69.71,
+   "t_upload": 1429.42,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 69.42,
+    "turbo": null,
+    "caps": 69.51,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "Idaho",
+   "start": 69.71,
+   "end": 69.96,
+   "t_upload": 1429.71,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 69.71,
+    "turbo": null,
+    "caps": 69.71,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "delegation,",
+   "start": 69.96,
+   "end": 70.93,
+   "t_upload": 1429.96,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by +0.47",
+   "unsure": [
+    "sources spread 0.52 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 70.43,
+    "turbo": 68.88,
+    "caps": 69.91,
+    "cspan_jwords": 69.95700000000001
+   }
+  },
+  {
+   "w": "the",
+   "start": 70.93,
+   "end": 71.39,
+   "t_upload": 1430.93,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 70.93,
+    "turbo": 68.88,
+    "caps": 71.11,
+    "cspan_jwords": 71.177
+   }
+  },
+  {
+   "w": "senators",
+   "start": 71.39,
+   "end": 71.68,
+   "t_upload": 1431.39,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 71.39,
+    "turbo": 68.88,
+    "caps": 71.21,
+    "cspan_jwords": 71.337
+   }
+  },
+  {
+   "w": "and",
+   "start": 71.68,
+   "end": 71.87,
+   "t_upload": 1431.68,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 71.68,
+    "turbo": 68.88,
+    "caps": 71.71,
+    "cspan_jwords": 71.577
+   }
+  },
+  {
+   "w": "the",
+   "start": 71.87,
+   "end": 72.14,
+   "t_upload": 1431.87,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 71.87,
+    "turbo": 68.88,
+    "caps": 71.91,
+    "cspan_jwords": 71.977
+   }
+  },
+  {
+   "w": "representatives",
+   "start": 72.14,
+   "end": 72.71,
+   "t_upload": 1432.14,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by +0.30",
+   "unsure": [],
+   "src": {
+    "small": 72.44,
+    "turbo": 68.88,
+    "caps": 72.01,
+    "cspan_jwords": 72.137
+   }
+  },
+  {
+   "w": "are",
+   "start": 72.71,
+   "end": 72.86,
+   "t_upload": 1432.71,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by +0.32",
+   "unsure": [],
+   "src": {
+    "small": 73.03,
+    "turbo": 68.88,
+    "caps": 72.71,
+    "cspan_jwords": 72.617
+   }
+  },
+  {
+   "w": "some",
+   "start": 72.86,
+   "end": 73.02,
+   "t_upload": 1432.86,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by +0.36",
+   "unsure": [],
+   "src": {
+    "small": 73.22,
+    "turbo": 68.88,
+    "caps": 72.81,
+    "cspan_jwords": 72.857
+   }
+  },
+  {
+   "w": "of",
+   "start": 73.02,
+   "end": 73.1,
+   "t_upload": 1433.02,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by +0.46",
+   "unsure": [
+    "sources spread 0.57 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 73.48,
+    "turbo": 68.88,
+    "caps": 72.91,
+    "cspan_jwords": 73.017
+   }
+  },
+  {
+   "w": "the",
+   "start": 73.1,
+   "end": 73.16,
+   "t_upload": 1433.1,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by +0.51",
+   "unsure": [
+    "sources spread 0.60 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 73.61,
+    "turbo": 68.88,
+    "caps": 73.01,
+    "cspan_jwords": 73.09700000000001
+   }
+  },
+  {
+   "w": "most",
+   "start": 73.16,
+   "end": 73.37,
+   "t_upload": 1433.16,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by +0.64",
+   "unsure": [
+    "sources spread 0.69 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 73.8,
+    "turbo": 68.88,
+    "caps": 73.11,
+    "cspan_jwords": 73.157
+   }
+  },
+  {
+   "w": "powerful,",
+   "start": 73.74,
+   "end": 74.58,
+   "t_upload": 1433.74,
+   "env_checked": true,
+   "basis": "median(small/captions/cspan j-words); small off by +0.37; onset snapped to envelope (was 73.71)",
+   "unsure": [],
+   "src": {
+    "small": 74.08,
+    "turbo": 68.88,
+    "caps": 73.71,
+    "cspan_jwords": 73.397
+   }
+  },
+  {
+   "w": "the",
+   "start": 74.91,
+   "end": 74.99,
+   "t_upload": 1434.91,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -0.33",
+   "unsure": [],
+   "src": {
+    "small": 74.58,
+    "turbo": 68.88,
+    "caps": 74.91,
+    "cspan_jwords": 75.037
+   }
+  },
+  {
+   "w": "most",
+   "start": 74.99,
+   "end": 75.06,
+   "t_upload": 1434.99,
+   "env_checked": true,
+   "basis": "whisper-small; onset snapped to envelope (was 74.77)",
+   "unsure": [
+    "onset interpolated (sources out of order)"
+   ],
+   "src": {
+    "small": 74.77,
+    "turbo": 68.88,
+    "caps": 75.01,
+    "cspan_jwords": 75.117
+   }
+  },
+  {
+   "w": "important,",
+   "start": 75.06,
+   "end": 75.79,
+   "t_upload": 1435.06,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 75.06,
+    "turbo": 68.88,
+    "caps": 75.31,
+    "cspan_jwords": 75.31700000000001
+   }
+  },
+  {
+   "w": "most",
+   "start": 75.79,
+   "end": 75.92,
+   "t_upload": 1435.79,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 75.79,
+    "turbo": 68.88,
+    "caps": 75.71,
+    "cspan_jwords": 75.837
+   }
+  },
+  {
+   "w": "effective",
+   "start": 75.92,
+   "end": 76.31,
+   "t_upload": 1435.92,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 75.92,
+    "turbo": 68.88,
+    "caps": 75.91,
+    "cspan_jwords": 75.957
+   }
+  },
+  {
+   "w": "members",
+   "start": 76.31,
+   "end": 76.56,
+   "t_upload": 1436.31,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by +0.37",
+   "unsure": [],
+   "src": {
+    "small": 76.68,
+    "turbo": 68.88,
+    "caps": 76.31,
+    "cspan_jwords": 76.297
+   }
+  },
+  {
+   "w": "of",
+   "start": 76.56,
+   "end": 77.08,
+   "t_upload": 1436.56,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by +0.40",
+   "unsure": [],
+   "src": {
+    "small": 76.96,
+    "turbo": 68.88,
+    "caps": 76.51,
+    "cspan_jwords": 76.557
+   }
+  },
+  {
+   "w": "Congress.",
+   "start": 77.08,
+   "end": 77.16,
+   "t_upload": 1437.08,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 77.08,
+    "turbo": 68.88,
+    "caps": 76.61,
+    "cspan_jwords": 76.797
+   }
+  },
+  {
+   "w": "To",
+   "start": 78.02,
+   "end": 78.31,
+   "t_upload": 1438.02,
+   "env_checked": true,
+   "basis": "median(small/captions/cspan j-words); small off by -0.34; onset snapped to envelope (was 77.94)",
+   "unsure": [],
+   "src": {
+    "small": 77.6,
+    "turbo": 77.44,
+    "caps": 78.21,
+    "cspan_jwords": 77.937
+   }
+  },
+  {
+   "w": "all",
+   "start": 78.31,
+   "end": 78.51,
+   "t_upload": 1438.31,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -0.56",
+   "unsure": [
+    "sources spread 0.61 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 77.75,
+    "turbo": 77.55,
+    "caps": 78.31,
+    "cspan_jwords": 78.357
+   }
+  },
+  {
+   "w": "of",
+   "start": 78.51,
+   "end": 78.61,
+   "t_upload": 1438.51,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -0.60",
+   "unsure": [
+    "sources spread 0.61 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 77.91,
+    "turbo": 77.71,
+    "caps": 78.51,
+    "cspan_jwords": 78.517
+   }
+  },
+  {
+   "w": "you",
+   "start": 78.61,
+   "end": 78.71,
+   "t_upload": 1438.61,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -0.57",
+   "unsure": [
+    "sources spread 0.60 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 78.04,
+    "turbo": 77.83,
+    "caps": 78.61,
+    "cspan_jwords": 78.637
+   }
+  },
+  {
+   "w": "that",
+   "start": 78.71,
+   "end": 78.81,
+   "t_upload": 1438.71,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -0.39",
+   "unsure": [],
+   "src": {
+    "small": 78.32,
+    "turbo": 78.2,
+    "caps": 78.71,
+    "cspan_jwords": 78.757
+   }
+  },
+  {
+   "w": "are",
+   "start": 78.81,
+   "end": 78.89,
+   "t_upload": 1438.81,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -0.33",
+   "unsure": [],
+   "src": {
+    "small": 78.48,
+    "turbo": 78.2,
+    "caps": 78.81,
+    "cspan_jwords": 78.897
+   }
+  },
+  {
+   "w": "here",
+   "start": 78.89,
+   "end": 78.92,
+   "t_upload": 1438.89,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [
+    "onset interpolated (sources out of order)"
+   ],
+   "src": {
+    "small": 78.67,
+    "turbo": 78.36,
+    "caps": 78.91,
+    "cspan_jwords": 79.017
+   }
+  },
+  {
+   "w": "to",
+   "start": 78.92,
+   "end": 79.05,
+   "t_upload": 1438.92,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 78.92,
+    "turbo": 78.58,
+    "caps": 79.11,
+    "cspan_jwords": 79.15700000000001
+   }
+  },
+  {
+   "w": "celebrate",
+   "start": 79.05,
+   "end": 79.65,
+   "t_upload": 1439.05,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 79.05,
+    "turbo": 78.69,
+    "caps": 79.21,
+    "cspan_jwords": 79.337
+   }
+  },
+  {
+   "w": "the",
+   "start": 79.65,
+   "end": 79.76,
+   "t_upload": 1439.65,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 79.65,
+    "turbo": 79.19,
+    "caps": 79.61,
+    "cspan_jwords": 79.617
+   }
+  },
+  {
+   "w": "Christmas",
+   "start": 79.76,
+   "end": 80.11,
+   "t_upload": 1439.76,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 79.76,
+    "turbo": 79.35,
+    "caps": 79.71,
+    "cspan_jwords": 79.797
+   }
+  },
+  {
+   "w": "spirit,",
+   "start": 80.11,
+   "end": 80.51,
+   "t_upload": 1440.11,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by +0.36",
+   "unsure": [],
+   "src": {
+    "small": 80.47,
+    "turbo": 79.85,
+    "caps": 80.11,
+    "cspan_jwords": 80.037
+   }
+  },
+  {
+   "w": "I",
+   "start": 80.51,
+   "end": 80.52,
+   "t_upload": 1440.51,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 80.51,
+    "turbo": 80.34,
+    "caps": 80.31,
+    "cspan_jwords": 80.477
+   }
+  },
+  {
+   "w": "apologize",
+   "start": 80.52,
+   "end": 80.94,
+   "t_upload": 1440.52,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 80.52,
+    "turbo": 80.38,
+    "caps": 80.41,
+    "cspan_jwords": 80.617
+   }
+  },
+  {
+   "w": "on",
+   "start": 80.94,
+   "end": 81.03,
+   "t_upload": 1440.94,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 80.94,
+    "turbo": 80.85,
+    "caps": 81.11,
+    "cspan_jwords": 81.077
+   }
+  },
+  {
+   "w": "behalf",
+   "start": 81.03,
+   "end": 81.31,
+   "t_upload": 1441.03,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 81.03,
+    "turbo": 80.89,
+    "caps": 81.31,
+    "cspan_jwords": 81.357
+   }
+  },
+  {
+   "w": "of",
+   "start": 81.31,
+   "end": 81.4,
+   "t_upload": 1441.31,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 81.31,
+    "turbo": 81.18,
+    "caps": 81.61,
+    "cspan_jwords": 81.557
+   }
+  },
+  {
+   "w": "these",
+   "start": 81.4,
+   "end": 81.65,
+   "t_upload": 1441.4,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 81.4,
+    "turbo": 81.49,
+    "caps": 81.61,
+    "cspan_jwords": 81.717
+   }
+  },
+  {
+   "w": "folks",
+   "start": 81.65,
+   "end": 81.88,
+   "t_upload": 1441.65,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 81.65,
+    "turbo": 81.55,
+    "caps": 81.81,
+    "cspan_jwords": 81.857
+   }
+  },
+  {
+   "w": "who",
+   "start": 81.88,
+   "end": 82.02,
+   "t_upload": 1441.88,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 81.88,
+    "turbo": 81.72,
+    "caps": 82.11,
+    "cspan_jwords": 82.117
+   }
+  },
+  {
+   "w": "don't",
+   "start": 82.02,
+   "end": 82.25,
+   "t_upload": 1442.02,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 82.02,
+    "turbo": 81.86,
+    "caps": 82.21,
+    "cspan_jwords": 82.277
+   }
+  },
+  {
+   "w": "really",
+   "start": 82.25,
+   "end": 82.53,
+   "t_upload": 1442.25,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 82.25,
+    "turbo": 82.09,
+    "caps": 82.41,
+    "cspan_jwords": 82.477
+   }
+  },
+  {
+   "w": "believe",
+   "start": 82.53,
+   "end": 82.94,
+   "t_upload": 1442.53,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 82.53,
+    "turbo": 82.51,
+    "caps": 82.61,
+    "cspan_jwords": 82.697
+   }
+  },
+  {
+   "w": "in",
+   "start": 82.94,
+   "end": 83.13,
+   "t_upload": 1442.94,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 82.94,
+    "turbo": 82.69,
+    "caps": 82.91,
+    "cspan_jwords": 82.937
+   }
+  },
+  {
+   "w": "that,",
+   "start": 83.13,
+   "end": 83.5,
+   "t_upload": 1443.13,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 83.13,
+    "turbo": 82.78,
+    "caps": 83.01,
+    "cspan_jwords": 83.09700000000001
+   }
+  },
+  {
+   "w": "I",
+   "start": 83.5,
+   "end": 83.58,
+   "t_upload": 1443.5,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 83.5,
+    "turbo": 83.05,
+    "caps": 83.21,
+    "cspan_jwords": 83.257
+   }
+  },
+  {
+   "w": "guess.",
+   "start": 83.58,
+   "end": 83.88,
+   "t_upload": 1443.58,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by +0.34",
+   "unsure": [
+    "onset interpolated (sources out of order)"
+   ],
+   "src": {
+    "small": 83.7,
+    "turbo": 83.09,
+    "caps": 83.31,
+    "cspan_jwords": 83.357
+   }
+  },
+  {
+   "w": "I",
+   "start": 85.3,
+   "end": 85.41,
+   "t_upload": 1445.3,
+   "env_checked": true,
+   "basis": "median(small/captions/cspan j-words); small off by -0.54; onset snapped to envelope (was 84.62)",
+   "unsure": [],
+   "src": {
+    "small": 84.08,
+    "turbo": 85.0,
+    "caps": 85.31,
+    "cspan_jwords": 84.617
+   }
+  },
+  {
+   "w": "want",
+   "start": 85.41,
+   "end": 85.51,
+   "t_upload": 1445.41,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -0.93; interpolated",
+   "unsure": [
+    "onset interpolated after the phrase start was moved to the envelope onset",
+    "sources spread 1.14 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 84.17,
+    "turbo": 85.0,
+    "caps": 85.31,
+    "cspan_jwords": 85.09700000000001
+   }
+  },
+  {
+   "w": "to",
+   "start": 85.51,
+   "end": 85.59,
+   "t_upload": 1445.51,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -0.96",
+   "unsure": [
+    "sources spread 1.03 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 84.55,
+    "turbo": 85.0,
+    "caps": 85.51,
+    "cspan_jwords": 85.577
+   }
+  },
+  {
+   "w": "extend",
+   "start": 85.59,
+   "end": 85.81,
+   "t_upload": 1445.59,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -0.74",
+   "unsure": [
+    "onset interpolated (sources out of order)",
+    "sources spread 0.89 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 84.77,
+    "turbo": 85.0,
+    "caps": 85.51,
+    "cspan_jwords": 85.65700000000001
+   }
+  },
+  {
+   "w": "my",
+   "start": 85.81,
+   "end": 85.91,
+   "t_upload": 1445.81,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -0.47",
+   "unsure": [],
+   "src": {
+    "small": 85.34,
+    "turbo": 85.0,
+    "caps": 85.81,
+    "cspan_jwords": 85.837
+   }
+  },
+  {
+   "w": "gratitude",
+   "start": 85.91,
+   "end": 86.36,
+   "t_upload": 1445.91,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -0.41",
+   "unsure": [
+    "sources spread 0.52 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 85.5,
+    "turbo": 85.0,
+    "caps": 85.91,
+    "cspan_jwords": 86.017
+   }
+  },
+  {
+   "w": "to",
+   "start": 86.36,
+   "end": 86.55,
+   "t_upload": 1446.36,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 86.36,
+    "turbo": 85.39,
+    "caps": 86.51,
+    "cspan_jwords": 86.337
+   }
+  },
+  {
+   "w": "everyone",
+   "start": 86.55,
+   "end": 87.36,
+   "t_upload": 1446.55,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 86.55,
+    "turbo": 85.76,
+    "caps": 86.81,
+    "cspan_jwords": 86.757
+   }
+  },
+  {
+   "w": "who",
+   "start": 87.36,
+   "end": 87.51,
+   "t_upload": 1447.36,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 87.36,
+    "turbo": 86.19,
+    "caps": 87.41,
+    "cspan_jwords": 87.31700000000001
+   }
+  },
+  {
+   "w": "helped",
+   "start": 87.51,
+   "end": 87.82,
+   "t_upload": 1447.51,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 87.51,
+    "turbo": 86.42,
+    "caps": 87.51,
+    "cspan_jwords": 87.617
+   }
+  },
+  {
+   "w": "make",
+   "start": 87.82,
+   "end": 88.04,
+   "t_upload": 1447.82,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 87.82,
+    "turbo": 86.89,
+    "caps": 87.81,
+    "cspan_jwords": 87.837
+   }
+  },
+  {
+   "w": "this",
+   "start": 88.04,
+   "end": 88.33,
+   "t_upload": 1448.04,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 88.04,
+    "turbo": 87.2,
+    "caps": 88.01,
+    "cspan_jwords": 88.037
+   }
+  },
+  {
+   "w": "evening",
+   "start": 88.33,
+   "end": 88.51,
+   "t_upload": 1448.33,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 88.33,
+    "turbo": 87.51,
+    "caps": 88.21,
+    "cspan_jwords": 88.277
+   }
+  },
+  {
+   "w": "possible.",
+   "start": 88.51,
+   "end": 89.02,
+   "t_upload": 1448.51,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by +0.37",
+   "unsure": [],
+   "src": {
+    "small": 88.88,
+    "turbo": 88.06,
+    "caps": 88.51,
+    "cspan_jwords": 88.497
+   }
+  },
+  {
+   "w": "Our",
+   "start": 89.66,
+   "end": 89.73,
+   "t_upload": 1449.66,
+   "env_checked": true,
+   "basis": "median(small/captions/cspan j-words); small off by -0.32",
+   "unsure": [],
+   "src": {
+    "small": 89.49,
+    "turbo": 89.58,
+    "caps": 89.81,
+    "cspan_jwords": 89.93700000000001
+   }
+  },
+  {
+   "w": "Architect",
+   "start": 90.08,
+   "end": 90.44,
+   "t_upload": 1450.08,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -0.35",
+   "unsure": [],
+   "src": {
+    "small": 89.73,
+    "turbo": 89.58,
+    "caps": 90.11,
+    "cspan_jwords": 90.077
+   }
+  },
+  {
+   "w": "of",
+   "start": 90.44,
+   "end": 90.56,
+   "t_upload": 1450.44,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 90.44,
+    "turbo": 89.94,
+    "caps": 90.61,
+    "cspan_jwords": 90.577
+   }
+  },
+  {
+   "w": "the",
+   "start": 90.56,
+   "end": 90.79,
+   "t_upload": 1450.56,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 90.56,
+    "turbo": 90.32,
+    "caps": 90.71,
+    "cspan_jwords": 90.797
+   }
+  },
+  {
+   "w": "Capitol,",
+   "start": 90.79,
+   "end": 91.43,
+   "t_upload": 1450.79,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 90.79,
+    "turbo": 90.34,
+    "caps": 90.81,
+    "cspan_jwords": 90.977
+   }
+  },
+  {
+   "w": "Thomas",
+   "start": 91.43,
+   "end": 91.71,
+   "t_upload": 1451.43,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 91.43,
+    "turbo": 91.01,
+    "caps": 91.31,
+    "cspan_jwords": 91.43700000000001
+   }
+  },
+  {
+   "w": "Austin,",
+   "start": 91.71,
+   "end": 92.2,
+   "t_upload": 1451.71,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by +0.44",
+   "unsure": [],
+   "src": {
+    "small": 92.15,
+    "turbo": 91.47,
+    "caps": 91.71,
+    "cspan_jwords": 91.67699999999999
+   }
+  },
+  {
+   "w": "Chief",
+   "start": 92.93,
+   "end": 93.28,
+   "t_upload": 1452.93,
+   "env_checked": true,
+   "basis": "median(small/captions/cspan j-words); small off by -0.73",
+   "unsure": [],
+   "src": {
+    "small": 92.28,
+    "turbo": 92.12,
+    "caps": 93.01,
+    "cspan_jwords": 93.117
+   }
+  },
+  {
+   "w": "Tom",
+   "start": 93.28,
+   "end": 93.5,
+   "t_upload": 1453.28,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 93.28,
+    "turbo": 92.45,
+    "caps": 93.31,
+    "cspan_jwords": 93.257
+   }
+  },
+  {
+   "w": "Schultz",
+   "start": 93.5,
+   "end": 93.8,
+   "t_upload": 1453.5,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 93.5,
+    "turbo": 92.65,
+    "caps": 93.51,
+    "cspan_jwords": 93.577
+   }
+  },
+  {
+   "w": "of",
+   "start": 93.8,
+   "end": 93.96,
+   "t_upload": 1453.8,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 93.8,
+    "turbo": 93.08,
+    "caps": 93.81,
+    "cspan_jwords": 93.81700000000001
+   }
+  },
+  {
+   "w": "the",
+   "start": 93.96,
+   "end": 94.27,
+   "t_upload": 1453.96,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by +0.30",
+   "unsure": [],
+   "src": {
+    "small": 94.26,
+    "turbo": 93.21,
+    "caps": 93.91,
+    "cspan_jwords": 93.957
+   }
+  },
+  {
+   "w": "U.S.",
+   "start": 94.27,
+   "end": 94.4,
+   "t_upload": 1454.27,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 94.27,
+    "turbo": 93.41,
+    "caps": 93.91,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "Forest",
+   "start": 94.4,
+   "end": 94.78,
+   "t_upload": 1454.4,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 94.4,
+    "turbo": 93.9,
+    "caps": 94.21,
+    "cspan_jwords": 94.357
+   }
+  },
+  {
+   "w": "Service,",
+   "start": 94.78,
+   "end": 95.39,
+   "t_upload": 1454.78,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 94.78,
+    "turbo": 94.28,
+    "caps": 94.51,
+    "cspan_jwords": 94.497
+   }
+  },
+  {
+   "w": "and",
+   "start": 95.76,
+   "end": 95.81,
+   "t_upload": 1455.76,
+   "env_checked": true,
+   "basis": "median(small/captions/cspan j-words); small off by -0.47; onset snapped to envelope (was 95.71)",
+   "unsure": [],
+   "src": {
+    "small": 95.24,
+    "turbo": 95.64,
+    "caps": 95.71,
+    "cspan_jwords": 95.71700000000001
+   }
+  },
+  {
+   "w": "all",
+   "start": 95.81,
+   "end": 95.85,
+   "t_upload": 1455.81,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -0.38; interpolated",
+   "unsure": [
+    "onset interpolated after the phrase start was moved to the envelope onset"
+   ],
+   "src": {
+    "small": 95.43,
+    "turbo": 95.64,
+    "caps": 95.81,
+    "cspan_jwords": 95.81700000000001
+   }
+  },
+  {
+   "w": "the",
+   "start": 95.85,
+   "end": 95.9,
+   "t_upload": 1455.85,
+   "env_checked": false,
+   "basis": "whisper-small; interpolated",
+   "unsure": [
+    "onset interpolated after the phrase start was moved to the envelope onset"
+   ],
+   "src": {
+    "small": 95.62,
+    "turbo": 95.64,
+    "caps": 95.91,
+    "cspan_jwords": 95.93700000000001
+   }
+  },
+  {
+   "w": "workers",
+   "start": 95.9,
+   "end": 96.26,
+   "t_upload": 1455.9,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 95.9,
+    "turbo": 95.64,
+    "caps": 96.01,
+    "cspan_jwords": 96.117
+   }
+  },
+  {
+   "w": "and",
+   "start": 96.26,
+   "end": 96.45,
+   "t_upload": 1456.26,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 96.26,
+    "turbo": 95.98,
+    "caps": 96.51,
+    "cspan_jwords": 96.43700000000001
+   }
+  },
+  {
+   "w": "volunteers",
+   "start": 96.45,
+   "end": 97.1,
+   "t_upload": 1456.45,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 96.45,
+    "turbo": 96.4,
+    "caps": 96.61,
+    "cspan_jwords": 96.71700000000001
+   }
+  },
+  {
+   "w": "and",
+   "start": 97.1,
+   "end": 97.61,
+   "t_upload": 1457.1,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 97.1,
+    "turbo": 96.82,
+    "caps": 97.21,
+    "cspan_jwords": 97.057
+   }
+  },
+  {
+   "w": "students,",
+   "start": 97.61,
+   "end": 97.84,
+   "t_upload": 1457.61,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 97.61,
+    "turbo": 97.01,
+    "caps": 97.31,
+    "cspan_jwords": 97.397
+   }
+  },
+  {
+   "w": "and",
+   "start": 97.84,
+   "end": 98.03,
+   "t_upload": 1457.84,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 97.84,
+    "turbo": 97.68,
+    "caps": 97.81,
+    "cspan_jwords": 97.81700000000001
+   }
+  },
+  {
+   "w": "of",
+   "start": 98.03,
+   "end": 98.18,
+   "t_upload": 1458.03,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 98.03,
+    "turbo": 97.84,
+    "caps": 97.91,
+    "cspan_jwords": 97.957
+   }
+  },
+  {
+   "w": "course,",
+   "start": 98.18,
+   "end": 98.48,
+   "t_upload": 1458.18,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by +0.37",
+   "unsure": [
+    "sources spread 0.54 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 98.55,
+    "turbo": 98.04,
+    "caps": 98.01,
+    "cspan_jwords": 98.17699999999999
+   }
+  },
+  {
+   "w": "the",
+   "start": 98.9,
+   "end": 99.1,
+   "t_upload": 1458.9,
+   "env_checked": true,
+   "basis": "whisper-small; onset snapped to envelope (was 98.60)",
+   "unsure": [],
+   "src": {
+    "small": 98.6,
+    "turbo": 98.4,
+    "caps": 98.81,
+    "cspan_jwords": 98.37700000000001
+   }
+  },
+  {
+   "w": "wonderful",
+   "start": 99.1,
+   "end": 99.32,
+   "t_upload": 1459.1,
+   "env_checked": false,
+   "basis": "whisper-small; interpolated",
+   "unsure": [
+    "onset interpolated after the phrase start was moved to the envelope onset"
+   ],
+   "src": {
+    "small": 98.74,
+    "turbo": 98.6,
+    "caps": 98.91,
+    "cspan_jwords": 98.997
+   }
+  },
+  {
+   "w": "drivers",
+   "start": 99.32,
+   "end": 99.77,
+   "t_upload": 1459.32,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 99.32,
+    "turbo": 99.22,
+    "caps": 99.31,
+    "cspan_jwords": 99.337
+   }
+  },
+  {
+   "w": "who",
+   "start": 99.77,
+   "end": 99.96,
+   "t_upload": 1459.77,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 99.77,
+    "turbo": 99.75,
+    "caps": 100.01,
+    "cspan_jwords": 99.87700000000001
+   }
+  },
+  {
+   "w": "shepherded",
+   "start": 99.96,
+   "end": 100.71,
+   "t_upload": 1459.96,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 99.96,
+    "turbo": 99.9,
+    "caps": 100.11,
+    "cspan_jwords": 100.15700000000001
+   }
+  },
+  {
+   "w": "this",
+   "start": 100.71,
+   "end": 100.95,
+   "t_upload": 1460.71,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 100.71,
+    "turbo": 100.71,
+    "caps": 100.61,
+    "cspan_jwords": 100.617
+   }
+  },
+  {
+   "w": "tree",
+   "start": 100.95,
+   "end": 101.24,
+   "t_upload": 1460.95,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 100.95,
+    "turbo": 100.89,
+    "caps": 100.81,
+    "cspan_jwords": 100.857
+   }
+  },
+  {
+   "w": "all",
+   "start": 101.66,
+   "end": 101.81,
+   "t_upload": 1461.66,
+   "env_checked": true,
+   "basis": "whisper-small; onset snapped to envelope (was 101.26)",
+   "unsure": [],
+   "src": {
+    "small": 101.26,
+    "turbo": 101.18,
+    "caps": 101.51,
+    "cspan_jwords": 101.17699999999999
+   }
+  },
+  {
+   "w": "across",
+   "start": 101.81,
+   "end": 101.95,
+   "t_upload": 1461.81,
+   "env_checked": false,
+   "basis": "whisper-small; interpolated",
+   "unsure": [
+    "onset interpolated after the phrase start was moved to the envelope onset"
+   ],
+   "src": {
+    "small": 101.49,
+    "turbo": 101.35,
+    "caps": 101.71,
+    "cspan_jwords": 101.757
+   }
+  },
+  {
+   "w": "the",
+   "start": 101.95,
+   "end": 102.2,
+   "t_upload": 1461.95,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 101.95,
+    "turbo": 101.69,
+    "caps": 102.01,
+    "cspan_jwords": 102.037
+   }
+  },
+  {
+   "w": "country.",
+   "start": 102.2,
+   "end": 102.51,
+   "t_upload": 1462.2,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 102.2,
+    "turbo": 101.86,
+    "caps": 102.11,
+    "cspan_jwords": 102.237
+   }
+  },
+  {
+   "w": "We're",
+   "start": 103.6,
+   "end": 103.9,
+   "t_upload": 1463.6,
+   "env_checked": true,
+   "basis": "median(small/captions/cspan j-words); small off by -0.56; onset snapped to envelope (was 103.48)",
+   "unsure": [],
+   "src": {
+    "small": 102.92,
+    "turbo": 102.68,
+    "caps": 103.51,
+    "cspan_jwords": 103.477
+   }
+  },
+  {
+   "w": "so",
+   "start": 103.91,
+   "end": 104.11,
+   "t_upload": 1463.91,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -0.63",
+   "unsure": [
+    "sources spread 0.68 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 103.28,
+    "turbo": 103.13,
+    "caps": 103.91,
+    "cspan_jwords": 103.957
+   }
+  },
+  {
+   "w": "glad",
+   "start": 104.11,
+   "end": 104.31,
+   "t_upload": 1464.11,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -0.79",
+   "unsure": [
+    "sources spread 0.80 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 103.32,
+    "turbo": 103.39,
+    "caps": 104.11,
+    "cspan_jwords": 104.117
+   }
+  },
+  {
+   "w": "to",
+   "start": 104.31,
+   "end": 104.41,
+   "t_upload": 1464.31,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -0.67",
+   "unsure": [
+    "sources spread 0.70 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 103.64,
+    "turbo": 103.44,
+    "caps": 104.31,
+    "cspan_jwords": 104.337
+   }
+  },
+  {
+   "w": "have",
+   "start": 104.41,
+   "end": 104.61,
+   "t_upload": 1464.41,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -0.61",
+   "unsure": [
+    "sources spread 0.68 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 103.8,
+    "turbo": 103.52,
+    "caps": 104.41,
+    "cspan_jwords": 104.477
+   }
+  },
+  {
+   "w": "the",
+   "start": 104.61,
+   "end": 104.71,
+   "t_upload": 1464.61,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -0.49",
+   "unsure": [],
+   "src": {
+    "small": 104.12,
+    "turbo": 103.78,
+    "caps": 104.61,
+    "cspan_jwords": 104.617
+   }
+  },
+  {
+   "w": "proud",
+   "start": 104.71,
+   "end": 104.76,
+   "t_upload": 1464.71,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -0.35",
+   "unsure": [],
+   "src": {
+    "small": 104.36,
+    "turbo": 103.97,
+    "caps": 104.71,
+    "cspan_jwords": 104.797
+   }
+  },
+  {
+   "w": "members",
+   "start": 104.76,
+   "end": 105.36,
+   "t_upload": 1464.76,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 104.76,
+    "turbo": 104.29,
+    "caps": 105.01,
+    "cspan_jwords": 104.977
+   }
+  },
+  {
+   "w": "of",
+   "start": 105.36,
+   "end": 105.45,
+   "t_upload": 1465.36,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 105.36,
+    "turbo": 104.75,
+    "caps": 105.31,
+    "cspan_jwords": 105.337
+   }
+  },
+  {
+   "w": "the",
+   "start": 105.45,
+   "end": 105.59,
+   "t_upload": 1465.45,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 105.45,
+    "turbo": 104.88,
+    "caps": 105.41,
+    "cspan_jwords": 105.557
+   }
+  },
+  {
+   "w": "Vandal",
+   "start": 105.59,
+   "end": 105.88,
+   "t_upload": 1465.59,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 105.59,
+    "turbo": 105.08,
+    "caps": 105.51,
+    "cspan_jwords": 105.71700000000001
+   }
+  },
+  {
+   "w": "Marching",
+   "start": 105.88,
+   "end": 106.31,
+   "t_upload": 1465.88,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 105.88,
+    "turbo": 105.45,
+    "caps": 105.81,
+    "cspan_jwords": 105.857
+   }
+  },
+  {
+   "w": "Band",
+   "start": 106.31,
+   "end": 106.48,
+   "t_upload": 1466.31,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 106.31,
+    "turbo": 105.96,
+    "caps": 106.21,
+    "cspan_jwords": 106.31700000000001
+   }
+  },
+  {
+   "w": "here.",
+   "start": 106.48,
+   "end": 106.76,
+   "t_upload": 1466.48,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 106.48,
+    "turbo": 106.22,
+    "caps": 106.51,
+    "cspan_jwords": 106.457
+   }
+  },
+  {
+   "w": "They're",
+   "start": 106.76,
+   "end": 107.08,
+   "t_upload": 1466.76,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 106.76,
+    "turbo": 106.86,
+    "caps": 106.71,
+    "cspan_jwords": 106.837
+   }
+  },
+  {
+   "w": "amazing",
+   "start": 107.08,
+   "end": 107.52,
+   "t_upload": 1467.08,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 107.08,
+    "turbo": 107.06,
+    "caps": 106.91,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "and",
+   "start": 107.52,
+   "end": 107.57,
+   "t_upload": 1467.52,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 107.52,
+    "turbo": 107.57,
+    "caps": 107.41,
+    "cspan_jwords": 107.077
+   }
+  },
+  {
+   "w": "joining",
+   "start": 107.57,
+   "end": 107.91,
+   "t_upload": 1467.57,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 107.57,
+    "turbo": 107.62,
+    "caps": 107.81,
+    "cspan_jwords": 107.637
+   }
+  },
+  {
+   "w": "us",
+   "start": 107.91,
+   "end": 108.0,
+   "t_upload": 1467.91,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 107.91,
+    "turbo": 107.91,
+    "caps": 108.01,
+    "cspan_jwords": 108.037
+   }
+  },
+  {
+   "w": "all",
+   "start": 108.0,
+   "end": 108.14,
+   "t_upload": 1468.0,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 108.0,
+    "turbo": 107.95,
+    "caps": 108.21,
+    "cspan_jwords": 108.237
+   }
+  },
+  {
+   "w": "the",
+   "start": 108.14,
+   "end": 108.28,
+   "t_upload": 1468.14,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 108.14,
+    "turbo": 108.08,
+    "caps": 108.31,
+    "cspan_jwords": 108.357
+   }
+  },
+  {
+   "w": "way",
+   "start": 108.28,
+   "end": 108.42,
+   "t_upload": 1468.28,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 108.28,
+    "turbo": 108.21,
+    "caps": 108.41,
+    "cspan_jwords": 108.43700000000001
+   }
+  },
+  {
+   "w": "from",
+   "start": 108.42,
+   "end": 108.65,
+   "t_upload": 1468.42,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 108.42,
+    "turbo": 108.34,
+    "caps": 108.51,
+    "cspan_jwords": 108.537
+   }
+  },
+  {
+   "w": "the",
+   "start": 108.65,
+   "end": 108.75,
+   "t_upload": 1468.65,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 108.65,
+    "turbo": 108.51,
+    "caps": 108.61,
+    "cspan_jwords": 108.65700000000001
+   }
+  },
+  {
+   "w": "University",
+   "start": 108.75,
+   "end": 109.24,
+   "t_upload": 1468.75,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 108.75,
+    "turbo": 108.64,
+    "caps": 108.61,
+    "cspan_jwords": 108.737
+   }
+  },
+  {
+   "w": "of",
+   "start": 109.24,
+   "end": 109.33,
+   "t_upload": 1469.24,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 109.24,
+    "turbo": 109.07,
+    "caps": 109.01,
+    "cspan_jwords": 109.077
+   }
+  },
+  {
+   "w": "Ohio,",
+   "start": 109.33,
+   "end": 109.64,
+   "t_upload": 1469.33,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 109.33,
+    "turbo": null,
+    "caps": 109.11,
+    "cspan_jwords": 109.21700000000001
+   }
+  },
+  {
+   "w": "Idaho.",
+   "start": 109.64,
+   "end": 110.12,
+   "t_upload": 1469.64,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 109.64,
+    "turbo": 109.26,
+    "caps": 109.71,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "Yes?",
+   "start": 110.12,
+   "end": 110.62,
+   "t_upload": 1470.12,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 110.12,
+    "turbo": 110.28,
+    "caps": 110.31,
+    "cspan_jwords": 110.257
+   }
+  },
+  {
+   "w": "Your",
+   "start": 115.5,
+   "end": 115.68,
+   "t_upload": 1475.5,
+   "env_checked": true,
+   "basis": "median(small/captions/cspan j-words); small off by -2.50; onset snapped to envelope (was 115.06)",
+   "unsure": [],
+   "src": {
+    "small": 112.56,
+    "turbo": 115.22,
+    "caps": 115.51,
+    "cspan_jwords": 115.057
+   }
+  },
+  {
+   "w": "friends",
+   "start": 115.68,
+   "end": 115.86,
+   "t_upload": 1475.68,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -2.47; interpolated",
+   "unsure": [
+    "onset interpolated after the phrase start was moved to the envelope onset",
+    "sources spread 2.62 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 112.99,
+    "turbo": 115.22,
+    "caps": 115.61,
+    "cspan_jwords": 115.457
+   }
+  },
+  {
+   "w": "and",
+   "start": 115.86,
+   "end": 116.01,
+   "t_upload": 1475.86,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -2.23",
+   "unsure": [
+    "sources spread 2.28 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 113.63,
+    "turbo": 115.22,
+    "caps": 115.91,
+    "cspan_jwords": 115.857
+   }
+  },
+  {
+   "w": "family",
+   "start": 116.01,
+   "end": 116.31,
+   "t_upload": 1476.01,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -1.78",
+   "unsure": [
+    "sources spread 1.83 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 114.23,
+    "turbo": 115.22,
+    "caps": 116.01,
+    "cspan_jwords": 116.057
+   }
+  },
+  {
+   "w": "and",
+   "start": 116.38,
+   "end": 116.51,
+   "t_upload": 1476.38,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -1.84",
+   "unsure": [
+    "sources spread 1.87 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 114.54,
+    "turbo": 115.22,
+    "caps": 116.41,
+    "cspan_jwords": 116.37700000000001
+   }
+  },
+  {
+   "w": "fellow",
+   "start": 116.51,
+   "end": 116.7,
+   "t_upload": 1476.51,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -1.72",
+   "unsure": [
+    "sources spread 1.77 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 114.79,
+    "turbo": 115.22,
+    "caps": 116.51,
+    "cspan_jwords": 116.557
+   }
+  },
+  {
+   "w": "students",
+   "start": 116.7,
+   "end": 117.0,
+   "t_upload": 1476.7,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -1.33",
+   "unsure": [
+    "sources spread 1.34 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 115.37,
+    "turbo": 115.22,
+    "caps": 116.71,
+    "cspan_jwords": 116.697
+   }
+  },
+  {
+   "w": "are",
+   "start": 117.01,
+   "end": 117.11,
+   "t_upload": 1477.01,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -0.87",
+   "unsure": [
+    "sources spread 0.88 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 116.14,
+    "turbo": 115.22,
+    "caps": 117.01,
+    "cspan_jwords": 117.017
+   }
+  },
+  {
+   "w": "all",
+   "start": 117.11,
+   "end": 117.21,
+   "t_upload": 1477.11,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -0.68",
+   "unsure": [
+    "sources spread 0.73 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 116.43,
+    "turbo": 115.44,
+    "caps": 117.11,
+    "cspan_jwords": 117.15700000000001
+   }
+  },
+  {
+   "w": "very",
+   "start": 117.21,
+   "end": 117.41,
+   "t_upload": 1477.21,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -0.49",
+   "unsure": [
+    "sources spread 0.56 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 116.72,
+    "turbo": 115.98,
+    "caps": 117.21,
+    "cspan_jwords": 117.277
+   }
+  },
+  {
+   "w": "proud",
+   "start": 117.41,
+   "end": 117.59,
+   "t_upload": 1477.41,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -0.31",
+   "unsure": [],
+   "src": {
+    "small": 117.1,
+    "turbo": 116.28,
+    "caps": 117.41,
+    "cspan_jwords": 117.477
+   }
+  },
+  {
+   "w": "of",
+   "start": 117.59,
+   "end": 117.78,
+   "t_upload": 1477.59,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 117.59,
+    "turbo": 116.88,
+    "caps": 117.71,
+    "cspan_jwords": 117.697
+   }
+  },
+  {
+   "w": "you.",
+   "start": 117.78,
+   "end": 117.9,
+   "t_upload": 1477.78,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 117.78,
+    "turbo": 117.12,
+    "caps": 117.81,
+    "cspan_jwords": 117.81700000000001
+   }
+  },
+  {
+   "w": "This",
+   "start": 119.0,
+   "end": 119.08,
+   "t_upload": 1479.0,
+   "env_checked": true,
+   "basis": "median(small/captions/cspan j-words); small off by -0.39; onset snapped to envelope (was 118.52)",
+   "unsure": [],
+   "src": {
+    "small": 118.12,
+    "turbo": 118.78,
+    "caps": 118.91,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "is",
+   "start": 119.08,
+   "end": 119.18,
+   "t_upload": 1479.08,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 119.08,
+    "turbo": 118.78,
+    "caps": 119.11,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "the",
+   "start": 119.18,
+   "end": 119.33,
+   "t_upload": 1479.18,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 119.18,
+    "turbo": 118.78,
+    "caps": 119.21,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "fourth",
+   "start": 119.33,
+   "end": 119.83,
+   "t_upload": 1479.33,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 119.33,
+    "turbo": 118.78,
+    "caps": 119.31,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "time",
+   "start": 119.83,
+   "end": 119.84,
+   "t_upload": 1479.83,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 119.83,
+    "turbo": 118.78,
+    "caps": 119.61,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "I've",
+   "start": 119.84,
+   "end": 120.17,
+   "t_upload": 1479.84,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 119.84,
+    "turbo": 119.01,
+    "caps": 119.91,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "had",
+   "start": 120.17,
+   "end": 120.18,
+   "t_upload": 1480.17,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 120.17,
+    "turbo": 119.08,
+    "caps": 120.01,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "the",
+   "start": 120.18,
+   "end": 120.33,
+   "t_upload": 1480.18,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 120.18,
+    "turbo": 119.54,
+    "caps": 120.11,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "privilege",
+   "start": 120.33,
+   "end": 120.78,
+   "t_upload": 1480.33,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 120.33,
+    "turbo": 119.57,
+    "caps": 120.21,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "of",
+   "start": 120.78,
+   "end": 120.92,
+   "t_upload": 1480.78,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 120.78,
+    "turbo": 120.1,
+    "caps": 120.91,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "hosting",
+   "start": 120.92,
+   "end": 121.23,
+   "t_upload": 1480.92,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 120.92,
+    "turbo": 120.21,
+    "caps": 121.01,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "the",
+   "start": 121.23,
+   "end": 121.48,
+   "t_upload": 1481.23,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 121.23,
+    "turbo": 120.62,
+    "caps": 121.31,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "official",
+   "start": 121.48,
+   "end": 121.84,
+   "t_upload": 1481.48,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 121.48,
+    "turbo": 120.79,
+    "caps": 121.41,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "lighting",
+   "start": 121.84,
+   "end": 122.18,
+   "t_upload": 1481.84,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 121.84,
+    "turbo": 121.26,
+    "caps": 121.81,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "of",
+   "start": 122.18,
+   "end": 122.28,
+   "t_upload": 1482.18,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 122.18,
+    "turbo": 121.73,
+    "caps": 122.11,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "the",
+   "start": 122.28,
+   "end": 122.34,
+   "t_upload": 1482.28,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 122.28,
+    "turbo": 121.85,
+    "caps": 122.21,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "People's",
+   "start": 122.34,
+   "end": 122.71,
+   "t_upload": 1482.34,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 122.34,
+    "turbo": 122.01,
+    "caps": 122.31,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "Tree.",
+   "start": 122.71,
+   "end": 123.11,
+   "t_upload": 1482.71,
+   "env_checked": false,
+   "basis": "whisper-small; whisper-small put it inside a measured silence (123.10), moved before the gap using captions/C-SPAN word time",
+   "unsure": [],
+   "src": {
+    "small": 123.1,
+    "turbo": 122.47,
+    "caps": 122.71,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "I'm",
+   "start": 123.76,
+   "end": 123.92,
+   "t_upload": 1483.76,
+   "env_checked": true,
+   "basis": "whisper-small; onset snapped to envelope (was 123.21)",
+   "unsure": [],
+   "src": {
+    "small": 123.21,
+    "turbo": 123.68,
+    "caps": 123.71,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "the",
+   "start": 123.92,
+   "end": 124.07,
+   "t_upload": 1483.92,
+   "env_checked": false,
+   "basis": "whisper-small; interpolated",
+   "unsure": [
+    "onset interpolated after the phrase start was moved to the envelope onset"
+   ],
+   "src": {
+    "small": 123.42,
+    "turbo": 123.83,
+    "caps": 123.81,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "56th",
+   "start": 124.07,
+   "end": 124.23,
+   "t_upload": 1484.07,
+   "env_checked": false,
+   "basis": "whisper-small; interpolated",
+   "unsure": [
+    "onset interpolated after the phrase start was moved to the envelope onset"
+   ],
+   "src": {
+    "small": 123.64,
+    "turbo": 123.97,
+    "caps": 123.91,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "Speaker,",
+   "start": 124.23,
+   "end": 124.74,
+   "t_upload": 1484.23,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 124.23,
+    "turbo": 124.44,
+    "caps": 124.71,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "and",
+   "start": 124.74,
+   "end": 124.96,
+   "t_upload": 1484.74,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 124.74,
+    "turbo": 124.83,
+    "caps": 125.21,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "this",
+   "start": 124.96,
+   "end": 125.25,
+   "t_upload": 1484.96,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 124.96,
+    "turbo": 125.0,
+    "caps": 125.41,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "happens",
+   "start": 125.25,
+   "end": 125.86,
+   "t_upload": 1485.25,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 125.25,
+    "turbo": 125.18,
+    "caps": 125.51,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "to",
+   "start": 125.86,
+   "end": 125.92,
+   "t_upload": 1485.86,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 125.86,
+    "turbo": 125.57,
+    "caps": 125.81,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "be",
+   "start": 125.92,
+   "end": 126.04,
+   "t_upload": 1485.92,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 125.92,
+    "turbo": 125.63,
+    "caps": 125.91,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "the",
+   "start": 126.04,
+   "end": 126.45,
+   "t_upload": 1486.04,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 126.04,
+    "turbo": 125.73,
+    "caps": 126.01,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "56th",
+   "start": 126.45,
+   "end": 126.76,
+   "t_upload": 1486.45,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 126.45,
+    "turbo": 125.88,
+    "caps": 126.11,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "anniversary",
+   "start": 126.76,
+   "end": 127.28,
+   "t_upload": 1486.76,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 126.76,
+    "turbo": 126.28,
+    "caps": 126.71,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "of",
+   "start": 127.28,
+   "end": 127.38,
+   "t_upload": 1487.28,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 127.28,
+    "turbo": 126.84,
+    "caps": 127.21,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "this",
+   "start": 127.38,
+   "end": 127.57,
+   "t_upload": 1487.38,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 127.38,
+    "turbo": 126.94,
+    "caps": 127.31,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "great",
+   "start": 127.57,
+   "end": 128.04,
+   "t_upload": 1487.57,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 127.57,
+    "turbo": 127.14,
+    "caps": 127.51,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "tradition",
+   "start": 128.04,
+   "end": 128.32,
+   "t_upload": 1488.04,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 128.04,
+    "turbo": 127.79,
+    "caps": 127.81,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "that",
+   "start": 128.32,
+   "end": 128.51,
+   "t_upload": 1488.32,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 128.32,
+    "turbo": 127.85,
+    "caps": 128.31,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "we're",
+   "start": 128.51,
+   "end": 128.76,
+   "t_upload": 1488.51,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 128.51,
+    "turbo": 128.05,
+    "caps": 128.41,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "doing.",
+   "start": 128.76,
+   "end": 128.83,
+   "t_upload": 1488.76,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 128.76,
+    "turbo": 128.3,
+    "caps": 128.51,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "And",
+   "start": 129.29,
+   "end": 129.33,
+   "t_upload": 1489.29,
+   "env_checked": true,
+   "basis": "whisper-small; onset snapped to envelope (was 129.02)",
+   "unsure": [],
+   "src": {
+    "small": 129.02,
+    "turbo": 129.2,
+    "caps": 129.21,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "I",
+   "start": 129.33,
+   "end": 129.38,
+   "t_upload": 1489.33,
+   "env_checked": false,
+   "basis": "whisper-small; interpolated",
+   "unsure": [
+    "onset interpolated after the phrase start was moved to the envelope onset"
+   ],
+   "src": {
+    "small": 129.17,
+    "turbo": 129.2,
+    "caps": 129.31,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "want",
+   "start": 129.38,
+   "end": 129.42,
+   "t_upload": 1489.38,
+   "env_checked": false,
+   "basis": "whisper-small; interpolated",
+   "unsure": [
+    "onset interpolated after the phrase start was moved to the envelope onset"
+   ],
+   "src": {
+    "small": 129.22,
+    "turbo": 129.2,
+    "caps": 129.41,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "to",
+   "start": 129.42,
+   "end": 129.52,
+   "t_upload": 1489.42,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 129.42,
+    "turbo": 129.25,
+    "caps": 129.51,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "tell",
+   "start": 129.52,
+   "end": 129.72,
+   "t_upload": 1489.52,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 129.52,
+    "turbo": 129.36,
+    "caps": 129.61,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "you",
+   "start": 129.72,
+   "end": 129.87,
+   "t_upload": 1489.72,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 129.72,
+    "turbo": 129.59,
+    "caps": 129.81,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "that",
+   "start": 129.87,
+   "end": 130.15,
+   "t_upload": 1489.87,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 129.87,
+    "turbo": 129.96,
+    "caps": 130.01,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "this",
+   "start": 130.15,
+   "end": 130.27,
+   "t_upload": 1490.15,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 130.15,
+    "turbo": 129.96,
+    "caps": 130.11,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "is",
+   "start": 130.27,
+   "end": 130.37,
+   "t_upload": 1490.27,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 130.27,
+    "turbo": 130.25,
+    "caps": 130.31,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "the",
+   "start": 130.37,
+   "end": 130.64,
+   "t_upload": 1490.37,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 130.37,
+    "turbo": 130.29,
+    "caps": 130.51,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "largest",
+   "start": 130.64,
+   "end": 131.03,
+   "t_upload": 1490.64,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 130.64,
+    "turbo": 130.45,
+    "caps": 130.61,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "crowd",
+   "start": 131.03,
+   "end": 131.4,
+   "t_upload": 1491.03,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 131.03,
+    "turbo": 130.83,
+    "caps": 131.01,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "we've",
+   "start": 131.4,
+   "end": 131.58,
+   "t_upload": 1491.4,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 131.4,
+    "turbo": 131.1,
+    "caps": 131.41,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "had",
+   "start": 131.58,
+   "end": 131.74,
+   "t_upload": 1491.58,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 131.58,
+    "turbo": 131.37,
+    "caps": 131.61,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "since",
+   "start": 131.74,
+   "end": 132.02,
+   "t_upload": 1491.74,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 131.74,
+    "turbo": 131.6,
+    "caps": 132.01,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "I've",
+   "start": 132.02,
+   "end": 132.23,
+   "t_upload": 1492.02,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 132.02,
+    "turbo": 131.8,
+    "caps": 132.21,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "been",
+   "start": 132.23,
+   "end": 132.47,
+   "t_upload": 1492.23,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 132.23,
+    "turbo": 132.07,
+    "caps": 132.41,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "involved,",
+   "start": 132.47,
+   "end": 132.89,
+   "t_upload": 1492.47,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 132.47,
+    "turbo": 132.23,
+    "caps": 132.51,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "so",
+   "start": 132.89,
+   "end": 133.04,
+   "t_upload": 1492.89,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 132.89,
+    "turbo": 132.86,
+    "caps": 132.91,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "thank",
+   "start": 133.04,
+   "end": 133.28,
+   "t_upload": 1493.04,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 133.04,
+    "turbo": 132.93,
+    "caps": 133.11,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "you",
+   "start": 133.28,
+   "end": 133.51,
+   "t_upload": 1493.28,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 133.28,
+    "turbo": 133.31,
+    "caps": 133.41,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "for",
+   "start": 133.51,
+   "end": 133.6,
+   "t_upload": 1493.51,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 133.51,
+    "turbo": 133.36,
+    "caps": 133.61,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "being",
+   "start": 133.6,
+   "end": 133.88,
+   "t_upload": 1493.6,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 133.6,
+    "turbo": 133.51,
+    "caps": 133.71,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "here.",
+   "start": 133.88,
+   "end": 134.18,
+   "t_upload": 1493.88,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 133.88,
+    "turbo": 133.76,
+    "caps": 134.01,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "That's",
+   "start": 134.18,
+   "end": 134.94,
+   "t_upload": 1494.18,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 134.18,
+    "turbo": 134.28,
+    "caps": 134.21,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "a",
+   "start": 134.94,
+   "end": 134.96,
+   "t_upload": 1494.94,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 134.94,
+    "turbo": 134.49,
+    "caps": 134.51,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "great",
+   "start": 134.96,
+   "end": 135.53,
+   "t_upload": 1494.96,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 134.96,
+    "turbo": 134.54,
+    "caps": 134.81,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "testament",
+   "start": 135.53,
+   "end": 136.0,
+   "t_upload": 1495.53,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [
+    "sources spread 0.52 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 135.53,
+    "turbo": 135.04,
+    "caps": 135.01,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "to",
+   "start": 136.0,
+   "end": 136.14,
+   "t_upload": 1496.0,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by +0.59",
+   "unsure": [
+    "sources spread 1.17 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 136.58,
+    "turbo": 135.33,
+    "caps": 135.41,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "Idaho",
+   "start": 136.14,
+   "end": 136.22,
+   "t_upload": 1496.14,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by +0.63",
+   "unsure": [
+    "sources spread 1.26 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 136.77,
+    "turbo": 135.41,
+    "caps": 135.51,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "as",
+   "start": 136.22,
+   "end": 136.3,
+   "t_upload": 1496.22,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by +0.72; whisper-small put it inside a measured silence (136.62), moved before the gap using captions/C-SPAN word time",
+   "unsure": [
+    "onset interpolated (sources out of order)",
+    "sources spread 1.43 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 137.34,
+    "turbo": 135.68,
+    "caps": 135.91,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "well,",
+   "start": 136.3,
+   "end": 136.31,
+   "t_upload": 1496.3,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by +0.78; whisper-small put it inside a measured silence (136.78), moved before the gap using captions/C-SPAN word time",
+   "unsure": [
+    "onset interpolated (sources out of order)",
+    "sources spread 1.55 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 137.56,
+    "turbo": 135.79,
+    "caps": 136.01,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "I",
+   "start": 136.31,
+   "end": 136.41,
+   "t_upload": 1496.31,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by +0.85; whisper-small put it inside a measured silence (137.16), moved before the gap using captions/C-SPAN word time",
+   "unsure": [
+    "sources spread 1.70 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 138.01,
+    "turbo": 136.12,
+    "caps": 136.31,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "know.",
+   "start": 136.41,
+   "end": 136.62,
+   "t_upload": 1496.41,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by +0.94; whisper-small put it inside a measured silence (137.35), moved before the gap using captions/C-SPAN word time",
+   "unsure": [
+    "sources spread 1.88 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 138.29,
+    "turbo": 136.17,
+    "caps": 136.41,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "Of",
+   "start": 140.3,
+   "end": 140.5,
+   "t_upload": 1500.3,
+   "env_checked": true,
+   "basis": "median(small/captions/cspan j-words); small off by -0.88; onset snapped to envelope (was 139.52)",
+   "unsure": [],
+   "src": {
+    "small": 138.64,
+    "turbo": 140.18,
+    "caps": 140.41,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "all",
+   "start": 140.5,
+   "end": 140.7,
+   "t_upload": 1500.5,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -0.82; interpolated",
+   "unsure": [
+    "onset interpolated after the phrase start was moved to the envelope onset",
+    "sources spread 1.64 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 138.87,
+    "turbo": 140.18,
+    "caps": 140.51,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "the",
+   "start": 140.7,
+   "end": 140.9,
+   "t_upload": 1500.7,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -0.73; interpolated",
+   "unsure": [
+    "onset interpolated after the phrase start was moved to the envelope onset",
+    "sources spread 1.46 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 139.25,
+    "turbo": 140.18,
+    "caps": 140.71,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "responsibilities",
+   "start": 140.9,
+   "end": 141.5,
+   "t_upload": 1500.9,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -0.62; interpolated",
+   "unsure": [
+    "onset interpolated after the phrase start was moved to the envelope onset",
+    "sources spread 1.24 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 139.57,
+    "turbo": 140.18,
+    "caps": 140.81,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "that",
+   "start": 141.5,
+   "end": 141.67,
+   "t_upload": 1501.5,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 141.5,
+    "turbo": 140.18,
+    "caps": 141.41,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "come",
+   "start": 141.67,
+   "end": 141.84,
+   "t_upload": 1501.67,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 141.67,
+    "turbo": 140.18,
+    "caps": 141.51,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "with",
+   "start": 141.84,
+   "end": 142.22,
+   "t_upload": 1501.84,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 141.84,
+    "turbo": 140.18,
+    "caps": 141.71,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "being",
+   "start": 142.22,
+   "end": 142.26,
+   "t_upload": 1502.22,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 142.22,
+    "turbo": 140.3,
+    "caps": 141.91,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "Speaker",
+   "start": 142.26,
+   "end": 142.55,
+   "t_upload": 1502.26,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 142.26,
+    "turbo": 140.94,
+    "caps": 142.21,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "of",
+   "start": 142.55,
+   "end": 142.6,
+   "t_upload": 1502.55,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 142.55,
+    "turbo": 141.53,
+    "caps": 142.51,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "the",
+   "start": 142.6,
+   "end": 142.72,
+   "t_upload": 1502.6,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 142.6,
+    "turbo": 141.73,
+    "caps": 142.51,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "House,",
+   "start": 142.72,
+   "end": 142.93,
+   "t_upload": 1502.72,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 142.72,
+    "turbo": 142.07,
+    "caps": 142.61,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "this",
+   "start": 142.93,
+   "end": 143.1,
+   "t_upload": 1502.93,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 142.93,
+    "turbo": 142.82,
+    "caps": 142.81,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "is",
+   "start": 143.1,
+   "end": 143.18,
+   "t_upload": 1503.1,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 143.1,
+    "turbo": 143.05,
+    "caps": 143.01,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "one",
+   "start": 143.18,
+   "end": 143.3,
+   "t_upload": 1503.18,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 143.18,
+    "turbo": 143.12,
+    "caps": 143.21,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "of",
+   "start": 143.3,
+   "end": 143.39,
+   "t_upload": 1503.3,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 143.3,
+    "turbo": 143.27,
+    "caps": 143.31,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "the",
+   "start": 143.39,
+   "end": 143.5,
+   "t_upload": 1503.39,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 143.39,
+    "turbo": 143.37,
+    "caps": 143.41,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "ones",
+   "start": 143.5,
+   "end": 143.67,
+   "t_upload": 1503.5,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 143.5,
+    "turbo": 143.59,
+    "caps": 143.51,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "that",
+   "start": 143.67,
+   "end": 143.9,
+   "t_upload": 1503.67,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 143.67,
+    "turbo": 143.72,
+    "caps": 143.81,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "we",
+   "start": 143.9,
+   "end": 144.0,
+   "t_upload": 1503.9,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 143.9,
+    "turbo": 143.92,
+    "caps": 143.91,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "look",
+   "start": 144.0,
+   "end": 144.24,
+   "t_upload": 1504.0,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 144.0,
+    "turbo": 144.22,
+    "caps": 144.01,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "forward",
+   "start": 144.24,
+   "end": 144.76,
+   "t_upload": 1504.24,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 144.24,
+    "turbo": 144.29,
+    "caps": 144.11,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "to",
+   "start": 144.76,
+   "end": 144.78,
+   "t_upload": 1504.76,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 144.76,
+    "turbo": 144.6,
+    "caps": 144.41,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "every",
+   "start": 144.78,
+   "end": 145.08,
+   "t_upload": 1504.78,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 144.78,
+    "turbo": 144.67,
+    "caps": 144.81,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "year.",
+   "start": 145.08,
+   "end": 145.32,
+   "t_upload": 1505.08,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 145.08,
+    "turbo": 144.91,
+    "caps": 145.01,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "The",
+   "start": 145.32,
+   "end": 145.5,
+   "t_upload": 1505.32,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 145.32,
+    "turbo": 145.4,
+    "caps": 145.31,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "tradition",
+   "start": 145.5,
+   "end": 146.05,
+   "t_upload": 1505.5,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 145.5,
+    "turbo": 145.56,
+    "caps": 145.41,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "really",
+   "start": 146.05,
+   "end": 146.41,
+   "t_upload": 1506.05,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 146.05,
+    "turbo": 146.16,
+    "caps": 145.81,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "does",
+   "start": 146.41,
+   "end": 146.65,
+   "t_upload": 1506.41,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 146.41,
+    "turbo": 146.45,
+    "caps": 146.01,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "capture",
+   "start": 146.65,
+   "end": 146.78,
+   "t_upload": 1506.65,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 146.65,
+    "turbo": 146.58,
+    "caps": 146.21,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "the",
+   "start": 147.2,
+   "end": 147.25,
+   "t_upload": 1507.2,
+   "env_checked": true,
+   "basis": "whisper-small; onset snapped to envelope (was 147.07)",
+   "unsure": [],
+   "src": {
+    "small": 147.07,
+    "turbo": 146.96,
+    "caps": 147.11,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "very",
+   "start": 147.34,
+   "end": 147.49,
+   "t_upload": 1507.34,
+   "env_checked": false,
+   "basis": "whisper-small; interpolated",
+   "unsure": [
+    "onset interpolated after the phrase start was moved to the envelope onset"
+   ],
+   "src": {
+    "small": 147.25,
+    "turbo": 147.12,
+    "caps": 147.21,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "best",
+   "start": 147.49,
+   "end": 147.7,
+   "t_upload": 1507.49,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 147.49,
+    "turbo": 147.33,
+    "caps": 147.41,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "of",
+   "start": 147.7,
+   "end": 147.94,
+   "t_upload": 1507.7,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 147.7,
+    "turbo": 147.54,
+    "caps": 147.81,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "the",
+   "start": 147.94,
+   "end": 148.0,
+   "t_upload": 1507.94,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 147.94,
+    "turbo": 147.64,
+    "caps": 147.91,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "American",
+   "start": 148.0,
+   "end": 148.31,
+   "t_upload": 1508.0,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 148.0,
+    "turbo": 147.8,
+    "caps": 147.91,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "spirit,",
+   "start": 148.31,
+   "end": 148.73,
+   "t_upload": 1508.31,
+   "env_checked": false,
+   "basis": "whisper-small; whisper-small put it inside a measured silence (148.76), moved before the gap using captions/C-SPAN word time",
+   "unsure": [],
+   "src": {
+    "small": 148.76,
+    "turbo": 148.27,
+    "caps": 148.31,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "and",
+   "start": 149.56,
+   "end": 149.75,
+   "t_upload": 1509.56,
+   "env_checked": true,
+   "basis": "whisper-small; onset snapped to envelope (was 149.29)",
+   "unsure": [],
+   "src": {
+    "small": 149.29,
+    "turbo": 148.81,
+    "caps": 149.51,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "even",
+   "start": 149.75,
+   "end": 149.93,
+   "t_upload": 1509.75,
+   "env_checked": false,
+   "basis": "whisper-small; interpolated",
+   "unsure": [
+    "onset interpolated after the phrase start was moved to the envelope onset"
+   ],
+   "src": {
+    "small": 149.56,
+    "turbo": 149.0,
+    "caps": 149.61,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "free",
+   "start": 149.93,
+   "end": 150.4,
+   "t_upload": 1509.93,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 149.93,
+    "turbo": 149.51,
+    "caps": 149.81,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "speech.",
+   "start": 150.4,
+   "end": 150.6,
+   "t_upload": 1510.4,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 150.4,
+    "turbo": 149.68,
+    "caps": 150.01,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "And",
+   "start": 151.09,
+   "end": 151.12,
+   "t_upload": 1511.09,
+   "env_checked": true,
+   "basis": "whisper-small; onset snapped to envelope (was 150.87)",
+   "unsure": [],
+   "src": {
+    "small": 150.87,
+    "turbo": 151.38,
+    "caps": 151.21,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "tonight,",
+   "start": 151.38,
+   "end": 152.11,
+   "t_upload": 1511.38,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 151.38,
+    "turbo": 151.38,
+    "caps": 151.71,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "of",
+   "start": 152.11,
+   "end": 152.28,
+   "t_upload": 1512.11,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 152.11,
+    "turbo": 151.38,
+    "caps": 152.11,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "course,",
+   "start": 152.28,
+   "end": 152.73,
+   "t_upload": 1512.28,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 152.28,
+    "turbo": 151.47,
+    "caps": 152.21,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "marks",
+   "start": 153.52,
+   "end": 153.56,
+   "t_upload": 1513.52,
+   "env_checked": true,
+   "basis": "whisper-small; onset snapped to envelope (was 153.07)",
+   "unsure": [],
+   "src": {
+    "small": 153.07,
+    "turbo": 152.14,
+    "caps": 153.51,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "the",
+   "start": 153.72,
+   "end": 153.92,
+   "t_upload": 1513.72,
+   "env_checked": false,
+   "basis": "whisper-small; interpolated",
+   "unsure": [
+    "onset interpolated after the phrase start was moved to the envelope onset"
+   ],
+   "src": {
+    "small": 153.56,
+    "turbo": 152.42,
+    "caps": 153.71,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "beginning",
+   "start": 153.92,
+   "end": 154.33,
+   "t_upload": 1513.92,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 153.92,
+    "turbo": 152.61,
+    "caps": 153.91,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "of",
+   "start": 154.33,
+   "end": 154.43,
+   "t_upload": 1514.33,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 154.33,
+    "turbo": 153.27,
+    "caps": 154.31,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "the",
+   "start": 154.43,
+   "end": 154.68,
+   "t_upload": 1514.43,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 154.43,
+    "turbo": 153.4,
+    "caps": 154.41,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "Christmas",
+   "start": 154.68,
+   "end": 155.0,
+   "t_upload": 1514.68,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 154.68,
+    "turbo": 153.61,
+    "caps": 154.51,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "season",
+   "start": 155.0,
+   "end": 155.27,
+   "t_upload": 1515.0,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 155.0,
+    "turbo": 154.26,
+    "caps": 154.91,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "here",
+   "start": 155.27,
+   "end": 155.45,
+   "t_upload": 1515.27,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 155.27,
+    "turbo": 154.79,
+    "caps": 155.31,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "on",
+   "start": 155.45,
+   "end": 155.54,
+   "t_upload": 1515.45,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 155.45,
+    "turbo": 154.97,
+    "caps": 155.41,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "Capitol",
+   "start": 155.54,
+   "end": 155.86,
+   "t_upload": 1515.54,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 155.54,
+    "turbo": 155.49,
+    "caps": 155.61,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "Hill.",
+   "start": 155.86,
+   "end": 156.04,
+   "t_upload": 1515.86,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 155.86,
+    "turbo": 155.61,
+    "caps": 156.01,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "It's",
+   "start": 156.04,
+   "end": 156.26,
+   "t_upload": 1516.04,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 156.04,
+    "turbo": 156.3,
+    "caps": 156.21,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "a",
+   "start": 156.26,
+   "end": 156.32,
+   "t_upload": 1516.26,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 156.26,
+    "turbo": 156.38,
+    "caps": 156.31,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "very",
+   "start": 156.32,
+   "end": 156.44,
+   "t_upload": 1516.32,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 156.32,
+    "turbo": 156.43,
+    "caps": 156.41,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "special",
+   "start": 156.44,
+   "end": 156.84,
+   "t_upload": 1516.44,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 156.44,
+    "turbo": 156.61,
+    "caps": 156.61,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "time",
+   "start": 156.84,
+   "end": 157.22,
+   "t_upload": 1516.84,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 156.84,
+    "turbo": 157.06,
+    "caps": 157.01,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "for",
+   "start": 157.22,
+   "end": 157.47,
+   "t_upload": 1517.22,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 157.22,
+    "turbo": 157.15,
+    "caps": 157.21,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "all",
+   "start": 157.47,
+   "end": 157.71,
+   "t_upload": 1517.47,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 157.47,
+    "turbo": 157.35,
+    "caps": 157.41,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "of",
+   "start": 157.71,
+   "end": 157.79,
+   "t_upload": 1517.71,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 157.71,
+    "turbo": 157.43,
+    "caps": 157.51,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "us.",
+   "start": 157.79,
+   "end": 157.81,
+   "t_upload": 1517.79,
+   "env_checked": false,
+   "basis": "whisper-small; whisper-small put it inside a measured silence (157.98), moved before the gap using captions/C-SPAN word time",
+   "unsure": [
+    "onset interpolated (sources out of order)"
+   ],
+   "src": {
+    "small": 157.98,
+    "turbo": 157.52,
+    "caps": 157.61,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "But",
+   "start": 158.45,
+   "end": 158.53,
+   "t_upload": 1518.45,
+   "env_checked": true,
+   "basis": "whisper-small; onset snapped to envelope (was 158.04)",
+   "unsure": [],
+   "src": {
+    "small": 158.04,
+    "turbo": 158.38,
+    "caps": 158.41,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "this",
+   "start": 158.53,
+   "end": 158.62,
+   "t_upload": 1518.53,
+   "env_checked": false,
+   "basis": "whisper-small; interpolated",
+   "unsure": [
+    "onset interpolated after the phrase start was moved to the envelope onset"
+   ],
+   "src": {
+    "small": 158.3,
+    "turbo": 158.38,
+    "caps": 158.51,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "Christmas,",
+   "start": 158.62,
+   "end": 159.38,
+   "t_upload": 1518.62,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 158.62,
+    "turbo": 158.38,
+    "caps": 158.71,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "of",
+   "start": 159.38,
+   "end": 159.62,
+   "t_upload": 1519.38,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 159.38,
+    "turbo": 159.1,
+    "caps": 159.11,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "course,",
+   "start": 159.62,
+   "end": 159.7,
+   "t_upload": 1519.62,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 159.62,
+    "turbo": 159.14,
+    "caps": 159.21,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "as",
+   "start": 159.7,
+   "end": 160.0,
+   "t_upload": 1519.7,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); no small match",
+   "unsure": [
+    "onset interpolated (sources out of order)",
+    "single timing source"
+   ],
+   "src": {
+    "small": null,
+    "turbo": 159.6,
+    "caps": null,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "the",
+   "start": 160.2,
+   "end": 160.52,
+   "t_upload": 1520.2,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 160.2,
+    "turbo": 159.72,
+    "caps": 160.41,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "great",
+   "start": 160.52,
+   "end": 160.72,
+   "t_upload": 1520.52,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 160.52,
+    "turbo": 159.91,
+    "caps": 160.51,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "Secretary",
+   "start": 160.72,
+   "end": 161.33,
+   "t_upload": 1520.72,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 160.72,
+    "turbo": 160.27,
+    "caps": 160.71,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "Rollins",
+   "start": 161.33,
+   "end": 161.54,
+   "t_upload": 1521.33,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 161.33,
+    "turbo": 160.81,
+    "caps": 161.11,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "referenced,",
+   "start": 161.61,
+   "end": 162.22,
+   "t_upload": 1521.61,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); no small match",
+   "unsure": [
+    "single timing source"
+   ],
+   "src": {
+    "small": null,
+    "turbo": 161.25,
+    "caps": 161.61,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "also",
+   "start": 162.74,
+   "end": 162.89,
+   "t_upload": 1522.74,
+   "env_checked": true,
+   "basis": "whisper-small; onset snapped to envelope (was 162.30)",
+   "unsure": [],
+   "src": {
+    "small": 162.3,
+    "turbo": 162.08,
+    "caps": 162.71,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "carries",
+   "start": 162.89,
+   "end": 163.05,
+   "t_upload": 1522.89,
+   "env_checked": false,
+   "basis": "whisper-small; interpolated",
+   "unsure": [
+    "onset interpolated after the phrase start was moved to the envelope onset"
+   ],
+   "src": {
+    "small": 162.59,
+    "turbo": 162.49,
+    "caps": 163.01,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "a",
+   "start": 163.05,
+   "end": 163.14,
+   "t_upload": 1523.05,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 163.05,
+    "turbo": 162.93,
+    "caps": 163.31,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "special",
+   "start": 163.14,
+   "end": 163.65,
+   "t_upload": 1523.14,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 163.14,
+    "turbo": 163.0,
+    "caps": 163.41,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "significance",
+   "start": 163.65,
+   "end": 164.61,
+   "t_upload": 1523.65,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 163.65,
+    "turbo": 163.53,
+    "caps": 164.01,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "in",
+   "start": 164.61,
+   "end": 164.74,
+   "t_upload": 1524.61,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 164.61,
+    "turbo": 164.48,
+    "caps": 164.81,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "the",
+   "start": 164.74,
+   "end": 164.96,
+   "t_upload": 1524.74,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 164.74,
+    "turbo": 164.62,
+    "caps": 164.91,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "history",
+   "start": 164.96,
+   "end": 165.61,
+   "t_upload": 1524.96,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 164.96,
+    "turbo": 164.82,
+    "caps": 165.01,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "of",
+   "start": 165.61,
+   "end": 165.65,
+   "t_upload": 1525.61,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 165.61,
+    "turbo": 165.32,
+    "caps": 165.51,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "our",
+   "start": 165.65,
+   "end": 165.86,
+   "t_upload": 1525.65,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 165.65,
+    "turbo": 165.47,
+    "caps": 165.71,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "great",
+   "start": 165.86,
+   "end": 166.16,
+   "t_upload": 1525.86,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 165.86,
+    "turbo": 165.82,
+    "caps": 165.91,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "nation",
+   "start": 166.16,
+   "end": 166.86,
+   "t_upload": 1526.16,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 166.16,
+    "turbo": 166.04,
+    "caps": 166.11,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "as",
+   "start": 166.86,
+   "end": 166.92,
+   "t_upload": 1526.86,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 166.86,
+    "turbo": 166.5,
+    "caps": 166.51,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "we",
+   "start": 166.92,
+   "end": 167.03,
+   "t_upload": 1526.92,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 166.92,
+    "turbo": 166.86,
+    "caps": 166.61,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "close",
+   "start": 167.03,
+   "end": 167.36,
+   "t_upload": 1527.03,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 167.03,
+    "turbo": 166.88,
+    "caps": 166.81,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "America's",
+   "start": 167.79,
+   "end": 168.26,
+   "t_upload": 1527.79,
+   "env_checked": true,
+   "basis": "whisper-small; onset snapped to envelope (was 167.48)",
+   "unsure": [],
+   "src": {
+    "small": 167.48,
+    "turbo": 167.32,
+    "caps": 167.71,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "250th",
+   "start": 168.26,
+   "end": 169.04,
+   "t_upload": 1528.26,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 168.26,
+    "turbo": 168.06,
+    "caps": 168.11,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "birthday",
+   "start": 169.58,
+   "end": 169.91,
+   "t_upload": 1529.58,
+   "env_checked": true,
+   "basis": "whisper-small; onset snapped to envelope (was 169.23)",
+   "unsure": [],
+   "src": {
+    "small": 169.23,
+    "turbo": 168.97,
+    "caps": 169.51,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "year.",
+   "start": 169.91,
+   "end": 170.29,
+   "t_upload": 1529.91,
+   "env_checked": false,
+   "basis": "whisper-small; whisper-small put it inside a measured silence (170.27), moved before the gap using captions/C-SPAN word time",
+   "unsure": [],
+   "src": {
+    "small": 170.27,
+    "turbo": 169.64,
+    "caps": 169.91,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "There's",
+   "start": 170.96,
+   "end": 171.04,
+   "t_upload": 1530.96,
+   "env_checked": true,
+   "basis": "whisper-small; onset snapped to envelope (was 170.36)",
+   "unsure": [],
+   "src": {
+    "small": 170.36,
+    "turbo": 170.68,
+    "caps": 170.91,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "another",
+   "start": 171.04,
+   "end": 171.5,
+   "t_upload": 1531.04,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 171.04,
+    "turbo": 171.39,
+    "caps": 171.11,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "irony",
+   "start": 171.5,
+   "end": 171.84,
+   "t_upload": 1531.5,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 171.5,
+    "turbo": 171.44,
+    "caps": 171.41,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "here.",
+   "start": 171.84,
+   "end": 172.04,
+   "t_upload": 1531.84,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 171.84,
+    "turbo": 171.76,
+    "caps": 171.81,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "I",
+   "start": 172.04,
+   "end": 172.11,
+   "t_upload": 1532.04,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 172.04,
+    "turbo": 172.02,
+    "caps": 172.01,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "was",
+   "start": 172.11,
+   "end": 172.31,
+   "t_upload": 1532.11,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 172.11,
+    "turbo": 172.09,
+    "caps": 172.01,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "told",
+   "start": 172.31,
+   "end": 172.8,
+   "t_upload": 1532.31,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 172.31,
+    "turbo": 172.29,
+    "caps": 172.21,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "this",
+   "start": 172.8,
+   "end": 172.88,
+   "t_upload": 1532.8,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 172.8,
+    "turbo": 172.78,
+    "caps": 172.41,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "tree",
+   "start": 172.88,
+   "end": 173.16,
+   "t_upload": 1532.88,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 172.88,
+    "turbo": 172.86,
+    "caps": 172.61,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "is",
+   "start": 173.16,
+   "end": 173.3,
+   "t_upload": 1533.16,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 173.16,
+    "turbo": 173.14,
+    "caps": 172.81,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "exactly",
+   "start": 173.3,
+   "end": 173.8,
+   "t_upload": 1533.3,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 173.3,
+    "turbo": 173.28,
+    "caps": 172.91,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "76",
+   "start": 173.8,
+   "end": 174.23,
+   "t_upload": 1533.8,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 173.8,
+    "turbo": 173.77,
+    "caps": 173.51,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "feet",
+   "start": 174.23,
+   "end": 174.51,
+   "t_upload": 1534.23,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [
+    "single timing source"
+   ],
+   "src": {
+    "small": 174.23,
+    "turbo": 174.19,
+    "caps": null,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "tall,",
+   "start": 174.51,
+   "end": 174.83,
+   "t_upload": 1534.51,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 174.51,
+    "turbo": 174.47,
+    "caps": 174.61,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "and",
+   "start": 175.54,
+   "end": 175.73,
+   "t_upload": 1535.54,
+   "env_checked": true,
+   "basis": "whisper-small; onset snapped to envelope (was 174.91)",
+   "unsure": [],
+   "src": {
+    "small": 174.91,
+    "turbo": 174.89,
+    "caps": 175.51,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "of",
+   "start": 175.73,
+   "end": 175.93,
+   "t_upload": 1535.73,
+   "env_checked": false,
+   "basis": "whisper-small; interpolated",
+   "unsure": [
+    "onset interpolated after the phrase start was moved to the envelope onset"
+   ],
+   "src": {
+    "small": 175.13,
+    "turbo": 175.24,
+    "caps": 175.61,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "course,",
+   "start": 175.93,
+   "end": 176.12,
+   "t_upload": 1535.93,
+   "env_checked": false,
+   "basis": "whisper-small; interpolated",
+   "unsure": [
+    "onset interpolated after the phrase start was moved to the envelope onset"
+   ],
+   "src": {
+    "small": 175.31,
+    "turbo": 175.41,
+    "caps": 175.61,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "all",
+   "start": 176.12,
+   "end": 176.15,
+   "t_upload": 1536.12,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 176.12,
+    "turbo": 176.13,
+    "caps": 175.91,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "this",
+   "start": 176.15,
+   "end": 176.48,
+   "t_upload": 1536.15,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 176.15,
+    "turbo": 176.15,
+    "caps": 176.11,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "began",
+   "start": 176.48,
+   "end": 176.93,
+   "t_upload": 1536.48,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 176.48,
+    "turbo": 176.44,
+    "caps": 176.21,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "in",
+   "start": 176.93,
+   "end": 177.14,
+   "t_upload": 1536.93,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 176.93,
+    "turbo": 176.78,
+    "caps": 176.61,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "1776.",
+   "start": 177.14,
+   "end": 178.15,
+   "t_upload": 1537.14,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 177.14,
+    "turbo": 176.92,
+    "caps": 176.81,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "But",
+   "start": 179.0,
+   "end": 179.08,
+   "t_upload": 1539.0,
+   "env_checked": true,
+   "basis": "median(small/captions/cspan j-words); small off by -0.36; onset snapped to envelope (was 178.55)",
+   "unsure": [],
+   "src": {
+    "small": 178.19,
+    "turbo": 178.62,
+    "caps": 178.91,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "it",
+   "start": 179.08,
+   "end": 179.16,
+   "t_upload": 1539.08,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -0.32; interpolated",
+   "unsure": [
+    "onset interpolated after the phrase start was moved to the envelope onset",
+    "sources spread 0.65 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 178.36,
+    "turbo": 178.62,
+    "caps": 179.01,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "was",
+   "start": 179.16,
+   "end": 179.24,
+   "t_upload": 1539.16,
+   "env_checked": false,
+   "basis": "whisper-small; interpolated",
+   "unsure": [
+    "onset interpolated after the phrase start was moved to the envelope onset",
+    "sources spread 0.59 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 178.52,
+    "turbo": 178.62,
+    "caps": 179.11,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "on",
+   "start": 179.24,
+   "end": 179.31,
+   "t_upload": 1539.24,
+   "env_checked": false,
+   "basis": "whisper-small; interpolated",
+   "unsure": [
+    "onset interpolated after the phrase start was moved to the envelope onset",
+    "sources spread 0.55 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 178.76,
+    "turbo": 178.62,
+    "caps": 179.31,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "Christmas",
+   "start": 179.31,
+   "end": 179.66,
+   "t_upload": 1539.31,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -0.40",
+   "unsure": [
+    "sources spread 0.79 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 178.92,
+    "turbo": 178.7,
+    "caps": 179.71,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "night",
+   "start": 179.66,
+   "end": 180.07,
+   "t_upload": 1539.66,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 179.66,
+    "turbo": 179.38,
+    "caps": 180.11,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "250",
+   "start": 180.07,
+   "end": 180.81,
+   "t_upload": 1540.07,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 180.07,
+    "turbo": 179.68,
+    "caps": 180.41,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "years",
+   "start": 180.81,
+   "end": 181.28,
+   "t_upload": 1540.81,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 180.81,
+    "turbo": 180.31,
+    "caps": 181.01,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "ago,",
+   "start": 181.28,
+   "end": 181.8,
+   "t_upload": 1541.28,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 181.28,
+    "turbo": 180.66,
+    "caps": 181.31,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "as",
+   "start": 181.8,
+   "end": 181.88,
+   "t_upload": 1541.8,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [
+    "single timing source"
+   ],
+   "src": {
+    "small": 181.8,
+    "turbo": 181.02,
+    "caps": null,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "Secretary",
+   "start": 181.88,
+   "end": 182.3,
+   "t_upload": 1541.88,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 181.88,
+    "turbo": 181.15,
+    "caps": 181.81,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "Rollins",
+   "start": 182.3,
+   "end": 182.68,
+   "t_upload": 1542.3,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 182.3,
+    "turbo": 181.78,
+    "caps": 182.21,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "referenced,",
+   "start": 182.81,
+   "end": 182.98,
+   "t_upload": 1542.81,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); no small match",
+   "unsure": [
+    "single timing source"
+   ],
+   "src": {
+    "small": null,
+    "turbo": 182.27,
+    "caps": 182.81,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "that",
+   "start": 183.65,
+   "end": 183.82,
+   "t_upload": 1543.65,
+   "env_checked": true,
+   "basis": "median(small/captions/cspan j-words); no small match; onset snapped to envelope (was 183.18)",
+   "unsure": [],
+   "src": {
+    "small": null,
+    "turbo": 183.18,
+    "caps": null,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "General",
+   "start": 183.82,
+   "end": 184.0,
+   "t_upload": 1543.82,
+   "env_checked": false,
+   "basis": "whisper-small; interpolated",
+   "unsure": [
+    "onset interpolated after the phrase start was moved to the envelope onset"
+   ],
+   "src": {
+    "small": 183.43,
+    "turbo": 183.39,
+    "caps": 183.71,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "George",
+   "start": 184.0,
+   "end": 184.29,
+   "t_upload": 1544.0,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 184.0,
+    "turbo": 183.77,
+    "caps": 183.91,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "Washington",
+   "start": 184.29,
+   "end": 184.9,
+   "t_upload": 1544.29,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 184.29,
+    "turbo": 184.1,
+    "caps": 184.21,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "and",
+   "start": 184.9,
+   "end": 184.98,
+   "t_upload": 1544.9,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 184.9,
+    "turbo": null,
+    "caps": 184.71,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "his",
+   "start": 184.98,
+   "end": 185.06,
+   "t_upload": 1544.98,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); no small match",
+   "unsure": [
+    "onset interpolated (sources out of order)",
+    "single timing source"
+   ],
+   "src": {
+    "small": null,
+    "turbo": null,
+    "caps": 184.81,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "men",
+   "start": 185.06,
+   "end": 185.22,
+   "t_upload": 1545.06,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); no small match",
+   "unsure": [
+    "onset interpolated (sources out of order)",
+    "single timing source"
+   ],
+   "src": {
+    "small": null,
+    "turbo": null,
+    "caps": 184.91,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "crossed",
+   "start": 185.73,
+   "end": 185.99,
+   "t_upload": 1545.73,
+   "env_checked": true,
+   "basis": "whisper-small; onset snapped to envelope (was 185.64)",
+   "unsure": [],
+   "src": {
+    "small": 185.64,
+    "turbo": 185.22,
+    "caps": 185.61,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "the",
+   "start": 185.99,
+   "end": 186.18,
+   "t_upload": 1545.99,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 185.99,
+    "turbo": 186.02,
+    "caps": 186.01,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "icy",
+   "start": 186.18,
+   "end": 186.37,
+   "t_upload": 1546.18,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 186.18,
+    "turbo": 186.07,
+    "caps": 186.21,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "Delaware",
+   "start": 186.37,
+   "end": 186.88,
+   "t_upload": 1546.37,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 186.37,
+    "turbo": 186.26,
+    "caps": 186.51,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "and",
+   "start": 186.88,
+   "end": 187.26,
+   "t_upload": 1546.88,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 186.88,
+    "turbo": 187.1,
+    "caps": 187.01,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "won",
+   "start": 187.26,
+   "end": 187.35,
+   "t_upload": 1547.26,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 187.26,
+    "turbo": 187.12,
+    "caps": 187.21,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "a",
+   "start": 187.35,
+   "end": 187.4,
+   "t_upload": 1547.35,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 187.35,
+    "turbo": 187.28,
+    "caps": 187.31,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "victory",
+   "start": 187.4,
+   "end": 188.16,
+   "t_upload": 1547.4,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 187.4,
+    "turbo": 187.34,
+    "caps": 187.41,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "that",
+   "start": 188.16,
+   "end": 188.23,
+   "t_upload": 1548.16,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 188.16,
+    "turbo": 187.76,
+    "caps": 188.21,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "turned",
+   "start": 188.23,
+   "end": 188.68,
+   "t_upload": 1548.23,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 188.23,
+    "turbo": 188.0,
+    "caps": 188.41,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "the",
+   "start": 188.68,
+   "end": 188.9,
+   "t_upload": 1548.68,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 188.68,
+    "turbo": 188.39,
+    "caps": 188.71,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "tide",
+   "start": 188.9,
+   "end": 189.23,
+   "t_upload": 1548.9,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 188.9,
+    "turbo": 188.54,
+    "caps": 188.81,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "of",
+   "start": 189.23,
+   "end": 189.35,
+   "t_upload": 1549.23,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 189.23,
+    "turbo": 188.8,
+    "caps": 189.21,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "the",
+   "start": 189.35,
+   "end": 189.57,
+   "t_upload": 1549.35,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 189.35,
+    "turbo": 188.9,
+    "caps": 189.31,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "Revolutionary",
+   "start": 189.57,
+   "end": 189.74,
+   "t_upload": 1549.57,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 189.57,
+    "turbo": 189.08,
+    "caps": 189.41,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "War.",
+   "start": 189.74,
+   "end": 189.99,
+   "t_upload": 1549.74,
+   "env_checked": false,
+   "basis": "whisper-small; whisper-small put it inside a measured silence (190.56), moved before the gap using interpolation",
+   "unsure": [
+    "onset interpolated before a measured gap",
+    "sources spread 0.55 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 190.56,
+    "turbo": 189.87,
+    "caps": 190.01,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "The",
+   "start": 191.14,
+   "end": 191.19,
+   "t_upload": 1551.14,
+   "env_checked": true,
+   "basis": "whisper-small; onset snapped to envelope (was 190.81)",
+   "unsure": [],
+   "src": {
+    "small": 190.81,
+    "turbo": 191.02,
+    "caps": 191.11,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "men",
+   "start": 191.19,
+   "end": 191.23,
+   "t_upload": 1551.19,
+   "env_checked": false,
+   "basis": "whisper-small; interpolated",
+   "unsure": [
+    "onset interpolated after the phrase start was moved to the envelope onset"
+   ],
+   "src": {
+    "small": 191.0,
+    "turbo": 191.02,
+    "caps": 191.41,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "in",
+   "start": 191.23,
+   "end": 191.51,
+   "t_upload": 1551.23,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 191.23,
+    "turbo": 191.02,
+    "caps": 191.61,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "those",
+   "start": 191.51,
+   "end": 191.84,
+   "t_upload": 1551.51,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 191.51,
+    "turbo": 191.02,
+    "caps": 191.71,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "boats",
+   "start": 191.84,
+   "end": 192.16,
+   "t_upload": 1551.84,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 191.84,
+    "turbo": 191.15,
+    "caps": 191.91,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "were",
+   "start": 192.16,
+   "end": 192.43,
+   "t_upload": 1552.16,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 192.16,
+    "turbo": 191.76,
+    "caps": 192.21,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "no",
+   "start": 192.43,
+   "end": 192.92,
+   "t_upload": 1552.43,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 192.43,
+    "turbo": 191.78,
+    "caps": 192.31,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "summertime",
+   "start": 192.92,
+   "end": 193.29,
+   "t_upload": 1552.92,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 192.92,
+    "turbo": 191.89,
+    "caps": 192.51,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "soldiers.",
+   "start": 193.29,
+   "end": 193.57,
+   "t_upload": 1553.29,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 193.29,
+    "turbo": 192.58,
+    "caps": 193.01,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "They",
+   "start": 194.2,
+   "end": 194.31,
+   "t_upload": 1554.2,
+   "env_checked": true,
+   "basis": "whisper-small; onset snapped to envelope (was 193.86)",
+   "unsure": [],
+   "src": {
+    "small": 193.86,
+    "turbo": 194.1,
+    "caps": 194.11,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "were",
+   "start": 194.31,
+   "end": 194.42,
+   "t_upload": 1554.31,
+   "env_checked": false,
+   "basis": "whisper-small; interpolated",
+   "unsure": [
+    "onset interpolated after the phrase start was moved to the envelope onset"
+   ],
+   "src": {
+    "small": 194.14,
+    "turbo": 194.39,
+    "caps": 194.21,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "true",
+   "start": 194.42,
+   "end": 194.7,
+   "t_upload": 1554.42,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 194.42,
+    "turbo": 194.86,
+    "caps": 194.31,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "patriots,",
+   "start": 194.7,
+   "end": 195.27,
+   "t_upload": 1554.7,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 194.7,
+    "turbo": 195.03,
+    "caps": 194.61,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "willing",
+   "start": 195.89,
+   "end": 196.08,
+   "t_upload": 1555.89,
+   "env_checked": true,
+   "basis": "whisper-small; onset snapped to envelope (was 195.32)",
+   "unsure": [],
+   "src": {
+    "small": 195.32,
+    "turbo": 195.79,
+    "caps": 195.81,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "to",
+   "start": 196.08,
+   "end": 196.27,
+   "t_upload": 1556.08,
+   "env_checked": false,
+   "basis": "whisper-small; interpolated",
+   "unsure": [
+    "onset interpolated after the phrase start was moved to the envelope onset"
+   ],
+   "src": {
+    "small": 195.86,
+    "turbo": 196.33,
+    "caps": 196.11,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "endure",
+   "start": 196.27,
+   "end": 196.6,
+   "t_upload": 1556.27,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 196.27,
+    "turbo": 196.5,
+    "caps": 196.21,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "any",
+   "start": 196.6,
+   "end": 196.88,
+   "t_upload": 1556.6,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 196.6,
+    "turbo": 196.97,
+    "caps": 196.71,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "crisis,",
+   "start": 196.88,
+   "end": 197.57,
+   "t_upload": 1556.88,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 196.88,
+    "turbo": 197.17,
+    "caps": 196.91,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "weather",
+   "start": 198.2,
+   "end": 198.23,
+   "t_upload": 1558.2,
+   "env_checked": true,
+   "basis": "whisper-small; onset snapped to envelope (was 197.64)",
+   "unsure": [],
+   "src": {
+    "small": 197.64,
+    "turbo": 197.77,
+    "caps": 198.11,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "any",
+   "start": 198.37,
+   "end": 198.54,
+   "t_upload": 1558.37,
+   "env_checked": false,
+   "basis": "whisper-small; interpolated",
+   "unsure": [
+    "onset interpolated after the phrase start was moved to the envelope onset"
+   ],
+   "src": {
+    "small": 198.23,
+    "turbo": 198.32,
+    "caps": 198.51,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "storm,",
+   "start": 198.54,
+   "end": 199.06,
+   "t_upload": 1558.54,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 198.54,
+    "turbo": 198.55,
+    "caps": 198.71,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "and",
+   "start": 199.06,
+   "end": 199.13,
+   "t_upload": 1559.06,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [
+    "single timing source"
+   ],
+   "src": {
+    "small": 199.06,
+    "turbo": 199.08,
+    "caps": null,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "withstand",
+   "start": 199.91,
+   "end": 200.3,
+   "t_upload": 1559.91,
+   "env_checked": true,
+   "basis": "whisper-small; onset snapped to envelope (was 199.37)",
+   "unsure": [],
+   "src": {
+    "small": 199.37,
+    "turbo": 199.35,
+    "caps": 199.81,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "any",
+   "start": 200.3,
+   "end": 200.99,
+   "t_upload": 1560.3,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 200.3,
+    "turbo": 200.01,
+    "caps": 200.41,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "trial",
+   "start": 200.99,
+   "end": 201.16,
+   "t_upload": 1560.99,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 200.99,
+    "turbo": 200.24,
+    "caps": 200.71,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "in",
+   "start": 201.16,
+   "end": 201.35,
+   "t_upload": 1561.16,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 201.16,
+    "turbo": 200.68,
+    "caps": 201.41,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "defense",
+   "start": 201.35,
+   "end": 202.02,
+   "t_upload": 1561.35,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 201.35,
+    "turbo": 200.77,
+    "caps": 201.51,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "of",
+   "start": 202.02,
+   "end": 202.21,
+   "t_upload": 1562.02,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 202.02,
+    "turbo": 201.32,
+    "caps": 202.21,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "the",
+   "start": 202.21,
+   "end": 202.52,
+   "t_upload": 1562.21,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 202.21,
+    "turbo": 201.55,
+    "caps": 202.41,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "liberty",
+   "start": 202.52,
+   "end": 203.01,
+   "t_upload": 1562.52,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 202.52,
+    "turbo": 201.69,
+    "caps": 202.51,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "that",
+   "start": 203.01,
+   "end": 203.2,
+   "t_upload": 1563.01,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 203.01,
+    "turbo": 202.23,
+    "caps": 203.01,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "God",
+   "start": 203.2,
+   "end": 203.42,
+   "t_upload": 1563.2,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 203.2,
+    "turbo": 202.6,
+    "caps": 203.21,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "had",
+   "start": 203.42,
+   "end": 203.61,
+   "t_upload": 1563.42,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 203.42,
+    "turbo": 202.77,
+    "caps": 203.51,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "given",
+   "start": 203.61,
+   "end": 203.62,
+   "t_upload": 1563.61,
+   "env_checked": false,
+   "basis": "whisper-small; whisper-small put it inside a measured silence (203.96), moved before the gap using captions/C-SPAN word time",
+   "unsure": [],
+   "src": {
+    "small": 203.96,
+    "turbo": 203.0,
+    "caps": 203.61,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "them.",
+   "start": 203.62,
+   "end": 203.87,
+   "t_upload": 1563.62,
+   "env_checked": false,
+   "basis": "whisper-small; whisper-small put it inside a measured silence (204.01), moved before the gap using interpolation",
+   "unsure": [
+    "onset interpolated before a measured gap"
+   ],
+   "src": {
+    "small": 204.01,
+    "turbo": 203.41,
+    "caps": 203.91,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "It",
+   "start": 205.17,
+   "end": 205.22,
+   "t_upload": 1565.17,
+   "env_checked": true,
+   "basis": "median(small/captions/cspan j-words); small off by -0.41; onset snapped to envelope (was 204.71)",
+   "unsure": [],
+   "src": {
+    "small": 204.3,
+    "turbo": 205.0,
+    "caps": 205.11,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "was",
+   "start": 205.22,
+   "end": 205.28,
+   "t_upload": 1565.22,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -0.38; interpolated",
+   "unsure": [
+    "onset interpolated after the phrase start was moved to the envelope onset",
+    "sources spread 0.77 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 204.44,
+    "turbo": 205.0,
+    "caps": 205.21,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "a",
+   "start": 205.28,
+   "end": 205.33,
+   "t_upload": 1565.28,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -0.33; interpolated",
+   "unsure": [
+    "onset interpolated after the phrase start was moved to the envelope onset",
+    "sources spread 0.65 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 204.66,
+    "turbo": 205.0,
+    "caps": 205.31,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "Christmas",
+   "start": 205.33,
+   "end": 205.39,
+   "t_upload": 1565.33,
+   "env_checked": false,
+   "basis": "whisper-small; interpolated",
+   "unsure": [
+    "onset interpolated after the phrase start was moved to the envelope onset",
+    "sources spread 0.58 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 204.73,
+    "turbo": 205.0,
+    "caps": 205.31,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "miracle",
+   "start": 205.39,
+   "end": 205.91,
+   "t_upload": 1565.39,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 205.39,
+    "turbo": 205.07,
+    "caps": 205.71,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "in",
+   "start": 205.91,
+   "end": 206.07,
+   "t_upload": 1565.91,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 205.91,
+    "turbo": 205.52,
+    "caps": 206.11,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "every",
+   "start": 206.07,
+   "end": 206.48,
+   "t_upload": 1566.07,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 206.07,
+    "turbo": 205.76,
+    "caps": 206.21,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "sense,",
+   "start": 206.48,
+   "end": 206.8,
+   "t_upload": 1566.48,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 206.48,
+    "turbo": 206.05,
+    "caps": 206.41,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "and",
+   "start": 206.8,
+   "end": 207.31,
+   "t_upload": 1566.8,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 206.8,
+    "turbo": 206.45,
+    "caps": 206.91,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "history",
+   "start": 207.31,
+   "end": 207.44,
+   "t_upload": 1567.31,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 207.31,
+    "turbo": 206.65,
+    "caps": 207.01,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "records",
+   "start": 207.44,
+   "end": 207.74,
+   "t_upload": 1567.44,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 207.44,
+    "turbo": 207.11,
+    "caps": 207.41,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "it",
+   "start": 207.74,
+   "end": 208.2,
+   "t_upload": 1567.74,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 207.74,
+    "turbo": 207.57,
+    "caps": 207.81,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "as",
+   "start": 208.2,
+   "end": 208.22,
+   "t_upload": 1568.2,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 208.2,
+    "turbo": 207.7,
+    "caps": 207.91,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "such.",
+   "start": 208.22,
+   "end": 208.39,
+   "t_upload": 1568.22,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 208.22,
+    "turbo": 207.87,
+    "caps": 208.01,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "And",
+   "start": 208.99,
+   "end": 209.09,
+   "t_upload": 1568.99,
+   "env_checked": true,
+   "basis": "whisper-small; onset snapped to envelope (was 208.49)",
+   "unsure": [],
+   "src": {
+    "small": 208.49,
+    "turbo": 208.74,
+    "caps": 208.91,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "it",
+   "start": 209.09,
+   "end": 209.18,
+   "t_upload": 1569.09,
+   "env_checked": false,
+   "basis": "whisper-small; interpolated",
+   "unsure": [
+    "onset interpolated after the phrase start was moved to the envelope onset"
+   ],
+   "src": {
+    "small": 208.71,
+    "turbo": 208.74,
+    "caps": 209.01,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "echoes",
+   "start": 209.18,
+   "end": 209.28,
+   "t_upload": 1569.18,
+   "env_checked": false,
+   "basis": "whisper-small; interpolated",
+   "unsure": [
+    "onset interpolated after the phrase start was moved to the envelope onset"
+   ],
+   "src": {
+    "small": 208.85,
+    "turbo": 208.74,
+    "caps": 209.21,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "the",
+   "start": 209.28,
+   "end": 209.49,
+   "t_upload": 1569.28,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 209.28,
+    "turbo": 209.08,
+    "caps": 209.61,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "greater",
+   "start": 209.49,
+   "end": 209.99,
+   "t_upload": 1569.49,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 209.49,
+    "turbo": 209.5,
+    "caps": 209.71,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "miracle",
+   "start": 209.99,
+   "end": 210.49,
+   "t_upload": 1569.99,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 209.99,
+    "turbo": 209.79,
+    "caps": 210.11,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "we",
+   "start": 210.49,
+   "end": 210.57,
+   "t_upload": 1570.49,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 210.49,
+    "turbo": 210.18,
+    "caps": 210.51,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "celebrate",
+   "start": 210.57,
+   "end": 210.87,
+   "t_upload": 1570.57,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); no small match",
+   "unsure": [
+    "onset interpolated (sources out of order)",
+    "single timing source"
+   ],
+   "src": {
+    "small": null,
+    "turbo": 210.31,
+    "caps": null,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "at",
+   "start": 210.9,
+   "end": 211.14,
+   "t_upload": 1570.9,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); no small match",
+   "unsure": [
+    "single timing source"
+   ],
+   "src": {
+    "small": null,
+    "turbo": 210.9,
+    "caps": null,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "Christmastime,",
+   "start": 211.14,
+   "end": 211.68,
+   "t_upload": 1571.14,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); no small match",
+   "unsure": [
+    "single timing source"
+   ],
+   "src": {
+    "small": null,
+    "turbo": 211.14,
+    "caps": null,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "the",
+   "start": 212.54,
+   "end": 212.66,
+   "t_upload": 1572.54,
+   "env_checked": true,
+   "basis": "whisper-small; onset snapped to envelope (was 212.25)",
+   "unsure": [],
+   "src": {
+    "small": 212.25,
+    "turbo": 211.99,
+    "caps": 212.51,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "birth",
+   "start": 212.66,
+   "end": 212.77,
+   "t_upload": 1572.66,
+   "env_checked": false,
+   "basis": "whisper-small; interpolated",
+   "unsure": [
+    "onset interpolated after the phrase start was moved to the envelope onset"
+   ],
+   "src": {
+    "small": 212.4,
+    "turbo": 212.18,
+    "caps": 212.61,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "of",
+   "start": 212.77,
+   "end": 212.92,
+   "t_upload": 1572.77,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 212.77,
+    "turbo": 212.44,
+    "caps": 212.91,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "our",
+   "start": 212.92,
+   "end": 213.14,
+   "t_upload": 1572.92,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 212.92,
+    "turbo": 212.82,
+    "caps": 213.11,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "Lord",
+   "start": 213.14,
+   "end": 213.44,
+   "t_upload": 1573.14,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 213.14,
+    "turbo": 212.85,
+    "caps": 213.31,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "and",
+   "start": 213.44,
+   "end": 213.66,
+   "t_upload": 1573.44,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 213.44,
+    "turbo": 213.08,
+    "caps": 213.51,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "Savior.",
+   "start": 213.66,
+   "end": 213.98,
+   "t_upload": 1573.66,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 213.66,
+    "turbo": 213.27,
+    "caps": 213.61,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "As",
+   "start": 214.81,
+   "end": 215.01,
+   "t_upload": 1574.81,
+   "env_checked": true,
+   "basis": "whisper-small; onset snapped to envelope (was 214.16)",
+   "unsure": [],
+   "src": {
+    "small": 214.16,
+    "turbo": 214.68,
+    "caps": 214.71,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "the",
+   "start": 215.01,
+   "end": 215.31,
+   "t_upload": 1575.01,
+   "env_checked": false,
+   "basis": "whisper-small; interpolated",
+   "unsure": [
+    "onset interpolated after the phrase start was moved to the envelope onset"
+   ],
+   "src": {
+    "small": 214.49,
+    "turbo": 214.68,
+    "caps": 214.81,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "prophet",
+   "start": 215.31,
+   "end": 215.49,
+   "t_upload": 1575.31,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 215.31,
+    "turbo": 214.68,
+    "caps": 214.91,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "Isaiah",
+   "start": 215.49,
+   "end": 215.9,
+   "t_upload": 1575.49,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 215.49,
+    "turbo": 215.44,
+    "caps": 215.31,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "foretold,",
+   "start": 215.9,
+   "end": 216.29,
+   "t_upload": 1575.9,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 215.9,
+    "turbo": 215.73,
+    "caps": 215.91,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "the",
+   "start": 217.09,
+   "end": 217.18,
+   "t_upload": 1577.09,
+   "env_checked": true,
+   "basis": "whisper-small; onset snapped to envelope (was 216.48)",
+   "unsure": [],
+   "src": {
+    "small": 216.48,
+    "turbo": 216.6,
+    "caps": 217.01,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "people",
+   "start": 217.18,
+   "end": 217.27,
+   "t_upload": 1577.18,
+   "env_checked": false,
+   "basis": "whisper-small; interpolated",
+   "unsure": [
+    "onset interpolated after the phrase start was moved to the envelope onset"
+   ],
+   "src": {
+    "small": 216.74,
+    "turbo": 216.83,
+    "caps": 217.11,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "who",
+   "start": 217.27,
+   "end": 217.53,
+   "t_upload": 1577.27,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 217.27,
+    "turbo": 217.29,
+    "caps": 217.51,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "walked",
+   "start": 217.53,
+   "end": 218.06,
+   "t_upload": 1577.53,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 217.53,
+    "turbo": 217.55,
+    "caps": 217.71,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "in",
+   "start": 218.06,
+   "end": 218.23,
+   "t_upload": 1578.06,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 218.06,
+    "turbo": 217.98,
+    "caps": 218.01,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "darkness",
+   "start": 218.23,
+   "end": 218.93,
+   "t_upload": 1578.23,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 218.23,
+    "turbo": 218.13,
+    "caps": 218.21,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "have",
+   "start": 218.93,
+   "end": 219.35,
+   "t_upload": 1578.93,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 218.93,
+    "turbo": 218.79,
+    "caps": 218.91,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "seen",
+   "start": 219.35,
+   "end": 219.63,
+   "t_upload": 1579.35,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 219.35,
+    "turbo": 219.1,
+    "caps": 219.11,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "a",
+   "start": 219.63,
+   "end": 219.71,
+   "t_upload": 1579.63,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 219.63,
+    "turbo": 219.37,
+    "caps": 219.61,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "great",
+   "start": 219.71,
+   "end": 220.15,
+   "t_upload": 1579.71,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 219.71,
+    "turbo": 219.44,
+    "caps": 219.71,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "light.",
+   "start": 220.15,
+   "end": 220.41,
+   "t_upload": 1580.15,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 220.15,
+    "turbo": 219.82,
+    "caps": 220.11,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "So",
+   "start": 221.44,
+   "end": 221.5,
+   "t_upload": 1581.44,
+   "env_checked": true,
+   "basis": "median(small/captions/cspan j-words); small off by -0.38; onset snapped to envelope (was 221.02)",
+   "unsure": [],
+   "src": {
+    "small": 220.64,
+    "turbo": 221.12,
+    "caps": 221.41,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "this",
+   "start": 221.5,
+   "end": 221.55,
+   "t_upload": 1581.5,
+   "env_checked": false,
+   "basis": "median(small/captions/cspan j-words); small off by -0.38; interpolated",
+   "unsure": [
+    "onset interpolated after the phrase start was moved to the envelope onset",
+    "sources spread 0.77 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 220.94,
+    "turbo": 221.39,
+    "caps": 221.71,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "season,",
+   "start": 221.55,
+   "end": 222.48,
+   "t_upload": 1581.55,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 221.55,
+    "turbo": 221.88,
+    "caps": 222.01,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "let",
+   "start": 222.48,
+   "end": 222.72,
+   "t_upload": 1582.48,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 222.48,
+    "turbo": 222.26,
+    "caps": 222.51,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "us",
+   "start": 222.72,
+   "end": 222.82,
+   "t_upload": 1582.72,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 222.72,
+    "turbo": 222.47,
+    "caps": 222.71,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "be",
+   "start": 222.82,
+   "end": 222.97,
+   "t_upload": 1582.82,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 222.82,
+    "turbo": 222.61,
+    "caps": 222.81,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "mindful",
+   "start": 222.97,
+   "end": 223.58,
+   "t_upload": 1582.97,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 222.97,
+    "turbo": 222.75,
+    "caps": 222.91,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "that",
+   "start": 223.58,
+   "end": 223.86,
+   "t_upload": 1583.58,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 223.58,
+    "turbo": 223.25,
+    "caps": 223.51,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "even",
+   "start": 223.86,
+   "end": 224.14,
+   "t_upload": 1583.86,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 223.86,
+    "turbo": 223.54,
+    "caps": 223.71,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "in",
+   "start": 224.14,
+   "end": 224.28,
+   "t_upload": 1584.14,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 224.14,
+    "turbo": 223.83,
+    "caps": 223.91,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "our",
+   "start": 224.28,
+   "end": 224.51,
+   "t_upload": 1584.28,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 224.28,
+    "turbo": 223.99,
+    "caps": 224.01,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "darkest",
+   "start": 224.51,
+   "end": 224.71,
+   "t_upload": 1584.51,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 224.51,
+    "turbo": 224.19,
+    "caps": 224.21,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "hour,",
+   "start": 224.71,
+   "end": 224.86,
+   "t_upload": 1584.71,
+   "env_checked": false,
+   "basis": "whisper-small; whisper-small put it inside a measured silence (225.05), moved before the gap using captions/C-SPAN word time",
+   "unsure": [],
+   "src": {
+    "small": 225.05,
+    "turbo": 224.68,
+    "caps": 224.71,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "even",
+   "start": 225.61,
+   "end": 225.69,
+   "t_upload": 1585.61,
+   "env_checked": true,
+   "basis": "whisper-small; onset snapped to envelope (was 225.36)",
+   "unsure": [],
+   "src": {
+    "small": 225.36,
+    "turbo": 225.23,
+    "caps": 225.61,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "when",
+   "start": 225.69,
+   "end": 225.98,
+   "t_upload": 1585.69,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 225.69,
+    "turbo": 225.4,
+    "caps": 225.81,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "the",
+   "start": 225.98,
+   "end": 226.21,
+   "t_upload": 1585.98,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 225.98,
+    "turbo": 225.69,
+    "caps": 225.91,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "odds",
+   "start": 226.21,
+   "end": 226.52,
+   "t_upload": 1586.21,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 226.21,
+    "turbo": 225.9,
+    "caps": 226.11,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "seem",
+   "start": 226.52,
+   "end": 226.93,
+   "t_upload": 1586.52,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 226.52,
+    "turbo": 226.19,
+    "caps": 226.51,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "as",
+   "start": 226.93,
+   "end": 226.98,
+   "t_upload": 1586.93,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 226.93,
+    "turbo": 226.48,
+    "caps": 226.91,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "long",
+   "start": 226.98,
+   "end": 227.29,
+   "t_upload": 1586.98,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 226.98,
+    "turbo": 226.66,
+    "caps": 227.01,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "as",
+   "start": 227.29,
+   "end": 227.54,
+   "t_upload": 1587.29,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 227.29,
+    "turbo": 226.97,
+    "caps": 227.41,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "they",
+   "start": 227.54,
+   "end": 227.68,
+   "t_upload": 1587.54,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 227.54,
+    "turbo": 227.05,
+    "caps": 227.51,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "did",
+   "start": 227.68,
+   "end": 227.93,
+   "t_upload": 1587.68,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 227.68,
+    "turbo": 227.34,
+    "caps": 227.61,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "on",
+   "start": 227.93,
+   "end": 228.44,
+   "t_upload": 1587.93,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 227.93,
+    "turbo": 227.55,
+    "caps": 227.91,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "that",
+   "start": 228.44,
+   "end": 228.52,
+   "t_upload": 1588.44,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 228.44,
+    "turbo": 227.7,
+    "caps": 228.11,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "night",
+   "start": 228.52,
+   "end": 228.6,
+   "t_upload": 1588.52,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [
+    "onset interpolated (sources out of order)"
+   ],
+   "src": {
+    "small": 228.44,
+    "turbo": 227.98,
+    "caps": 228.31,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "on",
+   "start": 229.03,
+   "end": 229.16,
+   "t_upload": 1589.03,
+   "env_checked": true,
+   "basis": "whisper-small; onset snapped to envelope (was 228.86)",
+   "unsure": [],
+   "src": {
+    "small": 228.86,
+    "turbo": 228.34,
+    "caps": 228.91,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "the",
+   "start": 229.16,
+   "end": 229.28,
+   "t_upload": 1589.16,
+   "env_checked": false,
+   "basis": "whisper-small; interpolated",
+   "unsure": [
+    "onset interpolated after the phrase start was moved to the envelope onset"
+   ],
+   "src": {
+    "small": 229.03,
+    "turbo": 228.57,
+    "caps": 229.11,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "Delaware,",
+   "start": 229.28,
+   "end": 229.43,
+   "t_upload": 1589.28,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 229.28,
+    "turbo": 228.69,
+    "caps": 229.11,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "the",
+   "start": 230.42,
+   "end": 230.52,
+   "t_upload": 1590.42,
+   "env_checked": true,
+   "basis": "whisper-small; onset snapped to envelope (was 229.96)",
+   "unsure": [],
+   "src": {
+    "small": 229.96,
+    "turbo": 229.62,
+    "caps": 230.31,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "light",
+   "start": 230.52,
+   "end": 230.63,
+   "t_upload": 1590.52,
+   "env_checked": false,
+   "basis": "whisper-small; interpolated",
+   "unsure": [
+    "onset interpolated after the phrase start was moved to the envelope onset"
+   ],
+   "src": {
+    "small": 230.21,
+    "turbo": 229.8,
+    "caps": 230.41,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "of",
+   "start": 230.63,
+   "end": 230.8,
+   "t_upload": 1590.63,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 230.63,
+    "turbo": 230.23,
+    "caps": 230.51,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "Christ",
+   "start": 230.8,
+   "end": 231.31,
+   "t_upload": 1590.8,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 230.8,
+    "turbo": 230.41,
+    "caps": 230.61,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "is",
+   "start": 231.31,
+   "end": 231.79,
+   "t_upload": 1591.31,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 231.31,
+    "turbo": 230.92,
+    "caps": 231.31,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "never",
+   "start": 231.79,
+   "end": 231.9,
+   "t_upload": 1591.79,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 231.79,
+    "turbo": 231.09,
+    "caps": 231.41,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "lost.",
+   "start": 231.9,
+   "end": 231.97,
+   "t_upload": 1591.9,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 231.9,
+    "turbo": 231.52,
+    "caps": 231.71,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "On",
+   "start": 232.98,
+   "end": 233.04,
+   "t_upload": 1592.98,
+   "env_checked": true,
+   "basis": "whisper-small; onset snapped to envelope (was 232.32)",
+   "unsure": [],
+   "src": {
+    "small": 232.32,
+    "turbo": 232.96,
+    "caps": 232.91,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "behalf",
+   "start": 233.04,
+   "end": 233.12,
+   "t_upload": 1593.04,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 233.04,
+    "turbo": 232.96,
+    "caps": 233.01,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "of",
+   "start": 233.12,
+   "end": 233.2,
+   "t_upload": 1593.12,
+   "env_checked": false,
+   "basis": "whisper-small; whisper-small put it inside a measured silence (233.32), moved before the gap using interpolation",
+   "unsure": [
+    "onset interpolated before a measured gap",
+    "onset interpolated (sources out of order)"
+   ],
+   "src": {
+    "small": 233.32,
+    "turbo": 232.96,
+    "caps": 233.31,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "myself,",
+   "start": 233.2,
+   "end": 233.31,
+   "t_upload": 1593.2,
+   "env_checked": false,
+   "basis": "whisper-small; whisper-small put it inside a measured silence (233.48), moved before the gap using interpolation",
+   "unsure": [
+    "onset interpolated before a measured gap",
+    "onset interpolated (sources out of order)"
+   ],
+   "src": {
+    "small": 233.48,
+    "turbo": 232.96,
+    "caps": 233.81,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "my",
+   "start": 233.94,
+   "end": 234.14,
+   "t_upload": 1593.94,
+   "env_checked": true,
+   "basis": "whisper-small; onset snapped to envelope (was 234.08)",
+   "unsure": [],
+   "src": {
+    "small": 234.08,
+    "turbo": 233.72,
+    "caps": 234.31,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "wife",
+   "start": 234.14,
+   "end": 234.25,
+   "t_upload": 1594.14,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [
+    "sources spread 0.57 s inside continuous speech; envelope cannot confirm"
+   ],
+   "src": {
+    "small": 234.14,
+    "turbo": 233.76,
+    "caps": 234.71,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "Kelly,",
+   "start": 234.25,
+   "end": 234.5,
+   "t_upload": 1594.25,
+   "env_checked": false,
+   "basis": "whisper-small; whisper-small put it inside a measured silence (234.47), moved before the gap using interpolation",
+   "unsure": [
+    "onset interpolated before a measured gap"
+   ],
+   "src": {
+    "small": 234.47,
+    "turbo": 234.08,
+    "caps": 234.91,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "our",
+   "start": 234.84,
+   "end": 235.15,
+   "t_upload": 1594.84,
+   "env_checked": true,
+   "basis": "whisper-small; onset snapped to envelope (was 234.88)",
+   "unsure": [],
+   "src": {
+    "small": 234.88,
+    "turbo": 234.65,
+    "caps": 235.31,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "family,",
+   "start": 235.15,
+   "end": 235.72,
+   "t_upload": 1595.15,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 235.15,
+    "turbo": 234.88,
+    "caps": 235.41,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "and",
+   "start": 235.72,
+   "end": 235.88,
+   "t_upload": 1595.72,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 235.72,
+    "turbo": 235.52,
+    "caps": 235.91,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "the",
+   "start": 235.88,
+   "end": 236.19,
+   "t_upload": 1595.88,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 235.88,
+    "turbo": 235.83,
+    "caps": 236.01,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "people's",
+   "start": 236.19,
+   "end": 236.48,
+   "t_upload": 1596.19,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 236.19,
+    "turbo": 236.0,
+    "caps": 236.11,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "house,",
+   "start": 236.48,
+   "end": 237.05,
+   "t_upload": 1596.48,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 236.48,
+    "turbo": 236.63,
+    "caps": 236.51,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "we",
+   "start": 237.54,
+   "end": 237.64,
+   "t_upload": 1597.54,
+   "env_checked": true,
+   "basis": "whisper-small; onset snapped to envelope (was 237.13)",
+   "unsure": [],
+   "src": {
+    "small": 237.13,
+    "turbo": 237.2,
+    "caps": 237.41,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "wish",
+   "start": 237.64,
+   "end": 237.74,
+   "t_upload": 1597.64,
+   "env_checked": false,
+   "basis": "whisper-small; interpolated",
+   "unsure": [
+    "onset interpolated after the phrase start was moved to the envelope onset"
+   ],
+   "src": {
+    "small": 237.43,
+    "turbo": 237.38,
+    "caps": 237.51,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "you",
+   "start": 237.74,
+   "end": 238.04,
+   "t_upload": 1597.74,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 237.74,
+    "turbo": 237.68,
+    "caps": 237.91,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "all",
+   "start": 238.04,
+   "end": 238.32,
+   "t_upload": 1598.04,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 238.04,
+    "turbo": 237.94,
+    "caps": 238.01,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "a",
+   "start": 238.83,
+   "end": 239.03,
+   "t_upload": 1598.83,
+   "env_checked": true,
+   "basis": "whisper-small; onset snapped to envelope (was 238.39)",
+   "unsure": [],
+   "src": {
+    "small": 238.39,
+    "turbo": 238.21,
+    "caps": 238.71,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "very",
+   "start": 239.03,
+   "end": 239.24,
+   "t_upload": 1599.03,
+   "env_checked": false,
+   "basis": "whisper-small; interpolated",
+   "unsure": [
+    "onset interpolated after the phrase start was moved to the envelope onset"
+   ],
+   "src": {
+    "small": 238.48,
+    "turbo": 238.25,
+    "caps": 238.81,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "Merry",
+   "start": 239.24,
+   "end": 239.42,
+   "t_upload": 1599.24,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 239.24,
+    "turbo": 238.56,
+    "caps": 239.31,
+    "cspan_jwords": null
+   }
+  },
+  {
+   "w": "Christmas.",
+   "start": 239.42,
+   "end": 240.37,
+   "t_upload": 1599.42,
+   "env_checked": false,
+   "basis": "whisper-small",
+   "unsure": [],
+   "src": {
+    "small": 239.42,
+    "turbo": 238.96,
+    "caps": 239.61,
+    "cspan_jwords": null
+   }
+  }
+ ]
+}

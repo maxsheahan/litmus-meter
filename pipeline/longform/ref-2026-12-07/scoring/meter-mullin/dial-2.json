@@ -1,0 +1,30 @@
+{
+ "scored_at": "2026-12-08T02:09:07.765Z",
+ "cost_usd": 0,
+ "lines": {
+  "mullin-1": {
+   "status": "scored",
+   "score": 1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "The bare \"Yes\" answers the question about who was arrested without making anything bigger or smaller.",
+   "reason": "A one-word plain answer to the reporter's question, with no loaded language.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "Yes."
+  },
+  "mullin-2": {
+   "status": "scored",
+   "score": 1.9,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "He gives a stated opinion that \"all\" were \"issued a CDL illegally.\" It is hedged and doesn't shrink a failure on his side.",
+   "reason": "The sweeping verdict \"all ... issued a CDL illegally\" is softened because he labels it \"in my opinion.\"",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "The ones that we're talking about, the 5,188 were all, in my opinion, issued a CDL illegally."
+  }
+ }
+}

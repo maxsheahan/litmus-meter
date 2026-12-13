@@ -1,0 +1,24 @@
+# vo-v3: voices only the new lines (VOICE), chained with the full 13-line script as context. Key never printed.
+import json, os, subprocess, urllib.request
+here = os.path.dirname(os.path.abspath(__file__))
+lines = [l.strip() for l in open(os.path.join(here, "lines.md")) if l.strip() and not l.startswith("#")]
+N = len(lines); assert N == 13, N
+VOICE = {11, 12}
+key = next(l.split("=", 1)[1].strip().strip('"') for l in open("/Users/maxsheahan/SF City Walks Demo/.dev.vars") if l.startswith("ELEVENLABS_API_KEY="))
+trim = "silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.03,areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.08,areverse"
+total = 0
+for i, text in enumerate(lines):
+    if i + 1 not in VOICE: continue
+    n = f"{i + 1:02d}"; mp3 = os.path.join(here, n + ".mp3")
+    if os.path.exists(mp3): raise SystemExit(f"{mp3} exists; refusing to overwrite")
+    body = {"text": text, "model_id": "eleven_v4", "voice_settings": {"stability": 0.5, "similarity_boost": 0.8, "style": 0}}
+    if i: body["previous_text"] = " ".join(lines[:i])
+    if i < N - 1: body["next_text"] = lines[i + 1]
+    req = urllib.request.Request("https://api.elevenlabs.io/v1/text-to-speech/hbl1ApCfXrFbjNowsAUZ?output_format=mp3_44100_128", data=json.dumps(body).encode(),
+                                 headers={"xi-api-key": key, "Content-Type": "application/json", "Accept": "audio/mpeg"})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        billed = r.headers.get("x-character-count") or r.headers.get("character-cost")
+        open(mp3, "wb").write(r.read())
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp3, "-af", trim, "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", os.path.join(here, n + ".wav")], check=True)
+    total += int(billed or 0); print(n, "billed", billed, "|", text)
+print("total billed characters:", total)

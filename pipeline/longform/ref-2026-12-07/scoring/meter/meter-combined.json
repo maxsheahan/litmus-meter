@@ -1,0 +1,3035 @@
+{
+ "lines": {
+  "best-11": {
+   "text": "Jobs and businesses are coming back in record numbers.",
+   "heat": 3.3,
+   "heats": [
+    3.3,
+    3.3,
+    3.2
+   ],
+   "dial": "overplaying",
+   "dials": [
+    "overplaying",
+    "overplaying",
+    "overplaying"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    null,
+    null,
+    null
+   ],
+   "appeal": "ethos",
+   "appeals": [
+    "ethos",
+    "ethos",
+    "ethos"
+   ],
+   "devices": [
+    {
+     "label": "Unsupported superlative",
+     "kind": "fallacy",
+     "words": "coming back in record numbers",
+     "runs": 3
+    },
+    {
+     "label": "Victory framing",
+     "kind": "move",
+     "words": "Jobs and businesses are coming back",
+     "runs": 3
+    }
+   ],
+   "shrinks": [
+    true,
+    true,
+    true
+   ],
+   "inflates": [
+    true,
+    true,
+    true
+   ],
+   "dial_reason": "The unanchored superlative \"record numbers\" makes a sweeping claim about his own side's economic results.",
+   "carried_from": "meter-run/meter-combined.json#trump-best-1"
+  },
+  "best-12": {
+   "text": "Our country's financial and jobs numbers are the best ever, best ever, all because of what I've done, because of our great election on November 3rd, and because of tariffs, and I guess because of me, because you have to have somebody sell it.",
+   "heat": 4.2,
+   "heats": [
+    4,
+    4.2,
+    4.2
+   ],
+   "dial": "overplaying",
+   "dials": [
+    "overplaying",
+    "overplaying",
+    "overplaying"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    null,
+    null,
+    null
+   ],
+   "appeal": "ethos",
+   "appeals": [
+    "ethos",
+    "ethos",
+    "ethos"
+   ],
+   "devices": [
+    {
+     "label": "Unsupported superlative",
+     "kind": "fallacy",
+     "words": "numbers are the best ever, best ever",
+     "runs": 3
+    },
+    {
+     "label": "Self-praise",
+     "kind": "move",
+     "words": "all because of what I've done",
+     "runs": 3
+    }
+   ],
+   "shrinks": [
+    true,
+    true,
+    true
+   ],
+   "inflates": [
+    true,
+    true,
+    true
+   ],
+   "dial_reason": "The unsourced \"best ever,\" said twice, and \"all because of what I've done\" are sweeping boasts about his own record.",
+   "carried_from": "meter-run/meter-combined.json#trump-best-2"
+  },
+  "zandi-1": {
+   "text": "Thank you for that question, Senator.",
+   "heat": 1,
+   "heats": [
+    1,
+    1,
+    1
+   ],
+   "dial": "straight",
+   "dials": [
+    "straight",
+    "straight",
+    "straight"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    null,
+    null,
+    null
+   ],
+   "appeal": null,
+   "appeals": [
+    null,
+    null,
+    null
+   ],
+   "devices": [],
+   "shrinks": [
+    false,
+    false,
+    false
+   ],
+   "inflates": [
+    false,
+    false,
+    false
+   ],
+   "dial_reason": "\"Thank you for that question\" is a courtesy that comes before any answer, so it neither shrinks nor enlarges anything.",
+   "carried_from": "meter-run/meter-combined.json#zandi-a-1"
+  },
+  "zandi-2": {
+   "text": "Since that's an active investigation by the Department of Justice, I can't comment on that, Senator.",
+   "heat": 1.2,
+   "heats": [
+    1.1,
+    1.3,
+    1.2
+   ],
+   "dial": "straight",
+   "dials": [
+    "straight",
+    "straight",
+    "straight"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    null,
+    null,
+    null
+   ],
+   "appeal": "logos",
+   "appeals": [
+    "logos",
+    "logos",
+    "logos"
+   ],
+   "devices": [],
+   "shrinks": [
+    true,
+    true,
+    true
+   ],
+   "inflates": [
+    false,
+    false,
+    false
+   ],
+   "dial_reason": "\"I can't comment\" turns down a question about his view without making anything bigger or smaller, and no charge about his own conduct was put to him.",
+   "carried_from": "meter-run/meter-combined.json#zandi-a-2"
+  },
+  "zandi-3": {
+   "text": "Thanks again, Senator.",
+   "heat": 1,
+   "heats": [
+    1,
+    1,
+    1
+   ],
+   "dial": "straight",
+   "dials": [
+    "straight",
+    "straight",
+    "straight"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    null,
+    null,
+    null
+   ],
+   "appeal": null,
+   "appeals": [
+    null,
+    null,
+    null
+   ],
+   "devices": [],
+   "shrinks": [
+    false,
+    false,
+    false
+   ],
+   "inflates": [
+    false,
+    false,
+    false
+   ],
+   "dial_reason": "\"Thanks again, Senator\" is a courtesy and does not touch the size of the investigation question.",
+   "carried_from": "meter-run/meter-combined.json#zandi-b-1"
+  },
+  "zandi-4": {
+   "text": "Again, I'm not actually aware of that investigation.",
+   "heat": 1.2,
+   "heats": [
+    1.2,
+    1.2,
+    1.3
+   ],
+   "dial": "downplaying",
+   "dials": [
+    "straight",
+    "downplaying",
+    "downplaying"
+   ],
+   "dial_runs": 2,
+   "move_field": [
+    null,
+    "selective_answer",
+    "selective_answer"
+   ],
+   "appeal": "logos",
+   "appeals": [
+    "logos",
+    "logos",
+    "logos"
+   ],
+   "devices": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "I'm not actually aware of that investigation",
+     "runs": 2
+    }
+   ],
+   "shrinks": [
+    true,
+    true,
+    true
+   ],
+   "inflates": [
+    false,
+    false,
+    false
+   ],
+   "dial_reason": "Saying \"not actually aware\" leaves the question about whether the investigation is appropriate unanswered, but it offers no reassurance or favorable fact that shrinks it.",
+   "carried_from": "meter-run/meter-combined.json#zandi-b-2"
+  },
+  "zandi-5": {
+   "text": "I'm not, but",
+   "heat": 1.1,
+   "heats": [
+    1.1,
+    1.1,
+    1.1
+   ],
+   "dial": "downplaying",
+   "dials": [
+    "downplaying",
+    "downplaying",
+    "downplaying"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    "selective_answer",
+    "selective_answer",
+    "selective_answer"
+   ],
+   "appeal": null,
+   "appeals": [
+    null,
+    null,
+    null
+   ],
+   "devices": [],
+   "shrinks": [
+    false,
+    false,
+    false
+   ],
+   "inflates": [
+    false,
+    false,
+    false
+   ],
+   "dial_reason": "\"I'm not\" repeats that he isn't aware of the investigation. It belongs to that stretch, which avoids the question of whether investigating the widow is appropriate.",
+   "carried_from": "meter-run/meter-combined.json#zandi-b-3"
+  },
+  "zandi-6": {
+   "text": "That's not something within my purview, but again, I can't comment on it.",
+   "heat": 1.2,
+   "heats": [
+    1.2,
+    1.2,
+    1.3
+   ],
+   "dial": "straight",
+   "dials": [
+    "straight",
+    "straight",
+    "downplaying"
+   ],
+   "dial_runs": 2,
+   "move_field": [
+    null,
+    null,
+    "selective_answer"
+   ],
+   "appeal": "logos",
+   "appeals": [
+    "logos",
+    "logos",
+    "logos"
+   ],
+   "devices": [],
+   "shrinks": [
+    true,
+    true,
+    true
+   ],
+   "inflates": [
+    false,
+    false,
+    false
+   ],
+   "dial_reason": "The line declines to comment and cites \"not within my purview.\" It gives no reassurance or favorable fact that would shrink the investigation Sanders asked about.",
+   "carried_from": "meter-run/meter-combined.json#zandi-b-4"
+  },
+  "zandi-7": {
+   "text": "If there is an investigation, I cannot comment on an active investigation.",
+   "heat": 1.2,
+   "heats": [
+    1.2,
+    1.2,
+    1.2
+   ],
+   "dial": "straight",
+   "dials": [
+    "straight",
+    "straight",
+    "straight"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    null,
+    null,
+    null
+   ],
+   "appeal": "logos",
+   "appeals": [
+    "logos",
+    "logos",
+    "logos"
+   ],
+   "devices": [],
+   "shrinks": [
+    true,
+    true,
+    true
+   ],
+   "inflates": [
+    false,
+    false,
+    false
+   ],
+   "dial_reason": "\"I cannot comment on an active investigation\" declines to answer but offers no reassurance or favorable fact to shrink the matter.",
+   "carried_from": "meter-run/meter-combined.json#zandi-b-5"
+  },
+  "johnson-1": {
+   "text": "Well, welcome to the United States Capitol.",
+   "heat": 1,
+   "heats": [
+    1,
+    1,
+    1
+   ],
+   "dial": "straight",
+   "dials": [
+    "straight",
+    "straight",
+    "straight"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    null,
+    null,
+    null
+   ],
+   "appeal": null,
+   "appeals": [
+    null,
+    null,
+    null
+   ],
+   "devices": [],
+   "shrinks": [
+    false,
+    false,
+    false
+   ],
+   "inflates": [
+    false,
+    false,
+    false
+   ],
+   "dial_reason": "A standard welcome that neither enlarges nor shrinks the booing or anything else.",
+   "carried_from": "meter-run-johnson/meter-combined.json#johnson-1"
+  },
+  "johnson-2": {
+   "text": "We are so happy to welcome you all here.",
+   "heat": 1.1,
+   "heats": [
+    1.1,
+    1.1,
+    1.1
+   ],
+   "dial": "straight",
+   "dials": [
+    "straight",
+    "straight",
+    "straight"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    null,
+    null,
+    null
+   ],
+   "appeal": null,
+   "appeals": [
+    null,
+    null,
+    null
+   ],
+   "devices": [],
+   "shrinks": [
+    false,
+    false,
+    false
+   ],
+   "inflates": [
+    false,
+    false,
+    false
+   ],
+   "dial_reason": "\"So happy to welcome you\" is a standard greeting to the crowd and doesn't answer or shrink any charge.",
+   "carried_from": "meter-run-johnson/meter-combined.json#johnson-2"
+  },
+  "johnson-5": {
+   "text": "To all of you that are here to celebrate the Christmas spirit, I apologize on behalf of these folks who don't really believe in that, I guess.",
+   "heat": 3,
+   "heats": [
+    3,
+    3,
+    3
+   ],
+   "dial": "overplaying",
+   "dials": [
+    "overplaying",
+    "overplaying",
+    "overplaying"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    null,
+    null,
+    null
+   ],
+   "appeal": "pathos",
+   "appeals": [
+    "pathos",
+    "pathos",
+    "pathos"
+   ],
+   "devices": [
+    {
+     "label": "Us vs. them",
+     "kind": "move",
+     "words": "these folks who don't really believe",
+     "runs": 3
+    },
+    {
+     "label": "Poisoning the well",
+     "kind": "fallacy",
+     "words": "I apologize on behalf of these folks",
+     "runs": 2
+    }
+   ],
+   "shrinks": [
+    false,
+    false,
+    false
+   ],
+   "inflates": [
+    true,
+    true,
+    true
+   ],
+   "dial_reason": "He answers the booing by claiming the protesters \"don't really believe in\" the Christmas spirit. That gives them a motive the line doesn't support.",
+   "carried_from": "meter-run-johnson/meter-combined.json#johnson-3"
+  },
+  "banks-1": {
+   "text": "It wasn't a secret, it was a non-public agreement.",
+   "heat": 1.8,
+   "heats": [
+    1.8,
+    2.4,
+    1.8
+   ],
+   "dial": "downplaying",
+   "dials": [
+    "downplaying",
+    "downplaying",
+    "downplaying"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    "selective_answer",
+    "selective_answer",
+    "selective_answer"
+   ],
+   "appeal": "logos",
+   "appeals": [
+    "logos",
+    "logos",
+    "logos"
+   ],
+   "devices": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "it was a non-public agreement",
+     "runs": 3
+    }
+   ],
+   "shrinks": [
+    true,
+    true,
+    true
+   ],
+   "inflates": [
+    false,
+    false,
+    false
+   ],
+   "dial_reason": "Relabeling \"secret\" as \"non-public agreement\" disputes a word instead of answering what the agreement means, which shrinks the senator's charge.",
+   "carried_from": "meter-run-banks/meter-combined.json#banks-1"
+  },
+  "banks-2": {
+   "text": "The Mellanox is a company based in Israel and their engineers were based in Israel.",
+   "heat": 1.2,
+   "heats": [
+    1.2,
+    1.2,
+    1.2
+   ],
+   "dial": "downplaying",
+   "dials": [
+    "downplaying",
+    "downplaying",
+    "downplaying"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    "selective_answer",
+    "selective_answer",
+    "selective_answer"
+   ],
+   "appeal": "logos",
+   "appeals": [
+    "logos",
+    "logos",
+    "logos"
+   ],
+   "devices": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "a company based in Israel",
+     "runs": 2
+    }
+   ],
+   "shrinks": [
+    true,
+    true,
+    true
+   ],
+   "inflates": [
+    false,
+    false,
+    false
+   ],
+   "dial_reason": "Answers the charge about agreeing not to onshore technology to the US with a side fact, that Mellanox and its engineers were in Israel.",
+   "carried_from": "meter-run-banks/meter-combined.json#banks-2"
+  },
+  "banks-3": {
+   "text": "We wanted, when we purchased Mellanox, we wanted to keep the engineers in Israel.",
+   "heat": 1.3,
+   "heats": [
+    1.3,
+    1.3,
+    1.3
+   ],
+   "dial": "downplaying",
+   "dials": [
+    "downplaying",
+    "downplaying",
+    "downplaying"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    "selective_answer",
+    "selective_answer",
+    "selective_answer"
+   ],
+   "appeal": "logos",
+   "appeals": [
+    "logos",
+    "logos",
+    "logos"
+   ],
+   "devices": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "we wanted to keep the engineers in Israel",
+     "runs": 3
+    }
+   ],
+   "shrinks": [
+    true,
+    true,
+    true
+   ],
+   "inflates": [
+    false,
+    false,
+    false
+   ],
+   "dial_reason": "Asked about an agreement with the Chinese Communist Party not to onshore technology, he answers instead with a harmless business reason, \"keep the engineers in Israel.\"",
+   "carried_from": "meter-run-banks/meter-combined.json#banks-3"
+  },
+  "lawn-5": {
+   "text": "Well, not much of an update.",
+   "heat": 1.1,
+   "heats": [
+    1.1,
+    1.1,
+    1.1
+   ],
+   "dial": "straight",
+   "dials": [
+    "straight",
+    "straight",
+    "straight"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    null,
+    null,
+    null
+   ],
+   "appeal": "logos",
+   "appeals": [
+    "logos",
+    "logos",
+    "logos"
+   ],
+   "devices": [],
+   "shrinks": [
+    false,
+    false,
+    false
+   ],
+   "inflates": [
+    false,
+    false,
+    false
+   ],
+   "dial_reason": "\"not much of an update\" is a plain admission in answer to the Russia-Ukraine question, with no reassurance or credit offered.",
+   "carried_from": "meter-run/meter-combined.json#trump-grass-1"
+  },
+  "lawn-6": {
+   "text": "I could just say that the grounds of the White House have been brought up to a new level.",
+   "heat": 2.1,
+   "heats": [
+    2,
+    2.1,
+    2.1
+   ],
+   "dial": "downplaying",
+   "dials": [
+    "downplaying",
+    "downplaying",
+    "downplaying"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    "selective_answer",
+    "both",
+    "selective_answer"
+   ],
+   "appeal": "ethos",
+   "appeals": [
+    "ethos",
+    "ethos",
+    "ethos"
+   ],
+   "devices": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "the grounds of the White House",
+     "runs": 3
+    },
+    {
+     "label": "Self-praise",
+     "kind": "move",
+     "words": "brought up to a new level",
+     "runs": 3
+    }
+   ],
+   "shrinks": [
+    true,
+    true,
+    true
+   ],
+   "inflates": [
+    true,
+    true,
+    true
+   ],
+   "dial_reason": "He was asked for an update on Russia and Ukraine, which the reporter called elusive, and he turns instead to the White House grounds.",
+   "carried_from": "meter-run/meter-combined.json#trump-grass-2"
+  },
+  "lawn-7": {
+   "text": "You know, the grass has been completely replaced.",
+   "heat": 1.3,
+   "heats": [
+    1.3,
+    1.3,
+    1.3
+   ],
+   "dial": "downplaying",
+   "dials": [
+    "downplaying",
+    "downplaying",
+    "downplaying"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    "selective_answer",
+    "selective_answer",
+    "selective_answer"
+   ],
+   "appeal": "logos",
+   "appeals": [
+    "logos",
+    "logos",
+    "logos"
+   ],
+   "devices": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "the grass has been completely replaced",
+     "runs": 3
+    }
+   ],
+   "shrinks": [
+    false,
+    false,
+    true
+   ],
+   "inflates": [
+    false,
+    false,
+    false
+   ],
+   "dial_reason": "Asked about the elusive Russia-Ukraine deal, he talks about the grass being replaced instead, which turns away from the question.",
+   "carried_from": "meter-run/meter-combined.json#trump-grass-3"
+  },
+  "lawn-8": {
+   "text": "Grass, like people, has a life.",
+   "heat": 1.3,
+   "heats": [
+    1.3,
+    1.3,
+    1.1
+   ],
+   "dial": "straight",
+   "dials": [
+    "straight",
+    "straight",
+    "straight"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    null,
+    null,
+    null
+   ],
+   "appeal": null,
+   "appeals": [
+    null,
+    null,
+    null
+   ],
+   "devices": [],
+   "shrinks": [
+    false,
+    false,
+    false
+   ],
+   "inflates": [
+    false,
+    false,
+    false
+   ],
+   "dial_reason": "The remark about grass having a life is a plain aside about the White House grounds. It doesn't enlarge or shrink anything.",
+   "carried_from": "meter-run/meter-combined.json#trump-grass-4"
+  },
+  "lawn-9": {
+   "text": "You know that?",
+   "heat": 1,
+   "heats": [
+    1,
+    1,
+    1
+   ],
+   "dial": "straight",
+   "dials": [
+    "straight",
+    "straight",
+    "straight"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    null,
+    null,
+    null
+   ],
+   "appeal": null,
+   "appeals": [
+    null,
+    null,
+    null
+   ],
+   "devices": [],
+   "shrinks": [
+    false,
+    false,
+    false
+   ],
+   "inflates": [
+    false,
+    false,
+    false
+   ],
+   "dial_reason": "You know that is a filler tag on a remark about grass, and the update question was a general one, not a charge.",
+   "carried_from": "meter-run/meter-combined.json#trump-grass-5"
+  },
+  "lawn-10": {
+   "text": "And the grass was in very, very bad shape.",
+   "heat": 1.6,
+   "heats": [
+    1.7,
+    1.6,
+    1.6
+   ],
+   "dial": "straight",
+   "dials": [
+    "downplaying",
+    "straight",
+    "straight"
+   ],
+   "dial_runs": 2,
+   "move_field": [
+    "selective_answer",
+    null,
+    null
+   ],
+   "appeal": "logos",
+   "appeals": [
+    "logos",
+    null,
+    "logos"
+   ],
+   "devices": [],
+   "shrinks": [
+    false,
+    false,
+    false
+   ],
+   "inflates": [
+    false,
+    false,
+    false
+   ],
+   "dial_reason": "He was asked about the stalled Russia and Ukraine talks, and this line talks about the grass being in bad shape, which changes the subject.",
+   "carried_from": "meter-run/meter-combined.json#trump-grass-6"
+  },
+  "lawn-11": {
+   "text": "But we redid the entire grass using Scotts.",
+   "heat": 1.4,
+   "heats": [
+    1.4,
+    1.6,
+    1.4
+   ],
+   "dial": "straight",
+   "dials": [
+    "straight",
+    "straight",
+    "straight"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    null,
+    null,
+    null
+   ],
+   "appeal": "logos",
+   "appeals": [
+    "logos",
+    "ethos",
+    "logos"
+   ],
+   "devices": [],
+   "shrinks": [
+    false,
+    false,
+    false
+   ],
+   "inflates": [
+    false,
+    false,
+    false
+   ],
+   "dial_reason": "Plainly describes lawn work as part of an ongoing tour story about the grass; it makes no claim about the size of any issue.",
+   "carried_from": "meter-run/meter-combined.json#trump-grass-7"
+  },
+  "best-1": {
+   "text": "If you take a look at one industry, the furniture business, I did a lot of hotels and I go to North Carolina, buy furniture, for years.",
+   "heat": 1.4,
+   "heats": [
+    1.6,
+    1.4,
+    1.4
+   ],
+   "dial": "straight",
+   "dials": [
+    "straight",
+    "straight",
+    "straight"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    null,
+    null,
+    null
+   ],
+   "appeal": "ethos",
+   "appeals": [
+    "ethos",
+    "ethos",
+    "ethos"
+   ],
+   "devices": [],
+   "shrinks": [
+    false,
+    false,
+    false
+   ],
+   "inflates": [
+    false,
+    false,
+    false
+   ],
+   "dial_reason": "Biography setting up an example, \"I go to North Carolina, buy furniture,\" with nothing made larger or smaller.",
+   "carried_from": null
+  },
+  "best-5": {
+   "text": "And all the furniture, that entire industry moved to China.",
+   "heat": 2.8,
+   "heats": [
+    2.8,
+    2.8,
+    2.8
+   ],
+   "dial": "overplaying",
+   "dials": [
+    "overplaying",
+    "overplaying",
+    "overplaying"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    null,
+    null,
+    null
+   ],
+   "appeal": "logos",
+   "appeals": [
+    "logos",
+    "logos",
+    "pathos"
+   ],
+   "devices": [
+    {
+     "label": "Unsupported superlative",
+     "kind": "fallacy",
+     "words": "that entire industry moved to China",
+     "runs": 3
+    }
+   ],
+   "shrinks": [
+    false,
+    false,
+    false
+   ],
+   "inflates": [
+    true,
+    true,
+    true
+   ],
+   "dial_reason": "The absolutes \"all the furniture\" and \"entire industry\" make the loss bigger than the line supports.",
+   "carried_from": null
+  },
+  "best-3": {
+   "text": "This was before I was in politics, but I'm a smart guy.",
+   "heat": 2.4,
+   "heats": [
+    2.4,
+    2.4,
+    2.4
+   ],
+   "dial": "overplaying",
+   "dials": [
+    "overplaying",
+    "overplaying",
+    "overplaying"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    null,
+    null,
+    null
+   ],
+   "appeal": "ethos",
+   "appeals": [
+    "ethos",
+    "ethos",
+    "ethos"
+   ],
+   "devices": [
+    {
+     "label": "Self-praise",
+     "kind": "move",
+     "words": "I'm a smart guy",
+     "runs": 3
+    }
+   ],
+   "shrinks": [
+    false,
+    false,
+    false
+   ],
+   "inflates": [
+    true,
+    true,
+    true
+   ],
+   "dial_reason": "\"I'm a smart guy\" is a judgment about himself that builds up his own role in spotting the trend.",
+   "carried_from": null
+  },
+  "best-6": {
+   "text": "And North Carolina furniture, it was the capital of the world.",
+   "heat": 1.8,
+   "heats": [
+    1.8,
+    1.8,
+    1.8
+   ],
+   "dial": "straight",
+   "dials": [
+    "straight",
+    "straight",
+    "straight"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    null,
+    null,
+    null
+   ],
+   "appeal": "pathos",
+   "appeals": [
+    "pathos",
+    "pathos",
+    "pathos"
+   ],
+   "devices": [],
+   "shrinks": [
+    false,
+    false,
+    false
+   ],
+   "inflates": [
+    true,
+    true,
+    true
+   ],
+   "dial_reason": "\"Capital of the world\" restates a well-known nickname for the region's past standing. It doesn't make anything bigger than that.",
+   "carried_from": null
+  },
+  "best-2": {
+   "text": "And all of a sudden I see it thinning out, thinning out, thinning out.",
+   "heat": 2,
+   "heats": [
+    1.8,
+    2,
+    2
+   ],
+   "dial": "straight",
+   "dials": [
+    "straight",
+    "straight",
+    "straight"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    null,
+    null,
+    null
+   ],
+   "appeal": "ethos",
+   "appeals": [
+    "ethos",
+    "ethos",
+    "pathos"
+   ],
+   "devices": [
+    {
+     "label": "Repetition",
+     "kind": "move",
+     "words": "thinning out, thinning out, thinning out",
+     "runs": 3
+    }
+   ],
+   "shrinks": [
+    false,
+    false,
+    false
+   ],
+   "inflates": [
+    false,
+    false,
+    false
+   ],
+   "dial_reason": "A firsthand observation of the furniture industry shrinking, with no absolute or catastrophe words; the repetition adds emphasis but doesn't make the decline bigger.",
+   "carried_from": null
+  },
+  "best-4": {
+   "text": "I saw what was happening.",
+   "heat": 1.8,
+   "heats": [
+    1.8,
+    1.7,
+    1.8
+   ],
+   "dial": "straight",
+   "dials": [
+    "straight",
+    "straight",
+    "straight"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    null,
+    null,
+    null
+   ],
+   "appeal": "ethos",
+   "appeals": [
+    "ethos",
+    "ethos",
+    "ethos"
+   ],
+   "devices": [
+    {
+     "label": "Self-praise",
+     "kind": "move",
+     "words": "I saw what was happening",
+     "runs": 2
+    }
+   ],
+   "shrinks": [
+    false,
+    false,
+    false
+   ],
+   "inflates": [
+    false,
+    false,
+    false
+   ],
+   "dial_reason": "\"I saw what was happening\" is a plain claim of noticing a trend, with no absolute or superlative that makes it bigger.",
+   "carried_from": null
+  },
+  "best-7": {
+   "text": "Most talented people, they could make a chair, just carve it right in front of your eyes.",
+   "heat": 2.4,
+   "heats": [
+    2.4,
+    2.4,
+    2.6
+   ],
+   "dial": "overplaying",
+   "dials": [
+    "overplaying",
+    "overplaying",
+    "overplaying"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    null,
+    null,
+    null
+   ],
+   "appeal": "pathos",
+   "appeals": [
+    "pathos",
+    "pathos",
+    "pathos"
+   ],
+   "devices": [
+    {
+     "label": "Unsupported superlative",
+     "kind": "fallacy",
+     "words": "Most talented people",
+     "runs": 3
+    }
+   ],
+   "shrinks": [
+    false,
+    false,
+    false
+   ],
+   "inflates": [
+    true,
+    true,
+    true
+   ],
+   "dial_reason": "\"Most talented people\" is an unsupported superlative that enlarges the skill of the workers the lost industry employed.",
+   "carried_from": null
+  },
+  "best-8": {
+   "text": "I'd like to have a little higher back, bum bum bum.",
+   "heat": 1.3,
+   "heats": [
+    1.3,
+    1.3,
+    1.3
+   ],
+   "dial": "straight",
+   "dials": [
+    "straight",
+    "straight",
+    "straight"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    null,
+    null,
+    null
+   ],
+   "appeal": null,
+   "appeals": [
+    null,
+    null,
+    null
+   ],
+   "devices": [],
+   "shrinks": [
+    false,
+    false,
+    false
+   ],
+   "inflates": [
+    false,
+    false,
+    false
+   ],
+   "dial_reason": "An aside acting out a chair order with \"a little higher back\", making nothing larger or smaller.",
+   "carried_from": null
+  },
+  "best-9": {
+   "text": "It was an amazing place.",
+   "heat": 1.8,
+   "heats": [
+    1.8,
+    1.8,
+    1.8
+   ],
+   "dial": "straight",
+   "dials": [
+    "straight",
+    "straight",
+    "straight"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    null,
+    null,
+    null
+   ],
+   "appeal": "pathos",
+   "appeals": [
+    "pathos",
+    "pathos",
+    "pathos"
+   ],
+   "devices": [],
+   "shrinks": [
+    false,
+    false,
+    false
+   ],
+   "inflates": [
+    false,
+    false,
+    false
+   ],
+   "dial_reason": "A short anecdotal aside about a furniture-making town, with no failure or charge being made smaller or larger.",
+   "carried_from": null
+  },
+  "best-10": {
+   "text": "And now it's all coming back because we're charging tariffs in reverse.",
+   "heat": 3,
+   "heats": [
+    3,
+    3,
+    3
+   ],
+   "dial": "overplaying",
+   "dials": [
+    "overplaying",
+    "overplaying",
+    "overplaying"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    null,
+    null,
+    null
+   ],
+   "appeal": "ethos",
+   "appeals": [
+    "ethos",
+    "logos",
+    "ethos"
+   ],
+   "devices": [
+    {
+     "label": "Victory framing",
+     "kind": "move",
+     "words": "now it's all coming back",
+     "runs": 3
+    }
+   ],
+   "shrinks": [
+    true,
+    true,
+    false
+   ],
+   "inflates": [
+    true,
+    true,
+    true
+   ],
+   "dial_reason": "\"it's all coming back\" is an all-inclusive boast about his own policy's results, stated without any figure to support it.",
+   "carried_from": null
+  },
+  "zandi-8": {
+   "text": "Senator, thank you.",
+   "heat": 1,
+   "heats": [
+    1,
+    1,
+    1
+   ],
+   "dial": "straight",
+   "dials": [
+    "straight",
+    "straight",
+    "straight"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    null,
+    null,
+    null
+   ],
+   "appeal": null,
+   "appeals": [
+    null,
+    null,
+    null
+   ],
+   "devices": [],
+   "shrinks": [
+    false,
+    false,
+    false
+   ],
+   "inflates": [
+    false,
+    false,
+    false
+   ],
+   "dial_reason": "\"Senator, thank you\" is a courtesy that opens a turn and says nothing about the size of anything.",
+   "carried_from": null
+  },
+  "zandi-9": {
+   "text": "Actually, at the Civil Rights Department, we have a special section for that, our Special Litigation Section and our Criminal Section, which investigate officer shootings.",
+   "heat": 1.3,
+   "heats": [
+    1.3,
+    1.3,
+    1.3
+   ],
+   "dial": "downplaying",
+   "dials": [
+    "downplaying",
+    "downplaying",
+    "downplaying"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    "selective_answer",
+    "selective_answer",
+    "selective_answer"
+   ],
+   "appeal": "logos",
+   "appeals": [
+    "logos",
+    "logos",
+    "logos"
+   ],
+   "devices": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "we have a special section for that",
+     "runs": 3
+    }
+   ],
+   "shrinks": [
+    true,
+    true,
+    true
+   ],
+   "inflates": [
+    false,
+    false,
+    false
+   ],
+   "dial_reason": "Answers with \"we have a special section for that\", not the charge that his office shut down the investigation into the officer who shot Ms. Good.",
+   "carried_from": null
+  },
+  "zandi-10": {
+   "text": "I can tell you, in the past year and a half while I have been there, over 50 police officers and prison guards have been prosecuted.",
+   "heat": 1.4,
+   "heats": [
+    1.5,
+    1.4,
+    1.4
+   ],
+   "dial": "downplaying",
+   "dials": [
+    "downplaying",
+    "downplaying",
+    "downplaying"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    "selective_answer",
+    "selective_answer",
+    "selective_answer"
+   ],
+   "appeal": "logos",
+   "appeals": [
+    "logos",
+    "logos",
+    "logos"
+   ],
+   "devices": [
+    {
+     "label": "Citing the record",
+     "kind": "move",
+     "words": "over 50 police officers and prison guards",
+     "runs": 3
+    },
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "have been prosecuted",
+     "runs": 2
+    }
+   ],
+   "shrinks": [
+    true,
+    true,
+    true
+   ],
+   "inflates": [
+    false,
+    false,
+    false
+   ],
+   "dial_reason": "The favorable count of over 50 prosecutions stands in for an answer to the charge that his office did not investigate the officer who shot Ms. Good.",
+   "carried_from": null
+  },
+  "zandi-11": {
+   "text": "In particular, we had a scenario in San Diego when an unarmed individual was shot by a police officer in the back, and we tried that case, Senator, three times.",
+   "heat": 1.4,
+   "heats": [
+    1.4,
+    1.4,
+    1.3
+   ],
+   "dial": "downplaying",
+   "dials": [
+    "downplaying",
+    "downplaying",
+    "downplaying"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    "selective_answer",
+    "selective_answer",
+    "selective_answer"
+   ],
+   "appeal": "ethos",
+   "appeals": [
+    "ethos",
+    "ethos",
+    "ethos"
+   ],
+   "devices": [
+    {
+     "label": "Citing the record",
+     "kind": "move",
+     "words": "we tried that case, Senator, three times",
+     "runs": 3
+    },
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "we had a scenario in San Diego",
+     "runs": 3
+    }
+   ],
+   "shrinks": [
+    true,
+    true,
+    true
+   ],
+   "inflates": [
+    false,
+    false,
+    false
+   ],
+   "dial_reason": "He answers the charge that his office did not investigate the officer who shot Ms. Good by pointing to a different case, \"a scenario in San Diego,\" that his office tried three times.",
+   "carried_from": null
+  },
+  "johnson-3": {
+   "text": "It's so great to be with Secretary Rollins and this incredible delegation.",
+   "heat": 1.4,
+   "heats": [
+    1.4,
+    1.5,
+    1.4
+   ],
+   "dial": "straight",
+   "dials": [
+    "straight",
+    "straight",
+    "straight"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    null,
+    null,
+    null
+   ],
+   "appeal": null,
+   "appeals": [
+    null,
+    null,
+    null
+   ],
+   "devices": [],
+   "shrinks": [
+    false,
+    false,
+    false
+   ],
+   "inflates": [
+    false,
+    false,
+    false
+   ],
+   "dial_reason": "A greeting to Secretary Rollins and the delegation; it does not respond to the booing or make any issue larger or smaller.",
+   "carried_from": null
+  },
+  "zandi-12": {
+   "text": "The first two times, the jury came back and it was a hung",
+   "heat": 1.1,
+   "heats": [
+    1.1,
+    1.1,
+    1.1
+   ],
+   "dial": "downplaying",
+   "dials": [
+    "downplaying",
+    "downplaying",
+    "downplaying"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    "selective_answer",
+    "selective_answer",
+    "selective_answer"
+   ],
+   "appeal": "logos",
+   "appeals": [
+    "logos",
+    "logos",
+    "ethos"
+   ],
+   "devices": [
+    {
+     "label": "Citing the record",
+     "kind": "move",
+     "words": "The first two times, the jury",
+     "runs": 3
+    }
+   ],
+   "shrinks": [
+    true,
+    true,
+    true
+   ],
+   "inflates": [
+    false,
+    false,
+    false
+   ],
+   "dial_reason": "This keeps telling the San Diego prosecution story instead of answering the charge that his office shut down the investigation into the officer who shot Ms. Good.",
+   "carried_from": null
+  },
+  "zandi-13": {
+   "text": "Ms. Good's case is still under investigation.",
+   "heat": 1.2,
+   "heats": [
+    1.2,
+    1.2,
+    1.2
+   ],
+   "dial": "downplaying",
+   "dials": [
+    "downplaying",
+    "downplaying",
+    "downplaying"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    "selective_answer",
+    "selective_answer",
+    "selective_answer"
+   ],
+   "appeal": "logos",
+   "appeals": [
+    "logos",
+    "logos",
+    "logos"
+   ],
+   "devices": [],
+   "shrinks": [
+    true,
+    true,
+    true
+   ],
+   "inflates": [
+    false,
+    false,
+    false
+   ],
+   "dial_reason": "Against the charge that his office shut down the officer probe, \"still under investigation\" gives a favorable status with no word on who is investigated.",
+   "carried_from": null
+  },
+  "johnson-4": {
+   "text": "The, the Idaho delegation, the senators and the representatives are some of the most powerful, the most important, most effective members of Congress.",
+   "heat": 2.6,
+   "heats": [
+    2.4,
+    2.6,
+    2.6
+   ],
+   "dial": "overplaying",
+   "dials": [
+    "overplaying",
+    "overplaying",
+    "overplaying"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    null,
+    null,
+    null
+   ],
+   "appeal": "pathos",
+   "appeals": [
+    "pathos",
+    "pathos",
+    "pathos"
+   ],
+   "devices": [
+    {
+     "label": "Unsupported superlative",
+     "kind": "fallacy",
+     "words": "the most powerful, the most important",
+     "runs": 3
+    },
+    {
+     "label": "Repetition",
+     "kind": "move",
+     "words": "most powerful, the most important, most effective",
+     "runs": 3
+    }
+   ],
+   "shrinks": [
+    false,
+    false,
+    false
+   ],
+   "inflates": [
+    true,
+    true,
+    true
+   ],
+   "dial_reason": "Stacked superlatives, most powerful, most important, most effective, give the Idaho delegation a size that nothing in the line supports.",
+   "carried_from": null
+  },
+  "johnson-6": {
+   "text": "I want to extend my gratitude to everyone who helped make this evening possible.",
+   "heat": 1,
+   "heats": [
+    1,
+    1,
+    1
+   ],
+   "dial": "straight",
+   "dials": [
+    "straight",
+    "straight",
+    "straight"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    null,
+    null,
+    null
+   ],
+   "appeal": null,
+   "appeals": [
+    null,
+    null,
+    null
+   ],
+   "devices": [],
+   "shrinks": [
+    false,
+    false,
+    false
+   ],
+   "inflates": [
+    false,
+    false,
+    false
+   ],
+   "dial_reason": "A ceremonial thank-you to the organizers that doesn't make anything bigger or smaller.",
+   "carried_from": null
+  },
+  "johnson-9": {
+   "text": "That's a, a great testament to Idaho as well, I know.",
+   "heat": 1.5,
+   "heats": [
+    1.5,
+    1.4,
+    1.5
+   ],
+   "dial": "straight",
+   "dials": [
+    "straight",
+    "straight",
+    "straight"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    null,
+    null,
+    null
+   ],
+   "appeal": null,
+   "appeals": [
+    null,
+    null,
+    null
+   ],
+   "devices": [],
+   "shrinks": [
+    false,
+    false,
+    false
+   ],
+   "inflates": [
+    true,
+    false,
+    false
+   ],
+   "dial_reason": "\"A great testament to Idaho\" is a ceremonial compliment to the state, so it neither enlarges nor shrinks anything.",
+   "carried_from": null
+  },
+  "johnson-7": {
+   "text": "Our Architect of the Capitol, Thomas Austin, Chief Tom Schultz of the U.S. Forest Service, and all the workers and volunteers and students, and of course, the wonderful drivers who shepherded this tree all across the country.",
+   "heat": 1.2,
+   "heats": [
+    1.1,
+    1.2,
+    1.2
+   ],
+   "dial": "straight",
+   "dials": [
+    "straight",
+    "straight",
+    "straight"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    null,
+    null,
+    null
+   ],
+   "appeal": null,
+   "appeals": [
+    null,
+    null,
+    null
+   ],
+   "devices": [],
+   "shrinks": [
+    false,
+    false,
+    false
+   ],
+   "inflates": [
+    false,
+    false,
+    false
+   ],
+   "dial_reason": "Ceremonial thanks naming the Architect, the Forest Service chief and the drivers; nothing is made larger or smaller.",
+   "carried_from": null
+  },
+  "banks-4": {
+   "text": "We now have some 70, when we purchased Mellanox, we had 2,500 people.",
+   "heat": 1.3,
+   "heats": [
+    1.2,
+    1.3,
+    1.3
+   ],
+   "dial": "downplaying",
+   "dials": [
+    "downplaying",
+    "downplaying",
+    "downplaying"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    "selective_answer",
+    "selective_answer",
+    "selective_answer"
+   ],
+   "appeal": "logos",
+   "appeals": [
+    "logos",
+    "logos",
+    "logos"
+   ],
+   "devices": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "when we purchased Mellanox, we had 2,500",
+     "runs": 3
+    }
+   ],
+   "shrinks": [
+    false,
+    true,
+    false
+   ],
+   "inflates": [
+    false,
+    false,
+    false
+   ],
+   "dial_reason": "Asked about a non-public agreement with the Chinese government, he answers with a side fact: the Mellanox headcount in Israel, \"2,500 people\".",
+   "carried_from": null
+  },
+  "johnson-10": {
+   "text": "Of all the responsibilities that come with being Speaker of the House, this is one of the ones that we look forward to every year.",
+   "heat": 1.2,
+   "heats": [
+    1.1,
+    1.3,
+    1.2
+   ],
+   "dial": "straight",
+   "dials": [
+    "straight",
+    "straight",
+    "straight"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    null,
+    null,
+    null
+   ],
+   "appeal": null,
+   "appeals": [
+    null,
+    null,
+    null
+   ],
+   "devices": [],
+   "shrinks": [
+    false,
+    false,
+    false
+   ],
+   "inflates": [
+    false,
+    false,
+    false
+   ],
+   "dial_reason": "Ceremonial remark about the yearly event; it does not address the booing or make anything larger or smaller.",
+   "carried_from": null
+  },
+  "johnson-8": {
+   "text": "And I want to tell you that this is the largest crowd we've had since I've been involved, so thank you for being here.",
+   "heat": 1.7,
+   "heats": [
+    1.8,
+    1.7,
+    1.7
+   ],
+   "dial": "straight",
+   "dials": [
+    "straight",
+    "straight",
+    "downplaying"
+   ],
+   "dial_runs": 2,
+   "move_field": [
+    null,
+    null,
+    "selective_answer"
+   ],
+   "appeal": "ethos",
+   "appeals": [
+    "ethos",
+    "logos",
+    "pathos"
+   ],
+   "devices": [],
+   "shrinks": [
+    true,
+    false,
+    false
+   ],
+   "inflates": [
+    true,
+    true,
+    true
+   ],
+   "dial_reason": "\"Largest crowd we've had since I've been involved\" is a limited, wry remark about attendance, and the line makes no charge or failure bigger or smaller.",
+   "carried_from": null
+  },
+  "johnson-11": {
+   "text": "The tradition really does capture the very best of the American spirit, and even free speech.",
+   "heat": 1.8,
+   "heats": [
+    1.8,
+    1.9,
+    1.7
+   ],
+   "dial": "straight",
+   "dials": [
+    "straight",
+    "straight",
+    "straight"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    null,
+    null,
+    null
+   ],
+   "appeal": "pathos",
+   "appeals": [
+    "pathos",
+    "pathos",
+    "pathos"
+   ],
+   "devices": [],
+   "shrinks": [
+    false,
+    false,
+    false
+   ],
+   "inflates": [
+    false,
+    false,
+    true
+   ],
+   "dial_reason": "Standard ceremonial praise of a tradition, with a light nod to the protesters as free speech. It does not answer or shrink any stated charge.",
+   "carried_from": null
+  },
+  "banks-6": {
+   "text": "They're really good at networking.",
+   "heat": 1.6,
+   "heats": [
+    1.6,
+    1.5,
+    1.6
+   ],
+   "dial": "downplaying",
+   "dials": [
+    "downplaying",
+    "downplaying",
+    "downplaying"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    "selective_answer",
+    "selective_answer",
+    "selective_answer"
+   ],
+   "appeal": "logos",
+   "appeals": [
+    "logos",
+    "logos",
+    "logos"
+   ],
+   "devices": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "They're really good at networking",
+     "runs": 2
+    }
+   ],
+   "shrinks": [
+    true,
+    true,
+    true
+   ],
+   "inflates": [
+    true,
+    false,
+    false
+   ],
+   "dial_reason": "Praise for the Israel engineers' networking skill moves away from the question about a non-public agreement with China on onshoring.",
+   "carried_from": null
+  },
+  "banks-5": {
+   "text": "We now have about 7,000 employees in Israel, and they're excellent engineers.",
+   "heat": 1.6,
+   "heats": [
+    1.6,
+    1.6,
+    1.6
+   ],
+   "dial": "downplaying",
+   "dials": [
+    "downplaying",
+    "downplaying",
+    "downplaying"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    "selective_answer",
+    "selective_answer",
+    "selective_answer"
+   ],
+   "appeal": "logos",
+   "appeals": [
+    "logos",
+    "logos",
+    "logos"
+   ],
+   "devices": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "about 7,000 employees in Israel",
+     "runs": 3
+    },
+    {
+     "label": "Citing the record",
+     "kind": "move",
+     "words": "We now have about 7,000 employees",
+     "runs": 2
+    }
+   ],
+   "shrinks": [
+    true,
+    true,
+    true
+   ],
+   "inflates": [
+    true,
+    true,
+    true
+   ],
+   "dial_reason": "The answer gives Israel headcount growth and praises the engineers, but the question was about a non-public agreement with China not to onshore technology.",
+   "carried_from": null
+  },
+  "lawn-1": {
+   "text": "But only questions on this, please.",
+   "heat": 1,
+   "heats": [
+    1,
+    1,
+    1
+   ],
+   "dial": "straight",
+   "dials": [
+    "straight",
+    "straight",
+    "straight"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    null,
+    null,
+    null
+   ],
+   "appeal": null,
+   "appeals": [
+    null,
+    null,
+    null
+   ],
+   "devices": [],
+   "shrinks": [
+    false,
+    false,
+    false
+   ],
+   "inflates": [
+    false,
+    false,
+    false
+   ],
+   "dial_reason": "\"only questions on this, please\" sets the topic for the questions and does not make anything bigger or smaller.",
+   "carried_from": null
+  },
+  "lawn-3": {
+   "text": "Right.",
+   "heat": 1,
+   "heats": [
+    1,
+    1,
+    1
+   ],
+   "dial": "straight",
+   "dials": [
+    "straight",
+    "straight",
+    "straight"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    null,
+    null,
+    null
+   ],
+   "appeal": null,
+   "appeals": [
+    null,
+    null,
+    null
+   ],
+   "devices": [],
+   "shrinks": [
+    false,
+    false,
+    false
+   ],
+   "inflates": [
+    false,
+    false,
+    false
+   ],
+   "dial_reason": "\"Right\" is filler said during the question and does nothing to the size of anything.",
+   "carried_from": null
+  },
+  "banks-7": {
+   "text": "They're really good at cybersecurity, and we want to build that site there.",
+   "heat": 1.5,
+   "heats": [
+    1.5,
+    1.4,
+    1.6
+   ],
+   "dial": "downplaying",
+   "dials": [
+    "downplaying",
+    "downplaying",
+    "downplaying"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    "selective_answer",
+    "selective_answer",
+    "selective_answer"
+   ],
+   "appeal": "logos",
+   "appeals": [
+    "logos",
+    "logos",
+    "logos"
+   ],
+   "devices": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "we want to build that site there",
+     "runs": 2
+    }
+   ],
+   "shrinks": [
+    true,
+    true,
+    true
+   ],
+   "inflates": [
+    false,
+    false,
+    false
+   ],
+   "dial_reason": "Asked about a secret agreement with the CCP not to onshore technology, he praises the Israeli engineers and his plans for the site there.",
+   "carried_from": null
+  },
+  "banks-9": {
+   "text": "I don't think it's the way we describe it.",
+   "heat": 1.3,
+   "heats": [
+    1.3,
+    1.3,
+    1.3
+   ],
+   "dial": "downplaying",
+   "dials": [
+    "straight",
+    "downplaying",
+    "downplaying"
+   ],
+   "dial_runs": 2,
+   "move_field": [
+    null,
+    "selective_answer",
+    "selective_answer"
+   ],
+   "appeal": "logos",
+   "appeals": [
+    "logos",
+    "logos",
+    "logos"
+   ],
+   "devices": [],
+   "shrinks": [
+    true,
+    true,
+    true
+   ],
+   "inflates": [
+    false,
+    false,
+    false
+   ],
+   "dial_reason": "\"I don't think it's the way we describe it\" disputes the label in plain words and offers no comfort, excuse or change of subject.",
+   "carried_from": null
+  },
+  "lawn-2": {
+   "text": "Do you have any questions for Stewart?",
+   "heat": 1,
+   "heats": [
+    1,
+    1,
+    1
+   ],
+   "dial": "straight",
+   "dials": [
+    "straight",
+    "straight",
+    "straight"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    null,
+    null,
+    null
+   ],
+   "appeal": null,
+   "appeals": [
+    null,
+    null,
+    null
+   ],
+   "devices": [],
+   "shrinks": [
+    false,
+    false,
+    false
+   ],
+   "inflates": [
+    false,
+    false,
+    false
+   ],
+   "dial_reason": "A procedural question inviting reporters to ask Stewart about the museum, with no claim about size.",
+   "carried_from": null
+  },
+  "banks-8": {
+   "text": "That's the way they describe it.",
+   "heat": 1.2,
+   "heats": [
+    1.3,
+    1.2,
+    1.2
+   ],
+   "dial": "straight",
+   "dials": [
+    "straight",
+    "straight",
+    "downplaying"
+   ],
+   "dial_runs": 2,
+   "move_field": [
+    null,
+    null,
+    "selective_answer"
+   ],
+   "appeal": "logos",
+   "appeals": [
+    "logos",
+    "logos",
+    "logos"
+   ],
+   "devices": [],
+   "shrinks": [
+    false,
+    false,
+    false
+   ],
+   "inflates": [
+    false,
+    false,
+    false
+   ],
+   "dial_reason": "\"the way they describe it\" only says whose wording this is. It neither shrinks nor enlarges the agreement Banks asked about.",
+   "carried_from": null
+  },
+  "lawn-4": {
+   "text": "Yeah.",
+   "heat": 1,
+   "heats": [
+    1,
+    1,
+    1
+   ],
+   "dial": "straight",
+   "dials": [
+    "straight",
+    "straight",
+    "straight"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    null,
+    null,
+    null
+   ],
+   "appeal": null,
+   "appeals": [
+    null,
+    null,
+    null
+   ],
+   "devices": [],
+   "shrinks": [
+    false,
+    false,
+    false
+   ],
+   "inflates": [
+    false,
+    false,
+    false
+   ],
+   "dial_reason": "The word \"Yeah\" is a filler acknowledgment during the reporter's question and does not change the size of anything.",
+   "carried_from": null
+  },
+  "lawn-13": {
+   "text": "Dale.",
+   "heat": 1,
+   "heats": [
+    1,
+    1,
+    1
+   ],
+   "dial": "straight",
+   "dials": [
+    "straight",
+    "straight",
+    "straight"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    null,
+    null,
+    null
+   ],
+   "appeal": null,
+   "appeals": [
+    null,
+    null,
+    null
+   ],
+   "devices": [],
+   "shrinks": [
+    false,
+    false,
+    false
+   ],
+   "inflates": [
+    false,
+    false,
+    false
+   ],
+   "dial_reason": "Just the name \"Dale\" said in acknowledgment, with no change to the size of anything.",
+   "carried_from": null
+  },
+  "lawn-14": {
+   "text": "And he was getting ready to retire.",
+   "heat": 1.1,
+   "heats": [
+    1.1,
+    1.1,
+    1.1
+   ],
+   "dial": "straight",
+   "dials": [
+    "straight",
+    "straight",
+    "straight"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    null,
+    null,
+    null
+   ],
+   "appeal": "logos",
+   "appeals": [
+    "logos",
+    "logos",
+    "logos"
+   ],
+   "devices": [],
+   "shrinks": [
+    false,
+    false,
+    false
+   ],
+   "inflates": [
+    false,
+    false,
+    false
+   ],
+   "dial_reason": "The words \"getting ready to retire\" are a plain fact about a staff member and do not enlarge or shrink anything.",
+   "carried_from": null
+  },
+  "lawn-15": {
+   "text": "He takes care of the grounds, and I, I sort of fell in love with him.",
+   "heat": 1.3,
+   "heats": [
+    1.3,
+    1.3,
+    1.3
+   ],
+   "dial": "straight",
+   "dials": [
+    "straight",
+    "straight",
+    "straight"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    null,
+    null,
+    null
+   ],
+   "appeal": null,
+   "appeals": [
+    null,
+    null,
+    null
+   ],
+   "devices": [],
+   "shrinks": [
+    false,
+    false,
+    false
+   ],
+   "inflates": [
+    false,
+    false,
+    false
+   ],
+   "dial_reason": "The line is a personal compliment about Dale's work on the grounds. It makes nothing bigger or smaller than it is.",
+   "carried_from": null
+  },
+  "lawn-12": {
+   "text": "They did a fantastic job, elevated because",
+   "heat": 2.2,
+   "heats": [
+    2,
+    2.2,
+    2.2
+   ],
+   "dial": "overplaying",
+   "dials": [
+    "overplaying",
+    "overplaying",
+    "overplaying"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    null,
+    null,
+    null
+   ],
+   "appeal": "ethos",
+   "appeals": [
+    "ethos",
+    "ethos",
+    "ethos"
+   ],
+   "devices": [],
+   "shrinks": [
+    false,
+    false,
+    false
+   ],
+   "inflates": [
+    true,
+    true,
+    true
+   ],
+   "dial_reason": "\"Fantastic job\" is a boast-style verdict on the grass redo his side ordered, offered without specifics.",
+   "carried_from": null
+  },
+  "lawn-16": {
+   "text": "He's been there a long time, and I think he's in his 55th year or something.",
+   "heat": 1.1,
+   "heats": [
+    1.1,
+    1.2,
+    1.1
+   ],
+   "dial": "straight",
+   "dials": [
+    "straight",
+    "straight",
+    "straight"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    null,
+    null,
+    null
+   ],
+   "appeal": "logos",
+   "appeals": [
+    "logos",
+    "logos",
+    "logos"
+   ],
+   "devices": [],
+   "shrinks": [
+    false,
+    false,
+    false
+   ],
+   "inflates": [
+    false,
+    false,
+    false
+   ],
+   "dial_reason": "He gives the groundskeeper's years of service in plain words and hedges with \"or something.\"",
+   "carried_from": null
+  },
+  "lawn-17": {
+   "text": "And I said why don't you stay for another four years?",
+   "heat": 1.1,
+   "heats": [
+    1.2,
+    1.1,
+    1.1
+   ],
+   "dial": "straight",
+   "dials": [
+    "straight",
+    "straight",
+    "straight"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    null,
+    null,
+    null
+   ],
+   "appeal": null,
+   "appeals": [
+    null,
+    null,
+    null
+   ],
+   "devices": [],
+   "shrinks": [
+    false,
+    false,
+    false
+   ],
+   "inflates": [
+    false,
+    false,
+    false
+   ],
+   "dial_reason": "A short aside recounting what he told Dale Haney, with no failure or charge being shrunk or enlarged.",
+   "carried_from": null
+  },
+  "lawn-20": {
+   "text": "And him and Todd. You know Todd Robinson.",
+   "heat": 1,
+   "heats": [
+    1,
+    1,
+    1
+   ],
+   "dial": "straight",
+   "dials": [
+    "straight",
+    "straight",
+    "straight"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    null,
+    null,
+    null
+   ],
+   "appeal": null,
+   "appeals": [
+    null,
+    null,
+    null
+   ],
+   "devices": [],
+   "shrinks": [
+    false,
+    false,
+    false
+   ],
+   "inflates": [
+    false,
+    false,
+    false
+   ],
+   "dial_reason": "The aside just names Todd Robinson and makes nothing bigger or smaller.",
+   "carried_from": null
+  },
+  "lawn-18": {
+   "text": "And he liked what we were doing.",
+   "heat": 1.6,
+   "heats": [
+    1.6,
+    1.6,
+    1.6
+   ],
+   "dial": "straight",
+   "dials": [
+    "straight",
+    "straight",
+    "straight"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    null,
+    null,
+    null
+   ],
+   "appeal": "ethos",
+   "appeals": [
+    "ethos",
+    "ethos",
+    "ethos"
+   ],
+   "devices": [],
+   "shrinks": [
+    false,
+    false,
+    false
+   ],
+   "inflates": [
+    false,
+    false,
+    false
+   ],
+   "dial_reason": "The modest claim \"he liked what we were doing\" uses no superlative or sweeping verdict, and it answers no charge.",
+   "carried_from": null
+  },
+  "lawn-19": {
+   "text": "He loved the idea of the ballroom, the whole thing.",
+   "heat": 1.9,
+   "heats": [
+    1.9,
+    2,
+    1.8
+   ],
+   "dial": "straight",
+   "dials": [
+    "straight",
+    "straight",
+    "straight"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    null,
+    null,
+    null
+   ],
+   "appeal": "ethos",
+   "appeals": [
+    "ethos",
+    "ethos",
+    "ethos"
+   ],
+   "devices": [],
+   "shrinks": [
+    false,
+    false,
+    false
+   ],
+   "inflates": [
+    false,
+    false,
+    false
+   ],
+   "dial_reason": "\"He loved the idea of the ballroom\" reports one person's reaction in warm but ordinary words and makes nothing bigger or smaller.",
+   "carried_from": null
+  },
+  "lawn-21": {
+   "text": "They're some great people that I'll put you in touch with, and you'll get some very good stories.",
+   "heat": 1.5,
+   "heats": [
+    1.5,
+    1.5,
+    1.5
+   ],
+   "dial": "straight",
+   "dials": [
+    "straight",
+    "straight",
+    "straight"
+   ],
+   "dial_runs": 3,
+   "move_field": [
+    null,
+    null,
+    null
+   ],
+   "appeal": null,
+   "appeals": [
+    null,
+    null,
+    null
+   ],
+   "devices": [],
+   "shrinks": [
+    false,
+    false,
+    false
+   ],
+   "inflates": [
+    false,
+    false,
+    false
+   ],
+   "dial_reason": "A friendly offer to connect reporters with staff, an aside that neither enlarges nor shrinks anything.",
+   "carried_from": null
+  }
+ },
+ "men": {
+  "best": {
+   "scores": [
+    3.1,
+    3,
+    3
+   ],
+   "heat": 3,
+   "band": "Mixed Signals",
+   "style": "Personal anecdote to sweeping credit",
+   "styles": [
+    "Personal anecdote to self-credited superlative",
+    "Personal anecdote to sweeping credit",
+    "Personal anecdote to sweeping superlative"
+   ],
+   "verdict_run": 2,
+   "dims": {
+    "framing": 3,
+    "language": 3,
+    "sourcing": 3.5,
+    "fallacies": 3.2,
+    "structure": 2.5
+   },
+   "fallacies": [
+    {
+     "name": "Anecdote as evidence",
+     "words": "I did a lot of hotels and I go to North Carolina, buy furniture, for years.",
+     "all_words": [
+      "I did a lot of hotels and I go to North Carolina, buy furniture, for years.",
+      "And now it's all coming back because we're charging tariffs in reverse.",
+      "I go to North Carolina, buy furniture, for years."
+     ],
+     "runs": 3
+    },
+    {
+     "name": "Unsupported superlative",
+     "words": "Our country's financial and jobs numbers are the best ever, best ever",
+     "all_words": [
+      "Our country's financial and jobs numbers are the best ever, best ever",
+      "Our country's financial and jobs numbers are the best ever, best ever",
+      "Our country's financial and jobs numbers are the best ever, best ever"
+     ],
+     "runs": 3
+    }
+   ],
+   "raised_runs": {
+    "2 distinct logical fallacies: Anecdote as evidence, Unsupported superlative": 1,
+    "2 distinct logical fallacies: Unsupported superlative, Anecdote as evidence": 1
+   },
+   "why": "A single furniture story leads to sweeping claims of numbers that are the \"best ever, best ever\" and credit \"all because of what I've done\", with no other view given.",
+   "summary": "The speaker described buying furniture in North Carolina for his hotels over many years. He said he watched the industry shrink and move to China before he entered politics. He described North Carolina as having been the furniture capital of the world, with skilled workers. He said the industry is now returning because of tariffs. He claimed jobs and businesses are returning in record numbers and gave credit to his own actions, the November 3rd election and tariffs."
+  },
+  "zandi": {
+   "scores": [
+    1.2,
+    1.3,
+    1.2
+   ],
+   "heat": 1.2,
+   "band": "Proportionate",
+   "style": "Declines to comment, then cites record",
+   "styles": [
+    "Declines to comment, then cites record",
+    "Declines to comment, then cites record",
+    "Declines to comment, then cites record"
+   ],
+   "verdict_run": 1,
+   "dims": {
+    "framing": 1.4,
+    "language": 1.1,
+    "sourcing": 1.2,
+    "fallacies": 1.2,
+    "structure": 1.3
+   },
+   "fallacies": [],
+   "raised_runs": {},
+   "why": "The speaker used plain, procedural words, repeatedly saying \"I cannot comment on an active investigation,\" and then cited his division's prosecution record without loaded language, attacks or alarm.",
+   "summary": "The speaker said he could not comment on the first question because it involved an active Department of Justice investigation. Asked about an investigation into the widow, he said he was not aware of that investigation, that it was not within his purview, and that he could not comment on an active investigation. On whether the department should investigate officer shootings, the speaker said the Civil Rights Division has a Special Litigation Section and a Criminal Section that investigate them. He said more than 50 police officers and prison guards had been prosecuted during his time there, and he described a San Diego case that he said the department tried three times. He said Ms. Good's case is still under investigation."
+  },
+  "johnson": {
+   "scores": [
+    1.7,
+    1.8,
+    2.1
+   ],
+   "heat": 1.8,
+   "band": "Grounded",
+   "style": "Ceremonial welcome with one jab at hecklers",
+   "styles": [
+    "Ceremonial welcome with one jab",
+    "Ceremonial welcome with one jab at hecklers",
+    "Ceremonial welcome with a passing jab"
+   ],
+   "verdict_run": 2,
+   "dims": {
+    "framing": 1.8,
+    "language": 1.9,
+    "sourcing": 1,
+    "fallacies": 2.5,
+    "structure": 1.4
+   },
+   "fallacies": [
+    {
+     "name": "Straw man",
+     "words": "I apologize on behalf of these folks who don't really believe in that, I guess.",
+     "all_words": [
+      "I apologize on behalf of these folks who don't really believe in that, I guess.",
+      "I apologize on behalf of these folks who don't really believe in that, I guess."
+     ],
+     "runs": 2
+    }
+   ],
+   "raised_runs": {
+    "1 distinct logical fallacy: Straw man": 2,
+    "loaded framing": 1,
+    "1 distinct logical fallacy: Ad hominem": 1
+   },
+   "why": "Mostly plain ceremonial thanks, with one quick jab that the protesters \"don't really believe in that\" and warm praise for the Idaho delegation as \"the most powerful\".",
+   "summary": "The speaker welcomed the crowd to the Capitol Christmas tree lighting and greeted Secretary Rollins and the Idaho congressional delegation. He apologized to the crowd for the people booing and said they did not seem to believe in the Christmas spirit. He thanked the Architect of the Capitol, the U.S. Forest Service chief, and the workers, volunteers, students and drivers who brought the tree. He said the crowd was the largest he had seen at the event. He said the tradition shows the best of the American spirit, including free speech."
+  },
+  "banks": {
+   "scores": [
+    1.5,
+    1.4,
+    1.4
+   ],
+   "heat": 1.4,
+   "band": "Proportionate",
+   "style": "Relabels the charge, then explains",
+   "styles": [
+    "Relabels the term, then explains context",
+    "Relabels the charge, then explains",
+    "Relabels the charge, then explains context"
+   ],
+   "verdict_run": 2,
+   "dims": {
+    "framing": 1.8,
+    "language": 1.4,
+    "sourcing": 1.2,
+    "fallacies": 1.3,
+    "structure": 1.3
+   },
+   "fallacies": [],
+   "raised_runs": {},
+   "why": "The speaker swapped one label for another, \"it was a non-public agreement,\" and then gave plain facts about staff numbers in Israel, with only mild praise words and no attacks or alarm.",
+   "summary": "The speaker said the agreement was not secret but non-public. He said Mellanox is a company based in Israel and that its engineers were based there. He said that when Nvidia bought Mellanox it wanted to keep the engineers in Israel, and that staff there grew from 2,500 to about 7,000. He said the engineers are skilled in networking and cybersecurity and that Nvidia wants to build the site there. Asked again, he said the description of the agreement came from the other party and is not how Nvidia describes it."
+  },
+  "lawn": {
+   "scores": [
+    1.5,
+    1.5,
+    1.5
+   ],
+   "heat": 1.5,
+   "band": "Grounded",
+   "style": "Answers a different question",
+   "styles": [
+    "Answers a different question",
+    "Sidesteps the update, praises the grounds",
+    "Answers a different question, warmly"
+   ],
+   "verdict_run": 1,
+   "dims": {
+    "framing": 1.7,
+    "language": 2,
+    "sourcing": 1,
+    "fallacies": 1,
+    "structure": 1.3
+   },
+   "fallacies": [],
+   "raised_runs": {},
+   "why": "The words are mostly plain, with a few warm phrases like \"did a fantastic job\", and the reply moves from the Ukraine question to the White House lawn without any attacks or alarm.",
+   "summary": "The speaker asked reporters to keep their questions to the museum. When asked for an update on Russia and Ukraine, he said there was not much of an update and talked about the White House grounds instead. He said the grass had been fully replaced using Scotts because it was in bad shape. He said a long-serving groundskeeper named Dale had planned to retire, and that he asked him to stay four more years. He said Dale and Todd Robinson would be good contacts for reporters who want stories."
+  }
+ }
+}

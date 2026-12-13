@@ -1,0 +1,26 @@
+/Users/maxsheahan/litmus-shorts-work/weekly-long-2026-12-07/build/tools/checker-wide/check_short.py:731: RuntimeWarning: Mean of empty slice
+  mdiffs.append(float(np.abs(dom - vid)[m].mean()))
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in divide
+  ret = ret.dtype.type(ret / rcount)
+/Users/maxsheahan/litmus-shorts-work/weekly-long-2026-12-07/build/tools/checker-wide/check_short.py:731: RuntimeWarning: Mean of empty slice
+  mdiffs.append(float(np.abs(dom - vid)[m].mean()))
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in divide
+  ret = ret.dtype.type(ret / rcount)
+/Users/maxsheahan/litmus-shorts-work/weekly-long-2026-12-07/build/tools/checker-wide/check_short.py:731: RuntimeWarning: Mean of empty slice
+  mdiffs.append(float(np.abs(dom - vid)[m].mean()))
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in divide
+  ret = ret.dtype.type(ret / rcount)
+/Users/maxsheahan/litmus-shorts-work/weekly-long-2026-12-07/build/tools/checker-wide/check_short.py:731: RuntimeWarning: Mean of empty slice
+  mdiffs.append(float(np.abs(dom - vid)[m].mean()))
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in divide
+  ret = ret.dtype.type(ret / rcount)
+/Users/maxsheahan/litmus-shorts-work/weekly-long-2026-12-07/build/tools/checker-wide/check_short.py:731: RuntimeWarning: Mean of empty slice
+  mdiffs.append(float(np.abs(dom - vid)[m].mean()))
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in divide
+  ret = ret.dtype.type(ret / rcount)
+/Users/maxsheahan/litmus-shorts-work/weekly-long-2026-12-07/build/tools/checker-wide/check_short.py:731: RuntimeWarning: Mean of empty slice
+  mdiffs.append(float(np.abs(dom - vid)[m].mean()))
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in divide
+  ret = ret.dtype.type(ret / rcount)
+weekly-long-v2: FAIL (3 FAIL, 4 NOT-MEASURED) in 217 s -> /Users/maxsheahan/litmus-shorts-work/weekly-long-2026-12-07/build/check-v2/check-weekly-long-v2.md; exit 1
+exit 1
