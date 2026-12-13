@@ -21,6 +21,10 @@ def main():
     vid, path = sys.argv[1], sys.argv[2]
     if not re.fullmatch(r"[A-Za-z0-9_-]{11}", vid):
         sys.exit(f"set_thumbnail: {vid!r} is not a YouTube video id")
+    from thumb_gate import check_thumb  # Max 2026-12-13: only a thumbnail thumb_card.mjs drew, in a current layout
+    bad = check_thumb(path)
+    if bad:
+        sys.exit("set_thumbnail: thumbnail refused: " + "; ".join(bad))
     data = open(path, "rb").read()
     if len(data) > MAX_BYTES:
         sys.exit(f"set_thumbnail: {path} is {len(data)} bytes; YouTube takes at most 2 MB")

@@ -60,6 +60,11 @@ def main():
         die(__doc__)
     video, pkg_f = sys.argv[1], sys.argv[2]
     thumb = sys.argv[3] if len(sys.argv) > 3 else None
+    if thumb:  # Max 2026-12-13: never upload with a wrong thumbnail; checked before any upload starts
+        from thumb_gate import check_thumb
+        bad = check_thumb(thumb)
+        if bad:
+            die("thumbnail refused: " + "; ".join(bad))
     privacy_wanted = upload_privacy()
     pkg = json.load(open(pkg_f))
     title, desc, tags = pkg.get("title", ""), pkg.get("description", ""), pkg.get("tags", [])
