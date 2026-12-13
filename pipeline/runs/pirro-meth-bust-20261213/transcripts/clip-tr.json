@@ -1,0 +1,362 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | AMX_INT8 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": false,
+		"vocab": 51864,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/root/shorts-env/models/ggml-small.en.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:01,000"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 1000
+			},
+			"text": " Thank you for having me."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,000",
+				"to": "00:00:02,240"
+			},
+			"offsets": {
+				"from": 1000,
+				"to": 2240
+			},
+			"text": " You have been quite busy lately."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,240",
+				"to": "00:00:08,120"
+			},
+			"offsets": {
+				"from": 2240,
+				"to": 8120
+			},
+			"text": " We learned this week about the largest meth precursor bust in United States history."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:08,120",
+				"to": "00:00:09,120"
+			},
+			"offsets": {
+				"from": 8120,
+				"to": 9120
+			},
+			"text": " How did you do it?"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:09,120",
+				"to": "00:00:13,400"
+			},
+			"offsets": {
+				"from": 9120,
+				"to": 13400
+			},
+			"text": " Well, the interesting part of this, Kaylee, is that a year ago I was in Houston saying"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:13,400",
+				"to": "00:00:19,560"
+			},
+			"offsets": {
+				"from": 13400,
+				"to": 19560
+			},
+			"text": " that we had just had the largest precursor methamphetamines bust in American history,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:19,560",
+				"to": "00:00:21,660"
+			},
+			"offsets": {
+				"from": 19560,
+				"to": 21660
+			},
+			"text": " and this year we went back and shattered it."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:21,660",
+				"to": "00:00:23,000"
+			},
+			"offsets": {
+				"from": 21660,
+				"to": 23000
+			},
+			"text": " We doubled it."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:23,000",
+				"to": "00:00:24,800"
+			},
+			"offsets": {
+				"from": 23000,
+				"to": 24800
+			},
+			"text": " And it's an indication of two things."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:24,800",
+				"to": "00:00:31,040"
+			},
+			"offsets": {
+				"from": 24800,
+				"to": 31040
+			},
+			"text": " It's an indication that the cartels are relentless in their determination to try to get these"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:31,040",
+				"to": "00:00:36,440"
+			},
+			"offsets": {
+				"from": 31040,
+				"to": 36440
+			},
+			"text": " drugs to the United States, to get the poison into our neighborhoods, our families, our"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:36,440",
+				"to": "00:00:37,440"
+			},
+			"offsets": {
+				"from": 36440,
+				"to": 37440
+			},
+			"text": " schools."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:37,440",
+				"to": "00:00:43,360"
+			},
+			"offsets": {
+				"from": 37440,
+				"to": 43360
+			},
+			"text": " And it also is an indication that with President Trump and his creation of and designation"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:43,360",
+				"to": "00:00:49,560"
+			},
+			"offsets": {
+				"from": 43360,
+				"to": 49560
+			},
+			"text": " of these cartels as transnational organizations, foreign terrorist organizations, we have the"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:49,560",
+				"to": "00:00:53,240"
+			},
+			"offsets": {
+				"from": 49560,
+				"to": 53240
+			},
+			"text": " ability to seize these precursor chemicals."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:53,240",
+				"to": "00:01:00,160"
+			},
+			"offsets": {
+				"from": 53240,
+				"to": 60160
+			},
+			"text": " Here there was 468,000 kilograms from the high seas, forced them into a port so that"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:00,160",
+				"to": "00:01:05,000"
+			},
+			"offsets": {
+				"from": 60160,
+				"to": 65000
+			},
+			"text": " we can take these precursor chemicals, that in the end, Kaylee, amounts to two and a half"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:05,000",
+				"to": "00:01:07,440"
+			},
+			"offsets": {
+				"from": 65000,
+				"to": 67440
+			},
+			"text": " billion individual doses."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:07,440",
+				"to": "00:01:13,160"
+			},
+			"offsets": {
+				"from": 67440,
+				"to": 73160
+			},
+			"text": " You know, that is a poison, that they are willing these cartels to murder, to torture,"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:13,160",
+				"to": "00:01:14,160"
+			},
+			"offsets": {
+				"from": 73160,
+				"to": 74160
+			},
+			"text": " to kidnap."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:14,160",
+				"to": "00:01:20,600"
+			},
+			"offsets": {
+				"from": 74160,
+				"to": 80600
+			},
+			"text": " The violence is inevitable in these sales, and we are on top of it because of the ability."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:20,600",
+				"to": "00:01:26,760"
+			},
+			"offsets": {
+				"from": 80600,
+				"to": 86760
+			},
+			"text": " And you know, President Trump was the first person to recognize that we can not only get"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:26,760",
+				"to": "00:01:31,480"
+			},
+			"offsets": {
+				"from": 86760,
+				"to": 91480
+			},
+			"text": " these drugs when they're here, but get them before they come to our shores."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:31,480",
+				"to": "00:01:36,200"
+			},
+			"offsets": {
+				"from": 91480,
+				"to": 96200
+			},
+			"text": " And that's why we are working so hard, because now we have the opportunity to stop it."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:36,200",
+				"to": "00:01:38,880"
+			},
+			"offsets": {
+				"from": 96200,
+				"to": 98880
+			},
+			"text": " And fentanyl deaths are lower than ever."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:38,880",
+				"to": "00:01:40,240"
+			},
+			"offsets": {
+				"from": 98880,
+				"to": 100240
+			},
+			"text": " Meth deaths are lower than ever."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:40,240",
+				"to": "00:01:42,120"
+			},
+			"offsets": {
+				"from": 100240,
+				"to": 102120
+			},
+			"text": " I mean, it's working, Kaylee."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:42,120",
+				"to": "00:01:43,120"
+			},
+			"offsets": {
+				"from": 102120,
+				"to": 103120
+			},
+			"text": " It is."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:43,120",
+				"to": "00:01:46,920"
+			},
+			"offsets": {
+				"from": 103120,
+				"to": 106920
+			},
+			"text": " And that FTO designation of a terrorist organization enabled this to happen."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:46,920",
+				"to": "00:01:48,640"
+			},
+			"offsets": {
+				"from": 106920,
+				"to": 108640
+			},
+			"text": " It's an incredible accomplishment."
+		}
+	]
+}

@@ -1,0 +1,80 @@
+{
+ "verdict": {
+  "score": 2.9,
+  "band": "Mixed Signals",
+  "base": 2.94,
+  "raised": [
+   "2 distinct logical fallacies: Unsupported superlative, Appeal to fear",
+   "one-sided on a contested claim"
+  ],
+  "dims": {
+   "framing": 3,
+   "language": 3,
+   "sourcing": 3,
+   "fallacies": 3.2,
+   "structure": 2.4
+  },
+  "fallacies": [
+   {
+    "name": "Unsupported superlative",
+    "words": "President Trump was the first person to recognize that we can not only get these drugs when they're here",
+    "def": "A 'most ever' with nothing to check it against."
+   },
+   {
+    "name": "Appeal to fear",
+    "words": "to get the poison into our neighborhoods, our families, our schools.",
+    "def": "Moves you with a threat instead of evidence."
+   }
+  ]
+ },
+ "style_name": "Record bust as policy vindication",
+ "summary_text": "The speaker said her office had announced a record methamphetamine precursor seizure a year earlier and that this year's seizure doubled it. She said the seizure showed that the cartels are determined to send drugs into the United States. She said that President Trump's designation of the cartels as foreign terrorist organizations gave authorities the power to seize the chemicals, which she put at 468,000 kilograms taken at sea, enough for two and a half billion doses. She said President Trump was the first to see that drugs could be stopped before reaching the country. She claimed that fentanyl and meth deaths are lower than ever and that the approach is working.",
+ "why": "The answer reports figures for the seizure but turns them into credit for the President, using charged words like \"the poison into our neighborhoods\" and unqualified claims such as \"lower than ever.\"",
+ "line_stats": {
+  "lines": 18,
+  "score": 2.1,
+  "band": "Grounded",
+  "counts": {
+   "Proportionate": 3,
+   "Grounded": 9,
+   "Mixed Signals": 6,
+   "Running Hot": 0,
+   "Hyperbolic": 0
+  },
+  "hottest": [
+   {
+    "seq": 6,
+    "text": "to get the poison into our neighborhoods, our families, our schools.",
+    "score": 3,
+    "reason": "Calling the drugs \"poison\" and stacking \"our neighborhoods, our families, our schools\" adds emotional weight to a plain point about cartel trafficking."
+   },
+   {
+    "seq": 11,
+    "text": "You know, that is a poison, that they are willing, these cartels, to murder, to torture, to kidnap.",
+    "score": 2.7,
+    "reason": "Calling the drug \"a poison\" and listing \"murder, to torture, to kidnap\" uses emotive wording to point the listener at the cartels."
+   },
+   {
+    "seq": 17,
+    "text": "meth deaths are lower than ever.",
+    "score": 2.7,
+    "reason": "The repeated \"lower than ever\" makes a sweeping record claim about fentanyl and meth deaths with no source."
+   }
+  ],
+  "calmest": [
+   {
+    "seq": 0,
+    "text": "Well, the interesting part of this, Kayleigh, is that a year ago I was in Houston,",
+    "score": 1.2,
+    "reason": "A plain opening to a story, \"a year ago I was in Houston,\" with no loaded words."
+   },
+   {
+    "seq": 9,
+    "text": "Here there was 468,000 kilograms from the high seas, forced them into a port so that we can take these precursor chemicals,",
+    "score": 1.3,
+    "reason": "A plain account of the seizure: the 468,000 kilogram amount and the ships forced into port, with no loaded adjectives."
+   }
+  ]
+ },
+ "cost_usd": 0
+}

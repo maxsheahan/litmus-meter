@@ -1,0 +1,44 @@
+
+== A: target, all claims grew, 14 claims
+  precheck checked 135.3s at 0.25s steps; card 277 words, still 17.8s
+  CARD (not judged) OUTSIDE SAFE BOX: "Poison into our neighborhoods" (94,1445)-(342,1516)  @ 108.50, 108.75, 109.00s
+  CARD (not judged) OUTSIDE SAFE BOX: "3.0" (412,1522)-(460,1557)  @ 108.50, 108.75, 109.00s
+  CARD (not judged) OUTSIDE SAFE BOX: "●" (60,1593)-(75,1625)  @ 108.50, 108.75, 109.00s
+  CARD (not judged) OUTSIDE SAFE BOX: "Trump's cartel designation" (94,1590)-(338,1660)  @ 108.50, 108.75, 109.00s
+  CARD (not judged) OUTSIDE SAFE BOX: "1.9" (412,1666)-(460,1701)  @ 108.50, 108.75, 109.00s
+  CARD (not judged) OUTSIDE SAFE BOX: "●" (60,1737)-(75,1769)  @ 108.50, 108.75, 109.00s
+  CARD (not judged) OUTSIDE SAFE BOX: "The ability to seize" (94,1734)-(393,1769)  @ 108.50, 108.75, 109.00s
+  CARD (not judged) OUTSIDE SAFE BOX: "1.7" (412,1775)-(460,1810)  @ 108.50, 108.75, 109.00s
+  CARD (not judged) OUTSIDE SAFE BOX: "●" (60,1882)-(75,1914)  @ 108.50, 108.75, 109.00s
+  CARD (not judged) OUTSIDE SAFE BOX: "468,000 kilograms" (94,1879)-(376,1914)  @ 108.50, 108.75, 109.00s
+  CARD (not judged) OUTSIDE SAFE BOX: "1.3" (412,1920)-(460,1955)  @ 108.50, 108.75, 109.00s
+  CARD (not judged) OUTSIDE SAFE BOX: "The opportunity to stop it" (522,1445)-(829,1516)  @ 108.50, 108.75, 109.00s
+  CARD (not judged) OUTSIDE SAFE BOX: "1.7" (840,1522)-(888,1557)  @ 108.50, 108.75, 109.00s
+  CARD (not judged) OUTSIDE SAFE BOX: "▲" (488,1593)-(513,1625)  @ 108.50, 108.75, 109.00s
+  CARD (not judged) OUTSIDE SAFE BOX: "Fentanyl deaths lower than ever" (522,1590)-(786,1660)  @ 108.50, 108.75, 109.00s
+  CARD (not judged) OUTSIDE SAFE BOX: "2.6" (840,1666)-(888,1701)  @ 108.50, 108.75, 109.00s
+  CARD (not judged) OUTSIDE SAFE BOX: "▲" (488,1737)-(513,1769)  @ 108.50, 108.75, 109.00s
+  CARD (not judged) OUTSIDE SAFE BOX: "Meth deaths lower than ever" (522,1734)-(826,1804)  @ 108.50, 108.75, 109.00s
+  CARD (not judged) OUTSIDE SAFE BOX: "2.7" (840,1811)-(888,1846)  @ 108.50, 108.75, 109.00s
+  CARD (not judged) OUTSIDE SAFE BOX: "▲" (488,1882)-(513,1914)  @ 108.50, 108.75, 109.00s
+  CARD (not judged) OUTSIDE SAFE BOX: "“It's working”" (522,1879)-(743,1914)  @ 108.50, 108.75, 109.00s
+  CARD (not judged) OUTSIDE SAFE BOX: "2.0" (840,1920)-(888,1955)  @ 108.50, 108.75, 109.00s
+  CARD (not judged) OUTSIDE SAFE BOX: "What he did with his claims" (60,1444)-(369,1502)  @ 118.25s
+  CARD (not judged) OUTSIDE SAFE BOX: "7 of 18 played it up" (60,1510)-(315,1540)  @ 118.25s
+  CARD (not judged) OUTSIDE SAFE BOX: "7 made it bigger" (84,1585)-(265,1614)  @ 118.25s
+  CARD (not judged) OUTSIDE SAFE BOX: "11 plain" (84,1616)-(161,1645)  @ 118.25s
+  CARD (not judged) OUTSIDE SAFE BOX: "7 of 18 played it up" (60,1505)-(315,1535)  @ 118.50, 118.75, 119.00s
+  CARD (not judged) OUTSIDE SAFE BOX: "7 made it bigger" (84,1580)-(265,1609)  @ 118.50, 118.75, 119.00s
+  CARD (not judged) OUTSIDE SAFE BOX: "11 plain" (84,1611)-(161,1640)  @ 118.50, 118.75, 119.00s
+  CARD (not judged) CARD TOO DENSE: 277 words needs ~79.1s at 3.5 words/s, holds still 17.8s  @ 114.30s
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.evaluate: TypeError: Cannot read properties of null (reading 'closest')
+    at eval (eval at evaluate (:234:30), <anonymous>:4:25)
+    at UtilityScript.evaluate (<anonymous>:236:17)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /home/user/litmus-meter/pipeline/tools/precheck-worst.mjs:71:23
+
+Node.js v22.23.5
