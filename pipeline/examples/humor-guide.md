@@ -10,6 +10,8 @@ Written 2026-12-13 after Max rejected the first "top 5 of the week" shortlist. R
 - "The top 5 needs to be funny ... I'm finding that I just got to make more engaging, funny videos. People are sticking through them if they watch them."
 - Earlier, 2026-12-07, on the first countdown: "The audience should chuckle, but also it should be clear why it's funny and why it's a duck."
 
+- 2026-12-13 about 7:39 to 7:41 AM PT: this week's top 5 became a flattery countdown, series name "Kiss the Ring", title "...the week's top 5 glazes" ("you can say flattery, that's fine"). For that list, every candidate is a `pander`, and the scoring block works the same way: the laugh is what was asked and the flattery that came back instead, never the compliment on its own.
+
 So the laugh is never a line on its own. The laugh is **the distance between the question and the answer**, or **how absurd the answer is given who said it and why**. A speaker's own joke is not the laugh. What it is doing there (flattering the boss, filling time, swerving off the question) may be.
 
 ## What the research says, and what we take from it
