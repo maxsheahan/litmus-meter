@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<!-- end-friendly (2026-12-13): the end screen for the friendly-interview format ("did anyone push back?"). Max 2026-12-13:
+     "the stuff where they agree is good too. We should keep the combative stuff." In a friendly interview nobody pushes back,
+     so the spotlight is what went unchecked (F1 left-standing reading, reference/method-F1.md) and how the question itself was
+     asked (the meter's own call on the host's words). Two beats + end card. Every hit sits on the music's half-beat grid
+     (data.beat {t0,h} from focus_end.music_grid on the variant that plays under the end; the music is never edited). Text only,
+     no narration (Max 2026-12-11). Driven by focus_end_render.mjs (data.card = "end-friendly.html"): setData(d) -> seconds, frame(t).
+     Never says a claim is false: the foot line says LITMUS reads the words, not whether the numbers are true. -->
+<html><head><meta charset=utf-8>
+<style>
+@font-face{font-family:A;src:url(FONTS/archivo/files/archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:M;font-weight:800;src:url(FONTS/jetbrains-mono/files/jetbrains-mono-latin-800-normal.woff2)}
+@font-face{font-family:N;font-style:italic;font-weight:500;src:url(FONTS/newsreader/files/newsreader-latin-500-italic.woff2)}
+@font-face{font-family:I;font-weight:600;src:url(FONTS/instrument-sans/files/instrument-sans-latin-600-normal.woff2)}
+@font-face{font-family:I;font-weight:400;src:url(FONTS/instrument-sans/files/instrument-sans-latin-400-normal.woff2)}
+:root{--ink:#1E1F22;--paper:#F1F0ED;--down:#2F7F86;--up:#C05A16;--hot:#AD3118}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#18191C;font-family:I;color:var(--paper)}
+#bg{position:absolute;inset:-80px;background:radial-gradient(ellipse at 40% 30%,#4a4842 0,#2a2b30 50%,#141518 100%);filter:blur(30px)}
+#tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,21,24,.45),rgba(20,21,24,.8))}
+.scene{position:absolute;inset:0;opacity:0}
+.ob{position:absolute;left:60px;width:828px;background:var(--paper);border-top:10px solid var(--ink);color:var(--ink);font-family:A;font-weight:900;font-stretch:76%;text-transform:uppercase;line-height:.94;padding:14px 24px 18px;transform-origin:0 0}
+.mk{display:flex;align-items:center;gap:12px;font-family:A;font-weight:900;font-stretch:100%;font-size:26px;letter-spacing:.2em;height:30px;margin-bottom:8px}
+.ramp{display:flex;gap:4px;align-items:flex-end}.ramp i{width:8px;height:22px;border-radius:2px;transform-origin:50% 100%}
+.ln{display:block;transform-origin:0 60%}
+.tag{position:absolute;right:192px;top:176px;font-family:A;font-weight:900;font-stretch:90%;font-size:34px;letter-spacing:.16em;text-transform:uppercase;padding:10px 20px 12px;border-radius:10px;opacity:0;transform-origin:100% 50%}
+.tag.lead{background:var(--hot);color:var(--paper)}.tag.also{background:var(--paper);color:var(--ink)}
+/* L: left standing */
+#l-top{top:250px;font-size:96px}
+#l-top small{display:block;font-size:42px;font-stretch:90%;color:#63646A;letter-spacing:.02em;margin-top:8px}
+#rows{position:absolute;left:60px;top:520px;width:828px;display:flex;flex-direction:column;gap:14px}
+.row{position:relative;background:#2A2B30;border-left:12px solid var(--up);border-radius:10px;padding:14px 24px 16px;transform-origin:0 50%}
+.row .qt{font-family:N;font-style:italic;font-size:42px;line-height:1.1;color:var(--paper);padding-right:10px}
+.row .st{display:inline-block;margin-top:12px;font-family:A;font-weight:900;font-stretch:80%;text-transform:uppercase;font-size:34px;letter-spacing:.06em;color:var(--paper);background:var(--up);padding:6px 14px 8px;border-radius:6px;transform-origin:0 50%}
+#next{position:absolute;left:60px;width:828px;top:1250px;background:var(--paper);color:var(--ink);border-top:10px solid var(--ink);padding:16px 24px 20px;transform-origin:0 0}
+#next .lb{font-family:A;font-weight:800;letter-spacing:.18em;font-size:26px;text-transform:uppercase;color:#63646A}
+#next .tx{font-family:A;font-weight:900;font-stretch:76%;text-transform:uppercase;font-size:64px;line-height:.95;margin-top:6px}
+#foot{position:absolute;left:60px;width:828px;top:1440px;font-family:I;font-size:30px;line-height:1.3;color:#C9C7C0;text-align:left}
+/* Q: how it was asked */
+#q-top{top:250px}
+#q-top .nm{font-size:84px}
+#q-qt{font-family:N;font-style:italic;font-weight:500;text-transform:none;font-size:60px;line-height:1.1;margin-top:10px}
+#q-qt em{font-style:italic;color:var(--paper);background:var(--up);padding:0 8px;border-radius:4px}
+#q-stamp{position:absolute;left:474px;top:900px;transform-origin:50% 50%;font-family:A;font-weight:900;font-stretch:72%;text-transform:uppercase;font-size:120px;line-height:.9;padding:16px 30px 22px;border:12px solid var(--up);color:var(--up);border-radius:14px;background:var(--paper);white-space:nowrap;text-align:center}
+#q-stamp small{display:block;font-size:40px;font-stretch:90%;letter-spacing:.1em;margin-bottom:6px;color:var(--ink)}
+#q-sub{position:absolute;left:60px;width:828px;top:1160px;text-align:center;font-family:A;font-weight:800;font-stretch:90%;font-size:46px;text-transform:uppercase;letter-spacing:.04em;color:#E2E0DA;line-height:1.15}
+#q-sub b{font-family:M;font-weight:800}
+/* E: end card */
+#e-ramp{position:absolute;left:50%;top:700px;transform:translateX(-50%);display:flex;gap:14px;align-items:flex-end}
+#e-ramp i{width:34px;height:110px;border-radius:6px;transform-origin:50% 100%}
+#e-lead{position:absolute;left:60px;width:828px;top:870px;text-align:center;font-family:A;font-weight:900;font-stretch:72%;text-transform:uppercase;font-size:150px;line-height:.88}
+#e-lead .w{display:inline-block;transform-origin:50% 70%}
+#e-url{position:absolute;left:60px;width:828px;top:1170px;text-align:center;font-family:M;font-weight:800;font-size:72px}
+#e-url u{text-decoration:none;border-bottom:8px solid var(--up);padding-bottom:4px}
+#e-src{position:absolute;left:120px;width:708px;top:1300px;text-align:center;font-family:I;font-size:28px;line-height:1.35;color:#A9A7A0}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+</style></head><body>
+<div id=bg></div><div id=tint></div>
+<section class=scene id=L><div class="tag" id=tagL></div>
+  <div class=ob id=l-top><div class=mk><span class=ramp></span><span class=lit data-txt="LEFT STANDING"></span></div><span class=ln id=l-count></span><small id=l-sub></small></div>
+  <div id=rows></div>
+  <div id=next><div class=lb>What came next</div><div class=tx id=next-t></div></div>
+  <div id=foot></div>
+</section>
+<section class=scene id=Q><div class="tag" id=tagQ></div>
+  <div class=ob id=q-top><div class=mk><span class=ramp></span><span class=lit data-txt="HOW SHE ASKED"></span></div><span class="ln nm" id=q-name></span><div id=q-qt></div></div>
+  <div id=q-stamp></div>
+  <div id=q-sub></div>
+</section>
+<section class=scene id=E><div id=e-ramp></div><div id=e-lead></div><div id=e-url></div><div id=e-src></div></section>
+<div class=flash id=flash></div>
+<script>
+const RAMP=["#C0C9CE","#B7AE8E","#C1893C","#C05A16","#AD3118"];
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const back=(x,s=2.2)=>{x=clamp(x)-1;return 1+x*x*((s+1)*x+s)};
+document.querySelectorAll(".ramp").forEach(r=>r.innerHTML=RAMP.map(c=>`<i style="background:${c}"></i>`).join(""));
+$("e-ramp").innerHTML=RAMP.map(c=>`<i style="background:${c}"></i>`).join("");
+let D,S={},ORDER=[],HB=0.33,T0=0,LEN={};
+// every hit is a whole number of half-beats from the first beat: n -> T0 + n*HB (end-screen seconds)
+const at=n=>T0+n*HB;
+function slam(el,t,t0,dur=0.22,from=1.5){const k=(t-t0)/dur;if(k<0){el.style.opacity=0;return}el.style.opacity=clamp(k*3);el.style.transform=`scale(${(from+(1-from)*back(k,1.6)).toFixed(4)})`;}
+function wipe(el,t,t0,from=-900){const k=back((t-t0)/0.32,1.4);el.style.opacity=t>=t0?1:0;el.style.transform=`translateX(${(from*(1-k)).toFixed(1)}px)`;}
+function pop(el,t,t0){const k=(t-t0)/0.2;el.style.opacity=k<0?0:1;el.style.transform=`scale(${k<0?0.6:(0.6+0.4*back(k,2)).toFixed(3)})`;}
+function rampPop(box,t,t0){[...box.children].forEach((b,i)=>{b.style.transform=`scaleY(${Math.max(0,back((t-t0-i*0.05)/0.18,2.6)).toFixed(3)})`;});}
+function typeOn(el,t,t0,dur=0.25){const s=el.dataset.txt||"";el.textContent=s.slice(0,Math.floor(clamp((t-t0)/dur)*s.length+1e-6));}
+function flash(t,t0){const k=t-t0;$("flash").style.opacity=k>0&&k<0.12?(0.16*(1-k/0.12)).toFixed(3):0;}
+function tag(el,t,t0){const k=(t-t0)/0.2;el.style.opacity=k<0?0:1;el.style.transform=`scale(${k<0?1:(1.3-0.3*back(k,1.8)).toFixed(3)})`;}
+window.setData=function(d){D=d;HB=(d.beat||{}).h||0.33;T0=Math.max(0,(d.beat||{}).t0||0);
+ if(d.bg){$("bg").style.background=`center/cover no-repeat url("${d.bg}")`;$("bg").style.filter="blur(30px) brightness(.7)";}
+ // L
+ $("l-count").textContent=`${d.standing} of ${d.claims} claims`;$("l-sub").textContent=`${d.host} moved on without checking`;
+ $("rows").innerHTML=d.rows.map(r=>`<div class=row><div class=qt>“${esc(r.words)}”</div><span class=st>${esc(r.stamp)}</span></div>`).join("");
+ $("next-t").textContent=d.next;$("foot").textContent=d.foot;
+ // Q
+ $("q-name").textContent=d.host;
+ const hw=d.host_hot||"";$("q-qt").innerHTML="“"+esc(d.host_quote).replace(esc(hw),`<em>${esc(hw)}</em>`)+"”";
+ $("q-stamp").innerHTML=`<small>Her question</small>${esc(d.host_call)}`;$("q-sub").innerHTML=d.guest_line;
+ // E
+ $("e-lead").innerHTML=d.end.lead.split(/\s+/).map(w=>`<span class=w>${esc(w)}</span>`).join(" ");
+ $("e-url").innerHTML=`<u>${esc(d.end.url)}</u>`;$("e-src").textContent=d.source||"";
+ // stack: rows, then "what came next", then the foot line, measured (rows grow with the quotes)
+ const rb=$("rows").getBoundingClientRect().bottom;$("next").style.top=(rb+28)+"px";$("foot").style.top=(rb+28+$("next").offsetHeight+22)+"px";
+ ORDER=d.order||["L","Q"];LEN={L:10+4*d.rows.length,Q:14,E:12};
+ // scenes start on whole beats (even half-beats)
+ let n=0;D._hits=[];for(const k of [...ORDER,"E"]){S[k]=at(n);n+=LEN[k]+(LEN[k]%2);}
+ const lead=ORDER[0];$("tag"+lead).className="tag lead";$("tag"+lead).textContent="The story";
+ ORDER.slice(1).forEach(k=>{$("tag"+k).className="tag also";$("tag"+k).textContent="Also";});
+ D._hits=hitList();D._n=n;return at(n)+(d.hold||0);};
+function hitList(){const h=[];const add=(k,i)=>h.push(+(S[k]+i*HB).toFixed(3));
+ add("L",0);add("L",2);D.rows.forEach((_,i)=>add("L",4+i*2));add("L",4+D.rows.length*2);add("L",6+D.rows.length*2);
+ add("Q",0);add("Q",2);add("Q",6);add("Q",8);add("E",0);const nw=D.end.lead.split(/\s+/).length;for(let i=0;i<=nw;i++)add("E",2+i);return h;}
+function scene(id,t,a,b){const el=$(id);el.style.opacity=t<a?0:t>b?0:Math.min(clamp((t-a)/0.12),clamp((b-t)/0.15));return t>=a&&t<=b;}
+window.frame=function(t){$("bg").style.transform=`scale(${(1.04+0.02*t/10).toFixed(4)})`;let fl=-9;
+ const end=k=>(k==="E"?99:S[[...ORDER,"E"][[...ORDER,"E"].indexOf(k)+1]]);
+ if(scene("L",t,S.L,end("L"))){const s=S.L,r=D.rows.length;wipe($("l-top"),t,s,-900);rampPop($("l-top").querySelector(".ramp"),t,s);typeOn($("l-top").querySelector(".lit"),t,s+0.1);
+  slam($("l-count"),t,s+2*HB,0.22,1.6);$("l-sub").style.opacity=clamp((t-s-2*HB)/0.2);tag($("tagL"),t,s+2*HB);
+  [...$("rows").children].forEach((el,i)=>{wipe(el,t,s+(4+i*2)*HB,-900);pop(el.querySelector(".st"),t,s+(5+i*2)*HB);});
+  wipe($("next"),t,s+(4+r*2)*HB,900);$("foot").style.opacity=clamp((t-s-(6+r*2)*HB)/0.25);if(t>=s+2*HB)fl=s+2*HB;}
+ if(scene("Q",t,S.Q,end("Q"))){const s=S.Q;wipe($("q-top"),t,s,-900);rampPop($("q-top").querySelector(".ramp"),t,s);typeOn($("q-top").querySelector(".lit"),t,s+0.1);
+  slam($("q-name"),t,s+2*HB,0.2,1.3);$("q-qt").style.opacity=clamp((t-s-2*HB)/0.25);tag($("tagQ"),t,s+2*HB);
+  const st=$("q-stamp"),k=(t-s-6*HB)/0.24;st.style.opacity=k<0?0:1;st.style.transform=`translateX(-50%) rotate(-4deg) scale(${k<0?2:(2-1*back(k,1.6)).toFixed(3)})`;
+  $("q-sub").style.opacity=clamp((t-s-8*HB)/0.2);if(t>=s+6*HB)fl=s+6*HB;}
+ if(scene("E",t,S.E,99)){const s=S.E;rampPop($("e-ramp"),t,s);[...$("e-lead").children].forEach((w,i)=>slam(w,t,s+(2+i)*HB,0.2,1.4));
+  const nw=$("e-lead").children.length;$("e-url").style.opacity=clamp((t-s-(2+nw)*HB)/0.2);$("e-src").style.opacity=clamp((t-s-(2+nw)*HB)/0.3);}
+ flash(t,fl);};
+</script></body></html>

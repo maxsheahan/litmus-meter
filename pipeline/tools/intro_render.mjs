@@ -2,8 +2,8 @@
 // with its length. Max 2026-12-10: every format opens on an animated intro, take B (hits on the theme's beat, music never
 // edited); it replaces the 2.5 s still opening card. The bed starts at file 0 (mix-throughout.sh), so the intro must be first.
 // Usage: node intro_render.mjs <format> <data.json> <out.mp4> <fontsource-dir> [--stills <t>...]
-// format: did-they-answer | pivot (producer.md) | same-question | countdown | then-vs-now | echo (producer-compilation.md) | head-to-head
-// data.json: did-they-answer {asked, last, bg?}; pivot {last, about, turn, bg?}. bg = a jpg path (first footage frame).
+// format: did-they-answer | pivot | friendly (producer.md) | same-question | countdown | then-vs-now | echo (producer-compilation.md) | head-to-head
+// data.json: did-they-answer {asked, last, bg?}; friendly {asked, host, last, bg?}; pivot {last, about, turn, bg?}. bg = a jpg path (first footage frame).
 import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
 import { readFileSync, writeFileSync, mkdtempSync } from "node:fs";
@@ -13,7 +13,7 @@ import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 const [fmt, dataPath, out, fonts, flag, ...stills] = process.argv.slice(2);
 const CARD = { "did-they-answer": "intro-dta.html", pivot: "intro-pivot.html", "same-question": "intro-many.html", countdown: "intro-countdown.html",
-  "then-vs-now": "intro-thennow.html", echo: "intro-echo.html", "head-to-head": "intro-headtohead.html" }[fmt];
+  "then-vs-now": "intro-thennow.html", echo: "intro-echo.html", "head-to-head": "intro-headtohead.html", friendly: "intro-friendly.html" }[fmt];
 if (!CARD || !dataPath || !out || !fonts) { console.error("usage: node intro_render.mjs <did-they-answer|pivot|same-question|countdown|then-vs-now|echo|head-to-head> <data.json> <out.mp4> <fontsource-dir>"); process.exit(2); }
 const here = dirname(fileURLToPath(import.meta.url));
 const page = join(mkdtempSync(join(tmpdir(), "intro-")), CARD);
