@@ -29,7 +29,7 @@ const plan = await p.evaluate(() => T.map((s) => ({ id: s.id, start: +(B(s.k0) +
 const bad = [];
 for (const s of plan) {
   const o = await p.evaluate((t) => { frame(t); return [...document.querySelectorAll(".seg")].filter((e) => getComputedStyle(e).opacity !== "0")
-    .flatMap((e) => [...e.querySelectorAll(".ob,.fact,.big,.ftx,.lane,.pull,.hl,.pd,.tag,.faces,#endurl,#tagline")])
+    .flatMap((e) => [...e.querySelectorAll(".ob,.fact,.big,.ftx,.lane,.pull,.hl,.pd,.tag,.faces,#endurl,#tagline,.qcap,.lw,.use")])
     .filter((e) => getComputedStyle(e).opacity !== "0" && e.closest(".fact,.seg") && getComputedStyle(e.closest(".fact") || e).opacity !== "0")
     .map((e) => { const r = e.getBoundingClientRect(); return { cls: e.className || e.id, l: Math.round(r.left), r: Math.round(r.right), t: Math.round(r.top), b: Math.round(r.bottom) }; })
     .filter((r) => r.r > 889 || r.l < 59 || r.t < 229 || r.b > 1501); }, s.t);

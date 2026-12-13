@@ -16,6 +16,9 @@ In the "LITMUS Shorts" cloud environment the client secret is a network secret: 
 auth to requests for oauth2.googleapis.com, so the run's box never holds it (Google accepts Basic auth for a refresh,
 measured 2026-12-04: 200; no auth at all: 400).
 Prints one JSON line: {"video_id", "privacy", "url", "thumbnail"}. Stdlib only.
+With a thumbnail it waits (up to 15 min) for YouTube to finish processing and sets the thumbnail again: "thumbnail" is
+"set after processing" when that worked (Max 2026-12-13: a thumbnail set during processing showed as a video frame in
+the Studio Shorts grid).
 """
 import json, os, sys, urllib.error, urllib.parse, urllib.request
 
@@ -57,6 +60,11 @@ def main():
         die(__doc__)
     video, pkg_f = sys.argv[1], sys.argv[2]
     thumb = sys.argv[3] if len(sys.argv) > 3 else None
+    if thumb:  # Max 2026-12-13: never upload with a wrong thumbnail; checked before any upload starts
+        from thumb_gate import check_thumb
+        bad = check_thumb(thumb)
+        if bad:
+            die("thumbnail refused: " + "; ".join(bad))
     privacy_wanted = upload_privacy()
     pkg = json.load(open(pkg_f))
     title, desc, tags = pkg.get("title", ""), pkg.get("description", ""), pkg.get("tags", [])
@@ -98,17 +106,52 @@ def main():
         die(f"video {vid} came back {privacy!r}, not {privacy_wanted}: check it in Studio now")
     tstate = None
     if thumb:
-        ctype = "image/png" if thumb.lower().endswith(".png") else "image/jpeg"
-        with open(thumb, "rb") as f:
-            tr = urllib.request.Request(f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={vid}",
-                                        data=f.read(), method="POST",
-                                        headers={"Authorization": f"Bearer {tok}", "Content-Type": ctype})
-        try:
-            with urllib.request.urlopen(tr, timeout=120):
-                tstate = "set"
-        except urllib.error.HTTPError as e:
-            tstate = f"failed HTTP {e.code}"
+        tstate = set_thumb(vid, thumb, tok)
+        # Max 2026-12-13 ("The thumbnail on YouTube of the deep dive is unchanged and I'm getting frustrated"): a thumbnail
+        # set while YouTube is still processing a Short can be dropped, and the Studio Shorts grid then shows a frame from
+        # inside the video. Both deep dives were set at upload and showed a mid-video card; the Huckabee Short, set an hour
+        # later, showed its design. So wait for processing to finish and set it again.
+        proc = wait_processed(lambda: processing_status(vid, access_token()))
+        if proc == "succeeded":
+            tstate = set_thumb(vid, thumb, access_token())
+            tstate = "set after processing" if tstate == "set" else tstate
+        else:
+            tstate = f"{tstate}; NOT re-set after processing (processing {proc}): run set_thumbnail.py {vid} once it finishes"
     print(json.dumps(dict(video_id=vid, privacy=privacy, url=f"https://youtube.com/shorts/{vid}", thumbnail=tstate)))
+
+
+def set_thumb(vid, thumb, tok):
+    ctype = "image/png" if thumb.lower().endswith(".png") else "image/jpeg"
+    with open(thumb, "rb") as f:
+        tr = urllib.request.Request(f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={vid}",
+                                    data=f.read(), method="POST",
+                                    headers={"Authorization": f"Bearer {tok}", "Content-Type": ctype})
+    try:
+        with urllib.request.urlopen(tr, timeout=120):
+            return "set"
+    except urllib.error.HTTPError as e:
+        return f"failed HTTP {e.code}"
+
+
+def processing_status(vid, tok):
+    r = urllib.request.Request(f"https://www.googleapis.com/youtube/v3/videos?part=processingDetails&id={vid}",
+                               headers={"Authorization": f"Bearer {tok}"})
+    try:
+        with urllib.request.urlopen(r, timeout=60) as resp:
+            items = json.load(resp).get("items", [])
+    except urllib.error.HTTPError:
+        return "unknown"
+    return (items[0].get("processingDetails") or {}).get("processingStatus", "unknown") if items else "unknown"
+
+
+def wait_processed(status, timeout=900, every=20, sleep=None):
+    """Poll status() until "succeeded" or "failed"/"terminated", or timeout seconds pass. Returns the last status."""
+    import time
+    sleep = sleep or time.sleep
+    waited, st = 0, status()
+    while st not in ("succeeded", "failed", "terminated") and waited < timeout:
+        sleep(every); waited += every; st = status()
+    return st
 
 
 if __name__ == "__main__":

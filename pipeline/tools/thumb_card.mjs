@@ -98,6 +98,11 @@ async function main() {
   if (perr.length) { console.error("page error: " + perr.join(" | ")); process.exit(1); }
   if (bad.length) { console.error("TEXT OUTSIDE or OVERFLOWING: " + JSON.stringify(bad)); process.exit(1); }
   console.log(`${out}: ${boxes.length} text boxes, all inside`);
+  // Provenance stamp (Max 2026-12-13, fifth wrong thumbnail in two days: a rebuild re-used an earlier run's thumb.jpg in a
+  // retired layout). upload_youtube.py and set_thumbnail.py refuse a thumbnail without a stamp that matches its bytes.
+  const { createHash } = await import("node:crypto");
+  const sha = createHash("sha256").update(readFileSync(out)).digest("hex");
+  writeFileSync(out + ".stamp.json", JSON.stringify({ layout: d.layout, sha256: sha, thumb_json: resolve(f), rendered_at: new Date().toISOString() }) + "\n");
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) main();
