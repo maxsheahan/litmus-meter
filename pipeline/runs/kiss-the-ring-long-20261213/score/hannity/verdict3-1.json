@@ -1,0 +1,66 @@
+{
+ "verdict": {
+  "score": 1.7,
+  "band": "Grounded",
+  "base": 1.74,
+  "raised": [],
+  "dims": {
+   "framing": 2,
+   "language": 2.2,
+   "sourcing": 1,
+   "fallacies": 1.3,
+   "structure": 1.5
+  },
+  "fallacies": []
+ },
+ "style_name": "Ceremonial tribute through family story",
+ "summary_text": "The speaker introduced the Patriot of the Year at an awards event. He said the American dream rests on a promise that hard work, faith and love of country can take a person anywhere. He said this promise has defined the country for 250 years. He said the honoree is the son of Cuban immigrants who left Cuba in search of freedom. He said the honoree's father worked as a bartender and his mother as a maid so their children and grandchildren could have a better life.",
+ "why": "This is a warm awards introduction with praise such as \"this great land\" and \"The ultimate sacrifice\", but it makes no attack, raises no alarm and advances no contested claim.",
+ "line_stats": {
+  "lines": 10,
+  "score": 1.8,
+  "band": "Grounded",
+  "counts": {
+   "Proportionate": 2,
+   "Grounded": 7,
+   "Mixed Signals": 1,
+   "Running Hot": 0,
+   "Hyperbolic": 0
+  },
+  "hottest": [
+   {
+    "seq": 9,
+    "text": "The ultimate sacrifice.",
+    "score": 2.8,
+    "reason": "\"The ultimate sacrifice,\" a phrase usually kept for death in service, is applied to the parents' work as a bartender and a maid."
+   },
+   {
+    "seq": 2,
+    "text": "that no matter where you start, hard work, faith, love of country can take you anywhere in this great land.",
+    "score": 2,
+    "reason": "A ceremonial statement of values about the American dream, warmed by \"this great land\" and \"take you anywhere\" but not aimed at anyone."
+   },
+   {
+    "seq": 3,
+    "text": "That's the beauty of America. That's the story of America.",
+    "score": 2,
+    "reason": "A warm ceremonial tribute with repeated \"That's the\" phrasing; it praises but has no attack or alarm."
+   }
+  ],
+  "calmest": [
+   {
+    "seq": 7,
+    "text": "His parents, his dad worked as a bartender, his mom as a maid,",
+    "score": 1.1,
+    "reason": "Plain biography of his parents' jobs, with no loaded adjectives."
+   },
+   {
+    "seq": 0,
+    "text": "The American dream, we talk about it all the time.",
+    "score": 1.3,
+    "reason": "A plain lead-in that names the American dream as a common topic, with no loaded words."
+   }
+  ]
+ },
+ "cost_usd": 0
+}

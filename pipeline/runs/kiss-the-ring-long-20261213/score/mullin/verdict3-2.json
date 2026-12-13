@@ -1,0 +1,69 @@
+{
+ "verdict": {
+  "score": 2.3,
+  "band": "Grounded",
+  "base": 2.27,
+  "raised": [
+   "loaded framing",
+   "one-sided on a contested claim"
+  ],
+  "dims": {
+   "framing": 3,
+   "language": 1.8,
+   "sourcing": 3,
+   "fallacies": 1.5,
+   "structure": 1.8
+  },
+  "fallacies": []
+ },
+ "style_name": "Turns the question into credit",
+ "summary_text": "The speaker was asked what difference the seizure would make, and he answered by describing the Homeland Security Task Force that President Trump set up. He said that because of the task force, drug overdoses in the United States have dropped by 30 percent. He said fentanyl overdoses have dropped by 45 percent, and he put that at 47,000 deaths. He said this was because of President Trump's leadership and the team he put together, and he praised a judge. He described how Homeland Security Investigations works with partners in other countries and passes information to the Attorney General, who prepares the paperwork for the judge.",
+ "why": "The tone is calm and plain, but the speaker said the overdose decline came only \"because of that task force\" and gave no other cause, so the sourcing is one-sided.",
+ "line_stats": {
+  "lines": 8,
+  "score": 1.8,
+  "band": "Grounded",
+  "counts": {
+   "Proportionate": 3,
+   "Grounded": 4,
+   "Mixed Signals": 1,
+   "Running Hot": 0,
+   "Hyperbolic": 0
+  },
+  "hottest": [
+   {
+    "seq": 3,
+    "text": "and it's because of President Trump's leadership and the team that he has put together, that we're able to use the full force of the United States government.",
+    "score": 2.7,
+    "reason": "The overdose figures are stated plainly, then credited outright to \"President Trump's leadership\" and \"the full force of the United States government\"."
+   },
+   {
+    "seq": 1,
+    "text": "Because of that task force, we've been able to see drug overdoses reduce throughout America by 30%.",
+    "score": 2.2,
+    "reason": "A plain statistic, but \"Because of that task force\" gives a nationwide drop entirely to his own side's effort."
+   },
+   {
+    "seq": 4,
+    "text": "And then we have a great judge that understands this and understands it well,",
+    "score": 2.2,
+    "reason": "Praise words \"great judge\" and \"understands it well\" tilt toward the speaker's own team but make no larger claim."
+   }
+  ],
+  "calmest": [
+   {
+    "seq": 5,
+    "text": "and it all is headed up by HSI, which is Homeland Security Investigations,",
+    "score": 1.1,
+    "reason": "A plain statement of which agency leads the operation, with no loaded words."
+   },
+   {
+    "seq": 7,
+    "text": "we're able to provide that information to allow the Attorney General to get the paperwork drawn up and be able to make it to the judge's desk.",
+    "score": 1.3,
+    "reason": "Plain account of how HSI and foreign partners pass information to the Attorney General for court filings, with no loaded words."
+   }
+  ]
+ },
+ "cost_usd": 0
+}
