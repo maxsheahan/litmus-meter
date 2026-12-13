@@ -22,7 +22,7 @@ def story():
 def brief(**kw):
     b = {"headline": "Senate averts a shutdown to March 19", "people": [{"name": "John Thune"}, {"name": "Rick Scott"}],
          "facts": [{"big": "82-14", "text": "Senate passes it"}, {"big": "March 19", "text": "funded until then"}],
-         "next": {"big": "Jan. 3", "text": "Democrats take over"}}
+         "next": {"big": "Jan. 3", "text": "Democrats take over", "why": "They must fund the government by March 19."}}
     b.update(kw); return b
 
 
@@ -43,6 +43,22 @@ class T(unittest.TestCase):
         d, e = build(st, brief())
         self.assertEqual(e, [])
         self.assertEqual(d["played"]["label"], "15 OF 38 REPORTS PLAYED IT DOWN")
+
+    def test_next_needs_why_and_present_tense(self):
+        _, e = build(story(), brief(next={"big": "Jan. 3", "text": "Democrats take over"}))
+        self.assertTrue(any("next.why" in x for x in e))
+        _, e = build(story(), brief(next={"big": "Jan. 3", "text": "Democrats were set to take over", "why": "They must fund the government by March 19."}))
+        self.assertEqual(e, [])  # "were set to" is fine; only "was set to" style past phrasing is flagged
+        _, e = build(story(), brief(next={"big": "Jan. 3", "text": "The vote was set to happen", "why": "Democrats take over."}))
+        self.assertTrue(any("tense" in x for x in e))
+
+    def test_one_fact_only_when_clip_or_word_carries_it(self):
+        one = [{"big": "82-14", "text": "Senate passes it"}]
+        _, e = build(story(), brief(facts=one))
+        self.assertTrue(any("2 to 4 facts" in x for x in e))
+        _, e = build(story(), brief(facts=one, loaded_word={"word": "stopgap", "by": "John Thune"},
+                                    terms=[{"word": "stopgap", "means": "a short-term funding bill"}]))
+        self.assertFalse(any("facts" in x for x in e))
 
     def test_number_not_in_story(self):
         _, e = build(story(), brief(facts=[{"big": "4 hours", "text": "to spare"}, {"big": "82-14", "text": "x"}]))

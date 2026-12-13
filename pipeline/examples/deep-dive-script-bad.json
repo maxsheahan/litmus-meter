@@ -1,0 +1,12 @@
+{"_note": "What NOT to write. The Vance G20 script as it ran on 2026-12-13 (G-fcjEN4VUE), with what each line got wrong. Max: 'it says up next Doral, and then the video just ends. It's very confusing.'",
+ "problems": [
+  {"seg": "s5", "text": "Next, President Trump was set to open the G twenty leaders' summit in Doral on December fourteenth.",
+   "wrong": "Opens with 'Next,' so it sounds like the video will go on to Doral, then the sign-off comes. Past tense copied from the source ('was set to'). Says nothing about why the summit matters to Vance's speech. Fix: 'What comes next:' + something that happens IN THIS STORY + why it matters."},
+  {"seg": "s0", "text": "Vice President JD Vance told G twenty business leaders the era of globalism is over.",
+   "wrong": "'Globalism' is the loaded word the whole story turns on and is never explained. Say what he set it against, from the story's own text."},
+  {"seg": "s2", "text": "The New York Post told it hottest, writing that the movement is peddling retribution rather than prosperity.",
+   "wrong": "'The movement' is the hot outlet's word for the side it attacks; the viewer is never told who it means. Name it."},
+  {"seg": "f2", "text": "He said socialists are selling retribution, and singled out New York Mayor Zohran Mamdani.",
+   "wrong": "Fine as written: the person is introduced with who they are on first mention. Keep doing this."}
+ ]
+}
