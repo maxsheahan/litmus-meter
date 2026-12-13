@@ -631,7 +631,7 @@ function frame(t0){const L=S.lines,t=t0;
        the claim scored last, whatever lines[].badge says (Max, 2026-12-10: a played-down line sat over a "Straight" badge left from
        15 s earlier; "as live as possible"). The other chips still stack; the same label is drawn once. */
     const one=!SEGS&&!ck.question,calls=one?showH.filter(x=>x.call&&GL[x.call]):[];
-    const live=calls.filter(x=>t>=x.badgeAt).sort((a,b)=>a.badgeAt-b.badgeAt).pop();
+    let live=calls.filter(x=>t>=x.badgeAt).sort((a,b)=>a.badgeAt-b.badgeAt).pop();{const capH=l&&!stale&&!hostNow?l.head:null;if(one&&live&&capH&&live!==capH&&t<capH.badgeAt&&t>=Math.max(l.start,live.badgeAt)+0.8)live=null;}   /* v67 (Max 2026-12-13, Pirro v2 audit: 9 of 18 captions sat over the previous line's call): once a new caption has been up 0.8 s, an older line's call leaves the slot; the slot stays empty until this caption's own call lands */
     if(one&&HEADS.some(x=>x.speaker===SPK&&x.call&&GL[x.call])){
       if(BW==null){const m=document.createElement("span");m.style.cssText="visibility:hidden;position:absolute";$("chips").innerHTML="";$("chips").appendChild(m);
         BW=Math.ceil(Math.max(...Object.values(GL).map(([g,c,w])=>{m.className="chip call "+c;m.textContent=g+" "+w;return m.getBoundingClientRect().width})));}
@@ -672,7 +672,8 @@ function frame(t0){const L=S.lines,t=t0;
   const live=HEADS.filter(x=>x.speaker===SPK&&inSeg(x)).map(x=>{const ms=S.lines.filter(l=>l.marks&&headFor(l)===x).flatMap(l=>l.marks).map(m=>m.t0).filter(v=>v!=null);
       const t1=!ms.length?x.scoreAt-1.2:Math.min(x.scoreAt,...ms);   /* v48 (10b) */let p=0;if(td>=x.scoreAt)p=1;else if(td>=t1)p=0.6*ease((td-t1)/0.4)+0.4*Math.max(0,(td-t1-0.4)/Math.max(0.01,x.scoreAt-t1-0.4));return {x,p};}).filter(o=>o.p>0);
   const allH=HEADS.filter(x=>x.speaker===SPK&&inSeg(x));   /* v65: from main meter63 */
-  let nb=allH.length?live.reduce((a,o)=>a+sgn(o.x)*o.p,0)/allH.length:0;   /* v64: divide by total heads (not just live) so the denominator stays constant and no step when a new claim enters */
+  let nb=allH.length?live.reduce((a,o)=>a+sgn(o.x)*o.p,0)/allH.length:0;
+  if(!SEGS)nb=Math.sign(nb)*Math.min(1,Math.abs(nb)*1.5);   /* v67 (Max 2026-12-13 card "Full at two thirds or more"): single clip, the needle reaches the end of the arc once the net share of lines one way is 2/3 or more; below that it moves in proportion (x1.5). The count box keeps the exact number. */   /* v64: divide by total heads (not just live) so the denominator stays constant and no step when a new claim enters */
   if(!SEGS&&nb!==0){const ns=live.filter(o=>sgn(o.x)!==0&&o.p>0);if(ns.length){const bp=Math.max(...ns.map(o=>o.p)),mn=0.36*Math.sign(nb)*bp*bp;if(Math.abs(nb)<Math.abs(mn))nb=mn;}}   /* v64: verdict boost ramps with p² so no step when a claim crosses p=1 */
   if(SEGS){const w=live.reduce((a,o)=>a+o.p,0);nb=live.reduce((a,o)=>a+sgn(o.x)*o.p,0)/Math.max(1,w);}   /* v45 (7) */
   if(t<T.cut&&ck&&!ck.question&&ck.speaker===SPK&&live.length&&!(SEGS&&S.env)){   /* v64 (9): jitter fires for all live calls in single-clip mode (sgn check removed for !SEGS) */
