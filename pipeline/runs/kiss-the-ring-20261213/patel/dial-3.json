@@ -1,0 +1,38 @@
+{
+ "scored_at": "2026-12-13T16:22:26.150Z",
+ "cost_usd": 0,
+ "lines": {
+  "agent-1": {
+   "status": "scored",
+   "score": 3.6,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "An unsourced superlative, the greatest president in U.S. history, inflates praise of the speaker's own side.",
+   "reason": "The speaker's own unsourced verdict \"the greatest president in U.S. history\" and \"it's only right\" carry the line beyond a plain announcement.",
+   "devices": [
+    "Unsupported superlative"
+   ],
+   "device_detail": [
+    {
+     "label": "Unsupported superlative",
+     "kind": "fallacy",
+     "words": "the greatest president in U.S. history"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "Furthermore, and it's only right that the greatest president in U.S. history that services law enforcement is now officially made a special agent of the Federal Bureau of Investigation."
+  },
+  "agent-2": {
+   "status": "noclaim",
+   "score": 1.1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "an introduction that names the president and his title, making nothing larger or smaller",
+   "reason": "a plain introduction of the president by name and title",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "Ladies and gentlemen, special agent, President Donald J. Trump."
+  }
+ }
+}

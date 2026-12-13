@@ -32,6 +32,24 @@ SPECS = lambda: [seg_spec("Ann Alpha", ["downplaying", "downplaying", "straight"
 
 
 class Compile(unittest.TestCase):
+
+    def test_stamps_false_leaves_the_slates_without_a_call_stamp_but_keeps_the_line(self):
+        m = manifest(stamps=False)
+        m["segments"][0]["why"] = "To his boss: the greatest."
+        spec, rep, problems = compile_spec(m, SPECS())
+        self.assertEqual(problems, [])
+        self.assertEqual([s["rows"] for s in spec["slates"]], [[], [], []])
+        self.assertEqual(spec["slates"][0]["line"], "To his boss: the greatest.")
+        self.assertEqual(rep["segments"][0]["call"], "played down")   # the meter still calls each segment
+
+    def test_stamps_default_keeps_the_call_stamp(self):
+        spec, rep, problems = compile_spec(manifest(), SPECS())
+        self.assertTrue(all(len(s["rows"]) == 1 for s in spec["slates"]))
+        self.assertNotIn("dash", spec)
+
+    def test_dash_options_pass_through_to_the_spec(self):
+        spec, rep, problems = compile_spec(manifest(dash={"lean": False, "emptyBox": False}), SPECS())
+        self.assertEqual(spec["dash"], {"lean": False, "emptyBox": False})
     def test_offsets_put_each_segment_after_the_one_before_and_its_slate(self):
         spec, rep, problems = compile_spec(manifest(), SPECS())
         self.assertEqual(problems, [])

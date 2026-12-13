@@ -1,0 +1,210 @@
+{
+ "template": "template-meter66k.html",
+ "speaker": "Sean Hannity",
+ "occasion": "Fox Nation Patriot Awards · aired Dec. 10, 2026",
+ "voice": {
+  "file": "clip-wide.mp4",
+  "video": "clip-wide.mp4",
+  "start": 0.0,
+  "end": 12.18,
+  "fade_out": 0.04,
+  "cut_note": "clip.mp4 = Fox News's own vertical clip of the Fox Nation Patriot Awards (foxnews.com/video/6409544581112, 404x720, the only form Fox published), source seconds 23.62 to 41.95, clip t = source 23.62 + t up to clip 3.68. In at source 23.62, in the silence (-47 to -52 dB, source 23.59-23.69) between 'this great country,' and 'And tonight's'. One internal cut, in crowd cheering only: after 'Patriot of the Year' the crowd cheers for about 5 s; source 27.30 to 31.40 is removed (whisper of it: [CHEERING], (audience cheers and applauds), [APPLAUSE]) with a 0.04 s audio crossfade, no word dropped; after the cut, clip t = source 27.72 + t. Out at clip 12.18 after 'freedom.'. clip-clean.mp4 = the same frames with Fox's burned-in word captions removed (ffmpeg delogo x=50 y=512 w=310 h=50). clip-wide.mp4 = clip-clean.mp4 at full height in a 1280x720 frame over a blurred, darkened copy of itself. v3 audit: the first cut started at source 24.7, after 'And tonight's'; moved to 23.62 so the caption's first words are heard."
+ },
+ "source_line": "Video and audio: Fox Nation, Patriot Awards, aired December 10, 2026. Scored by the LITMUS meter on December 13.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "Sean Hannity",
+   "text": "And tonight's Patriot of the Year is living proof that it is alive and well today,",
+   "at": 0.08,
+   "until": 7.7,
+   "who": "<b>Sean Hannity</b> Fox News host",
+   "chips": [],
+   "short": "“Living proof”",
+   "id": "patriot-c1",
+   "claim": true,
+   "heat": 1.9,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "ethos",
+   "use": "plain",
+   "marks": [
+    {
+     "words": "living proof",
+     "at0": 4.4,
+     "at1": 5.55
+    }
+   ]
+  },
+  {
+   "speaker": "Sean Hannity",
+   "text": "the son of Cuban immigrants who fled tyranny in search of freedom.",
+   "at": 7.98,
+   "until": 11.66,
+   "who": "<b>Sean Hannity</b> Fox News host",
+   "chips": [],
+   "short": "“Fled tyranny in search of freedom”",
+   "id": "patriot-c2",
+   "claim": true,
+   "heat": 1.9,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "pathos",
+   "use": "plain",
+   "marks": [
+    {
+     "words": "fled tyranny",
+     "at0": 9.7,
+     "at1": 10.4
+    }
+   ]
+  }
+ ],
+ "card": {
+  "pages": [
+   {
+    "id": "lines",
+    "title": "Line by line",
+    "at": 0.0
+   }
+  ],
+  "columns": [
+   {
+    "speaker": "Sean Hannity",
+    "name": "Sean Hannity",
+    "role": "Fox News host",
+    "answers": {
+     "ducked": 0,
+     "asked": 0
+    }
+   }
+  ],
+  "verdict": {},
+  "receipts": {
+   "Sean Hannity": []
+  },
+  "header": {
+   "label": "Fox Nation Patriot Awards",
+   "text": "Hannity introduces his Patriot of the Year, Marco Rubio"
+  },
+  "parts": false,
+  "moves": true,
+  "lean": true,
+  "noUse": true,
+  "gap": 28
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmustimes.com",
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered"
+ },
+ "hold": {
+  "secs": 6.2
+ },
+ "reference_note": "Built for the Kiss the Ring countdown (kiss-the-ring-20261213); kind A segment, no question was asked.",
+ "clips": [
+  {
+   "speaker": "Sean Hannity",
+   "at": 0.0,
+   "label": "Fox Nation Patriot Awards",
+   "who": "<b>Sean Hannity</b> Fox News host",
+   "asked": "Hannity introduces his Patriot of the Year, Marco Rubio"
+  }
+ ],
+ "answer_row": {
+  "ducked": 0,
+  "answered": []
+ },
+ "deviations": {
+  "clips": "one clip, no question: a prepared remark, not an exchange",
+  "answer_row": "no question asked, so no duck reading (D1 not applicable)",
+  "template": "template-meter66k.html (v66 + dashboard options, Kiss the Ring)",
+  "card.columns": "template-meter63+ structure (kind A segment for a countdown)",
+  "card.header": "template-meter63+ structure (kind A segment for a countdown)",
+  "card.pages": "template-meter63+ structure (kind A segment for a countdown)",
+  "card.parts": "template-meter63+ structure (kind A segment for a countdown)",
+  "card.receipts": "template-meter63+ structure (kind A segment for a countdown)",
+  "card.verdict": "template-meter63+ structure (kind A segment for a countdown)",
+  "card.answers_page": "template-meter63+ structure (kind A segment for a countdown)",
+  "lines[].chips": "template-meter63+ structure (kind A segment for a countdown)",
+  "lines[].id": "template-meter63+ structure (kind A segment for a countdown)",
+  "lines[].marks": "add_marks.py from picks.json",
+  "lines[].short": "template-meter63+ structure (kind A segment for a countdown)",
+  "lines[].who": "template-meter63+ structure (kind A segment for a countdown)",
+  "hold.secs": "kind C segment: no report card, so no hold (compile_spec sets hold 0)"
+ },
+ "asked": "Hannity introduces his Patriot of the Year, Marco Rubio",
+ "report": {
+  "style": "not scored",
+  "heat": 1.9,
+  "band": "Proportionate",
+  "dims": [
+   [
+    "framing",
+    "How he framed it",
+    1.9,
+    false
+   ],
+   [
+    "language",
+    "Loaded words",
+    1.9,
+    false
+   ],
+   [
+    "sourcing",
+    "One-sided",
+    1.9,
+    false
+   ],
+   [
+    "fallacies",
+    "Faulty reasoning",
+    1.9,
+    false
+   ],
+   [
+    "structure",
+    "Built for effect",
+    1.9,
+    false
+   ]
+  ],
+  "fallacies": [],
+  "moves": [],
+  "appeals": {
+   "facts": 0,
+   "trust": 1,
+   "emotion": 1
+  },
+  "hottest": {
+   "score": 1.9,
+   "text": "And tonight's Patriot of the Year is living proof that it is alive and well today,"
+  },
+  "use": {
+   "numbers": 0,
+   "narrower": 0,
+   "credit": 0,
+   "bigger": 0,
+   "plain": 2
+  },
+  "run": {
+   "dial": "video-dial.json",
+   "readings": "video-readings.json",
+   "verdict": "verdict.json"
+  }
+ },
+ "target": {
+  "smaller": "",
+  "bigger": "",
+  "source": "calls-3run.json: no line made smaller or bigger (both straight)",
+  "scope": "line",
+  "from_at": 0.0
+ }
+}

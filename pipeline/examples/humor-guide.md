@@ -62,6 +62,13 @@ These outrank everything above. When this table and the research disagree, the t
 | 2026-12-13 | Huckabee, Potomac joke | no | |
 | 2026-12-13 | Dodges as glaze candidates: D'Avanzo, Carter, Leverette/Gallego, Warsh "did not receive one of those emails", Chamberlain, Trump on Huang | no (all six) | not glazes; 2020-vote clips too old |
 | 2026-12-13 | Unmarked in round 1: Beckman on Melania, Rubio "I love this job", Warsh "very good relationship", Behar on Vance, Trump on AOC, Trump on Eisenkot | no mark | |
+| 2026-12-13 | Round 2: Patel makes Trump an FBI special agent ("the greatest president in U.S. history") | yes; picked No. 1 | |
+| 2026-12-13 | Round 2: Dolan hands Trump a Knicks player ring | yes; picked No. 3 | |
+| 2026-12-13 | Round 2: Watters on Waltz | yes, but left out of the five | |
+| 2026-12-13 | Round 2: Pirro, Mullin, Hannity on Rubio (again) | yes; picked No. 5, No. 2, No. 4 | Order card 8:13 AM PT: "Use that order" |
+| 2026-12-13 | Round 2: Beckman on Melania | maybe | |
+| 2026-12-13 | Round 2: Trump's reply to Patel's badge, Manchin on Pelosi, Conway on Waltz, Rubio 2028, Warsh, Behar, Trump on AOC, Trump on Eisenkot | no | |
+| 2026-12-13 | Review cut of the five: liked it and the order; the played up / straight verdicts on the slates confused him | slates became "who glazed whom + the line", no verdict stamp | "why are we saying whether they're played up or played down or straight? It's just a little confusing"; "Everything in the video, every chip, every word's got to be touched." |
 
 Reading of the 12-13 marks (the thread's, not Max's words): a glaze that lands is someone lower down praising a boss or ally in earnest on a friendly stage; the boss praising others, a prepared joke, or a dodge is not one.
 

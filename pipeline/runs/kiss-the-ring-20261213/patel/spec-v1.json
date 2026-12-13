@@ -1,0 +1,205 @@
+{
+ "template": "template-meter66k.html",
+ "speaker": "Kash Patel",
+ "occasion": "FBI National Academy graduation, Quantico · Dec. 10, 2026",
+ "voice": {
+  "file": "clip.mp4",
+  "video": "clip.mp4",
+  "start": 0.0,
+  "end": 13.6,
+  "fade_out": 0.04,
+  "cut_note": "clip.mp4 = Fox News's own video of the FBI National Academy graduation remarks (foxnews.com/video/6409519102112, 1280x720, the page's HLS stream), source seconds 110.0 to 124.2, clip t = source 110.0 + t. Starts after six seconds of applause; Patel's 'Furthermore' begins clip 0.04. Out at clip 13.6, after 'Trump.' (ends 13.36), before the crowd. No internal cut. Dropped before: Patel certifying the president met the course requirements. Dropped after: applause and Trump's reply."
+ },
+ "source_line": "Video and audio: Fox News, FBI National Academy graduation, December 10, 2026. Scored by the LITMUS meter on December 13.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "Kash Patel",
+   "text": "Furthermore, and it's only right that the greatest president in U.S. history that services law enforcement is now officially made a special agent of the Federal Bureau of Investigation.",
+   "at": 0.4,
+   "until": 9.58,
+   "who": "<b>Kash Patel</b> FBI Director",
+   "chips": [],
+   "short": "“The greatest president in U.S. history”",
+   "id": "agent-c1",
+   "claim": true,
+   "heat": 3.5,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": "the president's standing and service to law enforcement",
+   "tag": null,
+   "appeal": "ethos",
+   "use": "bigger",
+   "marks": [
+    {
+     "words": "the greatest president in U.S. history",
+     "at0": 2.22,
+     "at1": 3.5
+    }
+   ],
+   "call_at": 3.6,
+   "call_at_words": "the greatest president in U.S. history"
+  },
+  {
+   "speaker": "Kash Patel",
+   "text": "Ladies and gentlemen, special agent, President Donald J. Trump.",
+   "at": 9.6,
+   "until": 13.36,
+   "who": "<b>Kash Patel</b> FBI Director",
+   "chips": [],
+   "short": "“Special agent, President Donald J. Trump”",
+   "id": "agent-c2",
+   "claim": false,
+   "heat": 1.1,
+   "status": "noclaim",
+   "call": null,
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": null,
+   "use": null
+  }
+ ],
+ "card": {
+  "pages": [
+   {
+    "id": "lines",
+    "title": "Line by line",
+    "at": 0.0
+   }
+  ],
+  "columns": [
+   {
+    "speaker": "Kash Patel",
+    "name": "Kash Patel",
+    "role": "FBI Director",
+    "answers": {
+     "ducked": 0,
+     "asked": 0
+    }
+   }
+  ],
+  "verdict": {},
+  "receipts": {
+   "Kash Patel": []
+  },
+  "header": {
+   "label": "FBI Academy graduation",
+   "text": "Patel introduces President Trump"
+  },
+  "parts": false,
+  "moves": true,
+  "lean": true,
+  "noUse": true,
+  "gap": 28
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmustimes.com",
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered"
+ },
+ "hold": {
+  "secs": 6.2
+ },
+ "reference_note": "Built for the Kiss the Ring countdown (kiss-the-ring-20261213); kind A segment, no question was asked.",
+ "clips": [
+  {
+   "speaker": "Kash Patel",
+   "at": 0.0,
+   "label": "FBI Academy graduation",
+   "who": "<b>Kash Patel</b> FBI Director",
+   "asked": "Patel introduces President Trump"
+  }
+ ],
+ "answer_row": {
+  "ducked": 0,
+  "answered": []
+ },
+ "deviations": {
+  "clips": "one clip, no question: a prepared remark, not an exchange",
+  "answer_row": "no question asked, so no duck reading (D1 not applicable)",
+  "template": "template-meter66k.html (v66 + dashboard options, Kiss the Ring)",
+  "card.columns": "template-meter63+ structure (kind A segment for a countdown)",
+  "card.header": "template-meter63+ structure (kind A segment for a countdown)",
+  "card.pages": "template-meter63+ structure (kind A segment for a countdown)",
+  "card.parts": "template-meter63+ structure (kind A segment for a countdown)",
+  "card.receipts": "template-meter63+ structure (kind A segment for a countdown)",
+  "card.verdict": "template-meter63+ structure (kind A segment for a countdown)",
+  "card.answers_page": "template-meter63+ structure (kind A segment for a countdown)",
+  "lines[].chips": "template-meter63+ structure (kind A segment for a countdown)",
+  "lines[].id": "template-meter63+ structure (kind A segment for a countdown)",
+  "lines[].marks": "add_marks.py from picks.json",
+  "lines[].short": "template-meter63+ structure (kind A segment for a countdown)",
+  "lines[].who": "template-meter63+ structure (kind A segment for a countdown)",
+  "hold.secs": "kind C segment: no report card, so no hold (compile_spec sets hold 0)"
+ },
+ "asked": "Patel introduces President Trump",
+ "report": {
+  "style": "not scored",
+  "heat": 3.5,
+  "band": "Proportionate",
+  "dims": [
+   [
+    "framing",
+    "How he framed it",
+    3.5,
+    false
+   ],
+   [
+    "language",
+    "Loaded words",
+    3.5,
+    false
+   ],
+   [
+    "sourcing",
+    "One-sided",
+    3.5,
+    false
+   ],
+   [
+    "fallacies",
+    "Faulty reasoning",
+    3.5,
+    false
+   ],
+   [
+    "structure",
+    "Built for effect",
+    3.5,
+    false
+   ]
+  ],
+  "fallacies": [],
+  "moves": [],
+  "appeals": {
+   "facts": 0,
+   "trust": 1,
+   "emotion": 0
+  },
+  "hottest": {
+   "score": 3.5,
+   "text": "Furthermore, and it's only right that the greatest president in U.S. history that services law enforcement is now officially made a special agent of the Federal Bureau of Investigation."
+  },
+  "use": {
+   "numbers": 0,
+   "narrower": 0,
+   "credit": 0,
+   "bigger": 1,
+   "plain": 0
+  },
+  "run": {
+   "dial": "video-dial.json",
+   "readings": "video-readings.json",
+   "verdict": "verdict.json"
+  }
+ },
+ "target": {
+  "smaller": "",
+  "bigger": "the president's standing",
+  "source": "video-readings.json inflates_what for agent-1: 'the president's standing and service to law enforcement'",
+  "scope": "line",
+  "from_at": 0.04
+ }
+}

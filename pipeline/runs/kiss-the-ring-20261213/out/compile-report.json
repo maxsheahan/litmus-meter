@@ -1,0 +1,136 @@
+{
+ "format": "countdown",
+ "segments": [
+  {
+   "seg": 1,
+   "num": "5",
+   "speaker": "Jeanine Pirro",
+   "call": "played up",
+   "claims": 6,
+   "down": 0,
+   "up": 5,
+   "ducked": 0,
+   "key_line": "And you know, President Trump was the first person to recognize that we can not only get these drugs when they're here,",
+   "chips_not_shown": 0,
+   "credit": "Fox News, Saturday in America",
+   "window": [
+    80.41,
+    102.01
+   ],
+   "offset": 0.0
+  },
+  {
+   "seg": 2,
+   "num": "4",
+   "speaker": "Sean Hannity",
+   "call": "straight",
+   "claims": 2,
+   "down": 0,
+   "up": 0,
+   "ducked": 0,
+   "key_line": "And tonight's Patriot of the Year is living proof that it is alive and well today,",
+   "chips_not_shown": 0,
+   "credit": "Fox Nation, Patriot Awards",
+   "window": [
+    0.0,
+    12.18
+   ],
+   "offset": 24.6
+  },
+  {
+   "seg": 3,
+   "num": "3",
+   "speaker": "James Dolan",
+   "call": "played up",
+   "claims": 1,
+   "down": 0,
+   "up": 1,
+   "ducked": 0,
+   "key_line": "First time ever that a president has received one of these rings.",
+   "chips_not_shown": 0,
+   "credit": "Fox News",
+   "window": [
+    0.0,
+    16.05
+   ],
+   "offset": 39.7667
+  },
+  {
+   "seg": 4,
+   "num": "2",
+   "speaker": "Markwayne Mullin",
+   "call": "played up",
+   "claims": 2,
+   "down": 0,
+   "up": 1,
+   "ducked": 0,
+   "key_line": "And it's because of President Trump's leadership and the team that he has put together that we're able to use the full force of the United States government.",
+   "chips_not_shown": 0,
+   "credit": "Fox News, My View with Lara Trump",
+   "window": [
+    32.2,
+    49.74
+   ],
+   "offset": 58.8333
+  },
+  {
+   "seg": 5,
+   "num": "1",
+   "speaker": "Kash Patel",
+   "call": "played up",
+   "claims": 1,
+   "down": 0,
+   "up": 1,
+   "ducked": 0,
+   "key_line": "Furthermore, and it's only right that the greatest president in U.S. history that services law enforcement is now officially made a special agent of the Federal Bureau of Investigation.",
+   "chips_not_shown": 0,
+   "credit": "Fox News",
+   "window": [
+    0.0,
+    13.6
+   ],
+   "offset": 79.3667
+  }
+ ],
+ "tape_seconds": 95.967,
+ "total_seconds": 101.67,
+ "numbering": "down",
+ "plan": [
+  {
+   "seg": 1,
+   "a": 80.41,
+   "dur": 21.6,
+   "offset": 0.0,
+   "gap": 3.0
+  },
+  {
+   "seg": 2,
+   "a": 0.0,
+   "dur": 12.1667,
+   "offset": 24.6,
+   "gap": 3.0
+  },
+  {
+   "seg": 3,
+   "a": 0.0,
+   "dur": 16.0667,
+   "offset": 39.7667,
+   "gap": 3.0
+  },
+  {
+   "seg": 4,
+   "a": 32.2,
+   "dur": 17.5333,
+   "offset": 58.8333,
+   "gap": 3.0
+  },
+  {
+   "seg": 5,
+   "a": 0.0,
+   "dur": 13.6,
+   "offset": 79.3667,
+   "gap": 3.0
+  }
+ ],
+ "note": "calls, counts and words come from each segment's own spec; nothing was scored here"
+}
