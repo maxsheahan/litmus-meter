@@ -347,7 +347,7 @@
    "speaker": "Jeanine Pirro",
    "text": "The violence is inevitable in these sales, and we are on top of it because of the ability.",
    "at": 74.16,
-   "until": 80.5,
+   "until": 80.4,
    "who": "<b>Jeanine Pirro</b> U.S. Attorney for D.C.",
    "chips": [],
    "short": "“We are on top of it”",
@@ -376,7 +376,7 @@
   {
    "speaker": "Jeanine Pirro",
    "text": "And you know, President Trump was the first person to recognize that we can not only get these drugs when they're here,",
-   "at": 80.6,
+   "at": 80.46,
    "until": 88.68,
    "who": "<b>Jeanine Pirro</b> U.S. Attorney for D.C.",
    "chips": [],
@@ -513,7 +513,7 @@
    "speaker": "Jeanine Pirro",
    "text": "I mean, it's working, Kayleigh.",
    "at": 100.24,
-   "until": 102.02,
+   "until": 101.98,
    "who": "<b>Jeanine Pirro</b> U.S. Attorney for D.C.",
    "chips": [],
    "short": "“It's working”",
@@ -609,17 +609,17 @@
    "speaker": "Kayleigh McEnany",
    "at": 0.3,
    "question": true,
-   "label": "Kayleigh McEnany",
+   "label": "Saturday in America",
    "who": "<b>Kayleigh McEnany</b> Fox News",
    "answerer": "Jeanine Pirro",
-   "asked": "“How did you do it?” [the record meth bust]"
+   "asked": "Pirro on the record meth bust"
   },
   {
    "speaker": "Jeanine Pirro",
    "at": 9.12,
-   "label": "Kayleigh McEnany",
+   "label": "Saturday in America",
    "who": "<b>Jeanine Pirro</b> U.S. Attorney for D.C.",
-   "asked": "“How did you do it?” [the record meth bust]"
+   "asked": "Pirro on the record meth bust"
   }
  ],
  "answer_row": {
@@ -639,7 +639,7 @@
   "lines[].id": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
   "report.speakers": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
   "card.pages": "v63+ card pages; at = seconds after close (the card is not in final.mp4: the friendly end screen replaces it)",
-  "clips": "v63 clips array: one question clip (McEnany's question) and one answer clip; no cut",
+  "clips": "v63 clips array: one question clip (McEnany's question) and one answer clip; no cut; countdown copy: header names the show and topic (McEnany's question is outside the window)",
   "answer_row": "D1 duck reading (duck-read.mjs on duck-plan.json, which adds line ids and said_before): 0 Ducked of 19 lines",
   "template": "template-meter66k.html (v66 + dashboard options, Kiss the Ring)",
   "lines[].marks": "the underlines, written by add_marks.py from picks.json and whisper word times (producer.md step 5a; the reference predates it); rebuild 1: eight underlines' at0 moved to the onsets check_short measured on the audio (whisper word times ran up to 0.5 s early or 0.7 s late there)",

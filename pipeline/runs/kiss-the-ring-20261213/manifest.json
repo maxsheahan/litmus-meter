@@ -8,8 +8,8 @@
    "spec": "pirro/spec-v1.json",
    "credit": "Fox News, Saturday in America",
    "window": [
-    80.55,
-    102.4
+    80.41,
+    102.01
    ],
    "name": "Jeanine Pirro",
    "role": "U.S. Attorney for D.C.",
@@ -33,7 +33,7 @@
    "spec": "mullin/spec-v1.json",
    "credit": "Fox News, My View with Lara Trump",
    "window": [
-    31.57,
+    32.2,
     49.74
    ],
    "name": "Markwayne Mullin",
@@ -53,6 +53,7 @@
   "lean": false,
   "emptyBox": false,
   "emptyHeat": false,
-  "straightChip": false
+  "straightChip": false,
+  "clearAtUncalled": true
  }
 }
