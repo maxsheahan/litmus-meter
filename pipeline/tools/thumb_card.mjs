@@ -8,9 +8,9 @@
 //    "kicker":   "on *Jensen Huang*"     solo: line under the name; lineup: small italic line beside the headline
 //    "band":     "Same Trump. New leader." stack only: the strip between the two panels
 //    "tally":    "Three yes. _One no._"  optional closing line
-//    deepdive (the Daily Deep Dive video, Max 2026-12-12): "series" (default "Daily Deep Dive"), "headline" (the story,
-//                1 to 3 plain words, at most 22 characters), "heat": {"dots": [heat per outlet]}, "tally" (the
-//                played-down count, as the page says it), 1 to 4 panels (faces, last names)
+//    deepdive (the Daily Deep Dive video; Max 2026-12-13 "Deep dive sucks too", the 12-12 card was too busy):
+//                exactly 1 panel (one big face, last name), "words" (the story in 3 to 5 plain words, at most 34
+//                characters, *word* for orange), "series" (default "Daily Deep Dive"). No heat lane, no tally.
 //    "panels": [{"photo": "<jpg/png path, relative to thumb.json>", "name": "<LAST NAME, never a job>",
 //                "stamp": {"text": "Ducked", "tone": "up" | "down"}, "quote": "<their words, verbatim>",
 //                "big": "2020" (stack: big label instead of the name), "lead": true (lineup: first panel drawn large),
@@ -23,7 +23,7 @@ import { tmpdir } from "node:os";
 import { join, resolve, dirname } from "node:path";
 import { pathToFileURL } from "node:url";
 
-const COUNTS = { solo: [1, 1], stack: [2, 2], lineup: [2, 6], deepdive: [1, 4] };
+const COUNTS = { solo: [1, 1], stack: [2, 2], lineup: [2, 6], deepdive: [1, 1] };
 
 export function validate(d, base = ".") {
   const errs = [];
@@ -33,11 +33,11 @@ export function validate(d, base = ".") {
   if (P.length < lo || P.length > hi) errs.push(`${d.layout} takes ${lo === hi ? lo : `${lo} to ${hi}`} panels, got ${P.length}`);
   if (d.layout === "lineup" && !d.headline) errs.push("lineup needs a headline");
   if (d.layout === "deepdive") {
-    if (!d.headline) errs.push("deepdive needs a headline (the story in 1 to 3 plain words)");
-    else if (d.headline.replace(/[*_]/g, "").length > 22) errs.push("deepdive headline longer than 22 characters");
-    const h = d.heat || {};
-    if (!Array.isArray(h.dots) || h.dots.length < 2) errs.push("deepdive needs heat.dots (one heat per outlet, at least 2)");
-    else if (h.dots.some((x) => !(x >= 1 && x <= 5))) errs.push("deepdive heat.dots must be 1.0 to 5.0");
+    const w = String(d.words || "").replace(/[*_]/g, "").trim(), n = w ? w.split(/\s+/).length : 0;
+    if (!w) errs.push("deepdive needs words (the story in 3 to 5 plain words)");
+    else if (n < 3 || n > 5) errs.push(`deepdive words must be 3 to 5 words, got ${n}`);
+    else if (w.length > 34) errs.push("deepdive words longer than 34 characters");
+    for (const k of ["headline", "heat", "tally"]) if (d[k] !== undefined) errs.push(`deepdive no longer takes "${k}" (one face, the name, 3 to 5 words)`);
   }
   P.forEach((p, i) => {
     if (!p.name || !String(p.name).trim()) errs.push(`panel ${i}: name missing (names, never jobs)`);

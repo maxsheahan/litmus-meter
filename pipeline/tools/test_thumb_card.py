@@ -49,18 +49,23 @@ if __name__ == "__main__":
     unittest.main()
 
 
-DD = {"layout": "deepdive", "headline": "Shutdown *stopgap*", "heat": {"dots": [1.0, 2.5, 4.6]}, "tally": "_15 of 38_ played it down",
-      "panels": [{"photo": "a.jpg", "name": "THUNE"}, {"photo": "b.jpg", "name": "JOHNSON"}]}
+DD = {"layout": "deepdive", "words": "Tells G20 *globalism is over*", "panels": [{"photo": "a.jpg", "name": "VANCE"}]}
 
 
 class DeepDive(unittest.TestCase):
+    """The one-face Daily Deep Dive thumbnail (Max 2026-12-13 "Deep dive sucks too")."""
+
     def test_good_deepdive_passes(self):
         r = check(DD); self.assertEqual(r.returncode, 0, r.stderr)
 
-    def test_abstract_long_headline_fails(self):
-        d = json.loads(json.dumps(DD)); d["headline"] = "How seven outlets told the shutdown deal"
-        r = check(d); self.assertEqual(r.returncode, 1); self.assertIn("22 characters", r.stderr)
+    def test_two_faces_fail(self):
+        d = json.loads(json.dumps(DD)); d["panels"].append({"photo": "b.jpg", "name": "TRUMP"})
+        r = check(d); self.assertEqual(r.returncode, 1); self.assertIn("1 panels", r.stderr)
 
-    def test_needs_heat_dots(self):
-        d = json.loads(json.dumps(DD)); del d["heat"]
-        r = check(d); self.assertEqual(r.returncode, 1); self.assertIn("heat.dots", r.stderr)
+    def test_too_many_words_fail(self):
+        d = json.loads(json.dumps(DD)); d["words"] = "How seven outlets told the shutdown deal"
+        r = check(d); self.assertEqual(r.returncode, 1); self.assertIn("3 to 5 words", r.stderr)
+
+    def test_old_busy_fields_fail(self):
+        d = json.loads(json.dumps(DD)); d["tally"] = "_5 of 6_ played it down"
+        r = check(d); self.assertEqual(r.returncode, 1); self.assertIn("tally", r.stderr)
