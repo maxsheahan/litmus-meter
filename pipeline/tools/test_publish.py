@@ -4,7 +4,7 @@ import os, sys, unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from publish_due import due_ids, pacific_date, public_status  # noqa: E402
-from upload_youtube import upload_privacy  # noqa: E402
+from upload_youtube import upload_privacy, upload_tags  # noqa: E402
 
 
 def video(vid, privacy, published, tags=("litmus-auto",)):
@@ -42,6 +42,21 @@ class DueIds(unittest.TestCase):
         vids = [video("slot1", "unlisted", "2026-12-09T10:20:00Z"), video("slot2", "unlisted", "2026-12-09T11:20:00Z"),
                 video("old", "unlisted", "2026-12-01T11:20:00Z")]
         self.assertEqual(due_ids(vids, "2026-12-09", {"slot1", "old"}), ["slot1"])
+
+    def test_held_video_skipped_by_the_sweep(self):
+        vids = [video("daily", "unlisted", "2026-12-09T10:20:00Z"),
+                video("held", "unlisted", "2026-12-09T11:20:00Z", tags=("litmus-auto", "litmus-hold"))]
+        self.assertEqual(due_ids(vids, "2026-12-09"), ["daily"])
+        self.assertEqual(due_ids(vids, "2026-12-09", {"daily"}), ["daily"])
+
+    def test_held_video_published_only_when_named(self):
+        vids = [video("held", "unlisted", "2026-12-09T11:20:00Z", tags=("litmus-auto", "litmus-hold"))]
+        self.assertEqual(due_ids(vids, "2026-12-09", {"held"}), ["held"])
+
+    def test_upload_tags_hold(self):
+        self.assertEqual(upload_tags(["x", "litmus-auto"], {}), ["x", "litmus-auto"])
+        self.assertEqual(upload_tags(["x"], {"LITMUS_UPLOAD_HOLD": "1"}), ["x", "litmus-auto", "litmus-hold"])
+        self.assertEqual(upload_tags(["litmus-hold"], {}), ["litmus-auto"])
 
     def test_public_status_keeps_other_fields(self):
         body = public_status({"privacyStatus": "unlisted", "embeddable": True, "containsSyntheticMedia": True,
