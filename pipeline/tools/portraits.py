@@ -1,39 +1,37 @@
 #!/usr/bin/env python3
-"""Portraits for the people in a deep-dive video (story-deepdive.html faces, thumb_card.mjs).
+"""Official portraits for the people in a deep-dive video (story-deepdive.html faces, thumb_card.mjs lineup).
 
-Picture ladder (Max 2026-12-13, "not going to generate images of people. It would just be like our graphics"):
-  1. a frame from footage of the moment (chosen by the run, not here);
-  2. an official portrait: Congress, current and former (public domain, unitedstates.github.io/images by bioguide id);
-  3. the person's lead photo on Wikipedia when Wikimedia Commons marks it free to use (public domain, CC0, CC BY,
-     CC BY-SA), with its credit kept in credits.json for the video description; official White House, cabinet,
-     governor and mayor portraits usually come in this way;
-  4. no photo: the card shows the name in big type (the floor; never an empty box, never a generated face).
-Never a generated image of a real person or a real event.
+Sources, in order (all public domain, U.S. government works):
+1. OFFICIAL: White House official portraits for the president and vice president (whitehouse.gov/administration).
+   Added 2026-12-13: the Vance G20 deep dive had no photo for Vance or Trump, so its thumbnail fell back to a video frame
+   and Max called it out ("Deep dive sucks too").
+2. Current members of Congress, then former members (legislators-historical: a cabinet secretary or the vice president
+   who served in Congress, e.g. Vance, Mullin), from the congressional photo set (unitedstates.github.io/images, keyed
+   by bioguide id). bioguide.congress.gov answers 404 for photos and Wikimedia rate-limits the cloud (measured
+   2026-12-12), so those are not used.
+3. (2026-12-13, Max's picture ladder) the person's Wikipedia lead photo when its Wikimedia Commons page marks it free to
+   use (public domain, CC0, CC BY, CC BY-SA); its credit goes in <out-dir>/credits.json for the video description.
+   The Commons query APIs answer 429 to cloud boxes, so the license is read from the file page and the file comes from
+   a standard thumbnail size, with retries.
+Anyone else gets no photo: the card shows the name in big type. Never a generated image of a real person or event.
 
-Usage: python3 portraits.py <out-dir> "John Thune" "Mike Johnson" ...
-Prints JSON [{"name", "photo" (file name in out-dir) or null, "why", "credit"}] and writes <out-dir>/credits.json.
-Exit 1 only when the Congress list cannot be fetched.
-Portraits for the people in a deep-dive video (story-deepdive.html faces, thumb_card.mjs).
-
-Picture ladder (Max 2026-12-13, "not going to generate images of people. It would just be like our graphics"):
-  1. a frame from footage of the moment (chosen by the run, not here);
-  2. an official portrait: Congress, current and former (public domain, unitedstates.github.io/images by bioguide id);
-  3. the person's lead photo on Wikipedia when Wikimedia Commons marks it free to use (public domain, CC0, CC BY,
-     CC BY-SA), with its credit kept in credits.json for the video description; official White House, cabinet,
-     governor and mayor portraits usually come in this way;
-  4. no photo: the card shows the name in big type (the floor; never an empty box, never a generated face).
-Never a generated image of a real person or a real event.
-
-Usage: python3 portraits.py <out-dir> "John Thune" "Mike Johnson" ...
-Prints JSON [{"name", "photo" (file name in out-dir) or null, "why", "credit"}] and writes <out-dir>/credits.json.
-Exit 1 only when the Congress list cannot be fetched.
+Usage: python3 portraits.py <out-dir> "John Thune" "Mike Johnson" "Rick Scott" ...
+Prints JSON [{"name", "photo" (file name in out-dir) or null, "why"}]. Exit 1 only when the list cannot be fetched.
 """
 import json, os, re, sys, time, urllib.parse, urllib.request
 
-LIST = "https://unitedstates.github.io/congress-legislators/legislators-current.json"
-HIST = "https://unitedstates.github.io/congress-legislators/legislators-historical.json"
 UA = {"User-Agent": "LITMUS-pipeline/1.0 (news video portraits)"}
 FREE = re.compile(r"public domain|^pd|cc0|cc by", re.I)
+
+LIST = "https://unitedstates.github.io/congress-legislators/legislators-current.json"
+HIST = "https://unitedstates.github.io/congress-legislators/legislators-historical.json"
+WH = "https://www.whitehouse.gov/wp-content/uploads/"
+OFFICIAL = {  # lower-case full name -> official portrait (check the administration page when an office changes hands)
+    "donald trump": WH + "2026/01/President-Donald-Trump-Official-Presidential-Portrait.png-1-1.jpg",
+    "donald j trump": WH + "2026/01/President-Donald-Trump-Official-Presidential-Portrait.png-1-1.jpg",
+    "jd vance": WH + "2025/01/JD-Vance.jpg",
+    "j d vance": WH + "2025/01/JD-Vance.jpg",
+}
 PHOTO = "https://unitedstates.github.io/images/congress/450x550/{}.jpg"
 
 
@@ -48,11 +46,27 @@ def match(name, legislators):
     return hits
 
 
+def fetch(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (litmus portraits)"})
+    data = urllib.request.urlopen(req, timeout=60).read()
+    if data[:2] != b"\xff\xd8": raise ValueError("not a jpeg")
+    return data
+
+
 def get(url, timeout=60):
     return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout).read()
 
 
-def commons(name, out):
+def commons(name, out, tries=3):
+    for k in range(tries):  # Wikimedia answers 429 to cloud boxes now and then; it clears within seconds
+        f, why = _commons(name, out)
+        if f or "429" not in why:
+            return f, why
+        time.sleep(8 * (k + 1))
+    return f, why
+
+
+def _commons(name, out):
     """Rung 3: the Wikipedia lead image, only when its Commons page marks it free to use. Returns (file, credit) or
     (None, why). The Commons and Wikipedia query APIs answer 429 to cloud boxes (measured 2026-12-12/13), so the license
     and author are read from the Commons file page itself, and the file comes from upload.wikimedia.org."""
@@ -100,27 +114,35 @@ def main():
     out = sys.argv[1]; os.makedirs(out, exist_ok=True)
     try:
         legs = json.load(urllib.request.urlopen(LIST, timeout=60))
-        try:
-            legs += json.load(urllib.request.urlopen(HIST, timeout=90))  # former members (e.g. JD Vance)
-        except Exception:  # noqa: BLE001
-            pass
     except Exception as e:  # noqa: BLE001
         sys.exit(f"portraits: could not fetch the legislators list: {e}")
+    hist = None
     res = []
     for name in sys.argv[2:]:
-        h = match(name, legs)
-        if len(h) > 1:
-            h = h[-1:]  # current list first, so the last hit is the most recent record
+        key = name.lower().replace(".", "").strip()
+        if key in OFFICIAL:
+            f = re.sub(r"[^a-z]+", "-", key) + ".jpg"
+            try:
+                open(os.path.join(out, f), "wb").write(fetch(OFFICIAL[key]))
+                res.append({"name": name, "photo": f, "why": "White House official portrait"}); continue
+            except Exception as e:  # noqa: BLE001
+                why = f"official portrait fetch failed: {e}"
+        h = match(name, legs); src = "bioguide"
+        if not h:
+            if hist is None:
+                try: hist = json.load(urllib.request.urlopen(HIST, timeout=120))
+                except Exception:  # noqa: BLE001
+                    hist = []
+            h = match(name, hist); src = "bioguide (former member)"
         if len(h) != 1:
             f, why = commons(name, out)
-            res.append({"name": name, "photo": f, "why": "Wikimedia Commons, free to use" if f else f"not in Congress; {why}",
-                        "credit": why if f else None}); continue
+            if f:
+                res.append({"name": name, "photo": f, "why": "Wikimedia Commons, free to use", "credit": why}); continue
+            res.append({"name": name, "photo": None, "why": ("not in Congress, no official portrait; " + why) if not h else f"ambiguous: {h}"}); continue
         f = f"{h[0]}.jpg"
         try:
-            data = urllib.request.urlopen(PHOTO.format(h[0]), timeout=60).read()
-            if data[:2] != b"\xff\xd8": raise ValueError("not a jpeg")
-            open(os.path.join(out, f), "wb").write(data)
-            res.append({"name": name, "photo": f, "why": f"bioguide {h[0]}", "credit": None})
+            open(os.path.join(out, f), "wb").write(fetch(PHOTO.format(h[0])))
+            res.append({"name": name, "photo": f, "why": f"{src} {h[0]}"})
         except Exception as e:  # noqa: BLE001
             res.append({"name": name, "photo": None, "why": f"photo fetch failed: {e}"})
     json.dump([{"name": r["name"], "credit": r["credit"]} for r in res if r.get("credit")], open(os.path.join(out, "credits.json"), "w"), indent=1)
