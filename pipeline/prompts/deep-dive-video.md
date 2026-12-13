@@ -68,7 +68,7 @@ paper by 05:15` and stop. Everything below must be uploaded by 05:40.
    `F` from env.sh. Split the hand-off: `story.json`, `brief.json` (the brief without `title`/`summary`), `vo/lines.json`.
 1. Photos: `python3 $X/portraits.py $R <each brief.people name>` (public domain: White House official portraits for the
    president and vice president, then current and former members of Congress; anyone else gets no photo and the card
-   shows the name). Put the person the story is about FIRST in brief.people. Put each returned `photo` on its person; `played_photo` = the photo of
+   shows the name; never generate an image of a real person, Max 2026-12-13). Put the person the story is about FIRST in brief.people. Put each returned `photo` on its person; `played_photo` = the photo of
    `played_person`, if any.
 2. Voice: `python3 $X/story_vo.py $R/vo` (ElevenLabs is a network secret here: leave ELEVENLABS_API_KEY unset). Put
    `vo/beats.json` in the brief as `"beats"`, and `"tail": 0.5`.
