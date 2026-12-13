@@ -24,8 +24,8 @@ def check(text):
         problems.append(f"needs 3 lines (title, finding, link), has {len(lines)}")
     if not lines or lines[-1].strip() != LINK:
         problems.append(f"last line must be {LINK}")
-    if len(lines) >= 2 and not re.search(r"\d+ of \d+", lines[1]):
-        problems.append("line 2 must state the count, e.g. '6 of 6 claims played it down.'")
+    if len(lines) >= 2 and not re.search(r"\d+ of \d+|[Tt]op \d+", lines[1]):
+        problems.append("line 2 must state the count, e.g. '6 of 6 claims played it down.' (a flattery countdown: 'The week's top 5, scored line by line.')")
     if "[" in text or "?]" in text:
         problems.append("contains an unresolved transcript mark like [defended?]")
     if x_length(text) > X_LIMIT:

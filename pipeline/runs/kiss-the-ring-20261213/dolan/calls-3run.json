@@ -1,0 +1,28 @@
+{
+ "ring": {
+  "lines": [
+   {
+    "index": 0,
+    "text": "On behalf of myself and the entire Knicks organization, we would love to present President Trump with a genuine player championship ring.",
+    "call": "noclaim"
+   },
+   {
+    "index": 1,
+    "text": "First time ever that a president has received one of these rings.",
+    "score": 1.8,
+    "dial": "overplaying",
+    "shrinks": false,
+    "inflates": true,
+    "call_or": "bigger",
+    "call": "bigger",
+    "runs_agree": 0,
+    "shrinks_what": "",
+    "move": null
+   }
+  ],
+  "claims": 1,
+  "made_smaller": 0,
+  "made_bigger": 1,
+  "unanimous_smaller": 0
+ }
+}

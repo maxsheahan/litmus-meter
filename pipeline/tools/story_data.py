@@ -8,7 +8,7 @@ Two inputs:
   story.json  one entry of the built snapshot's `stories` (the deep dive the paper picked): outlets, heat per report,
               markers, played-down read. Everything about HOW outlets told it comes from here, mechanically, verbatim.
   brief.json  the few lines a person or the run writes (the straight telling): kicker, headline, people (name + photo),
-              facts [{big, text}], next {big, text}, optional two_marks {A: [...], B: [...]}, optional played_think /
+              facts [{big, text}], next {big, text, why}, optional two_marks {A: [...], B: [...]}, optional played_think /
               played_know (a shorter wording of the paper's own played-down pair, same facts).
 
 Gates (exit 1, nothing written): every number in a fact, the next line and the headline appears in the story's own
@@ -67,8 +67,23 @@ def build(story, brief):
     for i, f in enumerate(brief["facts"]):
         check_text(f"fact {i+1}", f["big"] + " " + f["text"])
     check_text("next", brief["next"]["big"] + " " + brief["next"]["text"])
-    if not 2 <= len(brief["facts"]) <= 4:
-        errs.append("facts: 2 to 4 facts")
+    # Max 2026-12-13 ("Why are we talking about Doral?"): the closing beat must say why the next event matters to THIS
+    # story, not only where and when, and in present or future tense.
+    why = (brief["next"].get("why") or "").strip()
+    if not why:
+        errs.append("next.why: say why what comes next matters to this story (one plain sentence, at most 16 words)")
+    else:
+        check_text("next.why", why)
+        if len(why.split()) > 16:
+            errs.append("next.why: at most 16 words")
+    for k, v in (("next", brief["next"]["text"]), ("next.why", why)):
+        if re.search(r"\bwas (set|expected|scheduled|due|slated) to\b", v, re.I):
+            errs.append(f"{k}: say what comes next in the present or future tense, not 'was set to'")
+    # Max 2026-12-13 ("a tighter, cleaner, more intentional video"): when the clip or the loaded word already carries
+    # what he said, one fact is enough; never repeat on a fact card what the voice just said
+    lo = 1 if (brief.get("quote") or brief.get("loaded_word")) else 2
+    if not lo <= len(brief["facts"]) <= 4:
+        errs.append(f"facts: {lo} to 4 facts")
     for p in brief.get("people", []):
         last = p["name"].split()[-1]
         if last not in src:
@@ -94,7 +109,8 @@ def build(story, brief):
         hot_line = best["text"].strip()
     if not hot_line:
         hot_line = hot_m["title"]
-    hot = {"outlet": outlet(hot_m["outletName"]), "heat": round(float(hot_m["composite"]), 1), "line": hot_line, "opinion": is_opinion(hot_m)}
+    hot = {"outlet": outlet(hot_m["outletName"]), "heat": round(float(hot_m["composite"]), 1), "line": hot_line, "opinion": is_opinion(hot_m),
+           "note": next((f"\u201c{t['word']}\u201d = {t['means']}" for t in brief.get("terms", []) if t["word"].lower() in hot_line.lower()), None)}
 
     # two headlines: the hottest and calmest NEWS report (opinion pieces are already in the heat lanes)
     news = [m for m in members if not is_opinion(m)] or members
@@ -135,9 +151,46 @@ def build(story, brief):
                   "from": outlet(re_["outlet"]), "think": think, "knowFrom": re_["knowFrom"], "know": know,
                   "photo": brief.get("played_photo")}
 
+    # footage of the person saying the line (Max 2026-12-13: "Footage when it exists ... never wait on footage")
+    quote = None
+    q = brief.get("quote")
+    if q:
+        if q.get("text", "").lower().strip(" .") not in src.lower():
+            errs.append("quote.text: the caption must be words the story itself quotes (eventStatement or assessment)")
+        for k in ("who", "source", "clip", "secs", "crop"):
+            if not q.get(k):
+                errs.append(f"quote.{k}: missing")
+        if q.get("secs") and not 5 <= float(q["secs"]) <= 16:
+            errs.append("quote.secs: 5 to 16 seconds")
+        quote = {k: q.get(k) for k in ("text", "who", "source", "clip", "secs", "crop", "label")}
+
+    # the loaded word (Max 2026-12-13): its meaning from the brief, how each outlet used it from loaded_word.py (Part A)
+    loaded = None
+    lw = brief.get("loaded_word")
+    if lw:
+        w = lw.get("word", "")
+        means = next((t["means"] for t in brief.get("terms", []) if t["word"].lower() == w.lower()), None)
+        rec = next((x for x in (story.get("loaded") or {}).get("words", []) if x["word"].lower() in w.lower()), None)
+        if not means:
+            errs.append(f"loaded_word {w!r}: add it to brief terms with what it means")
+        if not rec:
+            errs.append(f"loaded_word {w!r}: story has no loaded_word.py reading for it (Part A step 1)")
+        if means and rec:
+            by = lw.get("by", "")
+            labels = [("own voice", "Wrote it as fact"), ("attributed", f"Credited it to {by.split()[-1]}" if by else "Credited it to the speaker"),
+                      ("quoted", "Put it in quotes"), ("absent", "Not in what we scored")]
+            rows = []
+            for use, label in labels:
+                outs = [outlet(x["outlet"]) for x in rec["outlets"] if x["use"] == use]
+                if outs:
+                    rows.append({"use": use, "label": label, "outlets": outs})
+            if not any(r["use"] != "absent" for r in rows):
+                errs.append(f"loaded_word {w!r}: no outlet used it; leave the beat out")
+            loaded = {"word": w, "means": means[0].upper() + means[1:], "by": by, "rows": rows}
+
     data = {"format": "deep-dive", "slug": story["slug"], "kicker": brief.get("kicker") or "The story",
             "headline": brief["headline"], "people": brief.get("people", []), "facts": brief["facts"],
-            "outlets": outlets, "hot": hot, "two": two, "played": played, "next": brief["next"], "bg": brief.get("bg"),
+            "outlets": outlets, "hot": hot, "two": two, "played": played, "next": brief["next"], "loaded": loaded, "quote": quote, "bg": brief.get("bg"),
             "beats": brief.get("beats") or {}, "tail": brief.get("tail", 2.0)}
     return data, errs
 

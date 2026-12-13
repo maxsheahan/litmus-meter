@@ -1,0 +1,554 @@
+{
+ "kind": "C",
+ "format": "countdown",
+ "template": "template-meter66k.html",
+ "speaker": "Jeanine Pirro",
+ "occasion": "Kiss the Ring: the week's top 5 glazes",
+ "voice": {
+  "file": "tape.mp4",
+  "video": "tape.mp4",
+  "start": 0.0,
+  "end": 95.9667,
+  "fade_out": 0.04,
+  "cut_note": "tape.mp4 built by compile_spec.py: seg 1 = Fox News, Saturday in America 80.41-102.01 at tape 0.00; seg 2 = Fox Nation, Patriot Awards 0.00-12.17 at tape 24.60; seg 3 = Fox News 0.00-16.07 at tape 39.77; seg 4 = Fox News, My View with Lara Trump 32.20-49.73 at tape 58.83; seg 5 = Fox News 0.00-13.60 at tape 79.37"
+ },
+ "source_line": "Video: Fox News, Saturday in America; Fox Nation, Patriot Awards; Fox News; Fox News, My View with Lara Trump. Scored by the LITMUS meter on December 12 and 13.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "Jeanine Pirro",
+   "text": "And you know, President Trump was the first person to recognize that we can not only get these drugs when they're here,",
+   "at": 0.05,
+   "until": 8.27,
+   "who": "<b>Jeanine Pirro</b> U.S. Attorney for D.C.",
+   "chips": [],
+   "short": "Trump the first to recognize it",
+   "id": "s1-bust-c14",
+   "claim": true,
+   "heat": 2.6,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": "President Trump's role in the drug crackdown",
+   "tag": {
+    "label": "Unsupported superlative",
+    "kind": "fallacy",
+    "words": "was the first person to recognize"
+   },
+   "appeal": "ethos",
+   "use": "bigger",
+   "marks": [
+    {
+     "words": "the first person to recognize",
+     "at0": 1.95,
+     "at1": 4.68
+    }
+   ],
+   "key": true
+  },
+  {
+   "speaker": "Jeanine Pirro",
+   "text": "but get them before they come to our shores.",
+   "at": 8.29,
+   "until": 11.03,
+   "who": "<b>Jeanine Pirro</b> U.S. Attorney for D.C.",
+   "chips": [],
+   "short": "Before they reach our shores",
+   "id": "s1-bust-c15",
+   "claim": true,
+   "heat": 2.4,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": "Trump's role as first to see the strategy",
+   "tag": null,
+   "appeal": "ethos",
+   "use": "bigger",
+   "marks": [
+    {
+     "words": "before they come",
+     "at0": 9.17,
+     "at1": 10.07
+    }
+   ],
+   "badge": false
+  },
+  {
+   "speaker": "Jeanine Pirro",
+   "text": "And that's why we are working so hard, because now we have the opportunity to stop it.",
+   "at": 11.07,
+   "until": 15.75,
+   "who": "<b>Jeanine Pirro</b> U.S. Attorney for D.C.",
+   "chips": [],
+   "short": "The opportunity to stop it",
+   "id": "s1-bust-c16",
+   "claim": true,
+   "heat": 1.7,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "ethos",
+   "use": "plain",
+   "call_at": 15.75,
+   "badge": false
+  },
+  {
+   "speaker": "Jeanine Pirro",
+   "text": "And fentanyl deaths are lower than ever,",
+   "at": 15.79,
+   "until": 18.45,
+   "who": "<b>Jeanine Pirro</b> U.S. Attorney for D.C.",
+   "chips": [],
+   "short": "Fentanyl deaths lower than ever",
+   "id": "s1-bust-c17",
+   "claim": true,
+   "heat": 2.6,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": "the drop in fentanyl deaths under her side's efforts",
+   "tag": {
+    "label": "Unsupported superlative",
+    "kind": "fallacy",
+    "words": "fentanyl deaths are lower than ever"
+   },
+   "appeal": "logos",
+   "use": "bigger",
+   "marks": [
+    {
+     "words": "lower than ever",
+     "at0": 16.86,
+     "at1": 18.47
+    }
+   ],
+   "badge": false
+  },
+  {
+   "speaker": "Jeanine Pirro",
+   "text": "meth deaths are lower than ever.",
+   "at": 18.47,
+   "until": 19.81,
+   "who": "<b>Jeanine Pirro</b> U.S. Attorney for D.C.",
+   "chips": [],
+   "short": "Meth deaths lower than ever",
+   "id": "s1-bust-c18",
+   "claim": true,
+   "heat": 2.7,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": "the drop in meth deaths",
+   "tag": {
+    "label": "Unsupported superlative",
+    "kind": "fallacy",
+    "words": "meth deaths are lower than ever"
+   },
+   "appeal": "logos",
+   "use": "bigger",
+   "marks": [
+    {
+     "words": "lower than ever",
+     "at0": 19.07,
+     "at1": 19.83
+    }
+   ],
+   "badge": false
+  },
+  {
+   "speaker": "Jeanine Pirro",
+   "text": "I mean, it's working, Kayleigh.",
+   "at": 19.83,
+   "until": 21.57,
+   "who": "<b>Jeanine Pirro</b> U.S. Attorney for D.C.",
+   "chips": [],
+   "short": "“It's working”",
+   "id": "s1-bust-c19",
+   "claim": true,
+   "heat": 2,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": "the success of her own side's drug enforcement",
+   "tag": null,
+   "appeal": "ethos",
+   "use": "bigger",
+   "marks": [
+    {
+     "words": "it's working",
+     "at0": 20.26,
+     "at1": 21.08
+    }
+   ],
+   "call_at": 20.59,
+   "call_at_words": "it's working",
+   "badge": false
+  },
+  {
+   "speaker": "Sean Hannity",
+   "text": "And tonight's Patriot of the Year is living proof that it is alive and well today,",
+   "at": 24.68,
+   "until": 32.3,
+   "who": "<b>Sean Hannity</b> Fox News host",
+   "chips": [],
+   "short": "“Living proof”",
+   "id": "s2-patriot-c1",
+   "claim": true,
+   "heat": 1.9,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "ethos",
+   "use": "plain",
+   "marks": [
+    {
+     "words": "living proof",
+     "at0": 29.0,
+     "at1": 30.15
+    }
+   ],
+   "key": true
+  },
+  {
+   "speaker": "Sean Hannity",
+   "text": "the son of Cuban immigrants who fled tyranny in search of freedom.",
+   "at": 32.58,
+   "until": 36.26,
+   "who": "<b>Sean Hannity</b> Fox News host",
+   "chips": [],
+   "short": "“Fled tyranny in search of freedom”",
+   "id": "s2-patriot-c2",
+   "claim": true,
+   "heat": 1.9,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "pathos",
+   "use": "plain",
+   "marks": [
+    {
+     "words": "fled tyranny",
+     "at0": 34.3,
+     "at1": 35.0
+    }
+   ],
+   "badge": false
+  },
+  {
+   "speaker": "James Dolan",
+   "text": "On behalf of myself and the entire Knicks organization, we would love to present President Trump with a genuine player championship ring.",
+   "at": 39.767,
+   "until": 51.267,
+   "who": "<b>James Dolan</b> New York Knicks owner",
+   "chips": [],
+   "short": "A genuine player championship ring",
+   "id": "s3-ring-c1",
+   "claim": false,
+   "heat": 1.2,
+   "status": "noclaim",
+   "call": null,
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": null,
+   "use": null
+  },
+  {
+   "speaker": "James Dolan",
+   "text": "First time ever that a president has received one of these rings.",
+   "at": 52.067,
+   "until": 55.717,
+   "who": "<b>James Dolan</b> New York Knicks owner",
+   "chips": [],
+   "short": "“First time ever”",
+   "id": "s3-ring-c2",
+   "claim": true,
+   "heat": 1.8,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": "the significance of the ring given to the president",
+   "tag": null,
+   "appeal": "ethos",
+   "use": "bigger",
+   "marks": [
+    {
+     "words": "First time ever",
+     "at0": 52.067,
+     "at1": 53.267
+    }
+   ],
+   "call_at": 53.367,
+   "call_at_words": "First time ever",
+   "key": true
+  },
+  {
+   "speaker": "Markwayne Mullin",
+   "text": "We're seeing drug overdoses with fentanyl dropping down to by 45%, which that equals 47,000 deaths.",
+   "at": 59.073,
+   "until": 68.083,
+   "who": "<b>Markwayne Mullin</b> Homeland Security Secretary",
+   "chips": [],
+   "short": "Fentanyl deaths down 45%: 47,000",
+   "id": "s4-overdoses-c3",
+   "claim": true,
+   "heat": 1.4,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": {
+    "label": "Citing the record",
+    "kind": "move",
+    "words": "dropping down to by 45%"
+   },
+   "appeal": "logos",
+   "use": "plain",
+   "marks": [
+    {
+     "words": "equals 47,000 deaths.",
+     "at0": 65.013,
+     "at1": 67.913
+    }
+   ],
+   "badge": false
+  },
+  {
+   "speaker": "Markwayne Mullin",
+   "text": "And it's because of President Trump's leadership and the team that he has put together that we're able to use the full force of the United States government.",
+   "at": 68.093,
+   "until": 76.333,
+   "who": "<b>Markwayne Mullin</b> Homeland Security Secretary",
+   "chips": [],
+   "short": "Because of Trump's leadership",
+   "id": "s4-overdoses-c4",
+   "claim": true,
+   "heat": 2.6,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": "his own side's effort and the president's leadership",
+   "tag": {
+    "label": "Self-praise",
+    "kind": "move",
+    "words": "because of President Trump's leadership"
+   },
+   "appeal": "ethos",
+   "use": "bigger",
+   "marks": [
+    {
+     "words": "because of President Trump's leadership",
+     "at0": 68.323,
+     "at1": 70.023
+    }
+   ],
+   "call_at": 70.233,
+   "call_at_words": "because of President Trump's leadership",
+   "key": true
+  },
+  {
+   "speaker": "Kash Patel",
+   "text": "Furthermore, and it's only right that the greatest president in U.S. history that services law enforcement is now officially made a special agent of the Federal Bureau of Investigation.",
+   "at": 79.767,
+   "until": 88.947,
+   "who": "<b>Kash Patel</b> FBI Director",
+   "chips": [],
+   "short": "“The greatest president in U.S. history”",
+   "id": "s5-agent-c1",
+   "claim": true,
+   "heat": 3.5,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": "the president's standing and service to law enforcement",
+   "tag": null,
+   "appeal": "ethos",
+   "use": "bigger",
+   "marks": [
+    {
+     "words": "the greatest president in U.S. history",
+     "at0": 81.587,
+     "at1": 82.867
+    }
+   ],
+   "call_at": 82.967,
+   "call_at_words": "the greatest president in U.S. history",
+   "key": true
+  },
+  {
+   "speaker": "Kash Patel",
+   "text": "Ladies and gentlemen, special agent, President Donald J. Trump.",
+   "at": 88.967,
+   "until": 92.727,
+   "who": "<b>Kash Patel</b> FBI Director",
+   "chips": [],
+   "short": "“Special agent, President Donald J. Trump”",
+   "id": "s5-agent-c2",
+   "claim": false,
+   "heat": 1.1,
+   "status": "noclaim",
+   "call": null,
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": null,
+   "use": null
+  }
+ ],
+ "clips": [
+  {
+   "speaker": "Jeanine Pirro",
+   "at": 0.0,
+   "label": "Saturday in America",
+   "who": "<b>Jeanine Pirro</b> U.S. Attorney for D.C.",
+   "asked": "Pirro on the record meth bust",
+   "seg": 1,
+   "num": "5",
+   "src": "1:clip.mp4"
+  },
+  {
+   "speaker": "Sean Hannity",
+   "at": 24.6,
+   "label": "Fox Nation Patriot Awards",
+   "who": "<b>Sean Hannity</b> Fox News host",
+   "asked": "Hannity introduces his Patriot of the Year, Marco Rubio",
+   "seg": 2,
+   "num": "4",
+   "src": "2:clip-wide.mp4"
+  },
+  {
+   "speaker": "James Dolan",
+   "at": 39.767,
+   "label": "Oval Office, Dec. 7",
+   "who": "<b>James Dolan</b> New York Knicks owner",
+   "asked": "Dolan gives Trump a Knicks championship ring",
+   "seg": 3,
+   "num": "3",
+   "src": "3:clip-wide.mp4"
+  },
+  {
+   "speaker": "Markwayne Mullin",
+   "at": 58.833,
+   "label": "My View with Lara Trump",
+   "who": "<b>Markwayne Mullin</b> Homeland Security Secretary",
+   "asked": "Mullin on the drop in overdoses",
+   "seg": 4,
+   "num": "2",
+   "src": "4:clip.mp4"
+  },
+  {
+   "speaker": "Kash Patel",
+   "at": 79.367,
+   "label": "FBI Academy graduation",
+   "who": "<b>Kash Patel</b> FBI Director",
+   "asked": "Patel introduces President Trump",
+   "seg": 5,
+   "num": "1",
+   "src": "5:clip.mp4"
+  }
+ ],
+ "slates": [
+  {
+   "at": 21.6,
+   "secs": 3.0,
+   "num": "5",
+   "name": "Jeanine Pirro",
+   "role": "U.S. Attorney for D.C.",
+   "rows": [],
+   "line": "On Trump: “President Trump was the first person to recognize…”"
+  },
+  {
+   "at": 36.767,
+   "secs": 3.0,
+   "num": "4",
+   "name": "Sean Hannity",
+   "role": "Fox News host",
+   "rows": [],
+   "line": "On Rubio, his Patriot of the Year: “living proof”"
+  },
+  {
+   "at": 55.833,
+   "secs": 3.0,
+   "num": "3",
+   "name": "James Dolan",
+   "role": "New York Knicks owner",
+   "rows": [],
+   "line": "To Trump: “First time ever that a president has received one of these rings.”"
+  },
+  {
+   "at": 76.367,
+   "secs": 3.0,
+   "num": "2",
+   "name": "Markwayne Mullin",
+   "role": "Homeland Security Secretary",
+   "rows": [],
+   "line": "On his boss: “because of President Trump's leadership”"
+  },
+  {
+   "at": 92.967,
+   "secs": 3.0,
+   "num": "1",
+   "name": "Kash Patel",
+   "role": "FBI Director",
+   "rows": [],
+   "line": "To his boss: “the greatest president in U.S. history”"
+  }
+ ],
+ "count_segs": [
+  1,
+  3,
+  4,
+  5
+ ],
+ "answer_row": {
+  "ducked": 0,
+  "answered": []
+ },
+ "hold": {
+  "secs": 0
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmustimes.com",
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered"
+ },
+ "narration_mode": "none",
+ "compiled_from": [
+  {
+   "spec": "pirro/spec-v1.json",
+   "credit": "Fox News, Saturday in America"
+  },
+  {
+   "spec": "hannity/spec-v1.json",
+   "credit": "Fox Nation, Patriot Awards"
+  },
+  {
+   "spec": "dolan/spec-v1.json",
+   "credit": "Fox News"
+  },
+  {
+   "spec": "mullin/spec-v1.json",
+   "credit": "Fox News, My View with Lara Trump"
+  },
+  {
+   "spec": "patel/spec-v1.json",
+   "credit": "Fox News"
+  }
+ ],
+ "dash": {
+  "lean": false,
+  "emptyBox": false,
+  "emptyHeat": false,
+  "straightChip": false,
+  "clearAtUncalled": true
+ },
+ "env": {
+  "fps": 15,
+  "v": "767888876898389876998758848428875597679779748779788852565187898488884889888899899787287897449883789758888886897898744879865552765858788868989579768998668898662256638688658988998997899768947888987788659877888748886375888887746508728777786688669888787569798898888788665530788598548874488888888788688778879769998648655887673375000000000000000000000000000000000000000000000067637887844332110057986789987558988779888888877566666677777766798878989997778999878797988887888999888899887889777666557856987877898988978876785698556988887775887788776779989788778776000000000000000000000000000000000000000000000997988778789977887765678777887799876665677788668898887767777777886677666656566878788987687677788666668998878778886666666788877765667777667899889867999999887767655556668877887788778999876898788987899998876778777776776656567776898777777776666300000000000000000000000000000000000000000000011079868999887597998989858586399588800069948998433999966797389977896673874896399843321000007968975336999943898888532989987898733699973223069858979988498685598589999778862659885499987984294879978732110988999898888999678229994699995555189999758989974399439987741211000000000000000000000000000000000000000000000432213999999986166578787984545477765886657846834767710687636467751662451000473588873000043097557768886100035118957678756155519888599977784667874668987776999772000089788799797202899898638997848997349983110000000000000000000000000000000000000000000000"
+ }
+}

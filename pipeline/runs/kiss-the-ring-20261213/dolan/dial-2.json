@@ -1,0 +1,38 @@
+{
+ "scored_at": "2026-12-13T16:26:52.617Z",
+ "cost_usd": 0,
+ "lines": {
+  "ring-2": {
+   "status": "scored",
+   "score": 1.8,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "Claims a first for his own side's gesture, \"First time ever\", with no outside source named in the line.",
+   "reason": "Plain statement with a mild unsourced first, \"First time ever\", adding ceremony to the gift.",
+   "devices": [
+    "Unsupported superlative"
+   ],
+   "device_detail": [
+    {
+     "label": "Unsupported superlative",
+     "kind": "fallacy",
+     "words": "First time ever that a president"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "First time ever that a president has received one of these rings."
+  },
+  "ring-1": {
+   "status": "noclaim",
+   "score": 1.2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A ceremonial offer of a gift in plain words, with no charge to answer and no boast about results.",
+   "reason": "Plain ceremonial presentation of a gift; \"genuine player championship ring\" describes the item without loaded framing.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "On behalf of myself and the entire Knicks organization, we would love to present President Trump with a genuine player championship ring."
+  }
+ }
+}

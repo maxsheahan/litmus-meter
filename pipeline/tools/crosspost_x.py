@@ -13,13 +13,15 @@ Auth: OAuth 1.0a user context (does not expire, so it can live in the cloud envi
 X_ACCESS_TOKEN, X_ACCESS_SECRET from the @litmusnewshq developer app. Values are never printed.
 With any of them missing, or with --dry-run, it checks the words and the file and prints what it would post.
 
-Usage: crosspost_x.py <final.mp4> <caption.txt> [--dry-run]
+Usage: crosspost_x.py <final.mp4> <caption.txt> [--dry-run] [--link URL]
+  --link: no upload; the post is the words with the URL (the YouTube video) on the line above the site link. For
+  videos over Max's 2:20 X cap or not committed (long form over 50 MB). Max 2026-12-13: "Cross post always".
 Prints one JSON line: {"platform": "x", "post_id", "url"} (or {"platform": "x", "dry_run": true, ...}). Stdlib only.
 """
 import base64, hashlib, hmac, json, os, sys, time, urllib.error, urllib.parse, urllib.request, uuid
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from social_text import check  # noqa: E402  (Max 2026-12-05: never post a video without words)
+from social_text import check, x_length  # noqa: E402  (Max 2026-12-05: never post a video without words)
 
 API = "https://api.x.com/2/"
 KEYS = ("X_API_KEY", "X_API_SECRET", "X_ACCESS_TOKEN", "X_ACCESS_SECRET")
@@ -73,22 +75,44 @@ def call(method, path, creds, query=None, json_body=None, multipart=None):
         die(f"HTTP {e.code} at {method} /2/{path}: {e.read()[:300]!r}")
 
 
+def with_link(caption, link):
+    """The words with the video link on its own line just above the last line (the site link)."""
+    lines = caption.strip().splitlines()
+    return "\n".join(lines[:-1] + [link, lines[-1]])
+
+
 def main(argv):
     dry = "--dry-run" in argv
     args = [a for a in argv if a != "--dry-run"]
+    link = None
+    if "--link" in args:
+        i = args.index("--link")
+        link = args[i + 1] if i + 1 < len(args) else die("--link needs a URL")
+        del args[i:i + 2]
     if len(args) != 2:
-        die("usage: crosspost_x.py <final.mp4> <caption.txt> [--dry-run]")
+        die("usage: crosspost_x.py <final.mp4> <caption.txt> [--dry-run] [--link URL]")
     video, caption = args[0], open(args[1]).read().strip()
     problems = check(caption)
     if problems:
         die("refusing to post without proper words: " + "; ".join(problems))
-    size = os.path.getsize(video)
+    if link:
+        if not link.startswith("https://"):
+            die("--link must be an https URL")
+        text = with_link(caption, link)
+        if x_length(text) > 280:
+            die(f"words plus the link are {x_length(text)} characters on X, limit 280")
+    size = 0 if link else os.path.getsize(video)
     missing = [k for k in KEYS if not os.environ.get(k)]
     if dry or missing:
-        print(json.dumps({"platform": "x", "dry_run": True, "bytes": size, "text_lines": len(caption.splitlines()),
-                          "missing_env": missing}))
+        print(json.dumps({"platform": "x", "dry_run": True, "bytes": size, "text_lines": len((text if link else caption).splitlines()),
+                          "link": bool(link), "missing_env": missing}))
         return
     creds = tuple(os.environ[k] for k in KEYS)
+    if link:
+        post = call("POST", "tweets", creds, json_body={"text": text})
+        pid = (post.get("data") or {}).get("id") or die(f"no post id in response: {post}")
+        print(json.dumps({"platform": "x", "post_id": pid, "as": "link", "url": f"https://x.com/{HANDLE}/status/{pid}"}))
+        return
     init = call("POST", "media/upload/initialize", creds,
                 json_body={"media_type": "video/mp4", "total_bytes": size, "media_category": "tweet_video"})
     mid = (init.get("data") or {}).get("id") or die(f"no media id in initialize response: {init}")

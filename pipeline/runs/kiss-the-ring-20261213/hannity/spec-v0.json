@@ -1,0 +1,177 @@
+{
+ "template": "template-meter66.html",
+ "speaker": "Sean Hannity",
+ "occasion": "Fox Nation Patriot Awards \u00b7 aired Dec. 10, 2026",
+ "voice": {
+  "file": "clip-clean.mp4",
+  "video": "clip-clean.mp4",
+  "start": 0.0,
+  "end": 11.1,
+  "fade_out": 0.04,
+  "cut_note": "clip.mp4 = Fox News's own vertical clip of the Fox Nation Patriot Awards (foxnews.com/video/6409544581112, 404x720, the only form Fox published), source seconds 24.7 to 41.95, clip t = source 24.7 + t; the clip used is clip-clean.mp4, the same frames with Fox's burned-in word captions removed (ffmpeg delogo x=50 y=512 w=310 h=50); picture otherwise untouched. One internal cut, in crowd cheering only: after 'Patriot of the Year' the crowd cheers for about 5 s; clip 2.6 to 6.7 (source 27.3 to 31.4, whisper of it: [CHEERING], (audience cheers and applauds), [APPLAUSE]) is removed with a 0.04 s audio crossfade, no word dropped. After the cut, clip t = source 28.8 + t for t >= 2.6. In at clip 0.0 (RMS silence at source 24.6-24.9 before 'And tonight's'). Out at clip 11.1 after 'freedom.' (ends about 10.58)."
+ },
+ "source_line": "Video and audio: Fox Nation, Patriot Awards, aired December 10, 2026. Scored by the LITMUS meter on December 13.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "Sean Hannity",
+   "text": "And tonight's Patriot of the Year is living proof that it is alive and well today,",
+   "at": 0.0,
+   "until": 6.62,
+   "who": "<b>Sean Hannity</b> Fox News host",
+   "chips": [],
+   "short": "\u201cLiving proof\u201d",
+   "id": "patriot-c1",
+   "claim": true,
+   "heat": 1.9,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "ethos",
+   "use": "plain"
+  },
+  {
+   "speaker": "Sean Hannity",
+   "text": "the son of Cuban immigrants who fled tyranny in search of freedom.",
+   "at": 6.64,
+   "until": 10.58,
+   "who": "<b>Sean Hannity</b> Fox News host",
+   "chips": [],
+   "short": "\u201cFled tyranny in search of freedom\u201d",
+   "id": "patriot-c2",
+   "claim": true,
+   "heat": 1.9,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "pathos",
+   "use": "plain"
+  }
+ ],
+ "card": {
+  "pages": [
+   {
+    "id": "lines",
+    "title": "Line by line",
+    "at": 0.0
+   }
+  ],
+  "columns": [
+   {
+    "speaker": "Sean Hannity",
+    "name": "Sean Hannity",
+    "role": "Fox News host",
+    "answers": {
+     "ducked": 0,
+     "asked": 0
+    }
+   }
+  ],
+  "verdict": {},
+  "receipts": {
+   "Sean Hannity": []
+  },
+  "header": {
+   "label": "Fox Nation Patriot Awards",
+   "text": "Hannity introduces his Patriot of the Year, Marco Rubio"
+  },
+  "parts": false,
+  "moves": true,
+  "lean": true,
+  "noUse": true,
+  "gap": 28
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmustimes.com",
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered"
+ },
+ "hold": {
+  "secs": 6.2
+ },
+ "reference_note": "Built for the Kiss the Ring countdown (kiss-the-ring-20261213); kind A segment, no question was asked.",
+ "clips": [
+  {
+   "speaker": "Sean Hannity",
+   "at": 0.0,
+   "label": "Fox Nation Patriot Awards",
+   "who": "<b>Sean Hannity</b> Fox News host",
+   "asked": "Hannity introduces his Patriot of the Year, Marco Rubio"
+  }
+ ],
+ "answer_row": {
+  "ducked": 0,
+  "answered": []
+ },
+ "deviations": {
+  "clips": "one clip, no question: a prepared remark, not an exchange",
+  "card": "kind C segments show no report card",
+  "answer_row": "no question asked, so no duck reading (D1 not applicable)",
+  "template": "template-meter66.html"
+ },
+ "asked": "Hannity introduces his Patriot of the Year, Marco Rubio",
+ "report": {
+  "style": "not scored",
+  "heat": 1.9,
+  "band": "Proportionate",
+  "dims": [
+   [
+    "framing",
+    "How he framed it",
+    1.9,
+    false
+   ],
+   [
+    "language",
+    "Loaded words",
+    1.9,
+    false
+   ],
+   [
+    "sourcing",
+    "One-sided",
+    1.9,
+    false
+   ],
+   [
+    "fallacies",
+    "Faulty reasoning",
+    1.9,
+    false
+   ],
+   [
+    "structure",
+    "Built for effect",
+    1.9,
+    false
+   ]
+  ],
+  "fallacies": [],
+  "moves": [],
+  "appeals": {
+   "facts": 0,
+   "trust": 1,
+   "emotion": 1
+  },
+  "hottest": {
+   "score": 1.9,
+   "text": "And tonight's Patriot of the Year is living proof that it is alive and well today,"
+  },
+  "use": {
+   "numbers": 0,
+   "narrower": 0,
+   "credit": 0,
+   "bigger": 0,
+   "plain": 2
+  },
+  "run": {
+   "dial": "video-dial.json",
+   "readings": "video-readings.json",
+   "verdict": "verdict.json"
+  }
+ }
+}

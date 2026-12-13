@@ -7,6 +7,8 @@ sys.path.insert(0, HERE)
 import source_check  # noqa: E402
 import crosspost_x  # noqa: E402
 import crosspost_due  # noqa: E402
+import crosspost_record  # noqa: E402
+import find_runs  # noqa: E402
 
 spec = importlib.util.spec_from_file_location("claude_queue", os.path.join(HERE, "claude-queue.py"))
 claude_queue = importlib.util.module_from_spec(spec)
@@ -138,6 +140,94 @@ class CrosspostPlan(unittest.TestCase):
         todo, skipped = crosspost_due.plan(self.PENDING, {}, self.X)
         self.assertEqual(todo, [])
         self.assertIn("no run folder", [s for s in skipped if s["platform"] == "x"][0]["why"])
+
+
+class EveryVideo(unittest.TestCase):
+    """Max 2026-12-13: "Cross post always": deep dives, countdowns and long form as well as daily Shorts, loudly."""
+
+    def test_routes_by_kind_length_and_file(self):
+        r = crosspost_record.routes
+        self.assertEqual(r("short", 60, True), {"facebook": "reel", "x": "video"})
+        self.assertEqual(r("short", 107, True), {"facebook": "video", "x": "video"})   # deep dive past the 90 s Reels cap
+        self.assertEqual(r("short", 170, True), {"facebook": "video", "x": "link"})    # past Max's 2:20 X cap
+        self.assertEqual(r("long", 600, False), {"facebook": "link", "x": "link"})     # long form not in git
+        self.assertEqual(r("short", None, True)["x"], "link")                          # unknown length never risks X
+
+    def test_branches_are_main_and_dated_claude_branches(self):
+        ls = "\n".join(f"0 refs/heads/{b}" for b in ("main", "claude/producer-a-20261213", "claude/countdown-ring-20261213",
+                                                      "claude/producer-old-20261201", "claude/project-thread-x", "feat/y-20261213"))
+        self.assertEqual(find_runs.branches_for(["20261213"], ls),
+                         ["main", "claude/countdown-ring-20261213", "claude/producer-a-20261213"])
+
+    def test_record_wins_and_old_runs_still_found(self):
+        files = ["pipeline/runs/dd/CROSSPOST.json", "pipeline/runs/dd/final-720.mp4",
+                 "pipeline/runs/p/SHORT.txt", "pipeline/runs/p/final.mp4", "long/ring/CROSSPOST.json"]
+        texts = {"pipeline/runs/dd/CROSSPOST.json": json.dumps({"video_id": "jHm231Sp1Dk", "video": "final-720.mp4", "kind": "short", "seconds": 106.7}),
+                 "pipeline/runs/p/SHORT.txt": 'slot: paper\nLITMUS-SHORT 0caR31PBv7c unlisted 118 "t" about: x\n',
+                 "long/ring/CROSSPOST.json": json.dumps({"video_id": "AAAAAAAAAAA", "video": "long.mp4", "kind": "long"})}
+        runs = find_runs.runs_from_tree(files, texts.__getitem__)
+        self.assertEqual(runs["jHm231Sp1Dk"]["video"], "final-720.mp4")
+        self.assertEqual(runs["0caR31PBv7c"]["seconds"], 118)
+        self.assertIsNone(runs["AAAAAAAAAAA"]["video"])  # named but not committed: link posts
+        self.assertEqual(runs["AAAAAAAAAAA"]["kind"], "long")
+
+    def test_missing_keys_and_lost_runs_are_alerts(self):
+        pend = [{"video_id": "AAAAAAAAAAA", "missing": ["facebook", "x", "tiktok"]}, {"video_id": "BBBBBBBBBBB", "missing": ["x"]}]
+        todo, skipped = crosspost_due.plan(pend, {"AAAAAAAAAAA": {"branch": "main", "folder": "f"}}, {"FB_CROSSPOST": "1"})
+        lines = crosspost_due.alerts(skipped, [])
+        self.assertEqual([t[:2] for t in todo], [("AAAAAAAAAAA", "facebook")])
+        self.assertTrue(any(l.startswith("ALERT: x keys missing") and "BBBBBBBBBBB" in l for l in lines), lines)
+        self.assertFalse(any("tiktok" in l for l in lines))  # by hand is not an alert
+        _, skipped = crosspost_due.plan(pend[1:], {}, CrosspostPlan.X)
+        self.assertIn("no run folder", crosspost_due.alerts(skipped, [])[0])
+
+    def test_old_uploads_are_not_considered(self):
+        import datetime as dt
+        now = dt.datetime(2026, 12, 13, 17, tzinfo=dt.timezone.utc)
+        pend = [{"video_id": "a", "published": "2026-12-13T16:36:00Z"}, {"video_id": "b", "published": "2026-12-04T01:00:00Z"}]
+        self.assertEqual([p["video_id"] for p in crosspost_due.recent(pend, 2, now)], ["a"])
+
+    def test_commands_per_route(self):
+        files = {"video": "/t/final-720.mp4", "caption": "/t/caption.txt"}
+        info = {"branch": "main", "folder": "pipeline/runs/dd", "video": "final-720.mp4", "kind": "short"}
+        route, cmd = crosspost_due.platform_cmd("facebook", "jHm231Sp1Dk", info, files, 106.7)
+        self.assertEqual(route, "video")
+        self.assertIn("https://raw.githubusercontent.com/maxsheahan/litmus-meter/main/pipeline/runs/dd/final-720.mp4", cmd)
+        route, cmd = crosspost_due.platform_cmd("x", "jHm231Sp1Dk", {**info, "kind": "long"}, {"video": None, "caption": "/t/c"}, None)
+        self.assertEqual((route, cmd[-2:]), ("link", ["--link", "https://youtu.be/jHm231Sp1Dk"]))
+
+    def test_x_link_post_dry_run(self):
+        with tempfile.TemporaryDirectory() as d:
+            c = os.path.join(d, "caption.txt")
+            open(c, "w").write(CAPTION)
+            env = {k: v for k, v in os.environ.items() if not k.startswith("X_")}
+            r = subprocess.run([sys.executable, os.path.join(HERE, "crosspost_x.py"), c, c, "--link", "https://youtu.be/AAAAAAAAAAA"],
+                               capture_output=True, text=True, env=env)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertTrue(json.loads(r.stdout)["link"])
+        self.assertEqual(crosspost_x.with_link(CAPTION, "L").splitlines()[-2:], ["L", "https://litmustimes.com/"])
+
+    def test_record_is_written_and_missing_keys_exit_2(self):
+        with tempfile.TemporaryDirectory() as d:
+            json.dump({"social_text": CAPTION}, open(os.path.join(d, "package.json"), "w"))
+            open(os.path.join(d, "upload.json"), "w").write('{"id": "jHm231Sp1Dk", "privacy": "unlisted"}\n')
+            env = {k: v for k, v in os.environ.items() if not (k.startswith("X_") or k.startswith("FB_"))}
+            r = subprocess.run([sys.executable, os.path.join(HERE, "crosspost_record.py"), d], capture_output=True, text=True, env=env)
+            self.assertEqual(r.returncode, 2, r.stderr)
+            self.assertIn("ALERT: cross-post keys missing", r.stderr)
+            rec = json.load(open(os.path.join(d, "CROSSPOST.json")))
+            self.assertEqual((rec["video_id"], rec["video"]), ("jHm231Sp1Dk", None))
+            env.update({"FB_CROSSPOST": "1", **CrosspostPlan.X})
+            r = subprocess.run([sys.executable, os.path.join(HERE, "crosspost_record.py"), d], capture_output=True, text=True, env=env)
+            self.assertEqual(r.returncode, 0, r.stderr)
+
+    def test_record_refuses_without_words(self):
+        with tempfile.TemporaryDirectory() as d:
+            json.dump({"social_text": "only a title"}, open(os.path.join(d, "package.json"), "w"))
+            r = subprocess.run([sys.executable, os.path.join(HERE, "crosspost_record.py"), d, "--id", "jHm231Sp1Dk"],
+                               capture_output=True, text=True)
+            self.assertEqual(r.returncode, 1)
+            self.assertFalse(os.path.exists(os.path.join(d, "CROSSPOST.json")))
 
 
 if __name__ == "__main__":

@@ -1,21 +1,29 @@
 #!/usr/bin/env python3
-"""The cloud cross-post watcher: post every approved LITMUS Short to Facebook and X that is not posted there yet.
+"""The cloud cross-post watcher: post every approved LITMUS video to Facebook and X that is not posted there yet.
 
-Max, 2026-12-04: cross-post "when i approve" (approval = the Short is Public on YouTube); 2026-12-09: the 6 PM public
-switch counts as approval; 2026-12-10: "Everything needs to be able to run on the cloud." This replaces the Chrome
-routine for Facebook and X. TikTok stays by hand until TikTok audits the API app (unaudited apps can only post
-private); Instagram has no account yet.
+Max, 2026-12-04: cross-post "when i approve" (approval = the video is Public on YouTube); 2026-12-09: the 6 PM public
+switch counts as approval; 2026-12-10: "Everything needs to be able to run on the cloud."; 2026-12-13: "Cross post
+always" (every video: daily Shorts, deep dives, countdowns and other compilations, long form). TikTok stays by hand
+until TikTok audits the API app (unaudited apps can only post private); Instagram has no account yet.
 
-Steps: crosspost_pending.py lists Public litmus-auto Shorts missing a platform in the ledger; find_shorts.py maps each
-video id to its producer branch and run folder; the run folder's final.mp4 and package.json social_text are fetched
-over git; crosspost_facebook.py and crosspost_x.py post them; each result (url or error) goes into the ledger.
-A platform whose credentials are missing is reported as "not set up" and left pending, never marked done.
+Steps: crosspost_pending.py lists Public litmus-auto videos missing a platform in the ledger; find_runs.py maps each id
+to its run folder (CROSSPOST.json from crosspost_record.py, or an older producer run's SHORT.txt / upload.json); the
+run's video and package.json social_text are fetched over git; each platform posts by its route:
+  Facebook: a Reel up to 90 s (API limit), a Page video beyond that (Facebook fetches the public raw file), or a link
+            post (the YouTube URL) when the file is not in git (50 MB or more).
+  X:        the video up to 2:20 (Max's cap), else a link post with the YouTube URL.
+Each result (url or error) goes into the ledger.
+
+LOUD, never silent (Max 2026-12-13): missing keys for a waiting video, a waiting video with no run folder, and any post
+error each print an ALERT line and make the exit status 1. Videos uploaded more than --days ago are not considered.
 
 Usage: crosspost_due.py <ledger.json> [--days 2] [--dry-run]
-Prints one JSON line: {"posted": [...], "skipped": [...], "errors": [...]}; exit 1 if any post failed.
+Prints one JSON line: {"posted": [...], "skipped": [...], "errors": [...], "alerts": [...]}.
 Env: as crosspost_pending.py (YouTube), crosspost_facebook.py (FB_PAGE_TOKEN or the proxy) and crosspost_x.py (X_*).
 """
 import datetime, json, os, subprocess, sys, tempfile
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = "https://github.com/maxsheahan/litmus-meter.git"
@@ -26,10 +34,19 @@ def run(cmd, **kw):
     return subprocess.run(cmd, capture_output=True, text=True, **kw)
 
 
-def pacific_dates(days, now=None):
-    from zoneinfo import ZoneInfo
-    today = (now or datetime.datetime.now(ZoneInfo("America/Los_Angeles"))).date()
-    return [(today - datetime.timedelta(days=i)).isoformat() for i in range(days)]
+def recent(pending, days, now=None):
+    """Only videos uploaded within the last `days` days (publishedAt, UTC)."""
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    cut = now - datetime.timedelta(days=days)
+    out = []
+    for p in pending:
+        try:
+            when = datetime.datetime.fromisoformat((p.get("published") or "").replace("Z", "+00:00"))
+        except ValueError:
+            when = None
+        if when is None or when >= cut:
+            out.append(p)
+    return out
 
 
 def facebook_ready(env):
@@ -59,20 +76,66 @@ def plan(pending, runs_by_id, env):
     return todo, skipped
 
 
-def fetch_run(branch, folder, dest):
+def alerts(skipped, errors):
+    """The lines a person must see: waiting videos the cloud cannot post, and failed posts. By-hand platforms are not alerts."""
+    out = []
+    for platform in CLOUD_PLATFORMS:
+        ids = sorted({s["video_id"] for s in skipped if s["platform"] == platform and s["why"].startswith("not set up")})
+        if ids:
+            out.append(f"ALERT: {platform} keys missing; {len(ids)} public video(s) waiting: {', '.join(ids)}")
+    lost = sorted({s["video_id"] for s in skipped if s["why"].startswith("no run folder")})
+    if lost:
+        out.append(f"ALERT: no run folder (CROSSPOST.json) for {', '.join(lost)}; the recipe skipped crosspost_record.py")
+    for e in errors:
+        out.append(f"ALERT: {e['platform']} post failed for {e['video_id']}: {e['error'][:200]}")
+    return out
+
+
+def raw_url(branch, folder, name):
+    return f"https://raw.githubusercontent.com/maxsheahan/litmus-meter/{branch}/{folder}/{name}"
+
+
+def fetch_run(info, dest):
+    """package.json (always) and the video (when the record names one), fetched over git without other blobs."""
     run(["git", "init", "-q", dest], check=True)
-    run(["git", "fetch", "-q", "--depth", "1", REPO, branch], cwd=dest, check=True)
-    out = {}
-    for name in ("final.mp4", "package.json"):
-        path = os.path.join(dest, name)
-        with open(path, "wb") as f:
-            f.write(subprocess.run(["git", "show", f"FETCH_HEAD:{folder}/{name}"], cwd=dest, capture_output=True, check=True).stdout)
-        out[name] = path
+    run(["git", "fetch", "-q", "--filter=blob:none", "--depth", "1", REPO, info["branch"]], cwd=dest, check=True)
+
+    def show(path):
+        return subprocess.run(["git", "-c", f"remote.origin.url={REPO}", "-c", "remote.origin.promisor=true",
+                               "-c", "remote.origin.partialclonefilter=blob:none", "show", f"FETCH_HEAD:{path}"],
+                              cwd=dest, capture_output=True, check=True).stdout
+    out = {"video": None}
+    pkg = os.path.join(dest, "package.json")
+    with open(pkg, "wb") as f:
+        f.write(show(f"{info['folder']}/package.json"))
+    if info.get("video"):
+        out["video"] = os.path.join(dest, info["video"])
+        with open(out["video"], "wb") as f:
+            f.write(show(f"{info['folder']}/{info['video']}"))
     caption = os.path.join(dest, "caption.txt")
     with open(caption, "w") as f:
-        f.write(json.load(open(out["package.json"])).get("social_text", ""))
+        f.write(json.load(open(pkg)).get("social_text", ""))
     out["caption"] = caption
     return out
+
+
+def platform_cmd(platform, vid, info, files, seconds):
+    """The poster command for one platform, by route (see the module doc)."""
+    from crosspost_record import routes
+    route = routes(info.get("kind", "short"), seconds, bool(files["video"]))[platform]
+    yt = f"https://youtu.be/{vid}"
+    video = files["video"] or files["caption"]  # link posts upload nothing; the positional path is unused
+    script = os.path.join(HERE, f"crosspost_{platform}.py")
+    cmd = [sys.executable, script, video, files["caption"]]
+    if platform == "facebook":
+        cmd += ["--as", route]
+        if route == "video":
+            cmd += ["--file-url", raw_url(info["branch"], info["folder"], info["video"])]
+        elif route == "link":
+            cmd += ["--link", yt]
+    elif route == "link":
+        cmd += ["--link", yt]
+    return route, cmd
 
 
 def main(argv):
@@ -91,41 +154,41 @@ def main(argv):
     pend = run([sys.executable, os.path.join(HERE, "crosspost_pending.py"), ledger_path])
     if pend.returncode != 0:
         sys.exit(f"crosspost_due: crosspost_pending.py failed: {pend.stderr.strip()[-300:]}")
-    pending = json.loads(pend.stdout)["pending"]
+    pending = recent(json.loads(pend.stdout)["pending"], days)
 
     runs_by_id = {}
-    for date in pacific_dates(days):
-        fs = run([sys.executable, os.path.join(HERE, "find_shorts.py"), "--date", date])
-        if fs.returncode == 0:
-            for e in json.loads(fs.stdout)["shorts"]:
-                if e.get("id") and e.get("folder"):
-                    runs_by_id.setdefault(e["id"], {"branch": e["branch"], "folder": e["folder"]})
+    if pending:
+        fr = run([sys.executable, os.path.join(HERE, "find_runs.py"), "--days", str(days + 1)])
+        if fr.returncode != 0:
+            sys.exit(f"crosspost_due: find_runs.py failed: {fr.stderr.strip()[-300:]}")
+        runs_by_id = json.loads(fr.stdout)["runs"]
 
     todo, skipped = plan(pending, runs_by_id, os.environ)
     posted, errors = [], []
     for vid, platform, info in todo:
         with tempfile.TemporaryDirectory() as d:
             try:
-                files = fetch_run(info["branch"], info["folder"], d)
+                files = fetch_run(info, d)
             except subprocess.CalledProcessError as e:
                 errors.append({"video_id": vid, "platform": platform, "error": f"fetch failed: {e}"})
                 continue
-            if os.path.getsize(files["final.mp4"]) >= 50 * 1024 * 1024:
-                skipped.append({"video_id": vid, "platform": platform, "why": "final.mp4 is 50 MB or more"})
-                continue
-            script = os.path.join(HERE, f"crosspost_{platform}.py")
-            cmd = [sys.executable, script, files["final.mp4"], files["caption"]]
+            seconds = info.get("seconds")
+            if seconds is None and files["video"]:
+                from crosspost_record import seconds_of
+                seconds = seconds_of(files["video"])
+            route, cmd = platform_cmd(platform, vid, info, files, seconds)
             if dry:
                 if platform != "x":
-                    skipped.append({"video_id": vid, "platform": platform, "why": "dry run"})
+                    skipped.append({"video_id": vid, "platform": platform, "why": f"dry run (route {route})"})
                     continue
                 cmd.append("--dry-run")
             r = run(cmd)
             if r.returncode == 0:
                 result = json.loads(r.stdout.strip().splitlines()[-1])
-                posted.append({"video_id": vid, **result})
+                posted.append({"video_id": vid, "route": route, **result})
                 if not dry:
-                    ledger.setdefault(vid, {})[platform] = {"url": result.get("url"), "at": datetime.datetime.utcnow().isoformat() + "Z"}
+                    ledger.setdefault(vid, {})[platform] = {"url": result.get("url"), "route": route,
+                                                             "at": datetime.datetime.utcnow().isoformat() + "Z"}
             else:
                 err = (r.stderr or r.stdout).strip()[-300:]
                 errors.append({"video_id": vid, "platform": platform, "error": err})
@@ -133,8 +196,11 @@ def main(argv):
     if not dry:
         with open(ledger_path, "w") as f:
             json.dump(ledger, f, indent=1, sort_keys=True)
-    print(json.dumps({"posted": posted, "skipped": skipped, "errors": errors}))
-    sys.exit(1 if errors else 0)
+    loud = alerts(skipped, errors)
+    for line in loud:
+        print(line, file=sys.stderr)
+    print(json.dumps({"posted": posted, "skipped": skipped, "errors": errors, "alerts": loud}))
+    sys.exit(1 if loud else 0)
 
 
 if __name__ == "__main__":

@@ -17,6 +17,9 @@ manifest.json:
     "phrase": "...",              echo: the phrase; it must be heard in every segment's captions
     "numbering": "up" | "down",   default: down for a countdown, up otherwise
     "slate_secs": 3.0,            the verdict card after each segment
+    "stamps": false,              optional: the slates carry no call stamp, only number, name, role and `why`
+                                  (Max 2026-12-13, Kiss the Ring: "who glazed whom + the line", no verdict on the slates)
+    "dash": {"lean": false, ...}, optional: passed to spec.dash (template-meter66k+ dashboard options)
     "scored_on": "December 10",   for the source line
     "segments": [ { "spec": "seg1/spec-v1.json",      a built kind A spec; its voice.file is the segment's clip
                     "credit": "NBC News, Meet the Press",   the source's own name (required, one per segment)
@@ -188,7 +191,8 @@ def compile_spec(manifest, specs):
         cls, stamp = CALLS[x["call"]]
         row = {"stamp": stamp, "c": cls}
         if x["count"]: row["k"] = x["count"]
-        sl = {"at": round(o + x["dur"], 3), "secs": slate_secs, "num": num, "name": x["name"], "role": x["role"], "rows": [row]}
+        rows = [] if manifest.get("stamps") is False else [row]
+        sl = {"at": round(o + x["dur"], 3), "secs": slate_secs, "num": num, "name": x["name"], "role": x["role"], "rows": rows}
         if (x["seg"].get("why") or "").strip(): sl["line"] = x["seg"]["why"].strip()
         slates.append(sl)
         if x["call"] in ("played down", "played up"): count_segs.append(sg)
@@ -222,6 +226,7 @@ def compile_spec(manifest, specs):
     }
     for f in ("question", "phrase"):
         if manifest.get(f): spec[f] = manifest[f]
+    if isinstance(manifest.get("dash"), dict): spec["dash"] = copy.deepcopy(manifest["dash"])
     report = dict(format=fmt, segments=rep, tape_seconds=round(o, 3), total_seconds=round(total, 2), numbering=numbering, plan=plan,
                   note="calls, counts and words come from each segment's own spec; nothing was scored here")
     return spec, report, []
