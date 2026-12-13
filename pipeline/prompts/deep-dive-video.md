@@ -98,15 +98,15 @@ paper by 05:15` and stop. Everything below must be uploaded by 05:40.
    House official portraits, current and former members of Congress, then free-to-use Wikimedia Commons photos (credit in
    `$R/credits.json`: add every credit to the description as "Photos: ..."); anyone else gets the name card. Never a
    generated image of a real person or a real event (generated art only for things: a map, a backdrop, an object). Name
-   any person left without a photo in REPORT.md so the library gets filled.
+   any person left without a photo in REPORT.md so the library gets filled. Put the person the story is about FIRST in brief.people. Put each returned `photo` on its person; `played_photo` = the photo of
+   `played_person`, if any.
 1b. Footage (optional, at most 15 minutes of trying, never wait on it): if `brief.quote` is set, look for the person
    saying that line on the source's own player (a network's video page from its video sitemap, e.g.
    foxnews.com/sitemap.xml?type=videos, cnn.com video sitemaps, whitehouse.gov, senate.gov; never YouTube or C-SPAN from
-   the cloud, never get around a refusal). Download with yt-dlp, transcribe with word timings, cut the clip to the
+   the cloud, never get around a refusal). Download with yt-dlp (`python3 -m yt_dlp`; `pip install yt-dlp faster-whisper` if missing), transcribe with word timings (faster-whisper tiny.en; pass it a numpy array, not a path), cut the clip to the
    sentence (5 to 16 s, ending on the line), save `$R/clip.mp4`, and set quote `clip`, `secs`, and `crop` ("w:h:x:y" in
    the source's pixels that keeps the speaker and cuts the network's logo bug and chyron; LOOK at a frame). No clip found:
-   delete `quote` from the brief and go on. Never commit clip.mp4 itself (the network's footage); final.mp4 carries it. Put the person the story is about FIRST in brief.people. Put each returned `photo` on its person; `played_photo` = the photo of
-   `played_person`, if any.
+   delete `quote` from the brief and go on. Never commit clip.mp4 itself (the network's footage); final.mp4 carries it.
 2. Script gate: `python3 $X/script_lint.py $R/brief.json $R/vo/lines.json` must PASS (on a failure rewrite only the
    failing lines or brief fields, by the examples, at most twice). Voice: `python3 $X/story_vo.py $R/vo` (ElevenLabs is a network secret here: leave ELEVENLABS_API_KEY unset). Put
    `vo/beats.json` in the brief as `"beats"`, and `"tail": 0.5`.
