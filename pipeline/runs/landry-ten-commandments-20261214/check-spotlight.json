@@ -1,11 +1,11 @@
 {
  "verdict": "PASS",
- "close": 70.2,
+ "close": 97.933,
  "items": [
   {
    "item": "S1",
    "verdict": "PASS",
-   "note": "1080x1920 30.00 fps, 83.700 s; intro 5.300 + body close 64.9 + end 13.500 = 83.700"
+   "note": "1080x1920 30.00 fps, 120.667 s; intro 5.300 + body close 92.63 + end 22.733 = 120.663"
   },
   {
    "item": "S2",
@@ -25,17 +25,17 @@
   {
    "item": "S5",
    "verdict": "PASS",
-   "note": "15 of 15 end-screen hits within one frame of a music onset (median 8 ms)"
+   "note": "15 of 15 end-screen hits within one frame of a music onset (median 4 ms)"
   },
   {
    "item": "S6",
    "verdict": "PASS",
-   "note": "-14.5 LUFS, true peak -2.3 dBTP"
+   "note": "-14.5 LUFS, true peak -2.2 dBTP"
   },
   {
    "item": "S7",
    "verdict": "PASS",
-   "note": "{\"verdict\": \"PASS\", \"narration\": \"none\", \"file_end_s\": 83.7, \"tail_music_rms_dbfs\": -36.0, \"problems\": []}"
+   "note": "{\"verdict\": \"PASS\", \"narration\": \"none\", \"file_end_s\": 120.667, \"tail_music_rms_dbfs\": -35.3, \"problems\": []}"
   }
  ]
 }
