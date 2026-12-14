@@ -1,0 +1,59 @@
+{
+ "scored_at": "2026-12-14T20:30:58.381Z",
+ "cost_usd": 0,
+ "lines": {
+  "law-2": {
+   "status": "noclaim",
+   "score": 1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A confirmation and a transition to the topic; nothing is made larger or smaller.",
+   "reason": "A plain yes and a transition naming the topic, no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "Yes. So we're gonna talk about the Ten Commandments."
+  },
+  "law-1": {
+   "status": "noclaim",
+   "score": 1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A plain yes to a date question, nothing enlarged or shrunk.",
+   "reason": "A plain two-word confirmation with no framing.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "That's correct."
+  },
+  "law-4": {
+   "status": "noclaim",
+   "score": 1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A sports cheer aside that sizes nothing.",
+   "reason": "A brief cheer for a team that asserts nothing.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "Go Tigers."
+  },
+  "law-3": {
+   "status": "noclaim",
+   "score": 1.2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A joking aside about a football game, nothing enlarged or shrunk.",
+   "reason": "A light sports aside naming a game result in plain words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "Yeah. Not about LSU's victory over Houston yesterday."
+  }
+ },
+ "combined_from": [
+  "dial-1.json",
+  "dial-2.json",
+  "dial-3.json"
+ ]
+}

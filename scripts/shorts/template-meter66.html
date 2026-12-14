@@ -698,8 +698,8 @@ function frame(t0){const L=S.lines,t=t0;
     const box=$("vbx");box.classList.toggle("off",!mode);$("vbl").style.opacity=String(tb);$("vfl").style.opacity=String(fl);box.dataset.mode=mode||"";
     if(mode==="duck"){$("vct").textContent="";$("vct").style.display="none";$("vcl").textContent="Ducked";$("vcl").style.color="#1E1F22";   /* v57 (23) */}
     else if(mode==="call"){const dn=read.filter(x=>x.call==="downplaying").length,up=read.filter(x=>x.call==="overplaying").length,n=read.length,isUp=up>dn;
-      const showN=!(S.count_segs&&!S.count_segs.includes(SEG));$("vct").style.display=showN?"block":"none";$("vct").textContent=showN?`${isUp?up:dn} of ${n}`:"";
-      $("vcl").textContent=isUp?"Played it up":"Played it down";$("vcl").style.color=isUp?"#C05A16":"#2F7F86";   /* v57 (23) */}
+      const showN=!(S.count_segs&&!S.count_segs.includes(SEG));$("vct").style.display=showN?"block":"none";$("vct").textContent=showN?(up===dn?`${up} up, ${dn} down`:`${isUp?up:dn} of ${n}`):"";
+      $("vcl").textContent=up===dn?"Both ways":isUp?"Played it up":"Played it down";$("vcl").style.color=up===dn?"#1E1F22":isUp?"#C05A16":"#2F7F86";   /* v57 (23); 2026-12-14: a tie no longer reads as played down */}
     else{$("vct").textContent="";$("vcl").textContent="";}
     const gf=tg>0?`grayscale(${tg.toFixed(3)}) opacity(${(1-0.64*tg).toFixed(3)})`:"";document.querySelector(".gcol").style.filter=gf;
     const dk=$("lpdk"),on=mode==="duck";dk.classList.toggle("on",on);dk.style.setProperty("--tb",String(on?tb:0));dk.lastElementChild.style.opacity=String(on?fl:0);

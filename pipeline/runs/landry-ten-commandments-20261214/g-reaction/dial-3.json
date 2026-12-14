@@ -1,0 +1,58 @@
+{
+ "scored_at": "2026-12-14T20:30:48.279Z",
+ "cost_usd": 0,
+ "lines": {
+  "reaction-2": {
+   "status": "scored",
+   "score": 3.2,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "The either-or of Ten Commandments or the criminal code enlarges the stakes of the policy past what the line supports.",
+   "reason": "Frames children's choices as either the Ten Commandments or the criminal code, a stark either-or that steers the listener.",
+   "devices": [
+    "False dilemma",
+    "Raising the stakes"
+   ],
+   "device_detail": [
+    {
+     "label": "False dilemma",
+     "kind": "fallacy",
+     "words": "either read the Ten Commandments or"
+    },
+    {
+     "label": "Raising the stakes",
+     "kind": "move",
+     "words": "they'll end up reading the criminal code"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "What we're trying to do is establish order because I've always said that children who either read the Ten Commandments or, unfortunately, they'll end up reading the criminal code."
+  },
+  "reaction-1": {
+   "status": "scored",
+   "score": 2.8,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "\"birthing any religious zealots\" inflates the critics' concern into an extreme to knock it down, with \"guess what\" drama.",
+   "reason": "Sarcastic \"guess what\" and the loaded \"religious zealots\" swipe at an unnamed critics' view.",
+   "devices": [
+    "Straw man",
+    "Repetition"
+   ],
+   "device_detail": [
+    {
+     "label": "Straw man",
+     "kind": "fallacy",
+     "words": "we're not birthing any religious zealots"
+    },
+    {
+     "label": "Repetition",
+     "kind": "move",
+     "words": "We're not, we're not, we're not"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "And guess what? We're not, we're not, we're not birthing any religious zealots out here in Louisiana."
+  }
+ }
+}

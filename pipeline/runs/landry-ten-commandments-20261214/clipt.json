@@ -1,0 +1,373 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | AMX_INT8 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": false,
+		"vocab": 51864,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/root/shorts-env/models/ggml-small.en.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:02,920"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 2920
+			},
+			"text": " - Well, this went into a law back in 2024, right?"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,920",
+				"to": "00:00:03,760"
+			},
+			"offsets": {
+				"from": 2920,
+				"to": 3760
+			},
+			"text": " - That's correct."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,760",
+				"to": "00:00:04,600"
+			},
+			"offsets": {
+				"from": 3760,
+				"to": 4600
+			},
+			"text": " - Yes, so now--"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:04,600",
+				"to": "00:00:05,680"
+			},
+			"offsets": {
+				"from": 4600,
+				"to": 5680
+			},
+			"text": " - So we're gonna talk about the Ten Commandments."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,680",
+				"to": "00:00:06,580"
+			},
+			"offsets": {
+				"from": 5680,
+				"to": 6580
+			},
+			"text": " - Yeah."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,580",
+				"to": "00:00:09,520"
+			},
+			"offsets": {
+				"from": 6580,
+				"to": 9520
+			},
+			"text": " - Not about LSU's victory over Houston yesterday."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:09,520",
+				"to": "00:00:10,360"
+			},
+			"offsets": {
+				"from": 9520,
+				"to": 10360
+			},
+			"text": " - Go Tigers."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:10,360",
+				"to": "00:00:12,520"
+			},
+			"offsets": {
+				"from": 10360,
+				"to": 12520
+			},
+			"text": " First up, I wanna get your reaction to the Supreme Court."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:12,520",
+				"to": "00:00:13,360"
+			},
+			"offsets": {
+				"from": 12520,
+				"to": 13360
+			},
+			"text": " - And guess what?"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:13,360",
+				"to": "00:00:16,200"
+			},
+			"offsets": {
+				"from": 13360,
+				"to": 16200
+			},
+			"text": " We're not birthing any religious zealots"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:16,200",
+				"to": "00:00:18,160"
+			},
+			"offsets": {
+				"from": 16200,
+				"to": 18160
+			},
+			"text": " out here in Louisiana."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:18,160",
+				"to": "00:00:21,120"
+			},
+			"offsets": {
+				"from": 18160,
+				"to": 21120
+			},
+			"text": " What we're trying to do is establish order"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:21,120",
+				"to": "00:00:23,240"
+			},
+			"offsets": {
+				"from": 21120,
+				"to": 23240
+			},
+			"text": " because I've always said that children"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:23,240",
+				"to": "00:00:25,040"
+			},
+			"offsets": {
+				"from": 23240,
+				"to": 25040
+			},
+			"text": " who either read the Ten Commandments"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:25,040",
+				"to": "00:00:28,120"
+			},
+			"offsets": {
+				"from": 25040,
+				"to": 28120
+			},
+			"text": " or unfortunately, they'll end up reading the Criminal Code."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:28,120",
+				"to": "00:00:28,960"
+			},
+			"offsets": {
+				"from": 28120,
+				"to": 28960
+			},
+			"text": " - Interesting."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:28,960",
+				"to": "00:00:32,480"
+			},
+			"offsets": {
+				"from": 28960,
+				"to": 32480
+			},
+			"text": " This is one of the plaintiffs, Rabbi Mara Nathan,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:32,480",
+				"to": "00:00:34,200"
+			},
+			"offsets": {
+				"from": 32480,
+				"to": 34200
+			},
+			"text": " who's against the Ten Commandments in school."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:34,200",
+				"to": "00:00:36,400"
+			},
+			"offsets": {
+				"from": 34200,
+				"to": 36400
+			},
+			"text": " The government has no business usurping the right"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:36,400",
+				"to": "00:00:38,720"
+			},
+			"offsets": {
+				"from": 36400,
+				"to": 38720
+			},
+			"text": " of parents, families, and faith communities"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:38,720",
+				"to": "00:00:40,440"
+			},
+			"offsets": {
+				"from": 38720,
+				"to": 40440
+			},
+			"text": " to instill religious beliefs"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:40,440",
+				"to": "00:00:43,200"
+			},
+			"offsets": {
+				"from": 40440,
+				"to": 43200
+			},
+			"text": " and values in our children as we see fit."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:43,200",
+				"to": "00:00:45,460"
+			},
+			"offsets": {
+				"from": 43200,
+				"to": 45460
+			},
+			"text": " How do we respond to the rabbi there saying"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:45,460",
+				"to": "00:00:48,760"
+			},
+			"offsets": {
+				"from": 45460,
+				"to": 48760
+			},
+			"text": " that you are unfairly and unconstitutionally"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:48,760",
+				"to": "00:00:52,520"
+			},
+			"offsets": {
+				"from": 48760,
+				"to": 52520
+			},
+			"text": " pushing religious beliefs on kids in a public school class?"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:52,520",
+				"to": "00:00:54,860"
+			},
+			"offsets": {
+				"from": 52520,
+				"to": 54860
+			},
+			"text": " - Well, again, I think he needs to read the Louisiana law."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:54,860",
+				"to": "00:00:56,500"
+			},
+			"offsets": {
+				"from": 54860,
+				"to": 56500
+			},
+			"text": " We're not pushing anything on anyone."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:56,500",
+				"to": "00:00:57,840"
+			},
+			"offsets": {
+				"from": 56500,
+				"to": 57840
+			},
+			"text": " We're just displaying it out there."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:57,840",
+				"to": "00:01:02,240"
+			},
+			"offsets": {
+				"from": 57840,
+				"to": 62240
+			},
+			"text": " I find it very interesting that a rabbi of all people"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:02,240",
+				"to": "00:01:04,800"
+			},
+			"offsets": {
+				"from": 62240,
+				"to": 64800
+			},
+			"text": " would be against displaying the Ten Commandments."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:04,800",
+				"to": "00:01:05,570"
+			},
+			"offsets": {
+				"from": 64800,
+				"to": 65570
+			},
+			"text": " - That's really interesting."
+		}
+	]
+}

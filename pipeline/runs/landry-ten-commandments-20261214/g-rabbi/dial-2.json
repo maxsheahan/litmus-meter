@@ -1,0 +1,70 @@
+{
+ "scored_at": "2026-12-14T20:30:54.305Z",
+ "cost_usd": 0,
+ "lines": {
+  "rabbi-1": {
+   "status": "scored",
+   "score": 2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A firm rebuttal pointing to the law's text, neither enlarging nor shrinking the rabbi's charge.",
+   "reason": "Mildly dismissive \"he needs to read\" suggests the critic is uninformed, said in calm words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "ethos",
+   "text": "Well, again, I think he needs to read the Louisiana law."
+  },
+  "rabbi-2": {
+   "status": "scored",
+   "score": 1.8,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A direct denial of the charge of pushing religion, in plain words.",
+   "reason": "A flat denial with a sweeping \"anything on anyone\".",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "ethos",
+   "text": "We're not pushing anything on anyone."
+  },
+  "rabbi-3": {
+   "status": "scored",
+   "score": 1.6,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "\"just displaying it\" recasts the charge of pushing religious beliefs on kids as a mere display.",
+   "reason": "Plain description with a minimizing \"just\" that softens the act.",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "We're just displaying it"
+    }
+   ],
+   "appeal": "logos",
+   "text": "We're just displaying it out there."
+  },
+  "rabbi-4": {
+   "status": "scored",
+   "score": 2.8,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "\"a rabbi of all people\" turns on the person who made the charge rather than the charge itself.",
+   "reason": "Insinuating \"a rabbi of all people\" turns to the critic's identity instead of his argument.",
+   "devices": [
+    "Ad hominem"
+   ],
+   "device_detail": [
+    {
+     "label": "Ad hominem",
+     "kind": "fallacy",
+     "words": "a rabbi of all people"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "I find it very interesting that a rabbi of all people would be against displaying the Ten Commandments."
+  }
+ }
+}

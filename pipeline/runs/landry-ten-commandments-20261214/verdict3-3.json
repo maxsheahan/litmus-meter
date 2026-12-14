@@ -1,0 +1,3 @@
+{
+ "error": "node:fs:440\n    return binding.readFileUtf8(path, stringToFlags(options.flag));\n                   ^\n\nError: ENOENT: no such file or directory, open '/home/user/litmus-meter/pipeline/runs/landry-ten-commandments-20261214/video-scored.json'\n    at readFileSync (node:fs:440:20)\n    at file:///home/user/litmus-meter/scripts/shorts/verdict-clip.mjs:11:26\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {\n  errno: -2,\n  code: 'ENOENT',\n  syscall: 'open',\n  path: '/ho"
+}

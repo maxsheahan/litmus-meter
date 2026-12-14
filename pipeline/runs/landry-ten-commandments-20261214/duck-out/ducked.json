@@ -1,0 +1,112 @@
+[
+ {
+  "id": "law-1",
+  "said": "answers",
+  "asked": true,
+  "voided": null,
+  "answered_at": null,
+  "answer_problem": null,
+  "how": null,
+  "label": null,
+  "carried_from": null
+ },
+ {
+  "id": "law-2",
+  "said": "answers",
+  "asked": true,
+  "voided": null,
+  "answered_at": null,
+  "answer_problem": null,
+  "how": null,
+  "label": null,
+  "carried_from": null
+ },
+ {
+  "id": "law-3",
+  "said": "aside",
+  "asked": true,
+  "voided": null,
+  "answered_at": null,
+  "answer_problem": null,
+  "how": null,
+  "label": null,
+  "carried_from": null
+ },
+ {
+  "id": "law-4",
+  "said": "aside",
+  "asked": true,
+  "voided": null,
+  "answered_at": null,
+  "answer_problem": null,
+  "how": null,
+  "label": null,
+  "carried_from": null
+ },
+ {
+  "id": "reaction-1",
+  "said": "ducks",
+  "asked": true,
+  "voided": null,
+  "answered_at": null,
+  "answer_problem": null,
+  "how": "answers a different question",
+  "label": "Ducked",
+  "carried_from": null
+ },
+ {
+  "id": "reaction-2",
+  "said": "aside",
+  "asked": true,
+  "voided": null,
+  "answered_at": null,
+  "answer_problem": null,
+  "how": null,
+  "label": "Ducked",
+  "carried_from": "reaction-1"
+ },
+ {
+  "id": "rabbi-1",
+  "said": "aside",
+  "asked": true,
+  "voided": null,
+  "answered_at": null,
+  "answer_problem": null,
+  "how": null,
+  "label": null,
+  "carried_from": null
+ },
+ {
+  "id": "rabbi-2",
+  "said": "answers",
+  "asked": true,
+  "voided": null,
+  "answered_at": null,
+  "answer_problem": null,
+  "how": null,
+  "label": null,
+  "carried_from": null
+ },
+ {
+  "id": "rabbi-3",
+  "said": "answers",
+  "asked": true,
+  "voided": null,
+  "answered_at": null,
+  "answer_problem": null,
+  "how": null,
+  "label": null,
+  "carried_from": null
+ },
+ {
+  "id": "rabbi-4",
+  "said": "ducks",
+  "asked": true,
+  "voided": null,
+  "answered_at": "rabbi-2",
+  "answer_problem": null,
+  "how": "changes the subject",
+  "label": null,
+  "carried_from": null
+ }
+]

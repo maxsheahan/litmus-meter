@@ -1,0 +1,162 @@
+{
+ "scored_at": "2026-12-14T20:30:58.381Z",
+ "cost_usd": 0,
+ "lines": {
+  "law-2": {
+   "status": "noclaim",
+   "score": 1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A confirmation and a transition to the topic; nothing is made larger or smaller.",
+   "reason": "A plain yes and a transition naming the topic, no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "Yes. So we're gonna talk about the Ten Commandments."
+  },
+  "law-1": {
+   "status": "noclaim",
+   "score": 1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A plain yes to a date question, nothing enlarged or shrunk.",
+   "reason": "A plain two-word confirmation with no framing.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "That's correct."
+  },
+  "law-4": {
+   "status": "noclaim",
+   "score": 1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A sports cheer aside that sizes nothing.",
+   "reason": "A brief cheer for a team that asserts nothing.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "Go Tigers."
+  },
+  "law-3": {
+   "status": "noclaim",
+   "score": 1.2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A joking aside about a football game, nothing enlarged or shrunk.",
+   "reason": "A light sports aside naming a game result in plain words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "Yeah. Not about LSU's victory over Houston yesterday."
+  },
+  "reaction-2": {
+   "status": "scored",
+   "score": 3.2,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "\"either read the Ten Commandments or\" \"end up reading the criminal code\" enlarges the stakes of a classroom display into criminality.",
+   "reason": "Casts children's choice as Ten Commandments or the criminal code, an either-or that raises the stakes.",
+   "devices": [
+    "False dilemma",
+    "Raising the stakes"
+   ],
+   "device_detail": [
+    {
+     "label": "False dilemma",
+     "kind": "fallacy",
+     "words": "either read the Ten Commandments or"
+    },
+    {
+     "label": "Raising the stakes",
+     "kind": "move",
+     "words": "they'll end up reading the criminal code"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "What we're trying to do is establish order because I've always said that children who either read the Ten Commandments or, unfortunately, they'll end up reading the criminal code."
+  },
+  "reaction-1": {
+   "status": "scored",
+   "score": 2.6,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A firm denial of an imagined charge; nothing in it inflates or shrinks a specific failure.",
+   "reason": "The sarcastic guess what and the charged phrase birthing any religious zealots knock down a critique nobody in the line voiced.",
+   "devices": [
+    "Straw man",
+    "Repetition"
+   ],
+   "device_detail": [
+    {
+     "label": "Straw man",
+     "kind": "fallacy",
+     "words": "not birthing any religious zealots"
+    },
+    {
+     "label": "Repetition",
+     "kind": "move",
+     "words": "We're not, we're not, we're not"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "And guess what? We're not, we're not, we're not birthing any religious zealots out here in Louisiana."
+  },
+  "rabbi-1": {
+   "status": "scored",
+   "score": 2.2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A firm rebuttal pointing the critic to the law text; nothing is enlarged or shrunk.",
+   "reason": "A mildly dismissive \"he needs to read\" suggesting the critic is uninformed.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "Well, again, I think he needs to read the Louisiana law."
+  },
+  "rabbi-2": {
+   "status": "scored",
+   "score": 1.6,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A plain denial that answers the pushing charge directly, without reassurance or a change of subject.",
+   "reason": "A flat denial of the charge, with the sweeping anything on anyone as a mild tilt.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "ethos",
+   "text": "We're not pushing anything on anyone."
+  },
+  "rabbi-4": {
+   "status": "scored",
+   "score": 2.8,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "Turns on the person making the charge with \"a rabbi of all people\" instead of the legal objection.",
+   "reason": "Insinuating \"a rabbi of all people\" turns the critic's identity against his objection.",
+   "devices": [
+    "Ad hominem"
+   ],
+   "device_detail": [
+    {
+     "label": "Ad hominem",
+     "kind": "fallacy",
+     "words": "a rabbi of all people"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "I find it very interesting that a rabbi of all people would be against displaying the Ten Commandments."
+  },
+  "rabbi-3": {
+   "status": "scored",
+   "score": 1.5,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Just displaying it recasts the charge of unconstitutionally pushing religion on kids as a mere display.",
+   "reason": "Plain description of the law, with just as a mild minimizing tilt.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "We're just displaying it out there."
+  }
+ }
+}

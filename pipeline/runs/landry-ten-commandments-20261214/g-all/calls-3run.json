@@ -1,0 +1,108 @@
+{
+ "landry": {
+  "lines": [
+   {
+    "index": 0,
+    "text": "That's correct.",
+    "call": "noclaim"
+   },
+   {
+    "index": 1,
+    "text": "Yes. So we're gonna talk about the Ten Commandments.",
+    "call": "noclaim"
+   },
+   {
+    "index": 2,
+    "text": "Yeah. Not about LSU's victory over Houston yesterday.",
+    "call": "noclaim"
+   },
+   {
+    "index": 3,
+    "text": "Go Tigers.",
+    "call": "noclaim"
+   },
+   {
+    "index": 4,
+    "text": "And guess what? We're not, we're not, we're not birthing any religious zealots out here in Louisiana.",
+    "score": 2.8,
+    "dial": "straight",
+    "shrinks": false,
+    "inflates": true,
+    "call_or": "bigger",
+    "call": "straight",
+    "runs_agree": 0,
+    "shrinks_what": "",
+    "move": null
+   },
+   {
+    "index": 5,
+    "text": "What we're trying to do is establish order because I've always said that children who either read the Ten Commandments or, unfortunately, they'll end up reading the criminal code.",
+    "score": 3.2,
+    "dial": "overplaying",
+    "shrinks": false,
+    "inflates": true,
+    "call_or": "bigger",
+    "call": "bigger",
+    "runs_agree": 0,
+    "shrinks_what": "",
+    "move": null
+   },
+   {
+    "index": 6,
+    "text": "Well, again, I think he needs to read the Louisiana law.",
+    "score": 2.2,
+    "dial": "straight",
+    "shrinks": false,
+    "inflates": false,
+    "call_or": "straight",
+    "call": "straight",
+    "runs_agree": 0,
+    "shrinks_what": "",
+    "move": null
+   },
+   {
+    "index": 7,
+    "text": "We're not pushing anything on anyone.",
+    "score": 1.8,
+    "dial": "straight",
+    "shrinks": false,
+    "inflates": false,
+    "call_or": "straight",
+    "call": "straight",
+    "runs_agree": 0,
+    "shrinks_what": "",
+    "move": null
+   },
+   {
+    "index": 8,
+    "text": "We're just displaying it out there.",
+    "score": 1.6,
+    "dial": "downplaying",
+    "shrinks": true,
+    "inflates": false,
+    "call_or": "smaller",
+    "call": "smaller",
+    "runs_agree": 3,
+    "shrinks_what": "the charge of pushing religion on kids",
+    "move": "selective_answer"
+   },
+   {
+    "index": 9,
+    "text": "I find it very interesting that a rabbi of all people would be against displaying the Ten Commandments.",
+    "score": 2.8,
+    "dial": "overplaying",
+    "shrinks": false,
+    "inflates": true,
+    "call_or": "bigger",
+    "call": "bigger",
+    "runs_agree": 0,
+    "shrinks_what": "",
+    "move": null
+   }
+  ],
+  "claims": 6,
+  "made_smaller": 1,
+  "made_bigger": 2,
+  "unanimous_smaller": 1
+ }
+}

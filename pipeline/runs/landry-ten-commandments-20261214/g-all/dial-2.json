@@ -1,0 +1,170 @@
+{
+ "scored_at": "2026-12-14T20:30:54.305Z",
+ "cost_usd": 0,
+ "lines": {
+  "landry-1": {
+   "status": "noclaim",
+   "score": 1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A plain yes to a date question, sizing nothing.",
+   "reason": "A plain confirmation with no framing.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "That's correct."
+  },
+  "landry-2": {
+   "status": "noclaim",
+   "score": 1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A transition that names the topic, nothing made larger or smaller.",
+   "reason": "A plain yes and a transition naming the topic.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "Yes. So we're gonna talk about the Ten Commandments."
+  },
+  "landry-3": {
+   "status": "noclaim",
+   "score": 1.2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A joking aside about a sports result, with nothing enlarged or shrunk.",
+   "reason": "A light aside about a game, stated plainly with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "Yeah. Not about LSU's victory over Houston yesterday."
+  },
+  "landry-4": {
+   "status": "noclaim",
+   "score": 1.3,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A short aside cheering a team, with nothing made larger or smaller.",
+   "reason": "A two-word team cheer aside that asserts nothing.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "Go Tigers."
+  },
+  "landry-5": {
+   "status": "scored",
+   "score": 2.8,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A firm rebuttal with no own-side failure in what came before; \"religious zealots\" heats it without enlarging a claim.",
+   "reason": "Sarcastic \"guess what\" and the loaded \"birthing any religious zealots\" frame the critics' worry as absurd.",
+   "devices": [
+    "Straw man",
+    "Repetition"
+   ],
+   "device_detail": [
+    {
+     "label": "Straw man",
+     "kind": "fallacy",
+     "words": "not birthing any religious zealots"
+    },
+    {
+     "label": "Repetition",
+     "kind": "move",
+     "words": "We're not, we're not, we're not"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "And guess what? We're not, we're not, we're not birthing any religious zealots out here in Louisiana."
+  },
+  "landry-6": {
+   "status": "scored",
+   "score": 3.2,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "Frames the choice as Ten Commandments or \"the criminal code\", enlarging the stakes past what the line supports.",
+   "reason": "An either-or that ties children who skip the Ten Commandments to \"reading the criminal code\".",
+   "devices": [
+    "False dilemma",
+    "Slippery slope"
+   ],
+   "device_detail": [
+    {
+     "label": "False dilemma",
+     "kind": "fallacy",
+     "words": "either read the Ten Commandments or"
+    },
+    {
+     "label": "Slippery slope",
+     "kind": "fallacy",
+     "words": "they'll end up reading the criminal code"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "What we're trying to do is establish order because I've always said that children who either read the Ten Commandments or, unfortunately, they'll end up reading the criminal code."
+  },
+  "landry-7": {
+   "status": "scored",
+   "score": 2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A firm rebuttal pointing to the law's text, neither enlarging nor shrinking the rabbi's charge.",
+   "reason": "Mildly dismissive \"he needs to read\" suggests the critic is uninformed, said in calm words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "ethos",
+   "text": "Well, again, I think he needs to read the Louisiana law."
+  },
+  "landry-8": {
+   "status": "scored",
+   "score": 1.8,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A direct denial of the charge of pushing religion, in plain words.",
+   "reason": "A flat denial with a sweeping \"anything on anyone\".",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "ethos",
+   "text": "We're not pushing anything on anyone."
+  },
+  "landry-9": {
+   "status": "scored",
+   "score": 1.6,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "\"just displaying it\" recasts the charge of pushing religious beliefs on kids as a mere display.",
+   "reason": "Plain description with a minimizing \"just\" that softens the act.",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "We're just displaying it"
+    }
+   ],
+   "appeal": "logos",
+   "text": "We're just displaying it out there."
+  },
+  "landry-10": {
+   "status": "scored",
+   "score": 2.8,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "\"a rabbi of all people\" turns on the person who made the charge rather than the charge itself.",
+   "reason": "Insinuating \"a rabbi of all people\" turns to the critic's identity instead of his argument.",
+   "devices": [
+    "Ad hominem"
+   ],
+   "device_detail": [
+    {
+     "label": "Ad hominem",
+     "kind": "fallacy",
+     "words": "a rabbi of all people"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "I find it very interesting that a rabbi of all people would be against displaying the Ten Commandments."
+  }
+ }
+}

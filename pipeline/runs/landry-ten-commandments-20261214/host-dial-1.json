@@ -1,0 +1,66 @@
+{
+ "scored_at": "2026-12-14T20:31:39.269Z",
+ "cost_usd": 0,
+ "lines": {
+  "host-2": {
+   "status": "noclaim",
+   "score": 1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A plain request for a reaction that sizes nothing.",
+   "reason": "A neutral request for reaction with no framing.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "First up, I want to get your reaction to the Supreme Court."
+  },
+  "host-5": {
+   "status": "scored",
+   "score": 1.3,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "Relays the plaintiff's charge as a question in plain attributed words.",
+   "reason": "Puts the critic's charge to the guest with clear attribution, the rabbi there saying.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "How do you respond to the rabbi there saying that you are unfairly and unconstitutionally pushing religious beliefs on kids in a public school classroom?"
+  },
+  "host-1": {
+   "status": "scored",
+   "score": 1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A plain date question that sizes nothing.",
+   "reason": "A plain factual question about when the law passed.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "This went into a law back in 2024, right?"
+  },
+  "host-4": {
+   "status": "scored",
+   "score": 1.1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "Reads out the plaintiff's quote with plain attribution.",
+   "reason": "A plain attribution, he says, quote; the quoted words are siloed.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "He says, quote, \"... the government has no business usurping the right of parents, families and faith communities to instill religious beliefs and values in our children as we see fit.\""
+  },
+  "host-3": {
+   "status": "scored",
+   "score": 1.1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A plain introduction of a plaintiff and his stance.",
+   "reason": "Identifies a plaintiff and his position in neutral words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "This is one of the plaintiffs, Rabbi Mara Nathan, who's against the Ten Commandments in schools."
+  }
+ }
+}

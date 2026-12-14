@@ -1,0 +1,66 @@
+{
+ "scored_at": "2026-12-14T20:31:25.138Z",
+ "cost_usd": 0,
+ "lines": {
+  "host-2": {
+   "status": "noclaim",
+   "score": 1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "An interviewer's open question; nothing is sized up or down.",
+   "reason": "A neutral request for the guest's reaction.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "First up, I want to get your reaction to the Supreme Court."
+  },
+  "host-3": {
+   "status": "scored",
+   "score": 1.1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A neutral introduction of a plaintiff and his stance.",
+   "reason": "Plain identification of a plaintiff and his position.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "This is one of the plaintiffs, Rabbi Mara Nathan, who's against the Ten Commandments in schools."
+  },
+  "host-5": {
+   "status": "scored",
+   "score": 1.3,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "Puts an attributed charge to the guest as a question; nothing is enlarged or shrunk.",
+   "reason": "A question that attributes the charge to the rabbi with \"saying that\".",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "How do you respond to the rabbi there saying that you are unfairly and unconstitutionally pushing religious beliefs on kids in a public school classroom?"
+  },
+  "host-4": {
+   "status": "scored",
+   "score": 1.1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "The host relays a plaintiff's words with a neutral attribution, sizing nothing herself.",
+   "reason": "A plain \"He says, quote\" attribution; the quoted words are the rabbi's, not the host's.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "He says, quote, \"... the government has no business usurping the right of parents, families and faith communities to instill religious beliefs and values in our children as we see fit.\""
+  },
+  "host-1": {
+   "status": "scored",
+   "score": 1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A neutral factual question.",
+   "reason": "A plain factual question about when the law passed.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "This went into a law back in 2024, right?"
+  }
+ }
+}

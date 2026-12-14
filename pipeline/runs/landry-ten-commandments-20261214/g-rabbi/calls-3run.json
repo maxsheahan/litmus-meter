@@ -1,0 +1,62 @@
+{
+ "rabbi": {
+  "lines": [
+   {
+    "index": 0,
+    "text": "Well, again, I think he needs to read the Louisiana law.",
+    "score": 2.2,
+    "dial": "straight",
+    "shrinks": false,
+    "inflates": false,
+    "call_or": "straight",
+    "call": "straight",
+    "runs_agree": 0,
+    "shrinks_what": "",
+    "move": null
+   },
+   {
+    "index": 1,
+    "text": "We're not pushing anything on anyone.",
+    "score": 1.8,
+    "dial": "straight",
+    "shrinks": false,
+    "inflates": false,
+    "call_or": "straight",
+    "call": "straight",
+    "runs_agree": 0,
+    "shrinks_what": "",
+    "move": null
+   },
+   {
+    "index": 2,
+    "text": "We're just displaying it out there.",
+    "score": 1.6,
+    "dial": "downplaying",
+    "shrinks": true,
+    "inflates": false,
+    "call_or": "smaller",
+    "call": "smaller",
+    "runs_agree": 3,
+    "shrinks_what": "the charge of pushing religion on kids",
+    "move": "selective_answer"
+   },
+   {
+    "index": 3,
+    "text": "I find it very interesting that a rabbi of all people would be against displaying the Ten Commandments.",
+    "score": 2.8,
+    "dial": "overplaying",
+    "shrinks": false,
+    "inflates": true,
+    "call_or": "bigger",
+    "call": "bigger",
+    "runs_agree": 0,
+    "shrinks_what": "",
+    "move": null
+   }
+  ],
+  "claims": 4,
+  "made_smaller": 1,
+  "made_bigger": 1,
+  "unanimous_smaller": 1
+ }
+}

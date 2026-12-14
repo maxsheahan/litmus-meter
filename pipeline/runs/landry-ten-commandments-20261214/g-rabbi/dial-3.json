@@ -1,0 +1,78 @@
+{
+ "scored_at": "2026-12-14T20:30:48.279Z",
+ "cost_usd": 0,
+ "lines": {
+  "rabbi-1": {
+   "status": "scored",
+   "score": 2.3,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "Turns on the rabbi who made the charge, casting him as uninformed rather than meeting the unconstitutional pushing charge.",
+   "reason": "Answers the charge by suggesting the critic has not read the law, a mild dismissal in calm words.",
+   "devices": [
+    "Ad hominem"
+   ],
+   "device_detail": [
+    {
+     "label": "Ad hominem",
+     "kind": "fallacy",
+     "words": "he needs to read the Louisiana law"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "Well, again, I think he needs to read the Louisiana law."
+  },
+  "rabbi-3": {
+   "status": "scored",
+   "score": 1.6,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "\"just displaying it\" shrinks the charge of unconstitutionally pushing religion on kids to a mere display.",
+   "reason": "Plain wording with a minimizing \"just\" on the display.",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "We're just displaying it out there"
+    }
+   ],
+   "appeal": "logos",
+   "text": "We're just displaying it out there."
+  },
+  "rabbi-2": {
+   "status": "scored",
+   "score": 2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A direct denial of the rabbi's charge, offering no reassurance or side fact in its place.",
+   "reason": "A flat denial with sweeping \"anything on anyone\", otherwise plain.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "ethos",
+   "text": "We're not pushing anything on anyone."
+  },
+  "rabbi-4": {
+   "status": "scored",
+   "score": 2.8,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "Attacks the rabbi who made the charge with a rabbi of all people, in place of answering the charge.",
+   "reason": "The insinuating a rabbi of all people turns the answer onto the critic's identity instead of his argument.",
+   "devices": [
+    "Ad hominem"
+   ],
+   "device_detail": [
+    {
+     "label": "Ad hominem",
+     "kind": "fallacy",
+     "words": "a rabbi of all people"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "I find it very interesting that a rabbi of all people would be against displaying the Ten Commandments."
+  }
+ }
+}

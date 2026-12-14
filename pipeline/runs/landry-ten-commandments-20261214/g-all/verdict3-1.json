@@ -1,0 +1,79 @@
+{
+ "verdict": {
+  "score": 2.8,
+  "band": "Mixed Signals",
+  "base": 2.81,
+  "raised": [
+   "2 distinct logical fallacies: False dilemma, Ad hominem"
+  ],
+  "dims": {
+   "framing": 3,
+   "language": 2.5,
+   "sourcing": 3,
+   "fallacies": 3.2,
+   "structure": 2.5
+  },
+  "fallacies": [
+   {
+    "name": "False dilemma",
+    "words": "children who either read the Ten Commandments or, unfortunately, they'll end up reading the criminal code",
+    "def": "Only two choices, when there are more."
+   },
+   {
+    "name": "Ad hominem",
+    "words": "I find it very interesting that a rabbi of all people would be against displaying the Ten Commandments.",
+    "def": "Attacks the person, not the argument."
+   }
+  ]
+ },
+ "style_name": "Dismisses the objection, then questions the objector",
+ "summary_text": "The speaker said Louisiana is not producing religious zealots. He said the purpose of the law is to establish order, and claimed that children will either read the Ten Commandments or end up reading the criminal code. In response to the rabbi, the speaker said the rabbi should read the Louisiana law. He said the state is not pushing anything on anyone and is only displaying the Ten Commandments. He said he found it interesting that a rabbi would oppose the display.",
+ "why": "The speech rests on an either-or claim that children read the Ten Commandments or the criminal code, and answers the plaintiff by questioning why \"a rabbi of all people\" objects.",
+ "line_stats": {
+  "lines": 6,
+  "score": 2.4,
+  "band": "Grounded",
+  "counts": {
+   "Proportionate": 0,
+   "Grounded": 3,
+   "Mixed Signals": 3,
+   "Running Hot": 0,
+   "Hyperbolic": 0
+  },
+  "hottest": [
+   {
+    "seq": 5,
+    "text": "What we're trying to do is establish order because I've always said that children who either read the Ten Commandments or, unfortunately, they'll end up reading the criminal code.",
+    "score": 3.2,
+    "reason": "Casts children's choice as Ten Commandments or the criminal code, an either-or that raises the stakes."
+   },
+   {
+    "seq": 4,
+    "text": "And guess what? We're not, we're not, we're not birthing any religious zealots out here in Louisiana.",
+    "score": 2.8,
+    "reason": "The sarcastic guess what and the charged phrase birthing any religious zealots knock down a critique nobody in the line voiced."
+   },
+   {
+    "seq": 9,
+    "text": "I find it very interesting that a rabbi of all people would be against displaying the Ten Commandments.",
+    "score": 2.8,
+    "reason": "Insinuating \"a rabbi of all people\" turns the critic's identity against his objection."
+   }
+  ],
+  "calmest": [
+   {
+    "seq": 8,
+    "text": "We're just displaying it out there.",
+    "score": 1.6,
+    "reason": "Plain description of the law, with just as a mild minimizing tilt."
+   },
+   {
+    "seq": 7,
+    "text": "We're not pushing anything on anyone.",
+    "score": 1.8,
+    "reason": "A flat denial of the charge, with the sweeping anything on anyone as a mild tilt."
+   }
+  ]
+ },
+ "cost_usd": 0
+}

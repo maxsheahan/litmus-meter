@@ -1,0 +1,69 @@
+{
+ "verdict": {
+  "score": 2.2,
+  "band": "Grounded",
+  "base": 2.21,
+  "raised": [
+   "loaded framing",
+   "1 distinct logical fallacy: Ad hominem"
+  ],
+  "dims": {
+   "framing": 3,
+   "language": 1.7,
+   "sourcing": 2,
+   "fallacies": 2.5,
+   "structure": 1.6
+  },
+  "fallacies": [
+   {
+    "name": "Ad hominem",
+    "words": "I find it very interesting that a rabbi of all people would be against displaying the Ten Commandments.",
+    "def": "Attacks the person, not the argument."
+   }
+  ]
+ },
+ "style_name": "Denies the charge, then questions the critic",
+ "summary_text": "The speaker responded to a plaintiff who objected to the Louisiana law on the Ten Commandments in classrooms. The speaker said the plaintiff should read the Louisiana law. The speaker said the state is not pushing anything on anyone and is only displaying the Ten Commandments. The speaker said he found it interesting that a rabbi would oppose displaying them.",
+ "why": "Short and plainly worded, but it turns from the argument to the critic with \"a rabbi of all people\" after saying \"he needs to read the Louisiana law\".",
+ "line_stats": {
+  "lines": 4,
+  "score": 2.1,
+  "band": "Grounded",
+  "counts": {
+   "Proportionate": 0,
+   "Grounded": 3,
+   "Mixed Signals": 1,
+   "Running Hot": 0,
+   "Hyperbolic": 0
+  },
+  "hottest": [
+   {
+    "seq": 3,
+    "text": "I find it very interesting that a rabbi of all people would be against displaying the Ten Commandments.",
+    "score": 2.8,
+    "reason": "Insinuating \"a rabbi of all people\" turns the critic's identity against his objection."
+   },
+   {
+    "seq": 0,
+    "text": "Well, again, I think he needs to read the Louisiana law.",
+    "score": 2.2,
+    "reason": "A mildly dismissive \"he needs to read\" suggesting the critic is uninformed."
+   },
+   {
+    "seq": 1,
+    "text": "We're not pushing anything on anyone.",
+    "score": 1.8,
+    "reason": "A flat denial of the charge, with the sweeping anything on anyone as a mild tilt."
+   }
+  ],
+  "calmest": [
+   {
+    "seq": 2,
+    "text": "We're just displaying it out there.",
+    "score": 1.6,
+    "reason": "Plain description of the law, with just as a mild minimizing tilt."
+   }
+  ]
+ },
+ "cost_usd": 0
+}

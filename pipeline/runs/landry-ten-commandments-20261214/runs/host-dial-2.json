@@ -1,0 +1,74 @@
+{
+ "scored_at": "2026-12-14T20:31:31.165Z",
+ "cost_usd": 0,
+ "lines": {
+  "host-3": {
+   "status": "scored",
+   "score": 1.1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A plain introduction of a plaintiff and where he stands.",
+   "reason": "Neutral identification of a plaintiff and his position.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "This is one of the plaintiffs, Rabbi Mara Nathan, who's against the Ten Commandments in schools."
+  },
+  "host-2": {
+   "status": "noclaim",
+   "score": 1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "An open interview question, nothing made larger or smaller.",
+   "reason": "A neutral request for the guest's reaction.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "First up, I want to get your reaction to the Supreme Court."
+  },
+  "host-4": {
+   "status": "scored",
+   "score": 1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "Reads out a plaintiff's quoted words with neutral attribution.",
+   "reason": "Plain attribution with \"He says, quote\"; the quoted words are siloed.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "He says, quote, \"... the government has no business usurping the right of parents, families and faith communities to instill religious beliefs and values in our children as we see fit.\""
+  },
+  "host-5": {
+   "status": "scored",
+   "score": 1.3,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "The host puts the rabbi's charge to the governor as a question, adding no size of her own.",
+   "reason": "A direct question relaying the rabbi's charge with a plain \"saying that\" attribution.",
+   "devices": [
+    "Direct ask"
+   ],
+   "device_detail": [
+    {
+     "label": "Direct ask",
+     "kind": "move",
+     "words": "How do you respond to the rabbi"
+    }
+   ],
+   "appeal": "logos",
+   "text": "How do you respond to the rabbi there saying that you are unfairly and unconstitutionally pushing religious beliefs on kids in a public school classroom?"
+  },
+  "host-1": {
+   "status": "scored",
+   "score": 1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A neutral date question, nothing made larger or smaller.",
+   "reason": "A plain factual question about when the law passed.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "This went into a law back in 2024, right?"
+  }
+ }
+}
