@@ -101,7 +101,7 @@ window.setData=function(d){D=d;HB=(d.beat||{}).h||0.33;T0=Math.max(0,(d.beat||{}
  $("e-url").innerHTML=`<u>${esc(d.end.url)}</u>`;$("e-src").textContent=d.source||"";
  // stack: rows, then "what came next", then the foot line, measured (rows grow with the quotes)
  const rb=$("rows").getBoundingClientRect().bottom;$("next").style.top=(rb+28)+"px";$("foot").style.top=(rb+28+$("next").offsetHeight+22)+"px";
- ORDER=d.order||["L","Q"];LEN={L:10+4*d.rows.length,Q:14,E:12};
+ ORDER=d.order||["L","Q"];const HX=Math.max(1,Math.round(d.hold_x||1));LEN={L:(10+4*d.rows.length)*HX,Q:14*HX,E:12};   /* hold_x (Max 2026-12-14: "way too fast to read"): each beat stays up HX times as long */
  // scenes start on whole beats (even half-beats)
  let n=0;D._hits=[];for(const k of [...ORDER,"E"]){S[k]=at(n);n+=LEN[k]+(LEN[k]%2);}
  const lead=ORDER[0];$("tag"+lead).className="tag lead";$("tag"+lead).textContent="The story";
