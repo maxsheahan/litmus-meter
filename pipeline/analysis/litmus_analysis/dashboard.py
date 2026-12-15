@@ -228,7 +228,7 @@ def _interviewer_state(an, s, guest):
     return st
 
 
-def build_spec(an: dict, meta: dict, video: str | None) -> dict:
+def build_spec(an: dict, meta: dict, video: str | None, meter: dict | None = None) -> dict:
     conv = an["conversation"]
     edits = meta["excerpt"]["edits"]
     clip_len = round(sum(b - a for a, b in edits), 3)
@@ -373,7 +373,30 @@ def build_spec(an: dict, meta: dict, video: str | None) -> dict:
         cuts.append(round(acc, 3))
     sc = an["scorecard"]
     sf = an["strongest_finding"]
-    return {"template": "template-dash2.html", "schema": "litmus.dash-spec/1", "analysis_method": an["method"],
+    # Line by line: one cell per guest line heard in the clip, filled when the line ends. A line carries a p/H reading
+    # when the meter scored it (per-line rubric score) or when it closes a scored unit; otherwise it is an unscored
+    # cell. Purely a history of readings already shown: nothing here is new information.
+    meter = meter or {}
+    unit_end = {}
+    for ex in an["exchanges"]:
+        for u in (ex["answer"] or {}).get("units", []):
+            if u["ph"]["reading"]:
+                unit_end[round(u["t1"], 2)] = u["ph"]["reading"]
+    lines = []
+    for u in conv["utterances"]:
+        if u["role"] != "guest" or u["ack"] or u["in_excerpt"] <= 0:
+            continue
+        end = src_to_clip(u["t1"], edits)
+        if end is None:  # the line's end is cut: it lands where its last heard word ends
+            heard = [w for w in words[u["w0"]:u["w1"] + 1] if src_to_clip(w["t0"], edits) is not None]
+            if not heard:
+                continue
+            end = src_to_clip(heard[-1]["t0"], edits)
+        start = src_to_clip(u["t0"], edits)
+        rd = meter.get(u["id"]) or unit_end.get(round(u["t1"], 2))
+        lines.append({"uid": u["id"], "t0": round(start if start is not None else end, 3), "at": round(end, 3),
+                      "display": rd["display"] if rd else None, "band": rd["band"] if rd else None})
+    return {"template": "template-dash2.html", "lines": lines, "schema": "litmus.dash-spec/1", "analysis_method": an["method"],
             "interview": conv["interview"], "speakers": sp, "clip_seconds": clip_len, "end_card": END_CARD,
             "voice": {"file": video or "clip.mp4", "video": video or "clip.mp4", "start": 0.0, "end": clip_len, "fade_out": 0.04},
             "cuts": cuts, "source_seconds": conv["source"]["duration"], "pages": pages, "highlights": hl, "modes": merged,

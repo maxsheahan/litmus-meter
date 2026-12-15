@@ -10,5 +10,4 @@
 - **Held readings:** while the guest is partway through a later line, the previous line's reading is dimmed and labelled
   "Last line" (regression: 12-14 Sunday roundup, where a reading showed one line late).
 
-Open naming conflict for Max: the low band is "Proportionate" in rubric.ts, "Calm" on the site since 12-06, and the brief's
-endpoint word is PRACTICAL. The scale is the same; only words differ.
+Naming (settled 12-15): the strip's ends read PRACTICAL and HYPERBOLIC in small type (it is the LITMUS p/H scale); the reading is one band word under the marker, in the site's names (litmus-private phBand.ts): Calm, Grounded, Mixed Signals, Running Hot, Hyperbolic. The meter's server/rubric.ts still labels the low band "Proportionate"; cut points are identical (tested).

@@ -1,5 +1,105 @@
 {
  "template": "template-dash2.html",
+ "lines": [
+  {
+   "uid": "U013",
+   "t0": 4.3,
+   "at": 5.11,
+   "display": null,
+   "band": null
+  },
+  {
+   "uid": "U015",
+   "t0": 5.41,
+   "at": 7.35,
+   "display": null,
+   "band": null
+  },
+  {
+   "uid": "U016",
+   "t0": 7.35,
+   "at": 9.36,
+   "display": null,
+   "band": null
+  },
+  {
+   "uid": "U017",
+   "t0": 9.36,
+   "at": 9.9,
+   "display": null,
+   "band": null
+  },
+  {
+   "uid": "U018",
+   "t0": 9.9,
+   "at": 11.32,
+   "display": null,
+   "band": null
+  },
+  {
+   "uid": "U019",
+   "t0": 11.32,
+   "at": 11.96,
+   "display": null,
+   "band": null
+  },
+  {
+   "uid": "U029",
+   "t0": 24.96,
+   "at": 24.96,
+   "display": null,
+   "band": null
+  },
+  {
+   "uid": "U030",
+   "t0": 24.96,
+   "at": 29.58,
+   "display": 6.3,
+   "band": "Mixed Signals"
+  },
+  {
+   "uid": "U031",
+   "t0": 29.58,
+   "at": 39.81,
+   "display": 7.7,
+   "band": "Mixed Signals"
+  },
+  {
+   "uid": "U067",
+   "t0": 79.95,
+   "at": 82.13,
+   "display": 4.2,
+   "band": "Grounded"
+  },
+  {
+   "uid": "U068",
+   "t0": 82.13,
+   "at": 83.87,
+   "display": 2.8,
+   "band": "Grounded"
+  },
+  {
+   "uid": "U069",
+   "t0": 83.87,
+   "at": 85.39,
+   "display": 2.1,
+   "band": "Grounded"
+  },
+  {
+   "uid": "U070",
+   "t0": 85.39,
+   "at": 91.64,
+   "display": 6.3,
+   "band": "Mixed Signals"
+  },
+  {
+   "uid": "U082",
+   "t0": 92.17,
+   "at": 92.17,
+   "display": 3.15,
+   "band": "Grounded"
+  }
+ ],
  "schema": "litmus.dash-spec/1",
  "analysis_method": "exchange-analysis-v1",
  "interview": {

@@ -50,7 +50,7 @@ def main(argv: list[str]) -> int:
         an = json.load(open(argv[1]))
         fx = load_fixture(argv[2])
         video = argv[argv.index("--video") + 1] if "--video" in argv else None
-        spec = dashboard.build_spec(an, fx["meta"], video)
+        spec = dashboard.build_spec(an, fx["meta"], video, fx["meter"])
         json.dump(spec, open(argv[3], "w"), indent=1)
         print(json.dumps({"events": len(spec["timeline"]), "seconds": spec["clip_seconds"]}))
         return 0
