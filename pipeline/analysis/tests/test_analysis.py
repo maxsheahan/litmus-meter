@@ -1,0 +1,224 @@
+"""Regression tests for the LITMUS analysis engine and dashboard spec.
+
+Run from pipeline/analysis:  python3 -m unittest discover -s tests -v
+They need no model and no network: the Landry fixture's model answers are cached in model-cache/, so the full
+analysis is rebuilt from the cache and must match the committed out/analysis.json exactly.
+"""
+from __future__ import annotations
+
+import copy
+import json
+import os
+import unittest
+
+from litmus_analysis import analyze as A
+from litmus_analysis import conversation as C
+from litmus_analysis import dashboard as D
+from litmus_analysis import exchanges as X
+from litmus_analysis import lexicon, ph
+from litmus_analysis.__main__ import load_fixture
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FIX = os.path.join(HERE, "..", "fixtures", "landry-smith-20261214")
+
+
+def _load():
+    fx = load_fixture(FIX)
+    an = json.load(open(os.path.join(FIX, "out", "analysis.json")))
+    spec = D.build_spec(an, fx["meta"], "clip.mp4")
+    return fx, an, spec
+
+
+FX, AN, SPEC = _load()
+EDITS = FX["meta"]["excerpt"]["edits"]
+
+
+class PHScale(unittest.TestCase):
+    def test_bands_match_server_rubric(self):
+        """The one p/H scale: band cut points must equal server/rubric.ts (the meter's own rubric). Names may differ
+        only in the low band (rubric.ts "Proportionate", site "Calm" since 12-06): a naming conflict for Max."""
+        rb = ph.rubric_bands()
+        self.assertEqual(len(rb), len(ph.BANDS))
+        self.assertEqual([c for c, _ in rb], [c for c, _ in ph.BANDS])
+        self.assertEqual([n for _, n in rb][1:], [n for _, n in ph.BANDS][1:])
+
+    def test_display_map(self):
+        self.assertEqual(ph.to_display(1.0), 0.0)
+        self.assertEqual(ph.to_display(5.0), 14.0)
+        self.assertAlmostEqual(ph.to_display(3.0), 7.0)
+        for r in (1.0, 1.7, 2.5, 3.3, 4.9, 5.0):
+            self.assertAlmostEqual(ph.from_display(ph.to_display(r)), r, places=6)
+
+    def test_clamp(self):
+        self.assertEqual(ph.to_display(0.2), 0.0)
+        self.assertEqual(ph.to_display(9), 14.0)
+
+    def test_endpoints_are_practical_hyperbolic(self):
+        self.assertEqual((ph.LOW_END, ph.HIGH_END), ("PRACTICAL", "HYPERBOLIC"))
+
+    def test_legacy_heat_adapter(self):
+        r = ph.from_legacy_heat({"heat": 4.2})
+        self.assertEqual(r["raw"], 4.2)
+        self.assertEqual(r["band"], ph.band(4.2))
+        self.assertIsNone(ph.from_legacy_heat({"text": "no score"}))
+
+
+class Lexicon(unittest.TestCase):
+    def test_no_overlapping_hits(self):
+        ws = [{"w": w} for w in "a rabbi of all people would be against it".split()]
+        hits = lexicon.scan(ws, 0, len(ws) - 1)
+        covered = [i for h in hits for i in range(h["w0"], h["w1"] + 1)]
+        self.assertEqual(len(covered), len(set(covered)), hits)
+
+    def test_verbatim_quote_found_and_paraphrase_rejected(self):
+        ctx = A.Ctx(AN["conversation"])
+        u = next(u for u in AN["conversation"]["utterances"] if "criminal" in u["text"])
+        self.assertIsNotNone(ctx.span([u["id"]], "end up reading the criminal code", "test"))
+        self.assertIsNone(ctx.span([u["id"]], "end up in the criminal justice system", "test"))
+        self.assertTrue(ctx.rejected, "a failed quote must be logged in rejected")
+
+
+class Segmentation(unittest.TestCase):
+    def test_five_exchanges_and_lead_ins(self):
+        ex = X.segment(AN["conversation"])
+        self.assertEqual([e["id"] for e in ex], ["E1", "E2", "E3", "E4", "E5"])
+        # E4: Smith's Dallas set-up (T07) and the residents' soundbite (T08) lead in to her Texas question (T09)
+        self.assertEqual((ex[3]["lead_in_turns"], ex[3]["other_turns"], ex[3]["interviewer_turn"]), (["T07"], ["T08"], "T09"))
+
+    def test_signoff_is_not_an_exchange(self):
+        last_turn = AN["conversation"]["turns"][-1]["id"]
+        for e in X.segment(AN["conversation"]):
+            self.assertNotEqual(e["interviewer_turn"], last_turn)
+
+    def test_acknowledgment(self):
+        self.assertTrue(C.is_acknowledgment("Right."))
+        self.assertTrue(C.is_acknowledgment("Yeah, okay."))
+        self.assertFalse(C.is_acknowledgment("Right, but the law says otherwise."))
+
+
+class Determinism(unittest.TestCase):
+    def test_rebuild_from_cache_matches_committed(self):
+        """Same inputs + cached model answers -> byte-identical analysis (no hidden randomness in merging)."""
+        fx = load_fixture(FIX)
+        an = A.analyze(fx["conv"], os.path.join(FIX, "model-cache"), fx["meter"], log=lambda *a: None)
+        a, b = json.loads(json.dumps(an)), copy.deepcopy(AN)
+        for x in (a, b):
+            x.pop("usage", None)
+        self.assertEqual(a, b)
+
+
+class Denominators(unittest.TestCase):
+    def test_every_count_has_a_population_and_rule(self):
+        for it in AN["scorecard"]["items"]:
+            self.assertTrue(it["population"] and it["rule"], it)
+            if it["of"] is not None:
+                self.assertLessEqual(it["n"], it["of"], it)
+
+    def test_challenged_plus_left_standing_within_eligible(self):
+        sc = {i["key"]: i for i in AN["scorecard"]["items"]}
+        self.assertLessEqual(sc["challenged"]["n"] + sc["left_standing"]["n"], sc["challenged"]["of"])
+
+    def test_segment_end_claims_not_counted_as_missed(self):
+        for c in AN["claims"]:
+            if c["status"] == "segment_ended":
+                self.assertFalse(any(a["action"] in A.CHALLENGE_ACTIONS for a in c.get("actions", [])))
+
+    def test_landry_known_counts(self):
+        sc = {i["key"]: (i["n"], i["of"]) for i in AN["scorecard"]["items"]}
+        self.assertEqual(sc["answered"], (2, 5))
+        self.assertEqual(sc["challenged"][0], 0)
+
+
+class Temporal(unittest.TestCase):
+    """No future leakage: nothing on screen before the words it rests on have been heard."""
+
+    def _clip(self, src):
+        return C.src_to_clip(src, EDITS)
+
+    def test_questions_never_before_asked(self):
+        words = AN["conversation"]["words"]
+        for ex in AN["exchanges"]:
+            q = ex["interviewer"]["question"]
+            if not q:
+                continue
+            # earliest allowed: the start of the last word of the question if that word straddles a cut, else its end
+            last = max((w for w in words if w["t1"] <= q["display_at"] + 1e-6), key=lambda w: w["t1"])
+            for st in SPEC["timeline"]:
+                if st["question"] and q["target"].upper() in (st["qtag"] or []):
+                    self.assertGreaterEqual(st["src"] + 1e-6, last["t0"], (ex["id"], st["t"]))
+
+    def test_guest_items_only_after_display_at(self):
+        idx = {e["id"]: e for e in AN["exchanges"]}
+        for st in SPEC["timeline"]:
+            g = st["guest"]
+            if not g:
+                continue
+            a = idx[g["exchange"]]["answer"]
+            if g["answer"].get("final"):
+                self.assertGreaterEqual(st["src"] + 1e-6, a["responsiveness"]["final"]["display_at"])
+            if not g["ph"].get("pending"):
+                u = next(u for u in a["units"] if u["id"] == g["ph"]["unit"])
+                self.assertGreaterEqual(st["src"] + 1e-6, u["t1"], (st["t"], u["id"]))
+
+    def test_unresolved_only_after_turn(self):
+        opens = {r["text"]: r["display_at"] for r in AN["unresolved"]}
+        for st in SPEC["timeline"]:
+            t = st["interviewer"]["open"]["text"]
+            if t:
+                self.assertGreaterEqual(st["src"] + 1e-6, opens[t])
+
+    def test_reading_never_paired_with_a_later_line(self):
+        """Regression, Sunday roundup 12-14 (Raskin/Emanuel): the duck/heat for line k showed on line k+1.
+        Whenever the guest is partway through a line, the p/H shown is that line's own or flagged stale."""
+        idx = {e["id"]: e for e in AN["exchanges"]}
+        checked = 0
+        for st in SPEC["timeline"]:
+            g = st["guest"]
+            if not g or g["ph"].get("pending"):
+                continue
+            a = idx[g["exchange"]]["answer"]
+            live = next((u for u in a["units"] if u["t0"] <= st["src"] + 1e-6 < u["t1"]), None)
+            if live and live["id"] != g["ph"]["unit"]:
+                checked += 1
+                self.assertTrue(g["ph"].get("stale"), (st["t"], live["id"], g["ph"]))
+        self.assertGreater(checked, 0, "fixture should exercise the stale case")
+
+    def test_cut_answer_is_flagged(self):
+        """Landry's reaction (source 52-98 s) is cut from the Short: the screen must say the answer was cut."""
+        e2 = [st for st in SPEC["timeline"] if st["guest"] and st["guest"]["exchange"] == "E2" and st["guest"]["answer"].get("final")]
+        self.assertTrue(e2)
+        self.assertTrue(all(st["guest"]["answer"]["in_cut"] for st in e2))
+
+    def test_cut_question_labelled(self):
+        e4 = [st for st in SPEC["timeline"] if st["qtag"] and "TEXAS POLITICAL TRANSITION" in st["qtag"]]
+        self.assertTrue(e4)
+        self.assertTrue(all(st["qtag"][0] == "ASKED IN A PART CUT FROM THIS CLIP" for st in e4))
+
+
+class Independence(unittest.TestCase):
+    def test_emphasis_never_encodes_answering(self):
+        """Downplay/overplay and answer responsiveness are separate fields; emphasis has no answer-derived input."""
+        for ex in AN["exchanges"]:
+            for u in (ex["answer"] or {}).get("units", []):
+                for e in u["emphasis"]:
+                    self.assertNotIn(e["direction"], ("answered", "ducked", "dodged", "evaded"))
+                    self.assertFalse({"responsiveness", "answer_state"} & set(e))
+
+    def test_fallacy_states_closed_set(self):
+        ok = {"identified", "possible", "none", "insufficient_context", "no_argument", "pending"}
+        for ex in AN["exchanges"]:
+            for u in (ex["answer"] or {}).get("units", []):
+                self.assertIn(u["fallacy"]["status"], ok)
+                if u["fallacy"]["status"] == "identified":
+                    self.assertTrue(u["fallacy"].get("name") and u["fallacy"].get("words"))
+
+    def test_attributed_premise_not_adopted(self):
+        for ex in AN["exchanges"]:
+            q = ex["interviewer"]["question"]
+            for p in (q or {}).get("premises", []):
+                if p.get("attributed_to"):
+                    self.assertFalse(p["interviewer_adopts"], p)
+
+
+if __name__ == "__main__":
+    unittest.main()

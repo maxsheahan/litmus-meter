@@ -1,0 +1,535 @@
+{
+ "answer": {
+  "interviewer": {
+   "utterances": [
+    {
+     "id": "U041",
+     "function": "context"
+    },
+    {
+     "id": "U042",
+     "function": "soundbite_intro"
+    },
+    {
+     "id": "U054",
+     "function": "invitation_to_respond"
+    },
+    {
+     "id": "U055",
+     "function": "context"
+    }
+   ],
+   "question": {
+    "request_ids": [
+     "U054"
+    ],
+    "central_request": "Weigh in on Texas's coming change from a Republican to a Democratic governor, after the Dallas clips.",
+    "subquestions": [
+     "Reaction to the Dallas residents' views",
+     "Reaction to Texas's incoming Democratic governor-elect opposing the law"
+    ],
+    "requests": {
+     "facts": false,
+     "explanation": false,
+     "justification": false,
+     "reaction": true,
+     "commitment": false
+    },
+    "time_frame": "Present and coming Texas administration change",
+    "embedded_assumptions": [
+     "The incoming Texas administration could change how the law is carried out"
+    ],
+    "premises": [
+     {
+      "text": "Texas has an outgoing Republican gubernatorial administration",
+      "status": "insufficient_evidence",
+      "attributed_to": null,
+      "interviewer_adopts": true
+     },
+     {
+      "text": "The governor-elect is a Democrat who is firmly against the law",
+      "status": "insufficient_evidence",
+      "attributed_to": null,
+      "interviewer_adopts": true
+     }
+    ],
+    "alternative_readings": [
+     "Asks for his reaction to the Dallas clips only",
+     "Asks what the incoming Texas administration means for the law"
+    ],
+    "type": "reaction",
+    "directness": "indirect",
+    "framing": {
+     "label": "neutral",
+     "secondary": [
+      "embedded_assumption"
+     ],
+     "note": "Invites a response to the Texas transition; no stance taken"
+    },
+    "specificity": "broad",
+    "answerability": "generic_answer_possible",
+    "difficulty": "easy",
+    "target": "Texas political transition"
+   },
+   "assertions": [],
+   "relation_to_previous": {
+    "label": "changed_subject",
+    "refers_to": [
+     "previous_answer"
+    ],
+    "note": "Moves from Louisiana classroom posting to Dallas clips and Texas politics."
+   }
+  },
+  "answer": {
+   "units": [
+    {
+     "id": "u1",
+     "utterance_ids": [
+      "U056",
+      "U057"
+     ],
+     "function": "argument",
+     "ph": {
+      "raw": 2.0,
+      "features": [
+       {
+        "quote": "it seems",
+        "family": "hedge",
+        "functions": true
+       }
+      ],
+      "contextual_note": "Hedged, plain wording about what the clips showed."
+     },
+     "emphasis": [
+      {
+       "direction": "neutral",
+       "basis": "none",
+       "target": "none",
+       "words": null,
+       "reference_point": null,
+       "note": "No sizing language."
+      }
+     ],
+     "appeal": {
+      "primary": "reasoning",
+      "secondary": [
+       "trust"
+      ],
+      "descriptor": "Street interview impressions",
+      "quote": "It seems like a majority of them are saying",
+      "function": "Uses the aired clips as support for the display policy",
+      "note": "Inference from a few clips to a majority and then to a moral benefit.",
+      "confidence": "medium"
+     },
+     "fallacy": {
+      "status": "possible",
+      "name": "Hasty generalization",
+      "argument": "Residents in the clips back the display, so a majority favor it and the display builds a better moral foundation.",
+      "premises": [
+       "A few aired street interviews",
+       "Several voice approval"
+      ],
+      "conclusion": "A majority support it and it creates a better moral foundation",
+      "relation": "Small sample used to describe a majority, then to support an effect",
+      "defect": "Aired clips are a small selected sample and include objections, so they cannot show a majority",
+      "strongest_alternative": "A hedged reading of the clips' overall tone, not a poll claim",
+      "context_resolves": false,
+      "words": [
+       "It seems like a majority of them are saying"
+      ],
+      "complete_after": "U057",
+      "note": "Charitable reading is a loose summary of the clips."
+     },
+     "devices": [
+      {
+       "name": "Citing the record",
+       "words": "what those many of those citizens are saying"
+      }
+     ],
+     "claims": [
+      {
+       "id": "c1",
+       "quote": "It seems like a majority of them are saying that the Ten Commandments is not a bad way to live your life",
+       "type": "attributed",
+       "checkable": true,
+       "materiality": "low",
+       "invites_scrutiny": false,
+       "evidence": {
+        "class": "anecdotal",
+        "mentioned": "the Dallas street interviews",
+        "supplied": true,
+        "relevant": "partly",
+        "sufficient": "no",
+        "note": "Clips shown were mixed, including objections; sample size unknown."
+       }
+      },
+      {
+       "id": "c2",
+       "quote": "putting those those documents inside of our schools for Children to be able to read them, to have a discussion about them again creates a better moral foundation",
+       "type": "causal",
+       "checkable": true,
+       "materiality": "high",
+       "invites_scrutiny": true,
+       "evidence": {
+        "class": "unsupported_assertion",
+        "mentioned": null,
+        "supplied": false,
+        "relevant": "not_applicable",
+        "sufficient": "no",
+        "note": "No data or example offered for a moral effect on students."
+       }
+      }
+     ]
+    },
+    {
+     "id": "u2",
+     "utterance_ids": [
+      "U058"
+     ],
+     "function": "claim",
+     "ph": {
+      "raw": 3.3,
+      "features": [
+       {
+        "quote": "criminal code",
+        "family": "catastrophe",
+        "functions": true
+       }
+      ],
+      "contextual_note": "Stark either-or outcome stated as a general rule; repeats his earlier line."
+     },
+     "emphasis": [
+      {
+       "direction": "overplay",
+       "basis": "observable_language",
+       "target": "consequences of not reading the Commandments",
+       "words": "end up reading the criminal code",
+       "reference_point": null,
+       "note": "Sweeping consequence worded as a near-certain outcome."
+      }
+     ],
+     "appeal": {
+      "primary": "emotion",
+      "secondary": [
+       "reasoning"
+      ],
+      "descriptor": "Fear of crime",
+      "quote": "those that don't read the Ten Commandments end up reading the criminal code",
+      "function": "Frames the display as a guard against criminality",
+      "note": "Aphorism that moves the listener through fear of crime.",
+      "confidence": "medium"
+     },
+     "fallacy": {
+      "status": "possible",
+      "name": "False cause",
+      "argument": "Students who do not read the Commandments end up in the criminal code, so reading them prevents crime.",
+      "premises": [
+       "Those who do not read the Commandments end up reading the criminal code"
+      ],
+      "conclusion": "Reading the Commandments prevents criminal conduct (implied)",
+      "relation": "Implied causal link from reading a text to avoiding crime, with only two outcomes",
+      "defect": "A literal reading ignores other causes of crime and treats readers and non-readers as two clean groups",
+      "strongest_alternative": "An aphorism meant loosely to stress moral instruction",
+      "context_resolves": false,
+      "words": [
+       "those that don't read the Ten Commandments end up reading the criminal code"
+      ],
+      "complete_after": "U058",
+      "note": "Possible only on the literal reading; a figure of speech is the reasonable alternative."
+     },
+     "devices": [
+      {
+       "name": "Aphorism",
+       "words": "those that don't read the Ten Commandments end up reading the criminal code"
+      },
+      {
+       "name": "Repetition",
+       "words": "Again"
+      }
+     ],
+     "claims": [
+      {
+       "id": "c3",
+       "quote": "those that don't read the Ten Commandments end up reading the criminal code",
+       "type": "implied_factual",
+       "checkable": true,
+       "materiality": "high",
+       "invites_scrutiny": true,
+       "evidence": {
+        "class": "unsupported_assertion",
+        "mentioned": null,
+        "supplied": false,
+        "relevant": "unclear",
+        "sufficient": "no",
+        "note": "Implies a link between reading the Commandments and avoiding crime; none offered."
+       }
+      }
+     ]
+    },
+    {
+     "id": "u3",
+     "utterance_ids": [
+      "U059"
+     ],
+     "function": "aside",
+     "ph": {
+      "raw": 1.5,
+      "features": [],
+      "contextual_note": "Fragmentary remark on classroom discipline; no sizing words."
+     },
+     "emphasis": [
+      {
+       "direction": "neutral",
+       "basis": "none",
+       "target": "none",
+       "words": null,
+       "reference_point": null,
+       "note": "No sizing language."
+      }
+     ],
+     "appeal": {
+      "primary": "none",
+      "secondary": [],
+      "descriptor": "Classroom conduct remark",
+      "quote": "we have problems with conduct in classrooms",
+      "function": "Gestures at discipline as context for the display",
+      "note": "No inference is completed.",
+      "confidence": "low"
+     },
+     "fallacy": {
+      "status": "no_argument",
+      "name": null,
+      "argument": "No argument completed.",
+      "premises": [],
+      "conclusion": "None stated",
+      "relation": "None",
+      "defect": "None",
+      "strongest_alternative": "A passing remark tying discipline to moral instruction",
+      "context_resolves": false,
+      "words": [],
+      "complete_after": null,
+      "note": "Sentence breaks off."
+     },
+     "devices": [],
+     "claims": []
+    },
+    {
+     "id": "u4",
+     "utterance_ids": [
+      "U060",
+      "U061"
+     ],
+     "function": "claim",
+     "ph": {
+      "raw": 2.0,
+      "features": [
+       {
+        "quote": "very",
+        "family": "superlative",
+        "functions": true
+       },
+       {
+        "quote": "I believe",
+        "family": "hedge",
+        "functions": true
+       }
+      ],
+      "contextual_note": "Mild amplifier and a hedge; plain value statement."
+     },
+     "emphasis": [
+      {
+       "direction": "neutral",
+       "basis": "none",
+       "target": "none",
+       "words": null,
+       "reference_point": null,
+       "note": "No sizing language."
+      }
+     ],
+     "appeal": {
+      "primary": "reasoning",
+      "secondary": [
+       "trust"
+      ],
+      "descriptor": "Majority sentiment",
+      "quote": "I believe that the majority of Americans feel that way",
+      "function": "Backs the moral claim with a belief about public opinion",
+      "note": "Opinion about public views, offered as belief.",
+      "confidence": "medium"
+     },
+     "fallacy": {
+      "status": "none",
+      "name": null,
+      "argument": "The documents set out a moral way to live and most Americans agree.",
+      "premises": [
+       "These are foundational documents with a moral message",
+       "Majority agrees"
+      ],
+      "conclusion": "The display is worthwhile (implied)",
+      "relation": "Public agreement offered beside a value claim",
+      "defect": "No defect identified; stated as belief, not as proof",
+      "strongest_alternative": "Plain statement of opinion",
+      "context_resolves": true,
+      "words": [],
+      "complete_after": "U061",
+      "note": "Not used as a bridge to a policy conclusion here."
+     },
+     "devices": [
+      {
+       "name": "Repetition",
+       "words": "Again"
+      }
+     ],
+     "claims": [
+      {
+       "id": "c4",
+       "quote": "these air foundational documents that lay out a very moral way to live your life",
+       "type": "value_judgment",
+       "checkable": false,
+       "materiality": "low",
+       "invites_scrutiny": false,
+       "evidence": {
+        "class": "opinion",
+        "mentioned": null,
+        "supplied": false,
+        "relevant": "not_applicable",
+        "sufficient": "not_applicable",
+        "note": "A statement of values."
+       }
+      },
+      {
+       "id": "c5",
+       "quote": "I believe that the majority of Americans feel that way",
+       "type": "numerical",
+       "checkable": true,
+       "materiality": "medium",
+       "invites_scrutiny": true,
+       "evidence": {
+        "class": "unsupported_assertion",
+        "mentioned": null,
+        "supplied": false,
+        "relevant": "partly",
+        "sufficient": "no",
+        "note": "No poll cited; framed as belief."
+       }
+      }
+     ]
+    }
+   ],
+   "responsiveness": {
+    "progression": [
+     {
+      "after": "U056",
+      "state": "pending",
+      "addressed": [],
+      "unresolved": [
+       "Texas administration change"
+      ]
+     },
+     {
+      "after": "U057",
+      "state": "indirectly_answered",
+      "addressed": [
+       "Reaction to Dallas residents' views"
+      ],
+      "unresolved": [
+       "Texas administration change"
+      ]
+     },
+     {
+      "after": "U061",
+      "state": "partially_answered",
+      "addressed": [
+       "Reaction to Dallas residents' views"
+      ],
+      "unresolved": [
+       "Texas administration change"
+      ]
+     }
+    ],
+    "final": {
+     "state": "partially_answered",
+     "addressed": [
+      "Reaction to Dallas residents' views"
+     ],
+     "unresolved": [
+      "Texas administration change"
+     ],
+     "explanation": "He reacted to the clips and restated his case but never addressed Texas's outgoing and incoming governors."
+    }
+   }
+  },
+  "follow_through": {
+   "available": "yes",
+   "next_turn_utterance_ids": [
+    "U062",
+    "U063",
+    "U064",
+    "U065",
+    "U066"
+   ],
+   "per_claim": [
+    {
+     "claim_id": "c2",
+     "action": "moved_on_without_challenge",
+     "note": "Next turn brings a rabbi's objection; the moral-foundation claim is not tested."
+    },
+    {
+     "claim_id": "c3",
+     "action": "moved_on_without_challenge",
+     "note": "Not tested; the next question is about a plaintiff's reply."
+    },
+    {
+     "claim_id": "c5",
+     "action": "moved_on_without_challenge",
+     "note": "Opposing view added, but the majority claim is not checked."
+    }
+   ],
+   "unanswered_component": {
+    "pursued": false,
+    "note": "The Texas transition part was not returned to; the segment was closing."
+   }
+  },
+  "missed_opportunities": [
+   {
+    "refers_to": "c2",
+    "why": "A consequential causal claim about student outcomes got no test, though she did add an opposing view.",
+    "opportunity": "Ask what shows the display improves students' moral foundation.",
+    "suggested_follow_up": "What evidence do you have that displaying the Ten Commandments improves students' behavior or moral development?"
+   }
+  ],
+  "unresolved": [
+   {
+    "text": "What does the Texas change of governor mean for the law?",
+    "priority": 2,
+    "refers_to": [
+     "U054"
+    ],
+    "kind": "unanswered_component"
+   },
+   {
+    "text": "What shows the display creates a better moral foundation?",
+    "priority": 1,
+    "refers_to": [
+     "c2"
+    ],
+    "kind": "unsupported_claim"
+   },
+   {
+    "text": "What supports the claim that most Americans agree?",
+    "priority": 3,
+    "refers_to": [
+     "c5"
+    ],
+    "kind": "unsupported_claim"
+   }
+  ]
+ },
+ "usage": {
+  "model_usage": {
+   "queue (session subagent; claude -p not signed in)": {}
+  },
+  "cost_usd": null
+ },
+ "user": "INTERVIEW: Supreme Court leaves Ten Commandments classroom laws in place. America Reports, Fox News, 2026-12-14.\nSPEAKERS: Sandra Smith (interviewer, Fox News anchor); Jeff Landry (guest, Governor of Louisiana (R)); Dallas residents (soundbite, street interviews aired by the program)\nBACKGROUND (from the editor, not from a speaker): That morning the U.S. Supreme Court declined to hear challenges to Texas and Louisiana laws requiring the Ten Commandments to be displayed in public school classrooms, leaving the laws in place. Louisiana passed its law in 2024.\nSOURCE: Fox News's own published video of the segment (anchor Sandra Smith, guest Gov. Jeff Landry), 7 min 2 s, HLS 1280x720, downloaded 2026-12-15 with yt-dlp; transcribed word by word with whisper.cpp small.en. The source runs 422 s and is the complete segment as published; nothing before or after it is available. The video excerpt shows source seconds 24.3-28.4, 29.9-50.2, 98.5-114.0, 114.8-115.5, 296.2-335.1, 336.6-349.1, 408.2-409.1.\nEXCHANGE: E4. PREVIOUSLY:  E1: asked 'Confirm that the Louisiana law became law in 2024.', answer answered. E2: asked 'Give your reaction to the Supreme Court declining to hear the challenges.', answer answered. E3: asked 'Explain how the historical context the law requires is actually being posted with the Ten Commandments.', answer partially_answered.\nLEDGER OF EARLIER CLAIMS (id: speaker: quote [status so far]):\n  E1.c1: landry: \"That's correct\" [open]\n  E2.c1: landry: \"a lot of people around the country said those cases did not have a chance\" [open]\n  E2.c2: landry: \"I believe that this law that we let's change your past here in Louisiana was going to be upheld\" [open]\n  E2.c3: landry: \"the Supreme Court gave a signal that they that it's time for us to be able to have a discussion about the foundational documents that our Constitution was predicated on\" [left_standing]\n  E2.c4: landry: \"those Ten Commandments are on display in classrooms all around Louisiana\" [left_standing]\n  E2.c5: landry: \"We're not we're not we're not birthing any religious zealots out here in Louisiana\" [left_standing]\n  E2.c6: landry: \"Children who either read the Ten Commandments or unfortunately they'll end up reading the criminal code\" [left_standing]\n  E3.c1: landry: \"Correct\" [open]\n  E3.c2: landry: \"has given good advice, sound advice to the schools\" [left_standing]\n  E3.c3: landry: \"all documents, by the way, that mentioned God\" [left_standing]\n  E3.c4: landry: \"how the Constitution again, um, was based upon all of these documents\" [left_standing]\n  E3.c5: landry: \"the Ten Commandments are the fundamental that a foundation for law, not only in America, but in the world\" [left_standing]\n\nINTERVIEWER TURN:\nU041 Sandra Smith (interviewer): Okay, so this is, uh, some of what we heard from Dallas residents because this law will remain an effect in Texas as well on whether the Ten Commandments belong on the walls in public schools.  [candidates: hedge: \"some\"]  (not in the video excerpt)\nU042 Sandra Smith (interviewer): Listen here.  (not in the video excerpt)\nU054 Sandra Smith (interviewer): So that's obviously going to become a really interesting situation in Texas and Governor, the Governor of Louisiana, I would look to you to weigh in on the fact that they have an outgoing Republican gubernatorial administration in Texas.  [candidates: certainty: \"obviously\"]  (not in the video excerpt)\nU055 Sandra Smith (interviewer): Incoming Governor elect is a new Democrat administration who has been very outspoken about being firmly against what happens there.  [candidates: amplifier: \"very\"]  (not in the video excerpt)\n\nOTHER VOICES INSIDE THIS EXCHANGE (soundbites the program played; not the guest):\nU043 Dallas residents (soundbite): It's a great thing.  (not in the video excerpt)\nU044 Dallas residents (soundbite): I think we need to know the difference between what's right and wrong.  [candidates: hedge: \"i think\"]  (not in the video excerpt)\nU045 Dallas residents (soundbite): I believe they should.  [candidates: hedge: \"i believe\"]  (not in the video excerpt)\nU046 Dallas residents (soundbite): I believe the separation of church and state.  [candidates: hedge: \"i believe\"]  (not in the video excerpt)\nU047 Dallas residents (soundbite): I don't think that would be something I would want my kids classrooms.  (not in the video excerpt)\nU048 Dallas residents (soundbite): Sure.  (not in the video excerpt)\nU049 Dallas residents (soundbite): Why not?  (not in the video excerpt)\nU050 Dallas residents (soundbite): Why not?  (not in the video excerpt)\nU051 Dallas residents (soundbite): That's very important for the kids to know the Ten Commandments.  [candidates: amplifier: \"very\"]  (not in the video excerpt)\nU052 Dallas residents (soundbite): That for sure.  (not in the video excerpt)\nU053 Dallas residents (soundbite): The rules and regulations.  (not in the video excerpt)\n\nANSWER:\nU056 Jeff Landry (guest): Well, I think you should listen to what those many of those citizens are saying.  [candidates: hedge: \"i think\"]  (not in the video excerpt)\nU057 Jeff Landry (guest): It seems like a majority of them are saying that the Ten Commandments is not a bad way to live your life and that putting those those documents inside of our schools for Children to be able to read them, to have a discussion about them again creates a better moral foundation.  [candidates: hedge: \"it seems\"]  (not in the video excerpt)\nU058 Jeff Landry (guest): Again, those that don't read the Ten Commandments end up reading the criminal code.  [candidates: catastrophe: \"criminal code\"]  (not in the video excerpt)\nU059 Jeff Landry (guest): We talk about discipline in our classrooms the way, um, the way con you know, the way we have problems with conduct in classrooms.  (not in the video excerpt)\nU060 Jeff Landry (guest): Again, these air foundational documents that lay out a very moral way to live your life.  [candidates: amplifier: \"very\"]  (not in the video excerpt)\nU061 Jeff Landry (guest): And I believe that the majority of Americans feel that way.  [candidates: hedge: \"i believe\"]  (not in the video excerpt)\n\nNEXT INTERVIEWER TURN (read for follow-through only):\nU062 Sandra Smith (interviewer): Well, you certainly got your way here.  [candidates: certainty: \"certainly\"]\nU063 Sandra Smith (interviewer): And I just want to end with this and just get an opposing viewpoint in here because this is a new response to the Supreme Court not taking this up.  [candidates: minimizer: \"just\"; minimizer: \"just\"]\nU064 Sandra Smith (interviewer): This is one of the plaintiffs, Rabbi Mara Nathan, who's against the Ten Commandments in schools.\nU065 Sandra Smith (interviewer): Governor, he says, quote, if how and when Children receive religious instruction is deeply personal, the government has no business usurping the right of parents, families and faith communities to instill religious beliefs and values in our Children as we see fit.\nU066 Sandra Smith (interviewer): How do you respond to the rabbi there saying that you are unfairly and unconstitutionally pushing religious beliefs on kids in a public school classroom?\n\nGive claims local ids c1, c2... Refer to ledger claims by their ledger id."
+}

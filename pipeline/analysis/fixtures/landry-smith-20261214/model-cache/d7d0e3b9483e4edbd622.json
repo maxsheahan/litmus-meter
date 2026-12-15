@@ -1,0 +1,327 @@
+{
+ "answer": {
+  "interviewer": {
+   "utterances": [
+    {
+     "id": "U001",
+     "function": "topic_transition"
+    },
+    {
+     "id": "U002",
+     "function": "context"
+    },
+    {
+     "id": "U003",
+     "function": "context"
+    },
+    {
+     "id": "U004",
+     "function": "context"
+    },
+    {
+     "id": "U005",
+     "function": "context"
+    },
+    {
+     "id": "U006",
+     "function": "context"
+    },
+    {
+     "id": "U007",
+     "function": "introduction"
+    },
+    {
+     "id": "U008",
+     "function": "introduction"
+    },
+    {
+     "id": "U009",
+     "function": "introduction"
+    },
+    {
+     "id": "U010",
+     "function": "context"
+    },
+    {
+     "id": "U011",
+     "function": "direct_question"
+    }
+   ],
+   "question": {
+    "request_ids": [
+     "U011"
+    ],
+    "central_request": "Confirm that the Louisiana law became law in 2024.",
+    "subquestions": [
+     "Did the law take effect in 2024?"
+    ],
+    "requests": {
+     "facts": true,
+     "explanation": false,
+     "justification": false,
+     "reaction": false,
+     "commitment": false
+    },
+    "time_frame": "2024",
+    "embedded_assumptions": [
+     "The law discussed is the Louisiana Ten Commandments law."
+    ],
+    "premises": [
+     {
+      "text": "Louisiana's law was passed in 2024.",
+      "status": "established",
+      "attributed_to": null,
+      "interviewer_adopts": true
+     }
+    ],
+    "alternative_readings": [
+     "A light rapport check before the main reaction question."
+    ],
+    "type": "confirmation",
+    "directness": "direct",
+    "framing": {
+     "label": "neutral",
+     "secondary": [],
+     "note": "Asks for a yes or no on a date already in the record."
+    },
+    "specificity": "specific",
+    "answerability": "clear_opportunity",
+    "difficulty": "easy",
+    "target": "Year law passed"
+   },
+   "assertions": [],
+   "relation_to_previous": {
+    "label": "opening_question",
+    "refers_to": [],
+    "note": "First exchange of the segment."
+   }
+  },
+  "answer": {
+   "units": [
+    {
+     "id": "a1",
+     "utterance_ids": [
+      "U012",
+      "U013",
+      "U014"
+     ],
+     "function": "claim",
+     "ph": {
+      "raw": 1.0,
+      "features": [],
+      "contextual_note": ""
+     },
+     "emphasis": [
+      {
+       "direction": "not_applicable",
+       "basis": "none",
+       "target": "none",
+       "words": null,
+       "reference_point": null,
+       "note": "No target is sized."
+      }
+     ],
+     "appeal": {
+      "primary": "none",
+      "secondary": [],
+      "descriptor": "None",
+      "quote": "",
+      "function": "",
+      "note": "",
+      "confidence": "high"
+     },
+     "fallacy": {
+      "status": "no_argument",
+      "name": null,
+      "argument": "",
+      "premises": [],
+      "conclusion": "",
+      "relation": "",
+      "defect": "",
+      "strongest_alternative": "",
+      "context_resolves": false,
+      "words": [],
+      "complete_after": null,
+      "note": "No argument is made."
+     },
+     "devices": [
+      {
+       "name": "Concession",
+       "words": "That's correct"
+      }
+     ],
+     "claims": [
+      {
+       "id": "c1",
+       "quote": "That's correct",
+       "type": "historical",
+       "checkable": true,
+       "materiality": "low",
+       "invites_scrutiny": false,
+       "evidence": {
+        "class": "not_applicable",
+        "mentioned": null,
+        "supplied": false,
+        "relevant": "not_applicable",
+        "sufficient": "not_applicable",
+        "note": "Confirms a date already in the record."
+       }
+      }
+     ]
+    },
+    {
+     "id": "a2",
+     "utterance_ids": [
+      "U015",
+      "U016"
+     ],
+     "function": "transition",
+     "ph": {
+      "raw": null,
+      "features": [],
+      "contextual_note": ""
+     },
+     "emphasis": [
+      {
+       "direction": "not_applicable",
+       "basis": "none",
+       "target": "none",
+       "words": null,
+       "reference_point": null,
+       "note": "No target is sized."
+      }
+     ],
+     "appeal": {
+      "primary": "none",
+      "secondary": [],
+      "descriptor": "None",
+      "quote": "",
+      "function": "",
+      "note": "",
+      "confidence": "high"
+     },
+     "fallacy": {
+      "status": "no_argument",
+      "name": null,
+      "argument": "",
+      "premises": [],
+      "conclusion": "",
+      "relation": "",
+      "defect": "",
+      "strongest_alternative": "",
+      "context_resolves": false,
+      "words": [],
+      "complete_after": null,
+      "note": "No argument is made."
+     },
+     "devices": [],
+     "claims": []
+    },
+    {
+     "id": "a3",
+     "utterance_ids": [
+      "U017",
+      "U018",
+      "U019"
+     ],
+     "function": "aside",
+     "ph": {
+      "raw": null,
+      "features": [],
+      "contextual_note": ""
+     },
+     "emphasis": [
+      {
+       "direction": "not_applicable",
+       "basis": "none",
+       "target": "none",
+       "words": null,
+       "reference_point": null,
+       "note": "No target is sized."
+      }
+     ],
+     "appeal": {
+      "primary": "none",
+      "secondary": [],
+      "descriptor": "None",
+      "quote": "",
+      "function": "",
+      "note": "",
+      "confidence": "high"
+     },
+     "fallacy": {
+      "status": "no_argument",
+      "name": null,
+      "argument": "",
+      "premises": [],
+      "conclusion": "",
+      "relation": "",
+      "defect": "",
+      "strongest_alternative": "",
+      "context_resolves": false,
+      "words": [],
+      "complete_after": null,
+      "note": "No argument is made."
+     },
+     "devices": [
+      {
+       "name": "Humor",
+       "words": "Go Tigers"
+      }
+     ],
+     "claims": []
+    }
+   ],
+   "responsiveness": {
+    "progression": [
+     {
+      "after": "U014",
+      "state": "answered",
+      "addressed": [
+       "Law passed in 2024"
+      ],
+      "unresolved": []
+     },
+     {
+      "after": "U019",
+      "state": "answered",
+      "addressed": [
+       "Law passed in 2024"
+      ],
+      "unresolved": []
+     }
+    ],
+    "final": {
+     "state": "answered",
+     "addressed": [
+      "Law passed in 2024"
+     ],
+     "unresolved": [],
+     "explanation": "Confirmed the 2024 date directly, then moved to an off-topic sports remark; nothing else was asked."
+    }
+   }
+  },
+  "follow_through": {
+   "available": "yes",
+   "next_turn_utterance_ids": [
+    "U020",
+    "U021",
+    "U022"
+   ],
+   "per_claim": [],
+   "unanswered_component": {
+    "pursued": null,
+    "note": "Nothing in the question was left unanswered."
+   }
+  },
+  "missed_opportunities": [],
+  "unresolved": []
+ },
+ "usage": {
+  "model_usage": {
+   "queue (session subagent; claude -p not signed in)": {}
+  },
+  "cost_usd": null
+ },
+ "user": "INTERVIEW: Supreme Court leaves Ten Commandments classroom laws in place. America Reports, Fox News, 2026-12-14.\nSPEAKERS: Sandra Smith (interviewer, Fox News anchor); Jeff Landry (guest, Governor of Louisiana (R)); Dallas residents (soundbite, street interviews aired by the program)\nBACKGROUND (from the editor, not from a speaker): That morning the U.S. Supreme Court declined to hear challenges to Texas and Louisiana laws requiring the Ten Commandments to be displayed in public school classrooms, leaving the laws in place. Louisiana passed its law in 2024.\nSOURCE: Fox News's own published video of the segment (anchor Sandra Smith, guest Gov. Jeff Landry), 7 min 2 s, HLS 1280x720, downloaded 2026-12-15 with yt-dlp; transcribed word by word with whisper.cpp small.en. The source runs 422 s and is the complete segment as published; nothing before or after it is available. The video excerpt shows source seconds 24.3-28.4, 29.9-50.2, 98.5-114.0, 114.8-115.5, 296.2-335.1, 336.6-349.1, 408.2-409.1.\nEXCHANGE: E1. PREVIOUSLY: This is the first exchange.\nLEDGER OF EARLIER CLAIMS (id: speaker: quote [status so far]):\n  (none)\n\nINTERVIEWER TURN:\nU001 Sandra Smith (interviewer): All right, John.  [candidates: absolute: \"all\"]  (not in the video excerpt)\nU002 Sandra Smith (interviewer): A story we have been following for quite some time.  [candidates: hedge: \"some\"]  (not in the video excerpt)\nU003 Sandra Smith (interviewer): Big news on it today.  (not in the video excerpt)\nU004 Sandra Smith (interviewer): The U. S.  (not in the video excerpt)\nU005 Sandra Smith (interviewer): Supreme Court has turned away an appeal challenging laws in Texas and Louisiana that require public schools to display the Ten Commandments in every classroom.  [candidates: absolute: \"every\"]  (not in the video excerpt)\nU006 Sandra Smith (interviewer): The decision allows the laws to remain.  (not in the video excerpt)\nU007 Sandra Smith (interviewer): Louisiana Governor Jeff Landry is here to react to the breaking news.  (not in the video excerpt)\nU008 Sandra Smith (interviewer): A governor.  (not in the video excerpt)\nU009 Sandra Smith (interviewer): Good to have you on the program.  (not in the video excerpt)\nU010 Sandra Smith (interviewer): We chatted about this quite a while ago.\nU011 Sandra Smith (interviewer): This went into a law back in 2024, right?\n\nANSWER:\nU012 Jeff Landry (guest): Mhm.\nU013 Jeff Landry (guest): That's correct.\nU014 Jeff Landry (guest): Yes.\nU015 Jeff Landry (guest): So now talk about the Ten Commandments.\nU016 Jeff Landry (guest): Yeah, not about not about L.\nU017 Jeff Landry (guest): S. U. S.\nU018 Jeff Landry (guest): Victory over Houston yesterday.\nU019 Jeff Landry (guest): Go Tigers.\n\nNEXT INTERVIEWER TURN (read for follow-through only):\nU020 Sandra Smith (interviewer): You know, I look at this and I see the Supreme Court basically saying we're not taking this up.\nU021 Sandra Smith (interviewer): This this means the laws remain in place in Louisiana and Texas.\nU022 Sandra Smith (interviewer): First up, I want to get your reaction to the Supreme Court.\n\nGive claims local ids c1, c2... Refer to ledger claims by their ledger id."
+}

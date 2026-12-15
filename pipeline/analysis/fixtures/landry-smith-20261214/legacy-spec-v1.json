@@ -1,0 +1,658 @@
+{
+ "template": "template-meter66.html",
+ "speaker": "Jeff Landry",
+ "occasion": "Fox News, America Reports · Dec. 14, 2026",
+ "voice": {
+  "file": "clip.mp4",
+  "video": "clip.mp4",
+  "start": 0.03,
+  "end": 93.06,
+  "fade_out": 0.04,
+  "cut_note": "clip.mp4 = seven pieces of Fox News's own video (foxnews.com/video/6409696738112, America Reports, Dec. 14, 2026), hard cuts. Source seconds (segs.txt): 24.30-28.45, 29.95-50.25, 98.45-114.05, 114.80-115.45, 296.25-335.10, 336.55-349.10, 408.25-409.15. Both of the host's main questions run whole, the rabbi's quote included (Max 2026-12-14: 'We need to see the whole question'). Dropped: Landry's first 45 s of his reaction answer, the donation question, the Dallas residents and Texas governor-elect segment, and the rest of the rabbi answer before the host's closing line."
+ },
+ "source_line": "Video and audio: Fox News, America Reports, December 14, 2026. Edited: 7 cuts. Scored by the LITMUS meter on December 14.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "Sandra Smith",
+   "text": "We chatted about this quite a while ago. This went into a law back in 2024, right?",
+   "at": 0.1,
+   "until": 4.1,
+   "who": "<b>Sandra Smith</b> Fox News"
+  },
+  {
+   "speaker": "Jeff Landry",
+   "text": "That's correct.",
+   "at": 4.69,
+   "until": 5.47,
+   "who": "<b>Jeff Landry</b> Louisiana Governor",
+   "chips": [],
+   "id": "law-1",
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": null,
+   "use": null
+  },
+  {
+   "speaker": "Jeff Landry",
+   "text": "Yes, so now... So we're gonna talk about the Ten Commandments.",
+   "at": 5.53,
+   "until": 7.42,
+   "who": "<b>Jeff Landry</b> Louisiana Governor",
+   "chips": [],
+   "id": "law-2",
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": null,
+   "use": null
+  },
+  {
+   "speaker": "Jeff Landry",
+   "text": "Yeah. Not about LSU's victory over Houston yesterday.",
+   "at": 7.45,
+   "until": 11.22,
+   "who": "<b>Jeff Landry</b> Louisiana Governor",
+   "chips": [],
+   "id": "law-3",
+   "claim": false,
+   "heat": 1.2,
+   "status": "noclaim",
+   "call": null,
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": null,
+   "use": null
+  },
+  {
+   "speaker": "Jeff Landry",
+   "text": "Go Tigers.",
+   "at": 11.29,
+   "until": 11.9,
+   "who": "<b>Jeff Landry</b> Louisiana Governor",
+   "chips": [],
+   "id": "law-4",
+   "claim": false,
+   "heat": 1,
+   "status": "noclaim",
+   "call": null,
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": null,
+   "use": null
+  },
+  {
+   "speaker": "Sandra Smith",
+   "text": "You know, I look at this and I see the Supreme Court basically saying we're not taking this up.",
+   "at": 11.98,
+   "until": 16.52,
+   "who": "<b>Sandra Smith</b> Fox News"
+  },
+  {
+   "speaker": "Sandra Smith",
+   "text": "This means the laws remain in place in Louisiana and Texas.",
+   "at": 16.72,
+   "until": 21.82,
+   "who": "<b>Sandra Smith</b> Fox News"
+  },
+  {
+   "speaker": "Sandra Smith",
+   "text": "First up, I want to get your reaction to the Supreme Court.",
+   "at": 22.32,
+   "until": 24.42,
+   "who": "<b>Sandra Smith</b> Fox News"
+  },
+  {
+   "speaker": "Jeff Landry",
+   "text": "And guess what? We're not, we're not, we're not birthing any religious zealots out here in Louisiana.",
+   "at": 24.65,
+   "until": 30.13,
+   "who": "<b>Jeff Landry</b> Louisiana Governor",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "id": "reaction-1",
+   "short": "“No religious zealots”",
+   "claim": true,
+   "heat": 2.8,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": {
+    "label": "Repetition",
+    "kind": "move",
+    "words": "We're not, we're not, we're not"
+   },
+   "appeal": "pathos",
+   "use": "plain",
+   "marks": [
+    {
+     "words": "birthing any religious zealots",
+     "at0": 26.13,
+     "at1": 28.33
+    }
+   ]
+  },
+  {
+   "speaker": "Jeff Landry",
+   "text": "What we're trying to do is establish order because I've always said that children who either read the Ten Commandments or, unfortunately, they'll end up reading the criminal code.",
+   "at": 30.29,
+   "until": 40.05,
+   "who": "<b>Jeff Landry</b> Louisiana Governor",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "id": "reaction-2",
+   "short": "Ten Commandments or the criminal code",
+   "claim": true,
+   "heat": 3.2,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": "the stakes for children, Ten Commandments or the criminal code",
+   "tag": {
+    "label": "False dilemma",
+    "kind": "fallacy",
+    "words": "either read the Ten Commandments or"
+   },
+   "appeal": "pathos",
+   "use": "bigger",
+   "marks": [
+    {
+     "words": "either read the Ten Commandments or, unfortunately, they'll end up reading the criminal code",
+     "at0": 35.54,
+     "at1": 39.95
+    }
+   ],
+   "call_at": 37.43,
+   "call_at_words": "either read the Ten Commandments or"
+  },
+  {
+   "speaker": "Sandra Smith",
+   "text": "Interesting.",
+   "at": 40.12,
+   "until": 40.69,
+   "who": "<b>Sandra Smith</b> Fox News"
+  },
+  {
+   "speaker": "Sandra Smith",
+   "text": "Well, you certainly got your way here.",
+   "at": 40.78,
+   "until": 41.98,
+   "who": "<b>Sandra Smith</b> Fox News"
+  },
+  {
+   "speaker": "Sandra Smith",
+   "text": "And I just want to end with this and just get an opposing viewpoint in here, because this is a new response to the Supreme Court not taking this up.",
+   "at": 42.03,
+   "until": 50.78,
+   "who": "<b>Sandra Smith</b> Fox News"
+  },
+  {
+   "speaker": "Sandra Smith",
+   "text": "This is one of the plaintiffs, Rabbi Mara Nathan, who's against the Ten Commandments in schools.",
+   "at": 51.18,
+   "until": 57.03,
+   "who": "<b>Sandra Smith</b> Fox News"
+  },
+  {
+   "speaker": "Sandra Smith",
+   "text": "He says, quote, “If how and when children receive religious instruction is deeply personal,",
+   "at": 57.18,
+   "until": 61.58,
+   "who": "<b>Sandra Smith</b> Fox News"
+  },
+  {
+   "speaker": "Sandra Smith",
+   "text": "the government has no business usurping the right of parents, families and faith communities to instill religious beliefs and values in our children as we see fit.”",
+   "at": 61.63,
+   "until": 70.58,
+   "who": "<b>Sandra Smith</b> Fox News"
+  },
+  {
+   "speaker": "Sandra Smith",
+   "text": "How do you respond to the rabbi there saying that you are unfairly and unconstitutionally pushing religious beliefs on kids in a public school classroom?",
+   "at": 70.73,
+   "until": 79.53,
+   "who": "<b>Sandra Smith</b> Fox News"
+  },
+  {
+   "speaker": "Jeff Landry",
+   "text": "Well, again, I think he needs to read the Louisiana law.",
+   "at": 80.3,
+   "until": 82.58,
+   "who": "<b>Jeff Landry</b> Louisiana Governor",
+   "chips": [],
+   "id": "rabbi-1",
+   "short": "“Read the Louisiana law”",
+   "claim": true,
+   "heat": 2.2,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": "the rabbi as uninformed about the law",
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain"
+  },
+  {
+   "speaker": "Jeff Landry",
+   "text": "We're not pushing anything on anyone.",
+   "at": 82.64,
+   "until": 84.23,
+   "who": "<b>Jeff Landry</b> Louisiana Governor",
+   "chips": [],
+   "id": "rabbi-2",
+   "short": "“Not pushing anything”",
+   "claim": true,
+   "heat": 1.8,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "ethos",
+   "use": "plain"
+  },
+  {
+   "speaker": "Jeff Landry",
+   "text": "We're just displaying it out there.",
+   "at": 84.28,
+   "until": 85.58,
+   "who": "<b>Jeff Landry</b> Louisiana Governor",
+   "chips": [],
+   "id": "rabbi-3",
+   "short": "“Just displaying it”",
+   "claim": true,
+   "heat": 1.6,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "the charge of pushing religion on kids",
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "narrower",
+   "marks": [
+    {
+     "words": "just displaying it",
+     "at0": 84.48,
+     "at1": 85.13
+    }
+   ]
+  },
+  {
+   "speaker": "Jeff Landry",
+   "text": "I find it very interesting that a rabbi of all people would be against displaying the Ten Commandments.",
+   "at": 85.65,
+   "until": 92.15,
+   "who": "<b>Jeff Landry</b> Louisiana Governor",
+   "chips": [],
+   "id": "rabbi-4",
+   "short": "“A rabbi of all people”",
+   "claim": true,
+   "heat": 2.8,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": "the rabbi himself, as odd for objecting",
+   "tag": {
+    "label": "Ad hominem",
+    "kind": "fallacy",
+    "words": "a rabbi of all people"
+   },
+   "appeal": "pathos",
+   "use": "bigger",
+   "marks": [
+    {
+     "words": "a rabbi of all people",
+     "at0": 87.91,
+     "at1": 90.02
+    }
+   ],
+   "call_at": 90.08,
+   "call_at_words": "a rabbi of all people"
+  },
+  {
+   "speaker": "Sandra Smith",
+   "text": "That's really interesting.",
+   "at": 92.22,
+   "until": 93.04,
+   "who": "<b>Sandra Smith</b> Fox News"
+  }
+ ],
+ "card": {
+  "pages": [
+   {
+    "id": "lines",
+    "title": "Line by line",
+    "at": 0.0
+   },
+   {
+    "id": "used",
+    "title": "What he used",
+    "at": 10.0
+   },
+   {
+    "id": "how",
+    "title": "How he spoke",
+    "at": 18.0
+   }
+  ],
+  "columns": [
+   {
+    "speaker": "Jeff Landry",
+    "name": "Jeff Landry",
+    "role": "Louisiana Governor",
+    "answers": {
+     "ducked": 1,
+     "asked": 3
+    }
+   }
+  ],
+  "verdict": {
+   "Jeff Landry": {
+    "c": "u",
+    "stamp": "Played it up",
+    "line": "2 of 6 played it up. 1 played it down."
+   }
+  },
+  "receipts": {
+   "Jeff Landry": []
+  },
+  "header": {
+   "label": "Sandra Smith",
+   "text": "“How do you respond to the rabbi... pushing religious beliefs on kids in a public school classroom?”"
+  },
+  "answers_page": "how",
+  "parts": false,
+  "moves": true,
+  "lean": true,
+  "noUse": true,
+  "gap": 28
+ },
+ "target": {
+  "smaller": "the charge of pushing religion on kids",
+  "bigger": "Ten Commandments or the criminal code",
+  "source": "g-all/calls-3run.json and g-all/video-readings.json (landry-9 shrinks_what, landry-6 inflates_what)",
+  "scope": "line",
+  "from_at": 30.29
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmustimes.com",
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered"
+ },
+ "hold": {
+  "secs": 24.0
+ },
+ "reference_note": "Built from pipeline/reference/spec-reference-v1.json (landry-ten-commandments-20261214, friendly format, three exchanges).",
+ "clips": [
+  {
+   "speaker": "Sandra Smith",
+   "at": 0.03,
+   "label": "Sandra Smith",
+   "who": "<b>Sandra Smith</b> Fox News",
+   "asked": "“We chatted about this quite a while ago. This went into a law back in 2024, right?”",
+   "seg": 0,
+   "question": true,
+   "answerer": "Jeff Landry"
+  },
+  {
+   "speaker": "Jeff Landry",
+   "at": 4.22,
+   "label": "Sandra Smith",
+   "who": "<b>Jeff Landry</b> Louisiana Governor",
+   "asked": "“We chatted about this quite a while ago. This went into a law back in 2024, right?”",
+   "seg": 0
+  },
+  {
+   "speaker": "Sandra Smith",
+   "at": 11.92,
+   "label": "Sandra Smith",
+   "who": "<b>Sandra Smith</b> Fox News",
+   "asked": "“First up, I want to get your reaction to the Supreme Court.”",
+   "seg": 1,
+   "question": true,
+   "answerer": "Jeff Landry"
+  },
+  {
+   "speaker": "Jeff Landry",
+   "at": 24.52,
+   "label": "Sandra Smith",
+   "who": "<b>Jeff Landry</b> Louisiana Governor",
+   "asked": "“First up, I want to get your reaction to the Supreme Court.”",
+   "seg": 1
+  },
+  {
+   "speaker": "Sandra Smith",
+   "at": 40.09,
+   "label": "Sandra Smith",
+   "who": "<b>Sandra Smith</b> Fox News",
+   "asked": "“How do you respond to the rabbi... pushing religious beliefs on kids in a public school classroom?”",
+   "seg": 2,
+   "question": true,
+   "answerer": "Jeff Landry"
+  },
+  {
+   "speaker": "Jeff Landry",
+   "at": 79.65,
+   "label": "Sandra Smith",
+   "who": "<b>Jeff Landry</b> Louisiana Governor",
+   "asked": "“How do you respond to the rabbi... pushing religious beliefs on kids in a public school classroom?”",
+   "seg": 2
+  },
+  {
+   "speaker": "Sandra Smith",
+   "at": 92.19,
+   "label": "Sandra Smith",
+   "who": "<b>Sandra Smith</b> Fox News",
+   "asked": "“How do you respond to the rabbi... pushing religious beliefs on kids in a public school classroom?”",
+   "seg": 2,
+   "question": true,
+   "answerer": "Jeff Landry"
+  }
+ ],
+ "answer_row": {
+  "ducked": 1,
+  "answered": []
+ },
+ "deviations": {
+  "card.answers_page": "template-meter63+ structure",
+  "card.columns": "template-meter63+ structure",
+  "card.header": "template-meter63+ structure",
+  "card.parts": "template-meter63+ structure",
+  "card.receipts": "template-meter63+ structure",
+  "card.verdict": "template-meter63+ structure",
+  "lines[].chips": "template-meter63+ structure",
+  "lines[].short": "template-meter63+ structure",
+  "lines[].who": "template-meter63+ structure",
+  "lines[].id": "template-meter63+ structure",
+  "clips": "three question clips and three answer clips plus the host's closing line, from nine pieces joined with hard cuts (Max 2026-12-14 picked the moments and order)",
+  "answer_row": "D1 duck reading: reaction answer Ducked (answers a different question), carried to its second line; rabbi-4 'changes the subject' read as aside",
+  "template": "template-meter66.html",
+  "lines[].marks": "add_marks.py from picks.json",
+  "card.pages": "three card pages with their 'at' times, as the friendly sample run lara-trump-mullin-20261213",
+  "report.speakers": "template-meter63+ structure",
+  "lines[].call_at": "template call_at (v27): the played-up calls land on their underlined words (25.3, 62.3) so each is readable before its clip cuts",
+  "lines[].call_at_words": "the words each call lands on",
+  "clips[].seg": "three host questions in one Short: each answer sits under the question it answers (Max 12-14: the question must be included); duck box and count read per question"
+ },
+ "asked": "How do you respond to the rabbi... pushing religious beliefs on kids in a public school classroom?",
+ "report": {
+  "style": "Deflects the charge, questions the critic",
+  "heat": 2.7,
+  "band": "Mixed Signals",
+  "dims": [
+   [
+    "framing",
+    "How he framed it",
+    3,
+    false
+   ],
+   [
+    "language",
+    "Loaded words",
+    2.5,
+    false
+   ],
+   [
+    "sourcing",
+    "One-sided",
+    3,
+    false
+   ],
+   [
+    "fallacies",
+    "Faulty reasoning",
+    3.2,
+    true
+   ],
+   [
+    "structure",
+    "Built for effect",
+    2,
+    false
+   ]
+  ],
+  "fallacies": [
+   {
+    "name": "False dilemma",
+    "words": "children who either read the Ten Commandments or, unfortunately, they'll end up reading the criminal code",
+    "def": "Only two choices offered."
+   },
+   {
+    "name": "Ad hominem",
+    "words": "I find it very interesting that a rabbi of all people would be against displaying the Ten Commandments",
+    "def": "Attacks the person instead."
+   }
+  ],
+  "moves": [
+   {
+    "label": "Repetition",
+    "n": 1,
+    "def": "Says it again for effect."
+   }
+  ],
+  "appeals": {
+   "facts": 2,
+   "trust": 1,
+   "emotion": 3
+  },
+  "hottest": {
+   "score": 3.2,
+   "text": "What we're trying to do is establish order because I've always said that children who either read the Ten Commandments or, unfortunately, they'll end up reading the criminal code.",
+   "short": "…read the Ten Commandments or… the criminal code"
+  },
+  "use": {
+   "numbers": 2,
+   "narrower": 1,
+   "credit": 0,
+   "bigger": 2,
+   "plain": 3
+  },
+  "run": {
+   "dial": "g-all/video-dial.json",
+   "readings": "g-all/video-readings.json",
+   "verdict": "g-all/verdict.json"
+  },
+  "speakers": {
+   "Jeff Landry": {
+    "style": "Deflects the charge, questions the critic",
+    "heat": 2.7,
+    "band": "Mixed Signals",
+    "dims": [
+     [
+      "framing",
+      "How he framed it",
+      3,
+      false
+     ],
+     [
+      "language",
+      "Loaded words",
+      2.5,
+      false
+     ],
+     [
+      "sourcing",
+      "One-sided",
+      3,
+      false
+     ],
+     [
+      "fallacies",
+      "Faulty reasoning",
+      3.2,
+      true
+     ],
+     [
+      "structure",
+      "Built for effect",
+      2,
+      false
+     ]
+    ],
+    "fallacies": [
+     {
+      "name": "False dilemma",
+      "words": "children who either read the Ten Commandments or, unfortunately, they'll end up reading the criminal code",
+      "def": "Only two choices offered."
+     },
+     {
+      "name": "Ad hominem",
+      "words": "I find it very interesting that a rabbi of all people would be against displaying the Ten Commandments",
+      "def": "Attacks the person instead."
+     }
+    ],
+    "moves": [
+     {
+      "label": "Repetition",
+      "n": 1,
+      "def": "Says it again for effect."
+     }
+    ],
+    "appeals": {
+     "facts": 2,
+     "trust": 1,
+     "emotion": 3
+    },
+    "hottest": {
+     "score": 3.2,
+     "text": "What we're trying to do is establish order because I've always said that children who either read the Ten Commandments or, unfortunately, they'll end up reading the criminal code.",
+     "short": "…read the Ten Commandments or… the criminal code"
+    },
+    "use": {
+     "numbers": 2,
+     "narrower": 1,
+     "credit": 0,
+     "bigger": 2,
+     "plain": 3
+    }
+   }
+  }
+ },
+ "count_segs": [
+  1,
+  2
+ ]
+}

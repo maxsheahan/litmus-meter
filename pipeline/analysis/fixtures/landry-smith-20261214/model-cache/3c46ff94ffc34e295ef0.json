@@ -1,0 +1,641 @@
+{
+ "answer": {
+  "interviewer": {
+   "utterances": [
+    {
+     "id": "U020",
+     "function": "own_assertion"
+    },
+    {
+     "id": "U021",
+     "function": "context"
+    },
+    {
+     "id": "U022",
+     "function": "invitation_to_respond"
+    }
+   ],
+   "question": {
+    "request_ids": [
+     "U022"
+    ],
+    "central_request": "Give your reaction to the Supreme Court declining to hear the challenges.",
+    "subquestions": [],
+    "requests": {
+     "facts": false,
+     "explanation": false,
+     "justification": false,
+     "reaction": true,
+     "commitment": false
+    },
+    "time_frame": "Today's decision",
+    "embedded_assumptions": [
+     "The Court's action leaves the laws in place."
+    ],
+    "premises": [
+     {
+      "text": "The Court declined to take up the challenges, leaving the laws in place in Louisiana and Texas.",
+      "status": "established",
+      "attributed_to": null,
+      "interviewer_adopts": true
+     }
+    ],
+    "alternative_readings": [
+     "Reaction could include what happens next."
+    ],
+    "type": "reaction",
+    "directness": "direct",
+    "framing": {
+     "label": "neutral",
+     "secondary": [
+      "favorable"
+     ],
+     "note": "Open invitation to react; no critic cited."
+    },
+    "specificity": "broad",
+    "answerability": "clear_opportunity",
+    "difficulty": "easy",
+    "target": "Reaction to ruling"
+   },
+   "assertions": [
+    {
+     "utterance_ids": [
+      "U021"
+     ],
+     "quote": "This this means the laws remain in place in Louisiana and Texas.",
+     "ph_raw": 1.2,
+     "emphasis": "neutral",
+     "fallacy": null,
+     "note": "Set-up fact consistent with background."
+    }
+   ],
+   "relation_to_previous": {
+    "label": "new_question",
+    "refers_to": [
+     "E1.c1"
+    ],
+    "note": "Moves from the 2024 date to a reaction question."
+   }
+  },
+  "answer": {
+   "units": [
+    {
+     "id": "u1",
+     "utterance_ids": [
+      "U023",
+      "U024",
+      "U025"
+     ],
+     "function": "context",
+     "ph": {
+      "raw": 2.0,
+      "features": [
+       {
+        "quote": "i think",
+        "family": "hedge",
+        "functions": true
+       },
+       {
+        "quote": "absolutely",
+        "family": "absolute",
+        "functions": true
+       },
+       {
+        "quote": "probably",
+        "family": "hedge",
+        "functions": false
+       },
+       {
+        "quote": "i believe",
+        "family": "hedge",
+        "functions": true
+       }
+      ],
+      "contextual_note": "Said plainly, mild tilt from absolutely."
+     },
+     "emphasis": [
+      {
+       "direction": "neutral",
+       "basis": "none",
+       "target": "earlier Louisiana cases",
+       "words": null,
+       "reference_point": null,
+       "note": "No sizing of a target."
+      }
+     ],
+     "appeal": {
+      "primary": "trust",
+      "secondary": [],
+      "descriptor": "Track record",
+      "quote": "we took up many cases that we took up that a lot of people around the country said those cases did not have a chance",
+      "function": "Rests on his record as attorney general and governor.",
+      "note": "",
+      "confidence": "medium"
+     },
+     "fallacy": {
+      "status": "no_argument",
+      "name": null,
+      "argument": "",
+      "premises": [],
+      "conclusion": "",
+      "relation": "",
+      "defect": "",
+      "strongest_alternative": "",
+      "context_resolves": false,
+      "words": [],
+      "complete_after": null,
+      "note": "No inference offered."
+     },
+     "devices": [
+      {
+       "name": "Self-praise",
+       "words": "This was absolutely one of them."
+      }
+     ],
+     "claims": [
+      {
+       "id": "c1",
+       "quote": "a lot of people around the country said those cases did not have a chance",
+       "type": "historical",
+       "checkable": true,
+       "materiality": "low",
+       "invites_scrutiny": false,
+       "evidence": {
+        "class": "unsupported_assertion",
+        "mentioned": null,
+        "supplied": false,
+        "relevant": "partly",
+        "sufficient": "no",
+        "note": "No cases or critics named."
+       }
+      },
+      {
+       "id": "c2",
+       "quote": "I believe that this law that we let's change your past here in Louisiana was going to be upheld",
+       "type": "prediction",
+       "checkable": true,
+       "materiality": "low",
+       "invites_scrutiny": false,
+       "evidence": {
+        "class": "anecdotal",
+        "mentioned": "this show or another's",
+        "supplied": false,
+        "relevant": "partly",
+        "sufficient": "no",
+        "note": "Says he predicted this on air; no instance given."
+       }
+      }
+     ]
+    },
+    {
+     "id": "u2",
+     "utterance_ids": [
+      "U026",
+      "U027"
+     ],
+     "function": "claim",
+     "ph": {
+      "raw": 2.3,
+      "features": [
+       {
+        "quote": "i think",
+        "family": "hedge",
+        "functions": true
+       }
+      ],
+      "contextual_note": "Hedged reading of the Court's action; tilt toward an upbeat meaning."
+     },
+     "emphasis": [
+      {
+       "direction": "overplay",
+       "basis": "observable_language",
+       "target": "meaning of the Court declining the case",
+       "words": "gave a signal",
+       "reference_point": null,
+       "note": "Frames a denial of review as a message; no reference point in input."
+      }
+     ],
+     "appeal": {
+      "primary": "reasoning",
+      "secondary": [],
+      "descriptor": "Reading the Court",
+      "quote": "the Supreme Court gave a signal that they that it's time for us to be able to have a discussion",
+      "function": "Interprets the Court's action as an opening for debate.",
+      "note": "",
+      "confidence": "low"
+     },
+     "fallacy": {
+      "status": "none",
+      "name": null,
+      "argument": "The Court's decision not to hear the case signals openness to discussing foundational documents.",
+      "premises": [
+       "The Court declined to take up the challenges."
+      ],
+      "conclusion": "The Court signaled it is time for that discussion.",
+      "relation": "Interpretation of an action, hedged with I think.",
+      "defect": "",
+      "strongest_alternative": "An opinion about what the action means, offered as a reaction.",
+      "context_resolves": true,
+      "words": [],
+      "complete_after": "U027",
+      "note": "Hedged interpretation, not a clear defect."
+     },
+     "devices": [
+      {
+       "name": "Reframing",
+       "words": "it's time for us to be able to have a discussion about the foundational documents"
+      }
+     ],
+     "claims": [
+      {
+       "id": "c3",
+       "quote": "the Supreme Court gave a signal that they that it's time for us to be able to have a discussion about the foundational documents that our Constitution was predicated on",
+       "type": "implied_factual",
+       "checkable": false,
+       "materiality": "high",
+       "invites_scrutiny": true,
+       "evidence": {
+        "class": "reasoned_inference",
+        "mentioned": null,
+        "supplied": false,
+        "relevant": "partly",
+        "sufficient": "no",
+        "note": "Interpretation of a denial of review; no Court statement cited."
+       }
+      }
+     ]
+    },
+    {
+     "id": "u3",
+     "utterance_ids": [
+      "U028"
+     ],
+     "function": "claim",
+     "ph": {
+      "raw": 1.6,
+      "features": [
+       {
+        "quote": "all",
+        "family": "absolute",
+        "functions": false
+       }
+      ],
+      "contextual_note": "Plain statement; all around is loose phrasing."
+     },
+     "emphasis": [
+      {
+       "direction": "neutral",
+       "basis": "none",
+       "target": "display of the Commandments",
+       "words": null,
+       "reference_point": null,
+       "note": "Descriptive."
+      }
+     ],
+     "appeal": {
+      "primary": "reasoning",
+      "secondary": [],
+      "descriptor": "Current practice",
+      "quote": "those Ten Commandments are on display in classrooms all around Louisiana",
+      "function": "States present state of display.",
+      "note": "",
+      "confidence": "medium"
+     },
+     "fallacy": {
+      "status": "no_argument",
+      "name": null,
+      "argument": "",
+      "premises": [],
+      "conclusion": "",
+      "relation": "",
+      "defect": "",
+      "strongest_alternative": "",
+      "context_resolves": false,
+      "words": [],
+      "complete_after": null,
+      "note": "No inference offered."
+     },
+     "devices": [],
+     "claims": [
+      {
+       "id": "c4",
+       "quote": "those Ten Commandments are on display in classrooms all around Louisiana",
+       "type": "factual",
+       "checkable": true,
+       "materiality": "medium",
+       "invites_scrutiny": true,
+       "evidence": {
+        "class": "unsupported_assertion",
+        "mentioned": null,
+        "supplied": false,
+        "relevant": "yes",
+        "sufficient": "no",
+        "note": "No count or source given."
+       }
+      }
+     ]
+    },
+    {
+     "id": "u4",
+     "utterance_ids": [
+      "U029",
+      "U030"
+     ],
+     "function": "claim",
+     "ph": {
+      "raw": 3.0,
+      "features": [
+       {
+        "quote": "zealots",
+        "family": "catastrophe",
+        "functions": true
+       }
+      ],
+      "contextual_note": "Loaded epithet used to deny a charge nobody made in this exchange."
+     },
+     "emphasis": [
+      {
+       "direction": "downplay",
+       "basis": "observable_language",
+       "target": "religious influence of the displays",
+       "words": "We're not we're not we're not birthing any religious zealots",
+       "reference_point": null,
+       "note": "Denies a harm outright; no reference point to test it."
+      }
+     ],
+     "appeal": {
+      "primary": "emotion",
+      "secondary": [
+       "trust"
+      ],
+      "descriptor": "Reassurance",
+      "quote": "We're not we're not we're not birthing any religious zealots out here in Louisiana",
+      "function": "Rebuts an implied concern with a vivid denial.",
+      "note": "",
+      "confidence": "medium"
+     },
+     "fallacy": {
+      "status": "possible",
+      "name": "Straw man",
+      "argument": "Displays do not produce religious zealots.",
+      "premises": [
+       "Zealots is the concern critics hold."
+      ],
+      "conclusion": "The displays are harmless.",
+      "relation": "Denial of an extreme outcome stands in for the critics' objection.",
+      "defect": "The extreme outcome denied was not stated by anyone in this exchange.",
+      "strongest_alternative": "A quick emphatic denial of a general worry, not a rebuttal of a named critic.",
+      "context_resolves": false,
+      "words": [
+       "birthing any religious zealots"
+      ],
+      "complete_after": "U030",
+      "note": "Critic's actual objection is not in the exchange."
+     },
+     "devices": [
+      {
+       "name": "Repetition",
+       "words": "We're not we're not we're not"
+      },
+      {
+       "name": "Hyperbole",
+       "words": "birthing any religious zealots"
+      }
+     ],
+     "claims": [
+      {
+       "id": "c5",
+       "quote": "We're not we're not we're not birthing any religious zealots out here in Louisiana",
+       "type": "causal",
+       "checkable": true,
+       "materiality": "medium",
+       "invites_scrutiny": true,
+       "evidence": {
+        "class": "unsupported_assertion",
+        "mentioned": null,
+        "supplied": false,
+        "relevant": "unclear",
+        "sufficient": "no",
+        "note": "Denial with no data."
+       }
+      }
+     ]
+    },
+    {
+     "id": "u5",
+     "utterance_ids": [
+      "U031"
+     ],
+     "function": "argument",
+     "ph": {
+      "raw": 3.2,
+      "features": [
+       {
+        "quote": "always",
+        "family": "absolute",
+        "functions": true
+       },
+       {
+        "quote": "either",
+        "family": "either_or",
+        "functions": true
+       },
+       {
+        "quote": "criminal code",
+        "family": "catastrophe",
+        "functions": true
+       }
+      ],
+      "contextual_note": "Binary framing and a grim outcome for children."
+     },
+     "emphasis": [
+      {
+       "direction": "overplay",
+       "basis": "observable_language",
+       "target": "consequences of children not reading the Commandments",
+       "words": "unfortunately they'll end up reading the criminal code",
+       "reference_point": null,
+       "note": "Outcome framed as the only alternative."
+      }
+     ],
+     "appeal": {
+      "primary": "emotion",
+      "secondary": [
+       "reasoning"
+      ],
+      "descriptor": "Fear for children",
+      "quote": "Children who either read the Ten Commandments or unfortunately they'll end up reading the criminal code",
+      "function": "Moves listener through concern for children.",
+      "note": "",
+      "confidence": "medium"
+     },
+     "fallacy": {
+      "status": "possible",
+      "name": "False dichotomy",
+      "argument": "Reading the Ten Commandments keeps children away from crime.",
+      "premises": [
+       "Children read the Commandments or end up reading the criminal code."
+      ],
+      "conclusion": "The displays establish order.",
+      "relation": "Two options presented as the only ones, with a causal link implied.",
+      "defect": "Only two outcomes are offered and a causal link to crime is implied without support.",
+      "strongest_alternative": "An aphorism or figure of speech about moral guidance, not literal.",
+      "context_resolves": false,
+      "words": [
+       "either read the Ten Commandments or unfortunately they'll end up reading the criminal code"
+      ],
+      "complete_after": "U031",
+      "note": "Reads as aphorism; literal reading is defective."
+     },
+     "devices": [
+      {
+       "name": "Aphorism",
+       "words": "Children who either read the Ten Commandments or unfortunately they'll end up reading the criminal code"
+      },
+      {
+       "name": "Appeal to emotion",
+       "words": "unfortunately they'll end up reading the criminal code"
+      }
+     ],
+     "claims": [
+      {
+       "id": "c6",
+       "quote": "Children who either read the Ten Commandments or unfortunately they'll end up reading the criminal code",
+       "type": "implied_factual",
+       "checkable": true,
+       "materiality": "high",
+       "invites_scrutiny": true,
+       "evidence": {
+        "class": "unsupported_assertion",
+        "mentioned": null,
+        "supplied": false,
+        "relevant": "partly",
+        "sufficient": "no",
+        "note": "Implied link between reading Commandments and avoiding crime; nothing offered."
+       }
+      }
+     ]
+    }
+   ],
+   "responsiveness": {
+    "progression": [
+     {
+      "after": "U025",
+      "state": "pending",
+      "addressed": [],
+      "unresolved": [
+       "reaction to the Court"
+      ]
+     },
+     {
+      "after": "U027",
+      "state": "answered",
+      "addressed": [
+       "reaction to the Court"
+      ],
+      "unresolved": []
+     },
+     {
+      "after": "U031",
+      "state": "answered",
+      "addressed": [
+       "reaction to the Court"
+      ],
+      "unresolved": []
+     }
+    ],
+    "final": {
+     "state": "answered",
+     "addressed": [
+      "reaction to the Court"
+     ],
+     "unresolved": [],
+     "explanation": "A reaction was asked for and given, then he moved to the displays and the law's purpose."
+    }
+   }
+  },
+  "follow_through": {
+   "available": "yes",
+   "next_turn_utterance_ids": [
+    "U032",
+    "U033",
+    "U034",
+    "U035",
+    "U036"
+   ],
+   "per_claim": [
+    {
+     "claim_id": "c3",
+     "action": "moved_on_without_challenge",
+     "note": "Interesting is an acknowledgment; the signal reading was not tested."
+    },
+    {
+     "claim_id": "c4",
+     "action": "moved_on_without_challenge",
+     "note": "Next turn turns to funding and the historical context requirement."
+    },
+    {
+     "claim_id": "c5",
+     "action": "acknowledged_response",
+     "note": "Not addressed after the acknowledgment."
+    },
+    {
+     "claim_id": "c6",
+     "action": "moved_on_without_challenge",
+     "note": "Link to crime not probed."
+    }
+   ],
+   "unanswered_component": {
+    "pursued": null,
+    "note": "Nothing unanswered; the reaction was given."
+   }
+  },
+  "missed_opportunities": [
+   {
+    "refers_to": "c3",
+    "why": "Consequential reading of a denial of review, stated with confidence.",
+    "opportunity": "The next turn could have asked what in the Court's action supports that reading.",
+    "suggested_follow_up": "What in the Court's decision not to hear the case indicates how it would rule on the merits?"
+   },
+   {
+    "refers_to": "c6",
+    "why": "Implied causal link between the displays and crime avoidance.",
+    "opportunity": "A neutral question on evidence for the link.",
+    "suggested_follow_up": "What evidence shows that classroom displays of the Ten Commandments reduce crime?"
+   }
+  ],
+  "unresolved": [
+   {
+    "text": "What in the Court's action supports the signal reading?",
+    "priority": 1,
+    "refers_to": [
+     "c3"
+    ],
+    "kind": "unsupported_claim"
+   },
+   {
+    "text": "What evidence links the displays to less crime?",
+    "priority": 2,
+    "refers_to": [
+     "c6"
+    ],
+    "kind": "unsupported_claim"
+   },
+   {
+    "text": "How many Louisiana classrooms display the posters?",
+    "priority": 3,
+    "refers_to": [
+     "c4"
+    ],
+    "kind": "unsupported_claim"
+   }
+  ]
+ },
+ "usage": {
+  "model_usage": {
+   "queue (session subagent; claude -p not signed in)": {}
+  },
+  "cost_usd": null
+ },
+ "user": "INTERVIEW: Supreme Court leaves Ten Commandments classroom laws in place. America Reports, Fox News, 2026-12-14.\nSPEAKERS: Sandra Smith (interviewer, Fox News anchor); Jeff Landry (guest, Governor of Louisiana (R)); Dallas residents (soundbite, street interviews aired by the program)\nBACKGROUND (from the editor, not from a speaker): That morning the U.S. Supreme Court declined to hear challenges to Texas and Louisiana laws requiring the Ten Commandments to be displayed in public school classrooms, leaving the laws in place. Louisiana passed its law in 2024.\nSOURCE: Fox News's own published video of the segment (anchor Sandra Smith, guest Gov. Jeff Landry), 7 min 2 s, HLS 1280x720, downloaded 2026-12-15 with yt-dlp; transcribed word by word with whisper.cpp small.en. The source runs 422 s and is the complete segment as published; nothing before or after it is available. The video excerpt shows source seconds 24.3-28.4, 29.9-50.2, 98.5-114.0, 114.8-115.5, 296.2-335.1, 336.6-349.1, 408.2-409.1.\nEXCHANGE: E2. PREVIOUSLY:  E1: asked 'Confirm that the Louisiana law became law in 2024.', answer answered.\nLEDGER OF EARLIER CLAIMS (id: speaker: quote [status so far]):\n  E1.c1: landry: \"That's correct\" [open]\n\nINTERVIEWER TURN:\nU020 Sandra Smith (interviewer): You know, I look at this and I see the Supreme Court basically saying we're not taking this up.\nU021 Sandra Smith (interviewer): This this means the laws remain in place in Louisiana and Texas.\nU022 Sandra Smith (interviewer): First up, I want to get your reaction to the Supreme Court.\n\nANSWER:\nU023 Jeff Landry (guest): Look, I think there are a lot of cases that when I was attorney general and then the current attorney general in Louisiana today that we took up many cases that we took up that a lot of people around the country said those cases did not have a chance.  [candidates: hedge: \"i think\"]  (not in the video excerpt)\nU024 Jeff Landry (guest): This was absolutely one of them.  [candidates: absolute: \"absolutely\"]  (not in the video excerpt)\nU025 Jeff Landry (guest): And we said, I'm probably on this show or another's where I said that I believe that this law that we let's change your past here in Louisiana was going to be upheld.  [candidates: hedge: \"probably\"; hedge: \"i believe\"]  (not in the video excerpt)\nU026 Jeff Landry (guest): And I think today the Supreme Court gave a signal that they that it's time for us to be able to have a discussion about the foundational documents that our Constitution was predicated on.  [candidates: hedge: \"i think\"]  (not in the video excerpt)\nU027 Jeff Landry (guest): And again, I think that's what the court came up with today.  [candidates: hedge: \"i think\"]  (not in the video excerpt)\nU028 Jeff Landry (guest): And so those Ten Commandments are on display in classrooms all around Louisiana.  [candidates: absolute: \"all\"]  (not in the video excerpt)\nU029 Jeff Landry (guest): And guess what?\nU030 Jeff Landry (guest): We're not we're not we're not birthing any religious zealots out here in Louisiana.  [candidates: catastrophe: \"zealots\"]  [meter p/H 2.8]\nU031 Jeff Landry (guest): Um, what we're trying to do is establish order because I've always said that Children who either read the Ten Commandments or unfortunately they'll end up reading the criminal code.  [candidates: absolute: \"always\"; either_or: \"either\"; catastrophe: \"criminal code\"]  [meter p/H 3.2]\n\nNEXT INTERVIEWER TURN (read for follow-through only):\nU032 Sandra Smith (interviewer): Interesting.  (not in the video excerpt)\nU033 Sandra Smith (interviewer): So, you know, the more I dig deeper into this, I see how this law is structured.  (not in the video excerpt)\nU034 Sandra Smith (interviewer): And, uh, the schools don't have to publicly fund the Ten Commandments that go up on the wall, right?  (not in the video excerpt)\nU035 Sandra Smith (interviewer): It can be by donation and the school can use the donated funds to buy what goes up on the wall or the Ten Commandments picture like frame picture can be donated and then hung up on the wall.  (not in the video excerpt)\nU036 Sandra Smith (interviewer): But Governor, explain how you're actually putting the historical context that's required in the law to be posted along with the Ten Commandments to show the impact that they have had on our country and our country and its founding.  (not in the video excerpt)\n\nGive claims local ids c1, c2... Refer to ledger claims by their ledger id."
+}
