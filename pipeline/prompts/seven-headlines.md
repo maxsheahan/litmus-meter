@@ -61,6 +61,10 @@ public domain or our own, a building, place or object, never a person and never 
 
 ## Steps
 
+0. **Wait for the Deep Dive** (Max 2026-12-15): no scoring or build until the day's Deep Dive is done and Max has
+   approved it. Outlets added to the story after the pool was picked change the seven: re-pull the reporting package
+   and redo the pick from the final pool.
+
 1. **Base.** Read the story from what is live: `node scripts/live-snapshot.mjs live.json` in litmus-private (it reads
    the bundle litmustimes.com serves), then write that story's entry to `story.json`. Never a branch build.
 2. **Brief** (`brief.json`), the only words a person or the run writes:
