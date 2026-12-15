@@ -29,7 +29,7 @@ body{width:1080px;height:1920px;background:var(--paper);color:var(--ink);font-fa
 #who{position:absolute;left:48px;top:852px;height:42px;display:flex;align-items:baseline;gap:14px}
 #who .n{font-size:34px}#who .r{font-size:26px;color:var(--mute)}
 #tx{position:absolute;left:48px;top:898px;width:860px;height:150px;font-family:N;font-size:40px;line-height:49px;overflow:hidden}
-#tx .w{color:#A3A199;transition:none}#tx .w.on{color:var(--ink)}
+#tx .w{color:var(--ink);visibility:hidden}#tx .w.on{visibility:visible} /* Max 12-15: no phantom words; a word appears when it is spoken */
 #tx .w.hl-downplay{text-decoration:underline;text-decoration-color:var(--down);text-decoration-thickness:5px;text-underline-offset:7px}
 #tx .w.hl-overplay{text-decoration:underline;text-decoration-color:var(--up);text-decoration-thickness:5px;text-underline-offset:7px}
 #tx .w.hl-ph{text-decoration:underline dotted;text-decoration-color:var(--ink);text-decoration-thickness:4px;text-underline-offset:7px}
