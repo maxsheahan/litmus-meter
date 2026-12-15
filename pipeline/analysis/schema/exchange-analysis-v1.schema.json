@@ -1,0 +1,1149 @@
+{
+ "type": "object",
+ "properties": {
+  "interviewer": {
+   "type": "object",
+   "properties": {
+    "utterances": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "function": {
+        "type": "string",
+        "enum": [
+         "introduction",
+         "context",
+         "attributed_criticism",
+         "quoted_criticism",
+         "direct_question",
+         "indirect_question",
+         "compound_question",
+         "follow_up",
+         "clarification_request",
+         "evidence_request",
+         "commitment_request",
+         "invitation_to_respond",
+         "challenge",
+         "correction",
+         "interruption",
+         "statement_as_question",
+         "rhetorical_question",
+         "topic_transition",
+         "own_assertion",
+         "acknowledgment",
+         "closing",
+         "soundbite_intro"
+        ]
+       }
+      },
+      "required": [
+       "id",
+       "function"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "question": {
+     "anyOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "object",
+       "properties": {
+        "request_ids": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "central_request": {
+         "type": "string"
+        },
+        "subquestions": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "requests": {
+         "type": "object",
+         "properties": {
+          "facts": {
+           "type": "boolean"
+          },
+          "explanation": {
+           "type": "boolean"
+          },
+          "justification": {
+           "type": "boolean"
+          },
+          "reaction": {
+           "type": "boolean"
+          },
+          "commitment": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "facts",
+          "explanation",
+          "justification",
+          "reaction",
+          "commitment"
+         ],
+         "additionalProperties": false
+        },
+        "time_frame": {
+         "type": "string"
+        },
+        "embedded_assumptions": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "premises": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "text": {
+            "type": "string"
+           },
+           "status": {
+            "type": "string",
+            "enum": [
+             "established",
+             "attributed",
+             "contested",
+             "unsupported",
+             "incorrect_verified",
+             "opinion",
+             "not_applicable",
+             "insufficient_evidence"
+            ]
+           },
+           "attributed_to": {
+            "type": [
+             "string",
+             "null"
+            ]
+           },
+           "interviewer_adopts": {
+            "type": "boolean"
+           }
+          },
+          "required": [
+           "text",
+           "status",
+           "attributed_to",
+           "interviewer_adopts"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "alternative_readings": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "type": {
+         "type": "string",
+         "enum": [
+          "reaction",
+          "explanation",
+          "factual_disclosure",
+          "justification",
+          "clarification",
+          "defense_of_position",
+          "policy_commitment",
+          "reconciliation",
+          "evidence_request",
+          "accountability",
+          "hypothetical",
+          "personal_reflection",
+          "response_to_attributed_criticism",
+          "confirmation"
+         ]
+        },
+        "directness": {
+         "type": "string",
+         "enum": [
+          "direct",
+          "indirect",
+          "compound",
+          "ambiguous",
+          "incomplete",
+          "not_applicable"
+         ]
+        },
+        "framing": {
+         "type": "object",
+         "properties": {
+          "label": {
+           "type": "string",
+           "enum": [
+            "neutral",
+            "favorable",
+            "adversarial",
+            "leading",
+            "loaded_language",
+            "attributed_criticism",
+            "embedded_assumption",
+            "presupposition",
+            "false_alternatives",
+            "selective_context",
+            "personalization",
+            "emotional",
+            "adopts_guest_terms",
+            "contestable_premise"
+           ]
+          },
+          "secondary": {
+           "type": "array",
+           "items": {
+            "type": "string",
+            "enum": [
+             "neutral",
+             "favorable",
+             "adversarial",
+             "leading",
+             "loaded_language",
+             "attributed_criticism",
+             "embedded_assumption",
+             "presupposition",
+             "false_alternatives",
+             "selective_context",
+             "personalization",
+             "emotional",
+             "adopts_guest_terms",
+             "contestable_premise"
+            ]
+           }
+          },
+          "note": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "label",
+          "secondary",
+          "note"
+         ],
+         "additionalProperties": false
+        },
+        "specificity": {
+         "type": "string",
+         "enum": [
+          "specific",
+          "moderate",
+          "broad",
+          "overly_broad"
+         ]
+        },
+        "answerability": {
+         "type": "string",
+         "enum": [
+          "clear_opportunity",
+          "generic_answer_possible",
+          "contradictory_demands",
+          "impossible"
+         ]
+        },
+        "difficulty": {
+         "type": "string",
+         "enum": [
+          "easy",
+          "moderate",
+          "hard"
+         ]
+        },
+        "target": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "request_ids",
+        "central_request",
+        "subquestions",
+        "requests",
+        "time_frame",
+        "embedded_assumptions",
+        "premises",
+        "alternative_readings",
+        "type",
+        "directness",
+        "framing",
+        "specificity",
+        "answerability",
+        "difficulty",
+        "target"
+       ],
+       "additionalProperties": false
+      }
+     ]
+    },
+    "assertions": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "utterance_ids": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "quote": {
+        "type": "string"
+       },
+       "ph_raw": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "emphasis": {
+        "type": "string",
+        "enum": [
+         "downplay",
+         "overplay",
+         "neutral",
+         "insufficient_context",
+         "not_applicable"
+        ]
+       },
+       "fallacy": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "note": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "utterance_ids",
+       "quote",
+       "ph_raw",
+       "emphasis",
+       "fallacy",
+       "note"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "relation_to_previous": {
+     "type": "object",
+     "properties": {
+      "label": {
+       "type": "string",
+       "enum": [
+        "opening_question",
+        "new_question",
+        "pursued_answer",
+        "requested_evidence",
+        "clarified_claim",
+        "challenged_claim",
+        "identified_contradiction",
+        "corrected_claim",
+        "returned_to_issue",
+        "reformulated_question",
+        "changed_subject",
+        "acknowledged_and_moved_on",
+        "closing",
+        "not_applicable"
+       ]
+      },
+      "refers_to": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "label",
+      "refers_to",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "utterances",
+    "question",
+    "assertions",
+    "relation_to_previous"
+   ],
+   "additionalProperties": false
+  },
+  "answer": {
+   "anyOf": [
+    {
+     "type": "null"
+    },
+    {
+     "type": "object",
+     "properties": {
+      "units": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "string"
+         },
+         "utterance_ids": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "function": {
+          "type": "string",
+          "enum": [
+           "argument",
+           "claim",
+           "context",
+           "aside",
+           "transition",
+           "filler",
+           "non_answer"
+          ]
+         },
+         "ph": {
+          "type": "object",
+          "properties": {
+           "raw": {
+            "type": [
+             "number",
+             "null"
+            ]
+           },
+           "features": {
+            "type": "array",
+            "items": {
+             "type": "object",
+             "properties": {
+              "quote": {
+               "type": "string"
+              },
+              "family": {
+               "type": "string",
+               "enum": [
+                "absolute",
+                "superlative",
+                "catastrophe",
+                "certainty",
+                "either_or",
+                "hedge",
+                "bounded",
+                "figurative",
+                "comparison",
+                "scope_inflation",
+                "specificity"
+               ]
+              },
+              "functions": {
+               "type": "boolean"
+              }
+             },
+             "required": [
+              "quote",
+              "family",
+              "functions"
+             ],
+             "additionalProperties": false
+            }
+           },
+           "contextual_note": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "raw",
+           "features",
+           "contextual_note"
+          ],
+          "additionalProperties": false
+         },
+         "emphasis": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "direction": {
+             "type": "string",
+             "enum": [
+              "downplay",
+              "overplay",
+              "neutral",
+              "insufficient_context",
+              "not_applicable"
+             ]
+            },
+            "basis": {
+             "type": "string",
+             "enum": [
+              "observable_language",
+              "demonstrated_against_evidence",
+              "none"
+             ]
+            },
+            "target": {
+             "type": "string"
+            },
+            "words": {
+             "type": [
+              "string",
+              "null"
+             ]
+            },
+            "reference_point": {
+             "type": [
+              "string",
+              "null"
+             ]
+            },
+            "note": {
+             "type": "string"
+            }
+           },
+           "required": [
+            "direction",
+            "basis",
+            "target",
+            "words",
+            "reference_point",
+            "note"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "appeal": {
+          "type": "object",
+          "properties": {
+           "primary": {
+            "type": "string",
+            "enum": [
+             "reasoning",
+             "emotion",
+             "trust",
+             "mixed",
+             "none",
+             "insufficient_context"
+            ]
+           },
+           "secondary": {
+            "type": "array",
+            "items": {
+             "type": "string",
+             "enum": [
+              "reasoning",
+              "emotion",
+              "trust"
+             ]
+            }
+           },
+           "descriptor": {
+            "type": "string"
+           },
+           "quote": {
+            "type": "string"
+           },
+           "function": {
+            "type": "string"
+           },
+           "note": {
+            "type": "string"
+           },
+           "confidence": {
+            "type": "string",
+            "enum": [
+             "high",
+             "medium",
+             "low"
+            ]
+           }
+          },
+          "required": [
+           "primary",
+           "secondary",
+           "descriptor",
+           "quote",
+           "function",
+           "note",
+           "confidence"
+          ],
+          "additionalProperties": false
+         },
+         "fallacy": {
+          "type": "object",
+          "properties": {
+           "status": {
+            "type": "string",
+            "enum": [
+             "identified",
+             "possible",
+             "none",
+             "insufficient_context",
+             "no_argument"
+            ]
+           },
+           "name": {
+            "anyOf": [
+             {
+              "type": "null"
+             },
+             {
+              "type": "string",
+              "enum": [
+               "False dichotomy",
+               "Straw man",
+               "Ad hominem",
+               "Whataboutism",
+               "Tu quoque",
+               "False equivalence",
+               "Circular reasoning",
+               "Hasty generalization",
+               "Slippery slope",
+               "False cause",
+               "Post hoc",
+               "Appeal to ignorance",
+               "Inappropriate appeal to authority",
+               "Appeal to popularity",
+               "Equivocation",
+               "Composition",
+               "Division",
+               "Moving the goalposts",
+               "No true Scotsman",
+               "Red herring",
+               "Begging the question",
+               "Burden shifting",
+               "Special pleading",
+               "Poisoning the well",
+               "Appeal to fear",
+               "Cherry-picking",
+               "Anecdote as evidence",
+               "Genetic fallacy"
+              ]
+             }
+            ]
+           },
+           "argument": {
+            "type": "string"
+           },
+           "premises": {
+            "type": "array",
+            "items": {
+             "type": "string"
+            }
+           },
+           "conclusion": {
+            "type": "string"
+           },
+           "relation": {
+            "type": "string"
+           },
+           "defect": {
+            "type": "string"
+           },
+           "strongest_alternative": {
+            "type": "string"
+           },
+           "context_resolves": {
+            "type": "boolean"
+           },
+           "words": {
+            "type": "array",
+            "items": {
+             "type": "string"
+            }
+           },
+           "complete_after": {
+            "type": [
+             "string",
+             "null"
+            ]
+           },
+           "note": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "status",
+           "name",
+           "argument",
+           "premises",
+           "conclusion",
+           "relation",
+           "defect",
+           "strongest_alternative",
+           "context_resolves",
+           "words",
+           "complete_after",
+           "note"
+          ],
+          "additionalProperties": false
+         },
+         "devices": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "name": {
+             "type": "string",
+             "enum": [
+              "Hyperbole",
+              "Analogy",
+              "Sarcasm",
+              "Rhetorical question",
+              "Appeal to emotion",
+              "Euphemism",
+              "Reframing",
+              "Personal criticism",
+              "Motive attribution",
+              "Topic change",
+              "Selective emphasis",
+              "Identity-based framing",
+              "Repetition",
+              "Aphorism",
+              "Humor",
+              "Us vs. them",
+              "Self-praise",
+              "Citing the record",
+              "Direct ask",
+              "Concession",
+              "Pivot",
+              "Appeal to tradition"
+             ]
+            },
+            "words": {
+             "type": "string"
+            }
+           },
+           "required": [
+            "name",
+            "words"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "claims": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "id": {
+             "type": "string"
+            },
+            "quote": {
+             "type": "string"
+            },
+            "type": {
+             "type": "string",
+             "enum": [
+              "factual",
+              "causal",
+              "prediction",
+              "numerical",
+              "legal",
+              "historical",
+              "attributed",
+              "opinion",
+              "value_judgment",
+              "hypothetical",
+              "figurative",
+              "implied_factual"
+             ]
+            },
+            "checkable": {
+             "type": "boolean"
+            },
+            "materiality": {
+             "type": "string",
+             "enum": [
+              "low",
+              "medium",
+              "high"
+             ]
+            },
+            "invites_scrutiny": {
+             "type": "boolean"
+            },
+            "evidence": {
+             "type": "object",
+             "properties": {
+              "class": {
+               "type": "string",
+               "enum": [
+                "documented",
+                "identifiable_source",
+                "data_supplied",
+                "attributed",
+                "anecdotal",
+                "reasoned_inference",
+                "unsupported_assertion",
+                "speculation",
+                "opinion",
+                "not_applicable",
+                "insufficient_context"
+               ]
+              },
+              "mentioned": {
+               "type": [
+                "string",
+                "null"
+               ]
+              },
+              "supplied": {
+               "type": "boolean"
+              },
+              "relevant": {
+               "type": "string",
+               "enum": [
+                "yes",
+                "partly",
+                "no",
+                "unclear",
+                "not_applicable"
+               ]
+              },
+              "sufficient": {
+               "type": "string",
+               "enum": [
+                "yes",
+                "no",
+                "unclear",
+                "not_applicable"
+               ]
+              },
+              "note": {
+               "type": "string"
+              }
+             },
+             "required": [
+              "class",
+              "mentioned",
+              "supplied",
+              "relevant",
+              "sufficient",
+              "note"
+             ],
+             "additionalProperties": false
+            }
+           },
+           "required": [
+            "id",
+            "quote",
+            "type",
+            "checkable",
+            "materiality",
+            "invites_scrutiny",
+            "evidence"
+           ],
+           "additionalProperties": false
+          }
+         }
+        },
+        "required": [
+         "id",
+         "utterance_ids",
+         "function",
+         "ph",
+         "emphasis",
+         "appeal",
+         "fallacy",
+         "devices",
+         "claims"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "responsiveness": {
+       "type": "object",
+       "properties": {
+        "progression": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "after": {
+            "type": "string"
+           },
+           "state": {
+            "type": "string",
+            "enum": [
+             "answered",
+             "partially_answered",
+             "indirectly_answered",
+             "pivoted",
+             "deflected",
+             "evaded",
+             "refused",
+             "challenged_premise",
+             "requested_clarification",
+             "pending",
+             "insufficient_context",
+             "not_applicable"
+            ]
+           },
+           "addressed": {
+            "type": "array",
+            "items": {
+             "type": "string"
+            }
+           },
+           "unresolved": {
+            "type": "array",
+            "items": {
+             "type": "string"
+            }
+           }
+          },
+          "required": [
+           "after",
+           "state",
+           "addressed",
+           "unresolved"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "final": {
+         "type": "object",
+         "properties": {
+          "state": {
+           "type": "string",
+           "enum": [
+            "answered",
+            "partially_answered",
+            "indirectly_answered",
+            "pivoted",
+            "deflected",
+            "evaded",
+            "refused",
+            "challenged_premise",
+            "requested_clarification",
+            "pending",
+            "insufficient_context",
+            "not_applicable"
+           ]
+          },
+          "addressed": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           }
+          },
+          "unresolved": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           }
+          },
+          "explanation": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "state",
+          "addressed",
+          "unresolved",
+          "explanation"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "required": [
+        "progression",
+        "final"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "required": [
+      "units",
+      "responsiveness"
+     ],
+     "additionalProperties": false
+    }
+   ]
+  },
+  "follow_through": {
+   "type": "object",
+   "properties": {
+    "available": {
+     "type": "string",
+     "enum": [
+      "yes",
+      "no_next_turn_in_source",
+      "interview_ended",
+      "cut_from_source"
+     ]
+    },
+    "next_turn_utterance_ids": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "per_claim": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "claim_id": {
+        "type": "string"
+       },
+       "action": {
+        "type": "string",
+        "enum": [
+         "pursued_unanswered_component",
+         "challenged_assertion",
+         "requested_substantiation",
+         "clarified_terminology",
+         "identified_contradiction",
+         "corrected_with_support",
+         "returned_to_original_question",
+         "reformulated_question",
+         "accepted_response",
+         "acknowledged_response",
+         "changed_subject",
+         "moved_on_without_challenge",
+         "interrupted_before_completion",
+         "no_reasonable_opportunity",
+         "opportunity_unavailable_in_source",
+         "pending"
+        ]
+       },
+       "note": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "claim_id",
+       "action",
+       "note"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "unanswered_component": {
+     "type": "object",
+     "properties": {
+      "pursued": {
+       "type": [
+        "boolean",
+        "null"
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "pursued",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "available",
+    "next_turn_utterance_ids",
+    "per_claim",
+    "unanswered_component"
+   ],
+   "additionalProperties": false
+  },
+  "missed_opportunities": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "refers_to": {
+      "type": "string"
+     },
+     "why": {
+      "type": "string"
+     },
+     "opportunity": {
+      "type": "string"
+     },
+     "suggested_follow_up": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "refers_to",
+     "why",
+     "opportunity",
+     "suggested_follow_up"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "unresolved": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "text": {
+      "type": "string"
+     },
+     "priority": {
+      "type": "integer",
+      "enum": [
+       1,
+       2,
+       3
+      ]
+     },
+     "refers_to": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "unanswered_component",
+       "unsupported_claim",
+       "contested_premise",
+       "cannot_determine"
+      ]
+     }
+    },
+    "required": [
+     "text",
+     "priority",
+     "refers_to",
+     "kind"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "interviewer",
+  "answer",
+  "follow_through",
+  "missed_opportunities",
+  "unresolved"
+ ],
+ "additionalProperties": false,
+ "$id": "litmus.exchange-analysis/1"
+}

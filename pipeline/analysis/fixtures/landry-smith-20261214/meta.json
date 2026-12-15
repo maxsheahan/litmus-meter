@@ -1,0 +1,89 @@
+{
+ "interview": {
+  "id": "landry-smith-20261214",
+  "title": "Supreme Court leaves Ten Commandments classroom laws in place",
+  "program": "America Reports",
+  "network": "Fox News",
+  "date": "2026-12-14",
+  "background": "That morning the U.S. Supreme Court declined to hear challenges to Texas and Louisiana laws requiring the Ten Commandments to be displayed in public school classrooms, leaving the laws in place. Louisiana passed its law in 2024."
+ },
+ "source": {
+  "url": "https://www.foxnews.com/video/6409696738112",
+  "duration": 422.27,
+  "sha256": "cd9d4fe06d99d4c5d9ba546e8bba6cea7f6e1824d2726e01a75fe6d807e15577",
+  "description": "Fox News's own published video of the segment (anchor Sandra Smith, guest Gov. Jeff Landry), 7 min 2 s, HLS 1280x720, downloaded 2026-12-15 with yt-dlp; transcribed word by word with whisper.cpp small.en."
+ },
+ "speakers": [
+  {
+   "id": "smith",
+   "name": "Sandra Smith",
+   "role": "interviewer",
+   "affiliation": "Fox News anchor",
+   "label": "FOX NEWS"
+  },
+  {
+   "id": "landry",
+   "name": "Jeff Landry",
+   "role": "guest",
+   "affiliation": "Governor of Louisiana (R)",
+   "label": "LOUISIANA GOVERNOR"
+  },
+  {
+   "id": "residents",
+   "name": "Dallas residents",
+   "role": "soundbite",
+   "affiliation": "street interviews aired by the program",
+   "label": "DALLAS RESIDENTS"
+  }
+ ],
+ "turn_attribution": "editor-assigned from the word transcript and the picture (no automatic diarization in LITMUS); whisper turn hints checked by hand",
+ "asr_fixes": [
+  {
+   "from": "10",
+   "to": "Ten",
+   "next": "Commandments"
+  },
+  {
+   "from": "texas",
+   "to": "Texas"
+  },
+  {
+   "from": "commandments",
+   "to": "Commandments"
+  }
+ ],
+ "excerpt": {
+  "clip": "pipeline/runs/landry-ten-commandments-20261214/clip.mp4 on branch claude/project-thread-578uil",
+  "clip_sha256": "3e5ffe30c4e45e7f47f40216cf25d49a294a7481914649abc5e08c7cde3764a8",
+  "edits": [
+   [
+    24.3,
+    28.45
+   ],
+   [
+    29.95,
+    50.25
+   ],
+   [
+    98.45,
+    114.05
+   ],
+   [
+    114.8,
+    115.45
+   ],
+   [
+    296.25,
+    335.1
+   ],
+   [
+    336.55,
+    349.1
+   ],
+   [
+    408.25,
+    409.15
+   ]
+  ]
+ }
+}

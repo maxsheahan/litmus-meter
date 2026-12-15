@@ -1,0 +1,788 @@
+{
+ "answer": {
+  "interviewer": {
+   "utterances": [
+    {
+     "id": "U062",
+     "function": "own_assertion"
+    },
+    {
+     "id": "U063",
+     "function": "context"
+    },
+    {
+     "id": "U064",
+     "function": "introduction"
+    },
+    {
+     "id": "U065",
+     "function": "quoted_criticism"
+    },
+    {
+     "id": "U066",
+     "function": "direct_question"
+    }
+   ],
+   "question": {
+    "request_ids": [
+     "U066"
+    ],
+    "central_request": "Respond to the rabbi's objection that the displays unfairly and unconstitutionally push religion on pupils.",
+    "subquestions": [
+     "Is the display unfair?",
+     "Is the display unconstitutional?"
+    ],
+    "requests": {
+     "facts": false,
+     "explanation": false,
+     "justification": true,
+     "reaction": true,
+     "commitment": false
+    },
+    "time_frame": "Present",
+    "embedded_assumptions": [
+     "The display pushes religious beliefs on pupils"
+    ],
+    "premises": [
+     {
+      "text": "The displays unfairly and unconstitutionally push religious beliefs on children in public school classrooms",
+      "status": "attributed",
+      "attributed_to": "Rabbi Mara Nathan",
+      "interviewer_adopts": false
+     },
+     {
+      "text": "The rabbi's quoted words say the government has no business usurping the right of parents",
+      "status": "attributed",
+      "attributed_to": "Rabbi Mara Nathan",
+      "interviewer_adopts": false
+     }
+    ],
+    "alternative_readings": [
+     "A request for a reaction to the rabbi's parental-rights point rather than the legal claim"
+    ],
+    "type": "response_to_attributed_criticism",
+    "directness": "direct",
+    "framing": {
+     "label": "attributed_criticism",
+     "secondary": [
+      "embedded_assumption"
+     ],
+     "note": "Asks Landry to answer the rabbi; paraphrase adds terms beyond the quote"
+    },
+    "specificity": "moderate",
+    "answerability": "clear_opportunity",
+    "difficulty": "moderate",
+    "target": "Constitutionality of displays"
+   },
+   "assertions": [
+    {
+     "utterance_ids": [
+      "U062"
+     ],
+     "quote": "you certainly got your way here",
+     "ph_raw": 2.2,
+     "emphasis": "neutral",
+     "fallacy": null,
+     "note": "Treats the ruling as a win for the guest; mild tilt."
+    }
+   ],
+   "relation_to_previous": {
+    "label": "new_question",
+    "refers_to": [
+     "E4.c1"
+    ],
+    "note": "Closing question to bring in an opposing view on the ruling."
+   }
+  },
+  "answer": {
+   "units": [
+    {
+     "id": "u1",
+     "utterance_ids": [
+      "U067",
+      "U068",
+      "U069"
+     ],
+     "function": "argument",
+     "ph": {
+      "raw": 1.8,
+      "features": [
+       {
+        "quote": "I think",
+        "family": "hedge",
+        "functions": true
+       },
+       {
+        "quote": "just",
+        "family": "bounded",
+        "functions": true
+       },
+       {
+        "quote": "out there",
+        "family": "bounded",
+        "functions": false
+       }
+      ],
+      "contextual_note": "Plain, bounded wording; minimizing verb choice only."
+     },
+     "emphasis": [
+      {
+       "direction": "downplay",
+       "basis": "observable_language",
+       "target": "effect of the classroom display on students",
+       "words": "We're just displaying it out there",
+       "reference_point": null,
+       "note": "Minimizing wording for a required display; no reference point in the input."
+      }
+     ],
+     "appeal": {
+      "primary": "reasoning",
+      "secondary": [
+       "trust"
+      ],
+      "descriptor": "Read the law",
+      "quote": "he needs to read the Louisiana law",
+      "function": "Rejects the rabbi's premise by pointing to the statute",
+      "note": "Law named but its content not given.",
+      "confidence": "medium"
+     },
+     "fallacy": {
+      "status": "none",
+      "name": null,
+      "argument": "The law does not push religion because it only displays the text.",
+      "premises": [
+       "The law only displays the text",
+       "Display is not pushing"
+      ],
+      "conclusion": "The rabbi's objection is misplaced",
+      "relation": "Premise denial with a short reason",
+      "defect": "No reasoning defect identified; support is thin but the inference is coherent",
+      "strongest_alternative": "Rejecting a premise and pointing to the statute is a standard rebuttal",
+      "context_resolves": false,
+      "words": [
+       "We're not pushing anything on anyone",
+       "We're just displaying it out there"
+      ],
+      "complete_after": "U069",
+      "note": "Whether display equals pushing is a contested definition, not a fallacy."
+     },
+     "devices": [
+      {
+       "name": "Reframing",
+       "words": "We're just displaying it out there"
+      },
+      {
+       "name": "Direct ask",
+       "words": "he needs to read the Louisiana law"
+      }
+     ],
+     "claims": [
+      {
+       "id": "c1",
+       "quote": "he needs to read the Louisiana law",
+       "type": "legal",
+       "checkable": true,
+       "materiality": "high",
+       "invites_scrutiny": true,
+       "evidence": {
+        "class": "unsupported_assertion",
+        "mentioned": "the Louisiana law",
+        "supplied": false,
+        "relevant": "yes",
+        "sufficient": "no",
+        "note": "Implies the statute answers the objection; its content is not stated here."
+       }
+      },
+      {
+       "id": "c2",
+       "quote": "We're not pushing anything on anyone",
+       "type": "implied_factual",
+       "checkable": false,
+       "materiality": "high",
+       "invites_scrutiny": true,
+       "evidence": {
+        "class": "unsupported_assertion",
+        "mentioned": null,
+        "supplied": false,
+        "relevant": "yes",
+        "sufficient": "no",
+        "note": "Characterization of a required classroom display; no support given."
+       }
+      }
+     ]
+    },
+    {
+     "id": "u2",
+     "utterance_ids": [
+      "U070"
+     ],
+     "function": "claim",
+     "ph": {
+      "raw": 2.8,
+      "features": [
+       {
+        "quote": "very",
+        "family": "absolute",
+        "functions": true
+       },
+       {
+        "quote": "of all people",
+        "family": "superlative",
+        "functions": true
+       }
+      ],
+      "contextual_note": "Wording expresses surprise at the speaker's identity; framing does visible work."
+     },
+     "emphasis": [
+      {
+       "direction": "neutral",
+       "basis": "none",
+       "target": "the rabbi's objection",
+       "words": null,
+       "reference_point": null,
+       "note": "Sizes the speaker's identity, not the issue."
+      }
+     ],
+     "appeal": {
+      "primary": "emotion",
+      "secondary": [],
+      "descriptor": "Surprise at rabbi",
+      "quote": "a rabbi of all people would be against displaying the Ten Commandments",
+      "function": "Casts the objection as out of character for who raised it",
+      "note": "Does not address the objection itself.",
+      "confidence": "low"
+     },
+     "fallacy": {
+      "status": "no_argument",
+      "name": null,
+      "argument": "",
+      "premises": [],
+      "conclusion": "",
+      "relation": "",
+      "defect": "",
+      "strongest_alternative": "",
+      "context_resolves": false,
+      "words": [],
+      "complete_after": null,
+      "note": "Expressed as surprise, not offered as a reason to reject the point."
+     },
+     "devices": [
+      {
+       "name": "Identity-based framing",
+       "words": "a rabbi of all people"
+      }
+     ],
+     "claims": [
+      {
+       "id": "c3",
+       "quote": "a rabbi of all people would be against displaying the Ten Commandments",
+       "type": "opinion",
+       "checkable": false,
+       "materiality": "low",
+       "invites_scrutiny": false,
+       "evidence": {
+        "class": "opinion",
+        "mentioned": null,
+        "supplied": false,
+        "relevant": "not_applicable",
+        "sufficient": "not_applicable",
+        "note": "Expression of surprise; no claim to test."
+       }
+      }
+     ]
+    },
+    {
+     "id": "u3",
+     "utterance_ids": [
+      "U071",
+      "U072",
+      "U073",
+      "U074"
+     ],
+     "function": "argument",
+     "ph": {
+      "raw": 2.0,
+      "features": [],
+      "contextual_note": "Declarative and concrete, with one broad claim about foundations."
+     },
+     "emphasis": [
+      {
+       "direction": "overplay",
+       "basis": "observable_language",
+       "target": "the Ten Commandments' role in Western civilization",
+       "words": "That is the foundation for Western civilization",
+       "reference_point": null,
+       "note": "Sweeping scale; no reference point in the input."
+      }
+     ],
+     "appeal": {
+      "primary": "trust",
+      "secondary": [
+       "reasoning"
+      ],
+      "descriptor": "Government display precedent",
+      "quote": "Those Ten Commandments are on display in the United States Supreme Court",
+      "function": "Cites national institutions as precedent for displays",
+      "note": "Institutions named, no detail given.",
+      "confidence": "medium"
+     },
+     "fallacy": {
+      "status": "possible",
+      "name": "False equivalence",
+      "argument": "Displays in national institutions show classroom displays are acceptable.",
+      "premises": [
+       "The Supreme Court displays the Ten Commandments",
+       "The House depicts Moses"
+      ],
+      "conclusion": "A required classroom display is acceptable",
+      "relation": "Analogy between settings",
+      "defect": "Compares adult government buildings with required displays for schoolchildren without addressing the difference",
+      "strongest_alternative": "A brief appeal to precedent and history, not meant as a legal argument",
+      "context_resolves": false,
+      "words": [
+       "Those Ten Commandments are on display in the United States Supreme Court",
+       "The Moses is is depicted in the House of Representatives"
+      ],
+      "complete_after": "U074",
+      "note": "The comparison is drawn but the differences are not addressed."
+     },
+     "devices": [
+      {
+       "name": "Appeal to tradition",
+       "words": "That is the foundation for Western civilization"
+      },
+      {
+       "name": "Analogy",
+       "words": "The Moses is is depicted in the House of Representatives"
+      },
+      {
+       "name": "Repetition",
+       "words": "Again, those are foundation"
+      }
+     ],
+     "claims": [
+      {
+       "id": "c4",
+       "quote": "Those Ten Commandments are on display in the United States Supreme Court",
+       "type": "factual",
+       "checkable": true,
+       "materiality": "medium",
+       "invites_scrutiny": true,
+       "evidence": {
+        "class": "unsupported_assertion",
+        "mentioned": "United States Supreme Court",
+        "supplied": false,
+        "relevant": "partly",
+        "sufficient": "no",
+        "note": "Checkable; relevance to classroom mandates is not shown."
+       }
+      },
+      {
+       "id": "c5",
+       "quote": "The Moses is is depicted in the House of Representatives",
+       "type": "factual",
+       "checkable": true,
+       "materiality": "low",
+       "invites_scrutiny": false,
+       "evidence": {
+        "class": "unsupported_assertion",
+        "mentioned": "House of Representatives",
+        "supplied": false,
+        "relevant": "partly",
+        "sufficient": "no",
+        "note": "Checkable; low consequence."
+       }
+      },
+      {
+       "id": "c6",
+       "quote": "That is the foundation for Western civilization",
+       "type": "historical",
+       "checkable": true,
+       "materiality": "high",
+       "invites_scrutiny": true,
+       "evidence": {
+        "class": "unsupported_assertion",
+        "mentioned": null,
+        "supplied": false,
+        "relevant": "partly",
+        "sufficient": "no",
+        "note": "Contested historical claim, repeats E3.c5 framing; no source given."
+       }
+      }
+     ]
+    },
+    {
+     "id": "u4",
+     "utterance_ids": [
+      "U075",
+      "U076",
+      "U077",
+      "U078"
+     ],
+     "function": "argument",
+     "ph": {
+      "raw": 2.4,
+      "features": [
+       {
+        "quote": "very",
+        "family": "absolute",
+        "functions": true
+       },
+       {
+        "quote": "zealots",
+        "family": "catastrophe",
+        "functions": false
+       }
+      ],
+      "contextual_note": "Hedged, conversational recollection; \"zealots\" appears in a denial."
+     },
+     "emphasis": [
+      {
+       "direction": "downplay",
+       "basis": "observable_language",
+       "target": "risk of religious instruction in schools",
+       "words": "like they did fine",
+       "reference_point": null,
+       "note": "Minimizes concern by pointing to past generations; no reference point in the input."
+      }
+     ],
+     "appeal": {
+      "primary": "reasoning",
+      "secondary": [
+       "trust"
+      ],
+      "descriptor": "Past generations did fine",
+      "quote": "like they did fine",
+      "function": "Infers the display is harmless from past experience",
+      "note": "Anecdotal, general, no data.",
+      "confidence": "low"
+     },
+     "fallacy": {
+      "status": "possible",
+      "name": "Hasty generalization",
+      "argument": "Past generations were taught the Bible and the Ten Commandments and did fine, so the display is fine now.",
+      "premises": [
+       "Generations were taught the Bible and the Ten Commandments",
+       "They did fine"
+      ],
+      "conclusion": "The Louisiana display is not a problem",
+      "relation": "Inference from general past experience",
+      "defect": "Treats a broad impression as proof, and compares teaching or discussion with a posted display",
+      "strongest_alternative": "An informal comparison offered as common experience",
+      "context_resolves": false,
+      "words": [
+       "Generations of Americans were raised in an educational setting under which the Bible and the Ten Commandments was taught and discussed a lot",
+       "like they did fine"
+      ],
+      "complete_after": "U078",
+      "note": "Support rests on an impression of past outcomes."
+     },
+     "devices": [
+      {
+       "name": "Appeal to tradition",
+       "words": "Generations of Americans were raised in an educational setting"
+      },
+      {
+       "name": "Repetition",
+       "words": "Again"
+      }
+     ],
+     "claims": [
+      {
+       "id": "c7",
+       "quote": "Generations of Americans were raised in an educational setting under which the Bible and the Ten Commandments was taught and discussed a lot",
+       "type": "historical",
+       "checkable": true,
+       "materiality": "medium",
+       "invites_scrutiny": true,
+       "evidence": {
+        "class": "unsupported_assertion",
+        "mentioned": null,
+        "supplied": false,
+        "relevant": "partly",
+        "sufficient": "no",
+        "note": "Broad historical claim; no source given."
+       }
+      },
+      {
+       "id": "c8",
+       "quote": "like they did fine",
+       "type": "implied_factual",
+       "checkable": false,
+       "materiality": "medium",
+       "invites_scrutiny": true,
+       "evidence": {
+        "class": "unsupported_assertion",
+        "mentioned": null,
+        "supplied": false,
+        "relevant": "partly",
+        "sufficient": "no",
+        "note": "Implies no harm from the earlier practice; not measured here."
+       }
+      }
+     ]
+    },
+    {
+     "id": "u5",
+     "utterance_ids": [
+      "U079",
+      "U080",
+      "U081",
+      "U082"
+     ],
+     "function": "argument",
+     "ph": {
+      "raw": 1.9,
+      "features": [
+       {
+        "quote": "I think",
+        "family": "hedge",
+        "functions": true
+       },
+       {
+        "quote": "vast majority",
+        "family": "scope_inflation",
+        "functions": true
+       }
+      ],
+      "contextual_note": "Hedged opinion with one broad estimate."
+     },
+     "emphasis": [
+      {
+       "direction": "overplay",
+       "basis": "observable_language",
+       "target": "benefits of the displays",
+       "words": "bringing peace into our communities",
+       "reference_point": null,
+       "note": "Amplifies benefits; no reference point in the input."
+      }
+     ],
+     "appeal": {
+      "primary": "mixed",
+      "secondary": [
+       "reasoning",
+       "emotion"
+      ],
+      "descriptor": "Morality, peace, parents",
+      "quote": "This is about bringing peace into our communities",
+      "function": "Moves the case to shared values and parent approval",
+      "note": "Parent support is asserted, not shown.",
+      "confidence": "medium"
+     },
+     "fallacy": {
+      "status": "none",
+      "name": null,
+      "argument": "The display is welcome because most parents appreciate it.",
+      "premises": [
+       "Most parents appreciate the documents"
+      ],
+      "conclusion": "There is no problem",
+      "relation": "Parent support answers the rabbi's parents' rights point",
+      "defect": "No reasoning defect identified; the claim bears on the parents' rights point",
+      "strongest_alternative": "Offered as a response to the rabbi's point about parents' role",
+      "context_resolves": true,
+      "words": [
+       "I think when you talk to the vast majority of parents"
+      ],
+      "complete_after": "U082",
+      "note": "Support is unsupported but not fallacious."
+     },
+     "devices": [
+      {
+       "name": "Reframing",
+       "words": "this is about morality"
+      },
+      {
+       "name": "Us vs. them",
+       "words": "the vast majority of parents"
+      }
+     ],
+     "claims": [
+      {
+       "id": "c9",
+       "quote": "I think when you talk to the vast majority of parents, they appreciate those documents being placed in our in our schools",
+       "type": "numerical",
+       "checkable": true,
+       "materiality": "high",
+       "invites_scrutiny": true,
+       "evidence": {
+        "class": "unsupported_assertion",
+        "mentioned": null,
+        "supplied": false,
+        "relevant": "yes",
+        "sufficient": "no",
+        "note": "Checkable polling-style claim; no poll or source cited."
+       }
+      },
+      {
+       "id": "c10",
+       "quote": "I don't think there's a problem here in Louisiana",
+       "type": "opinion",
+       "checkable": false,
+       "materiality": "low",
+       "invites_scrutiny": false,
+       "evidence": {
+        "class": "opinion",
+        "mentioned": null,
+        "supplied": false,
+        "relevant": "not_applicable",
+        "sufficient": "not_applicable",
+        "note": "Stated opinion."
+       }
+      }
+     ]
+    }
+   ],
+   "responsiveness": {
+    "progression": [
+     {
+      "after": "U069",
+      "state": "challenged_premise",
+      "addressed": [
+       "Rejects the idea that the law pushes religion"
+      ],
+      "unresolved": [
+       "Unconstitutionality claim",
+       "Parents' rights point"
+      ]
+     },
+     {
+      "after": "U070",
+      "state": "deflected",
+      "addressed": [
+       "Rejects the idea that the law pushes religion"
+      ],
+      "unresolved": [
+       "Unconstitutionality claim",
+       "Parents' rights point"
+      ]
+     },
+     {
+      "after": "U074",
+      "state": "pivoted",
+      "addressed": [
+       "Cites other government displays"
+      ],
+      "unresolved": [
+       "Unconstitutionality claim",
+       "Parents' rights point"
+      ]
+     },
+     {
+      "after": "U082",
+      "state": "partially_answered",
+      "addressed": [
+       "Says the law is not pushing",
+       "Claims most parents approve"
+      ],
+      "unresolved": [
+       "Unconstitutionality claim"
+      ]
+     }
+    ],
+    "final": {
+     "state": "partially_answered",
+     "addressed": [
+      "Denied the displays push religion",
+      "Asserted parent support"
+     ],
+     "unresolved": [
+      "Whether the displays are constitutional"
+     ],
+     "explanation": "He rejects the premise and reaches parent support, but does not address constitutionality or parental rights directly."
+    }
+   }
+  },
+  "follow_through": {
+   "available": "interview_ended",
+   "next_turn_utterance_ids": [
+    "U083",
+    "U084",
+    "U085",
+    "U086",
+    "U087"
+   ],
+   "per_claim": [
+    {
+     "claim_id": "c1",
+     "action": "acknowledged_response",
+     "note": "Acknowledged with an remark; the law's text not raised."
+    },
+    {
+     "claim_id": "c2",
+     "action": "acknowledged_response",
+     "note": "No challenge; the segment closes."
+    },
+    {
+     "claim_id": "c6",
+     "action": "moved_on_without_challenge",
+     "note": "Closing turn did not test the history claim."
+    },
+    {
+     "claim_id": "c9",
+     "action": "moved_on_without_challenge",
+     "note": "Parent-support claim not tested; segment closing."
+    }
+   ],
+   "unanswered_component": {
+    "pursued": false,
+    "note": "The constitutionality part of the question was not pursued before the close."
+   }
+  },
+  "missed_opportunities": [
+   {
+    "refers_to": "c1",
+    "why": "Landry told the rabbi to read the law without saying what it provides, and the segment ended.",
+    "opportunity": "Ask what the text says on the rabbi's objection.",
+    "suggested_follow_up": "What in the Louisiana law's text addresses the rabbi's objection that it pushes religion?"
+   },
+   {
+    "refers_to": "c9",
+    "why": "A broad claim about parents was left untested at the close.",
+    "opportunity": "Ask what supports the claim about parents.",
+    "suggested_follow_up": "What polling or other evidence shows most Louisiana parents support the displays?"
+   }
+  ],
+  "unresolved": [
+   {
+    "text": "What does the Louisiana law say that answers the rabbi's objection?",
+    "priority": 1,
+    "refers_to": [
+     "c1"
+    ],
+    "kind": "unsupported_claim"
+   },
+   {
+    "text": "Are the classroom displays constitutional, as the rabbi's side argues?",
+    "priority": 1,
+    "refers_to": [
+     "c2"
+    ],
+    "kind": "unanswered_component"
+   },
+   {
+    "text": "What evidence shows most Louisiana parents support the displays?",
+    "priority": 2,
+    "refers_to": [
+     "c9"
+    ],
+    "kind": "unsupported_claim"
+   },
+   {
+    "text": "How do Supreme Court displays compare with a classroom mandate?",
+    "priority": 3,
+    "refers_to": [
+     "c4"
+    ],
+    "kind": "contested_premise"
+   }
+  ]
+ },
+ "usage": {
+  "model_usage": {
+   "queue (session subagent; claude -p not signed in)": {}
+  },
+  "cost_usd": null
+ },
+ "user": "INTERVIEW: Supreme Court leaves Ten Commandments classroom laws in place. America Reports, Fox News, 2026-12-14.\nSPEAKERS: Sandra Smith (interviewer, Fox News anchor); Jeff Landry (guest, Governor of Louisiana (R)); Dallas residents (soundbite, street interviews aired by the program)\nBACKGROUND (from the editor, not from a speaker): That morning the U.S. Supreme Court declined to hear challenges to Texas and Louisiana laws requiring the Ten Commandments to be displayed in public school classrooms, leaving the laws in place. Louisiana passed its law in 2024.\nSOURCE: Fox News's own published video of the segment (anchor Sandra Smith, guest Gov. Jeff Landry), 7 min 2 s, HLS 1280x720, downloaded 2026-12-15 with yt-dlp; transcribed word by word with whisper.cpp small.en. The source runs 422 s and is the complete segment as published; nothing before or after it is available. The video excerpt shows source seconds 24.3-28.4, 29.9-50.2, 98.5-114.0, 114.8-115.5, 296.2-335.1, 336.6-349.1, 408.2-409.1.\nEXCHANGE: E5. PREVIOUSLY:  E1: asked 'Confirm that the Louisiana law became law in 2024.', answer answered. E2: asked 'Give your reaction to the Supreme Court declining to hear the challenges.', answer answered. E3: asked 'Explain how the historical context the law requires is actually being posted with the Ten Commandments.', answer partially_answered. E4: asked 'Weigh in on Texas's coming change from a Republican to a Democratic governor, after the Dallas clips.', answer partially_answered.\nLEDGER OF EARLIER CLAIMS (id: speaker: quote [status so far]):\n  E1.c1: landry: \"That's correct\" [open]\n  E2.c1: landry: \"a lot of people around the country said those cases did not have a chance\" [open]\n  E2.c2: landry: \"I believe that this law that we let's change your past here in Louisiana was going to be upheld\" [open]\n  E2.c3: landry: \"the Supreme Court gave a signal that they that it's time for us to be able to have a discussion about the foundational documents that our Constitution was predicated on\" [left_standing]\n  E2.c4: landry: \"those Ten Commandments are on display in classrooms all around Louisiana\" [left_standing]\n  E2.c5: landry: \"We're not we're not we're not birthing any religious zealots out here in Louisiana\" [left_standing]\n  E2.c6: landry: \"Children who either read the Ten Commandments or unfortunately they'll end up reading the criminal code\" [left_standing]\n  E3.c1: landry: \"Correct\" [open]\n  E3.c2: landry: \"has given good advice, sound advice to the schools\" [left_standing]\n  E3.c3: landry: \"all documents, by the way, that mentioned God\" [left_standing]\n  E3.c4: landry: \"how the Constitution again, um, was based upon all of these documents\" [left_standing]\n  E3.c5: landry: \"the Ten Commandments are the fundamental that a foundation for law, not only in America, but in the world\" [left_standing]\n  E4.c1: landry: \"It seems like a majority of them are saying that the Ten Commandments is not a bad way to live your life\" [open]\n  E4.c2: landry: \"putting those those documents inside of our schools for Children to be able to read them, to have a discussion about them again creates a better moral foundation\" [left_standing]\n  E4.c3: landry: \"those that don't read the Ten Commandments end up reading the criminal code\" [left_standing]\n  E4.c4: landry: \"these air foundational documents that lay out a very moral way to live your life\" [open]\n  E4.c5: landry: \"I believe that the majority of Americans feel that way\" [left_standing]\n\nINTERVIEWER TURN:\nU062 Sandra Smith (interviewer): Well, you certainly got your way here.  [candidates: certainty: \"certainly\"]\nU063 Sandra Smith (interviewer): And I just want to end with this and just get an opposing viewpoint in here because this is a new response to the Supreme Court not taking this up.  [candidates: minimizer: \"just\"; minimizer: \"just\"]\nU064 Sandra Smith (interviewer): This is one of the plaintiffs, Rabbi Mara Nathan, who's against the Ten Commandments in schools.\nU065 Sandra Smith (interviewer): Governor, he says, quote, if how and when Children receive religious instruction is deeply personal, the government has no business usurping the right of parents, families and faith communities to instill religious beliefs and values in our Children as we see fit.\nU066 Sandra Smith (interviewer): How do you respond to the rabbi there saying that you are unfairly and unconstitutionally pushing religious beliefs on kids in a public school classroom?\n\nANSWER:\nU067 Jeff Landry (guest): Well, again, I think he needs to read the Louisiana law.  [candidates: hedge: \"i think\"]  [meter p/H 2.2]\nU068 Jeff Landry (guest): We're not pushing anything on anyone.  [meter p/H 1.8]\nU069 Jeff Landry (guest): We're just displaying it out there.  [candidates: minimizer: \"just\"; minimizer: \"out there\"]  [meter p/H 1.6]\nU070 Jeff Landry (guest): I find it very interesting that a rabbi of all people would be against displaying the Ten Commandments.  [candidates: amplifier: \"very\"; superlative: \"of all people\"]  [meter p/H 2.8]\nU071 Jeff Landry (guest): Those Ten Commandments are on display in the United States Supreme Court.  (not in the video excerpt)\nU072 Jeff Landry (guest): The Moses is is depicted in the House of Representatives.  (not in the video excerpt)\nU073 Jeff Landry (guest): Again, those are foundation.  (not in the video excerpt)\nU074 Jeff Landry (guest): That is the foundation for Western civilization.  (not in the video excerpt)\nU075 Jeff Landry (guest): And again, Sandra, here's the thing.  (not in the video excerpt)\nU076 Jeff Landry (guest): Generations of Americans were raised in an educational setting under which the Bible and the Ten Commandments was taught and discussed a lot.  (not in the video excerpt)\nU077 Jeff Landry (guest): I didn't know again that those generations were raised in a very, um, a very tense school environment under which, you know, again, like they did fine.  [candidates: amplifier: \"very\"; amplifier: \"very\"]  (not in the video excerpt)\nU078 Jeff Landry (guest): We didn't raise a bunch of religious zealots in America when those generations were raised and when those things were taught in our school systems.  [candidates: catastrophe: \"zealots\"]  (not in the video excerpt)\nU079 Jeff Landry (guest): Again, this is about morality.  (not in the video excerpt)\nU080 Jeff Landry (guest): This is about bringing peace into our communities.  (not in the video excerpt)\nU081 Jeff Landry (guest): And so again, I don't think there's a problem here in Louisiana.  (not in the video excerpt)\nU082 Jeff Landry (guest): I think when you talk to the vast majority of parents, they appreciate those documents being placed in our in our schools.  [candidates: hedge: \"i think\"]  (not in the video excerpt)\n\nNEXT INTERVIEWER TURN (read for follow-through only):\nU083 Sandra Smith (interviewer): It's really interesting.\nU084 Sandra Smith (interviewer): Um, and we know you've been on that for quite some time, Governor.  [candidates: hedge: \"some\"]  (not in the video excerpt)\nU085 Sandra Smith (interviewer): Appreciate you joining us today and we'll see what happens in Texas.  (not in the video excerpt)\nU086 Sandra Smith (interviewer): We've invited Governor Abbott on the program as well.  (not in the video excerpt)\nU087 Sandra Smith (interviewer): Thank you so much.  (not in the video excerpt)\n\nGive claims local ids c1, c2... Refer to ledger claims by their ledger id."
+}

@@ -1,0 +1,510 @@
+{
+ "answer": {
+  "interviewer": {
+   "utterances": [
+    {
+     "id": "U032",
+     "function": "acknowledgment"
+    },
+    {
+     "id": "U033",
+     "function": "context"
+    },
+    {
+     "id": "U034",
+     "function": "statement_as_question"
+    },
+    {
+     "id": "U035",
+     "function": "context"
+    },
+    {
+     "id": "U036",
+     "function": "direct_question"
+    }
+   ],
+   "question": {
+    "request_ids": [
+     "U034",
+     "U036"
+    ],
+    "central_request": "Explain how the historical context the law requires is actually being posted with the Ten Commandments.",
+    "subquestions": [
+     "Confirm schools need not publicly fund the displays and may use donations.",
+     "Explain how the required historical context is being put in place."
+    ],
+    "requests": {
+     "facts": true,
+     "explanation": true,
+     "justification": false,
+     "reaction": false,
+     "commitment": false
+    },
+    "time_frame": "Present practice under the 2024 Louisiana law",
+    "embedded_assumptions": [
+     "The law requires historical context to be posted with the displays.",
+     "The context is meant to show the Commandments' impact on the founding."
+    ],
+    "premises": [
+     {
+      "text": "Schools do not have to publicly fund the displays and may use donated funds or donated posters.",
+      "status": "insufficient_evidence",
+      "attributed_to": null,
+      "interviewer_adopts": true
+     },
+     {
+      "text": "The law requires historical context to be posted alongside the Ten Commandments.",
+      "status": "attributed",
+      "attributed_to": "the Louisiana law",
+      "interviewer_adopts": false
+     },
+     {
+      "text": "The Ten Commandments had an impact on the country and its founding.",
+      "status": "contested",
+      "attributed_to": "the law's stated purpose",
+      "interviewer_adopts": false
+     }
+    ],
+    "alternative_readings": [
+     "Asked how the AG guidance works in practice.",
+     "Asked what the posted context text says."
+    ],
+    "type": "explanation",
+    "directness": "compound",
+    "framing": {
+     "label": "favorable",
+     "secondary": [
+      "embedded_assumption",
+      "adopts_guest_terms"
+     ],
+     "note": "Describes the law's funding in its own voice, asks how context is done"
+    },
+    "specificity": "moderate",
+    "answerability": "clear_opportunity",
+    "difficulty": "easy",
+    "target": "Historical context requirement"
+   },
+   "assertions": [
+    {
+     "utterance_ids": [
+      "U034"
+     ],
+     "quote": "the schools don't have to publicly fund the Ten Commandments that go up on the wall",
+     "ph_raw": 1.3,
+     "emphasis": "neutral",
+     "fallacy": null,
+     "note": "Plain description of the law's funding; offered as a check with right"
+    }
+   ],
+   "relation_to_previous": {
+    "label": "new_question",
+    "refers_to": [
+     "previous_answer"
+    ],
+    "note": "Acknowledges, then moves to the law's funding and context requirement"
+   }
+  },
+  "answer": {
+   "units": [
+    {
+     "id": "a1",
+     "utterance_ids": [
+      "U037"
+     ],
+     "function": "claim",
+     "ph": {
+      "raw": 1.1,
+      "features": [],
+      "contextual_note": "One-word confirmation"
+     },
+     "emphasis": [
+      {
+       "direction": "not_applicable",
+       "basis": "none",
+       "target": "",
+       "words": null,
+       "reference_point": null,
+       "note": "No target is sized"
+      }
+     ],
+     "appeal": {
+      "primary": "none",
+      "secondary": [],
+      "descriptor": "Simple confirmation",
+      "quote": "Correct",
+      "function": "Confirms the funding description",
+      "note": "",
+      "confidence": "high"
+     },
+     "fallacy": {
+      "status": "no_argument",
+      "name": null,
+      "complete_after": null,
+      "note": "Bare confirmation",
+      "argument": "",
+      "premises": [],
+      "conclusion": "",
+      "relation": "",
+      "defect": "",
+      "strongest_alternative": "",
+      "context_resolves": false,
+      "words": []
+     },
+     "devices": [],
+     "claims": [
+      {
+       "id": "c1",
+       "quote": "Correct",
+       "type": "factual",
+       "checkable": true,
+       "materiality": "low",
+       "invites_scrutiny": false,
+       "evidence": {
+        "class": "not_applicable",
+        "mentioned": null,
+        "supplied": false,
+        "relevant": "not_applicable",
+        "sufficient": "not_applicable",
+        "note": "Confirms the interviewer's description of the law"
+       }
+      }
+     ]
+    },
+    {
+     "id": "a2",
+     "utterance_ids": [
+      "U038",
+      "U039"
+     ],
+     "function": "argument",
+     "ph": {
+      "raw": 1.7,
+      "features": [
+       {
+        "quote": "all",
+        "family": "absolute",
+        "functions": false
+       },
+       {
+        "quote": "good advice, sound advice",
+        "family": "figurative",
+        "functions": false
+       }
+      ],
+      "contextual_note": "Mostly procedural; all refers to a named list of documents"
+     },
+     "emphasis": [
+      {
+       "direction": "neutral",
+       "basis": "none",
+       "target": "the display and its context",
+       "words": null,
+       "reference_point": null,
+       "note": "Describes the setup without sizing it"
+      }
+     ],
+     "appeal": {
+      "primary": "trust",
+      "secondary": [
+       "reasoning"
+      ],
+      "descriptor": "Attorney General guidance",
+      "quote": "Attorney General has given good advice, sound advice to the schools",
+      "function": "Relies on the office's advice to show the context requirement is met",
+      "note": "",
+      "confidence": "medium"
+     },
+     "fallacy": {
+      "status": "none",
+      "name": null,
+      "complete_after": "U039",
+      "note": "No reasoning defect found; the claim describes guidance",
+      "argument": "Pairing the Commandments with other founding documents supplies the historical context.",
+      "premises": [
+       "The AG advised pairing the displays with other founding documents.",
+       "Those documents mention God."
+      ],
+      "conclusion": "The context requirement is being met.",
+      "relation": "Description of recommended practice",
+      "defect": "",
+      "strongest_alternative": "Plain description of guidance",
+      "context_resolves": false,
+      "words": [
+       "next to other founding documents"
+      ]
+     },
+     "devices": [
+      {
+       "name": "Citing the record",
+       "words": "like the Mayflower Flower Compact, like the Declaration of Independence, like the Constitution"
+      }
+     ],
+     "claims": [
+      {
+       "id": "c2",
+       "quote": "has given good advice, sound advice to the schools",
+       "type": "factual",
+       "checkable": true,
+       "materiality": "medium",
+       "invites_scrutiny": true,
+       "evidence": {
+        "class": "unsupported_assertion",
+        "mentioned": "Attorney General advice to schools",
+        "supplied": false,
+        "relevant": "yes",
+        "sufficient": "no",
+        "note": "Guidance is described, not shown, and use by schools is not stated"
+       }
+      },
+      {
+       "id": "c3",
+       "quote": "all documents, by the way, that mentioned God",
+       "type": "factual",
+       "checkable": true,
+       "materiality": "medium",
+       "invites_scrutiny": true,
+       "evidence": {
+        "class": "identifiable_source",
+        "mentioned": "Mayflower Compact, Declaration of Independence, Constitution",
+        "supplied": false,
+        "relevant": "partly",
+        "sufficient": "unclear",
+        "note": "Documents are named; no text is cited for each"
+       }
+      },
+      {
+       "id": "c4",
+       "quote": "how the Constitution again, um, was based upon all of these documents",
+       "type": "historical",
+       "checkable": true,
+       "materiality": "medium",
+       "invites_scrutiny": true,
+       "evidence": {
+        "class": "unsupported_assertion",
+        "mentioned": "The named founding documents",
+        "supplied": false,
+        "relevant": "yes",
+        "sufficient": "no",
+        "note": "No source or example given for the derivation"
+       }
+      }
+     ]
+    },
+    {
+     "id": "a3",
+     "utterance_ids": [
+      "U040"
+     ],
+     "function": "claim",
+     "ph": {
+      "raw": 2.7,
+      "features": [
+       {
+        "quote": "only",
+        "family": "bounded",
+        "functions": false
+       },
+       {
+        "quote": "but in the world",
+        "family": "scope_inflation",
+        "functions": true
+       }
+      ],
+      "contextual_note": "Sweeping historical claim stated as settled; calm delivery"
+     },
+     "emphasis": [
+      {
+       "direction": "overplay",
+       "basis": "observable_language",
+       "target": "the Ten Commandments' role in law",
+       "words": "not only in America, but in the world",
+       "reference_point": null,
+       "note": "Widens scope to the whole world without support in this exchange"
+      }
+     ],
+     "appeal": {
+      "primary": "none",
+      "secondary": [],
+      "descriptor": "Bare historical assertion",
+      "quote": "the Ten Commandments are the fundamental that a foundation for law",
+      "function": "States the premise for why the displays fit the context requirement",
+      "note": "",
+      "confidence": "medium"
+     },
+     "fallacy": {
+      "status": "no_argument",
+      "name": null,
+      "complete_after": "U040",
+      "note": "A claim with no inference offered",
+      "argument": "",
+      "premises": [],
+      "conclusion": "",
+      "relation": "",
+      "defect": "",
+      "strongest_alternative": "",
+      "context_resolves": false,
+      "words": [
+       "the fundamental that a foundation for law"
+      ]
+     },
+     "devices": [],
+     "claims": [
+      {
+       "id": "c5",
+       "quote": "the Ten Commandments are the fundamental that a foundation for law, not only in America, but in the world",
+       "type": "historical",
+       "checkable": true,
+       "materiality": "high",
+       "invites_scrutiny": true,
+       "evidence": {
+        "class": "unsupported_assertion",
+        "mentioned": null,
+        "supplied": false,
+        "relevant": "yes",
+        "sufficient": "no",
+        "note": "No example, source or scholar given; scope is worldwide"
+       }
+      }
+     ]
+    }
+   ],
+   "responsiveness": {
+    "progression": [
+     {
+      "after": "U037",
+      "state": "partially_answered",
+      "addressed": [
+       "Funding confirmation"
+      ],
+      "unresolved": [
+       "How the context is posted"
+      ]
+     },
+     {
+      "after": "U039",
+      "state": "partially_answered",
+      "addressed": [
+       "Funding confirmation",
+       "Guidance on pairing with founding documents"
+      ],
+      "unresolved": [
+       "What the posted context says"
+      ]
+     },
+     {
+      "after": "U040",
+      "state": "partially_answered",
+      "addressed": [
+       "Funding confirmation",
+       "Guidance on pairing with founding documents"
+      ],
+      "unresolved": [
+       "What the posted context says",
+       "Whether schools follow the guidance"
+      ]
+     }
+    ],
+    "final": {
+     "state": "partially_answered",
+     "addressed": [
+      "Funding confirmation",
+      "Pairing with other founding documents"
+     ],
+     "unresolved": [
+      "What the posted context actually says",
+      "Whether schools follow the guidance"
+     ],
+     "explanation": "Confirmed the funding point and described AG guidance, but not what is actually posted or how the impact is shown."
+    }
+   }
+  },
+  "follow_through": {
+   "available": "yes",
+   "next_turn_utterance_ids": [
+    "U041",
+    "U042"
+   ],
+   "per_claim": [
+    {
+     "claim_id": "c2",
+     "action": "changed_subject",
+     "note": "Next turn introduces Dallas resident soundbites"
+    },
+    {
+     "claim_id": "c3",
+     "action": "moved_on_without_challenge",
+     "note": "Named documents were not tested"
+    },
+    {
+     "claim_id": "c4",
+     "action": "moved_on_without_challenge",
+     "note": "Derivation claim was not tested"
+    },
+    {
+     "claim_id": "c5",
+     "action": "moved_on_without_challenge",
+     "note": "Worldwide foundation claim was not tested"
+    }
+   ],
+   "unanswered_component": {
+    "pursued": false,
+    "note": "Next turn turns to Texas and street interviews"
+   }
+  },
+  "missed_opportunities": [
+   {
+    "refers_to": "c5",
+    "why": "A broad historical claim that carries the law's rationale went unexamined.",
+    "opportunity": "The next turn went to street interviews.",
+    "suggested_follow_up": "What historical sources show the Ten Commandments as a foundation for American law?"
+   },
+   {
+    "refers_to": "c2",
+    "why": "The question asked how context is put in place; only guidance was described.",
+    "opportunity": "The next turn went to street interviews.",
+    "suggested_follow_up": "What does the posted historical context say, and are schools using it?"
+   }
+  ],
+  "unresolved": [
+   {
+    "text": "What does the posted historical context actually say?",
+    "priority": 1,
+    "refers_to": [
+     "c2"
+    ],
+    "kind": "unanswered_component"
+   },
+   {
+    "text": "Do schools follow the Attorney General's pairing advice?",
+    "priority": 2,
+    "refers_to": [
+     "c2"
+    ],
+    "kind": "cannot_determine"
+   },
+   {
+    "text": "What shows the Constitution was based on these documents?",
+    "priority": 2,
+    "refers_to": [
+     "c4"
+    ],
+    "kind": "unsupported_claim"
+   },
+   {
+    "text": "What shows the Commandments are a foundation of world law?",
+    "priority": 2,
+    "refers_to": [
+     "c5"
+    ],
+    "kind": "unsupported_claim"
+   }
+  ]
+ },
+ "usage": {
+  "model_usage": {
+   "queue (session subagent; claude -p not signed in)": {}
+  },
+  "cost_usd": null
+ },
+ "user": "INTERVIEW: Supreme Court leaves Ten Commandments classroom laws in place. America Reports, Fox News, 2026-12-14.\nSPEAKERS: Sandra Smith (interviewer, Fox News anchor); Jeff Landry (guest, Governor of Louisiana (R)); Dallas residents (soundbite, street interviews aired by the program)\nBACKGROUND (from the editor, not from a speaker): That morning the U.S. Supreme Court declined to hear challenges to Texas and Louisiana laws requiring the Ten Commandments to be displayed in public school classrooms, leaving the laws in place. Louisiana passed its law in 2024.\nSOURCE: Fox News's own published video of the segment (anchor Sandra Smith, guest Gov. Jeff Landry), 7 min 2 s, HLS 1280x720, downloaded 2026-12-15 with yt-dlp; transcribed word by word with whisper.cpp small.en. The source runs 422 s and is the complete segment as published; nothing before or after it is available. The video excerpt shows source seconds 24.3-28.4, 29.9-50.2, 98.5-114.0, 114.8-115.5, 296.2-335.1, 336.6-349.1, 408.2-409.1.\nEXCHANGE: E3. PREVIOUSLY:  E1: asked 'Confirm that the Louisiana law became law in 2024.', answer answered. E2: asked 'Give your reaction to the Supreme Court declining to hear the challenges.', answer answered.\nLEDGER OF EARLIER CLAIMS (id: speaker: quote [status so far]):\n  E1.c1: landry: \"That's correct\" [open]\n  E2.c1: landry: \"a lot of people around the country said those cases did not have a chance\" [open]\n  E2.c2: landry: \"I believe that this law that we let's change your past here in Louisiana was going to be upheld\" [open]\n  E2.c3: landry: \"the Supreme Court gave a signal that they that it's time for us to be able to have a discussion about the foundational documents that our Constitution was predicated on\" [left_standing]\n  E2.c4: landry: \"those Ten Commandments are on display in classrooms all around Louisiana\" [left_standing]\n  E2.c5: landry: \"We're not we're not we're not birthing any religious zealots out here in Louisiana\" [left_standing]\n  E2.c6: landry: \"Children who either read the Ten Commandments or unfortunately they'll end up reading the criminal code\" [left_standing]\n\nINTERVIEWER TURN:\nU032 Sandra Smith (interviewer): Interesting.  (not in the video excerpt)\nU033 Sandra Smith (interviewer): So, you know, the more I dig deeper into this, I see how this law is structured.  (not in the video excerpt)\nU034 Sandra Smith (interviewer): And, uh, the schools don't have to publicly fund the Ten Commandments that go up on the wall, right?  (not in the video excerpt)\nU035 Sandra Smith (interviewer): It can be by donation and the school can use the donated funds to buy what goes up on the wall or the Ten Commandments picture like frame picture can be donated and then hung up on the wall.  (not in the video excerpt)\nU036 Sandra Smith (interviewer): But Governor, explain how you're actually putting the historical context that's required in the law to be posted along with the Ten Commandments to show the impact that they have had on our country and our country and its founding.  (not in the video excerpt)\n\nANSWER:\nU037 Jeff Landry (guest): Correct.  (not in the video excerpt)\nU038 Jeff Landry (guest): So what we've done in Attorney General has given good advice, sound advice to the schools and to those that want to date donate those posters that what you want to do is you want to establish the Ten Commandments next to other founding documents, like the Mayflower Flower Compact, like the Declaration of Independence, like the Constitution, all documents, by the way, that mentioned God.  [candidates: absolute: \"all\"]  (not in the video excerpt)\nU039 Jeff Landry (guest): And so you want to talk about a historical context of these documents and how the Constitution again, um, was based upon all of these documents.  [candidates: absolute: \"all\"]  (not in the video excerpt)\nU040 Jeff Landry (guest): Remember the Ten Commandments are the fundamental that a foundation for law, not only in America, but in the world.  [candidates: minimizer: \"only\"]  (not in the video excerpt)\n\nNEXT INTERVIEWER TURN (read for follow-through only):\nU041 Sandra Smith (interviewer): Okay, so this is, uh, some of what we heard from Dallas residents because this law will remain an effect in Texas as well on whether the Ten Commandments belong on the walls in public schools.  [candidates: hedge: \"some\"]  (not in the video excerpt)\nU042 Sandra Smith (interviewer): Listen here.  (not in the video excerpt)\n\nGive claims local ids c1, c2... Refer to ledger claims by their ledger id."
+}
