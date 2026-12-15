@@ -173,9 +173,11 @@ function setRow(id,label,isNull){const el=$(id);el.textContent=label;el.classLis
    guest is speaking a line whose reading has not landed yet, marker and needle wobble around the HELD reading, scaled by
    the tape's speech envelope (spec.env, 0-9 at 15 steps/s). Rests in pauses and stops once the line's reading lands.
    It never moves toward a future value: the centre is always the reading already shown. */
-/* spec.bounce: "off" (default: Max 12-15 card "Drop it, keep the line pulse"), "faint" (a third, first second of a line only), "full" */
-function bounce(t,k){const mode=S.bounce||"off";if(mode==="off")return 0;const L=(S.lines||[]).find(l=>t>=l.t0-1e-6&&t<l.at);if(!L||!S.env)return 0;
-  if(mode==="faint"&&t-L.t0>1)return 0;const amp=mode==="faint"?0.33:1;
+/* spec.bounce: "light" (default: Max 12-15 3:05 PM "Maybe just a lighter bounce", after first picking off; he likes that it reads as
+   scoring continuously, but "a fine line between making this thing alive and making it too busy"): 0.35 of full, for the whole line.
+   "off", "faint" (a third, first second of a line only) and "full" stay available. */
+function bounce(t,k){const mode=S.bounce||"light";if(mode==="off")return 0;const L=(S.lines||[]).find(l=>t>=l.t0-1e-6&&t<l.at);if(!L||!S.env)return 0;
+  if(mode==="faint"&&t-L.t0>1)return 0;const amp=mode==="faint"?0.33:mode==="light"?0.35:1;
   const e=(+(S.env.v[Math.floor(t*S.env.fps)]||0))/9,f=Math.floor(t*15),j=Math.sin(f*12.9898+k*78.233)*Math.sin(f*4.1414+k);
   const settle=Math.min(1,(L.at-t)/0.35);return amp*e*j*settle}
 function drawGuest(g,t){
