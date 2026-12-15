@@ -125,11 +125,11 @@ def _guest_state(an, ex, s):
     # answer so far
     fin = a["responsiveness"]["final"]
     if s >= fin["display_at"] - 1e-6:
-        st["answer"] = {"label": RESP_LABEL[fin["state"]], "final": True, "state": fin["state"]}
+        st["answer"] = {"label": RESP_LABEL[fin["state"]], "final": True, "state": fin["state"], "at": fin["display_at"]}
     else:
         pr = [p for p in a["responsiveness"]["progression"] if p["display_at"] <= s + 1e-6]
         stt = pr[-1]["state"] if pr else "pending"
-        st["answer"] = {"label": RESP_LABEL[stt], "final": False, "state": stt}
+        st["answer"] = {"label": RESP_LABEL[stt], "final": False, "state": stt, "at": pr[-1]["display_at"] if pr else None}
     # evidence: the latest claim heard in this answer
     cl = sorted([c for u in units for c in u["claims"]], key=lambda c: c["span"]["t1"])
     if not units:
@@ -315,19 +315,44 @@ def build_spec(an: dict, meta: dict, video: str | None) -> dict:
     for a, b in edits:
         times.add(round(acc, 3))
         acc += b - a
+    # A word that starts before an edit's end and finishes inside the cut was heard by the viewer. Events that land on
+    # that word's end (a question finishing on "Court.") show from the word's start, not after the cut, so the
+    # question's framing appears while the interviewer is still on screen. No later event is pulled forward.
+    snaps = {}
+    acc = 0.0
+    for a, b in edits:
+        for w in words:
+            if w["t0"] < b < w["t1"] and w["t0"] >= a:
+                ct = round(acc + max(w["t0"], b - 0.35) - a, 3)
+                snaps[ct] = (round(acc + b - a, 3), w["t1"])
+                times.add(ct)
+        acc += b - a
     timeline = []
     last = None
     for t in sorted(x for x in times if 0 <= x <= clip_len):
         s = clip_to_src(t, edits)
+        for ct, (end, src) in snaps.items():
+            if ct - 1e-6 <= t <= end + 1e-6:
+                s = max(s, src)
         exg = [e for e in an["exchanges"] if e["answer"] and e["answer"]["t0"] <= s + 1e-6]
         g = _guest_state(an, exg[-1], s) if exg else None
+        if g and g["answer"].get("at") is not None:
+            # the state rests on words the edit cut: say so on screen rather than let the viewer assume they saw it
+            g["answer"]["in_cut"] = src_to_clip(g["answer"]["at"], edits) is None
+            del g["answer"]["at"]
         i = _interviewer_state(an, s, guest)
-        qtxt = None
+        qtxt, qtag = None, None
         for e in an["exchanges"]:
             q = e["interviewer"]["question"]
             if q and q["display_at"] <= s + 1e-6:
-                qtxt = " ".join(x["text"] for x in conv["utterances"] if x["id"] in q["request_ids"][-1:])
-        state = {"guest": g, "interviewer": i, "question": qtxt}
+                qu = [x for x in conv["utterances"] if x["id"] in q["request_ids"][-1:]]
+                qtxt = " ".join(x["text"] for x in qu)
+                fr = q["framing"]["label"]
+                qtag = [FRAME_LABEL.get(fr, q["directness"].upper() + " QUESTION"), TYPE_LABEL[q["type"]], q["target"].upper()]
+                if not any(x["in_excerpt"] > 0 for x in qu):
+                    # the viewer never heard this question: say so instead of presenting it as what was just asked
+                    qtag = ["ASKED IN A PART CUT FROM THIS CLIP", q["target"].upper()]
+        state = {"guest": g, "interviewer": i, "question": qtxt, "qtag": qtag}
         if state != last:
             timeline.append({"t": t, "src": s, **state})
             last = state

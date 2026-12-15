@@ -51,7 +51,7 @@ if (flag === "--stills") {
       run(["-ss", String(t), "-i", resolve(specDir, spec.opening.footage), "-i", pg, "-frames:v", "1", "-filter_complex", `[0:v]split[a][fg];[a]${BLUR}[v];[v][1:v]overlay=0:0`, out]); continue; }
     const tb = t - OPEN; await page.evaluate((x) => frame(x), tb); await page.screenshot({ path: pg });
     if (tb < T.videoUntil) { const b = T.voice.video, at = Math.min(T.voice.end - 0.04, T.voice.start + Math.max(0, tb - T.voice.lead));
-      run(["-i", pg, "-ss", String(at), "-i", resolve(specDir, spec.voice.video), "-frames:v", "1", "-filter_complex", `[1:v]${SC(b)}[f];[0:v][f]overlay=${b.x}:${b.y}`, out]); }
+      run(["-i", pg, "-ss", String(at), "-i", resolve(specDir, spec.voice.video), "-frames:v", "1", "-filter_complex", `[1:v]setpts=PTS-STARTPTS,${SC(b)}[f];[0:v][f]overlay=${b.x}:${b.y}:eof_action=repeat`, out]); }
     else run(["-i", pg, "-frames:v", "1", out]); }
   await browser.close(); console.log(JSON.stringify({ stills: stillTimes.length, open: OPEN, close: OPEN + T.close, endcard: OPEN + T.endcard, total: OPEN + T.total })); process.exit(0);
 }
