@@ -15,7 +15,7 @@ Two inputs:
                "pick": ["<outlet>", ...] optional: the seven outlets to use when the story has more than seven
                "beats": {"h3": 8}, "tail": 2.0}
 
-Selection: one report per outlet (its news report when it has one, else its hottest); seven outlets exactly. With more
+Selection: news reports only, never opinion (Max 2026-12-15); one report per outlet (its hottest); seven outlets exactly. With more
 than seven and no "pick", keep the calmest and the hottest, then fill by spreading across heat and lean.
 Gates (exit 1, nothing written): fewer than seven scored outlets; a marked word not verbatim in its headline; a number
 in event/sum not in the story's event statement or assessment; a heat gap under 1.0 between the calmest
@@ -73,16 +73,16 @@ def build(story, brief):
     if not noun or " " in noun:
         errs.append("noun: one word for the event (vote, ruling, speech...)")
 
-    members = [m for m in story["members"] if isinstance(m.get("composite"), (int, float)) and m.get("title")]
+    # News reports only (Max 2026-12-15 card): an opinion column is built to run hot, so ending on one makes the news
+    # look calm by comparison. Opinion, editorial and column pieces never count toward the seven.
+    members = [m for m in story["members"] if isinstance(m.get("composite"), (int, float)) and m.get("title") and not is_opinion(m)]
     by = {}
     for m in members:
         k = outlet(m["outletName"])
-        cur = by.get(k)
-        # an outlet's news report beats its opinion piece; among the same kind, the hotter one
-        if cur is None or (is_opinion(cur) and not is_opinion(m)) or (is_opinion(cur) == is_opinion(m) and m["composite"] > cur["composite"]):
+        if k not in by or m["composite"] > by[k]["composite"]:
             by[k] = m
     if len(by) < N:
-        errs.append(f"only {len(by)} scored outlets with a headline; Seven Headlines needs seven")
+        errs.append(f"only {len(by)} outlets with a scored news headline (opinion excluded); Seven Headlines needs seven")
         return None, errs
     chosen, miss = pick_seven(by, brief.get("pick"))
     if miss:
@@ -102,7 +102,7 @@ def build(story, brief):
             if w not in t:
                 errs.append(f"marks {o}: {w!r} is not in the headline {t!r}")
         heads.append({"outlet": o, "lean": m.get("sourceLean"), "heat": round(float(m["composite"]), 1), "title": t,
-                      "mark": mk, "opinion": is_opinion(m), "articleId": m.get("articleId"), "url": m.get("url")})
+                      "mark": mk, "articleId": m.get("articleId"), "url": m.get("url")})
     for o in marks:
         if o not in [h["outlet"] for h in heads]:
             errs.append(f"marks: {o!r} is not one of the seven")

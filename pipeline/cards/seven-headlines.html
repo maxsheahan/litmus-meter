@@ -96,7 +96,7 @@ let D=null,T=[],TOTAL=0;
 function fit(el,maxH,minPx){let fs=parseFloat(getComputedStyle(el).fontSize);while(el.getBoundingClientRect().height>maxH&&fs>minPx){fs-=2;el.style.fontSize=fs+"px";}}
 function fitW(el,maxW,minPx){let fs=parseFloat(getComputedStyle(el).fontSize);while(el.scrollWidth>maxW&&fs>minPx){fs-=4;el.style.fontSize=fs+"px";}}
 function hiMark(text,words){let h=esc(text);(words||[]).forEach(w=>{const e=esc(w);const i=h.indexOf(e);if(i>=0)h=h.slice(0,i)+"<mark>"+e+"</mark>"+h.slice(i+e.length);});return h;}
-function show(i){const h=D.heads[i];$("on").textContent=h.outlet;$("ln").textContent=(LEAN[h.lean]||"")+(h.opinion?" · opinion":"");
+function show(i){const h=D.heads[i];$("on").textContent=h.outlet;$("ln").textContent=LEAN[h.lean]||"";
  $("chip").textContent="Heat "+h.heat.toFixed(1);$("chip").style.background=heatColor(h.heat);$("chip").style.color=h.heat<2.5?"#1E1F22":"#fff";
  $("hdl").style.fontSize="88px";$("hdl").innerHTML=hiMark(h.title,h.mark);fit($("hdl"),860,44);}
 window.setData=function(d){D=d;

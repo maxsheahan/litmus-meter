@@ -6,7 +6,10 @@ Max named "ONE VOTE. SEVEN HEADLINES." (his card pick, 2026-12-15 1:28 PM PT). T
 franchise keeps its look and data system and puts the seven headlines at the centre.
 
 **What it is.** One event. Seven outlets' own headlines, word for word, each with the LITMUS heat of that report,
-calmest first so the video builds to the hottest. Then the seven on one scale. Then the end card. About 50 s.
+calmest first so the video builds to the hottest. Then the seven on one scale.
+**News reports only** (Max 2026-12-15 card): opinion, editorial and column pieces never count toward the seven; a
+column is built to run hot and makes the news look calm beside it. The reference stopgap story has only six news outlets
+once Reason's column is out, so it would not qualify today. Then the end card. About 50 s.
 Text and the theme only: no narration (Max 2026-12-11; narration is the deep-dive video's alone).
 
 ## Thumbnail (the franchise identity)
@@ -30,7 +33,7 @@ public domain or our own, a building, place or object, never a person and never 
 
 ## When to make one
 
-- The story has **at least seven outlets with a scored headline** in the paper's own snapshot. Fewer: no episode (the
+- The story has **at least seven outlets with a scored NEWS headline** (opinion excluded) in the paper's own snapshot. Fewer: no episode (the
   name is a promise; never pad with a second report from the same outlet).
 - **A real spread.** The calmest and the hottest differ by at least 1.0 heat. A story every outlet told at 1.0 to 1.5
   makes a flat video; pick another.
@@ -51,11 +54,11 @@ public domain or our own, a building, place or object, never a person and never 
      heat and lean) misses an outlet that matters. Name exactly seven.
    - `sum` (optional): one line under the spread. A plain fact about the spread, never a verdict on an outlet. Leave it
      out rather than editorialize.
-3. **Data.** `python3 tools/seven_data.py story.json brief.json data.json`. Gates (exit 1): fewer than seven outlets; a
+3. **Data.** `python3 tools/seven_data.py story.json brief.json data.json`. Gates (exit 1): fewer than seven outlets with a news report; a
    mark not in its headline; a number not in the story; "accurate", "calibrated" or "unproven" (hub ruling 2026-10-08:
    scoring "is better ... but not perfect"); numbering; a headline over 26 words; no spread.
 4. **Stills first.** `node tools/seven_video.mjs data.json out/silent.mp4 $F --stills` and look at every still: each
-   headline fits its card, marks land on the right words, the opinion tag shows on opinion pieces, nothing outside the
+   headline fits its card, marks land on the right words, nothing outside the
    safe box (the renderer exits 1 if anything is).
 5. **Render, thumbnail, mix.**
    `node tools/seven_video.mjs data.json out/silent.mp4 $F`
