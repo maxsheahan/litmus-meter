@@ -1,0 +1,214 @@
+{
+ "template": "template-meter66.html",
+ "speaker": "Jamie Raskin",
+ "occasion": "ABC News, This Week · Dec. 13, 2026",
+ "voice": {
+  "file": "clip.mp4",
+  "video": "clip.mp4",
+  "start": 0.0,
+  "end": 28.32,
+  "fade_out": 0.04,
+  "cut_note": "clip.mp4 = ABC News's own video of the This Week interview (abcnews.go.com/ThisWeek/video/x-138884242), source section 10:00-11:01, two pieces: src 9.62-26.69 (clip 0-17.07) and src 46.45-57.70 (clip 17.07-28.32). One internal cut, both ends in measured silence, 20/30 ms fades: it drops about 20 s in which Raskin talks about his Judiciary Committee work after 'private' and before 'But obviously'. No word of the 2028 exchange is dropped."
+ },
+ "source_line": "Video and audio: ABC News, This Week, December 13, 2026. Scored by the LITMUS meter on December 13.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "Jonathan Karl",
+   "text": "My friend Jonathan Martin with Politico reported that Nancy Pelosi had urged you to consider running for president in 2028. Is that happening?",
+   "at": 0.05,
+   "until": 8.45,
+   "who": "<b>Jonathan Karl</b> ABC anchor"
+  },
+  {
+   "speaker": "Jamie Raskin",
+   "text": "I don't know exactly where that's coming from.",
+   "at": 8.55,
+   "until": 11.0,
+   "who": "<b>Jamie Raskin</b> Representative (D-Md.)",
+   "id": "pelosi-1",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "Don't know where it's from"
+  },
+  {
+   "speaker": "Jonathan Karl",
+   "text": "Is it true?",
+   "at": 11.05,
+   "until": 12.1,
+   "who": "<b>Jonathan Karl</b> ABC anchor"
+  },
+  {
+   "speaker": "Jamie Raskin",
+   "text": "I leave all of my best friends' conversations private.",
+   "at": 12.32,
+   "until": 17.0,
+   "who": "<b>Jamie Raskin</b> Representative (D-Md.)",
+   "id": "pelosi-2",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "Private"
+  },
+  {
+   "speaker": "Jamie Raskin",
+   "text": "But obviously, I would do anything that my party needs, that my country needs to get us through this period.",
+   "at": 17.1,
+   "until": 21.9,
+   "who": "<b>Jamie Raskin</b> Representative (D-Md.)",
+   "id": "pelosi-3",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "Anything my party needs"
+  },
+  {
+   "speaker": "Jonathan Karl",
+   "text": "Including possibly a presidential run?",
+   "at": 21.94,
+   "until": 23.4,
+   "who": "<b>Jonathan Karl</b> ABC anchor"
+  },
+  {
+   "speaker": "Jamie Raskin",
+   "text": "Yeah, there are not a lot of people calling me about that, but I would look at that if they needed me.",
+   "at": 23.5,
+   "until": 27.3,
+   "who": "<b>Jamie Raskin</b> Representative (D-Md.)",
+   "id": "pelosi-4",
+   "chips": [],
+   "short": "Would look at that"
+  },
+  {
+   "speaker": "Jamie Raskin",
+   "text": "Of course I would.",
+   "at": 27.55,
+   "until": 28.1,
+   "who": "<b>Jamie Raskin</b> Representative (D-Md.)",
+   "id": "pelosi-5",
+   "chips": [],
+   "short": "Of course"
+  }
+ ],
+ "card": {
+  "pages": [
+   {
+    "id": "lines",
+    "title": "Line by line",
+    "at": 0.0
+   }
+  ],
+  "columns": [
+   {
+    "speaker": "Jamie Raskin",
+    "name": "Jamie Raskin",
+    "role": "Representative (D-Md.)",
+    "answers": {
+     "ducked": 3,
+     "asked": 5
+    }
+   }
+  ],
+  "verdict": {},
+  "receipts": {
+   "Jamie Raskin": []
+  },
+  "header": {
+   "label": "Jonathan Karl",
+   "text": "Did Pelosi urge you to run in 2028?"
+  },
+  "answers_page": "lines",
+  "parts": false,
+  "moves": false,
+  "lean": false,
+  "noUse": true,
+  "gap": 28
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmustimes.com",
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered"
+ },
+ "hold": {
+  "secs": 24.0
+ },
+ "reference_note": "Built from pipeline/reference/spec-reference-v1.json for a kind C same-question segment (sunday-2028-20261213).",
+ "clips": [
+  {
+   "speaker": "Jonathan Karl",
+   "at": 0.05,
+   "label": "Jonathan Karl",
+   "who": "<b>Jonathan Karl</b> ABC anchor",
+   "asked": "Did Pelosi urge you to run in 2028?",
+   "question": true,
+   "answerer": "Jamie Raskin"
+  },
+  {
+   "speaker": "Jamie Raskin",
+   "at": 8.55,
+   "label": "Jonathan Karl",
+   "who": "<b>Jamie Raskin</b> Representative (D-Md.)",
+   "asked": "Did Pelosi urge you to run in 2028?"
+  },
+  {
+   "speaker": "Jonathan Karl",
+   "at": 11.05,
+   "label": "Jonathan Karl",
+   "who": "<b>Jonathan Karl</b> ABC anchor",
+   "asked": "Did Pelosi urge you to run in 2028?",
+   "question": true,
+   "answerer": "Jamie Raskin"
+  },
+  {
+   "speaker": "Jamie Raskin",
+   "at": 12.32,
+   "label": "Jonathan Karl",
+   "who": "<b>Jamie Raskin</b> Representative (D-Md.)",
+   "asked": "Did Pelosi urge you to run in 2028?"
+  },
+  {
+   "speaker": "Jonathan Karl",
+   "at": 21.94,
+   "label": "Jonathan Karl",
+   "who": "<b>Jonathan Karl</b> ABC anchor",
+   "asked": "Did Pelosi urge you to run in 2028?",
+   "question": true,
+   "answerer": "Jamie Raskin"
+  },
+  {
+   "speaker": "Jamie Raskin",
+   "at": 23.5,
+   "label": "Jonathan Karl",
+   "who": "<b>Jamie Raskin</b> Representative (D-Md.)",
+   "asked": "Did Pelosi urge you to run in 2028?"
+  }
+ ],
+ "answer_row": {
+  "ducked": 3,
+  "answered": [
+   "pelosi-4",
+   "pelosi-5"
+  ]
+ },
+ "deviations": {
+  "clips": "one clip per speaking turn: the host's questions sit under the host's own name line",
+  "answer_row": "D1 duck reading",
+  "card": "kind C segment: no report card (compile_spec.py draws the slate)",
+  "hold.secs": "kind C segment: no report card hold; compile_spec.py sets the slate",
+  "lines[].chips": "D1 duck reading: every line read as Ducked carries the duck chip",
+  "template": "template-meter66.html (v67 on main)"
+ }
+}

@@ -1,0 +1,87 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | AMX_INT8 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": false,
+		"vocab": 51864,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/root/shorts-env/models/ggml-small.en.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:08,000"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 8000
+			},
+			"text": " My friend Jonathan Martin with Politico reported that Nancy Pelosi had urged you to consider running for president in 2028."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:08,000",
+				"to": "00:00:16,120"
+			},
+			"offsets": {
+				"from": 8000,
+				"to": 16120
+			},
+			"text": " Is that happening. But I don't know exactly where that's coming from. Is it true. I don't. I leave all the conversations with my best"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:16,120",
+				"to": "00:00:22,680"
+			},
+			"offsets": {
+				"from": 16120,
+				"to": 22680
+			},
+			"text": " friends and friends. But obviously I would do anything that my party needs that my country needs to get us through this including possibly a"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:22,680",
+				"to": "00:00:27,900"
+			},
+			"offsets": {
+				"from": 22680,
+				"to": 27900
+			},
+			"text": " presidential run. Yeah. There are not a lot of people calling me about that. But I would look at that if they needed me. Of course I"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:27,900",
+				"to": "00:00:28,120"
+			},
+			"offsets": {
+				"from": 27900,
+				"to": 28120
+			},
+			"text": " would."
+		}
+	]
+}

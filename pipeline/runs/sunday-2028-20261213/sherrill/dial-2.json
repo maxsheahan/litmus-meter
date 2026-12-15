@@ -1,0 +1,30 @@
+{
+ "scored_at": "2026-12-13T18:34:25.107Z",
+ "cost_usd": 0,
+ "lines": {
+  "run-1": {
+   "status": "scored",
+   "score": 1.1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"I am not planning to run\" states an intent in plain words in answer to the question, which is straight.",
+   "reason": "A plain first-person statement of intent with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "Yeah, I am not planning to run for president."
+  },
+  "run-2": {
+   "status": "scored",
+   "score": 1.1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "States her present job in plain words; a question about a future run is not a failure or charge, so not downplaying.",
+   "reason": "A plain statement of her current role, \"running here in New Jersey\", with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "ethos",
+   "text": "I am running here in New Jersey."
+  }
+ }
+}

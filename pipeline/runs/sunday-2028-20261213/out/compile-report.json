@@ -1,0 +1,111 @@
+{
+ "format": "same-question",
+ "segments": [
+  {
+   "seg": 1,
+   "num": "1",
+   "speaker": "Mikie Sherrill",
+   "call": "answered",
+   "claims": 2,
+   "down": 0,
+   "up": 0,
+   "ducked": 0,
+   "key_line": "Yeah, I am not planning to run for president.",
+   "chips_not_shown": 0,
+   "credit": "CNN, State of the Union",
+   "window": [
+    0.0,
+    20.0
+   ],
+   "offset": 0.0
+  },
+  {
+   "seg": 2,
+   "num": "2",
+   "speaker": "Rahm Emanuel",
+   "call": "ducked",
+   "claims": 2,
+   "down": 1,
+   "up": 0,
+   "ducked": 1,
+   "key_line": "Look, there's nowhere else to go but up, and I'm in good company.",
+   "chips_not_shown": 0,
+   "credit": "NBC News, Meet the Press",
+   "window": [
+    0.0,
+    23.61
+   ],
+   "offset": 23.0
+  },
+  {
+   "seg": 3,
+   "num": "3",
+   "speaker": "Jamie Raskin",
+   "call": "ducked",
+   "claims": 5,
+   "down": 0,
+   "up": 0,
+   "ducked": 3,
+   "key_line": "I don't know exactly where that's coming from.",
+   "chips_not_shown": 2,
+   "credit": "ABC News, This Week",
+   "window": [
+    0.0,
+    28.32
+   ],
+   "offset": 49.6
+  },
+  {
+   "seg": 4,
+   "num": "4",
+   "speaker": "Gina Raimondo",
+   "call": "ducked",
+   "claims": 3,
+   "down": 0,
+   "up": 0,
+   "ducked": 3,
+   "key_line": "Well, I think, you know, Jonathan, I'm running a new organization called Raise Us,",
+   "chips_not_shown": 2,
+   "credit": "ABC News, This Week",
+   "window": [
+    0.0,
+    40.26
+   ],
+   "offset": 80.9333
+  }
+ ],
+ "tape_seconds": 124.2,
+ "total_seconds": 129.9,
+ "numbering": "up",
+ "plan": [
+  {
+   "seg": 1,
+   "a": 0.0,
+   "dur": 20.0,
+   "offset": 0.0,
+   "gap": 3.0
+  },
+  {
+   "seg": 2,
+   "a": 0.0,
+   "dur": 23.6,
+   "offset": 23.0,
+   "gap": 3.0
+  },
+  {
+   "seg": 3,
+   "a": 0.0,
+   "dur": 28.3333,
+   "offset": 49.6,
+   "gap": 3.0
+  },
+  {
+   "seg": 4,
+   "a": 0.0,
+   "dur": 40.2667,
+   "offset": 80.9333,
+   "gap": 3.0
+  }
+ ],
+ "note": "calls, counts and words come from each segment's own spec; nothing was scored here"
+}

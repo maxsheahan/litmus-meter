@@ -1,0 +1,142 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | AMX_INT8 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": false,
+		"vocab": 51864,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/root/shorts-env/models/ggml-small.en.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:03,920"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 3920
+			},
+			"text": " In our poll, Ambassador, you sit at 1%."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,920",
+				"to": "00:00:05,360"
+			},
+			"offsets": {
+				"from": 3920,
+				"to": 5360
+			},
+			"text": " I know it's still early."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:05,360",
+				"to": "00:00:08,580"
+			},
+			"offsets": {
+				"from": 5360,
+				"to": 8580
+			},
+			"text": " I do know you're considering a potential run for president."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:08,580",
+				"to": "00:00:10,800"
+			},
+			"offsets": {
+				"from": 8580,
+				"to": 10800
+			},
+			"text": " If you decide to get into this race,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:10,800",
+				"to": "00:00:12,820"
+			},
+			"offsets": {
+				"from": 10800,
+				"to": 12820
+			},
+			"text": " how do you overcome those odds?"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:14,560",
+				"to": "00:00:15,600"
+			},
+			"offsets": {
+				"from": 14560,
+				"to": 15600
+			},
+			"text": " - Try to get to two."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:15,600",
+				"to": "00:00:16,760"
+			},
+			"offsets": {
+				"from": 15600,
+				"to": 16760
+			},
+			"text": " (laughs)"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:16,760",
+				"to": "00:00:19,640"
+			},
+			"offsets": {
+				"from": 16760,
+				"to": 19640
+			},
+			"text": " Look, here's very simple."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:19,640",
+				"to": "00:00:22,360"
+			},
+			"offsets": {
+				"from": 19640,
+				"to": 22360
+			},
+			"text": " Look, there's nowhere else to go but up,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:22,360",
+				"to": "00:00:23,630"
+			},
+			"offsets": {
+				"from": 22360,
+				"to": 23630
+			},
+			"text": " and I'm in good company."
+		}
+	]
+}

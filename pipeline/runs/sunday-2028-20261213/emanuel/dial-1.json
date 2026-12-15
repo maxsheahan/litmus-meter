@@ -1,0 +1,42 @@
+{
+ "scored_at": "2026-12-13T18:34:25.544Z",
+ "cost_usd": 0,
+ "lines": {
+  "odds-2": {
+   "status": "noclaim",
+   "score": 1.1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A transition, \"here's very simple,\" that introduces an answer without sizing anything.",
+   "reason": "a plain transition, \"here's very simple,\" that asserts nothing yet",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "Look, here's very simple."
+  },
+  "odds-1": {
+   "status": "scored",
+   "score": 1.3,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"Try to get to two\" states a plan in answer to the poll question; a plan or intent stays straight.",
+   "reason": "A plain, wry statement of a modest goal, with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "ethos",
+   "text": "Try to get to two."
+  },
+  "odds-3": {
+   "status": "scored",
+   "score": 1.6,
+   "dial": "downplaying",
+   "move": "comfort_or_credit",
+   "dial_reason": "Asked how he overcomes 1% in the poll, he offers reassurance, nowhere else to go but up and good company, in place of a plan.",
+   "reason": "Light self-deprecating quip, nowhere else to go but up, with a mild reassuring tilt in good company.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "ethos",
+   "text": "Look, there's nowhere else to go but up, and I'm in good company."
+  }
+ }
+}

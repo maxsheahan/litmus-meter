@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/home/user/litmus-meter/pipeline/tools/check_short.py", line 1809, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/litmus-meter/pipeline/tools/check_short.py", line 692, in main
+    tl, lay = run_dom(a.spec, tpl, a.fonts, open_s, work, a.node_path)
+              ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/litmus-meter/pipeline/tools/check_short.py", line 206, in run_dom
+    raise RuntimeError("dom_timeline failed: " + r.stderr[-800:])
+RuntimeError: dom_timeline failed: y-2028-20261213/raimondo/stills-check.json/work-spec-v1-stills/dom/page.html:553:186
+    at Array.map (<anonymous>)
+    at buildCard (file:///home/user/litmus-meter/pipeline/runs/sunday-2028-20261213/raimondo/stills-check.json/work-spec-v1-stills/dom/page.html:553:29)
+    at setup (file:///home/user/litmus-meter/pipeline/runs/sunday-2028-20261213/raimondo/stills-check.json/work-spec-v1-stills/dom/page.html:497:13)
+    at eval (eval at evaluate (:234:30), <anonymous>:1:8)
+    at UtilityScript.evaluate (<anonymous>:236:17)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at pagePair (/home/user/litmus-meter/pipeline/tools/dom_timeline.mjs:100:23)
+    at /home/user/litmus-meter/pipeline/runs/sunday-2028-20261213/async file:/home/user/litmus-meter/pipeline/tools/dom_timeline.mjs:108:24
+

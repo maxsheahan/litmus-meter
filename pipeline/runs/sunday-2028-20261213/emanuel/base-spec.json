@@ -1,0 +1,140 @@
+{
+ "template": "template-meter66.html",
+ "speaker": "Rahm Emanuel",
+ "occasion": "NBC News, Meet the Press · Dec. 13, 2026",
+ "voice": {
+  "file": "clip.mp4",
+  "video": "clip.mp4",
+  "start": 0.0,
+  "end": 23.61,
+  "fade_out": 0.04,
+  "cut_note": "clip.mp4 = NBC News's own video of the Meet the Press interview (nbcnews.com/meet-the-press/video/rahm-emanuel-says-he-s-in-good-company-at-bottom-of-polls-as-he-weighs-2028-bid-full-interview-275190853739, 720p), source section 1:38-2:25, clip t = src 12.64 + t. In in silence before Welker's 'In our poll'; out in silence after 'good company.' No internal cut; the 2.3 s pause before 'Try to get to two' and his laugh are kept."
+ },
+ "source_line": "Video and audio: NBC News, Meet the Press, December 13, 2026. Scored by the LITMUS meter on December 13.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "Kristen Welker",
+   "text": "In our poll, Ambassador, you sit at 1%. I know it's still early.",
+   "at": 0.04,
+   "until": 4.9,
+   "who": "<b>Kristen Welker</b> NBC moderator"
+  },
+  {
+   "speaker": "Kristen Welker",
+   "text": "I do know you're considering a potential run for president. If you decide to get into this race, how do you overcome those odds?",
+   "at": 5.36,
+   "until": 12.3,
+   "who": "<b>Kristen Welker</b> NBC moderator"
+  },
+  {
+   "speaker": "Rahm Emanuel",
+   "text": "Try to get to two.",
+   "at": 14.56,
+   "until": 15.4,
+   "who": "<b>Rahm Emanuel</b> Former ambassador to Japan (D)",
+   "id": "odds-1",
+   "chips": [],
+   "short": "Get to two"
+  },
+  {
+   "speaker": "Rahm Emanuel",
+   "text": "Look, here's very simple.",
+   "at": 16.76,
+   "until": 19.3,
+   "who": "<b>Rahm Emanuel</b> Former ambassador to Japan (D)",
+   "id": "odds-2",
+   "chips": [],
+   "short": "Very simple"
+  },
+  {
+   "speaker": "Rahm Emanuel",
+   "text": "Look, there's nowhere else to go but up, and I'm in good company.",
+   "at": 19.64,
+   "until": 23.4,
+   "who": "<b>Rahm Emanuel</b> Former ambassador to Japan (D)",
+   "id": "odds-3",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "Nowhere to go but up"
+  }
+ ],
+ "card": {
+  "pages": [
+   {
+    "id": "lines",
+    "title": "Line by line",
+    "at": 0.0
+   }
+  ],
+  "columns": [
+   {
+    "speaker": "Rahm Emanuel",
+    "name": "Rahm Emanuel",
+    "role": "Former ambassador to Japan (D)",
+    "answers": {
+     "ducked": 1,
+     "asked": 3
+    }
+   }
+  ],
+  "verdict": {},
+  "receipts": {
+   "Rahm Emanuel": []
+  },
+  "header": {
+   "label": "Kristen Welker",
+   "text": "If you run, how do you overcome 1% odds?"
+  },
+  "answers_page": "lines",
+  "parts": false,
+  "moves": false,
+  "lean": false,
+  "noUse": true,
+  "gap": 28
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmustimes.com",
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered"
+ },
+ "hold": {
+  "secs": 24.0
+ },
+ "reference_note": "Built from pipeline/reference/spec-reference-v1.json for a kind C same-question segment (sunday-2028-20261213).",
+ "clips": [
+  {
+   "speaker": "Kristen Welker",
+   "at": 0.04,
+   "label": "Kristen Welker",
+   "who": "<b>Kristen Welker</b> NBC moderator",
+   "asked": "If you run, how do you overcome 1% odds?",
+   "question": true,
+   "answerer": "Rahm Emanuel"
+  },
+  {
+   "speaker": "Rahm Emanuel",
+   "at": 14.56,
+   "label": "Kristen Welker",
+   "who": "<b>Rahm Emanuel</b> Former ambassador to Japan (D)",
+   "asked": "If you run, how do you overcome 1% odds?"
+  }
+ ],
+ "answer_row": {
+  "ducked": 1,
+  "answered": []
+ },
+ "deviations": {
+  "clips": "one clip per speaking turn: the host's questions sit under the host's own name line",
+  "answer_row": "D1 duck reading",
+  "card": "kind C segment: no report card (compile_spec.py draws the slate)",
+  "hold.secs": "kind C segment: no report card hold; compile_spec.py sets the slate",
+  "lines[].chips": "D1 duck reading: every line read as Ducked carries the duck chip",
+  "template": "template-meter66.html (v67 on main)"
+ }
+}

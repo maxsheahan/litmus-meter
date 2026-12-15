@@ -1,0 +1,42 @@
+{
+ "scored_at": "2026-12-13T18:34:25.421Z",
+ "cost_usd": 0,
+ "lines": {
+  "odds-2": {
+   "status": "noclaim",
+   "score": 1.1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A transition opening an answer about his odds; it neither enlarges nor shrinks anything yet.",
+   "reason": "a plain lead-in, \"here's very simple,\" that asserts nothing yet",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "Look, here's very simple."
+  },
+  "odds-1": {
+   "status": "scored",
+   "score": 1.2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A modest stated goal, try to get to two, in answer to a question about poll odds; a plan, not a shrunk charge.",
+   "reason": "A plain, modest quip about a small goal with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "Try to get to two."
+  },
+  "odds-3": {
+   "status": "scored",
+   "score": 1.8,
+   "dial": "downplaying",
+   "move": "both",
+   "dial_reason": "Answers the 1% poll question with reassurance, nowhere else to go but up, and an it-happens-to-others line, in good company, instead of how he overcomes the odds.",
+   "reason": "light self-deprecating quip, nowhere else to go but up, with a mild reassuring tilt in good company",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "ethos",
+   "text": "Look, there's nowhere else to go but up, and I'm in good company."
+  }
+ }
+}

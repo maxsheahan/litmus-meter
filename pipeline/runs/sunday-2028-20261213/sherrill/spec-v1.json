@@ -1,0 +1,261 @@
+{
+ "template": "template-meter66.html",
+ "speaker": "Mikie Sherrill",
+ "occasion": "CNN, State of the Union · Dec. 13, 2026",
+ "voice": {
+  "file": "clip.mp4",
+  "video": "clip.mp4",
+  "start": 0.0,
+  "end": 20.0,
+  "fade_out": 0.04,
+  "cut_note": "clip.mp4 = CNN's own video of the State of the Union interview (cnn.com/2026/12/13/politics/video/sherrill-new-jersey-sotu, 720p), clip t = source 305 + 14.85 + t (source section src.mp4 starts at video 305 s). In at src 14.85 in silence before Bash's 'You said'; out at src 34.85 in silence after 'New Jersey.'. No internal cut. Bash's 'Is this like a hard no?' overlaps Sherrill's end of line 1."
+ },
+ "source_line": "Video and audio: CNN, State of the Union, December 13, 2026. Scored by the LITMUS meter on December 13.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "Dana Bash",
+   "text": "You said, “I am not running for president. I am running the state of New Jersey.”",
+   "at": 0.18,
+   "until": 4.4,
+   "who": "<b>Dana Bash</b> CNN anchor"
+  },
+  {
+   "speaker": "Dana Bash",
+   "text": "Both of those are present-tense, accurate statements.",
+   "at": 4.72,
+   "until": 7.4,
+   "who": "<b>Dana Bash</b> CNN anchor"
+  },
+  {
+   "speaker": "Dana Bash",
+   "text": "But you didn't answer whether or not you are going to potentially run.",
+   "at": 9.5,
+   "until": 14.04,
+   "who": "<b>Dana Bash</b> CNN anchor"
+  },
+  {
+   "speaker": "Mikie Sherrill",
+   "text": "Yeah, I am not planning to run for president.",
+   "at": 14.28,
+   "until": 15.7,
+   "who": "<b>Mikie Sherrill</b> Governor of New Jersey (D)",
+   "id": "run-1",
+   "chips": [],
+   "short": "Not planning to run",
+   "claim": true,
+   "heat": 1.1,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain",
+   "marks": [
+    {
+     "words": "not planning to run",
+     "at0": 14.62,
+     "at1": 15.47
+    }
+   ]
+  },
+  {
+   "speaker": "Dana Bash",
+   "text": "Is this like a hard no?",
+   "at": 15.84,
+   "until": 17.86,
+   "who": "<b>Dana Bash</b> CNN anchor"
+  },
+  {
+   "speaker": "Mikie Sherrill",
+   "text": "I am running here in New Jersey.",
+   "at": 17.92,
+   "until": 19.4,
+   "who": "<b>Mikie Sherrill</b> Governor of New Jersey (D)",
+   "id": "run-2",
+   "chips": [],
+   "short": "Running New Jersey",
+   "claim": true,
+   "heat": 1.1,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "ethos",
+   "use": "plain"
+  }
+ ],
+ "card": {
+  "pages": [
+   {
+    "id": "lines",
+    "title": "Line by line",
+    "at": 0.0
+   }
+  ],
+  "columns": [
+   {
+    "speaker": "Mikie Sherrill",
+    "name": "Mikie Sherrill",
+    "role": "Governor of New Jersey (D)",
+    "answers": {
+     "ducked": 0,
+     "asked": 2
+    }
+   }
+  ],
+  "verdict": {},
+  "receipts": {
+   "Mikie Sherrill": []
+  },
+  "header": {
+   "label": "Dana Bash",
+   "text": "Will you run for president in the future?"
+  },
+  "answers_page": "lines",
+  "parts": false,
+  "moves": false,
+  "lean": false,
+  "noUse": true,
+  "gap": 28
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmustimes.com",
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered"
+ },
+ "hold": {
+  "secs": 18.2
+ },
+ "reference_note": "Built from pipeline/reference/spec-reference-v1.json for a kind C same-question segment (sunday-2028-20261213).",
+ "clips": [
+  {
+   "speaker": "Dana Bash",
+   "at": 0.18,
+   "label": "Dana Bash",
+   "who": "<b>Dana Bash</b> CNN anchor",
+   "asked": "Will you run for president in the future?",
+   "question": true,
+   "answerer": "Mikie Sherrill"
+  },
+  {
+   "speaker": "Mikie Sherrill",
+   "at": 14.28,
+   "label": "Dana Bash",
+   "who": "<b>Mikie Sherrill</b> Governor of New Jersey (D)",
+   "asked": "Will you run for president in the future?"
+  },
+  {
+   "speaker": "Dana Bash",
+   "at": 15.84,
+   "label": "Dana Bash",
+   "who": "<b>Dana Bash</b> CNN anchor",
+   "asked": "Will you run for president in the future?",
+   "question": true,
+   "answerer": "Mikie Sherrill"
+  },
+  {
+   "speaker": "Mikie Sherrill",
+   "at": 17.92,
+   "label": "Dana Bash",
+   "who": "<b>Mikie Sherrill</b> Governor of New Jersey (D)",
+   "asked": "Will you run for president in the future?"
+  }
+ ],
+ "answer_row": {
+  "ducked": 0,
+  "answered": [
+   "run-1"
+  ]
+ },
+ "deviations": {
+  "clips": "one clip per speaking turn: the host's questions sit under the host's own name line",
+  "answer_row": "D1 duck reading",
+  "hold.secs": "kind C segment: no report card hold; compile_spec.py sets the slate",
+  "lines[].chips": "D1 duck reading: every line read as Ducked carries the duck chip",
+  "template": "template-meter66.html (v67 on main)",
+  "card.columns": "template-meter63+ structure (kind C same-question segment; its card is never shown, compile_spec.py draws the slate)",
+  "card.header": "template-meter63+ structure (kind C same-question segment; its card is never shown, compile_spec.py draws the slate)",
+  "card.pages": "template-meter63+ structure (kind C same-question segment; its card is never shown, compile_spec.py draws the slate)",
+  "card.parts": "template-meter63+ structure (kind C same-question segment; its card is never shown, compile_spec.py draws the slate)",
+  "card.receipts": "template-meter63+ structure (kind C same-question segment; its card is never shown, compile_spec.py draws the slate)",
+  "card.verdict": "template-meter63+ structure (kind C same-question segment; its card is never shown, compile_spec.py draws the slate)",
+  "card.answers_page": "template-meter63+ structure (kind C same-question segment; its card is never shown, compile_spec.py draws the slate)",
+  "card.lean": "template-meter63+ structure (kind C same-question segment; its card is never shown, compile_spec.py draws the slate)",
+  "card.moves": "template-meter63+ structure (kind C same-question segment; its card is never shown, compile_spec.py draws the slate)",
+  "lines[].id": "template-meter63+ structure (kind C same-question segment; its card is never shown, compile_spec.py draws the slate)",
+  "lines[].short": "template-meter63+ structure (kind C same-question segment; its card is never shown, compile_spec.py draws the slate)",
+  "lines[].who": "template-meter63+ structure (kind C same-question segment; its card is never shown, compile_spec.py draws the slate)",
+  "lines[].marks": "add_marks.py from picks.json"
+ },
+ "asked": "Will you run for president in the future?",
+ "report": {
+  "style": "not scored",
+  "heat": 1.1,
+  "band": "Proportionate",
+  "dims": [
+   [
+    "framing",
+    "How he framed it",
+    1.1,
+    false
+   ],
+   [
+    "language",
+    "Loaded words",
+    1.1,
+    false
+   ],
+   [
+    "sourcing",
+    "One-sided",
+    1.1,
+    false
+   ],
+   [
+    "fallacies",
+    "Faulty reasoning",
+    1.1,
+    false
+   ],
+   [
+    "structure",
+    "Built for effect",
+    1.1,
+    false
+   ]
+  ],
+  "fallacies": [],
+  "moves": [],
+  "appeals": {
+   "facts": 1,
+   "trust": 1,
+   "emotion": 0
+  },
+  "hottest": {
+   "score": 1.1,
+   "text": "Yeah, I am not planning to run for president."
+  },
+  "use": {
+   "numbers": 1,
+   "narrower": 0,
+   "credit": 0,
+   "bigger": 0,
+   "plain": 2
+  },
+  "run": {
+   "dial": "video-dial.json",
+   "readings": "video-readings.json",
+   "verdict": "verdict.json"
+  }
+ },
+ "target": {
+  "smaller": "",
+  "bigger": "",
+  "source": "calls-3run.json: no line made smaller or bigger (all straight)",
+  "scope": "line",
+  "from_at": 0.0
+ }
+}

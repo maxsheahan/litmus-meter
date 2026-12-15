@@ -1,0 +1,58 @@
+{
+ "scored_at": "2026-12-13T18:34:25.639Z",
+ "cost_usd": 0,
+ "lines": {
+  "raise-1": {
+   "status": "scored",
+   "score": 1.5,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "Describes her organization and its mission in plain words; a question about running is not a charge or failure to shrink.",
+   "reason": "Plain description of her organization and focus, with only the warm word obsessed adding tilt.",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "I'm running a new organization called Raise Us"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "Well, I think, you know, Jonathan, I'm running a new organization called Raise Us, and I'm obsessed with this issue of getting workers through to an AI economy without losing their job."
+  },
+  "raise-2": {
+   "status": "scored",
+   "score": 1.5,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "States her focus and a hedged belief about '28; sidestepping a question about running is not a charge or failure being shrunk.",
+   "reason": "plain statement of focus with a mild hedged prediction, \"I think will be a critical issue\"",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "that's where my focus is"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "So that's where my focus is, which I think will be a critical issue in '28."
+  },
+  "raise-3": {
+   "status": "scored",
+   "score": 1.5,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "States her current job and plan in answer to the president question; not fully answering is not downplaying and no failure or charge is at issue.",
+   "reason": "Plain statement of her role and intent; \"everything I can\" and \"everybody has a place\" add only a mild warm tilt.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "ethos",
+   "text": "That's a, I'm the CEO of Raise Us, and I'm gonna do everything I can to get Americans to an AI economy and make sure everybody has a place in it and a job in it."
+  }
+ }
+}

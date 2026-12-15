@@ -1,0 +1,773 @@
+{
+ "kind": "C",
+ "format": "same-question",
+ "template": "template-meter66k.html",
+ "speaker": "Mikie Sherrill",
+ "occasion": "Sunday shows, December 13, 2026",
+ "voice": {
+  "file": "tape.mp4",
+  "video": "tape.mp4",
+  "start": 0.0,
+  "end": 124.2,
+  "fade_out": 0.04,
+  "cut_note": "tape.mp4 built by compile_spec.py: seg 1 = CNN, State of the Union 0.00-20.00 at tape 0.00; seg 2 = NBC News, Meet the Press 0.00-23.60 at tape 23.00; seg 3 = ABC News, This Week 0.00-28.33 at tape 49.60; seg 4 = ABC News, This Week 0.00-40.27 at tape 80.93"
+ },
+ "source_line": "Video: CNN, State of the Union; NBC News, Meet the Press; ABC News, This Week. Scored by the LITMUS meter on December 13.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "Dana Bash",
+   "text": "You said, “I am not running for president. I am running the state of New Jersey.”",
+   "at": 0.18,
+   "until": 4.4,
+   "who": "<b>Dana Bash</b> CNN anchor"
+  },
+  {
+   "speaker": "Dana Bash",
+   "text": "Both of those are present-tense, accurate statements.",
+   "at": 4.72,
+   "until": 7.4,
+   "who": "<b>Dana Bash</b> CNN anchor"
+  },
+  {
+   "speaker": "Dana Bash",
+   "text": "But you didn't answer whether or not you are going to potentially run.",
+   "at": 9.5,
+   "until": 14.04,
+   "who": "<b>Dana Bash</b> CNN anchor"
+  },
+  {
+   "speaker": "Mikie Sherrill",
+   "text": "Yeah, I am not planning to run for president.",
+   "at": 14.28,
+   "until": 15.7,
+   "who": "<b>Mikie Sherrill</b> Governor of New Jersey (D)",
+   "id": "s1-run-1",
+   "chips": [
+    {
+     "kind": "answered",
+     "label": "Answered the question",
+     "source": "D1 duck reading: no duck in the segment"
+    }
+   ],
+   "short": "Not planning to run",
+   "claim": true,
+   "heat": 1.1,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain",
+   "marks": [
+    {
+     "words": "not planning to run",
+     "at0": 14.62,
+     "at1": 15.47
+    }
+   ],
+   "key": true,
+   "badge": false
+  },
+  {
+   "speaker": "Dana Bash",
+   "text": "Is this like a hard no?",
+   "at": 15.84,
+   "until": 17.86,
+   "who": "<b>Dana Bash</b> CNN anchor"
+  },
+  {
+   "speaker": "Mikie Sherrill",
+   "text": "I am running here in New Jersey.",
+   "at": 17.92,
+   "until": 19.4,
+   "who": "<b>Mikie Sherrill</b> Governor of New Jersey (D)",
+   "id": "s1-run-2",
+   "chips": [],
+   "short": "Running New Jersey",
+   "claim": true,
+   "heat": 1.1,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "ethos",
+   "use": "plain",
+   "badge": false
+  },
+  {
+   "speaker": "Kristen Welker",
+   "text": "In our poll, Ambassador, you sit at 1%. I know it's still early.",
+   "at": 23.04,
+   "until": 27.9,
+   "who": "<b>Kristen Welker</b> NBC moderator"
+  },
+  {
+   "speaker": "Kristen Welker",
+   "text": "I do know you're considering a potential run for president. If you decide to get into this race, how do you overcome those odds?",
+   "at": 28.36,
+   "until": 35.3,
+   "who": "<b>Kristen Welker</b> NBC moderator"
+  },
+  {
+   "speaker": "Rahm Emanuel",
+   "text": "Try to get to two.",
+   "at": 37.56,
+   "until": 38.4,
+   "who": "<b>Rahm Emanuel</b> Former ambassador to Japan (D)",
+   "id": "s2-odds-1",
+   "chips": [],
+   "short": "Get to two",
+   "claim": true,
+   "heat": 1.2,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "ethos",
+   "use": "plain",
+   "badge": false
+  },
+  {
+   "speaker": "Rahm Emanuel",
+   "text": "Look, here's very simple.",
+   "at": 39.76,
+   "until": 42.3,
+   "who": "<b>Rahm Emanuel</b> Former ambassador to Japan (D)",
+   "id": "s2-odds-2",
+   "chips": [],
+   "short": "Very simple",
+   "claim": false,
+   "heat": 1.1,
+   "status": "noclaim",
+   "call": null,
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": null,
+   "use": null
+  },
+  {
+   "speaker": "Rahm Emanuel",
+   "text": "Look, there's nowhere else to go but up, and I'm in good company.",
+   "at": 42.64,
+   "until": 46.4,
+   "who": "<b>Rahm Emanuel</b> Former ambassador to Japan (D)",
+   "id": "s2-odds-3",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "Nowhere to go but up",
+   "claim": true,
+   "heat": 1.7,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "his 1% poll standing",
+   "grew": null,
+   "tag": null,
+   "appeal": "ethos",
+   "use": "credit",
+   "marks": [
+    {
+     "words": "nowhere else to go",
+     "at0": 43.69,
+     "at1": 44.9
+    }
+   ],
+   "key": true,
+   "badge": false
+  },
+  {
+   "speaker": "Jonathan Karl",
+   "text": "My friend Jonathan Martin with Politico reported that Nancy Pelosi had urged you to consider running for president in 2028. Is that happening?",
+   "at": 49.65,
+   "until": 58.05,
+   "who": "<b>Jonathan Karl</b> ABC anchor"
+  },
+  {
+   "speaker": "Jamie Raskin",
+   "text": "I don't know exactly where that's coming from.",
+   "at": 58.15,
+   "until": 60.6,
+   "who": "<b>Jamie Raskin</b> Representative (D-Md.)",
+   "id": "s3-pelosi-1",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "Don't know where it's from",
+   "claim": true,
+   "heat": 1.1,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain",
+   "key": true,
+   "badge": false
+  },
+  {
+   "speaker": "Jonathan Karl",
+   "text": "Is it true?",
+   "at": 60.65,
+   "until": 61.7,
+   "who": "<b>Jonathan Karl</b> ABC anchor"
+  },
+  {
+   "speaker": "Jamie Raskin",
+   "text": "I leave all of my best friends' conversations private.",
+   "at": 61.92,
+   "until": 66.6,
+   "who": "<b>Jamie Raskin</b> Representative (D-Md.)",
+   "id": "s3-pelosi-2",
+   "chips": [],
+   "short": "Private",
+   "claim": true,
+   "heat": 1.3,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "ethos",
+   "use": "plain",
+   "badge": false
+  },
+  {
+   "speaker": "Jamie Raskin",
+   "text": "But obviously, I would do anything that my party needs, that my country needs to get us through this period.",
+   "at": 66.7,
+   "until": 71.5,
+   "who": "<b>Jamie Raskin</b> Representative (D-Md.)",
+   "id": "s3-pelosi-3",
+   "chips": [],
+   "short": "Anything my party needs",
+   "claim": true,
+   "heat": 1.7,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "ethos",
+   "use": "plain",
+   "badge": false
+  },
+  {
+   "speaker": "Jonathan Karl",
+   "text": "Including possibly a presidential run?",
+   "at": 71.54,
+   "until": 73.0,
+   "who": "<b>Jonathan Karl</b> ABC anchor"
+  },
+  {
+   "speaker": "Jamie Raskin",
+   "text": "Yeah, there are not a lot of people calling me about that, but I would look at that if they needed me.",
+   "at": 73.1,
+   "until": 76.9,
+   "who": "<b>Jamie Raskin</b> Representative (D-Md.)",
+   "id": "s3-pelosi-4",
+   "chips": [],
+   "short": "Would look at that",
+   "claim": true,
+   "heat": 1.3,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "ethos",
+   "use": "plain",
+   "marks": [
+    {
+     "words": "I would look at that if they needed me",
+     "at0": 75.47,
+     "at1": 77.15
+    }
+   ],
+   "badge": false
+  },
+  {
+   "speaker": "Jamie Raskin",
+   "text": "Of course I would.",
+   "at": 77.15,
+   "until": 77.7,
+   "who": "<b>Jamie Raskin</b> Representative (D-Md.)",
+   "id": "s3-pelosi-5",
+   "chips": [],
+   "short": "Of course",
+   "claim": true,
+   "heat": 1.2,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "ethos",
+   "use": "plain",
+   "badge": false
+  },
+  {
+   "speaker": "Jonathan Karl",
+   "text": "And before you go, very simple question. Are you running for president?",
+   "at": 81.393,
+   "until": 85.433,
+   "who": "<b>Jonathan Karl</b> ABC anchor"
+  },
+  {
+   "speaker": "Gina Raimondo",
+   "text": "Well, I think, you know, Jonathan, I'm running a new organization called Raise Us,",
+   "at": 88.473,
+   "until": 92.613,
+   "who": "<b>Gina Raimondo</b> Former Commerce Secretary (D)",
+   "id": "s4-raise-1",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "Raise Us",
+   "claim": true,
+   "heat": 1.5,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "ethos",
+   "use": "plain",
+   "key": true,
+   "badge": false
+  },
+  {
+   "speaker": "Gina Raimondo",
+   "text": "and I'm obsessed with this issue of getting workers through to an AI economy without losing their job.",
+   "at": 92.673,
+   "until": 98.673,
+   "who": "<b>Gina Raimondo</b> Former Commerce Secretary (D)",
+   "id": "s4-raise-1",
+   "chips": [],
+   "short": "Raise Us",
+   "claim": true,
+   "heat": 1.5,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "appeal": "ethos",
+   "use": "plain",
+   "cont": true
+  },
+  {
+   "speaker": "Gina Raimondo",
+   "text": "So that's where my focus is, which I think will be a critical issue in '28.",
+   "at": 98.833,
+   "until": 103.213,
+   "who": "<b>Gina Raimondo</b> Former Commerce Secretary (D)",
+   "id": "s4-raise-2",
+   "chips": [],
+   "short": "Critical issue in '28",
+   "claim": true,
+   "heat": 1.4,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain",
+   "badge": false
+  },
+  {
+   "speaker": "Jonathan Karl",
+   "text": "So was that a no, a yes, a maybe?",
+   "at": 104.273,
+   "until": 107.053,
+   "who": "<b>Jonathan Karl</b> ABC anchor"
+  },
+  {
+   "speaker": "Gina Raimondo",
+   "text": "That's a, I'm the CEO of Raise Us,",
+   "at": 109.093,
+   "until": 111.353,
+   "who": "<b>Gina Raimondo</b> Former Commerce Secretary (D)",
+   "id": "s4-raise-3",
+   "chips": [],
+   "short": "CEO of Raise Us",
+   "claim": true,
+   "heat": 1.6,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "I'm the CEO of Raise Us"
+   },
+   "appeal": "ethos",
+   "use": "plain",
+   "marks": [
+    {
+     "words": "CEO of Raise Us",
+     "at0": 110.593,
+     "at1": 111.413
+    }
+   ],
+   "badge": false
+  },
+  {
+   "speaker": "Gina Raimondo",
+   "text": "and I'm gonna do everything I can to get Americans to an AI economy",
+   "at": 111.413,
+   "until": 115.453,
+   "who": "<b>Gina Raimondo</b> Former Commerce Secretary (D)",
+   "id": "s4-raise-3",
+   "chips": [],
+   "short": "CEO of Raise Us",
+   "claim": true,
+   "heat": 1.6,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "appeal": "ethos",
+   "use": "plain",
+   "cont": true
+  },
+  {
+   "speaker": "Gina Raimondo",
+   "text": "and make sure everybody has a place in it and a job in it.",
+   "at": 115.513,
+   "until": 117.813,
+   "who": "<b>Gina Raimondo</b> Former Commerce Secretary (D)",
+   "id": "s4-raise-3",
+   "chips": [],
+   "short": "CEO of Raise Us",
+   "claim": true,
+   "heat": 1.6,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "appeal": "ethos",
+   "use": "plain",
+   "cont": true
+  },
+  {
+   "speaker": "Jonathan Karl",
+   "text": "All right, sounds like a potential platform.",
+   "at": 118.253,
+   "until": 120.693,
+   "who": "<b>Jonathan Karl</b> ABC anchor"
+  }
+ ],
+ "clips": [
+  {
+   "speaker": "Dana Bash",
+   "at": 0.18,
+   "label": "Dana Bash",
+   "who": "<b>Dana Bash</b> CNN anchor",
+   "asked": "Are you running for president in 2028?",
+   "question": true,
+   "answerer": "Mikie Sherrill",
+   "seg": 1,
+   "num": "1",
+   "src": "1:clip.mp4"
+  },
+  {
+   "speaker": "Mikie Sherrill",
+   "at": 14.28,
+   "label": "Dana Bash",
+   "who": "<b>Mikie Sherrill</b> Governor of New Jersey (D)",
+   "asked": "Are you running for president in 2028?",
+   "seg": 1,
+   "num": "1",
+   "src": "1:clip.mp4"
+  },
+  {
+   "speaker": "Dana Bash",
+   "at": 15.84,
+   "label": "Dana Bash",
+   "who": "<b>Dana Bash</b> CNN anchor",
+   "asked": "Are you running for president in 2028?",
+   "question": true,
+   "answerer": "Mikie Sherrill",
+   "seg": 1,
+   "num": "1",
+   "src": "1:clip.mp4"
+  },
+  {
+   "speaker": "Mikie Sherrill",
+   "at": 17.92,
+   "label": "Dana Bash",
+   "who": "<b>Mikie Sherrill</b> Governor of New Jersey (D)",
+   "asked": "Are you running for president in 2028?",
+   "seg": 1,
+   "num": "1",
+   "src": "1:clip.mp4"
+  },
+  {
+   "speaker": "Kristen Welker",
+   "at": 23.04,
+   "label": "Kristen Welker",
+   "who": "<b>Kristen Welker</b> NBC moderator",
+   "asked": "Are you running for president in 2028?",
+   "question": true,
+   "answerer": "Rahm Emanuel",
+   "seg": 2,
+   "num": "2",
+   "src": "2:clip.mp4"
+  },
+  {
+   "speaker": "Rahm Emanuel",
+   "at": 37.56,
+   "label": "Kristen Welker",
+   "who": "<b>Rahm Emanuel</b> Former ambassador to Japan (D)",
+   "asked": "Are you running for president in 2028?",
+   "seg": 2,
+   "num": "2",
+   "src": "2:clip.mp4"
+  },
+  {
+   "speaker": "Jonathan Karl",
+   "at": 49.65,
+   "label": "Jonathan Karl",
+   "who": "<b>Jonathan Karl</b> ABC anchor",
+   "asked": "Are you running for president in 2028?",
+   "question": true,
+   "answerer": "Jamie Raskin",
+   "seg": 3,
+   "num": "3",
+   "src": "3:clip.mp4"
+  },
+  {
+   "speaker": "Jamie Raskin",
+   "at": 58.15,
+   "label": "Jonathan Karl",
+   "who": "<b>Jamie Raskin</b> Representative (D-Md.)",
+   "asked": "Are you running for president in 2028?",
+   "seg": 3,
+   "num": "3",
+   "src": "3:clip.mp4"
+  },
+  {
+   "speaker": "Jonathan Karl",
+   "at": 60.65,
+   "label": "Jonathan Karl",
+   "who": "<b>Jonathan Karl</b> ABC anchor",
+   "asked": "Are you running for president in 2028?",
+   "question": true,
+   "answerer": "Jamie Raskin",
+   "seg": 3,
+   "num": "3",
+   "src": "3:clip.mp4"
+  },
+  {
+   "speaker": "Jamie Raskin",
+   "at": 61.92,
+   "label": "Jonathan Karl",
+   "who": "<b>Jamie Raskin</b> Representative (D-Md.)",
+   "asked": "Are you running for president in 2028?",
+   "seg": 3,
+   "num": "3",
+   "src": "3:clip.mp4"
+  },
+  {
+   "speaker": "Jonathan Karl",
+   "at": 71.54,
+   "label": "Jonathan Karl",
+   "who": "<b>Jonathan Karl</b> ABC anchor",
+   "asked": "Are you running for president in 2028?",
+   "question": true,
+   "answerer": "Jamie Raskin",
+   "seg": 3,
+   "num": "3",
+   "src": "3:clip.mp4"
+  },
+  {
+   "speaker": "Jamie Raskin",
+   "at": 73.1,
+   "label": "Jonathan Karl",
+   "who": "<b>Jamie Raskin</b> Representative (D-Md.)",
+   "asked": "Are you running for president in 2028?",
+   "seg": 3,
+   "num": "3",
+   "src": "3:clip.mp4"
+  },
+  {
+   "speaker": "Jonathan Karl",
+   "at": 81.393,
+   "label": "Jonathan Karl",
+   "who": "<b>Jonathan Karl</b> ABC anchor",
+   "asked": "Are you running for president in 2028?",
+   "question": true,
+   "answerer": "Gina Raimondo",
+   "seg": 4,
+   "num": "4",
+   "src": "4:clip.mp4"
+  },
+  {
+   "speaker": "Gina Raimondo",
+   "at": 88.473,
+   "label": "Jonathan Karl",
+   "who": "<b>Gina Raimondo</b> Former Commerce Secretary (D)",
+   "asked": "Are you running for president in 2028?",
+   "seg": 4,
+   "num": "4",
+   "src": "4:clip.mp4"
+  },
+  {
+   "speaker": "Jonathan Karl",
+   "at": 104.273,
+   "label": "Jonathan Karl",
+   "who": "<b>Jonathan Karl</b> ABC anchor",
+   "asked": "Are you running for president in 2028?",
+   "question": true,
+   "answerer": "Gina Raimondo",
+   "seg": 4,
+   "num": "4",
+   "src": "4:clip.mp4"
+  },
+  {
+   "speaker": "Gina Raimondo",
+   "at": 109.093,
+   "label": "Jonathan Karl",
+   "who": "<b>Gina Raimondo</b> Former Commerce Secretary (D)",
+   "asked": "Are you running for president in 2028?",
+   "seg": 4,
+   "num": "4",
+   "src": "4:clip.mp4"
+  },
+  {
+   "speaker": "Jonathan Karl",
+   "at": 118.253,
+   "label": "Jonathan Karl",
+   "who": "<b>Jonathan Karl</b> ABC anchor",
+   "asked": "Are you running for president in 2028?",
+   "question": true,
+   "answerer": "Gina Raimondo",
+   "seg": 4,
+   "num": "4",
+   "src": "4:clip.mp4"
+  }
+ ],
+ "slates": [
+  {
+   "at": 20.0,
+   "secs": 3.0,
+   "num": "1",
+   "name": "Mikie Sherrill",
+   "role": "Governor of New Jersey (D)",
+   "rows": [
+    {
+     "stamp": "Answered",
+     "c": "o"
+    }
+   ],
+   "line": "“I am not planning to run for president.”"
+  },
+  {
+   "at": 46.6,
+   "secs": 3.0,
+   "num": "2",
+   "name": "Rahm Emanuel",
+   "role": "Former ambassador to Japan (D)",
+   "rows": [
+    {
+     "stamp": "Ducked",
+     "c": ""
+    }
+   ],
+   "line": "At 1% in the poll: “Try to get to two.”"
+  },
+  {
+   "at": 77.933,
+   "secs": 3.0,
+   "num": "3",
+   "name": "Jamie Raskin",
+   "role": "Representative (D-Md.)",
+   "rows": [
+    {
+     "stamp": "Ducked",
+     "c": ""
+    }
+   ],
+   "line": "Won't say what Pelosi told him. On a run: “I would look at that.”"
+  },
+  {
+   "at": 121.2,
+   "secs": 3.0,
+   "num": "4",
+   "name": "Gina Raimondo",
+   "role": "Former Commerce Secretary (D)",
+   "rows": [
+    {
+     "stamp": "Ducked",
+     "c": ""
+    }
+   ],
+   "line": "Asked twice: “I'm the CEO of Raise Us.”"
+  }
+ ],
+ "count_segs": [],
+ "answer_row": {
+  "ducked": 7,
+  "answered": [
+   1
+  ]
+ },
+ "hold": {
+  "secs": 0
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmustimes.com",
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered"
+ },
+ "narration_mode": "none",
+ "compiled_from": [
+  {
+   "spec": "sherrill/spec-v1.json",
+   "credit": "CNN, State of the Union"
+  },
+  {
+   "spec": "emanuel/spec-v1.json",
+   "credit": "NBC News, Meet the Press"
+  },
+  {
+   "spec": "raskin/spec-v1.json",
+   "credit": "ABC News, This Week"
+  },
+  {
+   "spec": "raimondo/spec-v1.json",
+   "credit": "ABC News, This Week"
+  }
+ ],
+ "question": "Are you running for president in 2028?",
+ "dash": {
+  "lean": false,
+  "emptyBox": false,
+  "emptyHeat": false,
+  "straightChip": false,
+  "clearAtUncalled": true
+ },
+ "env": {
+  "fps": 15,
+  "v": "1149739740011888766786656855766287597576287665676666410002709777767887858978889867850698875486620000882288607964632000000011688652000011134111344997300000000899987400111886889887787168888875237777722588378777654222773879978978874387874214838835563697798675879878997675312998856896786431138997788767870000000000000000000000000000000000000000000006971268889711488987300007898467877882098208725798736708853057768999810089789988877736888897838506888775668648698731406738967740007993799978508998647797767784377502588987887647658865665100000000043000000000000000000000002986816188500004267279587870856779914351018833779988765992994566078996897784882245109842798899999707898799772238988647888878537618663000000000000000000000000000000000000000000000000687188738884778866610797388771698962000000896006996897372189952776000000697179964477852672778698760511298466351676267777457774663587989997989879996498278899772688719861068998995798610076897876997878998976699798687540499998899989999769789787655977837672998550371000876727776658600005888687857725975662076714714672649886985007744085898528823747767557763789697886898825637637866769828832782000698767917278660876664673583665520000000000000000000000000000000000000000000000009986104599979998611002898266361794265520000000000000003887783508755300000000000000000000000000000000000111000000099998003598884736725775666356667777677786775787365587688669980567505660089606175275477850199876699327700699987210000000003998997734777788698686766628999820079985000000009970666447665676101994997575778414992778336652666666100000000000000008784998999875333688888668998400566775766410000000000000000000000000000045898407888886765068589967884899601266776277588556765168874000000000569877887076017777788337777766623874476858550797167764757987665300000299999830000000018978677198583997599750099996000000000000000000000000000000000000000000000"
+ }
+}

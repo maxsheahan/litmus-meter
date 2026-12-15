@@ -1,0 +1,50 @@
+{
+ "scored_at": "2026-12-13T18:34:25.096Z",
+ "cost_usd": 0,
+ "lines": {
+  "odds-3": {
+   "status": "scored",
+   "score": 1.7,
+   "dial": "downplaying",
+   "move": "both",
+   "dial_reason": "Answers the 1% poll question with reassurance, \"nowhere else to go but up\", and \"I'm in good company\", shrinking the low number rather than saying how to overcome it.",
+   "reason": "light, self-deprecating spin in \"nowhere else to go but up\" and \"good company\" with no loaded words",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "there's nowhere else to go but up"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "Look, there's nowhere else to go but up, and I'm in good company."
+  },
+  "odds-1": {
+   "status": "scored",
+   "score": 1.2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"Try to get to two\" states a small plan and accepts the 1% figure rather than shrinking it.",
+   "reason": "a short, self-deprecating quip naming a modest goal with no loaded words",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "Try to get to two."
+  },
+  "odds-2": {
+   "status": "noclaim",
+   "score": 1.1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "Filler transition \"here's very simple\" that only introduces the answer and says nothing about the poll odds.",
+   "reason": "a plain transition, \"here's very simple,\" that sets up an answer without asserting anything",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "Look, here's very simple."
+  }
+ }
+}

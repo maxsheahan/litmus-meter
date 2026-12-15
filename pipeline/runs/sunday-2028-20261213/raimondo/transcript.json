@@ -1,0 +1,186 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | AMX_INT8 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": false,
+		"vocab": 51864,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/root/shorts-env/models/ggml-small.en.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:03,640"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 3640
+			},
+			"text": " - And before you go, very simple question."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:03,640",
+				"to": "00:00:05,080"
+			},
+			"offsets": {
+				"from": 3640,
+				"to": 5080
+			},
+			"text": " Are you running for president?"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:08,040",
+				"to": "00:00:09,480"
+			},
+			"offsets": {
+				"from": 8040,
+				"to": 9480
+			},
+			"text": " - Well, I think, you know, Jonathan,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:09,480",
+				"to": "00:00:11,740"
+			},
+			"offsets": {
+				"from": 9480,
+				"to": 11740
+			},
+			"text": " I'm running a new organization called Raise Us"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:11,740",
+				"to": "00:00:15,600"
+			},
+			"offsets": {
+				"from": 11740,
+				"to": 15600
+			},
+			"text": " and I'm obsessed with this issue of getting workers through"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:15,600",
+				"to": "00:00:17,840"
+			},
+			"offsets": {
+				"from": 15600,
+				"to": 17840
+			},
+			"text": " to an AI economy without losing their jobs."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:17,840",
+				"to": "00:00:20,080"
+			},
+			"offsets": {
+				"from": 17840,
+				"to": 20080
+			},
+			"text": " So that's where my focus is,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:20,080",
+				"to": "00:00:23,300"
+			},
+			"offsets": {
+				"from": 20080,
+				"to": 23300
+			},
+			"text": " which I think will be a critical issue in '28."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:23,300",
+				"to": "00:00:26,360"
+			},
+			"offsets": {
+				"from": 23300,
+				"to": 26360
+			},
+			"text": " - So was that a no, a yes, a maybe?"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:28,160",
+				"to": "00:00:30,480"
+			},
+			"offsets": {
+				"from": 28160,
+				"to": 30480
+			},
+			"text": " - That's a, I'm the CEO of Raise Us"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:30,480",
+				"to": "00:00:32,600"
+			},
+			"offsets": {
+				"from": 30480,
+				"to": 32600
+			},
+			"text": " and I'm gonna do everything I can"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:32,600",
+				"to": "00:00:34,580"
+			},
+			"offsets": {
+				"from": 32600,
+				"to": 34580
+			},
+			"text": " to get Americans to an AI economy"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:34,580",
+				"to": "00:00:37,320"
+			},
+			"offsets": {
+				"from": 34580,
+				"to": 37320
+			},
+			"text": " and make sure everybody has a place in it and a job in it."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:37,320",
+				"to": "00:00:40,000"
+			},
+			"offsets": {
+				"from": 37320,
+				"to": 40000
+			},
+			"text": " - All right, sounds like a potential platform."
+		}
+	]
+}

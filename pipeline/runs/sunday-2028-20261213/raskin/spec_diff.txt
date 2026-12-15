@@ -1,0 +1,20 @@
+spec_diff: spec-v1.json against /home/user/litmus-meter/pipeline/reference/spec-reference-v1.json
+  justified  answer_row: added: {"ducked": 3, "answered": ["pelosi-4", "pelosi-5"]}  -- D1 duck reading
+  justified  card.answers_page: added: "lines"  -- template-meter63+ structure (kind C same-question segment; its card is never shown, compile_spec.py draws the slate)
+  justified  card.columns: added: [{"speaker": "Jamie Raskin", "name": "Jamie Raskin", "role": "Representative (D-  -- template-meter63+ structure (kind C same-question segment; its card is never shown, compile_spec.py draws the slate)
+  justified  card.header: added: {"label": "Jonathan Karl", "text": "Did Pelosi urge you to run in 2028?"}  -- template-meter63+ structure (kind C same-question segment; its card is never shown, compile_spec.py draws the slate)
+  justified  card.lean: true -> false  -- template-meter63+ structure (kind C same-question segment; its card is never shown, compile_spec.py draws the slate)
+  justified  card.moves: true -> false  -- template-meter63+ structure (kind C same-question segment; its card is never shown, compile_spec.py draws the slate)
+  justified  card.pages: added: [{"id": "lines", "title": "Line by line", "at": 0.0}]  -- template-meter63+ structure (kind C same-question segment; its card is never shown, compile_spec.py draws the slate)
+  justified  card.parts: added: false  -- template-meter63+ structure (kind C same-question segment; its card is never shown, compile_spec.py draws the slate)
+  justified  card.receipts: added: {"Jamie Raskin": []}  -- template-meter63+ structure (kind C same-question segment; its card is never shown, compile_spec.py draws the slate)
+  justified  card.verdict: added: {}  -- template-meter63+ structure (kind C same-question segment; its card is never shown, compile_spec.py draws the slate)
+  justified  clips: added: [{"speaker": "Jonathan Karl", "at": 0.05, "label": "Jonathan Karl", "who": "<b>J  -- one clip per speaking turn: the host's questions sit under the host's own name line
+  justified  hold.secs: 24.0 -> 18.2  -- kind C segment: no report card hold; compile_spec.py sets the slate
+  justified  template: "template-meter65.html" -> "template-meter66.html"  -- template-meter66.html (v67 on main)
+  justified  lines[].chips: line key the reference does not carry  -- D1 duck reading: every line read as Ducked carries the duck chip
+  justified  lines[].id: line key the reference does not carry  -- template-meter63+ structure (kind C same-question segment; its card is never shown, compile_spec.py draws the slate)
+  justified  lines[].short: line key the reference does not carry  -- template-meter63+ structure (kind C same-question segment; its card is never shown, compile_spec.py draws the slate)
+  justified  lines[].who: line key the reference does not carry  -- template-meter63+ structure (kind C same-question segment; its card is never shown, compile_spec.py draws the slate)
+  unused     deviations['lines[].marks'] (nothing differs there; remove it)
+PASS: 0 unjustified or failing, 17 justified

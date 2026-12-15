@@ -1,0 +1,50 @@
+{
+ "scored_at": "2026-12-13T18:34:25.314Z",
+ "cost_usd": 0,
+ "lines": {
+  "raise-1": {
+   "status": "scored",
+   "score": 1.5,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A statement of her current work and priorities in answer to a question about the future; not fully answering is not downplaying.",
+   "reason": "Plain self-description of her organization and its focus, with only the warm word obsessed adding tilt.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "ethos",
+   "text": "Well, I think, you know, Jonathan, I'm running a new organization called Raise Us, and I'm obsessed with this issue of getting workers through to an AI economy without losing their job."
+  },
+  "raise-2": {
+   "status": "scored",
+   "score": 1.4,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "States her focus and a belief about '28; not fully answering a question about running is not, by itself, downplaying.",
+   "reason": "Plain statement of focus with a hedged opinion, \"I think will be a critical issue\".",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "So that's where my focus is, which I think will be a critical issue in '28."
+  },
+  "raise-3": {
+   "status": "scored",
+   "score": 1.6,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "States her role and an intent (\"gonna do everything I can\") in reply to a question about running, not a charge or failure; not answering is not downplaying.",
+   "reason": "plain statement of role and intent, with mild warmth in \"everything I can\" and \"everybody has a place\"",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "I'm the CEO of Raise Us"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "That's a, I'm the CEO of Raise Us, and I'm gonna do everything I can to get Americans to an AI economy and make sure everybody has a place in it and a job in it."
+  }
+ }
+}

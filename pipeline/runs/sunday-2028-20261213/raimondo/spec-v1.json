@@ -1,0 +1,365 @@
+{
+ "template": "template-meter66.html",
+ "speaker": "Gina Raimondo",
+ "occasion": "ABC News, This Week · Dec. 13, 2026",
+ "voice": {
+  "file": "clip.mp4",
+  "video": "clip.mp4",
+  "start": 0.0,
+  "end": 40.26,
+  "fade_out": 0.04,
+  "cut_note": "clip.mp4 = ABC News's own video of the This Week interview (abcnews.go.com/ThisWeek/video/x-138884241), source section 7:12-8:07, two pieces: src 7.25-25.03 (clip 0-17.78) and src 30.85-53.33 (clip 17.78-40.30). One internal cut, both ends in measured silence: it drops one sentence (about 6 s) about her own family after 'without losing their job,' and before 'So that's where my focus is'. Karl's question, his follow-up and both her answers are whole."
+ },
+ "source_line": "Video and audio: ABC News, This Week, December 13, 2026. Scored by the LITMUS meter on December 13.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "Jonathan Karl",
+   "text": "And before you go, very simple question. Are you running for president?",
+   "at": 0.46,
+   "until": 4.5,
+   "who": "<b>Jonathan Karl</b> ABC anchor"
+  },
+  {
+   "speaker": "Gina Raimondo",
+   "text": "Well, I think, you know, Jonathan, I'm running a new organization called Raise Us,",
+   "at": 7.54,
+   "until": 11.68,
+   "who": "<b>Gina Raimondo</b> Former Commerce Secretary (D)",
+   "id": "raise-1",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "Raise Us",
+   "claim": true,
+   "heat": 1.5,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "ethos",
+   "use": "plain"
+  },
+  {
+   "speaker": "Gina Raimondo",
+   "text": "and I'm obsessed with this issue of getting workers through to an AI economy without losing their job.",
+   "at": 11.74,
+   "until": 17.74,
+   "who": "<b>Gina Raimondo</b> Former Commerce Secretary (D)",
+   "id": "raise-1",
+   "chips": [],
+   "short": "Raise Us",
+   "claim": true,
+   "heat": 1.5,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "appeal": "ethos",
+   "use": "plain",
+   "cont": true
+  },
+  {
+   "speaker": "Gina Raimondo",
+   "text": "So that's where my focus is, which I think will be a critical issue in '28.",
+   "at": 17.9,
+   "until": 22.28,
+   "who": "<b>Gina Raimondo</b> Former Commerce Secretary (D)",
+   "id": "raise-2",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "Critical issue in '28",
+   "claim": true,
+   "heat": 1.4,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain"
+  },
+  {
+   "speaker": "Jonathan Karl",
+   "text": "So was that a no, a yes, a maybe?",
+   "at": 23.34,
+   "until": 26.12,
+   "who": "<b>Jonathan Karl</b> ABC anchor"
+  },
+  {
+   "speaker": "Gina Raimondo",
+   "text": "That's a, I'm the CEO of Raise Us,",
+   "at": 28.16,
+   "until": 30.42,
+   "who": "<b>Gina Raimondo</b> Former Commerce Secretary (D)",
+   "id": "raise-3",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "CEO of Raise Us",
+   "claim": true,
+   "heat": 1.6,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "I'm the CEO of Raise Us"
+   },
+   "appeal": "ethos",
+   "use": "plain",
+   "marks": [
+    {
+     "words": "CEO of Raise Us",
+     "at0": 29.66,
+     "at1": 30.48
+    }
+   ]
+  },
+  {
+   "speaker": "Gina Raimondo",
+   "text": "and I'm gonna do everything I can to get Americans to an AI economy",
+   "at": 30.48,
+   "until": 34.52,
+   "who": "<b>Gina Raimondo</b> Former Commerce Secretary (D)",
+   "id": "raise-3",
+   "chips": [],
+   "short": "CEO of Raise Us",
+   "claim": true,
+   "heat": 1.6,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "appeal": "ethos",
+   "use": "plain",
+   "cont": true
+  },
+  {
+   "speaker": "Gina Raimondo",
+   "text": "and make sure everybody has a place in it and a job in it.",
+   "at": 34.58,
+   "until": 36.88,
+   "who": "<b>Gina Raimondo</b> Former Commerce Secretary (D)",
+   "id": "raise-3",
+   "chips": [],
+   "short": "CEO of Raise Us",
+   "claim": true,
+   "heat": 1.6,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "appeal": "ethos",
+   "use": "plain",
+   "cont": true
+  },
+  {
+   "speaker": "Jonathan Karl",
+   "text": "All right, sounds like a potential platform.",
+   "at": 37.32,
+   "until": 39.76,
+   "who": "<b>Jonathan Karl</b> ABC anchor"
+  }
+ ],
+ "card": {
+  "pages": [
+   {
+    "id": "lines",
+    "title": "Line by line",
+    "at": 0.0
+   }
+  ],
+  "columns": [
+   {
+    "speaker": "Gina Raimondo",
+    "name": "Gina Raimondo",
+    "role": "Former Commerce Secretary (D)",
+    "answers": {
+     "ducked": 3,
+     "asked": 3
+    }
+   }
+  ],
+  "verdict": {},
+  "receipts": {
+   "Gina Raimondo": []
+  },
+  "header": {
+   "label": "Jonathan Karl",
+   "text": "Are you running for president?"
+  },
+  "answers_page": "lines",
+  "parts": false,
+  "moves": false,
+  "lean": false,
+  "noUse": true,
+  "gap": 28
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmustimes.com",
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered"
+ },
+ "hold": {
+  "secs": 18.2
+ },
+ "reference_note": "Built from pipeline/reference/spec-reference-v1.json for a kind C same-question segment (sunday-2028-20261213).",
+ "clips": [
+  {
+   "speaker": "Jonathan Karl",
+   "at": 0.46,
+   "label": "Jonathan Karl",
+   "who": "<b>Jonathan Karl</b> ABC anchor",
+   "asked": "Are you running for president?",
+   "question": true,
+   "answerer": "Gina Raimondo"
+  },
+  {
+   "speaker": "Gina Raimondo",
+   "at": 7.54,
+   "label": "Jonathan Karl",
+   "who": "<b>Gina Raimondo</b> Former Commerce Secretary (D)",
+   "asked": "Are you running for president?"
+  },
+  {
+   "speaker": "Jonathan Karl",
+   "at": 23.34,
+   "label": "Jonathan Karl",
+   "who": "<b>Jonathan Karl</b> ABC anchor",
+   "asked": "Are you running for president?",
+   "question": true,
+   "answerer": "Gina Raimondo"
+  },
+  {
+   "speaker": "Gina Raimondo",
+   "at": 28.16,
+   "label": "Jonathan Karl",
+   "who": "<b>Gina Raimondo</b> Former Commerce Secretary (D)",
+   "asked": "Are you running for president?"
+  },
+  {
+   "speaker": "Jonathan Karl",
+   "at": 37.32,
+   "label": "Jonathan Karl",
+   "who": "<b>Jonathan Karl</b> ABC anchor",
+   "asked": "Are you running for president?",
+   "question": true,
+   "answerer": "Gina Raimondo"
+  }
+ ],
+ "answer_row": {
+  "ducked": 3,
+  "answered": []
+ },
+ "deviations": {
+  "clips": "one clip per speaking turn: the host's questions sit under the host's own name line",
+  "answer_row": "D1 duck reading",
+  "hold.secs": "kind C segment: no report card hold; compile_spec.py sets the slate",
+  "lines[].chips": "D1 duck reading: every line read as Ducked carries the duck chip",
+  "template": "template-meter66.html (v67 on main)",
+  "card.columns": "template-meter63+ structure (kind C same-question segment; its card is never shown, compile_spec.py draws the slate)",
+  "card.header": "template-meter63+ structure (kind C same-question segment; its card is never shown, compile_spec.py draws the slate)",
+  "card.pages": "template-meter63+ structure (kind C same-question segment; its card is never shown, compile_spec.py draws the slate)",
+  "card.parts": "template-meter63+ structure (kind C same-question segment; its card is never shown, compile_spec.py draws the slate)",
+  "card.receipts": "template-meter63+ structure (kind C same-question segment; its card is never shown, compile_spec.py draws the slate)",
+  "card.verdict": "template-meter63+ structure (kind C same-question segment; its card is never shown, compile_spec.py draws the slate)",
+  "card.answers_page": "template-meter63+ structure (kind C same-question segment; its card is never shown, compile_spec.py draws the slate)",
+  "card.lean": "template-meter63+ structure (kind C same-question segment; its card is never shown, compile_spec.py draws the slate)",
+  "card.moves": "template-meter63+ structure (kind C same-question segment; its card is never shown, compile_spec.py draws the slate)",
+  "lines[].id": "template-meter63+ structure (kind C same-question segment; its card is never shown, compile_spec.py draws the slate)",
+  "lines[].short": "template-meter63+ structure (kind C same-question segment; its card is never shown, compile_spec.py draws the slate)",
+  "lines[].who": "template-meter63+ structure (kind C same-question segment; its card is never shown, compile_spec.py draws the slate)",
+  "lines[].marks": "add_marks.py from picks.json",
+  "lines[].cont": "long answer captions split into timed chunks of one claim (splitcap.py) so the caption stays clear of the name line"
+ },
+ "asked": "Are you running for president?",
+ "report": {
+  "style": "not scored",
+  "heat": 1.5,
+  "band": "Proportionate",
+  "dims": [
+   [
+    "framing",
+    "How he framed it",
+    1.5,
+    false
+   ],
+   [
+    "language",
+    "Loaded words",
+    1.5,
+    false
+   ],
+   [
+    "sourcing",
+    "One-sided",
+    1.5,
+    false
+   ],
+   [
+    "fallacies",
+    "Faulty reasoning",
+    1.5,
+    false
+   ],
+   [
+    "structure",
+    "Built for effect",
+    1.5,
+    false
+   ]
+  ],
+  "fallacies": [],
+  "moves": [
+   {
+    "label": "Selective answer",
+    "n": 1
+   }
+  ],
+  "appeals": {
+   "facts": 1,
+   "trust": 2,
+   "emotion": 0
+  },
+  "hottest": {
+   "score": 1.6,
+   "text": "That's a, I'm the CEO of Raise Us,"
+  },
+  "use": {
+   "numbers": 1,
+   "narrower": 0,
+   "credit": 0,
+   "bigger": 0,
+   "plain": 3
+  },
+  "run": {
+   "dial": "video-dial.json",
+   "readings": "video-readings.json",
+   "verdict": "verdict.json"
+  }
+ },
+ "target": {
+  "smaller": "",
+  "bigger": "",
+  "source": "calls-3run.json: no line made smaller or bigger (all straight)",
+  "scope": "line",
+  "from_at": 0.0
+ }
+}
