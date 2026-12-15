@@ -12,6 +12,24 @@ column is built to run hot and makes the news look calm beside it. The reference
 once Reason's column is out, so it would not qualify today. Then the end card. About 50 s.
 Text and the theme only: no narration (Max 2026-12-11; narration is the deep-dive video's alone).
 
+## The arc (Max 2026-12-15, 1:45 PM PT)
+
+Max: "I like how John Oliver digs deep ... our strongest part, I think, is if you only read this, you would think that.
+But if you read these other things, you would get a full picture ... okay, I kind of know about this. Oh, I didn't know
+that. Oh my God, that's crazy." Every episode follows this arc, every line grounded in the headlines' own words:
+
+1. **I know this.** Hook (ONE <NOUN>. SEVEN HEADLINES.), the event in one verified sentence, the plainest headline.
+2. **If you only read <outlet A>...** what its headline alone would leave you thinking (its subject, its verb).
+3. **If you only read <outlet B>...** the opposite impression from another headline.
+4. **I didn't know that.** The seven side by side on the one thing that moves (verbs, the subject, a name), calm to hot,
+   each with outlet and heat.
+5. **That's crazy.** The pattern the comparison reveals (who is the actor by lean, how a name slides), stated only as
+   what the headlines say, never as intent.
+6. **The full picture.** What all seven agree on, and what only some put in the headline.
+7. The spread on one scale, then the end card.
+Careful wording: "the headline makes Russia the actor", never "the outlet wants you to think". Draft the arc as TEXT for
+Max's approval, with all seven scores, before any still or render (Max 2026-12-15: usage).
+
 ## Thumbnail (the franchise identity)
 
 Canonical reference: `reference/seven-headlines/one-vote-thumb.png` (Max's thumbnail for the reference episode, sent
