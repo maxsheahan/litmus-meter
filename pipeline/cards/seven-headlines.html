@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<!-- seven-headlines: the ONE <EVENT>. SEVEN HEADLINES. franchise (Max 2026-12-15: a permanent recurring format).
+     One event, seven outlets' own headlines, verbatim, each with the LITMUS heat of that report, calmest first so the
+     video builds to the hottest; then the spread on one scale; then the end card. Text and the theme only (narration
+     off, Max 2026-12-11). The first frame after the intro lands IS the thumbnail design (Max 2026-12-13: every Short opens
+     on its thumbnail). No numbering (Max 2026-12-10): progress is seven dots, not "1 of 7". Every hit sits on the
+     Straight bed's beat grid (91 BPM: beats at 0.465 + k*0.661 s, hits 0.03 s early); the music is never edited.
+     Data from tools/seven_data.py. Driven by tools/seven_video.mjs: setData(d) -> seconds, frame(t). -->
+<html><head><meta charset=utf-8>
+<style>
+@font-face{font-family:A;src:url(FONTS/archivo/files/archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:N;font-weight:500;src:url(FONTS/newsreader/files/newsreader-latin-500-normal.woff2)}
+@font-face{font-family:I;font-weight:600;src:url(FONTS/instrument-sans/files/instrument-sans-latin-600-normal.woff2)}
+:root{--ink:#1E1F22;--paper:#F1F0ED;--down:#2F7F86;--up:#C05A16;--mute:#63646A}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#23252a;color:var(--paper)}
+#bg{position:absolute;inset:-80px;background:radial-gradient(ellipse at 30% 30%,#4a4c52 0,#2c2e33 50%,#1b1c20 100%)}
+#tint{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse at 50% 40%,var(--tc,#C05A16) 0,transparent 70%)}
+.seg{position:absolute;inset:0;opacity:0}
+.mk{display:flex;align-items:center;gap:12px;font-family:A;font-weight:900;font-size:30px;letter-spacing:.2em;color:var(--paper)}
+.ramp{display:flex;gap:5px;align-items:flex-end}.ramp i{width:10px;height:28px;border-radius:2px;transform-origin:50% 100%}
+.big{font-family:A;font-weight:900;font-stretch:70%;text-transform:uppercase;line-height:.88;font-size:178px;white-space:nowrap}
+.big.two{color:var(--up)}
+.ev{font-family:N;font-weight:500;font-size:50px;line-height:1.14;color:#E4E3DF}
+.tag{position:absolute;left:60px;top:250px;font-family:A;font-weight:900;font-stretch:80%;font-size:40px;letter-spacing:.16em;display:flex;align-items:center;gap:14px}
+.tag b{display:inline-block;width:14px;height:44px;background:var(--paper)}
+/* intro outlet strip */
+#strip{position:absolute;left:60px;width:828px;display:flex;flex-direction:column;gap:12px}
+.sx{display:flex;align-items:center;gap:16px;height:58px}
+.sx .sw{width:58px;height:58px;border-radius:6px}
+.sx span{font-family:A;font-weight:900;font-stretch:78%;font-size:44px;text-transform:uppercase;letter-spacing:.02em}
+/* headline card */
+.card{position:absolute;left:60px;width:828px;top:470px;background:var(--paper);color:var(--ink);border-top:14px solid var(--ink);padding:26px 30px 34px}
+.card .who{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:16px}
+.card .on{font-family:A;font-weight:900;font-stretch:78%;font-size:52px;text-transform:uppercase;line-height:1}
+.card .ln{font-family:I;font-weight:600;font-size:28px;color:var(--mute);margin-top:6px}
+.card .hdl{font-family:N;font-weight:500;font-size:88px;line-height:1.08}
+.chip{font-family:A;font-weight:900;font-size:40px;letter-spacing:.06em;color:#fff;padding:8px 18px 6px;border-radius:6px;text-transform:uppercase;white-space:nowrap}
+.op{display:inline-block;font-family:A;font-weight:900;font-size:26px;letter-spacing:.12em;background:var(--ink);color:var(--paper);padding:4px 10px;margin-left:10px;vertical-align:middle}
+mark{background:none;color:inherit;box-shadow:inset 0 -22px 0 rgba(192,90,22,.5)}
+#dots{position:absolute;left:60px;top:1420px;display:flex;gap:18px}
+#dots i{width:30px;height:30px;border-radius:50%;border:4px solid var(--paper);display:block}
+/* spread */
+#axis{position:absolute;left:60px;width:828px;top:520px}
+#scale{position:absolute;left:330px;right:0;top:-90px;display:flex;justify-content:space-between;font-family:A;font-weight:900;font-size:30px;letter-spacing:.16em}
+.lane{position:absolute;left:0;right:0;height:80px;display:flex;align-items:center}
+.lane .nm{width:330px;font-family:A;font-weight:800;font-stretch:78%;font-size:42px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lane .tr{position:relative;flex:1;height:16px;background:#3b3d43;border-radius:6px}
+.lane .bar{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.lane .dot{position:absolute;top:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;border:5px solid var(--paper)}
+.lane .v{position:absolute;top:-50px;font-family:A;font-weight:900;font-size:36px;transform:translateX(-50%)}
+#sum{position:absolute;left:60px;width:828px;font-family:N;font-weight:500;font-size:52px;line-height:1.14}
+/* end */
+#endurl{font-family:A;font-weight:900;font-stretch:76%;font-size:104px;text-transform:lowercase}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+</style></head><body>
+<div id=bg></div><div id=tint></div>
+<!-- S0 intro = the thumbnail design -->
+<div class=seg id=s0>
+  <div class=mk style="position:absolute;left:60px;top:250px"><span class=ramp id=ramp></span><span>LITMUS</span></div>
+  <div style="position:absolute;left:60px;top:340px;width:828px">
+    <div class=big id=one></div><div class="big two" id=seven>SEVEN HEADLINES.</div>
+    <div class=ev id=ev style="margin-top:34px"></div>
+  </div>
+  <div id=strip></div>
+</div>
+<!-- H headline cards (one segment each; filled in setData) -->
+<div class=seg id=sh><div class=tag><b></b><span id=hlab></span></div>
+  <div class=card id=card><div class=who><div><div class=on id=on></div><div class=ln id=ln></div></div><span class=chip id=chip></span></div><div class=hdl id=hdl></div></div>
+  <div id=dots></div>
+</div>
+<!-- S7 the spread -->
+<div class=seg id=s7><div class=tag><b></b><span id=slab></span></div>
+  <div id=axis><div id=scale><span style="color:var(--down)">CALM</span><span style="color:var(--up)">HOT</span></div></div>
+  <div id=sum></div>
+</div>
+<!-- S8 end -->
+<div class=seg id=s8>
+  <div style="position:absolute;left:60px;top:560px;width:828px;background:var(--paper);border-top:10px solid var(--ink);color:var(--ink);padding:18px 26px 24px">
+    <div class=mk style="color:var(--ink)"><span class=ramp id=ramp2></span><span>LITMUS</span></div>
+    <div id=endline style="margin-top:14px;font-family:A;font-weight:900;font-stretch:76%;text-transform:uppercase;line-height:.95;font-size:84px">Every outlet. Every word. Scored.</div></div>
+  <div style="position:absolute;left:60px;top:1010px" id=endurl>litmustimes.com</div>
+  <div style="position:absolute;left:60px;top:1150px;width:828px;font-family:N;font-size:42px;color:#D8D8D4" id=tagline>LITMUS scores the language, whatever the side.</div>
+</div>
+<div id=flash></div>
+<script>
+const RAMP=["#C0C9CE","#B7AE8E","#C1893C","#C05A16","#AD3118"];const $=id=>document.getElementById(id);
+["ramp","ramp2"].forEach(r=>$(r).innerHTML=RAMP.map(c=>`<i style="background:${c}"></i>`).join(""));
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));const easeOut=x=>1-Math.pow(1-clamp(x),3);
+const back=(x,s=2.2)=>{x=clamp(x)-1;return 1+x*x*((s+1)*x+s)};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const heatColor=h=>RAMP[Math.max(0,Math.min(4,Math.round(h)-1))];
+const G0=0.465,BT=0.661,B=k=>G0+k*BT-0.03;
+const LEAN={"left":"Left","center-left":"Center-left","center":"Center","center-right":"Center-right","right":"Right"};
+let D=null,T=[],TOTAL=0;
+function fit(el,maxH,minPx){let fs=parseFloat(getComputedStyle(el).fontSize);while(el.getBoundingClientRect().height>maxH&&fs>minPx){fs-=2;el.style.fontSize=fs+"px";}}
+function fitW(el,maxW,minPx){let fs=parseFloat(getComputedStyle(el).fontSize);while(el.scrollWidth>maxW&&fs>minPx){fs-=4;el.style.fontSize=fs+"px";}}
+function hiMark(text,words){let h=esc(text);(words||[]).forEach(w=>{const e=esc(w);const i=h.indexOf(e);if(i>=0)h=h.slice(0,i)+"<mark>"+e+"</mark>"+h.slice(i+e.length);});return h;}
+function show(i){const h=D.heads[i];$("on").textContent=h.outlet;$("ln").textContent=(LEAN[h.lean]||"")+(h.opinion?" · opinion":"");
+ $("chip").textContent="Heat "+h.heat.toFixed(1);$("chip").style.background=heatColor(h.heat);$("chip").style.color=h.heat<2.5?"#1E1F22":"#fff";
+ $("hdl").style.fontSize="88px";$("hdl").innerHTML=hiMark(h.title,h.mark);fit($("hdl"),860,44);}
+window.setData=function(d){D=d;
+ $("one").textContent=d.one;fitW($("one"),828,90);fitW($("seven"),828,90);
+ $("ev").textContent=d.event;fit($("ev"),240,36);
+ const sTop=$("ev").getBoundingClientRect().bottom+60;$("strip").style.top=sTop+"px";
+ $("strip").innerHTML=d.heads.map(h=>`<div class=sx><i class=sw style="background:${heatColor(h.heat)}"></i><span>${esc(h.outlet)}</span></div>`).join("");
+ $("hlab").textContent=d.label;
+ $("dots").innerHTML=d.heads.map(()=>"<i></i>").join("");
+ // spread
+ $("slab").textContent=`SAME ${d.noun}. HEAT ${d.heads[0].heat.toFixed(1)} TO ${d.heads[d.heads.length-1].heat.toFixed(1)}.`;
+ $("axis").insertAdjacentHTML("beforeend",d.heads.map((x,i)=>`<div class=lane id=ln${i} style="top:${i*104}px"><div class=nm>${esc(x.outlet)}</div><div class=tr><div class=bar style="background:${heatColor(x.heat)}"></div><div class=dot style="background:${heatColor(x.heat)}"></div><div class=v>${x.heat.toFixed(1)}</div></div></div>`).join(""));
+ $("sum").style.top=(520+d.heads.length*104+20)+"px";$("sum").textContent=d.sum||"";fit($("sum"),1500-(520+d.heads.length*104+20),34);
+ document.querySelectorAll(".tag").forEach(g=>{let fs=40;while(g.scrollWidth>828&&fs>26){fs-=2;g.style.fontSize=fs+"px";}});
+ let k=0;T=[];const seg=(id,beats)=>{T.push({id,k0:k,k1:k+beats});k+=beats;};
+ seg("s0",9);d.heads.forEach((h,i)=>seg("h"+i,Math.max(6,(d.beats||{})["h"+i]||0)));seg("s7",6+Math.ceil(d.heads.length/2)+4);seg("s8",8);
+ TOTAL=B(k)+0.03+(d.tail||2.0);return TOTAL;};
+function inSeg(t,s){const last=s===T[T.length-1];return t>=B(s.k0)-0.02&&(last||t<B(s.k1)-0.02);}
+function slideIn(el,t,t0,dx,dy,dur=0.32){const k=back((t-t0)/dur,1.4);el.style.opacity=t>=t0?1:0;el.style.transform=`translate(${(dx*(1-k)).toFixed(1)}px,${(dy*(1-k)).toFixed(1)}px)`;}
+function pop(el,t,t0,from=1.4,dur=0.22){const k=(t-t0)/dur;if(k<0){el.style.opacity=0;return}el.style.opacity=clamp(k*3);el.style.transform=`scale(${(from+(1-from)*back(k,1.6)).toFixed(4)})`;}
+function kickAt(t,t0){const ks=t-t0,sh=ks>0&&ks<0.3?Math.sin(ks*70)*9*(1-ks/0.3):0;document.body.style.transform=`translate(${sh.toFixed(1)}px,${(sh*0.4).toFixed(1)}px)`;$("flash").style.opacity=ks>0&&ks<0.12?(0.14*(1-ks/0.12)).toFixed(3):0;}
+// thumbnail: everything in the intro landed (seven_video.mjs --thumb)
+window.thumbT=()=>B(8)-0.05;
+window.frame=function(t){if(!D)return;document.body.style.transform="";$("flash").style.opacity=0;$("tint").style.opacity=0;
+ document.querySelectorAll(".seg").forEach(e=>e.style.opacity=0);
+ for(const s of T){if(!inSeg(t,s))continue;const t0=B(s.k0);
+  if(s.id==="s0"){$("s0").style.opacity=1;
+   [...$("ramp").children].forEach((b,i)=>{const kk=back((t-0.12-i*0.05)/0.18,2.6);b.style.transform=`scaleY(${Math.max(0,kk).toFixed(3)})`;});
+   $("one").style.transformOrigin=$("seven").style.transformOrigin="0 70%";
+   pop($("one"),t,B(1),1.5,0.24);pop($("seven"),t,B(2),1.5,0.24);kickAt(t,B(2));slideIn($("ev"),t,B(3),0,60);
+   [...$("strip").children].forEach((e,i)=>slideIn(e,t,B(4)+i*BT/2,-900,0,0.26));}
+  else if(s.id[0]==="h"){const i=+s.id.slice(1);$("sh").style.opacity=1;show(i);const h=D.heads[i];
+   $("tint").style.setProperty("--tc",heatColor(h.heat));$("tint").style.opacity=(0.10+0.06*h.heat).toFixed(3);
+   slideIn($("card"),t,t0,i%2?900:-900,0);pop($("chip"),t,t0+BT,1.6,0.22);$("chip").style.transformOrigin="100% 50%";
+   if(i===D.heads.length-1)kickAt(t,t0+BT);
+   [...$("dots").children].forEach((e,j)=>{e.style.background=j<i?heatColor(D.heads[j].heat):j===i?(t>=t0+BT?heatColor(h.heat):"transparent"):"transparent";e.style.opacity=j<=i?1:0.4;});}
+  else if(s.id==="s7"){$("s7").style.opacity=1;
+   D.heads.forEach((x,i)=>{const L=$("ln"+i),ti=t0+BT*(1+i/2);const kk=easeOut((t-ti)/0.4);L.style.opacity=t>=ti?1:0;const pct=((x.heat-1)/4*100);
+    L.querySelector(".bar").style.width=(pct*kk).toFixed(2)+"%";L.querySelector(".dot").style.left=(pct*kk).toFixed(2)+"%";const v=L.querySelector(".v");v.style.left=(pct*kk).toFixed(2)+"%";v.style.opacity=clamp((t-ti-0.3)/0.15);});
+   slideIn($("sum"),t,t0+BT*(2+Math.ceil(D.heads.length/2)),0,80);}
+  else if(s.id==="s8"){$("s8").style.opacity=1;[...$("ramp2").children].forEach((b,i)=>{const kk=back((t-t0-0.08-i*0.05)/0.18,2.6);b.style.transform=`scaleY(${Math.max(0,kk).toFixed(3)})`;});
+   pop($("endline"),t,t0+BT,1.3,0.22);$("endline").style.transformOrigin="0 50%";pop($("endurl"),t,t0+3*BT,1.5,0.24);$("endurl").style.transformOrigin="0 70%";slideIn($("tagline"),t,t0+5*BT,0,60);kickAt(t,t0+3*BT);}
+ }
+};
+</script></body></html>

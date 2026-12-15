@@ -1,0 +1,71 @@
+# ONE <EVENT>. SEVEN HEADLINES. (recurring franchise)
+
+**Ruling.** Max, 2026-12-15: Seven Headlines becomes a permanent recurring franchise. The reference episode is the Dec 12
+Senate stopgap video ("Thune, Johnson and Rick Scott: how 7 outlets told the shutdown deal", YouTube 2flZfd9j9Lg), which
+Max named "ONE VOTE. SEVEN HEADLINES." (his card pick, 2026-12-15 1:28 PM PT). That video was the deep-dive format; this
+franchise keeps its look and data system and puts the seven headlines at the centre.
+
+**What it is.** One event. Seven outlets' own headlines, word for word, each with the LITMUS heat of that report,
+calmest first so the video builds to the hottest. Then the seven on one scale. Then the end card. About 50 s.
+Text and the theme only: no narration (Max 2026-12-11; narration is the deep-dive video's alone).
+
+## Files
+
+| File | Job |
+|---|---|
+| `cards/seven-headlines.html` | The video: intro (ONE VOTE. / SEVEN HEADLINES. / the event in one line / the seven outlets as heat swatches), seven headline cards, the spread, the end card. Every hit on the Straight bed's beat grid |
+| `tools/seven_data.py` | Picks the seven and gates the brief (below) from the paper's own story |
+| `tools/seven_video.mjs` | Renders silent 1080x1920 30 fps + `-info.json`; `--stills` for checks; `--thumb` writes the thumbnail |
+| `tools/story_mix.py` | The mix, called with `none` for the narration dir (music only, -14..-15 LUFS) |
+| `tools/test_seven_data.py`, `tools/fixtures/seven-stopgap-story.json` | Tests on the reference episode |
+
+## When to make one
+
+- The story has **at least seven outlets with a scored headline** in the paper's own snapshot. Fewer: no episode (the
+  name is a promise; never pad with a second report from the same outlet).
+- **A real spread.** The calmest and the hottest differ by at least 1.0 heat. A story every outlet told at 1.0 to 1.5
+  makes a flat video; pick another.
+- **A known event in plain words**: a vote, a ruling, a speech, a hearing, a firing. The noun goes in the title card.
+- Pick from the day's Deep Dives and wire stories (the paper's pick rule: what leads Drudge and the major papers, known
+  people). The research thread's reporting package (`/mnt/project-files/reporting-packages/<date>/`) names candidates.
+
+## Steps
+
+1. **Base.** Read the story from what is live: `node scripts/live-snapshot.mjs live.json` in litmus-private (it reads
+   the bundle litmustimes.com serves), then write that story's entry to `story.json`. Never a branch build.
+2. **Brief** (`brief.json`), the only words a person or the run writes:
+   - `noun`: one word (`vote`, `ruling`, `speech`).
+   - `event`: one plain sentence of what happened. Every number must appear in the story's event statement or assessment.
+   - `marks`: per outlet, the loaded words in ITS headline to underline, verbatim. Underline only words that carry heat
+     (a charged verb, a value word, a framing the other headlines do not use). The calmest headlines usually get none.
+   - `pick`: only when the story has more than seven outlets and the automatic pick (calmest, hottest, then spread across
+     heat and lean) misses an outlet that matters. Name exactly seven.
+   - `sum` (optional): one line under the spread. A plain fact about the spread, never a verdict on an outlet. Leave it
+     out rather than editorialize.
+3. **Data.** `python3 tools/seven_data.py story.json brief.json data.json`. Gates (exit 1): fewer than seven outlets; a
+   mark not in its headline; a number not in the story; "accurate", "calibrated" or "unproven" (hub ruling 2026-10-08:
+   scoring "is better ... but not perfect"); numbering; a headline over 26 words; no spread.
+4. **Stills first.** `node tools/seven_video.mjs data.json out/silent.mp4 $F --stills` and look at every still: each
+   headline fits its card, marks land on the right words, the opinion tag shows on opinion pieces, nothing outside the
+   safe box (the renderer exits 1 if anything is).
+5. **Render, thumbnail, mix.**
+   `node tools/seven_video.mjs data.json out/silent.mp4 $F`
+   `node tools/seven_video.mjs data.json out/silent.mp4 $F --thumb` (writes `out/silent-thumb.jpg`, the intro's settled
+   frame: the video opens on its thumbnail, Max 2026-12-13)
+   `python3 tools/story_mix.py out/silent.mp4 out/silent-info.json none music/litmus-reading-take3-straight-bd9a4700.mp3 out/final.mp4`
+6. **Package** (`package.json`):
+   - Title: `ONE <NOUN>. SEVEN HEADLINES.: <the event in plain words, naming the people>`. Names, never jobs alone; vary
+     the second half's opening (Max: "Too many of my titles start with Trump").
+   - Description: the event line, "LITMUS scored how 7 outlets headlined it: heat <calmest> to <hottest>.", the
+     story link on litmustimes.com, "LITMUS scores the language, whatever the side."
+   - `social_text`: title line, then "Heat <calmest> (<outlet>) to <hottest> (<outlet>).", then the story link.
+   - Tags: LITMUS, news, Seven Headlines, the people, the topic.
+7. **Review page.** A private artifact page with the 720p faststart cut and the exact thumbnail file that will upload.
+   **Nothing uploads or posts without Max's word.** After his yes, upload unlisted with that thumbnail, then cross-post.
+
+## Checks before it goes to Max
+
+- Every headline on screen matches the outlet's headline in the snapshot, character for character.
+- Every heat matches the story page on litmustimes.com (open the page; a merge or a branch is not the page).
+- The title card's noun matches the event; the event line's numbers match the story.
+- Music only, -14 to -15 LUFS, true peak at most -1.5 dBTP (story_mix.py checks); the end card holds 1 to 2.5 s.
