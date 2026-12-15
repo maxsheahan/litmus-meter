@@ -181,7 +181,7 @@ function drawGuest(g,t){
   if(!g){setRow("ff","PENDING",1);setRow("fa","PENDING",1);setRow("fe","PENDING",1);$("lh").textContent="PENDING";$("lh").classList.add("null");$("ld").textContent="";$("mark").hidden=true;$("band").textContent="pending";$("band").className="A null";$("band").style.left="430px";$("needle").setAttribute("transform","rotate(0)");return}
   const v=track(phTrack,t,0.45);
   if(v===null){$("mark").hidden=true;$("band").textContent="pending";$("band").className="A null";$("band").style.left="430px"}
-  else{$("mark").hidden=false;const x=Math.max(7,Math.min(853,(v+0.9*bounce(t,1))/14*860));$("mark").style.left=x+"px";$("band").className="A"+(g.ph.stale?" stale":"");$("band").textContent=(g.ph.stale?"last line · ":"")+(g.ph.band||"");$("band").style.left=Math.min(730,Math.max(130,x))+"px"}
+  else{$("mark").hidden=false;const x0=v/14*860,x=Math.max(7,Math.min(853,(v+0.9*bounce(t,1))/14*860));$("mark").style.left=x+"px";$("band").className="A"+(g.ph.stale?" stale":"");$("band").textContent=(g.ph.stale?"last line · ":"")+(g.ph.band||"");$("band").style.left=Math.min(730,Math.max(130,x0))+"px"} /* the band word stays put; only the marker bounces (Max 12-15) */
   $("mark").style.opacity=g.ph.stale?0.4:1;
   const e=track(emTrack,t,0.5);$("needle").setAttribute("transform",`rotate(${((e??0)+0.1*bounce(t,2))*72})`);
   $("needle").style.opacity=e===null?0.25:g.emphasis.stale?0.4:1;
