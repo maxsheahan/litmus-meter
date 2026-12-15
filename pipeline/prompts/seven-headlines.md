@@ -9,6 +9,15 @@ franchise keeps its look and data system and puts the seven headlines at the cen
 calmest first so the video builds to the hottest. Then the seven on one scale. Then the end card. About 50 s.
 Text and the theme only: no narration (Max 2026-12-11; narration is the deep-dive video's alone).
 
+## Thumbnail (the franchise identity)
+
+Canonical reference: `reference/seven-headlines/one-vote-thumb.png` (Max's thumbnail for the reference episode, sent
+2026-12-15). Keep its hierarchy on every episode: textured charcoal background; torn newspaper strips left and right; a
+black-and-white photo of the PLACE or THING at the centre (the Capitol dome for a vote) in front of a large burnt-orange
+circle; then, stacked and centred in oversized condensed type, warm off-white `ONE <NOUN>.`, orange `SEVEN`, off-white
+`HEADLINES.`; the LITMUS multicolor mark and wordmark under it. Swap only the photo and the noun per episode. Photo:
+public domain or our own, a building, place or object, never a person and never a generated image of one.
+
 ## Files
 
 | File | Job |
