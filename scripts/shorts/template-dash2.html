@@ -169,14 +169,21 @@ function setup(spec){S=spec;TL=spec.timeline;PAGES=spec.pages;HL=spec.highlights
   buildEnd();return T}
 function modeAt(t){let m=MODES[0]?.mode||"interviewer",since=0,prev=m;for(const x of MODES){if(x.t0<=t){prev=m;m=x.mode;since=x.t0}}return {m,prev,since}}
 function setRow(id,label,isNull){const el=$(id);el.textContent=label;el.classList.toggle("null",!!isNull)}
+/* Reading bounce (as meter66, Max 12-15 "the meters kind of bounced to show that they were actively reading"): while the
+   guest is speaking a line whose reading has not landed yet, marker and needle wobble around the HELD reading, scaled by
+   the tape's speech envelope (spec.env, 0-9 at 15 steps/s). Rests in pauses and stops once the line's reading lands.
+   It never moves toward a future value: the centre is always the reading already shown. */
+function bounce(t,k){const L=(S.lines||[]).find(l=>t>=l.t0-1e-6&&t<l.at);if(!L||!S.env)return 0;
+  const e=(+(S.env.v[Math.floor(t*S.env.fps)]||0))/9,f=Math.floor(t*15),j=Math.sin(f*12.9898+k*78.233)*Math.sin(f*4.1414+k);
+  const settle=Math.min(1,(L.at-t)/0.35);return e*j*settle}
 function drawGuest(g,t){
   drawCells(t);
   if(!g){setRow("ff","PENDING",1);setRow("fa","PENDING",1);setRow("fe","PENDING",1);$("lh").textContent="PENDING";$("lh").classList.add("null");$("ld").textContent="";$("mark").hidden=true;$("band").textContent="pending";$("band").className="A null";$("band").style.left="430px";$("needle").setAttribute("transform","rotate(0)");return}
   const v=track(phTrack,t,0.45);
   if(v===null){$("mark").hidden=true;$("band").textContent="pending";$("band").className="A null";$("band").style.left="430px"}
-  else{$("mark").hidden=false;const x=Math.max(7,Math.min(853,v/14*860));$("mark").style.left=x+"px";$("band").className="A"+(g.ph.stale?" stale":"");$("band").textContent=(g.ph.stale?"last line · ":"")+(g.ph.band||"");$("band").style.left=Math.min(730,Math.max(130,x))+"px"}
+  else{$("mark").hidden=false;const x=Math.max(7,Math.min(853,(v+0.9*bounce(t,1))/14*860));$("mark").style.left=x+"px";$("band").className="A"+(g.ph.stale?" stale":"");$("band").textContent=(g.ph.stale?"last line · ":"")+(g.ph.band||"");$("band").style.left=Math.min(730,Math.max(130,x))+"px"}
   $("mark").style.opacity=g.ph.stale?0.4:1;
-  const e=track(emTrack,t,0.5);$("needle").setAttribute("transform",`rotate(${(e??0)*72})`);
+  const e=track(emTrack,t,0.5);$("needle").setAttribute("transform",`rotate(${((e??0)+0.1*bounce(t,2))*72})`);
   $("needle").style.opacity=e===null?0.25:g.emphasis.stale?0.4:1;
   $("etg").textContent=g.emphasis.pending?"pending":(g.emphasis.direction==="not_applicable"?"no target":g.emphasis.direction==="neutral"?"neutral":g.emphasis.target||"");
   const a=g.appeal;$("lh").textContent=a.pending?"PENDING":a.label;$("lh").classList.toggle("null",!!a.pending||a.label==="NONE IDENTIFIED");

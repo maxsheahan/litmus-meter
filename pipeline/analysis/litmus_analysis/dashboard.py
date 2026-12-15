@@ -228,6 +228,24 @@ def _interviewer_state(an, s, guest):
     return st
 
 
+def speech_envelope(path: str, fps: int = 15) -> dict:
+    """RMS of the clip's audio, `fps` steps a second, scaled 0-9 against the clip's own 95th percentile (same form as the
+    meter66 spec.env). It moves the needle and marker while someone is talking; it never changes a reading."""
+    import array
+    import subprocess
+    sr = 16000
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vn", "-ac", "1", "-ar", str(sr), "-f", "s16le", "-"],
+                         check=True, capture_output=True).stdout
+    a = array.array("h", raw)
+    step = sr // fps
+    rms = []
+    for i in range(0, len(a) - step + 1, step):
+        seg = a[i:i + step]
+        rms.append((sum(x * x for x in seg) / step) ** 0.5)
+    ref = sorted(rms)[int(len(rms) * 0.95)] if rms else 1.0
+    return {"fps": fps, "v": [min(9, round(9 * r / ref)) if ref else 0 for r in rms]}
+
+
 def build_spec(an: dict, meta: dict, video: str | None, meter: dict | None = None) -> dict:
     conv = an["conversation"]
     edits = meta["excerpt"]["edits"]
