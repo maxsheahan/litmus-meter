@@ -2635,13 +2635,15 @@
     "ph": {
      "display": 0.0,
      "band": "Calm",
-     "unit": "E1.a1"
+     "unit": "E1.a1",
+     "stale": true
     },
     "emphasis": {
      "pos": 0.0,
      "direction": "not_applicable",
      "target": "none",
-     "basis": "none"
+     "basis": "none",
+     "stale": true
     },
     "appeal": {
      "label": "NONE IDENTIFIED",
@@ -2960,13 +2962,15 @@
     "ph": {
      "display": 2.1,
      "band": "Grounded",
-     "unit": "E2.u3"
+     "unit": "E2.u3",
+     "stale": true
     },
     "emphasis": {
      "pos": 0.0,
      "direction": "neutral",
      "target": "display of the Commandments",
-     "basis": "none"
+     "basis": "none",
+     "stale": true
     },
     "appeal": {
      "label": "REASONING",
@@ -3017,13 +3021,15 @@
     "ph": {
      "display": 6.3,
      "band": "Mixed Signals",
-     "unit": "E2.u4"
+     "unit": "E2.u4",
+     "stale": true
     },
     "emphasis": {
      "pos": -0.62,
      "direction": "downplay",
      "target": "religious influence of the displays",
-     "basis": "observable_language"
+     "basis": "observable_language",
+     "stale": true
     },
     "appeal": {
      "label": "MIXED",
@@ -3783,13 +3789,15 @@
     "ph": {
      "display": 4.2,
      "band": "Grounded",
-     "unit": "E5.u1"
+     "unit": "E5.u1",
+     "stale": true
     },
     "emphasis": {
      "pos": -0.62,
      "direction": "downplay",
      "target": "effect of the classroom display on students",
-     "basis": "observable_language"
+     "basis": "observable_language",
+     "stale": true
     },
     "appeal": {
      "label": "REASONING",
@@ -3841,13 +3849,15 @@
     "ph": {
      "display": 6.3,
      "band": "Mixed Signals",
-     "unit": "E5.u2"
+     "unit": "E5.u2",
+     "stale": true
     },
     "emphasis": {
      "pos": 0.0,
      "direction": "neutral",
      "target": "the rabbi's objection",
-     "basis": "none"
+     "basis": "none",
+     "stale": true
     },
     "appeal": {
      "label": "REASONING",

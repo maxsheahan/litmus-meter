@@ -85,12 +85,21 @@ def _guest_state(an, ex, s):
     rd = [u for u in units if u["ph"]["reading"]]
     st["ph"] = ({"display": rd[-1]["ph"]["reading"]["display"], "band": rd[-1]["ph"]["reading"]["band"], "unit": rd[-1]["id"]}
                 if rd else {"pending": True})
+    # A reading belongs to the line it scored. While the guest is partway through a later line, the held reading is
+    # marked stale so the screen never pairs line k's words with line k-1's score (the 12-14 roundup bug, where a
+    # duck read one line late). The template dims a stale reading and labels it "last line".
+    live = next((u for u in a["units"] if u["t0"] <= s + 1e-6 < u["t1"]), None)
+    if rd and live is not None and live["id"] != rd[-1]["id"]:
+        st["ph"]["stale"] = True
     # emphasis: the latest eligible statement's direction (never responsiveness)
     em = sorted([e for u in a["units"] for e in u["emphasis"] if e["display_at"] <= s + 1e-6], key=lambda e: e["display_at"])
     if em:
         e = em[-1]
         pos = {"downplay": -1, "overplay": 1}.get(e["direction"], 0) * (1.0 if e["basis"] == "demonstrated_against_evidence" else 0.62)
         st["emphasis"] = {"pos": pos, "direction": e["direction"], "target": e["target"], "basis": e["basis"]}
+        own = next((u["id"] for u in a["units"] if e in u["emphasis"]), None)
+        if live is not None and live["id"] != own:
+            st["emphasis"]["stale"] = True
     else:
         st["emphasis"] = {"pending": True}
     # leaned on: dominance rule
@@ -295,6 +304,7 @@ def build_spec(an: dict, meta: dict, video: str | None) -> dict:
                 yield ex["interviewer"]["question"]["display_at"]
             yield ex["interviewer"]["relation_to_previous"]["display_at"]
             for u in (ex["answer"] or {}).get("units", []):
+                yield u["t0"]
                 yield u["t1"]
                 yield u["fallacy"]["display_at"]
                 for e in u["emphasis"]:

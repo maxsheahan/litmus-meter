@@ -1,0 +1,18 @@
+# Dashboard layout (template-dash2, 1080x1920)
+
+| Zone | y | Content |
+|---|---|---|
+| Brand | 132-176 | LITMUS mark, mode pill (GUEST / INTERVIEWER + name), "EDITED CLIP · N CUTS" |
+| Question | 184-296 | tags + verbatim question (2 lines, Newsreader italic) or Context + title |
+| Footage | 300-840 | 960x540 |
+| Speaker + transcript | 852-1048 | name, role; 3 lines, word reveal, highlights |
+| Dashboard | 1058-1540 | guest pane or interviewer pane, same 860x482 footprint |
+| Clearance | 1540-1920 | platform UI |
+
+Guest pane: p/H strip; EMPHASIS needle + LEANED ON; LOGICAL FALLACY; ANSWER SO FAR; EVIDENCE.
+Interviewer pane: QUESTION FRAMING; QUESTION TARGET; FOLLOW-UP; CLAIM ACCOUNTABILITY; STILL OPEN.
+
+Mode: interviewer pane during substantive interviewer speech; acknowledgments and soundbites do not switch; minimum dwell 1.2 s.
+Swap is sequential (old out 0.15 s, new in 0.2 s), never both panes at once. p/H marker eases 0.45 s, needle 0.5 s.
+The dashboard is 860 wide (not 960) to stay clear of the right-hand action column.
+End card: "The exchange, scored", full-segment scope, machine-analysis label, strongest finding, five counts with populations.

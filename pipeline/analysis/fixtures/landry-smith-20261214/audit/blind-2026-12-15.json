@@ -1,0 +1,584 @@
+{
+ "segment": "Fox News America Reports 2026-12-14, Sandra Smith interviews Gov. Jeff Landry, Ten Commandments laws left in place",
+ "segmentation_note": "U011 ('This went into a law back in 2024, right?') is a yes/no confirmation answered at U013 ('That's correct.'); treated as set-up folded into exchange 1, not a separate exchange. T02 U015-U019 is a sports aside. T13 is the closing.",
+ "exchanges": [
+  {
+   "id": "E1",
+   "turns": [
+    "T01",
+    "T02",
+    "T03",
+    "T04"
+   ],
+   "setup_ids": [
+    "U005",
+    "U006",
+    "U007",
+    "U010",
+    "U011",
+    "U020",
+    "U021"
+   ],
+   "question": {
+    "ids": [
+     "U022"
+    ],
+    "verbatim": "First up, I want to get your reaction to the Supreme Court.",
+    "type": "statement_as_question (reaction request)",
+    "directness": "direct",
+    "framing": "neutral",
+    "framing_note": "Set-up U020 'basically saying we're not taking this up' frames the action as a declined appeal, not a merits ruling",
+    "target": "Reaction to Court action"
+   },
+   "answer": {
+    "ids": [
+     "U023",
+     "U024",
+     "U025",
+     "U026",
+     "U027",
+     "U028",
+     "U029",
+     "U030",
+     "U031"
+    ],
+    "state": "answered",
+    "reason": "A reaction was requested and given: he frames the outcome as vindication of his prediction and a signal from the Court, then adds his rationale for the law.",
+    "ph": 3.0,
+    "ph_band": "Mixed Signals",
+    "hottest_phrase": "we're not birthing any religious zealots out here in Louisiana",
+    "emphasis": [
+     {
+      "words": "the Supreme Court gave a signal that they that it's time for us to be able to have a discussion about the foundational documents",
+      "target": "meaning of the Court declining the appeal",
+      "direction": "overplay",
+      "basis": "observable_language",
+      "note": "U020 and U005 describe a declined appeal; the transcript does not establish what a denial signals, so not scored as demonstrated"
+     },
+     {
+      "words": "was going to be upheld",
+      "target": "outcome as vindication",
+      "direction": "overplay",
+      "basis": "observable_language",
+      "note": "Verbatim is 'this law that we let's change your past here in Louisiana was going to be upheld' (ASR garbled); segment describes the law being left in place, not upheld"
+     },
+     {
+      "words": "they'll end up reading the criminal code",
+      "target": "consequence of not reading the Ten Commandments",
+      "direction": "overplay",
+      "basis": "observable_language"
+     }
+    ],
+    "appeals": {
+     "used": [
+      "trust",
+      "emotion"
+     ],
+     "dominant": "trust",
+     "note": "U023-U025 lean on his record as attorney general and a vindicated prediction; U030-U031 lean on fear of crime"
+    },
+    "fallacies": [
+     {
+      "argument": "Past cases called hopeless were won; this one too, so the Court signalled it is time to discuss foundational documents",
+      "status": "none",
+      "note": "Bare inference from record; overreading is an emphasis issue, not a clear reasoning defect"
+     },
+     {
+      "argument": "Displays are not producing religious zealots",
+      "status": "possible",
+      "name": "Straw man",
+      "words": "We're not we're not we're not birthing any religious zealots out here in Louisiana",
+      "note": "Rebuts a claim no one in the segment made; charitable reading is a pre-emptive reply to critics outside the segment",
+      "complete_after": "U030"
+     },
+     {
+      "argument": "Children either read the Ten Commandments or end up reading the criminal code, so displaying them establishes order",
+      "status": "possible",
+      "name": "False dilemma",
+      "words": "Children who either read the Ten Commandments or unfortunately they'll end up reading the criminal code",
+      "note": "Literal either/or is defective; charitable reading is an aphorism. It also implies an unsupported causal link",
+      "complete_after": "U031"
+     }
+    ],
+    "claims": [
+     {
+      "words": "a lot of people around the country said those cases did not have a chance",
+      "type": "attributed",
+      "evidence": "none",
+      "invites_scrutiny": false,
+      "follow_through": "left standing"
+     },
+     {
+      "words": "the Supreme Court gave a signal that they that it's time for us to be able to have a discussion about the foundational documents that our Constitution was predicated on",
+      "type": "legal interpretation",
+      "materiality": "high",
+      "evidence": "none",
+      "invites_scrutiny": true,
+      "follow_through": "left standing"
+     },
+     {
+      "words": "those Ten Commandments are on display in classrooms all around Louisiana",
+      "type": "factual",
+      "materiality": "medium",
+      "evidence": "none",
+      "invites_scrutiny": false,
+      "follow_through": "left standing"
+     },
+     {
+      "words": "Children who either read the Ten Commandments or unfortunately they'll end up reading the criminal code",
+      "type": "implied_factual (causal)",
+      "materiality": "high",
+      "evidence": "none",
+      "invites_scrutiny": true,
+      "follow_through": "left standing"
+     }
+    ],
+    "follow_through": "U032 'Interesting.' is acknowledgment; U033-U036 moves to how the law is funded and structured without testing either claim (moved_on_without_challenge)",
+    "missed_follow_up": "What evidence shows that posting the Ten Commandments reduces crime or misconduct among students?"
+   }
+  },
+  {
+   "id": "E2",
+   "turns": [
+    "T05",
+    "T06"
+   ],
+   "setup_ids": [
+    "U033",
+    "U034",
+    "U035"
+   ],
+   "question": {
+    "ids": [
+     "U034",
+     "U036"
+    ],
+    "verbatim": "But Governor, explain how you're actually putting the historical context that's required in the law to be posted along with the Ten Commandments to show the impact that they have had on our country and our country and its founding.",
+    "type": "explanation (implementation), preceded by a confirmation tag question on funding (U034 'right?')",
+    "directness": "compound",
+    "framing": "neutral",
+    "framing_secondary": "favorable embedded premise",
+    "framing_note": "Smith states the founding-impact purpose in her own voice ('to show the impact that they have had'), attributed to the law",
+    "target": "Implementing historical context"
+   },
+   "answer": {
+    "ids": [
+     "U037",
+     "U038",
+     "U039",
+     "U040"
+    ],
+    "state": "partially_answered",
+    "reason": "Confirms the funding point ('Correct.') and describes the attorney general's advice to display alongside other founding documents, but says what schools should do, not how the required context is actually being posted.",
+    "ph": 2.3,
+    "ph_band": "Grounded",
+    "hottest_phrase": "a foundation for law, not only in America, but in the world",
+    "emphasis": [
+     {
+      "words": "a foundation for law, not only in America, but in the world",
+      "target": "historical role of the Ten Commandments",
+      "direction": "overplay",
+      "basis": "observable_language"
+     },
+     {
+      "words": "all documents, by the way, that mentioned God",
+      "target": "religious content of founding documents",
+      "direction": "overplay",
+      "basis": "observable_language",
+      "note": "Sweeping 'all'; no reference text supplied in segment, so not demonstrated"
+     }
+    ],
+    "appeals": {
+     "used": [
+      "reasoning",
+      "trust"
+     ],
+     "dominant": "reasoning",
+     "note": "Historical-context rationale; light reliance on the attorney general's 'good advice, sound advice'"
+    },
+    "fallacies": [
+     {
+      "argument": "Displaying the Ten Commandments beside other founding documents supplies historical context because the Constitution was based on them",
+      "status": "none",
+      "note": "Premises are contestable assertions, but no reasoning defect is clear"
+     },
+     {
+      "argument": "U040 foundation-for-law assertion",
+      "status": "no_argument"
+     }
+    ],
+    "claims": [
+     {
+      "words": "Attorney General has given good advice, sound advice to the schools",
+      "type": "factual",
+      "materiality": "low",
+      "evidence": "none",
+      "invites_scrutiny": false,
+      "follow_through": "left standing",
+      "asr_note": "Likely 'our Attorney General has given'; ASR"
+     },
+     {
+      "words": "like the Mayflower Flower Compact, like the Declaration of Independence, like the Constitution, all documents, by the way, that mentioned God",
+      "type": "factual",
+      "materiality": "medium",
+      "evidence": "none",
+      "invites_scrutiny": true,
+      "follow_through": "left standing",
+      "asr_note": "'Mayflower Flower Compact' is ASR doubling"
+     },
+     {
+      "words": "the Constitution again, um, was based upon all of these documents",
+      "type": "historical",
+      "materiality": "medium",
+      "evidence": "none",
+      "invites_scrutiny": true,
+      "follow_through": "left standing"
+     },
+     {
+      "words": "the Ten Commandments are the fundamental that a foundation for law, not only in America, but in the world",
+      "type": "historical / value_judgment",
+      "materiality": "medium",
+      "evidence": "none",
+      "invites_scrutiny": true,
+      "follow_through": "left standing",
+      "asr_note": "'the fundamental that a foundation' is garbled ASR"
+     }
+    ],
+    "follow_through": "T07 introduces a Dallas residents soundbite; no follow-up on implementation or the claims (moved_on_without_challenge)",
+    "missed_follow_up": "What does the historical context statement the law requires actually say, and is it posted in every classroom?"
+   }
+  },
+  {
+   "id": "E3",
+   "turns": [
+    "T07",
+    "T08",
+    "T09",
+    "T10"
+   ],
+   "setup_ids": [
+    "U041",
+    "U042",
+    "U043-U053 (soundbite, third parties)"
+   ],
+   "question": {
+    "ids": [
+     "U054",
+     "U055"
+    ],
+    "verbatim": "Governor, the Governor of Louisiana, I would look to you to weigh in on the fact that they have an outgoing Republican gubernatorial administration in Texas. Incoming Governor elect is a new Democrat administration who has been very outspoken about being firmly against what happens there.",
+    "type": "invitation_to_respond (reaction / implications)",
+    "directness": "indirect",
+    "framing": "neutral",
+    "framing_note": "Smith states in her own voice that the Texas governor-elect is a Democrat firmly against the law; transcript does not verify it",
+    "premise_status": "insufficient_evidence (interviewer_adopts true); nothing in the segment establishes it",
+    "target": "Texas administration change"
+   },
+   "answer": {
+    "ids": [
+     "U056",
+     "U057",
+     "U058",
+     "U059",
+     "U060",
+     "U061"
+    ],
+    "state": "indirectly_answered",
+    "reason": "U056 implicitly advises the incoming administration to heed citizens, then he moves to his own talking points; he never addresses the new administration or what happens to the Texas law.",
+    "ph": 2.6,
+    "ph_band": "Mixed Signals",
+    "hottest_phrase": "those that don't read the Ten Commandments end up reading the criminal code",
+    "emphasis": [
+     {
+      "words": "It seems like a majority of them are saying",
+      "target": "support among the Dallas residents",
+      "direction": "overplay",
+      "basis": "observable_language",
+      "note": "Hedged; the soundbite has dissent (U046-U047) but most clip voices favour, so departure is not demonstrated"
+     },
+     {
+      "words": "I believe that the majority of Americans feel that way",
+      "target": "national support",
+      "direction": "overplay",
+      "basis": "observable_language"
+     },
+     {
+      "words": "end up reading the criminal code",
+      "target": "consequence of not reading the Ten Commandments",
+      "direction": "overplay",
+      "basis": "observable_language"
+     }
+    ],
+    "appeals": {
+     "used": [
+      "emotion",
+      "reasoning"
+     ],
+     "dominant": "emotion",
+     "note": "Popular support and moral foundation; fear of crime repeated"
+    },
+    "fallacies": [
+     {
+      "argument": "Officials should listen to citizens, a majority of whom support the displays",
+      "status": "none",
+      "note": "Appeal to popularity considered; as a political argument about heeding constituents it is a legitimate reason, not a truth claim"
+     },
+     {
+      "argument": "Not reading the Ten Commandments leads to reading the criminal code",
+      "status": "possible",
+      "name": "False dilemma",
+      "words": "those that don't read the Ten Commandments end up reading the criminal code",
+      "note": "Repeat of E1; aphoristic reading is the charitable one",
+      "complete_after": "U058"
+     }
+    ],
+    "claims": [
+     {
+      "words": "It seems like a majority of them are saying that the Ten Commandments is not a bad way to live your life",
+      "type": "attributed",
+      "materiality": "low",
+      "evidence": "soundbite in segment (U043-U053), partially consistent",
+      "invites_scrutiny": false,
+      "follow_through": "left standing"
+     },
+     {
+      "words": "putting those those documents inside of our schools for Children to be able to read them, to have a discussion about them again creates a better moral foundation",
+      "type": "causal",
+      "materiality": "high",
+      "evidence": "none",
+      "invites_scrutiny": true,
+      "follow_through": "left standing"
+     },
+     {
+      "words": "those that don't read the Ten Commandments end up reading the criminal code",
+      "type": "implied_factual (causal), repeat of E1 claim",
+      "materiality": "high",
+      "evidence": "none",
+      "invites_scrutiny": true,
+      "follow_through": "left standing (second time)"
+     },
+     {
+      "words": "I believe that the majority of Americans feel that way",
+      "type": "factual (opinion-hedged)",
+      "materiality": "medium",
+      "evidence": "none",
+      "invites_scrutiny": true,
+      "follow_through": "left standing"
+     }
+    ],
+    "asr_note": "U059 'the way, um, the way con you know' is garbled; meaning unclear (possibly 'conduct'). U060 'these air' likely 'these are'.",
+    "follow_through": "U062 'Well, you certainly got your way here.' is an own-voice characterization, then moves to the plaintiff's statement (moved_on_without_challenge)",
+    "missed_follow_up": "If the incoming Texas administration opposes the law, what do you expect happens to it there?"
+   }
+  },
+  {
+   "id": "E4",
+   "turns": [
+    "T11",
+    "T12"
+   ],
+   "setup_ids": [
+    "U062",
+    "U063",
+    "U064",
+    "U065 (quoted_criticism)"
+   ],
+   "question": {
+    "ids": [
+     "U066"
+    ],
+    "verbatim": "How do you respond to the rabbi there saying that you are unfairly and unconstitutionally pushing religious beliefs on kids in a public school classroom?",
+    "type": "response to attributed criticism",
+    "directness": "direct",
+    "framing": "attributed criticism",
+    "framing_note": "Smith's paraphrase adds 'unfairly and unconstitutionally', words not in the quote at U065",
+    "premise_status": "attributed to the plaintiff (interviewer_adopts false); paraphrase goes beyond the quoted words",
+    "target": "Response to plaintiff"
+   },
+   "answer": {
+    "ids": [
+     "U067-U082"
+    ],
+    "state": "challenged_premise",
+    "reason": "Rejects the pushing premise ('We're not pushing anything on anyone'), then turns to the critic's identity, precedent and history; the quoted parental-rights point is not addressed directly.",
+    "ph": 2.9,
+    "ph_band": "Mixed Signals",
+    "hottest_phrase": "a rabbi of all people would be against displaying the Ten Commandments",
+    "emphasis": [
+     {
+      "words": "We're just displaying it out there",
+      "target": "what the classroom display does",
+      "direction": "downplay",
+      "basis": "observable_language"
+     },
+     {
+      "words": "We're not pushing anything on anyone",
+      "target": "imposition on students",
+      "direction": "downplay",
+      "basis": "observable_language"
+     },
+     {
+      "words": "That is the foundation for Western civilization",
+      "target": "historical role of the Ten Commandments",
+      "direction": "overplay",
+      "basis": "observable_language"
+     },
+     {
+      "words": "the vast majority of parents, they appreciate",
+      "target": "parental support",
+      "direction": "overplay",
+      "basis": "observable_language"
+     }
+    ],
+    "appeals": {
+     "used": [
+      "trust",
+      "reasoning",
+      "emotion"
+     ],
+     "dominant": "reasoning",
+     "note": "Precedent of displays at the Supreme Court and House, historical generations, plus identity framing and appeals to morality and peace"
+    },
+    "fallacies": [
+     {
+      "argument": "The law does not push religion; it only displays",
+      "status": "none",
+      "note": "Premise rejection; the evidence is the law, mentioned but not supplied"
+     },
+     {
+      "argument": "A rabbi of all people opposing displays",
+      "status": "possible",
+      "name": "Ad hominem (circumstantial)",
+      "words": "I find it very interesting that a rabbi of all people would be against displaying the Ten Commandments",
+      "note": "Placed among his rebuttals; charitable reading is an expression of surprise (identity-based framing device), not a reason",
+      "complete_after": "U070"
+     },
+     {
+      "argument": "Ten Commandments are displayed at the Supreme Court and Moses is depicted in the House, so they are foundational and fit for display",
+      "status": "none",
+      "note": "Precedent argument; differences between those settings and classrooms are not raised in the segment"
+     },
+     {
+      "argument": "Past generations were taught the Bible and did not become zealots, so there is no problem",
+      "status": "possible",
+      "name": "Straw man",
+      "words": "We didn't raise a bunch of religious zealots in America",
+      "note": "Rabbi's quoted objection is about parental rights, not producing zealots; charitable reading answers a harm worry. Appeal to tradition also arguable at U076-U077",
+      "complete_after": "U078"
+     },
+     {
+      "argument": "Most parents appreciate the documents, so there is no problem",
+      "status": "none",
+      "note": "Popularity offered against a minority-rights objection; responsive weakness rather than a clear defect"
+     }
+    ],
+    "devices": [
+     {
+      "name": "Identity-based framing",
+      "words": "a rabbi of all people"
+     },
+     {
+      "name": "Euphemism / minimization",
+      "words": "We're just displaying it out there"
+     },
+     {
+      "name": "Repetition",
+      "words": "We didn't raise a bunch of religious zealots"
+     },
+     {
+      "name": "Reframing",
+      "words": "this is about morality"
+     }
+    ],
+    "claims": [
+     {
+      "words": "I think he needs to read the Louisiana law",
+      "type": "implied legal claim (law does not push religion)",
+      "materiality": "high",
+      "evidence": "mentioned source, not supplied",
+      "invites_scrutiny": true,
+      "follow_through": "interview ended"
+     },
+     {
+      "words": "We're not pushing anything on anyone",
+      "type": "factual / legal, contested",
+      "materiality": "high",
+      "evidence": "none",
+      "invites_scrutiny": true,
+      "follow_through": "interview ended"
+     },
+     {
+      "words": "Those Ten Commandments are on display in the United States Supreme Court",
+      "type": "factual",
+      "materiality": "medium",
+      "evidence": "none",
+      "invites_scrutiny": true,
+      "follow_through": "interview ended"
+     },
+     {
+      "words": "The Moses is is depicted in the House of Representatives",
+      "type": "factual",
+      "materiality": "low",
+      "evidence": "none",
+      "invites_scrutiny": false,
+      "follow_through": "interview ended"
+     },
+     {
+      "words": "Generations of Americans were raised in an educational setting under which the Bible and the Ten Commandments was taught and discussed a lot",
+      "type": "historical",
+      "materiality": "medium",
+      "evidence": "none",
+      "invites_scrutiny": false,
+      "follow_through": "interview ended"
+     },
+     {
+      "words": "the vast majority of parents, they appreciate those documents being placed in our in our schools",
+      "type": "factual",
+      "materiality": "medium",
+      "evidence": "none",
+      "invites_scrutiny": true,
+      "follow_through": "interview ended"
+     }
+    ],
+    "asr_note": "U064 names 'Rabbi Mara Nathan' while U065 says 'he'; name or pronoun may be ASR error. U077 'a very tense school environment' is unclear (possibly 'intense'); its sense cannot be determined.",
+    "follow_through": "U083 'It's really interesting.' acknowledgment, then closing (interview_ended); Smith flagged the end at U063 'I just want to end with this'",
+    "missed_follow_up": "None eligible under C2 (segment closing). Most important open item: how the display squares with the parental right the plaintiff describes."
+   }
+  }
+ ],
+ "scorecard": {
+  "questions": 4,
+  "fully_answered": 1,
+  "fully_answered_ids": [
+   "E1"
+  ],
+  "partly_answered": 2,
+  "partly_answered_detail": "E2 partially_answered, E3 indirectly_answered",
+  "challenged_premise": 1,
+  "deflected_or_evaded": 0,
+  "eligible_claims": 12,
+  "eligible_claims_challenged": 0,
+  "eligible_claims_detail": "E1 2, E2 3, E3 3 (one repeat of the criminal code claim), E4 4 (at interview end); 8 left standing with a later interviewer turn available, 4 at interview end",
+  "arguments": 11,
+  "fallacies_identified": 0,
+  "fallacies_possible": 5,
+  "fallacies_detail": "Straw man x2 (U030, U078), False dilemma x2 (U031, U058, same aphorism repeated), Ad hominem circumstantial x1 (U070)",
+  "answer_ph": {
+   "E1": 3.0,
+   "E2": 2.3,
+   "E3": 2.6,
+   "E4": 2.9
+  }
+ },
+ "method_unclear": [
+  "Whether a yes/no confirmation question (U011) counts as a substantive exchange",
+  "Rubric says 'use only the listed names' for fallacies but supplies no list",
+  "No rule for rolling unit p/H into one answer-level score (mean, max or judgment)",
+  "No rule for whether challenged_premise counts as fully answered in a segment tally",
+  "Interviewer paraphrase going beyond the quoted critic (U066 'unconstitutionally') has no premise status of its own",
+  "Repeated claims across exchanges: count once or each time left standing",
+  "Whether a curated soundbite is a valid reference point for demonstrated_against_evidence",
+  "'with time' in C2 is undefined when the interviewer announces the final question",
+  "Overlap between moved_on_without_challenge and changed_subject after an acknowledgment"
+ ]
+}

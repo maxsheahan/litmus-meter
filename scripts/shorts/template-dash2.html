@@ -16,12 +16,12 @@
 [hidden]{display:none!important}
 body{width:1080px;height:1920px;background:var(--paper);color:var(--ink);font-family:I;position:relative;overflow:hidden}
 .A{font-family:A;font-stretch:72%;font-weight:800;letter-spacing:.01em;text-transform:uppercase}
-#brand{position:absolute;left:48px;top:124px;width:984px;height:44px;display:flex;align-items:center;gap:22px;border-bottom:3px solid var(--ink)}
+#brand{position:absolute;left:48px;top:132px;width:984px;height:44px;display:flex;align-items:center;gap:22px;border-bottom:3px solid var(--ink)}
 #brand .mk{display:flex;align-items:center;gap:10px;font-family:A;font-stretch:80%;font-weight:900;font-size:34px;letter-spacing:.08em}
 #brand .ramp{display:flex;gap:3px}#brand .ramp i{display:block;width:7px;height:26px}
 #mode{font-size:28px;color:var(--ink)}#mode b{background:var(--ink);color:var(--card);padding:2px 10px;margin-right:10px}
 #edit{margin-left:auto;font-family:M;font-size:22px;color:var(--mute)}
-#q{position:absolute;left:48px;top:178px;width:984px;height:116px}
+#q{position:absolute;left:48px;top:184px;width:984px;height:112px}
 #q .k{font-size:24px;color:var(--mute);display:flex;gap:14px}
 #q .k span+span::before{content:"·";margin-right:14px;color:var(--soft)}
 #q .t{font-family:N;font-style:italic;font-size:33px;line-height:40px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -47,7 +47,7 @@ body{width:1080px;height:1920px;background:var(--paper);color:var(--ink);font-fa
 .row .f.poss{color:var(--amber)}
 /* p/H strip */
 #ph{position:absolute;left:0;top:10px;width:860px;height:100px}
-#ph .ends{display:flex;justify-content:space-between;align-items:baseline}
+#ph .ends{display:flex;justify-content:space-between;align-items:baseline;font-size:24px}
 #ph .ends .lo{color:var(--down)}#ph .ends .hi{color:var(--up)}
 #ph .ends .c{font-size:30px}
 #ph .ends .c em{font-style:normal;font-family:N;font-weight:500;text-transform:none;font-size:32px}
@@ -56,6 +56,7 @@ body{width:1080px;height:1920px;background:var(--paper);color:var(--ink);font-fa
 #mark{position:absolute;top:30px;width:14px;height:50px;margin-left:-7px;background:var(--ink);outline:3px solid var(--card)}
 #band{position:absolute;top:76px;font-size:24px;white-space:nowrap;transform:translateX(-50%)}
 #band.null{color:var(--soft);left:430px!important}
+#band.stale{color:var(--mute)}
 /* emphasis gauge + leaned on */
 #r2{position:absolute;left:0;top:116px;width:860px;height:152px;border-top:1.5px solid var(--line)}
 #emph{position:absolute;left:0;top:0;width:410px;height:152px;border-right:1.5px solid var(--line)}
@@ -64,7 +65,7 @@ body{width:1080px;height:1920px;background:var(--paper);color:var(--ink);font-fa
 #emph svg{position:absolute;left:105px;top:30px}
 #emph .dn,#emph .up{position:absolute;top:94px;font-family:A;font-stretch:72%;font-weight:800;font-size:26px}
 #emph .dn{left:0;color:var(--down)}#emph .up{right:14px;color:var(--up)}
-#emph .tg{position:absolute;left:0;right:14px;top:128px;text-align:center;font-size:20px;line-height:24px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 20px}
+#emph .tg{position:absolute;left:0;right:14px;top:128px;text-align:center;font-size:22px;line-height:24px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 20px}
 #lean{position:absolute;left:432px;top:0;width:428px;height:152px}
 #lean .lab{position:absolute;left:0;top:8px}
 #lean .h{position:absolute;left:0;top:44px;font-size:48px}
@@ -78,26 +79,26 @@ body{width:1080px;height:1920px;background:var(--paper);color:var(--ink);font-fa
 #ifr .h{font-size:50px;margin-top:6px;line-height:1}
 #ifr .h.prov{color:var(--mute);font-size:42px}
 #ifr .n{font-size:28px;margin-top:8px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#ifr .ch{position:absolute;right:0;top:0;font-family:M;font-size:21px;color:var(--mute)}
+#ifr .ch{position:absolute;right:0;top:0;font-family:M;font-size:22px;color:var(--mute)}
 #iopen{position:absolute;left:0;top:388px;width:860px;height:94px;border-top:1.5px solid var(--line);padding-top:8px}
-#iopen .tag{font-family:M;font-size:20px;border:1.5px solid var(--mute);color:var(--mute);padding:0 6px;margin-left:12px;vertical-align:3px}
+#iopen .tag{font-family:M;font-size:22px;border:1.5px solid var(--mute);color:var(--mute);padding:0 6px;margin-left:12px;vertical-align:3px}
 #iopen .t{font-size:30px;line-height:36px;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #iopen .t.null{color:var(--soft)}
 /* end card */
 #end{position:absolute;inset:0;background:var(--paper);opacity:0}
-#end .in{position:absolute;left:60px;top:300px;width:880px}
+#end .in{position:absolute;left:48px;top:300px;width:860px}
 #end h1{font-family:A;font-stretch:72%;font-weight:900;font-size:64px;line-height:1;text-transform:uppercase}
 #end .sc{font-size:26px;color:var(--mute);margin-top:8px}
 #end .qt{font-family:N;font-size:40px;line-height:50px;margin-top:34px}
 #end .by{font-size:26px;color:var(--mute);margin-top:10px}
 #end .fd{font-family:A;font-stretch:72%;font-weight:800;font-size:34px;text-transform:uppercase;margin-top:18px}
-#end table{margin-top:30px;border-collapse:collapse;width:880px}
+#end table{margin-top:30px;border-collapse:collapse;width:860px}
 #end td{border-top:1.5px solid var(--line);padding:10px 0;font-size:29px;vertical-align:top}
 #end td.n{font-family:A;font-stretch:72%;font-weight:800;font-size:38px;text-align:right;white-space:nowrap;padding-left:20px}
-#end td small{display:block;font-size:21px;color:var(--mute)}
+#end td small{display:block;font-size:22px;color:var(--mute)}
 #end .op{margin-top:26px;font-size:30px}
-#end .op .tag{font-family:M;font-size:20px;border:1.5px solid var(--mute);color:var(--mute);padding:0 6px;margin-right:10px}
-#end .ft{margin-top:24px;font-size:21px;color:var(--mute)}
+#end .op .tag{font-family:M;font-size:22px;border:1.5px solid var(--mute);color:var(--mute);padding:0 6px;margin-right:10px}
+#end .ft{margin-top:24px;font-size:22px;color:var(--mute)}
 </style>
 <div id=brand><div class=mk><span class=ramp id=ramp></span><span>LITMUS</span></div><div id=mode class=A></div><div id=edit></div></div>
 <div id=q><div class="k A" id=qk></div><div class=t id=qt></div></div>
@@ -153,9 +154,10 @@ function drawGuest(g,t){
   if(!g){setRow("ff","PENDING",1);setRow("fa","PENDING",1);setRow("fe","PENDING",1);$("lh").textContent="PENDING";$("lh").classList.add("null");$("ld").textContent="";$("mark").hidden=true;$("band").textContent="PENDING";$("band").className="A null";$("needle").setAttribute("transform","rotate(0)");return}
   const v=track(phTrack,t,0.45);
   if(v===null){$("mark").hidden=true;$("band").textContent="PENDING";$("band").className="A null";$("band").style.left="430px"}
-  else{$("mark").hidden=false;const x=v/14*860;$("mark").style.left=x+"px";$("band").className="A";$("band").textContent=g.ph.band||"";$("band").style.left=Math.min(760,Math.max(100,x))+"px"}
+  else{$("mark").hidden=false;const x=v/14*860;$("mark").style.left=x+"px";$("band").className="A"+(g.ph.stale?" stale":"");$("band").textContent=(g.ph.stale?"Last line · ":"")+(g.ph.band||"");$("band").style.left=Math.min(740,Math.max(120,x))+"px"}
+  $("mark").style.opacity=g.ph.stale?0.4:1;
   const e=track(emTrack,t,0.5);$("needle").setAttribute("transform",`rotate(${(e??0)*72})`);
-  $("needle").style.opacity=e===null?0.25:1;
+  $("needle").style.opacity=e===null?0.25:g.emphasis.stale?0.4:1;
   $("etg").textContent=g.emphasis.pending?"pending":(g.emphasis.direction==="not_applicable"?"no target":g.emphasis.direction==="neutral"?"neutral":g.emphasis.target||"");
   const a=g.appeal;$("lh").textContent=a.pending?"PENDING":a.label;$("lh").classList.toggle("null",!!a.pending||a.label==="NONE IDENTIFIED");
   $("ld").textContent=a.descriptor||"";for(const s of $("ltri").children)s.classList.toggle("on",(a.lit||[]).includes(s.dataset.k));
