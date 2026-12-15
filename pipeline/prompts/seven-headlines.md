@@ -47,7 +47,7 @@ public domain or our own, a building, place or object, never a person and never 
 | `tools/seven_data.py` | Picks the seven and gates the brief (below) from the paper's own story |
 | `tools/seven_video.mjs` | Renders silent 1080x1920 30 fps + `-info.json`; `--stills` for checks; `--thumb` writes the thumbnail |
 | `tools/story_mix.py` | The mix, called with `none` for the narration dir (music only, -14..-15 LUFS) |
-| `tools/test_seven_data.py`, `tools/fixtures/seven-stopgap-story.json` | Tests on the reference episode |
+| `tools/test_seven_data.py`, `tools/fixtures/seven-*.json` | Tests: the stopgap (fails news-only) and the Dec 15 G20 episode with its arc brief (`seven-g20-brief.json` is the worked example of a brief) |
 
 ## When to make one
 
@@ -74,12 +74,20 @@ public domain or our own, a building, place or object, never a person and never 
      (a charged verb, a value word, a framing the other headlines do not use). The calmest headlines usually get none.
    - `pick`: only when the story has more than seven outlets and the automatic pick (calmest, hottest, then spread across
      heat and lean) misses an outlet that matters. Name exactly seven.
+   - `arc`: the beats, in order (see The arc). Kinds: `event` (label, outlet: the plainest headline under the event line),
+     `group` (2 to 4 outlets whose headlines do the same thing), `only` (one outlet + `think`: what that headline alone
+     leaves you thinking), `below` (one outlet + `lines` quoted verbatim from its report: where the heat sits when the
+     headline is calm), `picture` (`big` + `text`: the full picture). Every one of the seven appears at least once.
+   - `pick`: name each report as `{"outlet", "title": "<start of its headline>"}` when the story holds more than one
+     development (the G20 story held the speech, the Merz line and the Lavrov photos).
+   - `photo`, `photo_credit`: the thumbnail photo (public domain, a place or object, never a person).
    - `sum` (optional): one line under the spread. A plain fact about the spread, never a verdict on an outlet. Leave it
      out rather than editorialize.
 3. **Data.** `python3 tools/seven_data.py story.json brief.json data.json`. Gates (exit 1): fewer than seven outlets with a news report; a
    mark not in its headline; a number not in the story; "accurate", "calibrated" or "unproven" (hub ruling 2026-10-08:
    scoring "is better ... but not perfect"); numbering; a headline over 26 words; no spread.
-4. **Stills first.** `node tools/seven_video.mjs data.json out/silent.mp4 $F --stills` and look at every still: each
+4. **Gate, then stills (only after Max approves the scores).** `node tools/seven_video.mjs data.json out/silent.mp4 $F --check`
+   runs the safe-box gate without writing frames. Then `--stills` and look at every still: each
    headline fits its card, marks land on the right words, nothing outside the
    safe box (the renderer exits 1 if anything is).
 5. **Render, thumbnail, mix.**

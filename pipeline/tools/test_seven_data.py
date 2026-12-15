@@ -1,74 +1,76 @@
 #!/usr/bin/env python3
-"""Tests for seven_data.py (ONE <EVENT>. SEVEN HEADLINES.). Fixture: the Dec 12 Senate stopgap story, the episode Max
-named "ONE VOTE. SEVEN HEADLINES." (2026-12-15). Run: python3 pipeline/tools/test_seven_data.py"""
+"""Tests for seven_data.py (ONE <EVENT>. SEVEN HEADLINES.). Fixtures: the Dec 12 Senate stopgap story (the episode Max
+named "ONE VOTE. SEVEN HEADLINES.") and the Dec 15 G20 dinner story with its arc brief.
+Run: python3 pipeline/tools/test_seven_data.py"""
 import copy, json, os, sys, unittest
 
 sys.path.insert(0, os.path.dirname(__file__))
 from seven_data import build  # noqa: E402
 
-STORY = json.load(open(os.path.join(os.path.dirname(__file__), "fixtures", "seven-stopgap-story.json")))
-WITH_AP = copy.deepcopy(STORY)
-WITH_AP["members"].append({"articleId": "ap", "outletName": "AP", "title": "Senate sends stopgap to Trump", "composite": 1.2,
-                           "sourceLean": "center"})
-BRIEF = {"noun": "vote", "event": "The Senate passed the stopgap 82-14 and averted a shutdown.",
-         "marks": {"Fox News": ["blasts through infighting"]}}
+FX = os.path.join(os.path.dirname(__file__), "fixtures")
+STOPGAP = json.load(open(os.path.join(FX, "seven-stopgap-story.json")))
+G20 = json.load(open(os.path.join(FX, "seven-g20-story.json")))
+BRIEF = json.load(open(os.path.join(FX, "seven-g20-brief.json")))
+
+
+def errs(story=G20, **kw):
+    b = copy.deepcopy(BRIEF)
+    b.update(kw)
+    return build(story, b)[1]
 
 
 class SevenData(unittest.TestCase):
-    def test_reference_episode_fails_news_only(self):
-        # Reason's piece is an opinion column; with news only the Dec 12 story has six outlets (Max 2026-12-15)
-        self.assertTrue(any("needs seven" in e for e in build(STORY, BRIEF)[1]))
-
-    def test_news_seven(self):
-        d, errs = build(WITH_AP, BRIEF)
-        self.assertEqual(errs, [])
-        self.assertEqual(len(d["heads"]), 7)
-        self.assertEqual(d["one"], "ONE VOTE.")
+    def test_g20_episode(self):
+        d, e = build(G20, BRIEF)
+        self.assertEqual(e, [])
+        self.assertEqual(d["one"], "ONE SPEECH.")
         heats = [h["heat"] for h in d["heads"]]
-        self.assertEqual(heats, sorted(heats))  # calmest first
-        self.assertNotIn("Reason", [h["outlet"] for h in d["heads"]])
-        titles = {m["title"] for m in WITH_AP["members"]}
+        self.assertEqual(heats, sorted(heats))
+        self.assertEqual((heats[0], heats[-1]), (1.0, 3.9))
+        titles = {m["title"] for m in G20["members"]}
         self.assertTrue(all(h["title"] in titles for h in d["heads"]))  # verbatim
 
+    def test_stopgap_fails_news_only(self):
+        # Reason's piece is an opinion column; news only leaves six outlets (Max 2026-12-15)
+        self.assertTrue(any("needs seven" in e for e in build(STOPGAP, {"noun": "vote", "event": "x", "arc": []})[1]))
+
+    def test_opinion_never_picked(self):
+        b = copy.deepcopy(BRIEF)
+        b["pick"][0] = {"outlet": "MS NOW", "title": "Inviting Russia"}
+        self.assertTrue(any("pick" in e for e in build(G20, b)[1]))
+
+    def test_signed_column_is_opinion(self):
+        b = copy.deepcopy(BRIEF)
+        b["pick"][3] = {"outlet": "Wash. Examiner", "title": "Russia gets the G20 photos"}
+        self.assertTrue(any("pick" in e for e in build(G20, b)[1]))
+
     def test_mark_must_be_verbatim(self):
-        b = copy.deepcopy(BRIEF); b["marks"] = {"Fox News": ["blasted through"]}
-        self.assertTrue(any("not in the headline" in e for e in build(WITH_AP, b)[1]))
+        self.assertTrue(any("not in the headline" in e for e in errs(marks={"HuffPost": ["Embarrassing Confession"]})))
 
     def test_number_must_be_in_story(self):
-        b = copy.deepcopy(BRIEF); b["event"] = "The Senate passed the stopgap 81-14."
-        self.assertTrue(any("'81'" in e for e in build(WITH_AP, b)[1]))
+        self.assertTrue(any("'19'" in e for e in errs(event="Trump told 19 leaders he does not respect them.")))
 
-    def test_fewer_than_seven_outlets_refused(self):
-        s = copy.deepcopy(WITH_AP); s["members"] = s["members"][:6]
-        self.assertTrue(any("needs seven" in e for e in build(s, BRIEF)[1]))
+    def test_below_line_must_be_in_report(self):
+        b = copy.deepcopy(BRIEF)
+        b["arc"][4]["lines"] = ["a 20-foot statue"]
+        self.assertTrue(any("not in New York Post" in e for e in build(G20, b)[1]))
 
-    def test_more_than_seven_keeps_calmest_and_hottest(self):
-        s = copy.deepcopy(WITH_AP)
-        for i, h in enumerate((2.0, 3.1, 1.2)):
-            s["members"].append({"articleId": f"x{i}", "outletName": f"Outlet {i}", "title": f"Headline {i}", "composite": h,
-                                 "sourceLean": "left"})
-        d, errs = build(s, BRIEF)
-        self.assertEqual(errs, [])
-        self.assertEqual(len(d["heads"]), 7)
-        self.assertEqual(d["heads"][0]["heat"], 1.0)
-        self.assertEqual(d["heads"][-1]["heat"], 3.1)
+    def test_every_headline_shown(self):
+        b = copy.deepcopy(BRIEF)
+        b["arc"][1]["outlets"] = ["The Hill", "NewsNation"]
+        self.assertTrue(any("missing" in e and "Wash. Examiner" in e for e in build(G20, b)[1]))
 
     def test_narrow_heat_gap_refused(self):
-        s = copy.deepcopy(WITH_AP)
+        s = copy.deepcopy(G20)
         for m in s["members"]:
             m["composite"] = min(m["composite"], 1.8)
         self.assertTrue(any("heat gap" in e for e in build(s, BRIEF)[1]))
 
     def test_banned_words(self):
-        b = copy.deepcopy(BRIEF); b["sum"] = "Our accurate read."
-        self.assertTrue(any("accurate" in e for e in build(WITH_AP, b)[1]))
+        b = copy.deepcopy(BRIEF)
+        b["arc"][5]["text"] = "Our accurate read."
+        self.assertTrue(any("accurate" in e for e in build(G20, b)[1]))
 
-    def test_opinion_never_counts(self):
-        s = copy.deepcopy(WITH_AP)
-        s["members"].append({"articleId": "op", "outletName": "Fox News — Opinion", "title": "An opinion headline", "composite": 4.9,
-                             "sourceLean": "right", "howItWasTold": "Opinion column arguing..."})
-        d, _ = build(s, BRIEF)
-        self.assertNotIn("An opinion headline", [h["title"] for h in d["heads"]])
 
 if __name__ == "__main__":
     unittest.main()

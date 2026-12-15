@@ -12,7 +12,9 @@ Two inputs:
                "event": "..."            one plain sentence of what happened (numbers must be in the story's own text)
                "marks": {"<outlet>": ["words in that outlet's headline to underline"]}
                "sum": "..."              optional closing line under the spread (same number gate)
-               "pick": ["<outlet>", ...] optional: the seven outlets to use when the story has more than seven
+               "pick": optional, exactly seven: ["<outlet>", ...] or [{"outlet": "...", "title": "<start of that report's
+                                         headline>"}] (use titles when the story holds more than one development)
+               "arc": [beats, see prompts/seven-headlines.md]
                "beats": {"h3": 8}, "tail": 2.0}
 
 Selection: news reports only, never opinion (Max 2026-12-15); one report per outlet (its hottest); seven outlets exactly. With more
@@ -34,7 +36,20 @@ MIN_GAP = 1.0  # hottest minus calmest (Max 2026-12-15)
 WORD = {"vote": "VOTE", "ruling": "RULING", "speech": "SPEECH", "hearing": "HEARING", "report": "REPORT"}
 
 
-def pick_seven(by, want):
+def opinion(m):
+    # story_data.is_opinion plus "A signed column ..." (12-15: an Examiner Washington Secrets column read as news there)
+    h = (m.get("howItWasTold") or "").lower()[:60]
+    return is_opinion(m) or " column" in h or "opinion" in h
+
+
+def pick_seven(by, want, members=None):
+    if want and isinstance(want[0], dict):
+        # exact reports: one development per episode, so name each outlet's report by the start of its headline
+        out, miss = [], []
+        for w in want:
+            m = next((m for m in members if outlet(m["outletName"]) == w["outlet"] and m["title"].startswith(w["title"])), None)
+            (out.append(m) if m else miss.append(w))
+        return out, miss
     if want:
         miss = [w for w in want if w not in by]
         return [by[w] for w in want if w in by], miss
@@ -75,7 +90,7 @@ def build(story, brief):
 
     # News reports only (Max 2026-12-15 card): an opinion column is built to run hot, so ending on one makes the news
     # look calm by comparison. Opinion, editorial and column pieces never count toward the seven.
-    members = [m for m in story["members"] if isinstance(m.get("composite"), (int, float)) and m.get("title") and not is_opinion(m)]
+    members = [m for m in story["members"] if isinstance(m.get("composite"), (int, float)) and m.get("title") and not opinion(m)]
     by = {}
     for m in members:
         k = outlet(m["outletName"])
@@ -84,7 +99,7 @@ def build(story, brief):
     if len(by) < N:
         errs.append(f"only {len(by)} outlets with a scored news headline (opinion excluded); Seven Headlines needs seven")
         return None, errs
-    chosen, miss = pick_seven(by, brief.get("pick"))
+    chosen, miss = pick_seven(by, brief.get("pick"), members)
     if miss:
         errs.append(f"pick: not in the story: {miss}")
     if len(chosen) != N:
@@ -111,9 +126,53 @@ def build(story, brief):
     if heads and round(heads[-1]["heat"] - heads[0]["heat"], 1) < MIN_GAP:
         errs.append(f"heat gap {heads[0]['heat']} to {heads[-1]['heat']} is under {MIN_GAP}: fetch more reports (wider outlets, "
                     f"opinion) before calling the coverage calm, or pick another story")
+    # The arc (Max 2026-12-15, John Oliver): beats the brief writes, every outlet named must be one of the seven, every
+    # one of the seven shown at least once, "below" lines verbatim from that report's own text, plain text number-gated.
+    arc = brief.get("arc") or []
+    names = {h["outlet"]: h for h in heads}
+    texts = {outlet(m["outletName"]): " ".join((m.get("excerpt") or {}).get("paragraphs") or []) + " " +
+             " ".join(x.get("text", "") for x in ((m.get("excerpt") or {}).get("markers") or [])) + " " +
+             (m.get("howItWasTold") or "") for m in chosen}  # the reader's quotes are gated verbatim by the converter
+    shown = set()
+    KINDS = {"event", "group", "only", "below", "picture"}
+    if not arc:
+        errs.append("arc: write the beats (event, group, only, below, picture); see prompts/seven-headlines.md")
+    for i, b in enumerate(arc):
+        k = b.get("kind")
+        if k not in KINDS:
+            errs.append(f"arc {i}: kind must be one of {sorted(KINDS)}")
+            continue
+        if not b.get("label"):
+            errs.append(f"arc {i}: label (the tag line at the top)")
+        outs = b.get("outlets") or ([b["outlet"]] if b.get("outlet") else [])
+        for o in outs:
+            if o not in names:
+                errs.append(f"arc {i}: {o!r} is not one of the seven")
+            shown.add(o)
+        if k in ("only", "below") and len(outs) != 1:
+            errs.append(f"arc {i}: {k} names exactly one outlet")
+        if k == "group" and not 2 <= len(outs) <= 4:
+            errs.append(f"arc {i}: a group shows 2 to 4 headlines")
+        if k == "only" and not b.get("think"):
+            errs.append(f"arc {i}: only needs 'think' (what that headline alone leaves you thinking)")
+        if k == "below":
+            for line in b.get("lines") or []:
+                if line not in texts.get(outs[0] if outs else "", ""):
+                    errs.append(f"arc {i}: {line!r} is not in {outs[0] if outs else '?'}'s report text")
+            if not b.get("lines"):
+                errs.append(f"arc {i}: below needs 'lines' quoted from the report")
+        for f in ("label", "think", "text", "big"):
+            for n in numbers(b.get(f) or ""):
+                if n.replace(",", "") not in src_n and not any(n in h["title"] or n in texts.get(h["outlet"], "") for h in heads):
+                    errs.append(f"arc {i}.{f}: number {n!r} is in neither the story nor the seven reports")
+    if brief.get("photo") and not brief.get("photo_credit"):
+        errs.append("photo_credit: name the public-domain source (a place or object, never a person)")
+    missing = [h["outlet"] for h in heads if h["outlet"] not in shown]
+    if arc and missing:
+        errs.append(f"arc: every one of the seven is shown at least once; missing {missing}")
     data = {"format": "seven-headlines", "slug": story.get("slug"), "one": f"ONE {noun}.", "noun": noun,
             "label": f"ONE {noun}. SEVEN HEADLINES.", "event": brief.get("event", ""), "sum": brief.get("sum", ""),
-            "heads": heads, "beats": brief.get("beats") or {}, "tail": brief.get("tail", 2.0)}
+            "heads": heads, "arc": arc, "photo": brief.get("photo"), "photoCredit": brief.get("photo_credit"), "beats": brief.get("beats") or {}, "tail": brief.get("tail", 2.0)}
     return data, errs
 
 
