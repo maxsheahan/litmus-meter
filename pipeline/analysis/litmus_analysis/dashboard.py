@@ -251,7 +251,7 @@ def speech_envelope(path: str, fps: int = 15) -> dict:
     return {"fps": fps, "v": [min(9, round(9 * r / ref)) if ref else 0 for r in rms]}
 
 
-def build_spec(an: dict, meta: dict, video: str | None, meter: dict | None = None) -> dict:
+def build_spec(an: dict, meta: dict, video: str | None, meter: dict | None = None, hold: bool = False) -> dict:
     conv = an["conversation"]
     edits = meta["excerpt"]["edits"]
     clip_len = round(sum(b - a for a, b in edits), 3)
@@ -389,7 +389,7 @@ def build_spec(an: dict, meta: dict, video: str | None, meter: dict | None = Non
     # at least HOLD_MIN s, at most HOLD_MAX s, and no longer than the guest's first scored line (the guest pane has
     # nothing to show before that anyway). Nothing is shown early: the held pane only carries what was already earned.
     holds = []
-    for ex in an["exchanges"]:
+    for ex in (an["exchanges"] if hold else []):  # off by default: Max 12-16 9 AM, the hold made the guest's pane late
         q = ex["interviewer"]["question"]
         if not q:
             continue
@@ -410,6 +410,29 @@ def build_spec(an: dict, meta: dict, video: str | None, meter: dict | None = Non
         if end > g0 + 0.05:
             holds.append({"exchange": ex["id"], "t0": round(g0, 3), "t1": round(end, 3)})
             merged[gi] = dict(merged[gi], t0=round(end, 3))
+    # Host preview (Max 12-16 9 AM: "we know going in what the ratings are on the anchors... put them all up on screen at the
+    # beginning"). While the host opens the clip her pane shows, up front, her rating for every question heard in this clip and
+    # the segment-level accountability count. It is a labelled PREVIEW computed from the finished analysis, never mixed into
+    # the live fields (those still appear only when earned), and it ends when the guest pane takes over.
+    sc_ = {it["key"]: it for it in an["scorecard"]["items"]}
+    pq = []
+    for ex in an["exchanges"]:
+        q = ex["interviewer"]["question"]
+        if not q:
+            continue
+        qu = [x for x in conv["utterances"] if x["id"] in q["request_ids"][-1:]]
+        if not any(x["in_excerpt"] > 0 for x in qu):
+            continue
+        fr = q["framing"]["label"]
+        pq.append({"exchange": ex["id"], "target": q["target"], "chips": [FRAME_LABEL.get(fr, "NEUTRAL FRAMING"), q["directness"].upper(),
+                   q["difficulty"].upper()], "type": TYPE_LABEL[q["type"]]})
+    first_guest = next((m_ for m_ in merged if m_["mode"] == "guest"), None)
+    preview = None
+    if pq and first_guest and first_guest["t0"] > 1.0 and merged[0]["mode"] == "interviewer":
+        ch = sc_.get("challenged")
+        preview = {"t0": 0.0, "t1": round(first_guest["t0"], 3), "host": next(v["name"] for v in sp.values() if v["role"] == "interviewer"),
+                   "questions": pq, "challenged": {"n": ch["n"], "of": ch["of"], "population": ch["population"]} if ch else None,
+                   "open": an["unresolved"][0]["text"] if an["unresolved"] else None}
     timeline = []
     last = None
     for t in sorted(x for x in times if 0 <= x <= clip_len):
@@ -449,7 +472,7 @@ def build_spec(an: dict, meta: dict, video: str | None, meter: dict | None = Non
     return {"template": "template-dash2.html", "lines": lines, "schema": "litmus.dash-spec/1", "analysis_method": an["method"],
             "interview": conv["interview"], "speakers": sp, "clip_seconds": clip_len, "end_card": END_CARD,
             "voice": {"file": video or "clip.mp4", "video": video or "clip.mp4", "start": 0.0, "end": clip_len, "fade_out": 0.04},
-            "cuts": cuts, "source_seconds": conv["source"]["duration"], "pages": pages, "highlights": hl, "modes": merged, "holds": holds,
+            "cuts": cuts, "source_seconds": conv["source"]["duration"], "pages": pages, "highlights": hl, "modes": merged, "holds": holds, "preview": preview,
             "timeline": timeline, "scorecard": sc, "strongest": sf,
             "top_open": an["unresolved"][0] if an["unresolved"] else None,
             "ph_scale": {"low": ph.LOW_END, "high": ph.HIGH_END, "max": 14, "mid": 7}}

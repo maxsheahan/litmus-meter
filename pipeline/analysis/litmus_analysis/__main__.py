@@ -1,7 +1,7 @@
 """CLI.
   python3 -m litmus_analysis conversation <fixture_dir> <out.json>
   python3 -m litmus_analysis analyze <fixture_dir> <out.json> [--cache DIR] [--model sonnet]
-  python3 -m litmus_analysis dashboard <analysis.json> <fixture_dir> <out-spec.json> [--video clip.mp4] [--env-from clip.mp4]
+  python3 -m litmus_analysis dashboard <analysis.json> <fixture_dir> <out-spec.json> [--video clip.mp4] [--env-from clip.mp4] [--hold]
 Run from pipeline/analysis (or with PYTHONPATH=pipeline/analysis)."""
 from __future__ import annotations
 
@@ -50,7 +50,7 @@ def main(argv: list[str]) -> int:
         an = json.load(open(argv[1]))
         fx = load_fixture(argv[2])
         video = argv[argv.index("--video") + 1] if "--video" in argv else None
-        spec = dashboard.build_spec(an, fx["meta"], video, fx["meter"])
+        spec = dashboard.build_spec(an, fx["meta"], video, fx["meter"], hold="--hold" in argv)
         if "--env-from" in argv:  # speech envelope of the clip's audio (drives the meters' reading bounce, as in meter66)
             spec["env"] = dashboard.speech_envelope(argv[argv.index("--env-from") + 1])
         json.dump(spec, open(argv[3], "w"), indent=1)

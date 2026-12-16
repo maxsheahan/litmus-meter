@@ -92,6 +92,16 @@ body{width:1080px;height:1920px;background:var(--paper);color:var(--ink);font-fa
 #iopen .tag{font-family:M;font-size:22px;border:1.5px solid var(--mute);color:var(--mute);padding:0 6px;margin-left:12px;vertical-align:3px}
 #iopen .t{font-size:30px;line-height:36px;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #iopen .t.null{color:var(--soft)}
+/* host preview (Max 12-16): the host's ratings for the questions in this clip, up front, labelled PREVIEW */
+#ip.prev>*:not(#iprev){visibility:hidden}
+#iprev{display:none;position:absolute;inset:0}
+#ip.prev #iprev{display:block}
+#iprev .hd{position:absolute;left:0;top:6px;width:860px;display:flex;align-items:center;gap:14px}
+#iprev .hd .pv{font-family:M;font-size:22px;border:1.5px solid var(--ink);padding:0 8px;background:var(--ink);color:var(--card)}
+#iprev .q{position:absolute;left:0;width:860px;height:76px;border-top:1.5px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+#iprev .q .l{max-width:430px}#iprev .q .sub{font-size:22px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#iprev .q .r{text-align:right}#iprev .q .r .f2{font-family:A;font-stretch:72%;font-weight:800;font-size:34px;text-transform:uppercase;line-height:1}
+#iprev .q .r .sub{margin-top:2px}
 /* end card */
 #end{position:absolute;inset:0;background:var(--paper);opacity:0}
 #end .in{position:absolute;left:48px;top:300px;width:860px}
@@ -133,6 +143,12 @@ body{width:1080px;height:1920px;background:var(--paper);color:var(--ink);font-fa
   <div class=row style="top:240px;height:74px"><span class=lab>Follow-up</span><span class=f id=ifu></span></div>
   <div class=row style="top:314px;height:74px"><div><div class=lab>Claim accountability</div><div class=sub id=isub></div></div><span class=f id=ica></span></div>
   <div id=iopen><span class=lab>Still open</span><span class=tag>LITMUS QUESTION</span><div class=t id=iot></div></div>
+  <div id=iprev>
+   <div class=hd><span class=lab id=pvh></span><span class=pv>PREVIEW</span></div>
+   <div id=pvq></div>
+   <div class=row id=pvc style="top:286px;height:76px"><div><div class=lab>Claims challenged</div><div class=sub>eligible claims, whole segment</div></div><span class=f id=pvn></span></div>
+   <div id=pvo style="position:absolute;left:0;top:388px;width:860px;height:94px;border-top:1.5px solid var(--line);padding-top:8px"><span class=lab>Biggest open question</span><div class=t style="font-size:30px;line-height:36px;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden" id=pvt></div></div>
+  </div>
  </div>
 </div>
 <div id=end><div class=in id=endin></div></div>
@@ -166,7 +182,11 @@ function setup(spec){S=spec;TL=spec.timeline;PAGES=spec.pages;HL=spec.highlights
     if(p!==pv){phTrack.push({t:e.t,v:p});pv=p} if(m!==ev){emTrack.push({t:e.t,v:m});ev=m}}
   const clip=spec.clip_seconds;
   T={voice:{start:spec.voice.start,end:spec.voice.end,lead:0,video:{x:60,y:300,w:960,h:540}},total:clip+spec.end_card,close:clip,endcard:clip,videoUntil:clip+0.4,ticks:[]};
-  buildEnd();return T}
+  buildPreview();buildEnd();return T}
+function buildPreview(){const P=S.preview;if(!P)return;
+  $("pvh").textContent=P.host+" · her "+P.questions.length+" questions in this clip";
+  $("pvq").innerHTML=P.questions.map((q,k)=>`<div class=q style="top:${46+k*80}px"><div class=l><div class=lab>Q${k+1} · ${esc(q.type)}</div><div class=sub>${esc(q.target)}</div></div><div class=r><div class=f2>${esc(q.chips[0])}</div><div class=sub>${esc(q.chips.slice(1).join(" · "))}</div></div></div>`).join("");
+  const c=P.challenged;$("pvn").textContent=c?`${c.n} OF ${c.of}`:"";$("pvt").textContent=P.open||"";}
 function modeAt(t){let m=MODES[0]?.mode||"interviewer",since=0,prev=m;for(const x of MODES){if(x.t0<=t){prev=m;m=x.mode;since=x.t0}}return {m,prev,since}}
 function setRow(id,label,isNull){const el=$(id);el.textContent=label;el.classList.toggle("null",!!isNull)}
 /* Reading bounce (as meter66, Max 12-15 "the meters kind of bounced to show that they were actively reading"): while the
@@ -224,6 +244,8 @@ function frame(t){
   const {m,prev,since}=modeAt(tc),k=tc-since,outO=1-ease(k/0.15),inO=ease((k-0.15)/0.2);
   const gO=m===prev?(m==="guest"?1:0):(m==="guest"?inO:outO),iO=m===prev?(m==="guest"?0:1):(m==="guest"?outO:inO);
   $("gp").style.opacity=gO;$("ip").style.opacity=iO;
+  const pv=!!S.preview&&tc>=S.preview.t0&&tc<S.preview.t1;$("ip").classList.toggle("prev",pv);
+  if(pv){[...$("pvq").children].forEach((el,k)=>{el.style.opacity=ease((tc-0.12-0.16*k)/0.25)});$("pvc").style.opacity=ease((tc-0.62)/0.25);$("pvo").style.opacity=ease((tc-0.78)/0.25)}
   const sp=m==="guest"?Object.values(S.speakers).find(s=>s.role==="guest"):Object.values(S.speakers).find(s=>s.role==="interviewer");
   /* while the host's pane is held over the guest's first words, the pill says whose pane it is: the question, not the speaker */
   const held=(S.holds||[]).some(h=>tc>=h.t0-1e-6&&tc<h.t1);
