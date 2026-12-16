@@ -29,7 +29,7 @@ body{width:1080px;height:1920px;background:var(--paper);color:var(--ink);font-fa
 #who{position:absolute;left:48px;top:852px;height:42px;display:flex;align-items:baseline;gap:14px}
 #who .n{font-size:34px}#who .r{font-size:26px;color:var(--mute)}
 #tx{position:absolute;left:48px;top:898px;width:860px;height:150px;font-family:N;font-size:40px;line-height:49px;overflow:hidden}
-#tx .w{color:#A3A199;transition:none}#tx .w.on{color:var(--ink)}
+#tx .w{color:var(--ink);visibility:hidden}#tx .w.on{visibility:visible} /* Max 12-15: no phantom words; a word appears when it is spoken */
 #tx .w.hl-downplay{text-decoration:underline;text-decoration-color:var(--down);text-decoration-thickness:5px;text-underline-offset:7px}
 #tx .w.hl-overplay{text-decoration:underline;text-decoration-color:var(--up);text-decoration-thickness:5px;text-underline-offset:7px}
 #tx .w.hl-ph{text-decoration:underline dotted;text-decoration-color:var(--ink);text-decoration-thickness:4px;text-underline-offset:7px}
@@ -46,39 +46,49 @@ body{width:1080px;height:1920px;background:var(--paper);color:var(--ink);font-fa
 .row .sub{font-size:22px;color:var(--mute);font-family:I;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row .f.poss{color:var(--amber)}
 /* p/H strip */
-#ph{position:absolute;left:0;top:10px;width:860px;height:100px}
+#ph{position:absolute;left:0;top:8px;width:860px;height:124px}
 #ph .ends{display:flex;justify-content:space-between;align-items:baseline;font-size:24px}
 #ph .ends .lo{color:var(--down)}#ph .ends .hi{color:var(--up)}
 #ph .ends .c{font-size:30px}
 #ph .ends .c em{font-style:normal;font-family:N;font-weight:500;text-transform:none;font-size:32px}
-#strip{position:absolute;left:0;top:40px;width:860px;height:30px;background:linear-gradient(90deg,#1F6B72 0%,#5C969A 22%,#B9B8AE 44%,#CFCBC0 50%,#C9B79B 56%,#D2955A 78%,#B4541A 100%)}
+#strip{position:absolute;left:0;top:36px;width:860px;height:26px;background:linear-gradient(90deg,#1F6B72 0%,#5C969A 22%,#B9B8AE 44%,#CFCBC0 50%,#C9B79B 56%,#D2955A 78%,#B4541A 100%)}
 #strip i{position:absolute;top:0;bottom:0;width:2px;background:rgba(255,255,255,.55)}
-#mark{position:absolute;top:30px;width:14px;height:50px;margin-left:-7px;background:var(--ink);outline:3px solid var(--card)}
-#band{position:absolute;top:76px;font-size:24px;white-space:nowrap;transform:translateX(-50%)}
+#mark{position:absolute;top:28px;width:14px;height:42px;margin-left:-7px;background:var(--ink);outline:3px solid var(--card)}
+#band{position:absolute;top:72px;font-size:26px;white-space:nowrap;transform:translateX(-50%)}#band.null{color:var(--soft)}#band.stale{color:var(--mute)}
+
+#cl{position:absolute;left:0;top:100px;font-family:M;font-size:22px;color:var(--mute);line-height:24px}
+#cells{position:absolute;left:176px;top:100px;right:0;height:22px;display:flex;gap:5px}
+#cells i{display:block;height:22px;border:2px solid var(--line);background:transparent;transform-origin:50% 100%}
+#cells i.done.un{background:repeating-linear-gradient(135deg,#E4E1DA 0 4px,transparent 4px 8px);border-color:#D9D6CF}
+#cells i.now{border-color:var(--ink)}
+.pop{display:inline-block;transform-origin:100% 50%}
+#mode i.live{display:inline-block;width:12px;height:12px;border-radius:50%;background:#C0392B;margin-left:12px;vertical-align:2px}
 #band.null{color:var(--soft);left:430px!important}
 #band.stale{color:var(--mute)}
 /* emphasis gauge + leaned on */
-#r2{position:absolute;left:0;top:116px;width:860px;height:152px;border-top:1.5px solid var(--line)}
-#emph{position:absolute;left:0;top:0;width:410px;height:152px;border-right:1.5px solid var(--line)}
+#r2{position:absolute;left:0;top:138px;width:860px;height:132px;border-top:1.5px solid var(--line)}
+#emph{position:absolute;left:0;top:0;width:410px;height:132px;border-right:1.5px solid var(--line)}
 #emph .lab{position:absolute;left:0;top:8px}
 #emph .cnt{position:absolute;right:14px;top:10px;font-family:M;font-size:22px;color:var(--mute)}
-#emph svg{position:absolute;left:105px;top:30px}
-#emph .dn,#emph .up{position:absolute;top:94px;font-family:A;font-stretch:72%;font-weight:800;font-size:26px}
+#emph svg{position:absolute;left:115px;top:18px;width:180px;height:94px}
+#emph .dn,#emph .up{position:absolute;top:74px;font-family:A;font-stretch:72%;font-weight:800;font-size:26px}
 #emph .dn{left:0;color:var(--down)}#emph .up{right:14px;color:var(--up)}
-#emph .tg{position:absolute;left:0;right:14px;top:128px;text-align:center;font-size:22px;line-height:24px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 20px}
-#lean{position:absolute;left:432px;top:0;width:428px;height:152px}
+#emph .tg{position:absolute;left:0;right:14px;top:108px;text-align:center;font-size:22px;line-height:24px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 20px}
+#lean{position:absolute;left:432px;top:0;width:428px;height:132px}
 #lean .lab{position:absolute;left:0;top:8px}
-#lean .h{position:absolute;left:0;top:44px;font-size:48px}
-#lean .h.null{color:var(--soft);font-size:36px;font-weight:600;top:52px}
-#lean .d{position:absolute;left:0;top:98px;width:428px;font-size:28px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lean .h{position:absolute;left:0;top:38px;font-size:46px}
+#lean .h.null{color:var(--soft);font-size:36px;font-weight:600;top:44px}
+#lean .d{position:absolute;left:0;top:90px;width:428px;font-size:28px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #lean .tri{position:absolute;right:0;top:10px;display:flex;gap:6px}
 #lean .tri span{font-family:A;font-stretch:72%;font-weight:800;font-size:22px;padding:1px 8px;border:2px solid var(--line);color:var(--soft)}
 #lean .tri span.on{border-color:var(--ink);background:var(--ink);color:var(--card)}
 /* interviewer */
 #ifr{position:absolute;left:0;top:8px;width:860px;height:158px}
-#ifr .h{font-size:50px;margin-top:6px;line-height:1}
+/* Max 12-16 (4th time): the host pane shows ONLY the question being asked, its framing. No target, follow-up, totals or open question. */
+#ip>:not(#ifr){display:none}
+#ifr{height:300px}#ifr .n{white-space:normal;font-size:34px;line-height:42px;margin-top:14px;color:var(--ink)}
+#ifr .lab{display:block}#ifr .h{font-size:64px;margin-top:6px;line-height:1;display:inline-block}
 #ifr .h.prov{color:var(--mute);font-size:42px}
-#ifr .n{font-size:28px;margin-top:8px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #ifr .ch{position:absolute;right:0;top:0;font-family:M;font-size:22px;color:var(--mute)}
 #iopen{position:absolute;left:0;top:388px;width:860px;height:94px;border-top:1.5px solid var(--line);padding-top:8px}
 #iopen .tag{font-family:M;font-size:22px;border:1.5px solid var(--mute);color:var(--mute);padding:0 6px;margin-left:12px;vertical-align:3px}
@@ -108,7 +118,7 @@ body{width:1080px;height:1920px;background:var(--paper);color:var(--ink);font-fa
 <div id=dash>
  <div class=pane id=gp>
   <div id=ph><div class="ends A"><span class=lo>Practical</span><span class=c>Litmus <em>p/H</em></span><span class=hi>Hyperbolic</span></div>
-   <div id=strip></div><div id=mark></div><div id=band class=A></div></div>
+   <div id=strip></div><div id=mark></div><div id=band class=A></div><div id=cl>LINE BY LINE</div><div id=cells></div></div>
   <div id=r2>
    <div id=emph><span class=lab>Emphasis</span><span class=cnt id=ecnt></span>
     <svg width=200 height=104 viewBox="-100 -96 200 104"><path d="M-86 0 A86 86 0 0 1 -60.8 -60.8" stroke="#2F7F86" stroke-width=14 fill=none /><path d="M60.8 -60.8 A86 86 0 0 1 86 0" stroke="#C05A16" stroke-width=14 fill=none /><path d="M-60.8 -60.8 A86 86 0 0 1 60.8 -60.8" stroke="#CFCBC0" stroke-width=14 fill=none /><line x1=0 y1=-100 x2=0 y2=-70 stroke="#1E1F22" stroke-width=3 /><g id=needle><line x1=0 y1=0 x2=0 y2=-80 stroke="#1E1F22" stroke-width=6 stroke-linecap=round /></g><circle r=9 fill="#1E1F22"/></svg>
@@ -133,12 +143,23 @@ const RAMP=["#C0C9CE","#B7AE8E","#C1893C","#C05A16","#AD3118"];
 let S,T,TL,PAGES,HL,MODES,phTrack=[],emTrack=[],W={};
 const $=id=>document.getElementById(id);
 const ease=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+const spring=x=>{if(x<=0)return 0;if(x>=1)return 1;const c1=1.5,c3=c1+1,y=x-1;return 1+c3*y*y*y+c1*y*y}; /* overshoot ~8%, settles */
+const BAND_C={"Calm":"#2F7F86","Grounded":"#6E9EA0","Mixed Signals":"#B9AE98","Running Hot":"#D08A4E","Hyperbolic":"#C05A16"};
+const CHG={}; /* field -> time its shown value last changed (from the precomputed timeline, so frame(t) stays a pure function of t) */
+function changeAt(field,t,val){let at=0,pv;for(const e of TL){if(e.t>t+1e-6)break;const v=FIELD[field](e);if(v!==pv){at=e.t;pv=v}}return at}
+const FIELD={
+ ff:e=>e.guest?.fallacy?.label, fa:e=>e.guest?.answer?.label, fe:e=>e.guest?.evidence?.label, lh:e=>e.guest?.appeal?.label,
+ ih:e=>e.interviewer?.frame?.head||"LISTENING", it:e=>e.interviewer?.target?.label, ifu:e=>e.interviewer?.follow?.label,
+ ica:e=>{const L=e.interviewer?.ledger;return L?L.challenged+"/"+L.eligible:""}, iot:e=>e.interviewer?.open?.text||""};
+function pop(id,t){const el=$(id);if(!el)return;const k=(t-changeAt(id,t))/0.32;
+  if(k>=0&&k<1){const sc=1+0.14*Math.sin(Math.PI*Math.min(1,k*1.4))*(1-k);el.style.transform=`scale(${sc.toFixed(3)})`;el.style.transformOrigin=el.classList.contains("f")?"100% 50%":"0 50%";
+    el.style.backgroundColor=`rgba(240,200,120,${(0.35*(1-k)).toFixed(3)})`}else{el.style.transform="";el.style.backgroundColor=""}}
 const esc=s=>String(s??"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 function last(arr,t,key="t"){let r=null;for(const x of arr){if(x[key]<=t+1e-6)r=x;else break}return r}
 function track(arr,t,dur){ /* value eased from the previous value over dur seconds after each change */
   let i=-1;for(let k=0;k<arr.length;k++){if(arr[k].t<=t+1e-6)i=k;else break}
   if(i<0)return null;const cur=arr[i];if(cur.v===null)return null;const prev=i>0&&arr[i-1].v!==null?arr[i-1].v:cur.v;
-  return prev+(cur.v-prev)*ease((t-cur.t)/dur)}
+  return prev+(cur.v-prev)*spring((t-cur.t)/dur)}
 function setup(spec){S=spec;TL=spec.timeline;PAGES=spec.pages;HL=spec.highlights;MODES=spec.modes;
   $("ramp").innerHTML=RAMP.map(c=>`<i style="background:${c}"></i>`).join("");
   $("edit").textContent=spec.cuts.length?`EDITED CLIP · ${spec.cuts.length} CUTS`:"UNEDITED";
@@ -150,21 +171,39 @@ function setup(spec){S=spec;TL=spec.timeline;PAGES=spec.pages;HL=spec.highlights
   buildEnd();return T}
 function modeAt(t){let m=MODES[0]?.mode||"interviewer",since=0,prev=m;for(const x of MODES){if(x.t0<=t){prev=m;m=x.mode;since=x.t0}}return {m,prev,since}}
 function setRow(id,label,isNull){const el=$(id);el.textContent=label;el.classList.toggle("null",!!isNull)}
+/* Reading bounce (as meter66, Max 12-15 "the meters kind of bounced to show that they were actively reading"): while the
+   guest is speaking a line whose reading has not landed yet, marker and needle wobble around the HELD reading, scaled by
+   the tape's speech envelope (spec.env, 0-9 at 15 steps/s). Rests in pauses and stops once the line's reading lands.
+   It never moves toward a future value: the centre is always the reading already shown. */
+/* spec.bounce: "light" (default: Max 12-15 3:05 PM "Maybe just a lighter bounce", after first picking off; he likes that it reads as
+   scoring continuously, but "a fine line between making this thing alive and making it too busy"): 0.35 of full, for the whole line.
+   "off", "faint" (a third, first second of a line only) and "full" stay available. */
+function bounce(t,k){const mode=S.bounce||"light";if(mode==="off")return 0;const L=(S.lines||[]).find(l=>t>=l.t0-1e-6&&t<l.at);if(!L||!S.env)return 0;
+  if(mode==="faint"&&t-L.t0>1)return 0;const amp=mode==="faint"?0.33:mode==="light"?0.35:1;
+  const e=(+(S.env.v[Math.floor(t*S.env.fps)]||0))/9,f=Math.floor(t*15),j=Math.sin(f*12.9898+k*78.233)*Math.sin(f*4.1414+k);
+  const settle=Math.min(1,(L.at-t)/0.35);return amp*e*j*settle}
 function drawGuest(g,t){
-  if(!g){setRow("ff","PENDING",1);setRow("fa","PENDING",1);setRow("fe","PENDING",1);$("lh").textContent="PENDING";$("lh").classList.add("null");$("ld").textContent="";$("mark").hidden=true;$("band").textContent="PENDING";$("band").className="A null";$("needle").setAttribute("transform","rotate(0)");return}
+  drawCells(t);
+  if(!g){setRow("ff","PENDING",1);setRow("fa","PENDING",1);setRow("fe","PENDING",1);$("lh").textContent="PENDING";$("lh").classList.add("null");$("ld").textContent="";$("mark").hidden=true;$("band").textContent="pending";$("band").className="A null";$("band").style.left="430px";$("needle").setAttribute("transform","rotate(0)");return}
   const v=track(phTrack,t,0.45);
-  if(v===null){$("mark").hidden=true;$("band").textContent="PENDING";$("band").className="A null";$("band").style.left="430px"}
-  else{$("mark").hidden=false;const x=v/14*860;$("mark").style.left=x+"px";$("band").className="A"+(g.ph.stale?" stale":"");$("band").textContent=(g.ph.stale?"Last line · ":"")+(g.ph.band||"");$("band").style.left=Math.min(740,Math.max(120,x))+"px"}
+  if(v===null){$("mark").hidden=true;$("band").textContent="pending";$("band").className="A null";$("band").style.left="430px"}
+  else{$("mark").hidden=false;const x0=v/14*860,x=Math.max(7,Math.min(853,(v+0.9*bounce(t,1))/14*860));$("mark").style.left=x+"px";$("band").className="A"+(g.ph.stale?" stale":"");$("band").textContent=(g.ph.stale?"last line · ":"")+(g.ph.band||"");$("band").style.left=Math.min(730,Math.max(130,x0))+"px"} /* the band word stays put; only the marker bounces (Max 12-15) */
   $("mark").style.opacity=g.ph.stale?0.4:1;
-  const e=track(emTrack,t,0.5);$("needle").setAttribute("transform",`rotate(${(e??0)*72})`);
+  const e=track(emTrack,t,0.5);$("needle").setAttribute("transform",`rotate(${((e??0)+0.1*bounce(t,2))*72})`);
   $("needle").style.opacity=e===null?0.25:g.emphasis.stale?0.4:1;
   $("etg").textContent=g.emphasis.pending?"pending":(g.emphasis.direction==="not_applicable"?"no target":g.emphasis.direction==="neutral"?"neutral":g.emphasis.target||"");
   const a=g.appeal;$("lh").textContent=a.pending?"PENDING":a.label;$("lh").classList.toggle("null",!!a.pending||a.label==="NONE IDENTIFIED");
   $("ld").textContent=a.descriptor||"";for(const s of $("ltri").children)s.classList.toggle("on",(a.lit||[]).includes(s.dataset.k));
   $("ltri").hidden=S.appeal_style!=="three";
-  setRow("ff",g.fallacy.label,g.fallacy.null);$("ff").classList.toggle("poss",g.fallacy.status==="possible");
+  setRow("ff",g.fallacy.label,g.fallacy.null);$("ff").style.fontSize=g.fallacy.label.length>24?"32px":"";$("ff").classList.toggle("poss",g.fallacy.status==="possible");
   setRow("fa",g.answer.label,g.answer.state==="pending");$("asub").textContent=g.answer.in_cut?"answered in a part cut from this clip":(g.answer.final?"final":"still speaking");
   setRow("fe",g.evidence.label,g.evidence.null)}
+function drawCells(t){const L=S.lines||[];const c=$("cells");
+  if(c.children.length!==L.length){const w=Math.max(10,Math.min(44,Math.floor((684-5*(L.length-1))/Math.max(1,L.length))));c.innerHTML=L.map(()=>`<i style="width:${w}px"></i>`).join("")}
+  L.forEach((l,k)=>{const el=c.children[k],done=t>=l.at-1e-6,now=!done&&t>=l.t0-1e-6;
+    el.className=(done?"done":"")+(done&&l.display===null?" un":"")+(now?" now":"");
+    el.style.background=done&&l.display!==null?BAND_C[l.band]:"";el.style.borderColor=done&&l.display!==null?BAND_C[l.band]:"";
+    const kk=(t-l.at)/0.3;el.style.transform=done&&kk<1?`scaleY(${(0.3+0.7*spring(kk)).toFixed(3)})`:now?`scaleY(${(0.82+0.18*Math.abs(Math.sin((t-l.t0)*4.2))).toFixed(3)})`:"";})}
 function drawInterviewer(i){
   const f=i.frame;$("ih").textContent=f?f.head:"LISTENING";$("ih").classList.toggle("prov",!f||!!f.provisional);
   $("in").textContent=f&&f.note?f.note:"";$("ich").textContent=f&&f.chips?f.chips.join(" · "):"";
@@ -188,10 +227,16 @@ function frame(t){
   const gO=m===prev?(m==="guest"?1:0):(m==="guest"?inO:outO),iO=m===prev?(m==="guest"?0:1):(m==="guest"?outO:inO);
   $("gp").style.opacity=gO;$("ip").style.opacity=iO;
   const sp=m==="guest"?Object.values(S.speakers).find(s=>s.role==="guest"):Object.values(S.speakers).find(s=>s.role==="interviewer");
-  $("mode").innerHTML=`<b>${m==="guest"?"GUEST":"INTERVIEWER"}</b>${esc(sp.name)}`;
+  /* while the host's pane is held over the guest's first words, the pill says whose pane it is: the question, not the speaker */
+  const held=(S.holds||[]).some(h=>tc>=h.t0-1e-6&&tc<h.t1);
+  $("mode").innerHTML=`<b>${held?"THE QUESTION":m==="guest"?"GUEST":"INTERVIEWER"}</b>${esc(sp.name)}`;
   if(st.question){$("qk").innerHTML=(st.qtag||["Asked"]).map(x=>`<span>${esc(x)}</span>`).join("");$("qt").textContent="“"+st.question+"”"}
   else{$("qk").innerHTML="<span>Context</span>";$("qt").textContent=S.interview.title}
-  drawGuest(st.guest,tc);drawInterviewer(st.interviewer);drawTranscript(tc)}
+  const talking=PAGES.some(p=>p.words.some(w=>tc>=w.t0-0.05&&tc<=w.t1+0.25));
+  if(talking)$("mode").insertAdjacentHTML("beforeend",`<i class=live style="opacity:${(0.55+0.45*Math.abs(Math.sin(tc*3.4))).toFixed(2)}"></i>`);
+  drawGuest(st.guest,tc);drawInterviewer(st.interviewer);drawTranscript(tc);
+  for(const id of Object.keys(FIELD))pop(id,tc);
+  if((st.interviewer?.frame?.head||"LISTENING")==="LISTENING"&&!st.interviewer?.frame?.note)$("ih").textContent="LISTENING"+".".repeat(1+Math.floor(tc*2.5)%3)}
 function buildEnd(){const it=Object.fromEntries(S.scorecard.items.map(x=>[x.key,x]));const f=S.strongest;const g=Object.values(S.speakers).find(s=>s.role==="guest");
   const mm=s=>{const m=Math.floor(s/60),x=Math.floor(s%60);return m+":"+String(x).padStart(2,"0")};
   const row=(k,label)=>{const x=it[k];return x?`<tr><td>${label}<small>of ${esc(x.population)}</small></td><td class=n>${x.n}${x.of!=null?" of "+x.of:""}</td></tr>`:""};

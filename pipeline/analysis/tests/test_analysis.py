@@ -25,11 +25,12 @@ FIX = os.path.join(HERE, "..", "fixtures", "landry-smith-20261214")
 def _load():
     fx = load_fixture(FIX)
     an = json.load(open(os.path.join(FIX, "out", "analysis.json")))
-    spec = D.build_spec(an, fx["meta"], "clip.mp4")
+    spec = D.build_spec(an, fx["meta"], "clip.mp4", fx["meter"])
     return fx, an, spec
 
 
 FX, AN, SPEC = _load()
+SPEC_HOLD = D.build_spec(AN, FX["meta"], "clip.mp4", FX["meter"], hold=True)
 EDITS = FX["meta"]["excerpt"]["edits"]
 
 
@@ -193,6 +194,91 @@ class Temporal(unittest.TestCase):
         e4 = [st for st in SPEC["timeline"] if st["qtag"] and "TEXAS POLITICAL TRANSITION" in st["qtag"]]
         self.assertTrue(e4)
         self.assertTrue(all(st["qtag"][0] == "ASKED IN A PART CUT FROM THIS CLIP" for st in e4))
+
+
+class QuestionHold(unittest.TestCase):
+    """Optional --hold (Max 12-16 8:52 AM, then dropped at 9:01 AM because it made the guest pane late): the host pane stays up after a question."""
+
+    def _lands(self):
+        out = []
+        prev = None
+        for st in SPEC_HOLD["timeline"]:
+            if st["qtag"] and st["qtag"] != prev and st["question"]:
+                out.append(st["t"])
+            prev = st["qtag"]
+        return out
+
+    def test_host_pane_held_at_least_1_5s_after_a_question_lands(self):
+        guest_starts = [m["t0"] for m in SPEC_HOLD["modes"] if m["mode"] == "guest"]
+        checked = 0
+        for land in self._lands():
+            nxt = next((g for g in guest_starts if g >= land - 0.6), None)
+            if nxt is not None:
+                checked += 1
+                self.assertGreaterEqual(nxt - land, D.HOLD_MIN - 0.35, (land, nxt))
+        self.assertGreater(checked, 0)
+
+    def test_hold_never_longer_than_max(self):
+        for h in SPEC_HOLD["holds"]:
+            self.assertLessEqual(h["t1"] - h["t0"], D.HOLD_MAX + 1.0)
+
+    def test_held_pane_carries_the_question_it_rests_on(self):
+        for h in SPEC_HOLD["holds"]:
+            mid = next(st for st in SPEC_HOLD["timeline"] if st["t"] >= h["t0"] and st["t"] < h["t1"])
+            i = mid["interviewer"]
+            self.assertTrue(i.get("frame") and i.get("target") and not i["target"].get("null"), (h, i))
+
+    def test_held_state_needs_nothing_from_the_future(self):
+        """A held pane uses only items whose display_at is already past: same rule as every state."""
+        idx = {e["id"]: e for e in AN["exchanges"]}
+        for h in SPEC_HOLD["holds"]:
+            q = idx[h["exchange"]]["interviewer"]["question"]
+            for st in SPEC_HOLD["timeline"]:
+                if h["t0"] <= st["t"] < h["t1"]:
+                    self.assertGreaterEqual(st["src"] + 1e-6, q["display_at"] - 0.35)
+
+    def test_guest_pane_not_delayed_past_first_scored_line(self):
+        for h in SPEC_HOLD["holds"]:
+            firsts = [l["at"] for l in SPEC_HOLD["lines"] if l["display"] is not None and l["at"] > h["t0"]]
+            if firsts:
+                self.assertLessEqual(h["t1"], max(firsts[0], h["t0"] + D.HOLD_MIN) + 0.01)
+
+
+class QuestionEarlyReveal(unittest.TestCase):
+    """Max 12-16 9:07 AM: one question at a time. Its rating comes up as the host starts asking it, and only then."""
+
+    def _first_shown(self, label):
+        return next(st["t"] for st in SPEC["timeline"] if (st["interviewer"].get("target") or {}).get("label") == label)
+
+    def test_no_all_questions_preview_and_no_hold_by_default(self):
+        self.assertIsNone(SPEC["preview"])
+        self.assertEqual(SPEC["holds"], [])
+
+    def test_rating_up_when_the_question_starts_not_before(self):
+        u = {x["id"]: x for x in AN["conversation"]["utterances"]}
+        for ex in AN["exchanges"]:
+            q = ex["interviewer"]["question"]
+            if not q or ex["id"] not in ("E1", "E2"):
+                continue
+            start = u[q["request_ids"][-1]]["t0"]
+            shown = next(st["src"] for st in SPEC["timeline"] if (st["interviewer"].get("target") or {}).get("label") == q["target"].upper())
+            self.assertAlmostEqual(shown, start, places=2, msg=ex["id"])
+
+    def test_each_clipped_question_is_readable_before_the_guest_pane(self):
+        for label in ("YEAR LAW PASSED", "REACTION TO RULING"):
+            t = self._first_shown(label)
+            g = next(m["t0"] for m in SPEC["modes"] if m["mode"] == "guest" and m["t0"] > t)
+            self.assertGreaterEqual(g - t, 1.8, label)
+
+    def test_guest_pane_is_never_delayed(self):
+        self.assertEqual([m["t0"] for m in SPEC["modes"] if m["mode"] == "guest"][:2], [4.3, 24.53])
+
+    def test_a_later_question_never_shows_early(self):
+        e5 = next(e for e in AN["exchanges"] if e["id"] == "E5")["interviewer"]["question"]
+        start = next(x for x in AN["conversation"]["utterances"] if x["id"] == e5["request_ids"][-1])["t0"]
+        for st in SPEC["timeline"]:
+            if st["src"] + 1e-6 < start:
+                self.assertNotEqual((st["interviewer"].get("target") or {}).get("label"), e5["target"].upper(), st["t"])
 
 
 class Independence(unittest.TestCase):
