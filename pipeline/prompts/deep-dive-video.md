@@ -45,6 +45,11 @@ already shows nothing before upload; when a thread builds one by hand, these com
   (`{"banned": [{"phrase", "why"}]}`). `python3 pipeline/tools/ruling_lint.py --rulings $R/rulings.json <every script,
   voice-line, data and card-text file>` must print PASS before voicing and again before every render. Standing rulings
   live in `pipeline/rulings/global.json`.
+- **A name that matches nothing gets a question within 2 minutes (Max 2026-12-15 7:51 PM PT, "6 all 6", speed audit:
+  the Seven Headlines thread spent 10 minutes searching for "ONE VOTE. SEVEN HEADLINES." before asking which video he
+  meant).** When a title, episode, file or person Max names is not found in the repo, project files or memory after
+  one search pass, ask him in one line (he dictates by voice; the word may be garbled) and keep working on anything
+  that does not depend on the answer.
 - **The Deep Dive comes first.** No video is scored, scripted for build, or rendered until that day's Deep Dive page is
   finished AND Max has approved it (1:49 PM). When the outlet pool widens, the thread that widened it tells the video
   builder, and the builder re-pulls the reporting package before writing a line.
