@@ -197,10 +197,10 @@ paper by 05:15` and stop. Everything below must be uploaded by 05:40.
    anyone, do not fall back to a video frame: write `status: failed no portrait for <names>` in SHORT.txt and ALERT.
    For the paper's page the card image is the same design: `ffmpeg -i $R/thumb.jpg -vf scale=540:960 $R/thumb-540.jpg`
    (never a frame of the video: on 12-13 that put three empty face boxes on the front page).
-5. Upload: `package.json` = `{"title": <brief title>, "description": "https://litmustimes.com/\n\n<summary> LITMUS scored how
+5. Upload: `package.json` = `{"title": <brief title>, "description": "https://litmusreport.com/\n\n<summary> LITMUS scored how
    <N> outlets told it.\n\nLITMUS scores the language, whatever the side.\nNarrated by the LITMUS anchor (synthetic voice).",
    "tags": ["LITMUS", "news", <the people's names>], "category_id": "25", "social_text": "<title>\n<n> of <N> reports played it down (the video's count).
-   Heat <calmest> to <hottest>.\nhttps://litmustimes.com/"} (line 2 must carry "n of N": social_text.py checks it)` (`python3 $X/social_text.py package.json` must exit 0).
+   Heat <calmest> to <hottest>.\nhttps://litmusreport.com/"} (line 2 must carry "n of N": social_text.py checks it)` (`python3 $X/social_text.py package.json` must exit 0).
    **Page match before upload (GATE, Max 2026-12-12 "we're deleting too much"):** `python3 $X/page_match.py $R` must print
    PASS. It checks the card, narration, thumbnail, title and social line against the page's own numbers (played-down count
    incl. the saga sum, outlet count, calmest/hottest heat, the Daily Deep Dive title). On a mismatch fix the brief, lines or

@@ -4,12 +4,12 @@
 Max, 2026-12-05: "we need words with the x posts". Never post the video alone. package.json carries "social_text":
   line 1  the Short's title line (who, and the quote)
   line 2  the finding, e.g. "6 of 6 claims played it down. Language 1.5 of 5."
-  line 3  https://litmustimes.com/
+  line 3  https://litmusreport.com/
 X allows 280 characters and counts any URL as 23. Usage: social_text.py <package.json>; exit 1 with the reason on failure.
 """
 import json, re, sys
 
-LINK = "https://litmustimes.com/"
+LINK = "https://litmusreport.com/"
 X_LIMIT, X_URL_LEN = 280, 23
 
 
