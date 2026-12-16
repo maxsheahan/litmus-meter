@@ -10,7 +10,8 @@ calmest first so the video builds to the hottest. Then the seven on one scale.
 **News reports only** (Max 2026-12-15 card): opinion, editorial and column pieces never count toward the seven; a
 column is built to run hot and makes the news look calm beside it. The reference stopgap story has only six news outlets
 once Reason's column is out, so it would not qualify today. Then the end card. About 50 s.
-Text and the theme only: no narration (Max 2026-12-11; narration is the deep-dive video's alone).
+Text and the theme only: no narration (Max 2026-12-11; narration is the deep-dive video's alone). Exception: when the
+episode IS the day's Deep Dive video (G20, 2026-12-15), the anchor reads it, as every deep-dive video is read.
 
 ## The arc (Max 2026-12-15, 1:45 PM PT)
 
@@ -105,9 +106,34 @@ public domain or our own, a building, place or object, never a person and never 
 7. **Review page.** A private artifact page with the 720p faststart cut and the exact thumbnail file that will upload.
    **Nothing uploads or posts without Max's word.** After his yes, upload unlisted with that thumbnail, then cross-post.
 
+## Built for TikTok first (Max 2026-12-15, 4:46 PM PT)
+
+Max on the G20 cut (v3, kept as is): "in the future, we need to make these more optimized for TikTok." Every episode
+after it is cut for TikTok first; the same 1080x1920 file then goes to Shorts. What v3 got wrong, and the rule for each:
+
+- **Length 45 to 60 s.** v3 ran 98 s because the script was timed by guess. Time the script from the voiced lines
+  (story_vo.py durations) before any render, and cut beats until it fits. One reveal, one count, one spread.
+- **Hook in the first 1.5 s.** Open on the most surprising picture of the night (G20: Lavrov with Rubio) with the
+  title on screen; the first voice words are the title. No logo sting, no slow fade.
+- **Burned-in captions.** Most TikTok viewers watch muted. Word-timed captions (faster-whisper on the voiced lines)
+  in the caption band, 56 px or larger, cream on a charcoal strip, at most 6 words on screen.
+- **Safe zone.** On 1080x1920 keep every word and every credit inside x 60 to 900, y 150 to 1500. The right 180 px
+  hold TikTok's buttons and the bottom 420 px the caption and handle. v3's photo credit sat at y 1640: move it up.
+  TikTok publishes no organic spec; these margins are the conservative end of measured guides. Check one frame
+  against a real TikTok preview on Max's phone before the first upload of each new layout.
+- **Readable on a phone.** No on-screen text under 40 px at 1080 wide, footnotes included (v3's were 30 px). A page
+  graphic that would need smaller text is cut to the rows the voice reads.
+- **Something moves every 3 s or less** (a card lands, a bar fills, a word lights). v3 held one frame for up to 7 s.
+- **End on the finding, then loop.** Last voice line is the finding; the end card lasts at most 1 s and its last
+  frame leads back into the opening picture. The URL (litmusreport.com) goes in the caption and the bio, not a long
+  end card.
+- **Post caption.** One line that asks the video's question ("Same dinner. Why did only 2 of 27 reports tell you
+  both?"), then 3 to 5 plain hashtags. Never an outlet name in a hashtag.
+
 ## Checks before it goes to Max
 
+- TikTok rules above: length, first-1.5-s hook, captions on, safe zone, 40 px minimum, end-card length.
 - Every headline on screen matches the outlet's headline in the snapshot, character for character.
 - Every heat matches the story page on litmustimes.com (open the page; a merge or a branch is not the page).
 - The title card's noun matches the event; the event line's numbers match the story.
-- Music only, -14 to -15 LUFS, true peak at most -1.5 dBTP (story_mix.py checks); the end card holds 1 to 2.5 s.
+- Anchor voice over the Straight bed (Deep Dive episodes only; otherwise music only, `none` for the narration dir), -14 to -15 LUFS, true peak at most -1.5 dBTP (story_mix.py checks); the voice ends 1 to 2.5 s before the file ends, and the end card shows for at most 1 s of that.
