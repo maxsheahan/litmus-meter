@@ -46,6 +46,12 @@ Max's approval, with all seven scores, before any still or render (Max 2026-12-1
 - One question opens the video and the last voice line answers it (G20: "So what happened? Both things" was too
   thin an answer; state what each side of the coverage left out).
 - The "If you only read <A>... / If you only read <B>..." pair is said out loud, early, naming the outlets.
+- **The move (Max 2026-12-16 8:32 AM):** "If you only read <A>, you'd know this. If you read these other outlets,
+  you'd know this. That's the full story." Build the body as that ladder: what A alone gives you, then each added fact
+  with the outlets that carried it, then the full story in one sentence.
+- **The answer must be the most interesting line in the video.** G20's "So what happened?" card answered with
+  minutiae; Max: it should make you go "that's really interesting". The closing answer joins the facts no single
+  outlet put together, never a detail or a hedge.
 - Nothing after the reveal may be weaker than the reveal: after it, only the count and the answer. Process notes
   ("this morning's page scored 17, now 28") never go in the video.
 - The number in the title counts OUTLETS (one headline each) in the final package, not a fixed seven (Max
