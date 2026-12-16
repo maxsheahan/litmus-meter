@@ -1,0 +1,47 @@
+# Beat sheets for the "one story, many headlines" family (locked 2026-12-16, Max)
+
+Max 2026-12-16: the Deep Dive is John Oliver in print; the video is that show told as a STORY, interesting and easy to
+follow, with no jargon or minutiae unless the minutiae are what matter. Heat, played down, and framing appear only where
+they move the story. Every sheet follows the John Oliver beats: I know this / I didn't know that / that's crazy.
+Every episode fills the slots; it does not invent a shape. Words and numbers come from the final Deep Dive package.
+
+Common rules (all sheets):
+- Open on one question (or the collision of the two extreme headlines); the last voice line answers it and is the
+  most interesting line in the video, never a detail or a hedge.
+- "If you only read <A>, you'd know this. Read these others, you'd know this. That's the full story." is ONE combined
+  beat, not one beat per outlet. A is the outlet whose own text carries the fewest of the story's facts.
+- Say only what an outsider follows: no "reports", "scored", "telling", "chip" in the voice.
+- A chip or label is voiced whole, exactly as on screen (see Voice and chips in seven-headlines.md).
+- Title number counts outlets (one headline each) in the final package. Wording gate: ruling_lint PASS before voicing
+  and before every render.
+- Nothing builds until the Deep Dive is final and Max has approved it. Outline text goes to Max before any still.
+
+## Sheet A: Headlines Short (TikTok/Shorts, 50-60 s, 1080x1920, anchor voice)
+| Slot | Time | Content |
+|---|---|---|
+| A1 Hook | 0-3 s | The two extreme headlines collide, voice: "One <noun>. <N> headlines." |
+| A2 I know this | 3-12 s | "If you only read <A>..." what A alone leaves you thinking, A's own words |
+| A3 I didn't know that | 12-38 s | One card fills in; each added fact lands with the outlets that carried it lit; at most 4 facts |
+| A4 That's crazy | 38-52 s | The reveal: the full story in one line, then "only X of N told you both" |
+| A5 Loop | 52-55 s | Back to the hook picture; URL in caption only |
+
+## Sheet B: Deep Dive video (widescreen or vertical, 2-3 min, anchor voice)
+Follows the Deep Dive page in order, each page section is one beat, same graphics (`?only=<section>`).
+| Slot | Content |
+|---|---|
+| B1 Hook | The question the page opens with, the two headlines that collide |
+| B2 I know this | What the day's biggest headline tells you (page "the hottest headlines") |
+| B3 The two tellings | "If you only read A / the others" with the page's card graphic |
+| B4 The night/day in order | Timeline, with the one reveal held back for B5 |
+| B5 That's crazy | The reveal (photo, quote, or document), shown whole |
+| B6 How far it went | Only if it moves the story: the verb ladder or the count of who carried what |
+| B7 The answer | The full story in one line, the most interesting thing the comparison shows |
+| B8 End | Question answered, litmusreport.com |
+
+## Sheet C: Teaser cut (20-30 s, vertical, no heat or counts)
+| Slot | Time | Content |
+|---|---|---|
+| C1 | 0-3 s | Hook collision, "One <noun>. <N> headlines." |
+| C2 | 3-18 s | "If you only read A you'd know X. The others knew Y." One card, one reveal |
+| C3 | 18-25 s | The one line that answers it, then loop |
+Use when the day's package supports only one clean reveal or when the Deep Dive video is not yet approved.
