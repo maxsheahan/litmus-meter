@@ -133,7 +133,7 @@ after it is cut for TikTok first; the same 1080x1920 file then goes to Shorts. W
 ## Wording gate and site entry (litmus-meter PR 63, Max 2026-12-15 "6 all 6")
 
 - **Rulings file.** Every episode keeps `<episode>/rulings.json` (`{"banned": [{"phrase": "...", "why": "Max <date time>: ..."}]}`).
-  Each wording ruling Max makes goes in the moment he makes it (G20: "one speech" banned, "one dinner, two stories").
+  Each wording ruling Max makes goes in the moment he makes it (G20: the title and hook "One speech. Seven headlines" banned for "One dinner. Seven headlines"; a ruling about the title is scoped to the title and hook line, so phrase it in its title form and leave accurate body lines alone).
   `python3 tools/ruling_lint.py --rulings <episode>/rulings.json <brief> <vo/lines.json> <data.json> <card text>` must
   print PASS before voicing and again before EVERY render (global rulings, e.g. litmustimes.com, load by themselves).
 - **Upload names its story.** A hand-approved (held) upload's package.json carries `"story": "<litmus-private slug>"` and
