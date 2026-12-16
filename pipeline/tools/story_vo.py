@@ -5,6 +5,7 @@ same ElevenLabs voice and settings as gen_vo.py), chained with previous_text/nex
 
 Usage: python3 story_vo.py <vo-dir> [--max-chars 1500]
   <vo-dir>/lines.json = [{"seg": "s0", "text": "..."}, ...] in segment order (s0, f0.., s2, s3, s4, s5, s6).
+  The first line's segment leads with one beat of music before its first word (FIRST_LEAD); the card must start the voice there.
   Writes <seg>.wav per line (trimmed, 48 kHz mono) and beats.json {seg: beats needed} for story_data's brief
   ("beats"), so each card holds until its line is read. Refuses to overwrite, refuses over --max-chars in all.
 Key: ELEVENLABS_API_KEY, or none in the cloud (the proxy adds xi-api-key). Never printed.
@@ -14,13 +15,14 @@ import json, math, os, subprocess, sys, urllib.request
 VOICE = "hbl1ApCfXrFbjNowsAUZ"  # the LITMUS anchor voice (gen_vo.py)
 BT = 0.661  # one beat of the Straight bed
 LEAD = 0.3  # a line starts 0.3 s into its segment
+FIRST_LEAD = BT  # the video's opening segment: one beat of the theme alone, then the first word lands on a beat (Max 2026-12-16, standing)
 GAP = 0.5   # and leaves at least 0.5 s before the next segment
 SIGNOFF_AT = 3 * BT  # the sign-off is read as the URL lands (card: endurl pops at segment start + 3 beats)
 TRIM = "silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.03,areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.08,areverse"
 
 
-def beats_needed(seg, secs):
-    lead = SIGNOFF_AT if seg == "s6" else LEAD
+def beats_needed(seg, secs, first=False):
+    lead = SIGNOFF_AT if seg == "s6" else (FIRST_LEAD if first else LEAD)
     return math.ceil((lead + secs + GAP) / BT)
 
 
@@ -50,7 +52,7 @@ def main():
             open(mp3, "wb").write(r.read())
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp3, "-af", TRIM, "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", wav], check=True)
         secs = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", wav]).decode())
-        beats[x["seg"]] = beats_needed(x["seg"], secs)
+        beats[x["seg"]] = beats_needed(x["seg"], secs, first=(i == 0))
         billed_total += int(billed or 0)
         print(x["seg"], f"{secs:.2f}s", "beats", beats[x["seg"]], "billed", billed, "|", x["text"])
     json.dump(beats, open(os.path.join(d, "beats.json"), "w"))

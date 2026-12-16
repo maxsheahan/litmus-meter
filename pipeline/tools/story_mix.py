@@ -11,7 +11,7 @@ narration dir laid out as 01.wav..; the check here is done by measuring the last
 import json, os, subprocess, sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from story_vo import LEAD, SIGNOFF_AT  # noqa: E402
+from story_vo import LEAD, FIRST_LEAD, SIGNOFF_AT  # noqa: E402
 
 
 def dur(p):
@@ -26,10 +26,10 @@ def main():
     starts = {s["id"]: s["start"] for s in info["segments"]}
     lines = []
     if vo != "none":
-        for seg, st in starts.items():
+        for n, (seg, st) in enumerate(starts.items()):
             w = os.path.join(vo, seg + ".wav")
             if os.path.exists(w):
-                at = st + (SIGNOFF_AT if seg == "s6" else LEAD)
+                at = st + (SIGNOFF_AT if seg == "s6" else FIRST_LEAD if n == 0 else LEAD)
                 lines.append((seg, w, round(at, 3), dur(w)))
     # end-tail rule (Max 2026-12-08): the last line ends 1.0 to 2.5 s before the file ends, music under it to the end
     if lines:
