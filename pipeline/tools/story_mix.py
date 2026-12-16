@@ -31,6 +31,8 @@ def main():
             if os.path.exists(w):
                 at = st + (SIGNOFF_AT if seg == "s6" else FIRST_LEAD if n == 0 else LEAD)
                 lines.append((seg, w, round(at, 3), dur(w)))
+    if lines and lines[0][2] < 2 * 0.661 - 0.02:
+        sys.exit(f"story_mix: first voice word at {lines[0][2]:.2f} s; music must play alone for two beats (1.32 s) first (Max 2026-12-16)")
     # end-tail rule (Max 2026-12-08): the last line ends 1.0 to 2.5 s before the file ends, music under it to the end
     if lines:
         last_end = lines[-1][2] + lines[-1][3]
