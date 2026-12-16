@@ -280,6 +280,36 @@ class QuestionEarlyReveal(unittest.TestCase):
             if st["src"] + 1e-6 < start:
                 self.assertNotEqual((st["interviewer"].get("target") or {}).get("label"), e5["target"].upper(), st["t"])
 
+class MakeFixture(unittest.TestCase):
+    """The producer's turns step: speakers come from the pitch's question words, never guessed."""
+
+    def _words(self, d, txt):
+        ws = txt.split()
+        segs = [{"text": " " + w, "offsets": {"from": int(i * 400), "to": int(i * 400 + 300)}} for i, w in enumerate(ws)]
+        p = os.path.join(d, "w.json")
+        json.dump({"transcription": segs}, open(p, "w"))
+        return p
+
+    def test_boundary_is_the_word_after_the_question(self):
+        import tempfile
+        from litmus_analysis import make_fixture as mf
+        with tempfile.TemporaryDirectory() as d:
+            p = self._words(d, "this went into law in 2024 right well yes it did")
+            a = {"id": "x", "title": "t", "program": "p", "network": "n", "date": "d", "url": "u", "duration": 4.0,
+                 "q": ["2024 right"], "host": mf._spk("A|x|X", "host"), "guest": mf._spk("B|y|Y", "guest")}
+            r = mf.build(p, os.path.join(d, "o"), a)
+            self.assertEqual(r["turns"], [{"at": 0.0, "speaker": "host"}, {"at": 2.8, "speaker": "guest"}])
+
+    def test_missing_phrase_stops_the_build(self):
+        import tempfile
+        from litmus_analysis import make_fixture as mf
+        with tempfile.TemporaryDirectory() as d:
+            p = self._words(d, "a b c d")
+            a = {"id": "x", "title": "t", "program": "p", "network": "n", "date": "d", "url": "u", "duration": 1.0,
+                 "q": ["not there"], "host": mf._spk("A|x|X", "host"), "guest": mf._spk("B|y|Y", "guest")}
+            with self.assertRaises(SystemExit):
+                mf.build(p, os.path.join(d, "o"), a)
+
 
 class Independence(unittest.TestCase):
     def test_emphasis_never_encodes_answering(self):
