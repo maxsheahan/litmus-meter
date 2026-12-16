@@ -84,9 +84,11 @@ body{width:1080px;height:1920px;background:var(--paper);color:var(--ink);font-fa
 #lean .tri span.on{border-color:var(--ink);background:var(--ink);color:var(--card)}
 /* interviewer */
 #ifr{position:absolute;left:0;top:8px;width:860px;height:158px}
-#ifr .lab{display:block}#ifr .h{font-size:50px;margin-top:6px;line-height:1;display:inline-block}
+/* Max 12-16 (4th time): the host pane shows ONLY the question being asked, its framing. No target, follow-up, totals or open question. */
+#ip>:not(#ifr){display:none}
+#ifr{height:300px}#ifr .n{white-space:normal;font-size:34px;line-height:42px;margin-top:14px;color:var(--ink)}
+#ifr .lab{display:block}#ifr .h{font-size:64px;margin-top:6px;line-height:1;display:inline-block}
 #ifr .h.prov{color:var(--mute);font-size:42px}
-#ifr .n{font-size:28px;margin-top:8px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #ifr .ch{position:absolute;right:0;top:0;font-family:M;font-size:22px;color:var(--mute)}
 #iopen{position:absolute;left:0;top:388px;width:860px;height:94px;border-top:1.5px solid var(--line);padding-top:8px}
 #iopen .tag{font-family:M;font-size:22px;border:1.5px solid var(--mute);color:var(--mute);padding:0 6px;margin-left:12px;vertical-align:3px}
