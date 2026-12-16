@@ -1,0 +1,15 @@
+{"noun": "speech",
+ "event": "Trump told his G20 dinner guests there are \"a few I don't respect even in the slightest.\"",
+ "pick": [{"outlet": "Breitbart", "title": "Trump at G20 Banquet"}, {"outlet": "The Hill", "title": "Trump tells G20 leaders"},
+          {"outlet": "NewsNation", "title": "Trump tells G20 leaders"}, {"outlet": "Wash. Examiner", "title": "Trump tells G20 leaders"},
+          {"outlet": "HuffPost", "title": "Trump’s 'Embarrassing'"}, {"outlet": "New York Post", "title": "Trump tells world leaders"},
+          {"outlet": "The Daily Beast", "title": "Trump Torches"}],
+ "marks": {"HuffPost": ["'Embarrassing' Admission", "Sparks Backlash"], "The Daily Beast": ["Torches", "Wild"]},
+ "arc": [
+  {"kind": "event", "label": "I KNOW THIS", "outlet": "Breitbart"},
+  {"kind": "group", "label": "THREE MORE JUST QUOTE HIM", "outlets": ["The Hill", "NewsNation", "Wash. Examiner"]},
+  {"kind": "only", "label": "IF YOU ONLY READ HUFFPOST", "outlet": "HuffPost", "think": "The story is the backlash."},
+  {"kind": "only", "label": "IF YOU ONLY READ THE DAILY BEAST", "outlet": "The Daily Beast", "think": "It was a rampage."},
+  {"kind": "below", "label": "I DIDN'T KNOW THAT", "outlet": "New York Post", "lines": ["Russian tyrant Vladimir Putin", "a 15-foot, gold-leaf bronze statue of himself"]},
+  {"kind": "picture", "label": "THE FULL PICTURE", "big": "Same line. Seven times.", "text": "Four let his words stand alone. HuffPost and the Beast added their own in the headline. The Post added its own below it."}
+ ]}

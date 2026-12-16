@@ -11,6 +11,9 @@
 //    deepdive (the Daily Deep Dive video; Max 2026-12-13 "Deep dive sucks too", the 12-12 card was too busy):
 //                exactly 1 panel (one big face, last name), "words" (the story in 3 to 5 plain words, at most 34
 //                characters, *word* for orange), "series" (default "Daily Deep Dive"). No heat lane, no tally.
+//    seven (ONE <NOUN>. SEVEN HEADLINES., Max 2026-12-15): exactly 1 panel, the night's own photo, drawn UNCROPPED as a print
+//                over the orange circle; "noun" (1 word, at most 9 letters: DINNER, VOTE), "credit" (required, on screen),
+//                "strips" (0 to 4 headline-card images, relative to thumb.json, drawn whole behind the photo). No name.
 //    "panels": [{"photo": "<jpg/png path, relative to thumb.json>", "name": "<LAST NAME, never a job>",
 //                "stamp": {"text": "Ducked", "tone": "up" | "down"}, "quote": "<their words, verbatim>",
 //                "big": "2020" (stack: big label instead of the name), "lead": true (lineup: first panel drawn large),
@@ -23,7 +26,7 @@ import { tmpdir } from "node:os";
 import { join, resolve, dirname } from "node:path";
 import { pathToFileURL } from "node:url";
 
-const COUNTS = { solo: [1, 1], stack: [2, 2], lineup: [2, 6], deepdive: [1, 1] };
+const COUNTS = { solo: [1, 1], stack: [2, 2], lineup: [2, 6], deepdive: [1, 1], seven: [1, 1] };
 
 export function validate(d, base = ".") {
   const errs = [];
@@ -39,8 +42,17 @@ export function validate(d, base = ".") {
     else if (w.length > 34) errs.push("deepdive words longer than 34 characters");
     for (const k of ["headline", "heat", "tally"]) if (d[k] !== undefined) errs.push(`deepdive no longer takes "${k}" (one face, the name, 3 to 5 words)`);
   }
+  if (d.layout === "seven") {
+    const n = String(d.noun || "").trim();
+    if (!/^[A-Za-z]{2,9}$/.test(n)) errs.push("seven needs noun: one word, 2 to 9 letters (DINNER, VOTE)");
+    if (!String(d.credit || "").trim()) errs.push("seven needs credit (the photo's source, shown on the thumbnail)");
+    const S = d.strips || [];
+    if (!Array.isArray(S) || S.length > 4) errs.push("seven takes 0 to 4 strips");
+    else S.forEach((x, i) => { if (!existsSync(resolve(base, x))) errs.push(`strip ${i}: ${x} not found`); });
+  }
   P.forEach((p, i) => {
-    if (!p.name || !String(p.name).trim()) errs.push(`panel ${i}: name missing (names, never jobs)`);
+    if (d.layout === "seven") { /* the night's photo carries no name: the credit is the label */ }
+    else if (!p.name || !String(p.name).trim()) errs.push(`panel ${i}: name missing (names, never jobs)`);
     else if (p.name.length > 16) errs.push(`panel ${i}: name "${p.name}" is longer than 16 characters; use the last name`);
     if (!p.photo) errs.push(`panel ${i}: photo missing`);
     else if (!existsSync(resolve(base, p.photo))) errs.push(`panel ${i}: photo ${p.photo} not found`);
@@ -64,6 +76,7 @@ async function main() {
   const errs = validate(d, base);
   if (errs.length) { console.error(errs.join("\n")); process.exit(1); }
   d.panels = d.panels.map((p) => ({ ...p, photo: pathToFileURL(resolve(base, p.photo)).href }));
+  if (d.strips) d.strips = d.strips.map((x) => pathToFileURL(resolve(base, x)).href);
   const tpl = readFileSync(new URL("../cards/thumb-template.html", import.meta.url), "utf8").replaceAll("{{FONTS}}", pathToFileURL(resolve(fonts)).href);
   const page = join(mkdtempSync(join(tmpdir(), "thumb-")), "thumb.html"); writeFileSync(page, tpl);
   const { chromium } = createRequire(import.meta.url)("playwright");
@@ -71,6 +84,7 @@ async function main() {
   const perr = []; pg.on("pageerror", (e) => perr.push(String(e)));
   await pg.goto(pathToFileURL(page).href); await pg.evaluate(() => document.fonts.ready);
   await pg.evaluate((x) => window.draw(x), d);
+  await pg.evaluate(() => Promise.all([...document.images].map((im) => im.complete ? 0 : new Promise((ok) => { im.onload = im.onerror = ok; }))));
   await pg.evaluate(() => Promise.all([...document.querySelectorAll(".ph")].map((e) => new Promise((ok) => {
     const im = new Image(); im.onload = im.onerror = ok; im.src = getComputedStyle(e).backgroundImage.slice(5, -2);
   }))));

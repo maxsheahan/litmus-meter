@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<!-- seven-headlines: the ONE <EVENT>. SEVEN HEADLINES. franchise (Max 2026-12-15: a permanent recurring format).
+     One event, seven outlets' own NEWS headlines (never opinion), verbatim, each with the LITMUS heat of that report,
+     told on Max's John Oliver arc (2026-12-15): I know this / if you only read X / I didn't know that / the full picture;
+     then the seven on one scale; then the end card. Beats come from data.arc (tools/seven_data.py), kinds: event, group,
+     only, below, picture. Text and the theme only (narration off, Max 2026-12-11). The intro's settled frame IS the
+     thumbnail design (Max 2026-12-13: every Short opens on its thumbnail). No numbering (Max 2026-12-10). Every hit sits
+     on the Straight bed's beat grid (91 BPM: beats at 0.465 + k*0.661 s, hits 0.03 s early); the music is never edited.
+     Driven by tools/seven_video.mjs: setData(d) -> seconds, frame(t). -->
+<html><head><meta charset=utf-8>
+<style>
+@font-face{font-family:A;src:url(FONTS/archivo/files/archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:N;font-weight:500;src:url(FONTS/newsreader/files/newsreader-latin-500-normal.woff2)}
+@font-face{font-family:I;font-weight:600;src:url(FONTS/instrument-sans/files/instrument-sans-latin-600-normal.woff2)}
+:root{--ink:#1E1F22;--paper:#F1F0ED;--down:#2F7F86;--up:#C05A16;--mute:#63646A}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#23252a;color:var(--paper)}
+#bg{position:absolute;inset:-80px;background:radial-gradient(ellipse at 30% 30%,#4a4c52 0,#2c2e33 50%,#1b1c20 100%)}
+#tint{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse at 50% 40%,var(--tc,#C05A16) 0,transparent 70%)}
+.seg{position:absolute;inset:0;opacity:0}
+.mk{display:flex;align-items:center;gap:12px;font-family:A;font-weight:900;font-size:30px;letter-spacing:.2em;color:var(--paper)}
+.ramp{display:flex;gap:5px;align-items:flex-end}.ramp i{width:10px;height:28px;border-radius:2px;transform-origin:50% 100%}
+.big{font-family:A;font-weight:900;font-stretch:70%;text-transform:uppercase;line-height:.88;font-size:178px;white-space:nowrap}
+.big.two{color:var(--up)}
+.ev{font-family:N;font-weight:500;font-size:50px;line-height:1.14;color:#E4E3DF}
+.tag{position:absolute;left:60px;top:250px;font-family:A;font-weight:900;font-stretch:80%;font-size:40px;letter-spacing:.16em;display:flex;align-items:center;gap:14px}
+.tag b{display:inline-block;width:14px;height:44px;background:var(--paper)}
+/* intro = Max's franchise thumbnail (reference/seven-headlines/one-vote-thumb.png) */
+#tex{position:absolute;inset:0;opacity:.55;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+#sun{position:absolute;left:180px;top:250px;width:720px;height:720px;border-radius:50%;background:#E4581E;box-shadow:inset 0 0 120px rgba(0,0,0,.25)}
+.torn{position:absolute;width:420px;background:#D9D3C6;color:#3a3833;padding:34px 30px;font-family:N;font-weight:500;font-size:34px;line-height:1.15;filter:grayscale(1) contrast(.9);
+ clip-path:polygon(0 6%,8% 2%,17% 5%,26% 0,38% 4%,51% 1%,63% 5%,74% 2%,86% 6%,100% 3%,100% 96%,90% 99%,78% 95%,66% 100%,54% 96%,41% 99%,29% 95%,17% 100%,6% 96%,0 99%)}
+.torn i{display:block;font-style:normal;margin-bottom:16px;opacity:.85}
+#photo{position:absolute;left:140px;top:380px;width:800px;height:700px;background:center bottom/contain no-repeat;filter:grayscale(1) contrast(1.15) brightness(1.05)}
+#tbase{position:absolute;left:0;right:0;top:1060px;height:60px;background:#D9D3C6;clip-path:polygon(0 40%,7% 20%,15% 45%,24% 15%,33% 40%,45% 10%,57% 38%,66% 18%,78% 42%,88% 12%,100% 35%,100% 100%,0 100%);opacity:.9}
+#ttl{position:absolute;left:30px;right:30px;top:1110px;text-align:center;font-family:A;font-weight:900;font-stretch:66%;text-transform:uppercase;line-height:.86;color:#EFE6D4}
+#ttl div{white-space:nowrap}#ttl .o{color:#E4581E}
+#tmark{position:absolute;left:0;right:0;top:1630px;display:flex;justify-content:center;align-items:center;gap:22px;font-family:A;font-weight:800;font-size:50px;letter-spacing:.3em;color:#EFE6D4}
+#tmark .ramp i{width:9px;height:44px}
+/* intro outlet strip */
+#strip{position:absolute;left:60px;width:828px;display:flex;flex-direction:column;gap:12px}
+.sx{display:flex;align-items:center;gap:16px;height:58px}
+.sx .sw{width:58px;height:58px;border-radius:6px}
+.sx span{font-family:A;font-weight:900;font-stretch:78%;font-size:44px;text-transform:uppercase;letter-spacing:.02em}
+/* headline card */
+.card{position:absolute;left:60px;width:828px;background:var(--paper);color:var(--ink);border-top:14px solid var(--ink);padding:26px 30px 34px}
+.card .who{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:16px}
+.card .on{font-family:A;font-weight:900;font-stretch:78%;font-size:52px;text-transform:uppercase;line-height:1}
+.card .ln{font-family:I;font-weight:600;font-size:28px;color:var(--mute);margin-top:6px}
+.card .hdl{font-family:N;font-weight:500;font-size:88px;line-height:1.08}
+.chip{font-family:A;font-weight:900;font-size:40px;letter-spacing:.06em;color:#fff;padding:8px 18px 6px;border-radius:6px;text-transform:uppercase;white-space:nowrap}
+.op{display:inline-block;font-family:A;font-weight:900;font-size:26px;letter-spacing:.12em;background:var(--ink);color:var(--paper);padding:4px 10px;margin-left:10px;vertical-align:middle}
+mark{background:none;color:inherit;box-shadow:inset 0 -22px 0 rgba(192,90,22,.5)}
+/* arc beats */
+.big2{position:absolute;left:60px;width:828px;font-family:A;font-weight:900;font-stretch:72%;text-transform:uppercase;line-height:.92;font-size:96px}
+.mini{position:absolute;left:60px;width:828px;background:var(--paper);color:var(--ink);border-left:14px solid var(--ink);padding:14px 22px 16px}
+.mini .on{font-family:A;font-weight:900;font-stretch:78%;font-size:34px;text-transform:uppercase;display:flex;justify-content:space-between}
+.mini .on b{font-size:32px;color:#fff;padding:2px 12px;border-radius:4px}
+.mini .h{font-family:N;font-weight:500;font-size:44px;line-height:1.1;margin-top:6px}
+.think{position:absolute;left:60px;width:828px;font-family:N;font-weight:500;font-size:56px;line-height:1.14;color:var(--paper)}
+.below{position:absolute;left:60px;width:828px;background:#2a2c31;border-left:14px solid var(--up);padding:18px 24px}
+.below .k{font-family:A;font-weight:900;font-size:30px;letter-spacing:.14em;color:var(--up);margin-bottom:8px}
+.below .l{font-family:N;font-weight:500;font-size:48px;line-height:1.12;color:var(--paper);margin:8px 0}
+/* spread */
+#axis{position:absolute;left:60px;width:828px;top:520px}
+#scale{position:absolute;left:330px;right:0;top:-90px;display:flex;justify-content:space-between;font-family:A;font-weight:900;font-size:30px;letter-spacing:.16em}
+.lane{position:absolute;left:0;right:0;height:80px;display:flex;align-items:center}
+.lane .nm{width:330px;font-family:A;font-weight:800;font-stretch:78%;font-size:42px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lane .tr{position:relative;flex:1;height:16px;background:#3b3d43;border-radius:6px}
+.lane .bar{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.lane .dot{position:absolute;top:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;border:5px solid var(--paper)}
+.lane .v{position:absolute;top:-50px;font-family:A;font-weight:900;font-size:36px;transform:translateX(-50%)}
+#sum{position:absolute;left:60px;width:828px;font-family:N;font-weight:500;font-size:52px;line-height:1.14}
+/* end */
+#endurl{font-family:A;font-weight:900;font-stretch:76%;font-size:104px;text-transform:lowercase}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+</style></head><body>
+<div id=bg></div><div id=tint></div>
+<!-- S0 intro = the thumbnail design -->
+<div class=seg id=s0>
+  <div id=tex></div><div id=sun></div>
+  <div class=torn id=tl style="left:-60px;top:560px;transform:rotate(-4deg)"></div>
+  <div class=torn id=tr style="left:720px;top:620px;transform:rotate(5deg)"></div>
+  <div id=photo></div><div id=tbase></div>
+  <div id=ttl><div id=one></div><div class=o id=seven>SEVEN</div><div id=hl>HEADLINES.</div></div>
+  <div id=tmark><span class=ramp id=ramp></span><span>LITMUS</span></div>
+</div>
+<!-- ARC beats: one container, filled per beat in show() -->
+<div class=seg id=sa><div class=tag><b></b><span id=alab></span></div><div id=abox></div></div>
+<!-- S7 the spread -->
+<div class=seg id=s7><div class=tag><b></b><span id=slab></span></div>
+  <div id=axis><div id=scale><span style="color:var(--down)">CALM</span><span style="color:var(--up)">HOT</span></div></div>
+  <div id=sum></div>
+</div>
+<!-- S8 end -->
+<div class=seg id=s8>
+  <div style="position:absolute;left:60px;top:560px;width:828px;background:var(--paper);border-top:10px solid var(--ink);color:var(--ink);padding:18px 26px 24px">
+    <div class=mk style="color:var(--ink)"><span class=ramp id=ramp2></span><span>LITMUS</span></div>
+    <div id=endline style="margin-top:14px;font-family:A;font-weight:900;font-stretch:76%;text-transform:uppercase;line-height:.95;font-size:84px">Every outlet. Every word. Scored.</div></div>
+  <div style="position:absolute;left:60px;top:1010px" id=endurl>litmustimes.com</div>
+  <div style="position:absolute;left:60px;top:1150px;width:828px;font-family:N;font-size:42px;color:#D8D8D4" id=tagline>LITMUS scores the language, whatever the side.</div>
+</div>
+<div id=flash></div>
+<script>
+const RAMP=["#C0C9CE","#B7AE8E","#C1893C","#C05A16","#AD3118"];const $=id=>document.getElementById(id);
+["ramp","ramp2"].forEach(r=>$(r).innerHTML=RAMP.map(c=>`<i style="background:${c}"></i>`).join(""));
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));const easeOut=x=>1-Math.pow(1-clamp(x),3);
+const back=(x,s=2.2)=>{x=clamp(x)-1;return 1+x*x*((s+1)*x+s)};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const heatColor=h=>RAMP[Math.max(0,Math.min(4,Math.round(h)-1))];
+const G0=0.465,BT=0.661,B=k=>G0+k*BT-0.03;
+const LEAN={"left":"Left","center-left":"Center-left","center":"Center","center-right":"Center-right","right":"Right"};
+let D=null,T=[],TOTAL=0;
+function fit(el,maxH,minPx){let fs=parseFloat(getComputedStyle(el).fontSize);while(el.getBoundingClientRect().height>maxH&&fs>minPx){fs-=2;el.style.fontSize=fs+"px";}}
+function fitW(el,maxW,minPx){let fs=parseFloat(getComputedStyle(el).fontSize);while(el.scrollWidth>maxW&&fs>minPx){fs-=4;el.style.fontSize=fs+"px";}}
+function hiMark(text,words){let h=esc(text);(words||[]).forEach(w=>{const e=esc(w);const i=h.indexOf(e);if(i>=0)h=h.slice(0,i)+"<mark>"+e+"</mark>"+h.slice(i+e.length);});return h;}
+const HD=o=>D.heads.find(h=>h.outlet===o);
+const chipHtml=h=>`<span class=chip style="background:${heatColor(h.heat)};color:${h.heat<2.5?"#1E1F22":"#fff"}">Heat ${h.heat.toFixed(1)}</span>`;
+function cardHtml(h,id){return `<div class=card id=${id}><div class=who><div><div class=on>${esc(h.outlet)}</div><div class=ln>${esc(LEAN[h.lean]||"")}</div></div>${chipHtml(h)}</div><div class=hdl>${hiMark(h.title,h.mark)}</div></div>`;}
+function miniHtml(h,i){return `<div class=mini id=m${i}><div class=on><span>${esc(h.outlet)}</span><b style="background:${heatColor(h.heat)};color:${h.heat<2.5?"#1E1F22":"#fff"}">${h.heat.toFixed(1)}</b></div><div class=h>${hiMark(h.title,h.mark)}</div></div>`;}
+// Lay out one arc beat into #abox; returns nothing. Every box is measured and stacked so nothing overlaps.
+function layBeat(b){const box=$("abox");$("alab").textContent=b.label;{const g=$("alab").parentNode;g.style.fontSize="40px";let fs=40;while(g.scrollWidth>828&&fs>26){fs-=2;g.style.fontSize=fs+"px";}}let y=360;const put=(html)=>{box.insertAdjacentHTML("beforeend",html);const e=box.lastElementChild;e.style.top=y+"px";y+=e.getBoundingClientRect().height+28;return e;};
+ box.innerHTML="";
+ if(b.kind==="event"){const e=put(`<div class=think id=ev2 style="font-size:64px">${esc(D.event)}</div>`);const h=HD(b.outlet);if(h){y+=20;const c=put(cardHtml(h,"c0"));c.style.position="absolute";c.querySelector(".hdl").style.fontSize="60px";}}
+ else if(b.kind==="group"){for(let fs=44;fs>=30;fs-=2){box.innerHTML="";y=360;b.outlets.forEach((o,i)=>{const e=put(miniHtml(HD(o),i));e.querySelector(".h").style.fontSize=fs+"px";});if(y<=1520)break;}}
+ else if(b.kind==="only"){const c=put(cardHtml(HD(b.outlet),"c0"));c.style.position="absolute";fit(c.querySelector(".hdl"),520,44);y=c.getBoundingClientRect().bottom+40;put(`<div class=think id=th>${esc(b.think)}</div>`);}
+ else if(b.kind==="below"){const h=HD(b.outlet);const c=put(cardHtml(h,"c0"));c.style.position="absolute";c.querySelector(".hdl").style.fontSize="58px";y=c.getBoundingClientRect().bottom+34;
+  put(`<div class=below id=bl><div class=k>BELOW THE HEADLINE</div>${b.lines.map(l=>`<div class=l>“${esc(l)}”</div>`).join("")}</div>`);}
+ else if(b.kind==="picture"){put(`<div class=big2 id=pic>${esc(b.big||"")}</div>`);put(`<div class=think id=th>${esc(b.text)}</div>`);}
+}
+window.setData=function(d){D=d;
+ $("one").textContent=d.one;["one","seven","hl"].forEach(id=>{const e=$(id);e.style.fontSize="250px";fitW(e,1020,120);});
+ {const m=Math.min(...["one","seven","hl"].map(id=>parseFloat($(id).style.fontSize)));["one","seven","hl"].forEach(id=>$(id).style.fontSize=(id==="seven"?Math.min(m*1.15,parseFloat($(id).style.fontSize)):m)+"px");}
+ if(d.photo){$("photo").style.backgroundImage=`url("${d.photo}")`;}else{$("photo").style.display="none";}
+ const hs=d.heads.map(h=>`<i>${esc(h.title)}</i>`);$("tl").innerHTML=hs.filter((_,i)=>i%2===0).join("");$("tr").innerHTML=hs.filter((_,i)=>i%2===1).join("");
+ $("slab").textContent=`SAME ${d.noun}. HEAT ${d.heads[0].heat.toFixed(1)} TO ${d.heads[d.heads.length-1].heat.toFixed(1)}.`;
+ $("axis").insertAdjacentHTML("beforeend",d.heads.map((x,i)=>`<div class=lane id=ln${i} style="top:${i*104}px"><div class=nm>${esc(x.outlet)}</div><div class=tr><div class=bar style="background:${heatColor(x.heat)}"></div><div class=dot style="background:${heatColor(x.heat)}"></div><div class=v>${x.heat.toFixed(1)}</div></div></div>`).join(""));
+ $("sum").style.top=(520+d.heads.length*104+20)+"px";$("sum").textContent=d.sum||"";fit($("sum"),1500-(520+d.heads.length*104+20),34);
+ document.querySelectorAll(".tag").forEach(g=>{let fs=40;while(g.scrollWidth>828&&fs>26){fs-=2;g.style.fontSize=fs+"px";}});
+ let k=0;T=[];const seg=(id,beats)=>{T.push({id,k0:k,k1:k+beats});k+=beats;};
+ seg("s0",8);(d.arc||[]).forEach((b,i)=>seg("a"+i,Math.max(b.beats||0,{event:8,group:4+3*((b.outlets||[]).length),only:10,below:12,picture:9}[b.kind]||8)));seg("s7",6+Math.ceil(d.heads.length/2)+4);seg("s8",8);
+ TOTAL=B(k)+0.03+(d.tail||2.0);return TOTAL;};
+function inSeg(t,s){const last=s===T[T.length-1];return t>=B(s.k0)-0.02&&(last||t<B(s.k1)-0.02);}
+function slideIn(el,t,t0,dx,dy,dur=0.32){const k=back((t-t0)/dur,1.4);el.style.opacity=t>=t0?1:0;el.style.transform=`translate(${(dx*(1-k)).toFixed(1)}px,${(dy*(1-k)).toFixed(1)}px)`;}
+function pop(el,t,t0,from=1.4,dur=0.22){const k=(t-t0)/dur;if(k<0){el.style.opacity=0;return}el.style.opacity=clamp(k*3);el.style.transform=`scale(${(from+(1-from)*back(k,1.6)).toFixed(4)})`;}
+function kickAt(t,t0){const ks=t-t0,sh=ks>0&&ks<0.3?Math.sin(ks*70)*9*(1-ks/0.3):0;document.body.style.transform=`translate(${sh.toFixed(1)}px,${(sh*0.4).toFixed(1)}px)`;$("flash").style.opacity=ks>0&&ks<0.12?(0.14*(1-ks/0.12)).toFixed(3):0;}
+// thumbnail: everything in the intro landed (seven_video.mjs --thumb)
+window.thumbT=()=>B(7)-0.05;
+window.frame=function(t){if(!D)return;document.body.style.transform="";$("flash").style.opacity=0;$("tint").style.opacity=0;
+ document.querySelectorAll(".seg").forEach(e=>e.style.opacity=0);
+ for(const s of T){if(!inSeg(t,s))continue;const t0=B(s.k0);
+  if(s.id==="s0"){$("s0").style.opacity=1;
+   [...$("ramp").children].forEach((b,i)=>{const kk=back((t-B(5)-i*0.05)/0.18,2.6);b.style.transform=`scaleY(${Math.max(0,kk).toFixed(3)})`;});
+   pop($("sun"),t,0.05,0.6,0.35);slideIn($("tl"),t,0.15,-500,0);slideIn($("tr"),t,0.15,500,0);slideIn($("photo"),t,0.3,0,300,0.4);
+   ["one","seven","hl"].forEach((id,i)=>{$(id).style.transformOrigin="50% 70%";pop($(id),t,B(1+i),1.5,0.24);});kickAt(t,B(2));}
+  else if(s.id[0]==="a"){const i=+s.id.slice(1),b=D.arc[i];$("sa").style.opacity=1;if(D._laid!==i){layBeat(b);D._laid=i;}
+   const hot=b.kind==="only"||b.kind==="below"?HD(b.outlet).heat:0;$("tint").style.setProperty("--tc",heatColor(hot||1));$("tint").style.opacity=hot?(0.10+0.06*hot).toFixed(3):0;
+   const kids=[...$("abox").children];kids.forEach((e,j)=>slideIn(e,t,t0+j*(b.kind==="group"?3:b.kind==="below"?4:3)*BT,j%2?900:-900,0));
+   kids.forEach(e=>{const c=e.querySelector(".chip");if(c){pop(c,t,t0+BT,1.6,0.22);c.style.transformOrigin="100% 50%";}});
+   if(b.kind==="only"&&HD(b.outlet).heat===D.heads[D.heads.length-1].heat)kickAt(t,t0+BT);}
+  else if(s.id==="s7"){$("s7").style.opacity=1;
+   D.heads.forEach((x,i)=>{const L=$("ln"+i),ti=t0+BT*(1+i/2);const kk=easeOut((t-ti)/0.4);L.style.opacity=t>=ti?1:0;const pct=((x.heat-1)/4*100);
+    L.querySelector(".bar").style.width=(pct*kk).toFixed(2)+"%";L.querySelector(".dot").style.left=(pct*kk).toFixed(2)+"%";const v=L.querySelector(".v");v.style.left=(pct*kk).toFixed(2)+"%";v.style.opacity=clamp((t-ti-0.3)/0.15);});
+   slideIn($("sum"),t,t0+BT*(2+Math.ceil(D.heads.length/2)),0,80);}
+  else if(s.id==="s8"){$("s8").style.opacity=1;[...$("ramp2").children].forEach((b,i)=>{const kk=back((t-t0-0.08-i*0.05)/0.18,2.6);b.style.transform=`scaleY(${Math.max(0,kk).toFixed(3)})`;});
+   pop($("endline"),t,t0+BT,1.3,0.22);$("endline").style.transformOrigin="0 50%";pop($("endurl"),t,t0+3*BT,1.5,0.24);$("endurl").style.transformOrigin="0 70%";slideIn($("tagline"),t,t0+5*BT,0,60);kickAt(t,t0+3*BT);}
+ }
+};
+</script></body></html>
