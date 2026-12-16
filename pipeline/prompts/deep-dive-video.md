@@ -23,6 +23,15 @@ story: tell him the spread in one line first, and offer a ridiculous filmed inte
 "Did anyone push back?" Short, producer.md, or did-they-answer). The 12-14 thread scored and voiced the script before he
 stopped it; check the spread before spending on either.
 
+
+## Music first (Max 2026-12-16, standing)
+
+the theme bed plays alone for at least one beat
+  (0.661 s on the Straight bed's grid) before the first voice word, "that dun dun dun dun and then talking". The first
+  word lands on a beat. Keep it in the first slot's timing (hook voice starts at 0.7 s or later, never at 0 s) and mix
+  the bed from file 0 as always; never edit the music. story_vo.py's LEAD (0.3 s) is per-segment and must be raised
+  for the first segment of a video so the opening segment starts at least one beat in (code follow-up when a build runs).
+
 ## Showing Max a cut before upload (redos and hand-built videos in a project thread)
 
 When Max must see a cut before it goes up (a redo, a new format, anything a thread builds by hand), never send a GitHub or

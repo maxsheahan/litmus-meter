@@ -31,6 +31,14 @@ that. Oh my God, that's crazy." Every episode follows this arc, every line groun
 Careful wording: "the headline makes Russia the actor", never "the outlet wants you to think". Draft the arc as TEXT for
 Max's approval, with all seven scores, before any still or render (Max 2026-12-15: usage).
 
+## Music first (Max 2026-12-16, standing)
+
+the theme bed plays alone for at least one beat
+  (0.661 s on the Straight bed's grid) before the first voice word, "that dun dun dun dun and then talking". The first
+  word lands on a beat. Keep it in the first slot's timing (hook voice starts at 0.7 s or later, never at 0 s) and mix
+  the bed from file 0 as always; never edit the music. story_vo.py's LEAD (0.3 s) is per-segment and must be raised
+  for the first segment of a video so the opening segment starts at least one beat in (code follow-up when a build runs).
+
 ## Voice and chips (Max 2026-12-16, audit of the G20 cut)
 
 - **A chip is read whole, exactly as shown.** G20 v3 showed the chip "busted fawning over Putin's goon" and the voice
