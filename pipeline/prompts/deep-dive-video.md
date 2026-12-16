@@ -29,7 +29,7 @@ When Max must see a cut before it goes up (a redo, a new format, anything a thre
 raw.githubusercontent link (Max 2026-12-13 9:04 AM PT: "there's got to be a better way to watch these"). Save to
 `/mnt/project-files/<folder>/`: the 720p faststart mp4, `thumb.jpg`, and a simple `index.html` player page (the title as
 the heading, the thumbnail as the video's poster, `<video controls playsinline>`, files by relative path). Then ask the
-coordinator to publish that page as an artifact page and give Max that link. Upload only after he has watched it and said so.
+coordinator to publish that page as an artifact page and give Max that link. Upload only after he has watched it and said so. The page needs working download buttons for the video and the thumbnail and a paste-ready caption, and `upload_youtube.py --preflight` must pass before the link goes to him (producer.md rulings, 2026-12-15).
 
 ## Rulings from the 12-15 G20 video (Max 2026-12-15; hand-built and new-format videos)
 
@@ -40,6 +40,11 @@ already shows nothing before upload; when a thread builds one by hand, these com
   it (Max 1:31 PM: "Don't render without approval. Want this new format to be spot on"; "No, not still frames, the
   outline. We ran out of usage two days early last week"). With the script, send the scores of every headline it shows
   ("I need to see the scoring before I approve").
+- **Wording rulings are a gate (Max 2026-12-15, speed audit: v3 rendered still saying "one speech" after he ruled it out).**
+  The moment Max rules on wording ("not one speech", "litmusreport.com"), add it to the episode's `rulings.json`
+  (`{"banned": [{"phrase", "why"}]}`). `python3 pipeline/tools/ruling_lint.py --rulings $R/rulings.json <every script,
+  voice-line, data and card-text file>` must print PASS before voicing and again before every render. Standing rulings
+  live in `pipeline/rulings/global.json`.
 - **The Deep Dive comes first.** No video is scored, scripted for build, or rendered until that day's Deep Dive page is
   finished AND Max has approved it (1:49 PM). When the outlet pool widens, the thread that widened it tells the video
   builder, and the builder re-pulls the reporting package before writing a line.
@@ -171,7 +176,8 @@ paper by 05:15` and stop. Everything below must be uploaded by 05:40.
    the source's pixels that keeps the speaker and cuts the network's logo bug and chyron; LOOK at a frame). No clip found:
    delete `quote` from the brief and go on. Never commit clip.mp4 itself (the network's footage); final.mp4 carries it.
 2. Script gate: `python3 $X/story_data.py $R/story.json $R/brief.json $R/data.json` then
-   `python3 $X/script_lint.py $R/brief.json $R/vo/lines.json $R/data.json` must PASS (the third argument turns on the
+   `python3 $X/ruling_lint.py $R/brief.json $R/vo/lines.json $R/data.json` (plus `--rulings $R/rulings.json` when the
+   episode has one) and `python3 $X/script_lint.py $R/brief.json $R/vo/lines.json $R/data.json` must PASS (the third argument turns on the
    screen-equals-voice check: headlines 80% of their words spoken, every other card 60%, every loaded-word row's outlet named) (on a failure rewrite only the
    failing lines or brief fields, by the examples, at most twice). Voice: `python3 $X/story_vo.py $R/vo` (ElevenLabs is a network secret here: leave ELEVENLABS_API_KEY unset). Put
    `vo/beats.json` in the brief as `"beats"`, and `"tail": 0.5`.
@@ -197,10 +203,10 @@ paper by 05:15` and stop. Everything below must be uploaded by 05:40.
    anyone, do not fall back to a video frame: write `status: failed no portrait for <names>` in SHORT.txt and ALERT.
    For the paper's page the card image is the same design: `ffmpeg -i $R/thumb.jpg -vf scale=540:960 $R/thumb-540.jpg`
    (never a frame of the video: on 12-13 that put three empty face boxes on the front page).
-5. Upload: `package.json` = `{"title": <brief title>, "description": "https://litmustimes.com/\n\n<summary> LITMUS scored how
+5. Upload: `package.json` = `{"title": <brief title>, "description": "https://litmusreport.com/\n\n<summary> LITMUS scored how
    <N> outlets told it.\n\nLITMUS scores the language, whatever the side.\nNarrated by the LITMUS anchor (synthetic voice).",
-   "tags": ["LITMUS", "news", <the people's names>], "category_id": "25", "social_text": "<title>\n<n> of <N> reports played it down (the video's count).
-   Heat <calmest> to <hottest>.\nhttps://litmustimes.com/"} (line 2 must carry "n of N": social_text.py checks it)` (`python3 $X/social_text.py package.json` must exit 0).
+   "tags": ["LITMUS", "news", <the people's names>], "category_id": "25", "story": <the lead's slug>, "seconds": <whole seconds of final.mp4>, "social_text": "<title>\n<n> of <N> reports played it down (the video's count).
+   Heat <calmest> to <hottest>.\nhttps://litmusreport.com/"} (line 2 must carry "n of N": social_text.py checks it)` (`python3 $X/social_text.py package.json` must exit 0).
    **Page match before upload (GATE, Max 2026-12-12 "we're deleting too much"):** `python3 $X/page_match.py $R` must print
    PASS. It checks the card, narration, thumbnail, title and social line against the page's own numbers (played-down count
    incl. the saga sum, outlet count, calmest/hottest heat, the Daily Deep Dive title). On a mismatch fix the brief, lines or
@@ -212,6 +218,12 @@ paper by 05:15` and stop. Everything below must be uploaded by 05:40.
    `LITMUS_UPLOAD_PRIVACY=unlisted LITMUS_UPLOAD_HOLD=1 python3 $X/upload_youtube.py $R/final.mp4 $R/package.json $R/thumb.jpg | tee $R/upload.json`. GATE: upload.json `thumbnail` must be `"set after processing"` (Max 2026-12-13: a thumbnail set during processing showed in Studio as a mid-video card); anything else = `python3 $X/set_thumbnail.py <id> $R/thumb.jpg` once processing has finished, and say so in REPORT.md.
    The 06:35 task makes it public once the live paper carries it.
    **Cross-post record (always after an upload; Max 2026-12-13: "Cross post always").** `python3 $X/crosspost_record.py $R` writes `CROSSPOST.json` (video id, file, length, and how X and Facebook will take it); commit it with the run folder. The hourly watcher (`crosspost_due.py`) finds it over git and posts to X and the Facebook Page once the video is Public; TikTok stays by hand. Exit 1: fix package.json `social_text` and rerun. Exit 2: the X or Facebook keys are missing here: copy its ALERT line word for word into REPORT.md, SHORT.txt line 3 and the final message. Never skip this step or swallow the ALERT: a video with no record is a video that never gets cross-posted. Deep dives run past 90 s, so Facebook takes them as a Page video, not a Reel.
+   **Site step (Max 2026-12-15, "6 all 6"; the G20 video sat 3 hours off its Deep Dive page because no step put it there).**
+   upload.json carries `site_entry`, the exact line for litmus-private `litmus-client/src/lib/videos.ts`. A thread that
+   uploads (hand-built cut, redo, Seven Headlines) adds that line and the cover (`public/video-thumbs/<id>.jpg`, the
+   thumb at 540 wide) in one PR to litmus-live and one to main, merges them green, publishes the build and reads the
+   story page back on a phone, in the same turn as the upload. Max's upload yes covers that publish; no second card.
+   The preflight refuses a held upload whose package names no `story` (or `"watch_only": true` for a video with no page).
 6. Hand back: `SHORT.txt` in `$R`: line 1 `slot: deep-dive`, line 2 `LITMUS-SHORT <id> unlisted <whole seconds> "<title>"
    about: lead: <the lead's headline>` (or `status: failed <step and why>`). Commit the run folder (no mp4 over 50 MB, no
    secrets) to a new branch `claude/producer-deepdive-<yyyymmdd>` and push. Say the video id or the failure in the vault

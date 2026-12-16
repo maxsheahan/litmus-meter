@@ -1,0 +1,52 @@
+"""Preflight: the uploader's refusals, checkable before Max's yes (2026-12-15). Run: python3 -m unittest test_upload_preflight."""
+import unittest
+from upload_youtube import package_problems, site_entry
+
+GOOD = {"title": "Trump's G20 dinner: one speech, seven headlines", "description": "https://litmusreport.com/\n\nx", "tags": ["news"]}
+
+
+class T(unittest.TestCase):
+    def test_good_package_passes(self):
+        self.assertEqual(package_problems(GOOD), [])
+
+    def test_old_domain_still_passes(self):
+        self.assertEqual(package_problems(dict(GOOD, description="https://litmustimes.com/\nx")), [])
+
+    def test_wrong_first_line_refused(self):
+        bad = package_problems(dict(GOOD, description="Watch: https://example.com/"))
+        self.assertTrue(any("line 1" in b for b in bad))
+
+    def test_empty_description_refused_not_crash(self):
+        self.assertTrue(package_problems(dict(GOOD, description="")))
+
+    def test_long_title_refused(self):
+        self.assertTrue(any("title" in b for b in package_problems(dict(GOOD, title="x" * 101))))
+
+
+    # Site step (Max 2026-12-15): a held upload names its story so the same turn puts it on the page.
+    def test_held_upload_without_story_refused(self):
+        bad = package_problems(GOOD, env={"LITMUS_UPLOAD_HOLD": "1"})
+        self.assertTrue(any("site story" in b for b in bad))
+
+    def test_held_upload_with_story_passes(self):
+        pkg = dict(GOOD, story="trump-tells-g20-leaders-he-does-not-respect-some-t7g20d", seconds=98)
+        self.assertEqual(package_problems(pkg, env={"LITMUS_UPLOAD_HOLD": "1"}), [])
+
+    def test_held_watch_only_passes(self):
+        self.assertEqual(package_problems(dict(GOOD, watch_only=True), env={"LITMUS_UPLOAD_HOLD": "1"}), [])
+
+    def test_scheduled_upload_needs_no_story(self):
+        self.assertEqual(package_problems(GOOD, env={}), [])
+
+    def test_story_without_seconds_refused(self):
+        self.assertTrue(any("seconds" in b for b in package_problems(dict(GOOD, story="s"), env={})))
+
+    def test_site_entry_line(self):
+        line = site_entry(dict(GOOD, story="g20-slug", seconds=98), "l9lEg8p4ZMc", "2026-12-15")
+        self.assertEqual(line, '{ id: "l9lEg8p4ZMc", kind: "short", title: "Trump\'s G20 dinner: one speech, seven headlines", '
+                               'seconds: 98, published: "2026-12-15", story: "g20-slug" },')
+        self.assertIsNone(site_entry(dict(GOOD, watch_only=True), "x", "2026-12-15"))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -130,8 +130,20 @@ after it is cut for TikTok first; the same 1080x1920 file then goes to Shorts. W
 - **Post caption.** One line that asks the video's question ("Same dinner. Why did only 2 of 27 reports tell you
   both?"), then 3 to 5 plain hashtags. Never an outlet name in a hashtag.
 
+## Wording gate and site entry (litmus-meter PR 63, Max 2026-12-15 "6 all 6")
+
+- **Rulings file.** Every episode keeps `<episode>/rulings.json` (`{"banned": [{"phrase": "...", "why": "Max <date time>: ..."}]}`).
+  Each wording ruling Max makes goes in the moment he makes it (G20: "one speech" banned, "one dinner, two stories").
+  `python3 tools/ruling_lint.py --rulings <episode>/rulings.json <brief> <vo/lines.json> <data.json> <card text>` must
+  print PASS before voicing and again before EVERY render (global rulings, e.g. litmustimes.com, load by themselves).
+- **Upload names its story.** A hand-approved (held) upload's package.json carries `"story": "<litmus-private slug>"` and
+  `"seconds": N`, or `"watch_only": true`; upload_youtube.py (and `--preflight`) refuses it otherwise. After the upload
+  it prints `site_entry`: the uploading thread adds that line and the cover to litmus-private videos.ts (litmus-live
+  AND main), merges when green and publishes in the same turn, with no extra card.
+
 ## Checks before it goes to Max
 
+- ruling_lint.py PASS on every words file (before voicing and before this render).
 - TikTok rules above: length, first-1.5-s hook, captions on, safe zone, 40 px minimum, end-card length.
 - Every headline on screen matches the outlet's headline in the snapshot, character for character.
 - Every heat matches the story page on litmustimes.com (open the page; a merge or a branch is not the page).

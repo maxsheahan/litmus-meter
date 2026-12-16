@@ -14,7 +14,7 @@ spec = importlib.util.spec_from_file_location("claude_queue", os.path.join(HERE,
 claude_queue = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(claude_queue)
 
-CAPTION = "Warsh on the email: \"I won't comment.\"\n6 of 6 claims played it down. Language 1.5 of 5.\nhttps://litmustimes.com/\n"
+CAPTION = "Warsh on the email: \"I won't comment.\"\n6 of 6 claims played it down. Language 1.5 of 5.\nhttps://litmusreport.com/\n"
 
 
 class SourceCheck(unittest.TestCase):
@@ -205,7 +205,7 @@ class EveryVideo(unittest.TestCase):
                                capture_output=True, text=True, env=env)
             self.assertEqual(r.returncode, 0, r.stderr)
             self.assertTrue(json.loads(r.stdout)["link"])
-        self.assertEqual(crosspost_x.with_link(CAPTION, "L").splitlines()[-2:], ["L", "https://litmustimes.com/"])
+        self.assertEqual(crosspost_x.with_link(CAPTION, "L").splitlines()[-2:], ["L", "https://litmusreport.com/"])
 
     def test_record_is_written_and_missing_keys_exit_2(self):
         with tempfile.TemporaryDirectory() as d:

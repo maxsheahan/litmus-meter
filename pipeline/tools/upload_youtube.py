@@ -8,7 +8,9 @@ morning paper's story page can play them, and publish_due.py makes them public a
 asks for that with LITMUS_UPLOAD_PRIVACY=unlisted. Any other value, "public" included, is refused: this script never
 makes a video public.
 
-Usage: upload_youtube.py <video.mp4> <package.json> [thumbnail.jpg|png]
+Usage: upload_youtube.py [--preflight] <video.mp4> <package.json> [thumbnail.jpg|png]
+--preflight: run every check the upload would make (thumbnail gate, title, description line 1, tags), print
+  {"preflight": "ok"} and stop. Run it when the cut is shown to Max, so his yes is never met by a refusal.
 Env LITMUS_UPLOAD_PRIVACY: "private" (default) or "unlisted".
 Env LITMUS_UPLOAD_HOLD=1: add the tag litmus-hold. publish_due.py never makes a held video public unless a run names
   its id in --ids (2026-12-13: the hand-approved Kiss the Ring countdown, uploaded unlisted, went public by itself
@@ -19,7 +21,13 @@ Env (never printed): YT_CLIENT_ID, YT_REFRESH_TOKEN, and YT_CLIENT_SECRET only w
 In the "LITMUS Shorts" cloud environment the client secret is a network secret: the proxy adds HTTP Basic client
 auth to requests for oauth2.googleapis.com, so the run's box never holds it (Google accepts Basic auth for a refresh,
 measured 2026-12-04: 200; no auth at all: 400).
-Prints one JSON line: {"video_id", "privacy", "url", "thumbnail"}. Stdlib only.
+Prints one JSON line: {"video_id", "privacy", "url", "thumbnail", "site_entry"}. Stdlib only.
+Site step (Max 2026-12-15, "6 all 6"; the G20 video sat 3 hours off its Deep Dive page because no step put it there): a
+  held (hand-approved) upload must name its site story in the package, "story": "<litmus-private story slug>" (plus
+  "seconds"), or say "watch_only": true. --preflight refuses it otherwise. After the upload, "site_entry" is the exact
+  VIDEOS line for litmus-private litmus-client/src/lib/videos.ts; the uploading thread adds it (and the cover in
+  public/video-thumbs/<id>.jpg) to litmus-live and main and publishes in the same turn. Max's upload yes covers that
+  publish.
 With a thumbnail it waits (up to 15 min) for YouTube to finish processing and sets the thumbnail again: "thumbnail" is
 "set after processing" when that worked (Max 2026-12-13: a thumbnail set during processing showed as a video frame in
 the Studio Shorts grid).
@@ -48,7 +56,7 @@ def upload_privacy(env=None):
 def upload_tags(tags, env=None):
     """The tags to upload with: the package's, then litmus-auto, then litmus-hold when LITMUS_UPLOAD_HOLD is set."""
     env = os.environ if env is None else env
-    hold = (env.get("LITMUS_UPLOAD_HOLD") or "").strip().lower() in ("1", "true", "yes")
+    hold = is_hold(env)
     out = [t for t in tags if t not in (AUTO_TAG, HOLD_TAG)] + [AUTO_TAG]
     return out + [HOLD_TAG] if hold else out
 
@@ -68,30 +76,66 @@ def access_token():
         die(f"token refresh failed: HTTP {e.code} {e.read()[:200]!r}")
 
 
-def main():
-    if len(sys.argv) < 3:
-        die(__doc__)
-    video, pkg_f = sys.argv[1], sys.argv[2]
-    thumb = sys.argv[3] if len(sys.argv) > 3 else None
+def is_hold(env=None):
+    env = os.environ if env is None else env
+    return (env.get("LITMUS_UPLOAD_HOLD") or "").strip().lower() in ("1", "true", "yes")
+
+
+def site_entry(pkg, vid, published):
+    """The VIDEOS line for litmus-private's videos.ts, or None for a watch-only upload or one with no story named."""
+    if pkg.get("watch_only") or not pkg.get("story"):
+        return None
+    kind = pkg.get("kind", "short")
+    secs = int(pkg.get("seconds") or 0)
+    return (f'{{ id: {json.dumps(vid)}, kind: {json.dumps(kind)}, title: {json.dumps(pkg.get("title", ""))}, '
+            f'seconds: {secs}, published: {json.dumps(published)}, story: {json.dumps(pkg["story"])} }},')
+
+
+def package_problems(pkg, thumb=None, env=None):
+    """Every refusal the uploader would make before sending a byte, as a list (empty = it would accept).
+    --preflight runs only this, so a new format's thumbnail and description are checked when the cut is shown,
+    not after Max's yes (2026-12-15: the first Seven Headlines upload was refused for its thumbnail layout and its
+    litmusreport.com description line)."""
+    bad = []
     if thumb:  # Max 2026-12-13: never upload with a wrong thumbnail; checked before any upload starts
         from thumb_gate import check_thumb
-        bad = check_thumb(thumb)
-        if bad:
-            die("thumbnail refused: " + "; ".join(bad))
-    privacy_wanted = upload_privacy()
+        bad += ["thumbnail refused: " + p for p in check_thumb(thumb)]
+    title, desc, tags = pkg.get("title", ""), pkg.get("description", ""), upload_tags(pkg.get("tags", []), env)
+    if is_hold(env) and not pkg.get("story") and not pkg.get("watch_only"):
+        bad.append('a hand-approved upload names its site story ("story": "<slug>", "seconds": N) or says "watch_only": true,'
+                   ' so the same turn puts it on its page (Max 2026-12-15)')
+    if pkg.get("story") and not int(pkg.get("seconds") or 0):
+        bad.append('"seconds" (the cut length) is needed with "story" for the site entry')
+    if not title or len(title) > 100:
+        bad.append("title must be 1-100 characters")
+    if len(desc.encode()) > 5000:
+        bad.append("description over 5000 bytes")
+    if len(",".join(tags)) > 500:
+        bad.append("tags over 500 characters")
+    first = desc.splitlines()[0].strip() if desc.strip() else ""
+    if not first.startswith(("https://litmusreport.com", "https://litmustimes.com")):  # litmustimes.com 301s to litmusreport.com (2026-12-15); packages built before the switch still pass
+        bad.append("line 1 of the description must be the litmusreport.com homepage link (Max, 2026-12-03)")
+    return bad
+
+
+def main():
+    args = [a for a in sys.argv[1:] if a != "--preflight"]
+    if len(args) < 2:
+        die(__doc__)
+    video, pkg_f = args[0], args[1]
+    thumb = args[2] if len(args) > 2 else None
     pkg = json.load(open(pkg_f))
-    title, desc, tags = pkg.get("title", ""), pkg.get("description", ""), pkg.get("tags", [])
+    bad = package_problems(pkg, thumb)
+    if bad:
+        die("; ".join(bad))
+    if "--preflight" in sys.argv:
+        print(json.dumps(dict(preflight="ok", video=video, thumbnail=thumb)))
+        return
+    privacy_wanted = upload_privacy()
+    title, desc = pkg.get("title", ""), pkg.get("description", "")
     # Marker for the cross-post watcher (Max 2026-12-04: cross-post only after he makes the Short Public). Tags are
     # visible only to the channel owner and the API; Shorts uploaded any other way never carry it, so never double-post.
-    tags = upload_tags(tags)
-    if not title or len(title) > 100:
-        die("title must be 1-100 characters")
-    if len(desc.encode()) > 5000:
-        die("description over 5000 bytes")
-    if len(",".join(tags)) > 500:
-        die("tags over 500 characters")
-    if not desc.splitlines()[0].strip().startswith(("https://litmusreport.com", "https://litmustimes.com")):
-        die("line 1 of the description must be the homepage link, https://litmusreport.com (Max 2026-12-15; litmustimes.com before)")
+    tags = upload_tags(pkg.get("tags", []))
     size = os.path.getsize(video)
     tok = access_token()
     meta = dict(snippet=dict(title=title, description=desc, tags=tags, categoryId=str(pkg.get("category_id", "25"))),
@@ -130,7 +174,10 @@ def main():
             tstate = "set after processing" if tstate == "set" else tstate
         else:
             tstate = f"{tstate}; NOT re-set after processing (processing {proc}): run set_thumbnail.py {vid} once it finishes"
-    print(json.dumps(dict(video_id=vid, privacy=privacy, url=f"https://youtube.com/shorts/{vid}", thumbnail=tstate)))
+    import datetime, zoneinfo
+    today = datetime.datetime.now(zoneinfo.ZoneInfo("America/Los_Angeles")).date().isoformat()
+    print(json.dumps(dict(video_id=vid, privacy=privacy, url=f"https://youtube.com/shorts/{vid}", thumbnail=tstate,
+                          site_entry=site_entry(pkg, vid, today))))
 
 
 def set_thumb(vid, thumb, tok):

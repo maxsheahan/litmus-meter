@@ -75,7 +75,7 @@ def build(fmt, spec, grid, bg=None):
                 heat=r.get("heat", 1.0), band=r.get("band", ""), style=r.get("style", ""), use=u,
                 appeals=dict(facts=a.get("facts", 0), trust=a.get("trust", 0), emotion=a.get("emotion", 0)),
                 ducked=ducked, questions=asked, target=(spec.get("target") or {}).get("smaller"),
-                end=dict(lead=(spec.get("endcard") or {}).get("lead", "Read the full story"), url=(spec.get("endcard") or {}).get("url", "litmustimes.com")),
+                end=dict(lead=(spec.get("endcard") or {}).get("lead", "Read the full story"), url=(spec.get("endcard") or {}).get("url", "litmusreport.com")),
                 source=spec.get("source_line", ""), payoff=" ".join(parts) or "Stated plainly. Nothing inflated, nothing shrunk.",
                 focus=spec.get("focus") or pick(fmt, [read(spec)]), beat={"t0": grid[0], "h": grid[1]}, bg=bg)
 
