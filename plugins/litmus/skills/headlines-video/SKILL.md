@@ -1,0 +1,67 @@
+---
+name: headlines-video
+description: Build the LITMUS headlines video (ONE <NOUN>. <COUNT> HEADLINES.) from an approved Deep Dive. Claude writes one production.json and reviews the stills; scripts do everything else. Use after Max approves the day's Deep Dive and asks for its video.
+---
+
+# Headlines video (ONE <NOUN>. <COUNT> HEADLINES.)
+
+Deterministic by design (Max, 2026-12-16): Claude writes ONE file, `production.json`, runs ONE command, and looks at
+the stills. Every other step is a script in `litmus-meter/pipeline/headlines/`, and each step stops the run when it
+fails. Do not hand-edit the stage, timings or captures: change the production file and re-run.
+
+## Before you start
+- The day's Deep Dive is built AND Max has approved it (videos never build before that). If outlets were added after
+  you started, re-read the final reporting package.
+- Every word on screen comes from the page. Read the page's sections (`?only=what|belief|iyor|how|verbs|missed|build|heat`)
+  before writing beats.
+
+## 1. Write production.json
+Copy `pipeline/headlines/examples/g20-2026-12-16.json` (the shipped G20 v4 episode) and change it. Fields:
+- `title`: `noun` (one word: G20, DINNER, VOTE) and `count`, the number of OUTLETS in the final package as a word.
+- `page`: `{"date": "YYYY-MM-DD"}` builds the LIVE Deep Dive (needs a litmus-private checkout with `npm ci` done in
+  litmus-client), or `{"html": "/path/page.html"}` for a page you already built.
+- `rulings`: the episode's rulings.json, if it has one (standing rulings load automatically).
+- `graphics`: each one is a page element, by `section` plus one of:
+  `select` (+`index`), `card` (a headline card: outlet, heat = the report's score, headline verbatim with `*phrase*`
+  marked), `clip` (`from`/`to` selectors; `chips` for a chip list), `factrow` (`label`, `rows` = fact labels that must
+  ALL be true), or `of` + `rows` (a crop of another graphic by its child rows). `width`: 340 (big type) or 420.
+- `beats`: `b0` is the title and says exactly "One <noun>. <count> headlines."; it shows the thumbnail design.
+  Each later beat has a `line` (what the anchor reads) and a `show` list. Items stack from the top of the safe box,
+  in order, and re-flow when one enters or leaves (`center: true` centres a lone item):
+  - `{"g": name, "in": cue, "out": cue, "hl": [{"p": phrase | "chip": text, "on": cue, "kind": "u"|"box"|"ring"}]}`
+  - `{"g": factrow, "in": cue, "fill": cue, "count": cue}` (the line must say the count, e.g. "eight of twenty-six")
+  - `{"strip": "short orange band"}`, `{"quote": "the page's words, verbatim"}`
+  - Cue = `word[#n][+/-secs]` in that beat's line (the n-th word starting with it), or `start`, `end`, `vs`.
+- `closing` (fixed closing beat, on the LAST content beat): `pull_quote` (big quote, verbatim), `payoff` (1-4 lines in
+  title type, the hard cut lands on `in`; `hot` = the orange line), `echo` (the answering quote under it).
+- `signoff.line`: required, and must say "litmus report dot com" (the narrator always ends on it, over the outro).
+- `thumbnail.cards`: 1-3 headline cards (verbatim, heat = report score). The opening frame IS this thumbnail.
+
+Story rules that still need judgment (yours): the question-open / answer-close spine; "if you only read X you'd think
+Y; read the others and you'd know Z"; narrate, never list; a number is voiced only if it moves the story; one reveal;
+end on the most interesting line, never minutiae.
+
+## 2. Run it
+```
+cd litmus-meter/pipeline/headlines
+python3 run.py <production.json> --work <local dir> --review /mnt/project-files/<episode>/
+```
+Steps: 1 check file, 2 page + check against the page (count = outlets, headlines/heat/phrases/quotes word for word,
+fact counts said), 3 capture graphics (video.css), 4 voice (cached by text: unchanged lines are never re-billed;
+`voice.py ... --dry` shows what would bill), 5-6 beat grid + closing + sign-off, 7 render (thumbnail via
+thumb_card, safe-box check at every settled moment), 8 mix + checks, 9 review page. Re-run from a step with `--from N`.
+
+## 3. Review, then wait
+- Look at every still in `<work>/stills/` (title, each graphic, payoff, sign-off, loop). Fix problems in
+  production.json, never in the scripts' output.
+- Hand the review folder (`index.html`, `cut-720.mp4`, `thumb.jpg`) to the coordinator to publish for Max.
+- Upload only on Max's word. Upload the video from `<work>/final.mp4` and the thumbnail from `<work>/thumb.jpg`, a
+  LOCAL path: the shared folder rewrites JPEG bytes and the thumbnail stamp then fails.
+
+## What the scripts enforce (do not work around them)
+- Title form and count; the voiced litmusreport.com sign-off; Max's wording rulings.
+- Two beats (1.32 s) of the theme before the first word; every segment on the 91 BPM grid; the file ends 1.5-2.2 s
+  after the last word, on a beat.
+- Everything inside the LITMUS safe box x 60-860, y 270-1500 (measured TikTok overlays); graphics 800 wide; captions
+  y 1330-1490; the stack ends by y 1310 (a beat that needs more is drawn up to 10% smaller, else it fails).
+- No blank frame, nothing frozen over 3 s (target 2.4), -14..-15 LUFS, opening frame = thumbnail.

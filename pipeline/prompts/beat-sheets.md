@@ -33,6 +33,9 @@ Common rules (all sheets):
 - Nothing builds until the Deep Dive is final and Max has approved it. Outline text goes to Max before any still.
 
 ## Sheet A: Headlines Short (TikTok/Shorts, 50-60 s, 1080x1920, anchor voice)
+
+BUILT BY SCRIPT (Max approved 2026-12-16): write one production.json and run `pipeline/headlines/run.py`; the
+skill is `plugins/litmus/skills/headlines-video/SKILL.md`. Do not hand-build a stage for this sheet.
 | Slot | Time | Content |
 |---|---|---|
 | A1 Hook | 0-3 s | The two extreme headlines collide, voice: "One <noun>. <N> headlines." |

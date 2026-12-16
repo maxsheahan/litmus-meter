@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+"""Step 4 of the headlines video: voice every beat in the LITMUS anchor voice and time its words. No model calls
+besides the text-to-speech itself.
+
+Usage:
+  python3 voice.py <production.json> <work-dir> [--cache DIR] [--dry]
+  python3 voice.py --seed <dir> [--cache DIR]     add an existing build's lines.json + <seg>.wav to the cache
+Writes <work-dir>/vo/<seg>.wav (b0.., then "signoff") and <work-dir>/vo/voice.json:
+  {"segs": [{"seg", "text", "secs", "iv": [[a, b, "words spoken in a..b"], ...], "cached": bool}], "billed": N}
+Cache: a line is voiced once. Its wav is kept under its text's hash (voice id + model + text), so a re-run with the
+same line is never re-billed (the outline Max approved 2026-12-16: "unchanged lines aren't re-billed").
+--dry prints which lines would be billed and exits.
+Spoken intervals come from silencedetect (-35 dB, 0.2 s); each pause is matched to the nearest punctuation break in
+the text by its share of the speaking time (a word break when no punctuation is near), so a cue lands on its word.
+"""
+import hashlib, json, os, re, shutil, subprocess, sys, urllib.request
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "tools"))
+from story_vo import VOICE, TRIM  # noqa: E402  same anchor voice and trim as the Deep Dive video
+
+MODEL = "eleven_v4"
+SETTINGS = {"stability": 0.5, "similarity_boost": 0.8, "style": 0}
+CACHE = os.path.expanduser(os.environ.get("HEADLINES_VO_CACHE", "~/.cache/litmus-headlines-vo"))
+NOISE, MIN_PAUSE = "-35dB", 0.2
+
+
+def key(text):
+    return hashlib.sha256(f"{VOICE}|{MODEL}|{text.strip()}".encode()).hexdigest()[:24]
+
+
+def segments(prod):
+    segs = [{"seg": b["id"], "text": b["line"]} for b in prod["beats"]]
+    segs.append({"seg": "signoff", "text": prod["signoff"]["line"]})
+    return segs
+
+
+def dur(p):
+    return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]).decode())
+
+
+def speech(wav):
+    """Speaking intervals [(a, b)] in the wav, from its pauses."""
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", wav, "-af", f"silencedetect=noise={NOISE}:d={MIN_PAUSE}", "-f", "null", "-"],
+                       capture_output=True, text=True).stderr
+    D = dur(wav)
+    st = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", r)]
+    en = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", r)]
+    pauses = [(a, b) for a, b in zip(st, en) if a > 0.05 and b < D - 0.05]
+    iv, t = [], 0.0
+    for a, b in pauses:
+        iv.append((t, a)); t = b
+    iv.append((t, D))
+    return [(round(a, 3), round(b, 3)) for a, b in iv if b - a > 0.05]
+
+
+def split_text(text, iv):
+    """Give each speaking interval its words: each pause goes to the punctuation break nearest its share of the
+    speaking time (a word break if no punctuation is within 12% of the line)."""
+    words = text.split()
+    n = len(words)
+    if len(iv) == 1 or n == 1:
+        return [[iv[0][0], iv[-1][1], text]]
+    pos, acc = [], 0
+    for w in words:
+        acc += len(w) + 1; pos.append(acc)  # char position after each word
+    L = pos[-1]
+    punct = [i for i, w in enumerate(words[:-1]) if re.search(r"[.?!:;,]['’\"”]?$", w)]
+    speak = sum(b - a for a, b in iv)
+    cuts, used, t = [], set(), 0.0
+    for j in range(len(iv) - 1):
+        t += iv[j][1] - iv[j][0]
+        c = L * t / speak
+        cand = [i for i in punct if i not in used and (not cuts or i > cuts[-1])]
+        best = min(cand, key=lambda i: abs(pos[i] - c)) if cand else None
+        if best is None or abs(pos[best] - c) > 0.12 * L:
+            cand = [i for i in range(n - 1) if i not in used and (not cuts or i > cuts[-1])]
+            if not cand:
+                break
+            best = min(cand, key=lambda i: abs(pos[i] - c))
+        cuts.append(best); used.add(best)
+    out, s = [], 0
+    for j, c in enumerate(cuts):
+        out.append([iv[j][0], iv[j][1], " ".join(words[s:c + 1])]); s = c + 1
+    k = len(cuts)
+    out.append([iv[k][0], iv[-1][1], " ".join(words[s:])])
+    return out
+
+
+def tts(text, prev, nxt, mp3):
+    body = {"text": text, "model_id": MODEL, "voice_settings": SETTINGS}
+    if prev: body["previous_text"] = prev
+    if nxt: body["next_text"] = nxt
+    k = os.environ.get("ELEVENLABS_API_KEY")  # none in the cloud: the proxy adds it. Never printed.
+    req = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE}?output_format=mp3_44100_128", data=json.dumps(body).encode(),
+                                 headers={**({"xi-api-key": k} if k else {}), "Content-Type": "application/json", "Accept": "audio/mpeg"})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        billed = int(r.headers.get("x-character-count") or r.headers.get("character-cost") or len(text))
+        open(mp3, "wb").write(r.read())
+    return billed
+
+
+def seed(src, cache):
+    os.makedirs(cache, exist_ok=True)
+    n = 0
+    for x in json.load(open(os.path.join(src, "lines.json"))):
+        w = os.path.join(src, x["seg"] + ".wav")
+        if os.path.exists(w):
+            shutil.copyfile(w, os.path.join(cache, key(x["text"]) + ".wav")); n += 1
+    print(f"voice: seeded {n} lines into {cache}")
+
+
+def main():
+    a = sys.argv[1:]
+    cache = a[a.index("--cache") + 1] if "--cache" in a else CACHE
+    if a and a[0] == "--seed":
+        return seed(a[1], cache)
+    if len(a) < 2:
+        print(__doc__); sys.exit(2)
+    prod = json.load(open(a[0])); out = os.path.join(a[1], "vo")
+    os.makedirs(out, exist_ok=True); os.makedirs(cache, exist_ok=True)
+    segs = segments(prod)
+    texts = [s["text"] for s in segs]
+    todo = [s["seg"] for s in segs if not os.path.exists(os.path.join(cache, key(s["text"]) + ".wav"))]
+    if "--dry" in a:
+        print(json.dumps({"to_bill": todo, "chars": sum(len(s["text"]) for s in segs if s["seg"] in todo)})); return
+    billed = 0
+    for i, s in enumerate(segs):
+        c = os.path.join(cache, key(s["text"]) + ".wav")
+        s["cached"] = os.path.exists(c)
+        if not s["cached"]:
+            mp3 = c[:-4] + ".mp3"
+            billed += tts(s["text"], " ".join(texts[:i]), texts[i + 1] if i + 1 < len(texts) else "", mp3)
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp3, "-af", TRIM, "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", c], check=True)
+        w = os.path.join(out, s["seg"] + ".wav")
+        shutil.copyfile(c, w)
+        s["secs"] = round(dur(w), 3)
+        s["iv"] = split_text(s["text"], speech(w))
+    json.dump({"segs": segs, "billed": billed}, open(os.path.join(out, "voice.json"), "w"), indent=1)
+    print(json.dumps({"segs": len(segs), "cached": sum(s["cached"] for s in segs), "billed_chars": billed}))
+
+
+if __name__ == "__main__":
+    main()

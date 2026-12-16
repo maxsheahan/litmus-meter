@@ -1,0 +1,151 @@
+#!/usr/bin/env python3
+"""Tests for the headlines video's scripted steps (check_production, voice timing, plan). No network, no browser.
+Run: python3 -B -m unittest test_headlines   (from pipeline/headlines)"""
+import copy, json, os, unittest
+
+import check_production as cp
+import plan
+import voice
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+G20 = json.load(open(os.path.join(HERE, "examples", "g20-2026-12-16.json")))
+
+
+def page(members, mx, facts):
+    dd = {"MX": mx, "facts": facts, "cards": []}
+    st = {"members": members}
+    return f"<script>window.__DD={json.dumps(dd)};window.__STORY={json.dumps(st)};</script>"
+
+
+def mini():
+    """A small valid production and the page it was written from."""
+    prod = {
+        "id": "t", "date": "2026-12-17", "title": {"noun": "Vote", "count": "Two"},
+        "graphics": {"a": {"section": "belief", "card": {"outlet": "Fox News", "heat": 2.0, "headline": "Senate *passes* the bill"}},
+                     "f": {"section": "missed", "factrow": {"label": "both", "rows": ["Passed", "Signed"]}}},
+        "beats": [{"id": "b0", "line": "One vote. Two headlines."},
+                  {"id": "b1", "line": "Fox: the Senate passes the bill. One of two reports said so.",
+                   "show": [{"g": "a", "in": "fox", "hl": [{"p": "passes", "on": "passes", "kind": "u"}]},
+                            {"g": "f", "in": "one", "fill": "one"}]}],
+        "closing": {"beat": "b1", "payoff": {"lines": ["It passed."], "in": "one"}},
+        "signoff": {"line": "The full story is at litmus report dot com."},
+        "thumbnail": {"cards": [{"outlet": "Fox News", "heat": 2.0, "headline": "Senate *passes* the bill"}]},
+    }
+    html = page([{"outletName": "Fox News — Politics", "title": "Senate passes the bill", "composite": 2.0},
+                 {"outletName": "CNN", "title": "Bill clears Senate", "composite": 1.0}],
+                [{"name": "Fox News", "facts": {"p": True, "s": True}}, {"name": "CNN", "facts": {"p": True, "s": False}}],
+                [{"id": "p", "label": "Passed"}, {"id": "s", "label": "Signed"}])
+    return prod, html
+
+
+class CheckProduction(unittest.TestCase):
+    def test_minimal_passes(self):
+        prod, html = mini()
+        errs, _ = cp.check(prod, html)
+        self.assertEqual(errs, [])
+
+    def test_signoff_required(self):
+        prod, _ = mini()
+        prod["signoff"]["line"] = ""
+        self.assertTrue(any("sign-off" in e for e in cp.check(prod)[0]))
+        prod["signoff"]["line"] = "See litmusreport.com"
+        self.assertTrue(any("litmus report dot com" in e for e in cp.check(prod)[0]))
+
+    def test_title_count_is_outlets(self):
+        prod, html = mini()
+        prod["title"]["count"] = "Seven"; prod["beats"][0]["line"] = "One vote. Seven headlines."
+        self.assertTrue(any("2 outlets" in e for e in cp.check(prod, html)[0]))
+
+    def test_first_beat_is_the_title(self):
+        prod, _ = mini()
+        prod["beats"][0]["line"] = "One vote. Many headlines."
+        self.assertTrue(any("first beat" in e for e in cp.check(prod)[0]))
+
+    def test_headline_heat_and_phrase_word_for_word(self):
+        prod, html = mini()
+        prod["graphics"]["a"]["card"]["heat"] = 3.0
+        prod["beats"][1]["show"][0]["hl"][0]["p"] = "rams through"
+        errs = cp.check(prod, html)[0]
+        self.assertTrue(any("scores 2.0" in e for e in errs))
+        self.assertTrue(any("rams through" in e for e in errs))
+
+    def test_fact_count_must_be_said(self):
+        prod, html = mini()
+        prod["beats"][1]["line"] = "Fox: the Senate passes the bill. Hardly anyone said so."
+        prod["beats"][1]["show"][1]["fill"] = "hardly"; prod["closing"]["payoff"]["in"] = "hardly"
+        errs = cp.check(prod, html)[0]
+        self.assertTrue(any('"one"' in e for e in errs))  # "anyone" does not count as saying "one"
+        self.assertTrue(any('"two"' in e for e in errs))
+
+    def test_rulings(self):
+        prod, _ = mini()
+        prod["beats"][1]["line"] += " More at litmustimes.com"
+        self.assertTrue(any("litmustimes.com" in e for e in cp.check(prod)[0]))
+
+    def test_closing_must_be_last_beat(self):
+        prod, _ = mini()
+        prod["beats"].append({"id": "b2", "line": "Later."})
+        self.assertTrue(any("last beat" in e for e in cp.check(prod)[0]))
+
+    def test_g20_example_shape(self):
+        errs, _ = cp.check(copy.deepcopy(G20), None, HERE)
+        self.assertEqual([e for e in errs if not e.startswith("ruling")], [])
+
+    def test_num_word(self):
+        self.assertEqual(cp.num_word(26), "twenty-six")
+        self.assertEqual(cp.num_word(13), "thirteen")
+
+
+class Voice(unittest.TestCase):
+    def test_pauses_go_to_punctuation(self):
+        iv = [(0, 1.6), (2.0, 2.4), (2.8, 4.3)]
+        out = voice.split_text("What did he say? Fox: he declares it.", iv)
+        self.assertEqual([x[2] for x in out], ["What did he say?", "Fox:", "he declares it."])
+
+    def test_fewer_pauses_than_punctuation(self):
+        out = voice.split_text("One person could end it now, and that is Putin.", [(0, 3)])
+        self.assertEqual(len(out), 1)
+
+    def test_pause_without_punctuation_uses_a_word_break(self):
+        out = voice.split_text("The full story is at litmus report dot com.", [(0, 2.2), (2.4, 3.2)])
+        self.assertEqual(out[1][2], "dot com.")
+
+    def test_cache_key_is_the_text(self):
+        self.assertEqual(voice.key("A line."), voice.key(" A line. "))
+        self.assertNotEqual(voice.key("A line."), voice.key("A line!"))
+
+
+def fake_voice(secs):
+    return {"segs": [{"seg": s, "secs": d, "iv": [[0, d, t]]} for s, d, t in secs]}
+
+
+class Plan(unittest.TestCase):
+    def test_g20_grid_is_v4(self):
+        """The v4 cut Max approved: segment starts at beats 0, 8, 39, 65, 74, 86, 98 and 106 beats (70.066 s)."""
+        secs = [("b0", 3.014), ("b1", 19.118), ("b2", 15.757), ("b3", 4.726), ("b4", 7.026), ("b5", 6.676), ("signoff", 3.268)]
+        segs, order, total, beats = plan.grid(fake_voice([(s, d, "x") for s, d in secs]))
+        self.assertEqual([segs[s]["beats_at"] for s in order], [0, 8, 39, 65, 74, 86, 98])
+        self.assertEqual(beats, 106)
+        self.assertAlmostEqual(total, 70.066, places=3)
+
+    def test_first_word_after_two_beats(self):
+        segs, *_ = plan.grid(fake_voice([("b0", 2.0, "x"), ("signoff", 2.0, "y")]))
+        self.assertAlmostEqual(segs["b0"]["vs"], 1.322, places=3)
+
+    def test_tail(self):
+        segs, order, total, _ = plan.grid(fake_voice([("b0", 2.0, "x"), ("b1", 5.3, "y"), ("signoff", 3.1, "z")]))
+        end = segs["signoff"]["vs"] + 3.1
+        self.assertTrue(1.0 <= total - end <= 2.5)
+
+    def test_cues(self):
+        segs = {"b1": {"start": 10.0, "vs": 10.3, "end": 20.0, "iv": [[0, 2, "Fox: he declares it."], [2.5, 4, "Fox again."]]}}
+        self.assertAlmostEqual(plan.resolve("fox", "b1", segs), 10.3)
+        self.assertGreater(plan.resolve("fox#1", "b1", segs), 12.7)
+        self.assertAlmostEqual(plan.resolve("start-0.1", "b1", segs), 9.9)
+        self.assertAlmostEqual(plan.resolve("end", "b1", segs), 20.0)
+        with self.assertRaises(plan.PlanError):
+            plan.resolve("europe", "b1", segs)
+
+
+if __name__ == "__main__":
+    unittest.main()

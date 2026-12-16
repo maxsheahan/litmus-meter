@@ -1,0 +1,200 @@
+#!/usr/bin/env python3
+"""Step 1 of the headlines video: check production.json before anything is voiced or rendered. No model calls.
+
+Usage: python3 check_production.py <production.json> [--page <page.html>]
+  Without --page only the file's own rules run (shape, title words, sign-off, rulings, cue syntax); with it, every
+  word that must come from the page is checked against the page's own data (window.__DD / window.__STORY):
+  the title count against the outlets in the package, each card's headline and heat against the report, each
+  highlight phrase and quote word for word, each fact row's count against the line that says it.
+Exit 0 prints "check_production: PASS"; exit 1 lists every problem.
+
+Rules come from Max (2026-12-15/16): title form ONE <NOUN>. <COUNT> HEADLINES. with the count = outlets in the final
+package; the narrator always ends on a voiced sign-off saying litmusreport.com; every highlighted phrase is the page's
+own words; the fixed closing beat (pull quote, payoff in title type, voiced sign-off, loop to the title).
+"""
+import json, os, re, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "tools"))
+from ruling_lint import load_rulings, GLOBAL, norm as rnorm  # noqa: E402
+
+WORDS = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+TENS = {20: "twenty", 30: "thirty", 40: "forty", 50: "fifty", 60: "sixty", 70: "seventy", 80: "eighty", 90: "ninety"}
+CUE = re.compile(r"^(?:(?P<seg>[A-Za-z]\w*):)?(?P<w>start|end|vs|[^#\s]+?)(?:#(?P<n>\d+))?(?P<off>[+-]\d*\.?\d+)?$")
+MAX_CHARS = 1500  # voice budget per episode (story_vo.py's cap)
+
+
+def num_word(n):
+    if n < 20: return WORDS[n]
+    if n < 100: return TENS[n - n % 10] + ("" if n % 10 == 0 else "-" + WORDS[n % 10])
+    return str(n)
+
+
+def norm(s):
+    s = str(s).replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"').replace("[", "").replace("]", "").replace("*", "")
+    return re.sub(r"\s+", " ", s).strip().lower()
+
+
+def page_data(html):
+    """The Deep Dive page's own data, as embedded by litmus-private scripts/deep-dive-standalone.mjs."""
+    m = re.search(r"window\.__DD=(.*?);window\.__STORY=(.*?);</script>", html, re.S)
+    if not m:
+        raise ValueError("page has no window.__DD / window.__STORY data (build it with deep-dive-standalone.mjs)")
+    return json.loads(m.group(1)), json.loads(m.group(2))
+
+
+def outlet(name):
+    return name.split(" — ")[0].strip()
+
+
+def cue_ok(c):
+    return isinstance(c, str) and CUE.match(c.strip()) is not None
+
+
+def check(prod, page_html=None, base="."):
+    errs, warns = [], []
+    E = errs.append
+    for k in ("id", "date", "title", "graphics", "beats", "closing", "signoff", "thumbnail"):
+        if k not in prod: E(f"missing {k}")
+    if errs: return errs, warns
+    t = prod["title"]
+    noun, count = str(t.get("noun", "")).strip(), str(t.get("count", "")).strip()
+    if not re.fullmatch(r"[A-Za-z0-9]{2,9}", noun): E("title.noun: one word, 2 to 9 letters or digits (G20, DINNER)")
+    if not re.fullmatch(r"[A-Za-z-]{3,14}", count): E("title.count: the outlet count as a word (Thirteen)")
+    beats = prod["beats"]
+    ids = [b.get("id") for b in beats]
+    if len(set(ids)) != len(ids): E("beat ids must be unique")
+    if not beats or norm(beats[0].get("line", "")) != norm(f"One {noun}. {count} headlines."):
+        E(f'the first beat says the title and nothing else: "One {noun}. {count} headlines."')
+    if beats and beats[0].get("show"): E("the first beat is the title card (the thumbnail design); it takes no show list")
+    so = prod["signoff"]
+    if not str(so.get("line", "")).strip(): E("signoff.line is required: the narrator always ends on a voiced sign-off (Max 2026-12-16)")
+    elif "litmus report dot com" not in norm(so["line"]): E('signoff.line must say the site the way the anchor reads it: "litmus report dot com"')
+    chars = sum(len(b.get("line", "")) for b in beats) + len(so.get("line", ""))
+    if chars > MAX_CHARS: E(f"voice lines total {chars} characters, over the {MAX_CHARS} budget")
+    G = prod["graphics"]
+    for name, g in G.items():
+        if g.get("of"):
+            if g["of"] not in G or G[g["of"]].get("of"): E(f"graphic {name}: of={g['of']} must name a captured graphic")
+            r = g.get("rows")
+            if not (isinstance(r, list) and len(r) == 2 and isinstance(r[0], int)): E(f"graphic {name}: rows [first_child, end_child|null]")
+            continue
+        if not g.get("section"): E(f"graphic {name}: section (the page's ?only= name) missing")
+        kinds = [k for k in ("select", "card", "clip", "factrow") if g.get(k)]
+        if len(kinds) != 1: E(f"graphic {name}: exactly one of select / card / clip / factrow")
+        if g.get("card"):
+            c = g["card"]
+            if not (1 <= float(c.get("heat", 0)) <= 5): E(f"graphic {name}: card heat 1.0 to 5.0 (the report's score)")
+            if not str(c.get("outlet", "")).strip() or not str(c.get("headline", "")).strip(): E(f"graphic {name}: card needs outlet and headline")
+    used = set()
+    for b in beats[1:]:
+        if not str(b.get("line", "")).strip(): E(f"beat {b.get('id')}: line missing")
+        for it in b.get("show", []):
+            kinds = [k for k in ("g", "strip", "quote") if k in it]
+            if len(kinds) != 1: E(f"beat {b['id']}: each show item is one of g / strip / quote: {it}"); continue
+            if it.get("g") and it["g"] not in G: E(f"beat {b['id']}: graphic {it['g']} is not in graphics")
+            if it.get("g"): used.add(it["g"])
+            for key in ("in", "out", "fill", "count"):
+                if key in it and not cue_ok(it[key]): E(f"beat {b['id']}: bad cue {key}={it[key]!r}")
+            if "in" not in it: E(f"beat {b['id']}: show item needs in: {it}")
+            for h in it.get("hl", []):
+                if not cue_ok(h.get("on")): E(f"beat {b['id']}: highlight needs a cue (on): {h}")
+                if h.get("kind") not in ("u", "box", "ring"): E(f"beat {b['id']}: highlight kind u / box / ring: {h}")
+                if not (h.get("p") or h.get("chip")): E(f"beat {b['id']}: highlight needs p (phrase) or chip: {h}")
+            if it.get("g") and G.get(it["g"], {}).get("factrow") and not it.get("fill"): E(f"beat {b['id']}: fact row {it['g']} needs fill (the word the count is said on)")
+    for name in G:
+        if name not in used and not any(G[o].get("of") == name for o in G if o in used): warns.append(f"graphic {name} is captured but never shown")
+    cl = prod["closing"]
+    if cl.get("beat") not in ids[1:]: E("closing.beat must name a content beat")
+    elif cl["beat"] != ids[-1]: E("closing.beat must be the last beat before the sign-off")
+    pay = cl.get("payoff", {})
+    if not (isinstance(pay.get("lines"), list) and 1 <= len(pay["lines"]) <= 4): E("closing.payoff.lines: 1 to 4 lines in title type")
+    if not cue_ok(pay.get("in")): E("closing.payoff.in: the cue the hard cut lands on")
+    for k in ("pull_quote", "echo"):
+        if k in cl and (not str(cl[k].get("text", "")).strip() or not cue_ok(cl[k].get("in"))): E(f"closing.{k}: text and in")
+    th = prod["thumbnail"].get("cards", [])
+    if not 1 <= len(th) <= 3: E("thumbnail.cards: 1 to 3 cards")
+    # wording rulings: the standing ones and the episode's
+    rp = [GLOBAL] + ([os.path.join(base, prod["rulings"])] if prod.get("rulings") else [])
+    banned = load_rulings(rp)
+    strings = []
+    def walk(v, path):
+        if isinstance(v, str): strings.append((path, v))
+        elif isinstance(v, dict): [walk(x, f"{path}.{k}") for k, x in v.items()]
+        elif isinstance(v, list): [walk(x, f"{path}[{i}]") for i, x in enumerate(v)]
+    walk({k: v for k, v in prod.items() if k not in ("rulings", "page")}, "")
+    for path, s in strings:
+        for r in banned:
+            if rnorm(r["phrase"]) in rnorm(s): E(f'ruling: {path} says "{r["phrase"]}" ({r.get("why", "")})')
+    if page_html is not None:
+        errs += check_page(prod, page_html, warns)
+    return errs, warns
+
+
+def check_page(prod, html, warns):
+    errs = []
+    E = errs.append
+    dd, story = page_data(html)
+    blob = norm(json.dumps([dd, story], ensure_ascii=False))
+    members = story.get("members", [])
+    names = {x["name"] for x in dd.get("MX", [])} or {outlet(m["outletName"]) for m in members}
+    want = num_word(len(names))
+    if norm(prod["title"]["count"]) != want:
+        E(f'title.count says {prod["title"]["count"]}, the package has {len(names)} outlets ("{want}")')
+    titles = {norm(m["title"]): m for m in members}
+    for name, g in prod["graphics"].items():
+        c = g.get("card")
+        if not c: continue
+        m = titles.get(norm(c["headline"]))
+        if not m: E(f'graphic {name}: headline is not a report on the page, word for word: "{c["headline"]}"'); continue
+        if outlet(m["outletName"]) != c["outlet"] and outlet(m["outletName"]).replace("The ", "") != c["outlet"].replace("The ", ""):
+            E(f'graphic {name}: outlet {c["outlet"]} but the report is {m["outletName"]}')
+        if m.get("composite") is not None and abs(float(m["composite"]) - float(c["heat"])) > 0.05:
+            E(f'graphic {name}: heat {c["heat"]} but the report scores {m["composite"]}')
+    for c in prod["thumbnail"].get("cards", []):
+        m = titles.get(norm(c["headline"]))
+        if not m: E(f'thumbnail card: headline is not a report on the page: "{c["headline"]}"')
+        elif m.get("composite") is not None and abs(float(m["composite"]) - float(c["heat"])) > 0.05:
+            E(f'thumbnail card {c["outlet"]}: heat {c["heat"]} but the report scores {m["composite"]}')
+    G = prod["graphics"]
+    for b in prod["beats"][1:]:
+        for it in b.get("show", []):
+            for h in it.get("hl", []):
+                if h.get("p") and norm(h["p"]) not in blob: E(f'beat {b["id"]}: highlight "{h["p"]}" is not on the page word for word')
+            if it.get("quote") and norm(it["quote"]) not in blob: E(f'beat {b["id"]}: quote is not on the page word for word: "{it["quote"]}"')
+            fr = G.get(it.get("g"), {}).get("factrow")
+            if fr:
+                ids = {f["label"]: f["id"] for f in dd.get("facts", [])}
+                miss = [r for r in fr["rows"] if r not in ids]
+                if miss: E(f"beat {b['id']}: fact rows not on the page: {miss}"); continue
+                mx = dd.get("MX", [])
+                n = sum(1 for x in mx if all(x["facts"].get(ids[r]) for r in fr["rows"]))
+                line = norm(b["line"])
+                for k in (n, len(mx)):
+                    if not re.search(rf"\b({re.escape(num_word(k))}|{k})\b", line):
+                        E(f'beat {b["id"]}: the fact row counts {n} of {len(mx)}; the line must say "{num_word(k)}"')
+            if G.get(it.get("g"), {}).get("set_html"):
+                warns.append(f'graphic {it["g"]}: set_html replaces the page\'s own text on screen; the page should say the same')
+    cl = prod["closing"]
+    for k in ("pull_quote", "echo"):
+        if k in cl and norm(cl[k]["text"].rstrip(".")) not in blob: E(f'closing.{k} is not on the page word for word: "{cl[k]["text"]}"')
+    return errs
+
+
+def main():
+    if len(sys.argv) < 2:
+        print(__doc__); sys.exit(2)
+    p = sys.argv[1]
+    prod = json.load(open(p))
+    html = None
+    if "--page" in sys.argv:
+        html = open(sys.argv[sys.argv.index("--page") + 1], encoding="utf-8").read()
+    errs, warns = check(prod, html, os.path.dirname(os.path.abspath(p)))
+    for w in warns: print("warning:", w)
+    if errs:
+        print("check_production: FAIL\n  " + "\n  ".join(errs)); sys.exit(1)
+    print("check_production: PASS")
+
+
+if __name__ == "__main__":
+    main()
