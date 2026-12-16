@@ -8,7 +8,9 @@ morning paper's story page can play them, and publish_due.py makes them public a
 asks for that with LITMUS_UPLOAD_PRIVACY=unlisted. Any other value, "public" included, is refused: this script never
 makes a video public.
 
-Usage: upload_youtube.py <video.mp4> <package.json> [thumbnail.jpg|png]
+Usage: upload_youtube.py [--preflight] <video.mp4> <package.json> [thumbnail.jpg|png]
+--preflight: run every check the upload would make (thumbnail gate, title, description line 1, tags), print
+  {"preflight": "ok"} and stop. Run it when the cut is shown to Max, so his yes is never met by a refusal.
 Env LITMUS_UPLOAD_PRIVACY: "private" (default) or "unlisted".
 Env LITMUS_UPLOAD_HOLD=1: add the tag litmus-hold. publish_due.py never makes a held video public unless a run names
   its id in --ids (2026-12-13: the hand-approved Kiss the Ring countdown, uploaded unlisted, went public by itself
@@ -68,30 +70,46 @@ def access_token():
         die(f"token refresh failed: HTTP {e.code} {e.read()[:200]!r}")
 
 
-def main():
-    if len(sys.argv) < 3:
-        die(__doc__)
-    video, pkg_f = sys.argv[1], sys.argv[2]
-    thumb = sys.argv[3] if len(sys.argv) > 3 else None
+def package_problems(pkg, thumb=None):
+    """Every refusal the uploader would make before sending a byte, as a list (empty = it would accept).
+    --preflight runs only this, so a new format's thumbnail and description are checked when the cut is shown,
+    not after Max's yes (2026-12-15: the first Seven Headlines upload was refused for its thumbnail layout and its
+    litmusreport.com description line)."""
+    bad = []
     if thumb:  # Max 2026-12-13: never upload with a wrong thumbnail; checked before any upload starts
         from thumb_gate import check_thumb
-        bad = check_thumb(thumb)
-        if bad:
-            die("thumbnail refused: " + "; ".join(bad))
-    privacy_wanted = upload_privacy()
+        bad += ["thumbnail refused: " + p for p in check_thumb(thumb)]
+    title, desc, tags = pkg.get("title", ""), pkg.get("description", ""), upload_tags(pkg.get("tags", []))
+    if not title or len(title) > 100:
+        bad.append("title must be 1-100 characters")
+    if len(desc.encode()) > 5000:
+        bad.append("description over 5000 bytes")
+    if len(",".join(tags)) > 500:
+        bad.append("tags over 500 characters")
+    first = desc.splitlines()[0].strip() if desc.strip() else ""
+    if not first.startswith(("https://litmusreport.com", "https://litmustimes.com")):  # litmustimes.com 301s to litmusreport.com (2026-12-15); packages built before the switch still pass
+        bad.append("line 1 of the description must be the litmusreport.com homepage link (Max, 2026-12-03)")
+    return bad
+
+
+def main():
+    args = [a for a in sys.argv[1:] if a != "--preflight"]
+    if len(args) < 2:
+        die(__doc__)
+    video, pkg_f = args[0], args[1]
+    thumb = args[2] if len(args) > 2 else None
     pkg = json.load(open(pkg_f))
-    title, desc, tags = pkg.get("title", ""), pkg.get("description", ""), pkg.get("tags", [])
+    bad = package_problems(pkg, thumb)
+    if bad:
+        die("; ".join(bad))
+    if "--preflight" in sys.argv:
+        print(json.dumps(dict(preflight="ok", video=video, thumbnail=thumb)))
+        return
+    privacy_wanted = upload_privacy()
+    title, desc = pkg.get("title", ""), pkg.get("description", "")
     # Marker for the cross-post watcher (Max 2026-12-04: cross-post only after he makes the Short Public). Tags are
     # visible only to the channel owner and the API; Shorts uploaded any other way never carry it, so never double-post.
-    tags = upload_tags(tags)
-    if not title or len(title) > 100:
-        die("title must be 1-100 characters")
-    if len(desc.encode()) > 5000:
-        die("description over 5000 bytes")
-    if len(",".join(tags)) > 500:
-        die("tags over 500 characters")
-    if not desc.splitlines()[0].strip().startswith(("https://litmusreport.com", "https://litmustimes.com")):  # litmustimes.com 301s to litmusreport.com (2026-12-15); packages built before the switch still pass
-        die("line 1 of the description must be the litmusreport.com homepage link (Max, 2026-12-03)")
+    tags = upload_tags(pkg.get("tags", []))
     size = os.path.getsize(video)
     tok = access_token()
     meta = dict(snippet=dict(title=title, description=desc, tags=tags, categoryId=str(pkg.get("category_id", "25"))),
