@@ -26,7 +26,7 @@ Site step (Max 2026-12-15, "6 all 6"; the G20 video sat 3 hours off its Deep Div
   held (hand-approved) upload must name its site story in the package, "story": "<litmus-private story slug>" (plus
   "seconds"), or say "watch_only": true. --preflight refuses it otherwise. After the upload, "site_entry" is the exact
   VIDEOS line for litmus-private litmus-client/src/lib/videos.ts; the uploading thread adds it (and the cover in
-  public/video-thumbs/<id>.jpg) to litmus-live and main and publishes in the same turn. Max's upload yes covers that
+  public/video-thumbs/<id>.jpg) to litmus-private main (one PR) and publishes in the same turn. Max's upload yes covers that
   publish.
 With a thumbnail it waits (up to 15 min) for YouTube to finish processing and sets the thumbnail again: "thumbnail" is
 "set after processing" when that worked (Max 2026-12-13: a thumbnail set during processing showed as a video frame in
