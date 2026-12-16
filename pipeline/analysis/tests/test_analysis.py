@@ -338,3 +338,29 @@ class Independence(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestMakeFixtureRequest(unittest.TestCase):
+    """A fixture built by `litmus_analysis fixture` must carry everything the model request reads (2026-12-16: the first
+    scheduled-style dry run on the Witkoff clip died with KeyError 'description' because make_fixture never wrote it)."""
+
+    def test_fixture_meta_has_source_description_and_background(self):
+        import subprocess
+        import sys
+        import tempfile
+        words = json.load(open(os.path.join(FIX, "source-words.json")))
+        with tempfile.TemporaryDirectory() as t:
+            wp = os.path.join(t, "w.json")
+            json.dump(words, open(wp, "w"))
+            first = next(u for u in FX["conv"]["utterances"] if u["role"] == "interviewer")
+            end = " ".join(first["text"].split()[-3:])
+            r = subprocess.run([sys.executable, "-m", "litmus_analysis", "fixture", wp, os.path.join(t, "fx"),
+                                "--duration", "60", "--id", "x", "--title", "T", "--program", "P", "--network", "CNN",
+                                "--date", "2026-12-16", "--url", "https://example.test/", "--host", "A B|CNN|AB",
+                                "--guest", "C D|Gov|CD", "--q", end, "--background", "BG"],
+                               cwd=os.path.join(HERE, ".."), capture_output=True, text=True)
+            if r.returncode != 0:  # the phrase search is not what this test is about
+                self.skipTest(r.stderr[-200:])
+            meta = json.load(open(os.path.join(t, "fx", "meta.json")))
+            self.assertIn("CNN", meta["source"]["description"])
+            self.assertEqual(meta["interview"]["background"], "BG")

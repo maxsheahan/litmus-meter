@@ -7,6 +7,7 @@ found, or found twice in a row where it matters, stops the build (exit 2): no gu
 
 usage: python3 -m litmus_analysis fixture <whisper-words.json> <out-dir> --duration S --id ID --title T --program P --network N
          --date D --url U --host "Name|Affiliation|LABEL" --guest "Name|Affiliation|LABEL"
+         [--background "what came just before, from the pitch"] [--description "how the source was obtained"]
          --q "start words|end words" [--q ...]     (first question may give just "end words": it starts at 0)
 """
 from __future__ import annotations
@@ -59,7 +60,10 @@ def build(words_path: str, out: str, a: dict) -> dict:
     sp = [dict(host, role="interviewer"), dict(guest, role="guest")]
     meta = {"interview": {"id": a["id"], "title": a["title"], "program": a["program"], "network": a["network"],
                           "date": a["date"], "background": a.get("background", "")},
-            "source": {"url": a["url"], "duration": a["duration"]}, "speakers": sp,
+            "source": {"url": a["url"], "duration": a["duration"],
+                       "description": a.get("description") or (
+                           f"{a['network']}'s own published video of the segment ({a['program']}), {a['duration']:.0f} s, "
+                           "transcribed word by word with whisper.cpp small.en.")}, "speakers": sp,
             "turn_attribution": "from the pitch's question start/end words (no automatic diarization in LITMUS)",
             "asr_fixes": [], "excerpt": {"clip": a.get("clip", "clip.mp4"), "edits": [[0.0, a["duration"]]]}}
     json.dump(meta, open(os.path.join(out, "meta.json"), "w"), indent=1)
@@ -87,6 +91,7 @@ def main(argv: list[str]) -> None:
     wp, out = pos[0], pos[1]
     a = {"id": opts["id"], "title": opts["title"], "program": opts["program"], "network": opts["network"], "date": opts["date"],
          "url": opts["url"], "duration": float(opts["duration"]), "q": q,
+         "background": opts.get("background", ""), "description": opts.get("description", ""),
          "host": _spk(opts["host"], "host"), "guest": _spk(opts["guest"], "guest")}
     print(json.dumps(build(wp, out, a)))
 
