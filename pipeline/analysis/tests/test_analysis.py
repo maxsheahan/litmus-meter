@@ -244,39 +244,41 @@ class QuestionHold(unittest.TestCase):
                 self.assertLessEqual(h["t1"], max(firsts[0], h["t0"] + D.HOLD_MIN) + 0.01)
 
 
-class HostPreview(unittest.TestCase):
-    """Max 12-16 9 AM: the host's ratings for the clip's questions are shown up front, labelled PREVIEW."""
+class QuestionEarlyReveal(unittest.TestCase):
+    """Max 12-16 9:07 AM: one question at a time. Its rating comes up as the host starts asking it, and only then."""
 
-    def test_default_has_no_hold_and_a_preview(self):
+    def _first_shown(self, label):
+        return next(st["t"] for st in SPEC["timeline"] if (st["interviewer"].get("target") or {}).get("label") == label)
+
+    def test_no_all_questions_preview_and_no_hold_by_default(self):
+        self.assertIsNone(SPEC["preview"])
         self.assertEqual(SPEC["holds"], [])
-        self.assertIsNotNone(SPEC["preview"])
 
-    def test_preview_covers_only_questions_heard_in_the_clip(self):
-        idx = {e["id"]: e for e in AN["exchanges"]}
+    def test_rating_up_when_the_question_starts_not_before(self):
         u = {x["id"]: x for x in AN["conversation"]["utterances"]}
-        ids = [q["exchange"] for q in SPEC["preview"]["questions"]]
-        self.assertEqual(ids, ["E1", "E2", "E5"])
-        for i in ids:
-            last = idx[i]["interviewer"]["question"]["request_ids"][-1]
-            self.assertGreater(u[last]["in_excerpt"], 0)
+        for ex in AN["exchanges"]:
+            q = ex["interviewer"]["question"]
+            if not q or ex["id"] not in ("E1", "E2"):
+                continue
+            start = u[q["request_ids"][-1]]["t0"]
+            shown = next(st["src"] for st in SPEC["timeline"] if (st["interviewer"].get("target") or {}).get("label") == q["target"].upper())
+            self.assertAlmostEqual(shown, start, places=2, msg=ex["id"])
 
-    def test_preview_ends_when_the_guest_pane_opens(self):
-        first_guest = next(m["t0"] for m in SPEC["modes"] if m["mode"] == "guest")
-        self.assertEqual(SPEC["preview"]["t0"], 0.0)
-        self.assertAlmostEqual(SPEC["preview"]["t1"], first_guest, places=2)
+    def test_each_clipped_question_is_readable_before_the_guest_pane(self):
+        for label in ("YEAR LAW PASSED", "REACTION TO RULING"):
+            t = self._first_shown(label)
+            g = next(m["t0"] for m in SPEC["modes"] if m["mode"] == "guest" and m["t0"] > t)
+            self.assertGreaterEqual(g - t, 1.8, label)
 
-    def test_preview_counts_equal_scorecard(self):
-        sc = {i["key"]: i for i in AN["scorecard"]["items"]}
-        ch = SPEC["preview"]["challenged"]
-        self.assertEqual((ch["n"], ch["of"]), (sc["challenged"]["n"], sc["challenged"]["of"]))
+    def test_guest_pane_is_never_delayed(self):
+        self.assertEqual([m["t0"] for m in SPEC["modes"] if m["mode"] == "guest"][:2], [4.3, 24.53])
 
-    def test_preview_stays_out_of_live_fields(self):
-        """The preview is its own block: no live interviewer state carries a later question's frame before it lands."""
+    def test_a_later_question_never_shows_early(self):
         e5 = next(e for e in AN["exchanges"] if e["id"] == "E5")["interviewer"]["question"]
+        start = next(x for x in AN["conversation"]["utterances"] if x["id"] == e5["request_ids"][-1])["t0"]
         for st in SPEC["timeline"]:
-            if st["src"] + 1e-6 < e5["display_at"] - 0.35:
-                tgt = (st["interviewer"].get("target") or {}).get("label")
-                self.assertNotEqual(tgt, e5["target"].upper(), st["t"])
+            if st["src"] + 1e-6 < start:
+                self.assertNotEqual((st["interviewer"].get("target") or {}).get("label"), e5["target"].upper(), st["t"])
 
 
 class Independence(unittest.TestCase):

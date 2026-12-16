@@ -2584,49 +2584,7 @@
   }
  ],
  "holds": [],
- "preview": {
-  "t0": 0.0,
-  "t1": 4.3,
-  "host": "Sandra Smith",
-  "questions": [
-   {
-    "exchange": "E1",
-    "target": "Year law passed",
-    "chips": [
-     "NEUTRAL FRAMING",
-     "DIRECT",
-     "EASY"
-    ],
-    "type": "ASKS TO CONFIRM"
-   },
-   {
-    "exchange": "E2",
-    "target": "Reaction to ruling",
-    "chips": [
-     "NEUTRAL FRAMING",
-     "DIRECT",
-     "EASY"
-    ],
-    "type": "ASKS FOR REACTION"
-   },
-   {
-    "exchange": "E5",
-    "target": "Constitutionality of displays",
-    "chips": [
-     "ATTRIBUTED CRITICISM",
-     "DIRECT",
-     "MODERATE"
-    ],
-    "type": "ANSWER A CRITIC"
-   }
-  ],
-  "challenged": {
-   "n": 0,
-   "of": 11,
-   "population": "eligible claims the interviewer had a chance to answer"
-  },
-  "open": "What in the Court's action supports the signal reading?"
- },
+ "preview": null,
  "timeline": [
   {
    "t": 0.0,
@@ -2651,8 +2609,8 @@
      "null": true
     },
     "follow": {
-     "label": "OPENING QUESTION",
-     "null": false
+     "label": "PENDING",
+     "null": true
     }
    },
    "question": null,
@@ -2672,13 +2630,16 @@
      "text": null
     },
     "frame": {
-     "head": "SETTING CONTEXT",
-     "note": null,
-     "provisional": true
+     "head": "DIRECT QUESTION",
+     "note": "Asks for a yes or no on a date already in the record.",
+     "chips": [
+      "DIRECT",
+      "SPECIFIC",
+      "ASKS TO CONFIRM"
+     ]
     },
     "target": {
-     "label": "PENDING",
-     "null": true
+     "label": "YEAR LAW PASSED"
     },
     "follow": {
      "label": "OPENING QUESTION",
@@ -2950,8 +2911,8 @@
      "null": true
     },
     "follow": {
-     "label": "NEW QUESTION",
-     "null": false
+     "label": "PENDING",
+     "null": true
     }
    },
    "question": "This went into a law back in 2024, right?",
@@ -3008,13 +2969,16 @@
      "text": null
     },
     "frame": {
-     "head": "SETTING CONTEXT",
-     "note": null,
-     "provisional": true
+     "head": "DIRECT QUESTION",
+     "note": "Open invitation to react; no critic cited.",
+     "chips": [
+      "DIRECT",
+      "BROAD",
+      "ASKS FOR REACTION"
+     ]
     },
     "target": {
-     "label": "PENDING",
-     "null": true
+     "label": "REACTION TO RULING"
     },
     "follow": {
      "label": "NEW QUESTION",
@@ -3490,8 +3454,8 @@
      "null": true
     },
     "follow": {
-     "label": "NEW QUESTION",
-     "null": false
+     "label": "PENDING",
+     "null": true
     }
    },
    "question": "So that's obviously going to become a really interesting situation in Texas and Governor, the Governor of Louisiana, I would look to you to weigh in on the fact that they have an outgoing Republican gubernatorial administration in Texas.",
@@ -3560,8 +3524,8 @@
      "null": true
     },
     "follow": {
-     "label": "NEW QUESTION",
-     "null": false
+     "label": "PENDING",
+     "null": true
     }
    },
    "question": "So that's obviously going to become a really interesting situation in Texas and Governor, the Governor of Louisiana, I would look to you to weigh in on the fact that they have an outgoing Republican gubernatorial administration in Texas.",
@@ -3630,8 +3594,8 @@
      "null": true
     },
     "follow": {
-     "label": "NEW QUESTION",
-     "null": false
+     "label": "PENDING",
+     "null": true
     }
    },
    "question": "So that's obviously going to become a really interesting situation in Texas and Governor, the Governor of Louisiana, I would look to you to weigh in on the fact that they have an outgoing Republican gubernatorial administration in Texas.",
@@ -3691,13 +3655,16 @@
      "exchange": "E3"
     },
     "frame": {
-     "head": "QUOTING A CRITIC",
-     "note": null,
-     "provisional": true
+     "head": "ATTRIBUTED CRITICISM",
+     "note": "Asks Landry to answer the rabbi; paraphrase adds terms beyond the quote",
+     "chips": [
+      "DIRECT",
+      "MODERATE",
+      "ANSWER A CRITIC"
+     ]
     },
     "target": {
-     "label": "PENDING",
-     "null": true
+     "label": "CONSTITUTIONALITY OF DISPLAYS"
     },
     "follow": {
      "label": "NEW QUESTION",

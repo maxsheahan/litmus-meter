@@ -11,6 +11,7 @@ substantive interviewer utterance; acknowledgments ("Interesting.") and soundbit
 least MIN_DWELL seconds; the switch crossfades in 0.25 s and the footage never moves.
 """
 from __future__ import annotations
+import copy
 
 from . import ph
 from .conversation import clip_to_src, src_to_clip
@@ -211,7 +212,7 @@ def _interviewer_state(an, s, guest, carry=False):
         return st
     q = ex["interviewer"]["question"]
     fx = [f for f in ex["interviewer"]["utterance_functions"] if f["display_at"] <= s + 1e-6]
-    if q and q["display_at"] <= s + 1e-6:
+    if q and q.get("preview_at", q["display_at"]) <= s + 1e-6:
         fr = q["framing"]
         if fr["label"] != "neutral":
             head = FRAME_LABEL[fr["label"]]
@@ -228,8 +229,8 @@ def _interviewer_state(an, s, guest, carry=False):
         st["frame"] = {"head": FUNC_LABEL[fx[-1]["function"]] if fx else "LISTENING", "note": None, "provisional": True}
         st["target"] = {"label": "PENDING", "null": True}
     rel = ex["interviewer"]["relation_to_previous"]
-    st["follow"] = {"label": REL_LABEL[rel["label"]] if rel["display_at"] <= s + 1e-6 else "PENDING",
-                    "null": rel["display_at"] > s + 1e-6}
+    st["follow"] = {"label": REL_LABEL[rel["label"]] if rel.get("preview_at", rel["display_at"]) <= s + 1e-6 else "PENDING",
+                    "null": rel.get("preview_at", rel["display_at"]) > s + 1e-6}
     return st
 
 
@@ -252,7 +253,16 @@ def speech_envelope(path: str, fps: int = 15) -> dict:
 
 
 def build_spec(an: dict, meta: dict, video: str | None, meter: dict | None = None, hold: bool = False) -> dict:
+    an = copy.deepcopy(an)
     conv = an["conversation"]
+    _by = {u["id"]: u for u in conv["utterances"]}
+    for _ex in an["exchanges"]:
+        _q = _ex["interviewer"]["question"]
+        if _q:  # the rating comes up as the host starts the question the viewer is about to hear (never before)
+            _u = [_by[x] for x in _q["request_ids"][-1:] if x in _by]
+            if _u:
+                _q["preview_at"] = _u[0]["t0"]
+                _ex["interviewer"]["relation_to_previous"]["preview_at"] = _u[0]["t0"]
     edits = meta["excerpt"]["edits"]
     clip_len = round(sum(b - a for a, b in edits), 3)
     sp = _speakers(an)
@@ -325,6 +335,7 @@ def build_spec(an: dict, meta: dict, video: str | None, meter: dict | None = Non
                 yield f["display_at"]
             if ex["interviewer"]["question"]:
                 yield ex["interviewer"]["question"]["display_at"]
+                yield ex["interviewer"]["question"].get("preview_at", 0.0)
             yield ex["interviewer"]["relation_to_previous"]["display_at"]
             for u in (ex["answer"] or {}).get("units", []):
                 yield u["t0"]
@@ -410,29 +421,10 @@ def build_spec(an: dict, meta: dict, video: str | None, meter: dict | None = Non
         if end > g0 + 0.05:
             holds.append({"exchange": ex["id"], "t0": round(g0, 3), "t1": round(end, 3)})
             merged[gi] = dict(merged[gi], t0=round(end, 3))
-    # Host preview (Max 12-16 9 AM: "we know going in what the ratings are on the anchors... put them all up on screen at the
-    # beginning"). While the host opens the clip her pane shows, up front, her rating for every question heard in this clip and
-    # the segment-level accountability count. It is a labelled PREVIEW computed from the finished analysis, never mixed into
-    # the live fields (those still appear only when earned), and it ends when the guest pane takes over.
-    sc_ = {it["key"]: it for it in an["scorecard"]["items"]}
-    pq = []
-    for ex in an["exchanges"]:
-        q = ex["interviewer"]["question"]
-        if not q:
-            continue
-        qu = [x for x in conv["utterances"] if x["id"] in q["request_ids"][-1:]]
-        if not any(x["in_excerpt"] > 0 for x in qu):
-            continue
-        fr = q["framing"]["label"]
-        pq.append({"exchange": ex["id"], "target": q["target"], "chips": [FRAME_LABEL.get(fr, "NEUTRAL FRAMING"), q["directness"].upper(),
-                   q["difficulty"].upper()], "type": TYPE_LABEL[q["type"]]})
-    first_guest = next((m_ for m_ in merged if m_["mode"] == "guest"), None)
+    # One question at a time (Max 12-16 9:07 AM: "too much to anticipate 3 questions"): a question's whole rating (framing, target,
+    # follow-up) comes up as the host STARTS asking it, so it is readable for the length of the question before the guest answers.
+    # It is the only early item: it describes the question being heard, never a later one, and the guest pane is never delayed.
     preview = None
-    if pq and first_guest and first_guest["t0"] > 1.0 and merged[0]["mode"] == "interviewer":
-        ch = sc_.get("challenged")
-        preview = {"t0": 0.0, "t1": round(first_guest["t0"], 3), "host": next(v["name"] for v in sp.values() if v["role"] == "interviewer"),
-                   "questions": pq, "challenged": {"n": ch["n"], "of": ch["of"], "population": ch["population"]} if ch else None,
-                   "open": an["unresolved"][0]["text"] if an["unresolved"] else None}
     timeline = []
     last = None
     for t in sorted(x for x in times if 0 <= x <= clip_len):
