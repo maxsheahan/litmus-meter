@@ -29,6 +29,9 @@ def load_fixture(d: str) -> dict:
 
 def main(argv: list[str]) -> int:
     cmd = argv[0]
+    if cmd == "fixture":
+        from . import make_fixture
+        return make_fixture.main(argv[1:])
     if cmd == "conversation":
         fx = load_fixture(argv[1])
         json.dump(fx["conv"], open(argv[2], "w"), indent=1)
