@@ -38,7 +38,7 @@
 | social_text.py | exit 0 |
 | ruling_lint.py | PASS |
 | **thumb_open.py** | **FAILED and the upload went ahead anyway (the Producer's error).** It refused its own output ("duration changed 125.000 -> 124.928"), so final.mp4 was left as it was and uploaded WITHOUT the 0.3 s thumbnail opening. The Short opens on the animated intro. The custom thumbnail itself is set (`"thumbnail": "set after processing"`). Not re-uploaded: a Short is never uploaded twice to replace one |
-| check_short on the body (10b, full) | NOT FINISHED inside its 20-minute limit: still running after 40 minutes on this box when the upload started. Its result, if it lands, is in gates/full.log on a later commit; otherwise NOT-MEASURED |
+| check_short on the body (10b, full) | NOT FINISHED inside its 20-minute limit: still running after 40 minutes on this box when the upload started. It was stopped at 04:10 so the deep-dive build had the box: NOT-MEASURED |
 | producer.md 7b (`--video body.mp4 --gates`) | not run (check_short refuses `--gates` with `--video`, as in earlier runs) |
 | Audit v1 (`audit-v1.md`, an agent that did not build it) | items 1 to 6 and 7b PASS; **item 7 FAIL** as written: on the end beat the "DUCKED IT" stamp covers the lower half of "ANSWER?" (this is cards/focus-end.html's own design, the same on every did-they-answer Short; a run may not edit the card; not rebuilt); **item 8 CANNOT-VERIFY** (below) |
 | crosspost_record.py | exit 2: ALERT: cross-post keys missing for facebook (FB_PAGE_TOKEN, or FB_CROSSPOST=1 where the proxy holds the Page token); x (X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET). QCuAwpU0mSI is recorded and will NOT reach X or Facebook until Max adds them; TikTok is by hand. |
