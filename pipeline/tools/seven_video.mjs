@@ -3,7 +3,7 @@
 // gate as story_video.mjs. --thumb writes <out>-thumb.jpg: the intro's settled frame, which IS the thumbnail design
 // (Max 2026-12-13: every Short opens on its thumbnail), so the thumbnail and the first second always match.
 // Usage: node seven_video.mjs <seven-data.json> <out.mp4> <fontsource-dir> [--check|--stills <t>...|--thumb]
-// GATE: exit 1 on a page error or any text box outside the Shorts safe box (x 60..888, y 230..1500) once its segment has landed.
+// GATE: exit 1 on a page error or any text box outside the LITMUS safe box (profiles.json house_box via safe_box.mjs) once its segment has landed.
 import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
 import { readFileSync, writeFileSync, mkdtempSync } from "node:fs";
@@ -25,13 +25,10 @@ const total = await p.evaluate((x) => setData(x), d); await p.waitForTimeout(200
 if (errs.length || !(total > 0)) { console.error("seven_video: page error", errs.join(" | ")); await b.close(); process.exit(1); }
 // Safe-box gate: check every segment at its last settled frame.
 const plan = await p.evaluate(() => T.map((s) => ({ id: s.id, start: +(B(s.k0) + 0.03 * (s.k0 > 0)).toFixed(3), t: +(B(s.k1) - 0.1).toFixed(3) })));
+const { textOutside } = await import("./safe_box.mjs");
 const bad = [];
 for (const s of plan) {
-  const o = await p.evaluate((t) => { frame(t); return [...document.querySelectorAll(".seg")].filter((e) => getComputedStyle(e).opacity !== "0")
-    .flatMap((e) => [...e.querySelectorAll(".big,.big2,.ev,.sx,.card,.mini,.think,.below,.tag,.lane,#sum,#endurl,#tagline")])
-    .filter((e) => getComputedStyle(e).opacity !== "0")
-    .map((e) => { const r = e.getBoundingClientRect(); return { cls: e.className || e.id, l: Math.round(r.left), r: Math.round(r.right), t: Math.round(r.top), b: Math.round(r.bottom) }; })
-    .filter((r) => r.r > 889 || r.l < 59 || r.t < 229 || r.b > 1501); }, s.t);
+  await p.evaluate((t) => frame(t), s.t); const o = await textOutside(p);
   if (o.length) bad.push({ seg: s.id, boxes: o });
 }
 if (bad.length) { console.error("seven_video: OUTSIDE SAFE BOX", JSON.stringify(bad)); await b.close(); process.exit(1); }

@@ -14,9 +14,9 @@ body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#2a
 /* setBg(): the first footage frame, blurred */
 #bg{position:absolute;inset:-60px;background:radial-gradient(ellipse at 30% 35%,#6d6a63 0,#3c3e44 45%,#23252a 100%);filter:blur(30px)}
 #bg i{position:absolute;border-radius:50%;filter:blur(40px);opacity:.55}
-#wrap{position:absolute;inset:0;padding:250px 192px 420px 60px}
+#wrap{position:absolute;inset:0;padding:270px 220px 420px 60px}
 .ob{position:absolute;left:60px;background:var(--paper);border-top:10px solid var(--ink);font-family:A;font-weight:900;font-stretch:76%;text-transform:uppercase;font-size:86px;line-height:.94;padding:16px 24px 20px;color:var(--ink);transform-origin:0 0}
-#top{top:250px}#bot{bottom:420px}
+#top{top:270px}#bot{bottom:420px}
 .mk{display:flex;align-items:center;gap:12px;font-family:A;font-weight:900;font-size:26px;letter-spacing:.2em;margin-bottom:10px;height:28px}
 .ramp{display:flex;gap:4px;align-items:flex-end}.ramp i{width:8px;height:22px;border-radius:2px;transform-origin:50% 100%}
 .ln{display:block;white-space:nowrap;transform-origin:0 60%}
@@ -67,4 +67,12 @@ window.frame=function(t){$("bg").style.transform=`scale(${(1+0.035*t/5.0).toFixe
  const s=$("slot");if(t<2.42){s.parentNode.style.opacity=0}else{s.parentNode.style.opacity=1;
   if(t<4.40){const i=Math.floor((t-2.42)/0.661);s.textContent=STAMPS[i][0];s.style.background=STAMPS[i][1];const k=(t-2.42-i*0.661)/0.18;s.style.transform=`scale(${(1.25-0.25*back(k,1.6)).toFixed(3)})`;}
   else{s.textContent="answer?";s.style.background="#AD3118";const k=(t-4.40)/0.25;s.style.transform=`scale(${(1.5-0.5*back(k,1.8)).toFixed(3)})`;}}
- kick(t,4.45);};frame(0);</script></body></html>
+ kick(t,4.45);};frame(0);</script><script>/* safe-fit (Max 2026-12-16, measured TikTok overlays): after setData, every one-line (nowrap) text shrinks until it ends
+   inside the LITMUS safe box's right edge (x 860, pipeline/analysis/safe-areas/profiles.json house_box), never below 55% of
+   its set size; the render gate (intro_render.mjs textOutside) still fails anything left outside. */
+(function(){const X1=860,f=window.setData;if(!f)return;window.setData=function(d){const r=f.apply(this,arguments);
+ const abs=e=>{let x=0;for(let q=e;q;q=q.offsetParent)x+=q.offsetLeft;return x};
+ document.querySelectorAll("body *").forEach(e=>{if(getComputedStyle(e).whiteSpace!=="nowrap"||!e.textContent.trim()||e.closest("[data-deco]"))return;
+  const fs0=parseFloat(getComputedStyle(e).fontSize);let fs=fs0;while(abs(e)+e.scrollWidth>X1&&fs>fs0*.55){fs-=2;e.style.fontSize=fs+"px"}});
+ return r}})();</script>
+</body></html>

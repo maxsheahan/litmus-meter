@@ -15,9 +15,9 @@ body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#2a
 /* stand-in for the blurred hearing footage */
 #bg{position:absolute;inset:-60px;background:radial-gradient(ellipse at 30% 35%,#6d6a63 0,#3c3e44 45%,#23252a 100%);filter:blur(30px)}
 #bg i{position:absolute;border-radius:50%;filter:blur(40px);opacity:.55}
-#wrap{position:absolute;inset:0;padding:250px 192px 420px 60px}
+#wrap{position:absolute;inset:0;padding:270px 220px 420px 60px}
 .ob{position:absolute;left:60px;background:var(--paper);border-top:10px solid var(--ink);font-family:A;font-weight:900;font-stretch:76%;text-transform:uppercase;font-size:86px;line-height:.94;padding:16px 24px 20px;color:var(--ink);transform-origin:0 0}
-#top{top:250px}#bot{bottom:420px}
+#top{top:270px}#bot{bottom:420px}
 .mk{display:flex;align-items:center;gap:12px;font-family:A;font-weight:900;font-size:26px;letter-spacing:.2em;margin-bottom:10px;height:28px}
 .ramp{display:flex;gap:4px;align-items:flex-end}.ramp i{width:8px;height:22px;border-radius:2px;transform-origin:50% 100%}
 .ln{display:block;white-space:nowrap;transform-origin:0 60%}
@@ -61,7 +61,7 @@ em{font-style:normal}
 <div class=yr id=y2 style="top:1000px;font-size:130px">2026</div>
 <div class=qt id=q2 style="top:1140px;--c:#C05A16">“That’s not what families are asking me about.”</div>
 <div class=chs style="top:1330px"><span class="chip duck" id=c3>Ducked</span><span class="chip mv" id=c4>Changed the subject</span></div>
-<div class=ob id=top style="top:240px"><div class=mk><span class=ramp id=ramp></span><span id=lit></span></div><span class=ln id=t1>Same person.</span><span class=ln id=t2>Same <em class=u>question.</em></span></div>
+<div class=ob id=top style="top:270px"><div class=mk><span class=ramp id=ramp></span><span id=lit></span></div><span class=ln id=t1>Same person.</span><span class=ln id=t2>Same <em class=u>question.</em></span></div>
 <div id=flash></div><script>
 const RAMP=["#C0C9CE","#B7AE8E","#C1893C","#C05A16","#AD3118"];const $=id=>document.getElementById(id);
 $("ramp").innerHTML=RAMP.map(c=>`<i style="background:${c}"></i>`).join("");
@@ -92,4 +92,12 @@ window.frame=function(t){const k1=back((t-0.05)/0.3,1.2),k2=back((t-0.2)/0.3,1.2
  slam($("y1"),t,1.25,0.2,1.6);slam($("q1"),t,1.45,0.22,1.25);slam($("c1"),t,1.85,0.16,1.5);slam($("c2"),t,2.0,0.16,1.5);
  slam($("y2"),t,2.45,0.2,1.6);slam($("q2"),t,2.65,0.22,1.25);slam($("c3"),t,3.1,0.2,1.8);slam($("c4"),t,3.3,0.16,1.5);
  const dim=t>3.1?1-0.35*clamp((t-3.1)/0.3):1;["y1","q1","c1","c2"].forEach(i=>{if(t>3.1)$(i).style.filter=`brightness(${dim.toFixed(2)})`;});
- kick(t,t<3.1?2.47:3.12);};frame(0);</script></body></html>
+ kick(t,t<3.1?2.47:3.12);};frame(0);</script><script>/* safe-fit (Max 2026-12-16, measured TikTok overlays): after setData, every one-line (nowrap) text shrinks until it ends
+   inside the LITMUS safe box's right edge (x 860, pipeline/analysis/safe-areas/profiles.json house_box), never below 55% of
+   its set size; the render gate (intro_render.mjs textOutside) still fails anything left outside. */
+(function(){const X1=860,f=window.setData;if(!f)return;window.setData=function(d){const r=f.apply(this,arguments);
+ const abs=e=>{let x=0;for(let q=e;q;q=q.offsetParent)x+=q.offsetLeft;return x};
+ document.querySelectorAll("body *").forEach(e=>{if(getComputedStyle(e).whiteSpace!=="nowrap"||!e.textContent.trim()||e.closest("[data-deco]"))return;
+  const fs0=parseFloat(getComputedStyle(e).fontSize);let fs=fs0;while(abs(e)+e.scrollWidth>X1&&fs>fs0*.55){fs-=2;e.style.fontSize=fs+"px"}});
+ return r}})();</script>
+</body></html>

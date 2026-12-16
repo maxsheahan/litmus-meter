@@ -1,7 +1,7 @@
 <!doctype html><meta charset=utf-8><style>
 /* template-dash2 (2026-12-15): the two-state LITMUS dashboard for vertical video (spec litmus.dash-spec/1, written by
    pipeline/analysis `python3 -m litmus_analysis dashboard`). The page does no analysis: frame(t) looks up precomputed
-   states. Contract with render23.mjs as every template: setup(spec) -> T, frame(t). Footage box 960x540 at (60,300).
+   states. Contract with render23.mjs as every template: setup(spec) -> T, frame(t). Footage box 800x450 at (60,442) (2026-12-16 safe-fit; was 960x540 at (60,300)).
    Layout, safe areas and motion rules: docs/methodology/dashboard-spec.md, rendering-sync.md. Heat is not drawn here:
    LITMUS p/H is the one intensity instrument. */
 @font-face{font-family:N;font-weight:400;src:url(FONTS/newsreader/files/newsreader-latin-400-normal.woff2)}
@@ -109,6 +109,21 @@ body{width:1080px;height:1920px;background:var(--paper);color:var(--ink);font-fa
 #end .op{margin-top:26px;font-size:30px}
 #end .op .tag{font-family:M;font-size:22px;border:1.5px solid var(--mute);color:var(--mute);padding:0 6px;margin-right:10px}
 #end .ft{margin-top:24px;font-size:22px;color:var(--mute)}
+
+/* safe-fit (Max 2026-12-16, approved mockup /mnt/project-files/dash-tiktok-mockup): measured TikTok overlays covered the
+   header (search bar to y 250) and the right column (action column x 880+ from y 725). Everything a viewer reads now sits in
+   the LITMUS safe box x 60-860, y 270-1500 (pipeline/analysis/safe-areas/profiles.json house_box): header down 152 px,
+   footage 800x450 at (60,442) (setup() returns the same box for render23), transcript two lines, dashboard and end card
+   scaled 0.93 from their top-left so they stop at x 860. dash-qa.mjs fails any text outside the box. */
+#brand{left:60px;top:284px;width:800px}
+#q{left:60px;top:336px;width:800px;height:102px}
+#q .k{font-size:22px;white-space:nowrap;overflow:hidden;gap:10px}#q .k span+span::before{margin-right:10px}
+#q .t{font-size:31px;line-height:37px}
+#foot{left:60px;top:442px;width:800px;height:450px}
+#who{left:60px;top:900px}
+#tx{left:60px;top:944px;width:800px;height:98px}
+#dash{left:60px;top:1051px;transform:scale(.93);transform-origin:0 0}
+#end .in{left:60px;top:272px;width:800px;transform:scale(.93);transform-origin:0 0}
 </style>
 <div id=brand><div class=mk><span class=ramp id=ramp></span><span>LITMUS</span></div><div id=mode class=A></div><div id=edit></div></div>
 <div id=q><div class="k A" id=qk></div><div class=t id=qt></div></div>
@@ -167,7 +182,7 @@ function setup(spec){S=spec;TL=spec.timeline;PAGES=spec.pages;HL=spec.highlights
   let pv,ev;for(const e of TL){const g=e.guest,p=g&&g.ph&&!g.ph.pending?g.ph.display:null,m=g&&g.emphasis&&!g.emphasis.pending?g.emphasis.pos:null;
     if(p!==pv){phTrack.push({t:e.t,v:p});pv=p} if(m!==ev){emTrack.push({t:e.t,v:m});ev=m}}
   const clip=spec.clip_seconds;
-  T={voice:{start:spec.voice.start,end:spec.voice.end,lead:0,video:{x:60,y:300,w:960,h:540}},total:clip+spec.end_card,close:clip,endcard:clip,videoUntil:clip+0.4,ticks:[]};
+  T={voice:{start:spec.voice.start,end:spec.voice.end,lead:0,video:{x:60,y:442,w:800,h:450}},total:clip+spec.end_card,close:clip,endcard:clip,videoUntil:clip+0.4,ticks:[]};
   buildEnd();return T}
 function modeAt(t){let m=MODES[0]?.mode||"interviewer",since=0,prev=m;for(const x of MODES){if(x.t0<=t){prev=m;m=x.mode;since=x.t0}}return {m,prev,since}}
 function setRow(id,label,isNull){const el=$(id);el.textContent=label;el.classList.toggle("null",!!isNull)}

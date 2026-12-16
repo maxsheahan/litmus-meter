@@ -1,4 +1,12 @@
-<!doctype html><meta charset=utf-8><style>/* v66k */ body.k-nolean #rl,body.k-nolean #rlq{display:none} body.k-nolean .reads .rd:nth-child(2){display:none} body.k-nolean .reads{grid-template-columns:1fr} body.k-novbx .vbx.off{visibility:hidden} body.k-noheat .rd.k-empty{visibility:hidden} body.k-nostraight .chip.call.s{display:none}</style><style>
+<!doctype html><meta charset=utf-8><style>/* v66k */ body.k-nolean #rl,body.k-nolean #rlq{display:none} body.k-nolean .reads .rd:nth-child(2){display:none} body.k-nolean .reads{grid-template-columns:1fr} body.k-novbx .vbx.off{visibility:hidden} body.k-noheat .rd.k-empty{visibility:hidden} body.k-nostraight .chip.call.s{display:none}
+/* safe-fit (Max 2026-12-16, measured TikTok overlays: search bar to y 250, action column x 880+ from y 725, caption from
+   y 1530). The whole page is mapped from the old Shorts box (x 60-888, y 230-1500) onto the LITMUS safe box (x 60-860,
+   y 270-1500, pipeline/analysis/safe-areas/profiles.json house_box): one uniform scale of 800/828, nothing re-laid out.
+   The footage box in setup() is mapped the same way (60,344 828x466 -> 60,380 800x450) so render23's overlay lands on it.
+   The canvas keeps the paper colour so the 2-48 px the scale frees at the edges never shows. */
+html{background:var(--paper)}
+body{transform-origin:60px 230px;transform:translateY(40px) scale(.96618)}
+</style><style>
 /* Shorts format v66 = v65 + (1) single answer clip: the call badge is live (one badge in a fixed slot, the call of the claim scored last;
    lines[].badge is ignored there), and a repeated chip label is drawn once; (2) card page 2 headline = page 1's count ("7 of 11 played it down"), legend "answered narrower";
    (3) CALM / HOT no longer clipped by the graph box. Compilations (SEGS) keep their one call per segment. 2026-12-10.
@@ -452,7 +460,7 @@ function setup(spec){S=spec;
   S.lines.forEach((l,i)=>{const n=S.lines[i+1];l.off=n?n.start:l.scoreAt});
   S.clips.forEach(c=>{c.start=LEAD+(c.at-V.start)});SPK=S.clips[0].speaker;
   const close=LEAD+(V.end-V.start)-0.4,hold=S.hold?.secs??24;
-  T={close,endcard:close+hold,total:close+hold+(S.endcard?.secs??3.2),cut:close+0.4,ticks:[],voice:{lead:LEAD,start:V.start,end:V.end,video:{x:60,y:344,w:828,h:426,crop:{full_h:466,top:20}}},videoUntil:close+0.4};
+  T={close,endcard:close+hold,total:close+hold+(S.endcard?.secs??3.2),cut:close+0.4,ticks:[],voice:{lead:LEAD,start:V.start,end:V.end,video:{x:60,y:380,w:800,h:412,crop:{full_h:450,top:19}}},videoUntil:close+0.4};
   // claims: the head line of each scored passage; chunks point at their head
   HEADS=S.lines.filter(l=>l.call&&!l.cont);
   S.lines.forEach((l,i)=>{if(l.cont){for(let k=i-1;k>=0;k--){const h=S.lines[k];if(h.id===l.id&&h.call&&!h.cont){l.head=h;break}}}else if(l.call)l.head=l;});

@@ -256,6 +256,14 @@ body.opening{background:transparent}body.opening>*{display:none!important}body.o
 .rc{border-top:3px solid var(--line);padding-top:10px;margin-top:12px}.rc .q{font-family:A;font-weight:700;font-stretch:85%;font-size:26px;color:var(--mute);line-height:1.15}
 .rc .w{font-family:N;font-style:italic;font-size:30px;line-height:1.2;margin-top:6px}.rc .k{font-family:A;font-weight:900;font-stretch:80%;font-size:26px;text-transform:uppercase;margin-top:6px}
 .rc .k.d{color:var(--down)}.rc .k.u{color:var(--up)}
+
+/* safe-fit (Max 2026-12-16, measured TikTok overlays: search bar to y 250, action column x 880+ from y 725, caption from
+   y 1530). The whole page is mapped from the old Shorts box (x 60-888, y 230-1500) onto the LITMUS safe box (x 60-860,
+   y 270-1500, pipeline/analysis/safe-areas/profiles.json house_box): one uniform scale of 800/828, nothing re-laid out.
+   The footage box in setup() is mapped the same way (60,344 828x466 -> 60,380 800x450) so render23's overlay lands on it.
+   The canvas keeps the paper colour so the 2-48 px the scale frees at the edges never shows. */
+html{background:var(--paper)}
+body{transform-origin:60px 230px;transform:translateY(40px) scale(.96618)}
 </style>
 <div class=asked id=askbox><div class=num id=num></div><div class=k><span id=askk>Asked</span><span class=mk><span class=ramp id=ramp></span><span class=word>LITMUS</span></span></div><div class=t id=asked></div></div>
 <div class=vbox></div>
@@ -452,7 +460,7 @@ function setup(spec){S=spec;
   S.lines.forEach((l,i)=>{const n=S.lines[i+1];l.off=n?n.start:l.scoreAt});
   S.clips.forEach(c=>{c.start=LEAD+(c.at-V.start)});SPK=S.clips[0].speaker;
   const close=LEAD+(V.end-V.start)-0.4,hold=S.hold?.secs??24;
-  T={close,endcard:close+hold,total:close+hold+(S.endcard?.secs??3.2),cut:close+0.4,ticks:[],voice:{lead:LEAD,start:V.start,end:V.end,video:{x:60,y:344,w:828,h:426,crop:{full_h:466,top:20}}},videoUntil:close+0.4};
+  T={close,endcard:close+hold,total:close+hold+(S.endcard?.secs??3.2),cut:close+0.4,ticks:[],voice:{lead:LEAD,start:V.start,end:V.end,video:{x:60,y:380,w:800,h:412,crop:{full_h:450,top:19}}},videoUntil:close+0.4};
   // claims: the head line of each scored passage; chunks point at their head
   HEADS=S.lines.filter(l=>l.call&&!l.cont);
   S.lines.forEach((l,i)=>{if(l.cont){for(let k=i-1;k>=0;k--){const h=S.lines[k];if(h.id===l.id&&h.call&&!h.cont){l.head=h;break}}}else if(l.call)l.head=l;});

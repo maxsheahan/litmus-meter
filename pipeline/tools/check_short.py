@@ -32,7 +32,7 @@ import av  # noqa: E402
 # ======================================================================================================================
 FPS = 30                          # render23.mjs FPS
 OPEN_DEFAULT_S = 0.0              # spec.opening.secs when the spec has no opening
-SAFE_BOX = (60, 888, 230, 1500)   # 17: x0, x1, y0, y1; WORKFLOW-shorts.md section 5 / precheck.mjs SAFE
+from safe_box import SAFE_BOX  # noqa: E402  17: x0, x1, y0, y1; one home: profiles.json house_box (Max 2026-12-16, measured TikTok)
 TEXT_MIN_PX = 24                  # 17/35: precheck.mjs MIN_PX; "report every card text under 24 px"
 DASH_MIN_PX = 37                  # 18: "Minimum text size 37 px" on the dashboard
 CARD_SCALE_MIN_PX = 26            # 35: card scale labels ("1 calm / 5 hyperbolic") at least 26 px

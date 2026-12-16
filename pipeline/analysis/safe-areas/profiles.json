@@ -1,25 +1,57 @@
 {
   "schema": "litmus.safe-areas/1",
-  "canvas": {"w": 1080, "h": 1920},
-  "note": "Neither TikTok nor YouTube publishes an official safe area for organic posts. These are measured/third-party figures, retrieved 2026-12-15. Insets are pixels from each edge of a 1080x1920 frame. right_from_y: the right inset only applies below this y (the action-button column). Overlays are QA only: never burned into an export.",
+  "canvas": {
+    "w": 1080,
+    "h": 1920
+  },
+  "note": "Neither TikTok nor YouTube publishes an official safe area for organic posts. These are measured/third-party figures, retrieved 2026-12-15; tiktok-organic re-measured 2026-12-16 from Max's iPhone screenshot of the G20 video (TikTok app). Insets are pixels from each edge of a 1080x1920 frame. right_from_y: the right inset only applies below this y (the action-button column). Overlays are QA only: never burned into an export.",
   "profiles": {
     "youtube-organic": {
-      "top": 120, "bottom": 360, "left": 40, "right": 150, "right_from_y": 980,
+      "top": 120,
+      "bottom": 360,
+      "left": 40,
+      "right": 150,
+      "right_from_y": 980,
       "source": "Organic Shorts UI (search/back bar, title + channel row, like/comment/share column); derived from the ad specs below, less the ad CTA band."
     },
     "tiktok-organic": {
-      "top": 130, "bottom": 380, "left": 40, "right": 140, "right_from_y": 900,
-      "source": "Organic feed UI (Following/For You tabs, caption + sound row, action column)."
+      "top": 250,
+      "bottom": 390,
+      "left": 48,
+      "right": 200,
+      "right_from_y": 725,
+      "source": "Measured 2026-12-16 on Max's iPhone (TikTok app, G20 video): phone crops ~47 px each side of the 1080 frame; search bar y 140-250; action column x 880+ from y 725 to 1690; account name + caption y 1530-1690; info banner y 1720-1860. Was 130/380/40/140 from 900 (third-party), which let the dashboard header and right column sit under TikTok's UI."
     },
     "youtube-ads": {
-      "top": 288, "bottom": 672, "left": 48, "right": 192, "right_from_y": 0,
+      "top": 288,
+      "bottom": 672,
+      "left": 48,
+      "right": 192,
+      "right_from_y": 0,
       "source": "https://www.socialync.io/tools/safe-zones/youtube-shorts ; https://adkit.so/tools/safe-zones/youtube"
     },
     "tiktok-ads": {
-      "top": 240, "bottom": 660, "left": 120, "right": 120, "right_from_y": 0,
+      "top": 240,
+      "bottom": 660,
+      "left": 120,
+      "right": 120,
+      "right_from_y": 0,
       "source": "https://reap.video/blog/short-form-video-safe-zones ; https://bundle.social/tools/safe-zone-checker (another source gives 220/480/60/140)"
     }
   },
-  "required": ["youtube-organic", "tiktok-organic"],
-  "advisory": ["youtube-ads", "tiktok-ads"]
+  "required": [
+    "youtube-organic",
+    "tiktok-organic"
+  ],
+  "advisory": [
+    "youtube-ads",
+    "tiktok-ads"
+  ],
+  "house_box": {
+    "x0": 60,
+    "x1": 860,
+    "y0": 270,
+    "y1": 1500,
+    "why": "LITMUS rule (Max 2026-12-16): every word a viewer must read sits in this box on every vertical format, the intersection of the measured TikTok profile and YouTube organic. Was x 60-888, y 230-1500. All layout gates read it from here (pipeline/tools/safe_box.mjs, safe_box.py)."
+  }
 }

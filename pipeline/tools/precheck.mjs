@@ -6,9 +6,10 @@ import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
 import { readFileSync, writeFileSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os"; import { join, resolve } from "node:path";
+import { SAFE } from "./safe_box.mjs"; // house box (profiles.json house_box), Max 2026-12-16
 const [specPath, tpl, fonts] = process.argv.slice(2);
 // MIN_TAG: a tag label is two or three words; at ~3.5 words/s that is 0.6-0.9 s to read.
-const SAFE = { x0: 60, x1: 888, y0: 230, y1: 1500 }, MIN_PX = 24, STEP = 0.25, MIN_TAG = 0.8, READ_WPS = 3.5;
+const MIN_PX = 24, STEP = 0.25, MIN_TAG = 0.8, READ_WPS = 3.5;
 const spec = JSON.parse(readFileSync(specPath, "utf8")); delete spec.guides;
 const dir = mkdtempSync(join(tmpdir(), "pre-")); const page_html = join(dir, "p.html");
 writeFileSync(page_html, readFileSync(tpl, "utf8").replaceAll("FONTS", "file://" + resolve(fonts)));

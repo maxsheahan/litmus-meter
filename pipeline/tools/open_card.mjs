@@ -1,5 +1,5 @@
 // Fill cards/open-template.html, screenshot it at 1080x1920, and check every text box sits inside the Shorts safe box
-// (x 60-888, y 230-1500, the same box precheck.mjs uses). Exit 1 if any text is outside.
+// (profiles.json house_box via safe_box.mjs, the same box precheck.mjs uses). Exit 1 if any text is outside.
 // Usage: node open_card.mjs <card.json> <fontsource-dir> <out.png>
 //   card.json = {"photo": "<abs path to jpg>", "quote_html": "&ldquo;...<u>word</u>...&rdquo;", "attribution": "...", "turn_line": "..."}
 import { readFileSync, writeFileSync, mkdtempSync } from "node:fs";
@@ -30,7 +30,8 @@ const boxes = await p.evaluate(() => [...document.querySelectorAll(".mark,.q,.at
 }));
 await p.screenshot({ path: out });
 await b.close();
-const bad = boxes.filter(([, x0, y0, x1, y1]) => x0 < 60 || x1 > 888 || y0 < 230 || y1 > 1500);
+const { outside } = await import("./safe_box.mjs");
+const bad = boxes.filter(([, x0, y0, x1, y1]) => outside(x0, y0, x1, y1, 0));
 console.log(JSON.stringify(boxes));
 if (bad.length) { console.error("OUTSIDE the safe box: " + JSON.stringify(bad)); process.exit(1); }
 console.log("all text inside the safe box");
