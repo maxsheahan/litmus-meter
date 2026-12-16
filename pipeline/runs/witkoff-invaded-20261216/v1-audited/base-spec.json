@@ -1,0 +1,335 @@
+{
+ "template": "template-meter66.html",
+ "speaker": "Steve Witkoff",
+ "occasion": "CNN interview, G20 summit \u00b7 Dec. 15, 2026",
+ "voice": {
+  "file": "clip.mp4",
+  "video": "clip.mp4",
+  "start": 1.0,
+  "end": 70.55,
+  "fade_out": 0.04,
+  "cut_note": "clip.mp4 = CNN's own video page 'I think they each have views. Trump's Special Envoys equivocate over whether Russia illegally invaded Ukraine' (Inside Politics, cnn.com/2026/12/15/politics/video/inside-politics-witkoff-kushner-russia-invasion-ukraine-g20, the page's own HLS stream, 1920x1080), stream seconds 32.22 to 102.86 (only stream 18.0 to 150.2 was downloaded, as src.mp4; clip second t = stream 32.22 + t). Sound untouched. Footage in clip 1.00 (5 ms RMS: the studio goes silent, under -50 dB, from stream 31.7 to 32.6; the tape's room tone, about -37 dB, runs to Treene's 'What' onset at stream 33.28, clip 1.06). CNN's own wipe from the studio to the tape is still on the picture for the first 0.3 s of the question. Footage out clip 70.55 (Witkoff's 'Jared?' ends about clip 70.05; room tone about -40 dB to clip 70.7; Kushner's 'Yeah' starts at stream 102.94, clip 70.72, and is outside), audio fade-out 0.04 s. No internal cut by LITMUS: one continuous take of the question, both follow-ups and all of Witkoff's replies. Dropped before the in point: the anchor's introduction. Dropped after: Jared Kushner's answer (he also did not say) and the studio discussion."
+ },
+ "source_line": "Video and audio: CNN, December 15, 2026. Scored by the LITMUS meter on December 16.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "Alayna Treene",
+   "text": "What was your reaction, I'm curious, to when President Putin argued that he believes that Russia did not illegally invade Ukraine,",
+   "at": 1.05,
+   "until": 9.56,
+   "who": "<b>Alayna Treene</b> CNN"
+  },
+  {
+   "speaker": "Alayna Treene",
+   "text": "that he argued it was self-determination?",
+   "at": 9.56,
+   "until": 11.0,
+   "who": "<b>Alayna Treene</b> CNN"
+  },
+  {
+   "speaker": "Alayna Treene",
+   "text": "What do you make of that? Do you agree?",
+   "at": 11.0,
+   "until": 12.95,
+   "who": "<b>Alayna Treene</b> CNN"
+  },
+  {
+   "speaker": "Steve Witkoff",
+   "text": "You know, I think they each have views.",
+   "at": 13.3,
+   "until": 16.0,
+   "who": "<b>Steve Witkoff</b> Special envoy",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "They each have views",
+   "id": "invade-c1"
+  },
+  {
+   "speaker": "Steve Witkoff",
+   "text": "I didn't, I wasn't here to listen to what he had to say yesterday, and I'm going to find the tape and listen to it.",
+   "at": 16.0,
+   "until": 26.0,
+   "who": "<b>Steve Witkoff</b> Special envoy",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "Wasn't here to listen",
+   "id": "invade-c2"
+  },
+  {
+   "speaker": "Steve Witkoff",
+   "text": "But I think they each have views. They each have an explanation for why they're here.",
+   "at": 26.0,
+   "until": 31.0,
+   "who": "<b>Steve Witkoff</b> Special envoy",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "Each have an explanation",
+   "id": "invade-c3"
+  },
+  {
+   "speaker": "Steve Witkoff",
+   "text": "We're mediators, and we're here to end it.",
+   "at": 31.0,
+   "until": 35.0,
+   "who": "<b>Steve Witkoff</b> Special envoy",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "We're mediators",
+   "id": "invade-c4"
+  },
+  {
+   "speaker": "Steve Witkoff",
+   "text": "And that's what our job is.",
+   "at": 35.0,
+   "until": 37.0,
+   "who": "<b>Steve Witkoff</b> Special envoy",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "That's our job",
+   "id": "invade-c5"
+  },
+  {
+   "speaker": "Steve Witkoff",
+   "text": "Our job, on behalf of President Trump, as directed by President Trump, is to find the solution to this thing.",
+   "at": 37.0,
+   "until": 43.0,
+   "who": "<b>Steve Witkoff</b> Special envoy",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "Directed by President Trump",
+   "id": "invade-c6"
+  },
+  {
+   "speaker": "Steve Witkoff",
+   "text": "And we find that every time we have communication with people, it helps, it promotes, and that's what we're looking to do.",
+   "at": 43.0,
+   "until": 51.0,
+   "who": "<b>Steve Witkoff</b> Special envoy",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "Communication helps",
+   "id": "invade-c7"
+  },
+  {
+   "speaker": "Alayna Treene",
+   "text": "But you won't say Russia illegally invaded Ukraine at the start of the war?",
+   "at": 51.0,
+   "until": 55.0,
+   "who": "<b>Alayna Treene</b> CNN"
+  },
+  {
+   "speaker": "Steve Witkoff",
+   "text": "Well, I haven't heard what he had to say. I actually haven't seen it, so that's why I'm not commenting.",
+   "at": 55.0,
+   "until": 61.0,
+   "who": "<b>Steve Witkoff</b> Special envoy",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "Haven't seen it, not commenting",
+   "id": "invade-c8"
+  },
+  {
+   "speaker": "Alayna Treene",
+   "text": "But what do you personally believe?",
+   "at": 61.0,
+   "until": 62.85,
+   "who": "<b>Alayna Treene</b> CNN"
+  },
+  {
+   "speaker": "Steve Witkoff",
+   "text": "I'm looking at somebody. I apologize. Jared?",
+   "at": 66.2,
+   "until": 70.05,
+   "who": "<b>Steve Witkoff</b> Special envoy",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "Looking at somebody. Jared?",
+   "id": "invade-c9"
+  }
+ ],
+ "card": {
+  "pages": [
+   {
+    "id": "lines",
+    "title": "Line by line",
+    "at": 0.0
+   },
+   {
+    "id": "used",
+    "title": "What he used",
+    "at": 10.0
+   },
+   {
+    "id": "how",
+    "title": "How he spoke",
+    "at": 18.0
+   }
+  ],
+  "columns": [
+   {
+    "speaker": "Steve Witkoff",
+    "name": "Steve Witkoff",
+    "role": "Special envoy",
+    "answers": {
+     "ducked": 9,
+     "asked": 9
+    }
+   }
+  ],
+  "verdict": {
+   "Steve Witkoff": {
+    "c": "s",
+    "stamp": "Straight",
+    "line": "0 of 8 played it down."
+   }
+  },
+  "receipts": {
+   "Steve Witkoff": []
+  },
+  "header": {
+   "label": "Alayna Treene",
+   "text": "Putin argued Russia did not illegally invade Ukraine. Do you agree?"
+  },
+  "answers_page": "how",
+  "parts": false,
+  "moves": true,
+  "lean": true,
+  "noUse": true,
+  "gap": 28
+ },
+ "target": {
+  "smaller": "",
+  "bigger": "",
+  "source": "calls-3run.json: no line reads as made smaller or made bigger under the strict three-run rule (8 claims, 0 and 0), so there is no target text.",
+  "scope": "line",
+  "from_at": 13.3
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmustimes.com",
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered"
+ },
+ "hold": {
+  "secs": 24.0
+ },
+ "reference_note": "Built from pipeline/reference/spec-reference-v1.json (Producer run witkoff-invaded-20261216).",
+ "clips": [
+  {
+   "speaker": "Alayna Treene",
+   "at": 1.0,
+   "question": true,
+   "label": "Alayna Treene",
+   "who": "<b>Alayna Treene</b> CNN",
+   "answerer": "Steve Witkoff",
+   "asked": "Putin argued Russia did not illegally invade Ukraine. Do you agree?"
+  },
+  {
+   "speaker": "Steve Witkoff",
+   "at": 13.3,
+   "label": "Alayna Treene",
+   "who": "<b>Steve Witkoff</b> Special envoy",
+   "asked": "Putin argued Russia did not illegally invade Ukraine. Do you agree?"
+  },
+  {
+   "speaker": "Alayna Treene",
+   "at": 51.0,
+   "question": true,
+   "label": "Alayna Treene",
+   "who": "<b>Alayna Treene</b> CNN",
+   "answerer": "Steve Witkoff",
+   "asked": "Putin argued Russia did not illegally invade Ukraine. Do you agree?"
+  },
+  {
+   "speaker": "Steve Witkoff",
+   "at": 55.0,
+   "label": "Alayna Treene",
+   "who": "<b>Steve Witkoff</b> Special envoy",
+   "asked": "Putin argued Russia did not illegally invade Ukraine. Do you agree?"
+  },
+  {
+   "speaker": "Alayna Treene",
+   "at": 61.0,
+   "question": true,
+   "label": "Alayna Treene",
+   "who": "<b>Alayna Treene</b> CNN",
+   "answerer": "Steve Witkoff",
+   "asked": "Putin argued Russia did not illegally invade Ukraine. Do you agree?"
+  },
+  {
+   "speaker": "Steve Witkoff",
+   "at": 62.95,
+   "label": "Alayna Treene",
+   "who": "<b>Steve Witkoff</b> Special envoy",
+   "asked": "Putin argued Russia did not illegally invade Ukraine. Do you agree?"
+  }
+ ],
+ "answer_row": {
+  "ducked": 9,
+  "answered": []
+ },
+ "deviations": {
+  "card.answers_page": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.columns": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.header": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.parts": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.receipts": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.verdict": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].chips": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].short": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].who": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].id": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "report.speakers": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.pages": "v63+ card pages; at = seconds after close (the card is not in final.mp4: the spotlight end screen replaces it)",
+  "clips": "v63 clips array: Treene's question, Witkoff's reply, her two follow-ups and his two replies, so every caption sits under its own speaker's name; no cut by LITMUS",
+  "answer_row": "D1 duck reading (duck-read.mjs on duck-plan.json, which adds line ids and said_before): 9 Ducked of 9 lines (lines 1 to 4, 8 and 9 read 'ducks'; lines 5 to 7 carry)",
+  "template": "template-meter66.html, the template producer.md names; the reference file still says 65",
+  "lines[].marks": "the underlines, written by add_marks.py from picks.json and whisper word times (producer.md step 5a; the reference predates it)",
+  "focus": "spec.focus written by pick_focus.py --write (producer.md step 7c); the reference predates it"
+ }
+}

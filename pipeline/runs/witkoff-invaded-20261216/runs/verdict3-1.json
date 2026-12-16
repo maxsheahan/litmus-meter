@@ -1,0 +1,66 @@
+{
+ "verdict": {
+  "score": 1.3,
+  "band": "Proportionate",
+  "base": 1.27,
+  "raised": [],
+  "dims": {
+   "framing": 1.4,
+   "language": 1.2,
+   "sourcing": 1.2,
+   "fallacies": 1.2,
+   "structure": 1.3
+  },
+  "fallacies": []
+ },
+ "style_name": "Declines to judge, restates mediator role",
+ "summary_text": "The speaker was asked whether he agreed with Putin's statement that Russia did not illegally invade Ukraine. He said that both sides each have views and an explanation for why they are in the conflict. He said that he had not heard or seen Putin's remarks from the previous day and planned to find the tape and listen to it. He described himself and Kushner as mediators whose job, as directed by President Trump, is to find a solution and end the war. He said that every time they communicate with the parties it helps, and that he was not commenting because he had not seen the remarks.",
+ "why": "The reply uses plain words with no charged language or attacks, and moves from the question to his role, saying \"We're mediators, and we're here to end it.\"",
+ "line_stats": {
+  "lines": 8,
+  "score": 1.4,
+  "band": "Proportionate",
+  "counts": {
+   "Proportionate": 5,
+   "Grounded": 3,
+   "Mixed Signals": 0,
+   "Running Hot": 0,
+   "Hyperbolic": 0
+  },
+  "hottest": [
+   {
+    "seq": 6,
+    "text": "And we find that every time we have communication with people, it helps, it promotes, and that's what we're looking to do.",
+    "score": 1.7,
+    "reason": "A calm statement of method, slightly tilted by the generalization \"every time... it helps\"."
+   },
+   {
+    "seq": 0,
+    "text": "You know, I think they each have views.",
+    "score": 1.6,
+    "reason": "Calm hedged wording; \"they each have views\" quietly frames the invasion question as two equal opinions instead of answering it."
+   },
+   {
+    "seq": 2,
+    "text": "But I think they each have views. They each have an explanation for why they're here.",
+    "score": 1.6,
+    "reason": "Calm wording, but \"they each have views\" treats both sides alike and sidesteps whether he agrees."
+   }
+  ],
+  "calmest": [
+   {
+    "seq": 1,
+    "text": "I didn't, I wasn't here to listen to what he had to say yesterday, and I'm going to find the tape and listen to it.",
+    "score": 1.2,
+    "reason": "Plain statement that he missed the remarks and will listen to the tape, with no loaded words."
+   },
+   {
+    "seq": 4,
+    "text": "And that's what our job is.",
+    "score": 1.2,
+    "reason": "A plain statement of the envoys' role as mediators, with no loaded words."
+   }
+  ]
+ },
+ "cost_usd": 0
+}

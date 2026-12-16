@@ -1,0 +1,146 @@
+{
+ "scored_at": "2026-12-16T12:57:32.881Z",
+ "cost_usd": 0,
+ "lines": {
+  "invade-4": {
+   "status": "scored",
+   "score": 1.3,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"We're mediators\" states his role and intent. The question asked for his view and did not charge him with a failure, so the line isn't shrinking anything.",
+   "reason": "A plain statement of role and purpose, \"we're mediators\", with no loaded words.",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "We're mediators, and we're here to end it"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "We're mediators, and we're here to end it."
+  },
+  "invade-5": {
+   "status": "scored",
+   "score": 1.2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "States the speaker's role as a mediator; not fully answering a question about his view is not, on its own, downplaying.",
+   "reason": "A plain statement of the envoys' role with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "ethos",
+   "text": "And that's what our job is."
+  },
+  "invade-6": {
+   "status": "scored",
+   "score": 1.4,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "Describes his role, \"find the solution to this thing\"; not fully answering a question about his view is not a charge about his own side's failure.",
+   "reason": "A plain statement of the envoy's mandate; the repeated \"President Trump\" adds slight emphasis but no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "ethos",
+   "text": "Our job, on behalf of President Trump, as directed by President Trump, is to find the solution to this thing."
+  },
+  "invade-1": {
+   "status": "scored",
+   "score": 1.4,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"They each have views\" avoids taking a position, but the question was not a charge or failure on his own side, so it is not shrunk.",
+   "reason": "Calm, noncommittal words that sidestep the question but use no loaded language.",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "I think they each have views"
+    }
+   ],
+   "appeal": "logos",
+   "text": "You know, I think they each have views."
+  },
+  "invade-3": {
+   "status": "scored",
+   "score": 1.6,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"They each have views\" sidesteps \"do you agree,\" but the question is not a charge about his own conduct or his own side, so the line is straight.",
+   "reason": "Calm, even-handed words, \"they each have views,\" that treat both sides alike and avoid the question of whether he agrees.",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "They each have an explanation"
+    }
+   ],
+   "appeal": "logos",
+   "text": "But I think they each have views. They each have an explanation for why they're here."
+  },
+  "invade-2": {
+   "status": "scored",
+   "score": 1.2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "The question asked for his view, not about a failure of his side; \"I wasn't here to listen\" is a plain explanation that neither enlarges nor shrinks anything.",
+   "reason": "Plain first-person statement that he missed the remarks and will watch the tape, with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "I didn't, I wasn't here to listen to what he had to say yesterday, and I'm going to find the tape and listen to it."
+  },
+  "invade-9": {
+   "status": "noclaim",
+   "score": 1.1,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Asked what he personally believes after declining to say Russia invaded illegally, he turns to Jared instead of answering.",
+   "reason": "A brief apology and a handoff to Kushner, with no loaded words and no claim.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "I'm looking at somebody. I apologize. Jared?"
+  },
+  "invade-8": {
+   "status": "scored",
+   "score": 1.2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "The question asks for his reaction, not about a failure on his side, and declining to answer is not downplaying by itself.",
+   "reason": "Plain first-person explanation for declining to comment, with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "Well, I haven't heard what he had to say. I actually haven't seen it, so that's why I'm not commenting."
+  },
+  "invade-7": {
+   "status": "scored",
+   "score": 1.6,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "States the envoys' approach of keeping communication open; the question asked his view, not about a failure or charge against him.",
+   "reason": "Plain description of the envoys' method; \"every time\" is a mild generalization with no charged words.",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "every time we have communication with people"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "And we find that every time we have communication with people, it helps, it promotes, and that's what we're looking to do."
+  }
+ }
+}

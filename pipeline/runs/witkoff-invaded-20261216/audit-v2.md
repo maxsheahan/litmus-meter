@@ -1,0 +1,18 @@
+# Audit v2 (re-check of items 2-speakers, 3, 4, 5): final.mp4 rebuilt 13:43, spec-v1.json 13:39
+
+Independent re-audit, 2026-12-16. Nothing modified except this file. No network. Mapping: final t = clip t + 4.30.
+Method for item 3: 20 ms RMS on clip.mp4 audio (16 kHz mono), speech = above -33 dBFS, room tone about -38.
+
+| # | Item | Verdict | Evidence |
+|---|------|---------|----------|
+| 3 | Caption `at` and underline `at0` vs speech onset | PASS | Caption `at` vs measured onset, all 13 lines: 1.06/1.06, 9.10/9.10, 14.78/14.78, 16.34/16.34, 26.34/26.32, 31.98/31.96, 35.14/35.12, 37.52/37.52, 43.00/about 42.9-43.16 (no real pause there, dips to -36 at 42.88 and -34 at 43.12), 51.28/51.34, 55.00/about 54.94, 61.14/61.14, 66.18/66.16. Worst measured lead: 0.06 s (line 10, Treene's follow-up). Line 9 (43.00) cannot be placed tighter than plus or minus 0.15 s because the speech is continuous; inside the 0.35 s limit either way. Underlines: "they each have views" at0 15.40 sits inside the sentence that runs 14.78-16.12 (four words precede it), no lead visible; "Our job" at0 37.54 vs onset 37.52, on the words; second "they each have views" at0 26.95, sentence starts 26.32 after "But I think", so it does not lead. Not failing, but note: Whisper word times in both passes put that second "they" near 26.4-26.7, so this underline may start up to about 0.3-0.5 s late, and its at1 28.68 runs past "views" into "They each have an" (the speech segment ends 28.70). RMS cannot place words inside continuous speech, so underline-to-word alignment is verified only to the sentence. |
+| 4 | Out cut after "Jared?" | PASS | final.mp4: "Jared?" energy -13 to -24 dBFS at 74.12-74.44, -30 at 74.46, then -38 from 74.48 (end-screen music, rising to -31 to -35 by 74.6). No speech energy after the cut. Kushner's "Yeah" starts at clip 70.72; the body closes at clip 70.15 and clip.mp4 audio ends at 70.64, so it cannot be present. Margin after the word is under 0.05 s, at room-tone level. |
+| 2 | Speakers (7 frames: 8, 16, 21, 31, 60, 66.5, 73 s) | PASS | 8 s and 16 s: "ALAYNA TREENE CNN" over her question (lines 1 and the merged line 2, two lines, no clipping). 21 s, 31 s, 60 s, 73 s: "STEVE WITKOFF SPECIAL ENVOY" over his words. 66.5 s: "ALAYNA TREENE CNN" over "But what do you personally believe?". No Kushner words captioned. At 21 s CNN's own lower third "Steve Witkoff | U.S. Special Envoy for Peace Missions" is in frame and agrees. |
+| 5 | package.json title and description | PASS | Title "Did Russia illegally invade Ukraine? Witkoff: “They each have views”" now carries "illegally", as in the question. Description: "ducked, on 9 of 9 lines of his replies to her three questions", "Of his 8 claims, 0 played it down and 0 played it up; all 8 were straight", "1.3 out of 5, Proportionate" all trace to spec (answer_row 9, report.heat 1.3, band Proportionate). Quotes match spec lines and `asked` word for word. The omitted utterance is now disclosed ("said a word or two the machine transcripts do not agree on"). social_text matches. Still not traceable to the spec or checkable offline: the Kushner quote and the background facts (Dec. 14, by video, Miami). |
+
+## For the uploader
+
+1. Nothing blocks on the four re-checked items.
+2. Optional: the second "they each have views" underline (26.95-28.68) may land a little late and run past the phrase; a person watching 31.0-33.0 s of final.mp4 can confirm in one look.
+3. Still unverified offline, as in v1: Treene's name spelling and affiliation, the Kushner quote, the description's background facts.
+4. Items 1, 6, 7, 7b and 8 were not re-run on the v2 file.

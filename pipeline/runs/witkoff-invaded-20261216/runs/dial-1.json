@@ -1,0 +1,150 @@
+{
+ "scored_at": "2026-12-16T12:57:31.690Z",
+ "cost_usd": 0,
+ "lines": {
+  "invade-4": {
+   "status": "scored",
+   "score": 1.3,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "States his role and intent in plain words. The question asked for his view, not about a failure of his own side.",
+   "reason": "Plain statement of the envoys' role and aim, with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "ethos",
+   "text": "We're mediators, and we're here to end it."
+  },
+  "invade-5": {
+   "status": "scored",
+   "score": 1.3,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"that's what our job is\" describes the mediator role. Not fully answering the question about Putin is not downplaying by itself.",
+   "reason": "A plain statement of the envoys' role as mediators, with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "ethos",
+   "text": "And that's what our job is."
+  },
+  "invade-3": {
+   "status": "scored",
+   "score": 1.8,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"They each have views\" is a hedge about Russia and Ukraine. It does not shrink any failure or charge about his own side.",
+   "reason": "Calm wording, but \"they each have views\" treats both sides alike and sidesteps whether he agrees.",
+   "devices": [
+    "Selective answer",
+    "Repetition"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "they each have views"
+    },
+    {
+     "label": "Repetition",
+     "kind": "move",
+     "words": "They each have an explanation"
+    }
+   ],
+   "appeal": "logos",
+   "text": "But I think they each have views. They each have an explanation for why they're here."
+  },
+  "invade-2": {
+   "status": "scored",
+   "score": 1.2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "He says plainly \"I wasn't here\" and promises to \"find the tape.\" That leaves the question unanswered, but no failure or charge on his own side is being made smaller.",
+   "reason": "Plain statement that he missed the remarks and will listen to the tape, with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "I didn't, I wasn't here to listen to what he had to say yesterday, and I'm going to find the tape and listen to it."
+  },
+  "invade-6": {
+   "status": "scored",
+   "score": 1.5,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "The line states his mandate in plain words. The question did not charge his side with a failure, so sidestepping it is not downplaying.",
+   "reason": "Plain statement of the envoy's role, with a mild lean on repeating President Trump's authority.",
+   "devices": [
+    "Selective answer",
+    "Repetition"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "Our job"
+    },
+    {
+     "label": "Repetition",
+     "kind": "move",
+     "words": "as directed by President Trump"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "Our job, on behalf of President Trump, as directed by President Trump, is to find the solution to this thing."
+  },
+  "invade-1": {
+   "status": "scored",
+   "score": 1.7,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "The \"do you agree\" question is not a charge about his own side's conduct, and \"they each have views\" is a plain hedge, not a claim made bigger.",
+   "reason": "Calm hedged wording; \"they each have views\" quietly frames the invasion question as two equal opinions instead of answering it.",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "I think they each have views"
+    }
+   ],
+   "appeal": "logos",
+   "text": "You know, I think they each have views."
+  },
+  "invade-8": {
+   "status": "scored",
+   "score": 1.2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"I haven't seen it\" declines a request for his reaction in plain words. No failure or charge about his own conduct was raised, and not answering alone is not downplaying.",
+   "reason": "Plain first-person explanation for declining to comment, with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "Well, I haven't heard what he had to say. I actually haven't seen it, so that's why I'm not commenting."
+  },
+  "invade-7": {
+   "status": "scored",
+   "score": 1.8,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "States a belief about the envoys' approach. The question about Putin's claim is not a failure or charge on his own side.",
+   "reason": "A calm statement of method, slightly tilted by the generalization \"every time... it helps\".",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "ethos",
+   "text": "And we find that every time we have communication with people, it helps, it promotes, and that's what we're looking to do."
+  },
+  "invade-9": {
+   "status": "noclaim",
+   "score": 1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A handoff aside that shrinks no failure of his own side; not answering a question about his belief is not downplaying by itself.",
+   "reason": "A brief apology and a handoff to Kushner, with no loaded words and nothing asserted.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "I'm looking at somebody. I apologize. Jared?"
+  }
+ }
+}
