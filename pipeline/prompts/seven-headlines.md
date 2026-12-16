@@ -31,6 +31,26 @@ that. Oh my God, that's crazy." Every episode follows this arc, every line groun
 Careful wording: "the headline makes Russia the actor", never "the outlet wants you to think". Draft the arc as TEXT for
 Max's approval, with all seven scores, before any still or render (Max 2026-12-15: usage).
 
+## Voice and chips (Max 2026-12-16, audit of the G20 cut)
+
+- **A chip is read whole, exactly as shown.** G20 v3 showed the chip "busted fawning over Putin's goon" and the voice
+  said "busted fawning", which sounded like two chips; it also said "sharing laughs and drinks" for the chip "share
+  laughs and drinks". Rule: every chip on screen is voiced as its own clip with its exact on-screen text, the chip
+  lights while its clip plays, and at least 0.4 s of silence sits between chips. A chip too long to read whole is cut
+  on screen to the words the voice reads, never the other way round.
+- **Check before voicing:** each chip's voiced text equals its on-screen text, character for character (case and
+  punctuation aside).
+
+## Big-picture spine (Max 2026-12-16)
+
+- One question opens the video and the last voice line answers it (G20: "So what happened? Both things" was too
+  thin an answer; state what each side of the coverage left out).
+- The "If you only read <A>... / If you only read <B>..." pair is said out loud, early, naming the outlets.
+- Nothing after the reveal may be weaker than the reveal: after it, only the count and the answer. Process notes
+  ("this morning's page scored 17, now 28") never go in the video.
+- The number in the title counts OUTLETS (one headline each) in the final package, not a fixed seven (Max
+  2026-12-16: "we've expanded our sources ... it should be more than 7"). Spell it out in the title card.
+
 ## Thumbnail (the franchise identity)
 
 Canonical reference: `reference/seven-headlines/one-vote-thumb.png` (Max's thumbnail for the reference episode, sent
