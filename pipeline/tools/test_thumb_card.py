@@ -16,7 +16,23 @@ def check(d, photos=("a.jpg", "b.jpg")):
 SOLO = {"layout": "solo", "kicker": "on *Jensen Huang*", "panels": [{"photo": "a.jpg", "name": "Trump", "stamp": {"text": "Ducked", "tone": "up"}}]}
 
 
+SEVEN = {"layout": "seven", "noun": "Dinner", "credit": "Photo: Russian Foreign Ministry / Maria Zakharova via Telegram",
+         "strips": ["b.jpg"], "panels": [{"photo": "a.jpg"}]}
+
+
 class Check(unittest.TestCase):
+    def test_seven_passes_without_a_name(self):
+        r = check(SEVEN); self.assertEqual(r.returncode, 0, r.stderr)
+
+    def test_seven_needs_credit(self):
+        d = dict(SEVEN, credit=""); r = check(d); self.assertEqual(r.returncode, 1); self.assertIn("credit", r.stderr)
+
+    def test_seven_noun_is_one_word(self):
+        d = dict(SEVEN, noun="Big Dinner"); r = check(d); self.assertEqual(r.returncode, 1); self.assertIn("noun", r.stderr)
+
+    def test_seven_strip_must_exist(self):
+        d = dict(SEVEN, strips=["nope.png"]); r = check(d); self.assertEqual(r.returncode, 1); self.assertIn("not found", r.stderr)
+
     def test_good_solo_passes(self):
         r = check(SOLO); self.assertEqual(r.returncode, 0, r.stderr)
 

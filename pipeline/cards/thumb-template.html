@@ -24,6 +24,14 @@ body{width:1080px;height:1920px;overflow:hidden;background:var(--ink);font-famil
 .dot{position:absolute;width:50px;height:50px;border-radius:50%;border:6px solid var(--ink);margin-left:-25px}
 .sc{position:absolute;font-weight:800;font-stretch:85%;font-size:46px;letter-spacing:.06em;text-transform:uppercase}
 .band{position:absolute;left:0;right:0;top:922px;height:72px;background:var(--ink);text-align:center;font-weight:900;font-stretch:85%;letter-spacing:.05em;text-transform:uppercase;font-size:62px;line-height:76px;white-space:nowrap}
+/* seven: ONE <NOUN>. SEVEN HEADLINES. (Max 2026-12-15, the G20 intro he approved) */
+.grain{position:absolute;inset:0;opacity:.5;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.strip{position:absolute;width:560px;filter:grayscale(1) contrast(.95) sepia(.15);opacity:.92}.strip img{display:block;width:100%}
+.print{position:absolute;left:110px;top:330px;width:860px;padding:14px;background:#f4f1ea;box-shadow:0 20px 50px rgba(0,0,0,.55);transform:rotate(-2.5deg)}.print img{display:block;width:832px}
+.big7{position:absolute;left:30px;right:30px;top:1070px;text-align:center;font-weight:900;font-stretch:66%;text-transform:uppercase;line-height:.86;color:#EFE6D4;font-size:200px;white-space:nowrap}
+.big7 b{color:#E4581E;font-size:250px}
+.credit7{position:absolute;left:60px;right:60px;top:1012px;text-align:center;font-weight:600;font-stretch:100%;font-size:26px;color:#cfccc4;white-space:nowrap}
+.mark7{position:absolute;left:50%;transform:translateX(-50%);top:1640px;display:flex;justify-content:center;align-items:center;gap:20px;font-weight:800;font-size:40px;letter-spacing:.3em;color:#EFE6D4}.mark7 .b{display:flex;gap:5px}.mark7 .b i{display:block;width:6px;height:40px}
 em{font-style:normal;color:var(--up2)} em.d{color:var(--down2)}
 </style></head><body><div id="root"></div>
 <script>
@@ -109,6 +117,19 @@ const L = {
     h += `<div class="hl" data-text style="left:50px;top:1130px;font-size:${fit(p.name.length, 300, 170, 1800)}px">${esc(p.name)}</div>`;
     const w = d.words.replace(/[*_]/g, "").length;
     h += `<div class="hl" data-text style="left:56px;top:1420px;font-size:${w > 22 ? 118 : 140}px;font-stretch:80%;line-height:.92;white-space:normal;width:970px">${acc(d.words)}</div>`;
+    return h;
+  },
+  seven(d) {
+    const p = d.panels[0], S = d.strips || [];
+    const pos = [["-120px", "300px", -7], ["640px", "280px", 6], ["-140px", "720px", 4], ["660px", "700px", -5]];
+    let h = `<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 30% 25%,#3d3f45 0,#26282d 50%,#161719 100%)"></div><div class="grain"></div>`;
+    h += `<div style="position:absolute;left:180px;top:220px;width:720px;height:720px;border-radius:50%;background:#E4581E;box-shadow:inset 0 0 120px rgba(0,0,0,.25)"></div>`;
+    S.forEach((src, i) => { const [x, y, r] = pos[i]; h += `<div class="strip" style="left:${x};top:${y};transform:rotate(${r}deg)"><img src="${src}"></div>`; });
+    h += `<div class="print"><img src="${p.photo}"></div>`;
+    h += `<div class="credit7" data-text>${esc(d.credit)}</div>`;
+    h += `<div class="big7 hl" data-text>One ${esc(d.noun)}.<br><b>Seven</b><br>Headlines.</div>`;
+    const C = ["#2F7F86", "#3f8f8a", "#6b9a8c", "#a69a6e", "#c08a3e", "#C05A16", "#b8452a", "#a33a2a"];
+    h += `<div class="mark7" data-text><span class="b">${C.map((c) => `<i style="background:${c}"></i>`).join("")}</span>LITMUS</div>`;
     return h;
   },
 };
