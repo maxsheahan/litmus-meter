@@ -10,9 +10,12 @@ Common rules (all sheets):
   most interesting line in the video, never a detail or a hedge.
 - "If you only read <A>, you'd know this. Read these others, you'd know this. That's the full story." is ONE combined
   beat, not one beat per outlet. A is the outlet whose own text carries the fewest of the story's facts.
-- Say only what an outsider follows. LITMUS's own words are fine (reports, scored, heat, telling: they match
-  litmusreport.com; Max 2026-12-16); explain each once, e.g. "heat is how hot the writer's own words run". Never voice
-  build-internal labels (chip, mark, "iyor box", section ids, fact-map).
+- **Narrate, never list (Max 2026-12-16 8:56 AM).** Heat, reports, scored and telling need no explaining: viewers
+  understand them. The failure to avoid is a list of details (numbers, readings, minutiae) in place of a story. We take
+  all the numbers and readings and turn them into something understandable and interesting that gives the viewer a
+  deeper perspective on the news and a better read on what the news is trying to do with them, to them. Every number
+  must earn its place by moving the story; the rest stays on the page. Never voice build-internal labels (chip, mark,
+  "iyor box", section ids, fact-map).
 - A chip or label is voiced whole, exactly as on screen (see Voice and chips in seven-headlines.md).
 - Title number counts outlets (one headline each) in the final package. Wording gate: ruling_lint PASS before voicing
   and before every render.
