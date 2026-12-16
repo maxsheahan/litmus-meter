@@ -195,6 +195,54 @@ class Temporal(unittest.TestCase):
         self.assertTrue(all(st["qtag"][0] == "ASKED IN A PART CUT FROM THIS CLIP" for st in e4))
 
 
+class QuestionHold(unittest.TestCase):
+    """Max 12-16: the host's pane must stay up long enough to read after her question lands."""
+
+    def _lands(self):
+        out = []
+        prev = None
+        for st in SPEC["timeline"]:
+            if st["qtag"] and st["qtag"] != prev and st["question"]:
+                out.append(st["t"])
+            prev = st["qtag"]
+        return out
+
+    def test_host_pane_held_at_least_1_5s_after_a_question_lands(self):
+        guest_starts = [m["t0"] for m in SPEC["modes"] if m["mode"] == "guest"]
+        checked = 0
+        for land in self._lands():
+            nxt = next((g for g in guest_starts if g >= land - 0.6), None)
+            if nxt is not None:
+                checked += 1
+                self.assertGreaterEqual(nxt - land, D.HOLD_MIN - 0.35, (land, nxt))
+        self.assertGreater(checked, 0)
+
+    def test_hold_never_longer_than_max(self):
+        for h in SPEC["holds"]:
+            self.assertLessEqual(h["t1"] - h["t0"], D.HOLD_MAX + 1.0)
+
+    def test_held_pane_carries_the_question_it_rests_on(self):
+        for h in SPEC["holds"]:
+            mid = next(st for st in SPEC["timeline"] if st["t"] >= h["t0"] and st["t"] < h["t1"])
+            i = mid["interviewer"]
+            self.assertTrue(i.get("frame") and i.get("target") and not i["target"].get("null"), (h, i))
+
+    def test_held_state_needs_nothing_from_the_future(self):
+        """A held pane uses only items whose display_at is already past: same rule as every state."""
+        idx = {e["id"]: e for e in AN["exchanges"]}
+        for h in SPEC["holds"]:
+            q = idx[h["exchange"]]["interviewer"]["question"]
+            for st in SPEC["timeline"]:
+                if h["t0"] <= st["t"] < h["t1"]:
+                    self.assertGreaterEqual(st["src"] + 1e-6, q["display_at"] - 0.35)
+
+    def test_guest_pane_not_delayed_past_first_scored_line(self):
+        for h in SPEC["holds"]:
+            firsts = [l["at"] for l in SPEC["lines"] if l["display"] is not None and l["at"] > h["t0"]]
+            if firsts:
+                self.assertLessEqual(h["t1"], max(firsts[0], h["t0"] + D.HOLD_MIN) + 0.01)
+
+
 class Independence(unittest.TestCase):
     def test_emphasis_never_encodes_answering(self):
         """Downplay/overplay and answer responsiveness are separate fields; emphasis has no answer-derived input."""

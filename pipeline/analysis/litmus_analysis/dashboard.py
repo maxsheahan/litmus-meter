@@ -16,6 +16,7 @@ from . import ph
 from .conversation import clip_to_src, src_to_clip
 
 MIN_DWELL = 1.2
+HOLD_MIN, HOLD_MAX = 1.5, 3.0  # host pane kept up after a question lands (seconds of clip)
 END_CARD = 7.0
 
 RESP_LABEL = {"answered": "ANSWERED", "partially_answered": "PARTIAL", "indirectly_answered": "INDIRECT",
@@ -171,7 +172,7 @@ def _ledger_counts(an, s, guest):
     return {"challenged": len(challenged), "eligible": len(passed), "pending": len(pending)}
 
 
-def _interviewer_state(an, s, guest):
+def _interviewer_state(an, s, guest, carry=False):
     conv = an["conversation"]
     u_by = {u["id"]: u for u in conv["utterances"]}
     cur = None
@@ -179,6 +180,10 @@ def _interviewer_state(an, s, guest):
         iu = [f["uid"] for f in ex["interviewer"]["utterance_functions"]]
         if iu and u_by[iu[0]]["t0"] - 0.05 <= s <= ex["interviewer"]["t1"] + 0.05:
             cur = ("ask", ex)
+    if cur is None and carry:  # held pane: the guest has started, the host's last question is still the subject
+        done = [ex for ex in an["exchanges"] if ex["interviewer"]["question"] and ex["interviewer"]["question"]["display_at"] <= s + 1e-6]
+        if done:
+            cur = ("ask", done[-1])
     if cur is None:  # a closing turn read only as an exchange's next turn
         for ex in an["exchanges"]:
             nt = ex["turns"]["next_turn"]
@@ -355,42 +360,6 @@ def build_spec(an: dict, meta: dict, video: str | None, meter: dict | None = Non
                 snaps[ct] = (round(acc + b - a, 3), w["t1"])
                 times.add(ct)
         acc += b - a
-    timeline = []
-    last = None
-    for t in sorted(x for x in times if 0 <= x <= clip_len):
-        s = clip_to_src(t, edits)
-        for ct, (end, src) in snaps.items():
-            if ct - 1e-6 <= t <= end + 1e-6:
-                s = max(s, src)
-        exg = [e for e in an["exchanges"] if e["answer"] and e["answer"]["t0"] <= s + 1e-6]
-        g = _guest_state(an, exg[-1], s) if exg else None
-        if g and g["answer"].get("at") is not None:
-            # the state rests on words the edit cut: say so on screen rather than let the viewer assume they saw it
-            g["answer"]["in_cut"] = src_to_clip(g["answer"]["at"], edits) is None
-            del g["answer"]["at"]
-        i = _interviewer_state(an, s, guest)
-        qtxt, qtag = None, None
-        for e in an["exchanges"]:
-            q = e["interviewer"]["question"]
-            if q and q["display_at"] <= s + 1e-6:
-                qu = [x for x in conv["utterances"] if x["id"] in q["request_ids"][-1:]]
-                qtxt = " ".join(x["text"] for x in qu)
-                fr = q["framing"]["label"]
-                qtag = [FRAME_LABEL.get(fr, q["directness"].upper() + " QUESTION"), TYPE_LABEL[q["type"]], q["target"].upper()]
-                if not any(x["in_excerpt"] > 0 for x in qu):
-                    # the viewer never heard this question: say so instead of presenting it as what was just asked
-                    qtag = ["ASKED IN A PART CUT FROM THIS CLIP", q["target"].upper()]
-        state = {"guest": g, "interviewer": i, "question": qtxt, "qtag": qtag}
-        if state != last:
-            timeline.append({"t": t, "src": s, **state})
-            last = state
-    cuts = []
-    acc = 0.0
-    for a, b in edits[:-1]:
-        acc += b - a
-        cuts.append(round(acc, 3))
-    sc = an["scorecard"]
-    sf = an["strongest_finding"]
     # Line by line: one cell per guest line heard in the clip, filled when the line ends. A line carries a p/H reading
     # when the meter scored it (per-line rubric score) or when it closes a scored unit; otherwise it is an unscored
     # cell. Purely a history of readings already shown: nothing here is new information.
@@ -414,10 +383,73 @@ def build_spec(an: dict, meta: dict, video: str | None, meter: dict | None = Non
         rd = meter.get(u["id"]) or unit_end.get(round(u["t1"], 2))
         lines.append({"uid": u["id"], "t0": round(start if start is not None else end, 3), "at": round(end, 3),
                       "display": rd["display"] if rd else None, "band": rd["band"] if rd else None})
+    # Question hold (Max 12-16: "very quick... lots of things flashing between the anchor's questions and the person's
+    # response"). The host's pane used to give way to the guest's 0.3-0.8 s after her question landed, so her framing,
+    # target and follow-up were on screen for a blink. Now the interviewer pane is held after a question lands:
+    # at least HOLD_MIN s, at most HOLD_MAX s, and no longer than the guest's first scored line (the guest pane has
+    # nothing to show before that anyway). Nothing is shown early: the held pane only carries what was already earned.
+    holds = []
+    for ex in an["exchanges"]:
+        q = ex["interviewer"]["question"]
+        if not q:
+            continue
+        da = q["display_at"]
+        c = src_to_clip(da, edits)
+        if c is None:
+            c = next((ct for ct, (_end, src) in snaps.items() if abs(src - da) < 1e-6), None)
+        if c is None:
+            continue
+        gi = next((k for k, m_ in enumerate(merged) if m_["mode"] == "guest" and m_["t0"] >= c - 0.6), None)
+        if gi is None or merged[gi - 1]["mode"] != "interviewer" if gi else True:
+            continue
+        nxt_int = next((m_["t0"] for m_ in merged[gi + 1:] if m_["mode"] == "interviewer"), clip_len)
+        first_scored = next((l["at"] for l in lines if l["display"] is not None and l["at"] > c), None)
+        end = c + HOLD_MAX if first_scored is None else min(c + HOLD_MAX, first_scored)
+        end = min(max(end, c + HOLD_MIN), nxt_int - MIN_DWELL)
+        g0 = merged[gi]["t0"]
+        if end > g0 + 0.05:
+            holds.append({"exchange": ex["id"], "t0": round(g0, 3), "t1": round(end, 3)})
+            merged[gi] = dict(merged[gi], t0=round(end, 3))
+    timeline = []
+    last = None
+    for t in sorted(x for x in times if 0 <= x <= clip_len):
+        s = clip_to_src(t, edits)
+        for ct, (end, src) in snaps.items():
+            if ct - 1e-6 <= t <= end + 1e-6:
+                s = max(s, src)
+        exg = [e for e in an["exchanges"] if e["answer"] and e["answer"]["t0"] <= s + 1e-6]
+        g = _guest_state(an, exg[-1], s) if exg else None
+        if g and g["answer"].get("at") is not None:
+            # the state rests on words the edit cut: say so on screen rather than let the viewer assume they saw it
+            g["answer"]["in_cut"] = src_to_clip(g["answer"]["at"], edits) is None
+            del g["answer"]["at"]
+        i = _interviewer_state(an, s, guest, carry=any(h["t0"] - 1e-6 <= t < h["t1"] for h in holds))
+        qtxt, qtag = None, None
+        for e in an["exchanges"]:
+            q = e["interviewer"]["question"]
+            if q and q["display_at"] <= s + 1e-6:
+                qu = [x for x in conv["utterances"] if x["id"] in q["request_ids"][-1:]]
+                qtxt = " ".join(x["text"] for x in qu)
+                fr = q["framing"]["label"]
+                qtag = [FRAME_LABEL.get(fr, q["directness"].upper() + " QUESTION"), TYPE_LABEL[q["type"]], q["target"].upper()]
+                if not any(x["in_excerpt"] > 0 for x in qu):
+                    # the viewer never heard this question: say so instead of presenting it as what was just asked
+                    qtag = ["ASKED IN A PART CUT FROM THIS CLIP", q["target"].upper()]
+        state = {"guest": g, "interviewer": i, "question": qtxt, "qtag": qtag}
+        if state != last:
+            timeline.append({"t": t, "src": s, **state})
+            last = state
+    cuts = []
+    acc = 0.0
+    for a, b in edits[:-1]:
+        acc += b - a
+        cuts.append(round(acc, 3))
+    sc = an["scorecard"]
+    sf = an["strongest_finding"]
     return {"template": "template-dash2.html", "lines": lines, "schema": "litmus.dash-spec/1", "analysis_method": an["method"],
             "interview": conv["interview"], "speakers": sp, "clip_seconds": clip_len, "end_card": END_CARD,
             "voice": {"file": video or "clip.mp4", "video": video or "clip.mp4", "start": 0.0, "end": clip_len, "fade_out": 0.04},
-            "cuts": cuts, "source_seconds": conv["source"]["duration"], "pages": pages, "highlights": hl, "modes": merged,
+            "cuts": cuts, "source_seconds": conv["source"]["duration"], "pages": pages, "highlights": hl, "modes": merged, "holds": holds,
             "timeline": timeline, "scorecard": sc, "strongest": sf,
             "top_open": an["unresolved"][0] if an["unresolved"] else None,
             "ph_scale": {"low": ph.LOW_END, "high": ph.HIGH_END, "max": 14, "mid": 7}}

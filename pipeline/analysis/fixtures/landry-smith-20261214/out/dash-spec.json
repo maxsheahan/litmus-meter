@@ -2564,7 +2564,7 @@
   },
   {
    "mode": "guest",
-   "t0": 4.3
+   "t0": 7.03
   },
   {
    "mode": "interviewer",
@@ -2572,7 +2572,7 @@
   },
   {
    "mode": "guest",
-   "t0": 24.53
+   "t0": 27.19
   },
   {
    "mode": "interviewer",
@@ -2580,7 +2580,24 @@
   },
   {
    "mode": "guest",
-   "t0": 79.95
+   "t0": 82.13
+  }
+ ],
+ "holds": [
+  {
+   "exchange": "E1",
+   "t0": 4.3,
+   "t1": 7.03
+  },
+  {
+   "exchange": "E2",
+   "t0": 24.53,
+   "t1": 27.19
+  },
+  {
+   "exchange": "E5",
+   "t0": 79.95,
+   "t1": 82.13
   }
  ],
  "timeline": [
@@ -2728,8 +2745,142 @@
    ]
   },
   {
+   "t": 4.3,
+   "src": 30.1,
+   "guest": {
+    "exchange": "E1",
+    "ph": {
+     "pending": true
+    },
+    "emphasis": {
+     "pending": true
+    },
+    "appeal": {
+     "pending": true
+    },
+    "fallacy": {
+     "label": "PENDING",
+     "null": true
+    },
+    "answer": {
+     "label": "PENDING",
+     "final": false,
+     "state": "pending",
+     "at": null
+    },
+    "evidence": {
+     "label": "PENDING",
+     "null": true
+    }
+   },
+   "interviewer": {
+    "ledger": {
+     "challenged": 0,
+     "eligible": 0,
+     "pending": 0
+    },
+    "open": {
+     "text": null
+    },
+    "frame": {
+     "head": "DIRECT QUESTION",
+     "note": "Asks for a yes or no on a date already in the record.",
+     "chips": [
+      "DIRECT",
+      "SPECIFIC",
+      "ASKS TO CONFIRM"
+     ]
+    },
+    "target": {
+     "label": "YEAR LAW PASSED"
+    },
+    "follow": {
+     "label": "OPENING QUESTION",
+     "null": false
+    }
+   },
+   "question": "This went into a law back in 2024, right?",
+   "qtag": [
+    "DIRECT QUESTION",
+    "ASKS TO CONFIRM",
+    "YEAR LAW PASSED"
+   ]
+  },
+  {
    "t": 5.41,
    "src": 31.21,
+   "guest": {
+    "exchange": "E1",
+    "ph": {
+     "display": 0.0,
+     "band": "Calm",
+     "unit": "E1.a1",
+     "stale": true
+    },
+    "emphasis": {
+     "pos": 0.0,
+     "direction": "not_applicable",
+     "target": "none",
+     "basis": "none",
+     "stale": true
+    },
+    "appeal": {
+     "label": "NONE IDENTIFIED",
+     "lit": []
+    },
+    "fallacy": {
+     "label": "NO ARGUMENT YET",
+     "status": "no_argument",
+     "null": true
+    },
+    "answer": {
+     "label": "ANSWERED",
+     "final": false,
+     "state": "answered",
+     "in_cut": false
+    },
+    "evidence": {
+     "label": "NO CHECKABLE CLAIM",
+     "class": "not_applicable",
+     "claim": "E1.c1"
+    }
+   },
+   "interviewer": {
+    "ledger": {
+     "challenged": 0,
+     "eligible": 0,
+     "pending": 0
+    },
+    "open": {
+     "text": null
+    },
+    "frame": {
+     "head": "DIRECT QUESTION",
+     "note": "Asks for a yes or no on a date already in the record.",
+     "chips": [
+      "DIRECT",
+      "SPECIFIC",
+      "ASKS TO CONFIRM"
+     ]
+    },
+    "target": {
+     "label": "YEAR LAW PASSED"
+    },
+    "follow": {
+     "label": "OPENING QUESTION",
+     "null": false
+    }
+   },
+   "question": "This went into a law back in 2024, right?",
+   "qtag": [
+    "DIRECT QUESTION",
+    "ASKS TO CONFIRM",
+    "YEAR LAW PASSED"
+   ]
+  },
+  {
+   "t": 7.35,
+   "src": 33.15,
    "guest": {
     "exchange": "E1",
     "ph": {
@@ -3104,6 +3255,22 @@
     },
     "open": {
      "text": null
+    },
+    "frame": {
+     "head": "DIRECT QUESTION",
+     "note": "Open invitation to react; no critic cited.",
+     "chips": [
+      "DIRECT",
+      "BROAD",
+      "ASKS FOR REACTION"
+     ]
+    },
+    "target": {
+     "label": "REACTION TO RULING"
+    },
+    "follow": {
+     "label": "NEW QUESTION",
+     "null": false
     }
    },
    "question": "First up, I want to get your reaction to the Supreme Court.",
@@ -3778,6 +3945,22 @@
     "open": {
      "text": "What shows the display creates a better moral foundation?",
      "exchange": "E4"
+    },
+    "frame": {
+     "head": "ATTRIBUTED CRITICISM",
+     "note": "Asks Landry to answer the rabbi; paraphrase adds terms beyond the quote",
+     "chips": [
+      "DIRECT",
+      "MODERATE",
+      "ANSWER A CRITIC"
+     ]
+    },
+    "target": {
+     "label": "CONSTITUTIONALITY OF DISPLAYS"
+    },
+    "follow": {
+     "label": "NEW QUESTION",
+     "null": false
     }
    },
    "question": "How do you respond to the rabbi there saying that you are unfairly and unconstitutionally pushing religious beliefs on kids in a public school classroom?",

@@ -225,7 +225,9 @@ function frame(t){
   const gO=m===prev?(m==="guest"?1:0):(m==="guest"?inO:outO),iO=m===prev?(m==="guest"?0:1):(m==="guest"?outO:inO);
   $("gp").style.opacity=gO;$("ip").style.opacity=iO;
   const sp=m==="guest"?Object.values(S.speakers).find(s=>s.role==="guest"):Object.values(S.speakers).find(s=>s.role==="interviewer");
-  $("mode").innerHTML=`<b>${m==="guest"?"GUEST":"INTERVIEWER"}</b>${esc(sp.name)}`;
+  /* while the host's pane is held over the guest's first words, the pill says whose pane it is: the question, not the speaker */
+  const held=(S.holds||[]).some(h=>tc>=h.t0-1e-6&&tc<h.t1);
+  $("mode").innerHTML=`<b>${held?"THE QUESTION":m==="guest"?"GUEST":"INTERVIEWER"}</b>${esc(sp.name)}`;
   if(st.question){$("qk").innerHTML=(st.qtag||["Asked"]).map(x=>`<span>${esc(x)}</span>`).join("");$("qt").textContent="“"+st.question+"”"}
   else{$("qk").innerHTML="<span>Context</span>";$("qt").textContent=S.interview.title}
   const talking=PAGES.some(p=>p.words.some(w=>tc>=w.t0-0.05&&tc<=w.t1+0.25));
