@@ -176,8 +176,8 @@ after it is cut for TikTok first; the same 1080x1920 file then goes to Shorts. W
   print PASS before voicing and again before EVERY render (global rulings, e.g. litmustimes.com, load by themselves).
 - **Upload names its story.** A hand-approved (held) upload's package.json carries `"story": "<litmus-private slug>"` and
   `"seconds": N`, or `"watch_only": true`; upload_youtube.py (and `--preflight`) refuses it otherwise. After the upload
-  it prints `site_entry`: the uploading thread adds that line and the cover to litmus-private videos.ts (litmus-live
-  AND main), merges when green and publishes in the same turn, with no extra card.
+  it prints `site_entry`: the uploading thread adds that line and the cover to litmus-private videos.ts (a PR to main only; litmus-live is
+  retired), merges when green and publishes in the same turn, with no extra card.
 
 ## Checks before it goes to Max
 

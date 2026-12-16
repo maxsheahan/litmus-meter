@@ -243,7 +243,7 @@ paper by 05:15` and stop. Everything below must be uploaded by 05:40.
    **Site step (Max 2026-12-15, "6 all 6"; the G20 video sat 3 hours off its Deep Dive page because no step put it there).**
    upload.json carries `site_entry`, the exact line for litmus-private `litmus-client/src/lib/videos.ts`. A thread that
    uploads (hand-built cut, redo, Seven Headlines) adds that line and the cover (`public/video-thumbs/<id>.jpg`, the
-   thumb at 540 wide) in one PR to litmus-live and one to main, merges them green, publishes the build and reads the
+   thumb at 540 wide) in one PR to litmus-private `main` (the one code branch since 2026-12-16; litmus-live is retired), merges it green, publishes the build and reads the
    story page back on a phone, in the same turn as the upload. Max's upload yes covers that publish; no second card.
    The preflight refuses a held upload whose package names no `story` (or `"watch_only": true` for a video with no page).
 6. Hand back: `SHORT.txt` in `$R`: line 1 `slot: deep-dive`, line 2 `LITMUS-SHORT <id> unlisted <whole seconds> "<title>"
