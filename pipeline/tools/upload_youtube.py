@@ -90,8 +90,8 @@ def main():
         die("description over 5000 bytes")
     if len(",".join(tags)) > 500:
         die("tags over 500 characters")
-    if not desc.splitlines()[0].strip().startswith("https://litmustimes.com"):
-        die("line 1 of the description must be the litmustimes.com homepage link (Max, 2026-12-03)")
+    if not desc.splitlines()[0].strip().startswith(("https://litmusreport.com", "https://litmustimes.com")):  # litmustimes.com 301s to litmusreport.com (2026-12-15); packages built before the switch still pass
+        die("line 1 of the description must be the litmusreport.com homepage link (Max, 2026-12-03)")
     size = os.path.getsize(video)
     tok = access_token()
     meta = dict(snippet=dict(title=title, description=desc, tags=tags, categoryId=str(pkg.get("category_id", "25"))),

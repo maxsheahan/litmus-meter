@@ -220,7 +220,7 @@ def compile_spec(manifest, specs):
         "lines": lines, "clips": clips, "slates": slates, "count_segs": count_segs,
         "answer_row": {"ducked": sum(r["ducked"] for r in rep), "answered": answered},
         "hold": {"secs": 0},
-        "endcard": copy.deepcopy(first.get("endcard") or {"lead": "Read the full story", "url": "litmustimes.com"}),
+        "endcard": copy.deepcopy(first.get("endcard") or {"lead": "Read the full story", "url": "litmusreport.com"}),
         "narration_mode": "none",
         "compiled_from": [dict(spec=s["spec"], credit=s["credit"]) for s in segs_in],
     }

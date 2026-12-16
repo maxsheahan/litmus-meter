@@ -67,7 +67,7 @@ def build(spec, standing, runs, quote, hot, nxt, grid, bg=None):
     return dict(card="end-friendly.html", host=host, guest=guest, claims=g["claims"], standing=g["left_standing"], rows=rows,
                 next=nxt, foot="LITMUS reads the words on screen, not whether the numbers are true.",
                 host_quote=quote, host_hot=hot, host_call=CALL[c], host_runs="%d of %d runs" % (n, len(runs)), host_heat=heat,
-                guest_line=gl, end=dict(lead=end.get("lead", "Read the full story"), url=end.get("url", "litmustimes.com")),
+                guest_line=gl, end=dict(lead=end.get("lead", "Read the full story"), url=end.get("url", "litmusreport.com")),
                 source=spec.get("source_line", ""), order=["L", "Q"], beat={"t0": grid[0], "h": grid[1]}, bg=bg)
 
 

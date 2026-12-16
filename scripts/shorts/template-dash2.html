@@ -199,5 +199,5 @@ function buildEnd(){const it=Object.fromEntries(S.scorecard.items.map(x=>[x.key,
    (f&&f.kind==="claim_left_standing"?`<div class=qt>“${esc(f.quote)}”</div><div class=by>${esc(g.name)}, at ${mm(f.t0)} of the segment${f.repeats?` · said ${f.repeats+1} times`:""}</div><div class=fd>Evidence offered: none · Challenged: no</div>`:"")+
    `<table>${row("answered","Questions fully answered")}${row("partially","Questions partly answered")}${row("challenged","Eligible claims the host challenged")}${row("supported_in_exchange","Checkable claims backed with a source or data")}${row("fallacies_possible","Arguments with a possible fallacy")}</table>`+
    (S.top_open?`<div class=op><span class=tag>LITMUS QUESTION</span>${esc(S.top_open.text)}</div>`:"")+
-   `<div class=ft>Counts and rules: litmustimes.com/method</div>`}
+   `<div class=ft>Counts and rules: litmusreport.com/method</div>`}
 </script>

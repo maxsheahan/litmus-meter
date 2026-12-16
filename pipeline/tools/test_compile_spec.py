@@ -15,7 +15,7 @@ def seg_spec(speaker, calls, start=1.0, ducks=(), template="template-meter65.htm
         if i in ducks: l["chips"].append({"kind": "duck", "label": "Ducked the question"})
         lines.append(l); t += 5.0
     return {"template": template, "speaker": speaker, "voice": {"file": "clip.mp4", "video": "clip.mp4", "start": start, "end": t},
-            "lines": lines, "endcard": {"lead": "Read the full story", "url": "litmustimes.com"},
+            "lines": lines, "endcard": {"lead": "Read the full story", "url": "litmusreport.com"},
             "clips": [{"speaker": "Asker", "at": start, "question": True, "label": "Asker", "who": "<b>Asker</b> Network", "answerer": speaker, "asked": "Own wording?"},
                       {"speaker": speaker, "at": start + 4.0, "label": "Asker", "who": "<b>%s</b> Senator" % speaker, "asked": "Own wording?"}],
             "card": {"columns": [{"speaker": speaker, "name": speaker, "role": "Senator"}]}}
