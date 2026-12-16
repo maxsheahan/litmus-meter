@@ -65,6 +65,8 @@ for (const t of times) {
   const row = { t, elements: els.length, issues: [] };
   for (const e of els) {
     if (e.x < 0 || e.y < 0 || e.x + e.w > 1080 || e.y + e.h > 1920) row.issues.push({ kind: "off-canvas", el: e.id, text: e.text });
+    // the LITMUS house box (profiles.json house_box, Max 2026-12-16): required on every vertical format
+    { const H = prof.house_box; if (e.x < H.x0 - 1 || e.x + e.w > H.x1 + 1 || e.y < H.y0 - 1 || e.y + e.h > H.y1 + 1) row.issues.push({ kind: "safe-area", profile: "house_box", sides: [], el: e.id, text: e.text }); }
     for (const name of prof.required) { const z = zoneHits(e, prof.profiles[name]); if (z.length) row.issues.push({ kind: "safe-area", profile: name, sides: z, el: e.id, text: e.text }); }
     for (const name of prof.advisory) { const z = zoneHits(e, prof.profiles[name]); if (z.length) report.warnings.push({ t, kind: "safe-area-advisory", profile: name, sides: z, el: e.id }); }
     if (e.clipped && !e.ellipsis) row.issues.push({ kind: "overflow", el: e.id, text: e.text });

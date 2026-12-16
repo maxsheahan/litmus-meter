@@ -32,17 +32,19 @@ body{width:1080px;height:1920px;overflow:hidden;background:var(--ink);font-famil
 .big7 b{color:#E4581E;font-size:250px}
 .credit7{position:absolute;left:60px;right:60px;top:1012px;text-align:center;font-weight:600;font-stretch:100%;font-size:26px;color:#cfccc4;white-space:nowrap}
 .mark7{position:absolute;left:50%;transform:translateX(-50%);top:1640px;display:flex;justify-content:center;align-items:center;gap:20px;font-weight:800;font-size:40px;letter-spacing:.3em;color:#EFE6D4}.mark7 .b{display:flex;gap:5px}.mark7 .b i{display:block;width:6px;height:40px}
-/* headlines: ONE <NOUN>. <COUNT> HEADLINES. with two headline cards (Max 2026-12-16 reviewed the 60 s G20 cut's opening frame
+/* headlines (2026-12-16 PM: moved inside the LITMUS safe box x 60-860, y 270-1500, measured TikTok overlays; the title
+   shrinks to 800 px wide in thumb_card.mjs): ONE <NOUN>. <COUNT> HEADLINES. with two headline cards (Max 2026-12-16 reviewed the 60 s G20 cut's opening frame
    as its thumbnail; the video's first frames are drawn with these same rules, so the frame and the thumbnail match) */
 @font-face{font-family:NR;font-weight:500;src:url({{FONTS}}/newsreader/files/newsreader-latin-500-normal.woff2)}
 .hx{position:absolute;inset:0;background:#23252a;color:#F1F0ED}
 .hx .bgx{position:absolute;inset:-80px;background:radial-gradient(ellipse at 30% 30%,#4a4c52 0,#2c2e33 50%,#1b1c20 100%)}
 .hx .tex{position:absolute;inset:0;opacity:.5;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
-.hx .lg{position:absolute;left:60px;top:176px;display:flex;align-items:center;gap:16px;font-family:A;font-weight:900;font-size:34px;letter-spacing:.3em;color:#EFE6D4}
+.hx .lg{position:absolute;left:60px;top:270px;display:flex;align-items:center;gap:16px;font-family:A;font-weight:900;font-size:34px;letter-spacing:.3em;color:#EFE6D4}
 .hx .ramp{display:flex;gap:5px;align-items:flex-end}.hx .ramp i{width:8px;border-radius:2px}
-.hx .ttl{position:absolute;left:60px;top:250px;white-space:nowrap;font-family:A;font-weight:900;font-stretch:66%;text-transform:uppercase;line-height:.88;color:#EFE6D4;font-size:200px}
+.hx .ttl{position:absolute;left:60px;top:336px;white-space:nowrap;font-family:A;font-weight:900;font-stretch:66%;text-transform:uppercase;line-height:.88;color:#EFE6D4;font-size:180px}
 .hx .ttl .o{color:#E4581E}
-.hx .card{position:absolute;left:60px;width:840px;background:#F1F0ED;color:#1E1F22;border-top:12px solid #1E1F22;padding:18px 26px 22px}
+.hx .cards{position:absolute;left:60px;width:800px;top:830px;display:flex;flex-direction:column;gap:18px}
+.hx .card{position:relative;width:800px;background:#F1F0ED;color:#1E1F22;border-top:12px solid #1E1F22;padding:18px 26px 22px}
 .hx .who{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .hx .on{font-family:A;font-weight:900;font-stretch:78%;font-size:42px;text-transform:uppercase}
 .hx .chip{font-family:A;font-weight:900;font-size:40px;letter-spacing:.05em;color:#fff;padding:6px 14px 4px;border-radius:5px}
@@ -143,8 +145,9 @@ const L = {
     let h = `<div class="hx"><div class="bgx"></div><div class="tex"></div>`;
     h += `<div class="lg"><span class="ramp">${[1, 2, 3, 4, 5].map((k) => `<i style="height:${10 + k * 7}px;background:${heatC(k)}"></i>`).join("")}</span><span>LITMUS</span></div>`;
     h += `<div class="ttl"><div data-text>One ${esc(d.noun)}.</div><div class="o" data-text>${esc(d.count)}</div><div data-text>Headlines.</div></div>`;
-    d.cards.forEach((c, i) => { h += `<div class="card" data-text style="top:${860 + i * 250}px"><div class="who"><span class="on">${esc(c.outlet)}</span><span class="chip" style="background:${heatC(c.heat)}">${Number(c.heat).toFixed(1)}</span></div><div class="h">${mk(c.headline)}</div></div>`; });
-    return h + `</div>`;
+    h += `<div class="cards">`;
+    d.cards.forEach((c, i) => { h += `<div class="card" data-text><div class="who"><span class="on">${esc(c.outlet)}</span><span class="chip" style="background:${heatC(c.heat)}">${Number(c.heat).toFixed(1)}</span></div><div class="h">${mk(c.headline)}</div></div>`; });
+    return h + `</div></div>`;
   },
   seven(d) {
     const p = d.panels[0], S = d.strips || [];

@@ -10,6 +10,13 @@ Common rules (all sheets):
   (1.32 s on the Straight bed's grid; Max 2026-12-16 10:27 AM: one beat read as no lead, "a couple of beats of music and then he talks") before the first voice word, "that dun dun dun dun and then talking". The first
   word lands on a beat. Keep it in the first slot's timing (hook voice starts at 1.32 s or later, never at 0 s) and mix
   the bed from file 0 as always; never edit the music. story_vo.py FIRST_LEAD (2 beats) and story_mix.py enforce it; story_mix refuses a mix whose first word starts before 1.3 s.
+- **Safe box (Max 2026-12-16, measured TikTok overlays, standing, every vertical format):** every word a viewer must read
+  sits inside x 60-860, y 270-1500 (`pipeline/analysis/safe-areas/profiles.json` house_box). TikTok's search bar covers
+  y 140-250, its like/comment/share column x 880+ from y 725 to 1690, its account name and caption y 1530-1690, and the
+  phone crops ~47 px each side. Every layout gate reads the box from that file (`tools/safe_box.mjs`, `safe_box.py`):
+  precheck.mjs, check_short.py item 17, intro_render.mjs, focus_end_render.mjs, story_video.mjs, seven_video.mjs,
+  thumb_card.mjs (layout headlines, an opening frame), dash-qa.mjs. A frame outside it fails the run; never widen the box
+  to pass, shorten the text or fix the card.
 - Open on one question (or the collision of the two extreme headlines); the last voice line answers it and is the
   most interesting line in the video, never a detail or a hedge.
 - "If you only read <A>, you'd know this. Read these others, you'd know this. That's the full story." is ONE combined

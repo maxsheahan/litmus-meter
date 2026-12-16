@@ -150,10 +150,15 @@ after it is cut for TikTok first; the same 1080x1920 file then goes to Shorts. W
   title on screen; the first voice words are the title. No logo sting, no slow fade.
 - **Burned-in captions.** Most TikTok viewers watch muted. Word-timed captions (faster-whisper on the voiced lines)
   in the caption band, 56 px or larger, cream on a charcoal strip, at most 6 words on screen.
-- **Safe zone.** On 1080x1920 keep every word and every credit inside x 60 to 900, y 150 to 1500. The right 180 px
-  hold TikTok's buttons and the bottom 420 px the caption and handle. v3's photo credit sat at y 1640: move it up.
-  TikTok publishes no organic spec; these margins are the conservative end of measured guides. Check one frame
-  against a real TikTok preview on Max's phone before the first upload of each new layout.
+- **Safe zone / safe box (Max 2026-12-16, measured TikTok overlays, standing, every vertical format):** every word a viewer must read
+  sits inside x 60-860, y 270-1500 (`pipeline/analysis/safe-areas/profiles.json` house_box). TikTok's search bar covers
+  y 140-250, its like/comment/share column x 880+ from y 725 to 1690, its account name and caption y 1530-1690, and the
+  phone crops ~47 px each side. Every layout gate reads the box from that file (`tools/safe_box.mjs`, `safe_box.py`):
+  precheck.mjs, check_short.py item 17, intro_render.mjs, focus_end_render.mjs, story_video.mjs, seven_video.mjs,
+  thumb_card.mjs (layout headlines, an opening frame), dash-qa.mjs. A frame outside it fails the run; never widen the box
+  to pass, shorten the text or fix the card.
+  v3's photo credit sat at y 1640: inside the box now. The headlines thumbnail (thumb_card layout `headlines`) is
+  the video's opening frame, so it follows the box too.
 - **Readable on a phone.** No on-screen text under 40 px at 1080 wide, footnotes included (v3's were 30 px). A page
   graphic that would need smaller text is cut to the rows the voice reads.
 - **Something moves every 3 s or less** (a card lands, a bar fills, a word lights). v3 held one frame for up to 7 s.

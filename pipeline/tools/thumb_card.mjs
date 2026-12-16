@@ -97,6 +97,12 @@ async function main() {
   const perr = []; pg.on("pageerror", (e) => perr.push(String(e)));
   await pg.goto(pathToFileURL(page).href); await pg.evaluate(() => document.fonts.ready);
   await pg.evaluate((x) => window.draw(x), d);
+  // headlines opens the video for seconds (the stage draws the same frame), so it lives in the LITMUS safe box like every
+  // video frame (Max 2026-12-16, measured TikTok overlays): the title shrinks until each line is <= 800 px wide.
+  if (d.layout === "headlines") await pg.evaluate(() => { const t = document.querySelector(".hx .ttl"); let fs = parseFloat(getComputedStyle(t).fontSize);
+    while ([...t.children].some((c) => c.scrollWidth > 800) && fs > 110) { fs -= 4; t.style.fontSize = fs + "px"; }
+    const cs = document.querySelector(".hx .cards"); const place = () => { if (cs) cs.style.top = Math.round(t.getBoundingClientRect().bottom + 44) + "px"; };
+    place(); while (cs && cs.getBoundingClientRect().bottom > 1500 && fs > 110) { fs -= 4; t.style.fontSize = fs + "px"; place(); } });
   await pg.evaluate(() => Promise.all([...document.images].map((im) => im.complete ? 0 : new Promise((ok) => { im.onload = im.onerror = ok; }))));
   await pg.evaluate(() => Promise.all([...document.querySelectorAll(".ph")].map((e) => new Promise((ok) => {
     const im = new Image(); im.onload = im.onerror = ok; im.src = getComputedStyle(e).backgroundImage.slice(5, -2);
@@ -121,7 +127,9 @@ async function main() {
   const clash = [];
   boxes.forEach((a, i) => boxes.slice(i + 1).forEach((b) => { if (hit(a, b)) clash.push([a.text, b.text]); }));
   if (clash.length) { console.error("TEXT OVERLAPS: " + JSON.stringify(clash)); process.exit(1); }
-  const bad = boxes.filter((q) => q.x0 < 8 || q.x1 > 1072 || q.y0 < 30 || q.y1 > 1890 || q.over);
+  const { SAFE } = await import("./safe_box.mjs");
+  const frameLayout = d.layout === "headlines"; // a video frame too: the house box, not the thumbnail margin
+  const bad = boxes.filter((q) => (frameLayout ? (q.x0 < SAFE.x0 - 1 || q.x1 > SAFE.x1 + 1 || q.y0 < SAFE.y0 - 1 || q.y1 > SAFE.y1 + 1) : (q.x0 < 8 || q.x1 > 1072 || q.y0 < 30 || q.y1 > 1890)) || q.over);
   if (perr.length) { console.error("page error: " + perr.join(" | ")); process.exit(1); }
   if (bad.length) { console.error("TEXT OUTSIDE or OVERFLOWING: " + JSON.stringify(bad)); process.exit(1); }
   console.log(`${out}: ${boxes.length} text boxes, all inside`);

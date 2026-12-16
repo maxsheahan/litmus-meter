@@ -26,8 +26,11 @@ const errs = []; p.on("pageerror", (e) => errs.push(String(e)));
 await p.goto("file://" + page); await p.evaluate(() => document.fonts.ready);
 const total = await p.evaluate((x) => setData(x), d); await p.waitForTimeout(200);
 if (errs.length || !(total > 0)) { console.error("intro_render: page error", errs.join(" | ")); await b.close(); process.exit(1); }
-// GATE: every box stays inside the Shorts safe box once it has landed (x 60..888, y 230..1500: check_short.py SAFE_BOX, precheck.mjs SAFE)
-const over = await p.evaluate((T) => { frame(T); return [...document.querySelectorAll(".ob,.cp,.row,.qt,.chs")].filter((e) => getComputedStyle(e).display !== "none").map((e) => { const r = e.getBoundingClientRect(); return { id: e.id, l: r.left, r: r.right, t: r.top, b: r.bottom }; }).filter((r) => r.r > 889 || r.l < 59 || r.t < 229 || r.b > 1501); }, total - 0.05);
+// GATE: every box stays inside the Shorts safe box once it has landed (profiles.json house_box via safe_box.mjs; check_short.py and precheck.mjs read the same)
+const { textOutside } = await import("./safe_box.mjs");
+// every text run on the settled last frame: textOutside walks all text, not a selector list
+const over = [];
+for (const t of [total - 0.05]) { await p.evaluate((x) => frame(x), t); for (const q of await textOutside(p)) over.push({ t: +t.toFixed(2), ...q }); }
 if (over.length) { console.error("intro_render: OUTSIDE SAFE BOX", JSON.stringify(over)); await b.close(); process.exit(1); }
 if (flag === "--stills") {
   for (const t of stills) { await p.evaluate((x) => frame(x), +t); await p.screenshot({ path: out.replace(/\.mp4$/, "") + `-${t}.png` }); }

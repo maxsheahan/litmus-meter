@@ -2,7 +2,7 @@
 // Max 2026-12-12: "Every deep dive needs a video that covers it. Not just gotcha formats." (Cronkite: the news told straight;
 // John Oliver: one story, in depth; show the spin and heat). Data comes from story_data.py (the paper's own reading of the story).
 // Usage: node story_video.mjs <story-data.json> <out.mp4> <fontsource-dir> [--stills <t>...]
-// GATE: exit 1 on a page error or any text box outside the Shorts safe box (x 60..888, y 230..1500) once its segment has landed.
+// GATE: exit 1 on a page error or any text box outside the LITMUS safe box (profiles.json house_box via safe_box.mjs) once its segment has landed.
 import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
 import { readFileSync, writeFileSync, mkdtempSync } from "node:fs";
@@ -26,13 +26,10 @@ const total = await p.evaluate((x) => setData(x), d); await p.waitForTimeout(200
 if (errs.length || !(total > 0)) { console.error("story_video: page error", errs.join(" | ")); await b.close(); process.exit(1); }
 // Safe-box gate: check every segment at its last settled frame.
 const plan = await p.evaluate(() => T.map((s) => ({ id: s.id, start: +(B(s.k0) + 0.03 * (s.k0 > 0)).toFixed(3), t: +(B(s.k1) - 0.1).toFixed(3) })));
+const { textOutside } = await import("./safe_box.mjs");
 const bad = [];
 for (const s of plan) {
-  const o = await p.evaluate((t) => { frame(t); return [...document.querySelectorAll(".seg")].filter((e) => getComputedStyle(e).opacity !== "0")
-    .flatMap((e) => [...e.querySelectorAll(".ob,.fact,.big,.ftx,.lane,.pull,.hl,.pd,.tag,.faces,#endurl,#tagline,.qcap,.lw,.use")])
-    .filter((e) => getComputedStyle(e).opacity !== "0" && e.closest(".fact,.seg") && getComputedStyle(e.closest(".fact") || e).opacity !== "0")
-    .map((e) => { const r = e.getBoundingClientRect(); return { cls: e.className || e.id, l: Math.round(r.left), r: Math.round(r.right), t: Math.round(r.top), b: Math.round(r.bottom) }; })
-    .filter((r) => r.r > 889 || r.l < 59 || r.t < 229 || r.b > 1501); }, s.t);
+  await p.evaluate((t) => frame(t), s.t); const o = await textOutside(p);
   if (o.length) bad.push({ seg: s.id, boxes: o });
 }
 if (bad.length) { console.error("story_video: OUTSIDE SAFE BOX", JSON.stringify(bad)); await b.close(); process.exit(1); }

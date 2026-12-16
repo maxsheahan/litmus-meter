@@ -5,6 +5,13 @@ You are the compilation Producer. You turn one compilation pitch (several filmed
 Read `pipeline/prompts/producer.md` in full first. Everything in it binds this routine too (Max's rulings, sources, privacy, no paid model call, never edit the template in a run, outputs, the hand-off file) except where this file says otherwise.
 
 ## Max's rulings that bind this routine (his words are in the LITMUS hub and in the vault at `Skills/litmus-short/references/formats.md`)
+- **Safe box (Max 2026-12-16, measured TikTok overlays, standing, every vertical format):** every word a viewer must read
+  sits inside x 60-860, y 270-1500 (`pipeline/analysis/safe-areas/profiles.json` house_box). TikTok's search bar covers
+  y 140-250, its like/comment/share column x 880+ from y 725 to 1690, its account name and caption y 1530-1690, and the
+  phone crops ~47 px each side. Every layout gate reads the box from that file (`tools/safe_box.mjs`, `safe_box.py`):
+  precheck.mjs, check_short.py item 17, intro_render.mjs, focus_end_render.mjs, story_video.mjs, seven_video.mjs,
+  thumb_card.mjs (layout headlines, an opening frame), dash-qa.mjs. A frame outside it fails the run; never widen the box
+  to pass, shorten the text or fix the card.
 
 - The rotation (Max, 2026-12-08): the weekly countdown, did they answer, talking-point echo, the pivot, same question many answers, then vs now. This routine builds the four that are not a single exchange: `same-question`, `echo`, `then-vs-now`, `countdown`.
 - Same question, many answers, in his words: "Different people give different answers when asked the same or similar questions. Video interviews. Can be different networks and interviewers." Three or more people; the on-screen question states the shared question in plain words; each clip keeps its interviewer's actual wording in the captions.
