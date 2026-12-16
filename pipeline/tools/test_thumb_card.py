@@ -20,7 +20,21 @@ SEVEN = {"layout": "seven", "noun": "Dinner", "credit": "Photo: Russian Foreign 
          "strips": ["b.jpg"], "panels": [{"photo": "a.jpg"}]}
 
 
+HEADLINES = {"layout": "headlines", "noun": "G20", "count": "Thirteen",
+             "cards": [{"outlet": "Fox News", "heat": 1.9, "headline": "Trump declares *undisputed leader*"}]}
+
+
 class Check(unittest.TestCase):
+    def test_headlines_passes_without_panels(self):
+        r = check(HEADLINES); self.assertEqual(r.returncode, 0, r.stderr)
+
+    def test_headlines_needs_count_word(self):
+        d = dict(HEADLINES, count="13 outlets"); r = check(d); self.assertEqual(r.returncode, 1); self.assertIn("count", r.stderr)
+
+    def test_headlines_card_needs_score(self):
+        d = dict(HEADLINES, cards=[{"outlet": "Fox News", "heat": 0, "headline": "x"}]); r = check(d)
+        self.assertEqual(r.returncode, 1); self.assertIn("heat", r.stderr)
+
     def test_seven_passes_without_a_name(self):
         r = check(SEVEN); self.assertEqual(r.returncode, 0, r.stderr)
 

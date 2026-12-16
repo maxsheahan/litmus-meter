@@ -16,6 +16,10 @@ class T(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             self.assertEqual(check_thumb(make(d, "deepdive")), [])
 
+    def test_headlines_layout_passes(self):  # ONE G20. THIRTEEN HEADLINES. (Max 2026-12-16)
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(check_thumb(make(d, "headlines")), [])
+
     def test_retired_stack_refused(self):  # the 12-13 Pirro rebuild
         with tempfile.TemporaryDirectory() as d:
             self.assertTrue(any("retired" in e for e in check_thumb(make(d, "stack"))))

@@ -11,6 +11,8 @@
 //    deepdive (the Daily Deep Dive video; Max 2026-12-13 "Deep dive sucks too", the 12-12 card was too busy):
 //                exactly 1 panel (one big face, last name), "words" (the story in 3 to 5 plain words, at most 34
 //                characters, *word* for orange), "series" (default "Daily Deep Dive"). No heat lane, no tally.
+//    headlines (ONE <NOUN>. <COUNT> HEADLINES., Max 2026-12-16): no panels; "noun", "count" (outlets, as a word), "cards":
+//                1 to 3 {outlet, heat, headline (verbatim; *phrase* = orange underline)}. The video's opening frame uses the same rules.
 //    seven (ONE <NOUN>. SEVEN HEADLINES., Max 2026-12-15): exactly 1 panel, the night's own photo, drawn UNCROPPED as a print
 //                over the orange circle; "noun" (1 word, at most 9 letters: DINNER, VOTE), "credit" (required, on screen),
 //                "strips" (0 to 4 headline-card images, relative to thumb.json, drawn whole behind the photo). No name.
@@ -26,7 +28,7 @@ import { tmpdir } from "node:os";
 import { join, resolve, dirname } from "node:path";
 import { pathToFileURL } from "node:url";
 
-const COUNTS = { solo: [1, 1], stack: [2, 2], lineup: [2, 6], deepdive: [1, 1], seven: [1, 1] };
+const COUNTS = { solo: [1, 1], stack: [2, 2], lineup: [2, 6], deepdive: [1, 1], seven: [1, 1], headlines: [0, 0] };
 
 export function validate(d, base = ".") {
   const errs = [];
@@ -41,6 +43,17 @@ export function validate(d, base = ".") {
     else if (n < 3 || n > 5) errs.push(`deepdive words must be 3 to 5 words, got ${n}`);
     else if (w.length > 34) errs.push("deepdive words longer than 34 characters");
     for (const k of ["headline", "heat", "tally"]) if (d[k] !== undefined) errs.push(`deepdive no longer takes "${k}" (one face, the name, 3 to 5 words)`);
+  }
+  if (d.layout === "headlines") {
+    if (!/^[A-Za-z0-9]{2,9}$/.test(String(d.noun || "").trim())) errs.push("headlines needs noun: one word, 2 to 9 letters or digits (G20, DINNER)");
+    if (!/^[A-Za-z-]{3,12}$/.test(String(d.count || "").trim())) errs.push("headlines needs count: the outlet count as a word (THIRTEEN), counted in the final package");
+    const C = Array.isArray(d.cards) ? d.cards : [];
+    if (C.length < 1 || C.length > 3) errs.push("headlines takes 1 to 3 cards");
+    C.forEach((c, i) => {
+      if (!String(c.outlet || "").trim()) errs.push(`card ${i}: outlet missing`);
+      if (!String(c.headline || "").trim()) errs.push(`card ${i}: headline missing (the report's own, verbatim)`);
+      if (!(Number(c.heat) >= 1 && Number(c.heat) <= 5)) errs.push(`card ${i}: heat must be the report's score, 1.0 to 5.0`);
+    });
   }
   if (d.layout === "seven") {
     const n = String(d.noun || "").trim();
@@ -75,7 +88,7 @@ async function main() {
   const d = JSON.parse(readFileSync(f, "utf8")); const base = dirname(resolve(f));
   const errs = validate(d, base);
   if (errs.length) { console.error(errs.join("\n")); process.exit(1); }
-  d.panels = d.panels.map((p) => ({ ...p, photo: pathToFileURL(resolve(base, p.photo)).href }));
+  d.panels = (d.panels || []).map((p) => ({ ...p, photo: pathToFileURL(resolve(base, p.photo)).href }));
   if (d.strips) d.strips = d.strips.map((x) => pathToFileURL(resolve(base, x)).href);
   const tpl = readFileSync(new URL("../cards/thumb-template.html", import.meta.url), "utf8").replaceAll("{{FONTS}}", pathToFileURL(resolve(fonts)).href);
   const page = join(mkdtempSync(join(tmpdir(), "thumb-")), "thumb.html"); writeFileSync(page, tpl);

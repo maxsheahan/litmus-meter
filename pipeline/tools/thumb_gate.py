@@ -11,7 +11,7 @@ import hashlib
 import json
 import os
 
-CURRENT_LAYOUTS = ("deepdive", "lineup", "seven")  # seven: ONE <NOUN>. SEVEN HEADLINES. (Max 2026-12-15)
+CURRENT_LAYOUTS = ("deepdive", "lineup", "seven", "headlines")  # headlines: ONE <NOUN>. <COUNT> HEADLINES. cards (Max 2026-12-16)  # seven: ONE <NOUN>. SEVEN HEADLINES. (Max 2026-12-15)
 
 
 def check_thumb(path):
