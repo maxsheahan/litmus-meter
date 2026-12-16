@@ -1,0 +1,884 @@
+{
+ "id": "st_ih_53af9555a3192444",
+ "slug": "trump-closes-g20-putin-wants-deal-zelensky-does-not-c6g20z",
+ "section": "Politics",
+ "headline": "Trump closes G20 saying he believes Putin wants a deal and Zelensky does not",
+ "eventStatement": "President Trump closed the G20 summit at his golf resort in Doral, Florida, on Dec. 15, 2026, saying he believes Russian President Vladimir Putin wants a deal to end the war in Ukraine and does not believe Ukrainian President Volodymyr Zelensky does.",
+ "assessment": {
+  "text": "President Trump closed the G20 summit at his golf resort in Doral, Florida, on Dec. 15, 2026, saying he believes Russian President Vladimir Putin wants a deal to end the war in Ukraine and does not believe Ukrainian President Volodymyr Zelensky does. \"Now I may be wrong, but I just don't believe it,\" Trump said, and he urged Zelensky to hold an election or step down.\n\nZelensky had told Reuters he would step down and not seek reelection if that would end the war. Trump's remarks stood apart from European leaders at the summit, who blamed Putin for the war and said he could end it. Putin had addressed the summit by video, saying the war was \"not an invasion,\" while Zelensky was not invited.\n\nTrump said he was \"here to make peace\" and described himself as a neutral party trying to broker a deal. He also announced holiday ceasefires between Russia and Ukraine and touted trade agreements with India and Vietnam. Senate Majority Leader John Thune, a Republican, told reporters there was \"no question\" Russia was the aggressor, The Hill reported.",
+  "model": "claude-opus-5-5",
+  "generatedAt": "2026-12-16T10:16:53.000Z"
+ },
+ "touchesPolitics": true,
+ "firstSeenAt": "2026-12-15T23:03:55.000Z",
+ "updatedAt": "2026-12-16T09:00:23.000Z",
+ "outletCount": 8,
+ "memberCount": 14,
+ "phMin": 1,
+ "phMax": 4.1,
+ "singleOutlet": false,
+ "members": [
+  {
+   "articleId": 947105902,
+   "outletKey": "bbc-news-us-canada",
+   "outletName": "BBC News \u2014 US & Canada",
+   "sourceLean": "center",
+   "title": "Trump closes G20 summit saying Putin wants a deal, but Zelensky does not",
+   "url": "https://www.bbc.co.uk/news/articles/cqkgr5yeze9po?at_medium=RSS&at_campaign=rss",
+   "publishedAt": "2026-12-16T05:53:15.000Z",
+   "kind": "full",
+   "syndicatedOfArticleId": null,
+   "role": "primary",
+   "composite": 1.4,
+   "politicalLean": -5,
+   "howItWasTold": "Plain wire-style reporting; the heat sits in quoted leaders. Only faint color such as \"a flurry of European leaders condemning\" and \"Xi Jinping has received a warm welcome\".",
+   "heat": null,
+   "excerpt": {
+    "markers": []
+   },
+   "sourceWords": 922,
+   "underplayRead": {
+    "status": "none",
+    "source": "in-house"
+   },
+   "noArticlePage": true
+  },
+  {
+   "articleId": 955830852,
+   "outletKey": "new-york-post",
+   "outletName": "New York Post",
+   "sourceLean": "right",
+   "title": "Trump slams Zelensky as \u2018not a good president,\u2019 urges him to step down or hold election",
+   "url": "https://nypost.com/2026/12/15/us-news/trump-slams-zelensky-as-not-a-good-president-urges-him-to-step-down-or-hold-election/",
+   "publishedAt": "2026-12-15T23:09:28.000Z",
+   "kind": "full",
+   "syndicatedOfArticleId": null,
+   "role": "primary",
+   "composite": 3.5,
+   "politicalLean": 0,
+   "howItWasTold": "Mostly relayed quotes, but the writer's own voice calls Putin \"The Russian tyrant\" and the war \"his attempted land grab\", and dramatizes with \"Trump unleashed his renewed criticism\".",
+   "heat": null,
+   "excerpt": {
+    "markers": [
+     {
+      "text": "Trump unleashed his renewed criticism",
+      "category": "language_intensity",
+      "intensity": 2,
+      "why": "dramatizes Trump's remarks"
+     },
+     {
+      "text": "took turns blasting Russian President Vladimir Putin",
+      "category": "language_intensity",
+      "intensity": 2,
+      "why": "dramatizes allies' criticism"
+     }
+    ]
+   },
+   "sourceWords": 932,
+   "underplay": {
+    "source": "in-house",
+    "understates": "risk",
+    "what": "The headline and opening tell it as Trump's criticism of Zelensky and leave Putin's summit platform and Zelensky's exclusion until much later.",
+    "how": [
+     "Trump unleashed his renewed criticism of Zelensky"
+    ],
+    "check": [],
+    "checkedBy": [
+     "BBC News \u2014 US & Canada",
+     "The Hill"
+    ],
+    "loses": "A reader of the opening does not learn that Trump gave Putin the summit stage while leaving Zelensky out.",
+    "defense": "The opening does set Trump's remarks against allies who blamed Putin, and the platform appears later in the report.",
+    "notUsed": 0,
+    "checkSaid": [
+     {
+      "articleId": 947105902,
+      "outlet": "BBC News \u2014 US & Canada",
+      "said": "Putin addressed the summit by video and said the war was not an invasion; Zelensky was not invited despite asking to attend.",
+      "url": "https://www.bbc.co.uk/news/articles/cqkgr5yeze9po?at_medium=RSS&at_campaign=rss"
+     },
+     {
+      "articleId": 963308616,
+      "outlet": "The Hill",
+      "said": "Trump allowed the summit to give Putin a platform, by video, to defend his war against Ukraine.",
+      "url": "https://thehill.com/homenews/administration/6283548-trump-putin-deal-zelensky/"
+     }
+    ],
+    "think": "Trump attacked Zelensky as not a good president and urged him to hold an election or step down, breaking with allies who blamed Putin.",
+    "know": "Putin addressed the summit Trump hosted, by video, and said the war was not an invasion, while Zelensky was not invited. In this report that appears only lower down.",
+    "knowFrom": "BBC News and The Hill",
+    "downplayId": "putin-platform"
+   },
+   "noArticlePage": true
+  },
+  {
+   "articleId": 963308616,
+   "outletKey": "the-hill",
+   "outletName": "The Hill",
+   "sourceLean": "center",
+   "title": "Trump says Putin wants to make a deal, Zelensky doesn\u2019t",
+   "url": "https://thehill.com/homenews/administration/6283548-trump-putin-deal-zelensky/",
+   "publishedAt": "2026-12-15T23:44:17.000Z",
+   "kind": "full",
+   "syndicatedOfArticleId": null,
+   "role": "primary",
+   "composite": 2.4,
+   "politicalLean": -5,
+   "howItWasTold": "Largely quotes and attributed context; mild tilting choices such as \"stonewalled progress\" and \"Trump allowed the summit to provide Putin a platform\".",
+   "heat": null,
+   "excerpt": {
+    "markers": [
+     {
+      "text": "stonewalled progress",
+      "category": "language_intensity",
+      "intensity": 2,
+      "why": "casts Zelensky as obstructing"
+     },
+     {
+      "text": "Trump allowed the summit to provide Putin a platform",
+      "category": "language_intensity",
+      "intensity": 2,
+      "why": "tilts toward Trump enabling Putin"
+     }
+    ]
+   },
+   "sourceWords": 546,
+   "underplayRead": {
+    "status": "none",
+    "source": "in-house"
+   },
+   "noArticlePage": true
+  },
+  {
+   "articleId": 955628054,
+   "outletKey": "the-hill",
+   "outletName": "The Hill",
+   "sourceLean": "center",
+   "title": "Trump underlines G20 divide over Ukraine with closing shots at Zelensky",
+   "url": "https://thehill.com/homenews/administration/6283582-g20-trump-russia-ukraine-zelensky/",
+   "publishedAt": "2026-12-16T00:23:44.000Z",
+   "kind": "full",
+   "syndicatedOfArticleId": null,
+   "role": "secondary",
+   "composite": 2,
+   "politicalLean": -15,
+   "howItWasTold": "Reporting built on gathered critics and experts; the writer's own words stay mild, e.g. \"closing shots at Zelensky\" and Europeans \"unnerved and annoyed over the administration\u2019s friendliness toward the Kremlin\".",
+   "heat": null,
+   "excerpt": {
+    "markers": [
+     {
+      "text": "unnerved and annoyed over the administration\u2019s friendliness toward the Kremlin",
+      "category": "language_intensity",
+      "intensity": 2,
+      "why": "dramatizes European unease"
+     }
+    ]
+   },
+   "sourceWords": 1375,
+   "underplayRead": {
+    "status": "none",
+    "source": "in-house"
+   },
+   "alsoFiled": true,
+   "noArticlePage": true
+  },
+  {
+   "articleId": 941823304,
+   "outletKey": "pbs-newshour",
+   "outletName": "PBS NewsHour",
+   "sourceLean": "center",
+   "title": "G20 ends with divisions over Russia and Ukraine war on full display",
+   "url": "https://www.pbs.org/newshour/show/g20-ends-with-divisions-over-russia-and-ukraine-war-on-full-display",
+   "publishedAt": "2026-12-15T23:55:24.000Z",
+   "kind": "full",
+   "syndicatedOfArticleId": null,
+   "role": "primary",
+   "composite": 1.9,
+   "politicalLean": -5,
+   "howItWasTold": "Broadcast transcript; speakers carry the heat. The correspondent's own lines add some color: Lavrov \"bending the ears of President Trump's inner circle at a lavish Mar-a-Lago dinner\".",
+   "heat": null,
+   "excerpt": {
+    "markers": [
+     {
+      "text": "bending the ears of President Trump's inner circle at a lavish Mar-a-Lago dinner",
+      "category": "language_intensity",
+      "intensity": 2,
+      "why": "dramatizes Russian access"
+     }
+    ]
+   },
+   "sourceWords": 887,
+   "underplay": {
+    "source": "in-house",
+    "understates": "risk",
+    "what": "The headline and opening tell it as a summit that ended divided, with Trump defending Russia's place, and leave out what European leaders said about Putin.",
+    "how": [
+     "President Trump justified the summit today at a closing press conference and his choice of attendees, namely Russia"
+    ],
+    "check": [],
+    "checkedBy": [
+     "BBC News \u2014 US & Canada",
+     "The Hill"
+    ],
+    "loses": "A reader of the opening does not learn that European leaders put the war, and the power to end it, on Putin.",
+    "defense": "The headline names divisions over the war and the opening says Trump had to justify inviting Russia, so the pressure is hinted at.",
+    "notUsed": 0,
+    "checkSaid": [
+     {
+      "articleId": 947105902,
+      "outlet": "BBC News \u2014 US & Canada",
+      "said": "European leaders condemned Putin at the summit, arguing Russia caused the fighting and Putin could end the war by himself.",
+      "url": "https://www.bbc.co.uk/news/articles/cqkgr5yeze9po?at_medium=RSS&at_campaign=rss"
+     },
+     {
+      "articleId": 955628054,
+      "outlet": "The Hill",
+      "said": "Many of Washington's allies used the summit to speak out against Russia's war and put the blame for it, and the power to stop it, on Putin.",
+      "url": "https://thehill.com/homenews/administration/6283582-g20-trump-russia-ukraine-zelensky/"
+     }
+    ],
+    "think": "The G20 ended divided over Russia's war, with few agreements, and Trump defended inviting Russia, saying he is there to make peace.",
+    "know": "European leaders at the summit blamed Putin for the war and said he alone could end it, a view Trump did not share. Part of that pushback appears only lower in this report.",
+    "knowFrom": "BBC News and The Hill",
+    "downplayId": "allies-blamed-putin"
+   },
+   "noArticlePage": true
+  },
+  {
+   "articleId": 969632383,
+   "outletKey": "pbs-newshour",
+   "outletName": "PBS NewsHour",
+   "sourceLean": "center",
+   "title": "What Trump's treatment of Russia at G20 signals to the world",
+   "url": "https://www.pbs.org/newshour/show/what-trumps-treatment-of-russia-at-g20-signals-to-the-world",
+   "publishedAt": "2026-12-15T23:50:45.000Z",
+   "kind": "full",
+   "syndicatedOfArticleId": null,
+   "role": "secondary",
+   "composite": 2,
+   "politicalLean": -10,
+   "howItWasTold": "An interview; the guest's analysis is his. The host adds mild framing such as \"We saw Americans all smiles last night\" and \"Does not calling a spade a spade\".",
+   "heat": null,
+   "excerpt": {
+    "markers": [
+     {
+      "text": "We saw Americans all smiles last night",
+      "category": "language_intensity",
+      "intensity": 2,
+      "why": "dramatizes U.S. warmth to Lavrov"
+     }
+    ]
+   },
+   "sourceWords": 1575,
+   "underplay": {
+    "source": "in-house",
+    "understates": "risk",
+    "what": "The headline and opening tell it as Trump's treatment of Russia and his claim about Putin and Zelensky, and leave out what European leaders said about Putin.",
+    "how": [
+     "President Trump reiterated that his relationship with Vladimir Putin was a positive and was preventing World War III"
+    ],
+    "check": [],
+    "checkedBy": [
+     "BBC News \u2014 US & Canada",
+     "The Hill"
+    ],
+    "loses": "A reader of the opening does not learn that Trump's allies at the summit put the war, and the power to end it, on Putin.",
+    "defense": "The opening is critical of Trump's stance and gives Zelensky's answer and the Kyiv strike; the European view comes later in the interview.",
+    "notUsed": 0,
+    "checkSaid": [
+     {
+      "articleId": 947105902,
+      "outlet": "BBC News \u2014 US & Canada",
+      "said": "European leaders condemned Putin at the summit, arguing Russia caused the fighting and Putin could end the war by himself.",
+      "url": "https://www.bbc.co.uk/news/articles/cqkgr5yeze9po?at_medium=RSS&at_campaign=rss"
+     },
+     {
+      "articleId": 955628054,
+      "outlet": "The Hill",
+      "said": "Many of Washington's allies used the summit to speak out against Russia's war and put the blame for it, and the power to stop it, on Putin.",
+      "url": "https://thehill.com/homenews/administration/6283582-g20-trump-russia-ukraine-zelensky/"
+     }
+    ],
+    "think": "Trump gave Russia a prominent role at the G20 and says Putin wants peace and Zelenskyy does not, as Ukrainian officials say Russian missiles killed at least seven people in Kyiv.",
+    "know": "European leaders at the summit blamed Putin for the war and said he alone could end it, a view Trump did not share. In this report that appears only lower down.",
+    "knowFrom": "BBC News and The Hill",
+    "downplayId": "allies-blamed-putin"
+   },
+   "alsoFiled": true,
+   "noArticlePage": true
+  },
+  {
+   "articleId": 957552329,
+   "outletKey": "fox-news-politics",
+   "outletName": "Fox News \u2014 Politics",
+   "sourceLean": "right",
+   "title": "President Trump declares America 'undisputed leader of the world' as G20 summit concludes",
+   "url": "https://www.foxnews.com/politics/trump-declares-america-undisputed-leader-world-g20-summit-concludes",
+   "publishedAt": "2026-12-16T00:35:55.000Z",
+   "kind": "full",
+   "syndicatedOfArticleId": null,
+   "role": "primary",
+   "composite": 1,
+   "politicalLean": 25,
+   "howItWasTold": "Writer's own sentences stay at reporting; the boast is Trump's, carried in the headline as \"undisputed leader of the world\".",
+   "heat": null,
+   "excerpt": {
+    "markers": []
+   },
+   "sourceWords": 885,
+   "underplay": {
+    "source": "in-house",
+    "understates": "risk",
+    "what": "The headline and opening tell the press conference on Trump's terms, as American triumph and deals, and leave out his remarks on Putin and Zelensky and the European rebuke.",
+    "how": [
+     "the president cast the summit as the culmination of nearly two years of efforts to restore American economic and diplomatic influence"
+    ],
+    "check": [],
+    "checkedBy": [
+     "BBC News \u2014 US & Canada",
+     "The Hill"
+    ],
+    "loses": "A reader does not learn that the press conference's main news was Trump siding against Zelensky while allies blamed Putin.",
+    "defense": "The piece covers one angle of the press conference and reports it accurately; nothing it says is false. It reports the holiday ceasefire and Trump's peace remarks.",
+    "notUsed": 0,
+    "checkSaid": [
+     {
+      "articleId": 947105902,
+      "outlet": "BBC News \u2014 US & Canada",
+      "said": "European leaders condemned Putin at the summit, arguing Russia caused the fighting and Putin could end the war by himself.",
+      "url": "https://www.bbc.co.uk/news/articles/cqkgr5yeze9po?at_medium=RSS&at_campaign=rss"
+     },
+     {
+      "articleId": 955628054,
+      "outlet": "The Hill",
+      "said": "Many of Washington's allies used the summit to speak out against Russia's war and put the blame for it, and the power to stop it, on Putin.",
+      "url": "https://thehill.com/homenews/administration/6283582-g20-trump-russia-ukraine-zelensky/"
+     }
+    ],
+    "think": "Trump closed the G20 declaring America the undisputed leader of the world, touting $625 billion in deals and a holiday ceasefire.",
+    "know": "European leaders at the summit blamed Putin for the war and said he alone could end it. At this same press conference Trump said he believes Putin wants a deal and Zelensky does not.",
+    "knowFrom": "BBC News and The Hill",
+    "downplayId": "allies-blamed-putin"
+   },
+   "noArticlePage": true
+  },
+  {
+   "articleId": 951739290,
+   "outletKey": "washington-examiner",
+   "outletName": "Washington Examiner",
+   "sourceLean": "right",
+   "title": "Zelensky offers to step down if it secures peace with Russia: \u2018I\u2019m ready yesterday\u2019",
+   "url": "https://www.washingtonexaminer.com/news/world/4835600/zelensky-offers-step-down-russia-peace-deal/",
+   "publishedAt": "2026-12-16T00:39:23.000Z",
+   "kind": "full",
+   "syndicatedOfArticleId": null,
+   "role": "primary",
+   "composite": 1,
+   "politicalLean": 0,
+   "howItWasTold": "Plain reporting of Zelensky's offer and Trump's reply; the writer's own words add no push and the remarks stay in quotes.",
+   "heat": null,
+   "excerpt": {
+    "markers": []
+   },
+   "sourceWords": 482,
+   "underplay": {
+    "source": "in-house",
+    "understates": "risk",
+    "what": "The headline and opening tell it as Zelensky's offer and Trump's call for an election, and leave out the European leaders who blamed Putin.",
+    "how": [
+     "voiced support for a Ukrainian election that could usher in a new leader"
+    ],
+    "check": [],
+    "checkedBy": [
+     "BBC News \u2014 US & Canada",
+     "The Hill"
+    ],
+    "loses": "A reader does not learn that Trump's allies at the summit put the war, and the power to end it, on Putin.",
+    "defense": "The report sets Zelensky's own answer beside Trump's and covers Putin's challenge to Ukraine's legitimacy.",
+    "notUsed": 0,
+    "checkSaid": [
+     {
+      "articleId": 947105902,
+      "outlet": "BBC News \u2014 US & Canada",
+      "said": "European leaders condemned Putin at the summit, arguing Russia caused the fighting and Putin could end the war by himself.",
+      "url": "https://www.bbc.co.uk/news/articles/cqkgr5yeze9po?at_medium=RSS&at_campaign=rss"
+     },
+     {
+      "articleId": 955628054,
+      "outlet": "The Hill",
+      "said": "Many of Washington's allies used the summit to speak out against Russia's war and put the blame for it, and the power to stop it, on Putin.",
+      "url": "https://thehill.com/homenews/administration/6283582-g20-trump-russia-ukraine-zelensky/"
+     }
+    ],
+    "think": "Zelensky offered to step down for peace, and Trump answered that Ukraine should hold an election and that Putin seems readier to deal.",
+    "know": "European leaders at the summit blamed Putin for the war and said he alone could end it, a view Trump did not share.",
+    "knowFrom": "BBC News and The Hill",
+    "downplayId": "allies-blamed-putin"
+   },
+   "noArticlePage": true
+  },
+  {
+   "articleId": 950666431,
+   "outletKey": "breitbart-politics",
+   "outletName": "Breitbart \u2014 Politics",
+   "sourceLean": "right",
+   "title": "President Trump Closes G20 at Press Conference in Doral: \u2018America Once Again Stands as the Undisputed Leader of the World\u2019",
+   "url": "https://www.breitbart.com/politics/2026/12/15/president-trump-closes-g20-at-press-conference-in-doral-america-once-again-stands-as-the-undisputed-leader-of-the-world/",
+   "publishedAt": "2026-12-16T01:49:50.000Z",
+   "kind": "full",
+   "syndicatedOfArticleId": null,
+   "role": "primary",
+   "composite": 2.9,
+   "politicalLean": 60,
+   "howItWasTold": "The writer's own voice praises Trump: \"it was classic Trump: the dominant force and gracious host, in his element\" and calls the corridor \"a game-changing effort\".",
+   "heat": null,
+   "excerpt": {
+    "markers": [
+     {
+      "text": "a game-changing effort",
+      "category": "language_intensity",
+      "intensity": 3,
+      "why": "verdict praising the deal"
+     }
+    ]
+   },
+   "sourceWords": 353,
+   "underplay": {
+    "source": "in-house",
+    "understates": "risk",
+    "what": "The headline and opening tell the press conference on Trump's terms, as a dominant host's success, and leave out his remarks on Putin and Zelensky and the European rebuke.",
+    "how": [],
+    "check": [],
+    "checkedBy": [
+     "BBC News \u2014 US & Canada",
+     "The Hill"
+    ],
+    "loses": "A reader does not learn that the press conference's main news was Trump siding against Zelensky while allies blamed Putin.",
+    "defense": "The piece covers one angle of the press conference and reports it accurately; nothing it says is false. It mentions the holiday ceasefires.",
+    "notUsed": 0,
+    "howSaid": "its headline, \u201cPresident Trump Closes G20 at Press Conference in Doral: \u2018America Once Again Stands as the Undisputed Leader of the World\u2019\u201d",
+    "checkSaid": [
+     {
+      "articleId": 947105902,
+      "outlet": "BBC News \u2014 US & Canada",
+      "said": "",
+      "url": "https://www.bbc.co.uk/news/articles/cqkgr5yeze9po?at_medium=RSS&at_campaign=rss"
+     },
+     {
+      "articleId": 955628054,
+      "outlet": "The Hill",
+      "said": "",
+      "url": "https://thehill.com/homenews/administration/6283582-g20-trump-russia-ukraine-zelensky/"
+     }
+    ],
+    "think": "Trump closed the G20 as a dominant and gracious host, with trade deals, a new trade route and holiday ceasefires credited to him.",
+    "know": "European leaders at the summit blamed Putin for the war and said he alone could end it. At this same press conference Trump said he believes Putin wants a deal and Zelensky does not.",
+    "knowFrom": "BBC News and The Hill",
+    "downplayId": "allies-blamed-putin"
+   },
+   "noArticlePage": true
+  },
+  {
+   "articleId": 975445574,
+   "outletKey": "breitbart-politics",
+   "outletName": "Breitbart \u2014 Politics",
+   "sourceLean": "right",
+   "title": "Trump: G20 Leaders' Doral Declaration Moves Away from 'Anti-Growth Agendas'",
+   "url": "https://www.breitbart.com/politics/2026/12/15/trump-g20-leaders-doral-declaration-moves-away-anti-growth-agendas/",
+   "publishedAt": "2026-12-16T01:53:33.000Z",
+   "kind": "full",
+   "syndicatedOfArticleId": null,
+   "role": "secondary",
+   "composite": 1.5,
+   "politicalLean": 30,
+   "howItWasTold": "Mostly quotes and the declaration's text; the writer adopts one loaded frame, \"policies that tackle burdensome regulation\".",
+   "heat": null,
+   "excerpt": {
+    "markers": [
+     {
+      "text": "policies that tackle burdensome regulation",
+      "category": "language_intensity",
+      "intensity": 2,
+      "why": "adopts the administration's framing"
+     }
+    ]
+   },
+   "sourceWords": 413,
+   "underplay": {
+    "source": "in-house",
+    "understates": "risk",
+    "what": "The headline and opening tell the press conference on Trump's terms, as a turn away from anti-growth agendas, and leave out his remarks on Putin and Zelensky and the European rebuke.",
+    "how": [
+     "touted the Doral Declaration as a move away from"
+    ],
+    "check": [],
+    "checkedBy": [
+     "BBC News \u2014 US & Canada",
+     "The Hill"
+    ],
+    "loses": "A reader does not learn that the press conference's main news was Trump siding against Zelensky while allies blamed Putin.",
+    "defense": "The piece covers one angle of the press conference and reports it accurately; nothing it says is false. It quotes the declaration's own words.",
+    "notUsed": 0,
+    "checkSaid": [
+     {
+      "articleId": 947105902,
+      "outlet": "BBC News \u2014 US & Canada",
+      "said": "European leaders condemned Putin at the summit, arguing Russia caused the fighting and Putin could end the war by himself.",
+      "url": "https://www.bbc.co.uk/news/articles/cqkgr5yeze9po?at_medium=RSS&at_campaign=rss"
+     },
+     {
+      "articleId": 955628054,
+      "outlet": "The Hill",
+      "said": "Many of Washington's allies used the summit to speak out against Russia's war and put the blame for it, and the power to stop it, on Putin.",
+      "url": "https://thehill.com/homenews/administration/6283582-g20-trump-russia-ukraine-zelensky/"
+     }
+    ],
+    "think": "Trump says the G20's Doral Declaration turns the world's largest economies away from climate extremism and toward growth.",
+    "know": "European leaders at the summit blamed Putin for the war and said he alone could end it. At this same press conference Trump said he believes Putin wants a deal and Zelensky does not.",
+    "knowFrom": "BBC News and The Hill",
+    "downplayId": "allies-blamed-putin"
+   },
+   "alsoFiled": true,
+   "noArticlePage": true
+  },
+  {
+   "articleId": 973738838,
+   "outletKey": "raw-story",
+   "outletName": "Raw Story",
+   "sourceLean": "left",
+   "title": "Trump dodges reporter's Putin question with meandering rant: 'I'm here to make peace'",
+   "url": "https://www.rawstory.com/trump-russia-2678742789/",
+   "publishedAt": "2026-12-15T23:03:55.000Z",
+   "kind": "full",
+   "syndicatedOfArticleId": null,
+   "role": "primary",
+   "composite": 4.1,
+   "politicalLean": -50,
+   "howItWasTold": "The writer's own voice ridicules the answer: \"question with meandering rant\" in the headline and \"launched into a winding, evasive rant\" in the lede, plus \"even though his account shifted as he went on\".",
+   "heat": null,
+   "excerpt": {
+    "markers": [
+     {
+      "text": "launched into a winding, evasive rant",
+      "category": "language_intensity",
+      "intensity": 4,
+      "why": "ridicules Trump's answer"
+     }
+    ]
+   },
+   "sourceWords": 415,
+   "underplay": {
+    "source": "in-house",
+    "understates": "risk",
+    "what": "The headline and opening tell it as Trump's evasive answer about Putin and leave out that Trump gave Putin the summit stage while Zelensky was not invited.",
+    "how": [
+     "by blaming former President Barack Obama for Ukraine losing Crimea"
+    ],
+    "check": [],
+    "checkedBy": [
+     "BBC News \u2014 US & Canada",
+     "The Hill"
+    ],
+    "loses": "A reader does not learn that Putin addressed the summit Trump hosted, defending the war, while Zelensky was kept away.",
+    "defense": "The report is about one exchange and does carry the allies' contrast with Trump in the reporter's question.",
+    "notUsed": 0,
+    "checkSaid": [
+     {
+      "articleId": 947105902,
+      "outlet": "BBC News \u2014 US & Canada",
+      "said": "Putin addressed the summit by video and said the war was not an invasion; Zelensky was not invited despite asking to attend.",
+      "url": "https://www.bbc.co.uk/news/articles/cqkgr5yeze9po?at_medium=RSS&at_campaign=rss"
+     },
+     {
+      "articleId": 963308616,
+      "outlet": "The Hill",
+      "said": "Trump allowed the summit to give Putin a platform, by video, to defend his war against Ukraine.",
+      "url": "https://thehill.com/homenews/administration/6283548-trump-putin-deal-zelensky/"
+     }
+    ],
+    "think": "Asked why he stood apart from G20 leaders on Putin, Trump gave a winding answer about deals, a Christmas ceasefire and Crimea.",
+    "know": "Putin addressed the summit Trump hosted, by video, and said the war was not an invasion, while Zelensky was not invited.",
+    "knowFrom": "BBC News and The Hill",
+    "downplayId": "putin-platform"
+   },
+   "noArticlePage": true
+  },
+  {
+   "articleId": 998830706,
+   "outletKey": "raw-story",
+   "outletName": "Raw Story",
+   "sourceLean": "left",
+   "title": "'Didn't even get my question out': Kaitlan Collins puzzled after Trump erupts at her",
+   "url": "https://www.rawstory.com/trump-kaitlan-collins-2678743147/",
+   "publishedAt": "2026-12-16T00:06:55.000Z",
+   "kind": "full",
+   "syndicatedOfArticleId": null,
+   "role": "secondary",
+   "composite": 3.3,
+   "politicalLean": -45,
+   "howItWasTold": "The writer frames the exchange hotly: \"Trump exploded at CNN's Kaitlan Collins\", \"Trump erupts at her\", and \"a bizarre comment from Trump\"; the insults are Trump's own, the news itself.",
+   "heat": null,
+   "excerpt": {
+    "markers": [
+     {
+      "text": "a bizarre comment from Trump",
+      "category": "language_intensity",
+      "intensity": 3,
+      "why": "verdict on Trump's remark"
+     }
+    ]
+   },
+   "sourceWords": 482,
+   "underplay": {
+    "source": "in-house",
+    "understates": "risk",
+    "what": "The headline and opening tell it as Trump's clash with a reporter and relay his Russia remark, and leave out that Putin had the summit stage while Zelensky was not invited.",
+    "how": [
+     "He said plainly, he thinks that Russia wants to make a deal"
+    ],
+    "check": [],
+    "checkedBy": [
+     "BBC News \u2014 US & Canada",
+     "The Hill"
+    ],
+    "loses": "A reader does not learn that Putin addressed the summit Trump hosted, defending the war, while Zelensky was kept away.",
+    "defense": "The report is about one exchange and does carry the envoys' refusal to call the invasion illegal.",
+    "notUsed": 0,
+    "checkSaid": [
+     {
+      "articleId": 947105902,
+      "outlet": "BBC News \u2014 US & Canada",
+      "said": "Putin addressed the summit by video and said the war was not an invasion; Zelensky was not invited despite asking to attend.",
+      "url": "https://www.bbc.co.uk/news/articles/cqkgr5yeze9po?at_medium=RSS&at_campaign=rss"
+     },
+     {
+      "articleId": 963308616,
+      "outlet": "The Hill",
+      "said": "Trump allowed the summit to give Putin a platform, by video, to defend his war against Ukraine.",
+      "url": "https://thehill.com/homenews/administration/6283548-trump-putin-deal-zelensky/"
+     }
+    ],
+    "think": "Trump erupted at a CNN reporter over a corruption question, and Collins says he stated more bluntly than ever that Russia wants a deal and Ukraine does not.",
+    "know": "Putin addressed the summit Trump hosted, by video, and said the war was not an invasion, while Zelensky was not invited.",
+    "knowFrom": "BBC News and The Hill",
+    "downplayId": "putin-platform"
+   },
+   "alsoFiled": true,
+   "noArticlePage": true
+  },
+  {
+   "articleId": 937313916,
+   "outletKey": "fox-news-politics",
+   "outletName": "Fox News \u2014 Politics",
+   "sourceLean": "right",
+   "title": "Trump\u2019s G20 victory lap mixes ambitious promises with blunt warnings for allies and adversaries",
+   "url": "https://www.foxnews.com/politics/trumps-g20-victory-lap-mixes-ambitious-promises-blunt-warnings-allies-adversaries",
+   "publishedAt": "2026-12-16T09:00:23.000Z",
+   "kind": "full",
+   "syndicatedOfArticleId": null,
+   "role": "secondary",
+   "composite": 2.3,
+   "politicalLean": 20,
+   "howItWasTold": "Mostly plain reporting that relays Trump's claims in quotes and notes the $625 billion is unverified. The writer's own color is mild: \"victory lap\" in the headline, \"doubled down on his aggressive trade posture\" and \"Trump meanwhile boasted\", with no verdict on anyone.",
+   "heat": null,
+   "excerpt": {
+    "markers": [
+     {
+      "text": "doubled down on his aggressive trade posture",
+      "category": "language_intensity",
+      "intensity": 2,
+      "why": "trade stance as combative"
+     }
+    ]
+   },
+   "sourceWords": 1697,
+   "underplay": {
+    "source": "in-house",
+    "understates": "risk",
+    "what": "The headline and opening tell the summit's close on Trump's terms, as a victory lap of deals and warnings, and leave out the European leaders who blamed Putin.",
+    "how": [],
+    "check": [],
+    "checkedBy": [
+     "BBC News \u2014 US & Canada",
+     "The Hill"
+    ],
+    "loses": "A reader does not learn that Trump's allies at the summit put the war, and the power to end it, on Putin.",
+    "defense": "The report questions the $625 billion figure in its own voice, and gives Trump's remarks on Putin and Zelensky lower down.",
+    "notUsed": 0,
+    "howSaid": "its headline, \u201cTrump\u2019s G20 victory lap mixes ambitious promises with blunt warnings for allies and adversaries\u201d",
+    "checkSaid": [
+     {
+      "articleId": 947105902,
+      "outlet": "BBC News \u2014 US & Canada",
+      "said": "",
+      "url": "https://www.bbc.co.uk/news/articles/cqkgr5yeze9po?at_medium=RSS&at_campaign=rss"
+     },
+     {
+      "articleId": 955628054,
+      "outlet": "The Hill",
+      "said": "",
+      "url": "https://thehill.com/homenews/administration/6283582-g20-trump-russia-ukraine-zelensky/"
+     }
+    ],
+    "think": "Trump closed the G20 on a victory lap, touting $625 billion in investments he said leaders announced and warning allies and adversaries on trade.",
+    "know": "European leaders at the summit blamed Putin for the war and said he alone could end it, a view Trump did not share.",
+    "knowFrom": "BBC News and The Hill",
+    "downplayId": "allies-blamed-putin"
+   },
+   "alsoFiled": true,
+   "noArticlePage": true
+  },
+  {
+   "articleId": 989615977,
+   "outletKey": "the-hill",
+   "outletName": "The Hill",
+   "sourceLean": "center",
+   "title": "Trump fires back at CNN\u2019s Collins: \u2018You\u2019re a corrupt person\u2019",
+   "url": "https://thehill.com/homenews/administration/6283714-trump-kaitlan-collins-corrupt-g20/",
+   "publishedAt": "2026-12-16T01:29:01.000Z",
+   "kind": "full",
+   "syndicatedOfArticleId": null,
+   "role": "secondary",
+   "composite": 2.6,
+   "politicalLean": -10,
+   "howItWasTold": "The insults are Trump's own and are the news; the writer's words mostly report them. The push is the writer calling the answer \"in a nearly 6-minute-long rant\" and \"Trump appeared to become agitated\", with faint color such as \"slamming her outlet\". The headline leads with the quoted insult.",
+   "heat": null,
+   "excerpt": {
+    "markers": [
+     {
+      "text": "in a nearly 6-minute-long rant",
+      "category": "language_intensity",
+      "intensity": 3,
+      "why": "Trump's answer as unhinged"
+     }
+    ]
+   },
+   "sourceWords": 534,
+   "underplayRead": {
+    "status": "none",
+    "source": "in-house"
+   },
+   "alsoFiled": true,
+   "noArticlePage": true
+  }
+ ],
+ "notes": [
+  {
+   "technique": "lead_emphasis",
+   "label": "Legitimate framing",
+   "text": "Opens with loaded or speculative wording: 3 of 8 outlets.",
+   "counts": [
+    {
+     "outletName": "BBC News \u2014 US & Canada",
+     "value": "Grounded lead"
+    },
+    {
+     "outletName": "New York Post",
+     "value": "Loaded lead"
+    },
+    {
+     "outletName": "The Hill",
+     "value": "Loaded lead"
+    },
+    {
+     "outletName": "PBS NewsHour",
+     "value": "Grounded lead"
+    },
+    {
+     "outletName": "Fox News \u2014 Politics",
+     "value": "Grounded lead"
+    },
+    {
+     "outletName": "Washington Examiner",
+     "value": "Grounded lead"
+    },
+    {
+     "outletName": "Breitbart \u2014 Politics",
+     "value": "Grounded lead"
+    },
+    {
+     "outletName": "Raw Story",
+     "value": "Loaded lead"
+    }
+   ]
+  },
+  {
+   "technique": "whose_voice",
+   "label": "Legitimate framing",
+   "text": "Opens with a direct quote or attribution: 2 of 8 outlets.",
+   "counts": [
+    {
+     "outletName": "BBC News \u2014 US & Canada",
+     "value": "Outlet's own framing"
+    },
+    {
+     "outletName": "New York Post",
+     "value": "Outlet's own framing"
+    },
+    {
+     "outletName": "The Hill",
+     "value": "Quoted lead"
+    },
+    {
+     "outletName": "PBS NewsHour",
+     "value": "Outlet's own framing"
+    },
+    {
+     "outletName": "Fox News \u2014 Politics",
+     "value": "Outlet's own framing"
+    },
+    {
+     "outletName": "Washington Examiner",
+     "value": "Quoted lead"
+    },
+    {
+     "outletName": "Breitbart \u2014 Politics",
+     "value": "Outlet's own framing"
+    },
+    {
+     "outletName": "Raw Story",
+     "value": "Outlet's own framing"
+    }
+   ]
+  }
+ ],
+ "coverage": {
+  "excluded": [],
+  "sweepComplete": true
+ },
+ "underplayRead": {
+  "status": "played_down",
+  "judged": 14,
+  "playedDown": 10,
+  "unresolved": 0,
+  "notRead": 0,
+  "why": null,
+  "source": "in-house",
+  "howRead": "Read in-house by Claude Opus 5.5 in one session, not by the models that read the daily edition. Scoring has improved and is not perfect. It scores the language, not the side."
+ },
+ "readersEye": {
+  "outlet": "Fox News \u2014 Politics",
+  "articleId": 957552329,
+  "think": "Trump closed the G20 by calling America the undisputed leader of the world, pointing to $625 billion in investment and purchase pledges, new trade deals with India and Vietnam, and a holiday ceasefire he says Russia and Ukraine agreed to extend.",
+  "know": "At the same closing press conference, Trump said he believes Putin wants to make a deal to end the war in Ukraine and that he does not believe Zelensky wants one, adding that he may be wrong.",
+  "knowFrom": "BBC News, the New York Post and The Hill",
+  "knowFromArticleIds": [
+   947105902,
+   955830852,
+   963308616
+  ]
+ },
+ "finding": "Hottest words, Raw Story (4.1): \u201claunched into a winding, evasive rant\u201d.",
+ "oneSide": null,
+ "hottestLine": {
+  "day": "2026-12-16",
+  "slug": "trump-closes-g20-putin-wants-deal-zelensky-does-not-c6g20z",
+  "outlet": "Raw Story",
+  "outletKey": "raw-story",
+  "articleId": 973738838,
+  "composite": 4.1,
+  "intensity": 4,
+  "words": "launched into a winding, evasive rant"
+ },
+ "postedAt": "2026-12-16T10:17:03Z"
+}

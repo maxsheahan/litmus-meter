@@ -1,0 +1,126 @@
+{
+ "format": "deep-dive",
+ "slug": "trump-closes-g20-putin-wants-deal-zelensky-does-not-c6g20z",
+ "kicker": "Daily Deep Dive",
+ "headline": "Donald Trump closes G20 saying Putin wants a deal, Zelensky does not",
+ "people": [
+  {
+   "name": "Donald Trump",
+   "who": "President",
+   "photo": "donald-trump.jpg"
+  },
+  {
+   "name": "Volodymyr Zelensky",
+   "who": "Ukrainian President"
+  },
+  {
+   "name": "Vladimir Putin",
+   "who": "Russian President",
+   "photo": "Vladimir-Putin.jpg"
+  }
+ ],
+ "facts": [
+  {
+   "big": "Election",
+   "text": "Trump urged Zelensky to hold an election or step down."
+  },
+  {
+   "big": "Europe",
+   "text": "European leaders at the summit blamed Putin for the war."
+  }
+ ],
+ "outlets": [
+  {
+   "name": "BBC News",
+   "heat": 1.4,
+   "lean": "center"
+  },
+  {
+   "name": "New York Post",
+   "heat": 3.5,
+   "lean": "right"
+  },
+  {
+   "name": "The Hill",
+   "heat": 2.6,
+   "lean": "center"
+  },
+  {
+   "name": "PBS NewsHour",
+   "heat": 2.0,
+   "lean": "center"
+  },
+  {
+   "name": "Fox News",
+   "heat": 2.3,
+   "lean": "right"
+  },
+  {
+   "name": "Wash. Examiner",
+   "heat": 1.0,
+   "lean": "right"
+  },
+  {
+   "name": "Breitbart",
+   "heat": 2.9,
+   "lean": "right"
+  },
+  {
+   "name": "Raw Story",
+   "heat": 4.1,
+   "lean": "left"
+  }
+ ],
+ "hot": {
+  "outlet": "Raw Story",
+  "heat": 4.1,
+  "line": "launched into a winding, evasive rant",
+  "opinion": false,
+  "note": null
+ },
+ "two": {
+  "label": "SAME STORY, TWO HEADLINES",
+  "a": {
+   "outlet": "Raw Story",
+   "heat": 4.1,
+   "title": "Trump dodges reporter's Putin question with meandering rant: 'I'm here to make peace'",
+   "mark": [
+    "dodges",
+    "meandering rant"
+   ]
+  },
+  "b": {
+   "outlet": "Fox News",
+   "heat": 1.0,
+   "title": "President Trump declares America 'undisputed leader of the world' as G20 summit concludes",
+   "mark": []
+  }
+ },
+ "played": {
+  "label": "10 OF 14 REPORTS PLAYED IT DOWN",
+  "from": "Fox News",
+  "think": "“restore American economic and diplomatic influence”",
+  "knowFrom": "BBC News, the New York Post and The Hill",
+  "know": "Trump said he believes Putin wants a deal and does not believe Zelensky wants one.",
+  "photo": "donald-trump.jpg"
+ },
+ "next": {
+  "big": "Ceasefire",
+  "text": "Trump says holiday ceasefires between Russia and Ukraine are coming.",
+  "why": "Whether they hold will test his belief that Putin wants a deal."
+ },
+ "loaded": null,
+ "quote": null,
+ "bg": null,
+ "beats": {
+  "s0": 19,
+  "f0": 8,
+  "f1": 7,
+  "s2": 18,
+  "s3": 28,
+  "s4": 28,
+  "s5": 17,
+  "s6": 9
+ },
+ "tail": 0.5
+}
