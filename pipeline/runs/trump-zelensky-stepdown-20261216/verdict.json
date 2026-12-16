@@ -1,0 +1,94 @@
+{
+ "verdict": {
+  "score": 3.4,
+  "band": "Mixed Signals",
+  "base": 3.41,
+  "raised": [
+   "3 distinct logical fallacies: Slippery slope, Red herring, Unsupported superlative"
+  ],
+  "dims": {
+   "framing": 3.5,
+   "language": 3.3,
+   "sourcing": 3,
+   "fallacies": 4,
+   "structure": 3.3
+  },
+  "fallacies": [
+   {
+    "name": "Slippery slope",
+    "words": "If you did that, you just start a war and you could, you could be president or whatever it is for forever.",
+    "def": "One step leads straight to catastrophe."
+   },
+   {
+    "name": "Red herring",
+    "words": "So if you can think about Zelensky, he started out with a whole country that if I were president, he'd have the whole country.",
+    "def": "Swaps the question for an easier one to answer."
+   },
+   {
+    "name": "Unsupported superlative",
+    "words": "I wouldn't have even had to make a deal.",
+    "def": "A 'most ever' with nothing to check it against."
+   }
+  ]
+ },
+ "style_name": "Pivots to a tally of losses",
+ "summary_text": "The speaker answered a question about Zelensky's offer to step down by saying Zelensky should do it and should hold an election. The speaker said the United States has held elections during past wars and that delaying elections could let a leader stay in office indefinitely. The speaker claimed Ukraine has about 25 percent less land and that perhaps a million people are dead, injured or institutionalized, while saying nobody knows the exact number. The speaker said that if he had been president, Ukraine would still have all its territory without a deal. He said the war should never have happened and that this angers him.",
+ "why": "The reply turns from the election question to repeated loss figures and graphic images such as \"with no legs, with no arms,\" plus the unsupported counterfactual \"if I were president, he'd have the whole country.\"",
+ "line_stats": {
+  "lines": 20,
+  "score": 2.3,
+  "band": "Grounded",
+  "counts": {
+   "Proportionate": 0,
+   "Grounded": 14,
+   "Mixed Signals": 6,
+   "Running Hot": 0,
+   "Hyperbolic": 0
+  },
+  "hottest": [
+   {
+    "seq": 12,
+    "text": "So if you can think about Zelensky, he started out with a whole country that if I were president, he'd have the whole country.",
+    "score": 3.4,
+    "reason": "The unprovable counterfactual \"if I were president, he'd have the whole country\" is stated as certain, giving the speaker credit for an outcome that never happened."
+   },
+   {
+    "seq": 4,
+    "text": "If you did that, you just start a war and you could, you could be president or whatever it is for forever.",
+    "score": 3.3,
+    "reason": "The line jumps from delaying an election to \"just start a war\" and ruling \"for forever\", a leap that hints at a motive."
+   },
+   {
+    "seq": 13,
+    "text": "I wouldn't have even had to make a deal.",
+    "score": 3.3,
+    "reason": "Completes the claim that had he been president Zelensky would have the whole country without even needing a deal, an unprovable counterfactual offered as fact for self-credit."
+   }
+  ],
+  "calmest": [
+   {
+    "seq": 11,
+    "text": "And he has about 25% less land.",
+    "score": 1.5,
+    "reason": "A plain, hedged figure, \"about 25% less land\", with no loaded adjective. Placed after the casualty lines, it slightly tilts toward Ukraine's weak position."
+   },
+   {
+    "seq": 2,
+    "text": "We've had wars and we've had election through wars.",
+    "score": 1.6,
+    "reason": "A plain historical comparison, \"we've had election through wars,\" offered as an argument against Ukraine's lack of elections, with no loaded words."
+   }
+  ]
+ },
+ "cost_usd": 0,
+ "verdict_runs": [
+  3.3,
+  3.4,
+  3.4
+ ],
+ "style_runs": [
+  "Agrees, then pivots to loss tally",
+  "Pivots to a tally of losses",
+  "Accepts the premise, then pivots to blame"
+ ]
+}

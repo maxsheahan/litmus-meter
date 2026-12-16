@@ -1,0 +1,982 @@
+{
+ "template": "template-meter66.html",
+ "speaker": "Donald Trump",
+ "occasion": "G20 press conference · Dec. 15, 2026",
+ "voice": {
+  "file": "clip.mp4",
+  "video": "clip.mp4",
+  "start": 0.3,
+  "end": 111.86,
+  "fade_out": 0.04,
+  "cut_note": "clip.mp4 = CBS News's own stream of the press conference ('Watch: Trump holds press conference after most consequential G20 summit', on cbsnews.com/live-updates/trump-g20-press-conference-miami/, the page's own HLS stream, 1920x1080), stream seconds 2996.60 to 3108.53 (only stream 2985 to 3130 was downloaded, as src.mp4; clip second t = stream 2996.60 + t). Sound untouched. Picture conformed from CBS's 29.97 fps to a constant 30 fps. Footage in clip 0.30 (5 ms RMS: room tone about -40 dB from stream 2996.3 to 2996.94; Holland's 'Thank you' onset at stream 2996.95, clip 0.35). Footage out clip 111.86 (Trump's 'so much.' ends about clip 111.46; under -45 dB from stream 3108.07 to 3108.86; his next sentence, 'The one bad thing', starts at stream 3108.88 and is outside), audio fade-out 0.04 s. No internal cut by LITMUS: one continuous take of the question, the follow-up and the whole answer on Ukraine. Dropped before the in point: earlier questions. Dropped after: the rest of the answer (immigration, Washington D.C.) and the rest of the press conference."
+ },
+ "source_line": "Video and audio: CBS News, December 15, 2026. Scored by the LITMUS meter on December 16.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "Steve Holland",
+   "text": "Thank you, sir. We at Reuters had an interview with Ukraine President Zelensky today.",
+   "at": 0.4,
+   "until": 6.18,
+   "who": "<b>Steve Holland</b> Reuters"
+  },
+  {
+   "speaker": "Steve Holland",
+   "text": "He said he would be willing to step down and not seek reelection if it would help end the war with Russia.",
+   "at": 6.18,
+   "until": 12.45,
+   "who": "<b>Steve Holland</b> Reuters"
+  },
+  {
+   "speaker": "Steve Holland",
+   "text": "Is this...",
+   "at": 12.5,
+   "until": 12.9,
+   "who": "<b>Steve Holland</b> Reuters"
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "Well, then he should do it. Let him do it. He talks about it.",
+   "at": 12.9,
+   "until": 15.15,
+   "who": "<b>Donald Trump</b> President",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "He should do it",
+   "id": "stepdown-c1",
+   "claim": true,
+   "heat": 2.2,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "pathos",
+   "use": "plain",
+   "call_at": 19.52
+  },
+  {
+   "speaker": "Steve Holland",
+   "text": "Do you take this seriously?",
+   "at": 15.19,
+   "until": 17.0,
+   "who": "<b>Steve Holland</b> Reuters"
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "Well, let him do an election. You know, there's no election.",
+   "at": 17.4,
+   "until": 20.7,
+   "who": "<b>Donald Trump</b> President",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "Let him do an election",
+   "id": "stepdown-c2",
+   "claim": true,
+   "heat": 1.8,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain",
+   "marks": [
+    {
+     "words": "let him do an election",
+     "at0": 18.31,
+     "at1": 19.62
+    }
+   ]
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "We've had wars and we've had election through wars.",
+   "at": 20.74,
+   "until": 23.38,
+   "who": "<b>Donald Trump</b> President",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "Elections through wars",
+   "id": "stepdown-c3",
+   "claim": true,
+   "heat": 1.6,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain",
+   "call_at": 23.38
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "We've had numerous wars where we had elections. We didn't delay the election.",
+   "at": 23.43,
+   "until": 27.36,
+   "who": "<b>Donald Trump</b> President",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "Didn't delay the election",
+   "id": "stepdown-c4",
+   "claim": true,
+   "heat": 1.6,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": {
+    "label": "Repetition",
+    "kind": "move",
+    "words": "numerous wars where we had elections"
+   },
+   "appeal": "logos",
+   "use": "plain",
+   "marks": [
+    {
+     "words": "numerous wars where we had elections",
+     "at0": 23.7,
+     "at1": 25.88
+    }
+   ]
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "If you did that, you just start a war and you could, you could be president or whatever it is for forever.",
+   "at": 27.42,
+   "until": 33.0,
+   "who": "<b>Donald Trump</b> President",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "President for forever",
+   "id": "stepdown-c5",
+   "claim": true,
+   "heat": 3.3,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": "the danger of skipping elections in wartime",
+   "tag": {
+    "label": "Slippery slope",
+    "kind": "fallacy",
+    "words": "you just start a war and you could"
+   },
+   "appeal": "logos",
+   "use": "bigger",
+   "marks": [
+    {
+     "words": "for forever",
+     "at0": 32.08,
+     "at1": 33.39
+    }
+   ]
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "I mean, he's not, look, whether you like it or not, he started out with a whole country, right? A whole country.",
+   "at": 33.08,
+   "until": 42.1,
+   "who": "<b>Donald Trump</b> President",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "Started with a whole country",
+   "id": "stepdown-c6",
+   "claim": true,
+   "heat": 2.2,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": {
+    "label": "Repetition",
+    "kind": "move",
+    "words": "a whole country, right? A whole country"
+   },
+   "appeal": "logos",
+   "use": "plain",
+   "marks": [
+    {
+     "words": "a whole country, right? A whole country",
+     "at0": 38.57,
+     "at1": 41.42
+    }
+   ]
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "And it was surrounded by sea on one and a half sides. A lot of sea, a lot of ocean.",
+   "at": 42.33,
+   "until": 49.8,
+   "who": "<b>Donald Trump</b> President",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "A lot of sea, a lot of ocean",
+   "id": "stepdown-c7",
+   "claim": true,
+   "heat": 1.8,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": {
+    "label": "Repetition",
+    "kind": "move",
+    "words": "A lot of sea, a lot of ocean"
+   },
+   "appeal": "logos",
+   "use": "plain",
+   "marks": [
+    {
+     "words": "A lot of sea, a lot of ocean",
+     "at0": 46.34,
+     "at1": 49.0
+    }
+   ]
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "Now you've got 25% less of a country.",
+   "at": 49.96,
+   "until": 52.9,
+   "who": "<b>Donald Trump</b> President",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "25% less of a country",
+   "id": "stepdown-c8",
+   "claim": true,
+   "heat": 1.8,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain",
+   "call_at": 52.9
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "You've got maybe a million people dead. Nobody knows, but certainly people dead.",
+   "at": 52.96,
+   "until": 58.58,
+   "who": "<b>Donald Trump</b> President",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "Maybe a million dead",
+   "id": "stepdown-c9",
+   "claim": true,
+   "heat": 2.1,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": {
+    "label": "Raising the stakes",
+    "kind": "move",
+    "words": "maybe a million people dead"
+   },
+   "appeal": "pathos",
+   "use": "plain",
+   "marks": [
+    {
+     "words": "maybe a million people dead",
+     "at0": 54.19,
+     "at1": 56.2
+    }
+   ]
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "People walking around or trying to walk around with no legs, with no arms, who got blown up.",
+   "at": 58.62,
+   "until": 64.55,
+   "who": "<b>Donald Trump</b> President",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "No legs, no arms",
+   "id": "stepdown-c10",
+   "claim": true,
+   "heat": 2.6,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": "the war's human toll in Ukraine",
+   "tag": null,
+   "appeal": "pathos",
+   "use": "plain",
+   "call_at": 64.55
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "People that are in institutions and people that are dead, probably over a million of that category.",
+   "at": 64.6,
+   "until": 72.0,
+   "who": "<b>Donald Trump</b> President",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "Over a million of that category",
+   "id": "stepdown-c11",
+   "claim": true,
+   "heat": 2.4,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "pathos",
+   "use": "plain",
+   "call_at": 72.0
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "And he has about 25% less land.",
+   "at": 72.3,
+   "until": 75.3,
+   "who": "<b>Donald Trump</b> President",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "About 25% less land",
+   "id": "stepdown-c12",
+   "claim": true,
+   "heat": 1.5,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain",
+   "call_at": 75.3
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "So if you can think about Zelensky, he started out with a whole country that if I were president, he'd have the whole country.",
+   "at": 75.48,
+   "until": 82.2,
+   "who": "<b>Donald Trump</b> President",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "He'd have the whole country",
+   "id": "stepdown-c13",
+   "claim": true,
+   "heat": 3.4,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": "his own power to have prevented Ukraine's land loss",
+   "tag": null,
+   "appeal": "ethos",
+   "use": "bigger",
+   "marks": [
+    {
+     "words": "he'd have the whole country",
+     "at0": 81.08,
+     "at1": 82.12
+    }
+   ]
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "I wouldn't have even had to make a deal.",
+   "at": 82.24,
+   "until": 83.72,
+   "who": "<b>Donald Trump</b> President",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "No deal needed",
+   "id": "stepdown-c14",
+   "claim": true,
+   "heat": 3.3,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": "his own power to have prevented the war",
+   "tag": null,
+   "appeal": "ethos",
+   "use": "bigger",
+   "marks": [
+    {
+     "words": "even had to",
+     "at0": 82.64,
+     "at1": 83.0
+    }
+   ]
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "You know, somebody said, well, could you have made a deal? I wouldn't have had to. I wouldn't have made a deal. I don't think I would have had to.",
+   "at": 83.76,
+   "until": 88.9,
+   "who": "<b>Donald Trump</b> President",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "Wouldn't have had to",
+   "id": "stepdown-c15",
+   "claim": true,
+   "heat": 2.3,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": "his own ability to prevent the war without a deal",
+   "tag": {
+    "label": "Repetition",
+    "kind": "move",
+    "words": "I wouldn't have had to"
+   },
+   "appeal": "ethos",
+   "use": "plain",
+   "marks": [
+    {
+     "words": "I wouldn't have had to",
+     "at0": 85.2,
+     "at1": 86.14
+    }
+   ]
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "But he started out with a country. Now he's got 25% less of a country.",
+   "at": 88.93,
+   "until": 93.1,
+   "who": "<b>Donald Trump</b> President",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "Now 25% less of a country",
+   "id": "stepdown-c16",
+   "claim": true,
+   "heat": 2.7,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain",
+   "call_at": 93.1
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "And he's got a million people that are either badly injured, wounded, in mental institutions, or dead.",
+   "at": 93.16,
+   "until": 101.9,
+   "who": "<b>Donald Trump</b> President",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "A million injured or dead",
+   "id": "stepdown-c17",
+   "claim": true,
+   "heat": 3.1,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": null,
+   "tag": {
+    "label": "Raising the stakes",
+    "kind": "move",
+    "words": "badly injured, wounded, in mental institutions, or dead"
+   },
+   "appeal": "pathos",
+   "use": "bigger",
+   "marks": [
+    {
+     "words": "badly injured, wounded, in mental institutions, or dead",
+     "at0": 96.28,
+     "at1": 100.84
+    }
+   ]
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "And you have people that have fled the country. Who's going to stay there when buildings are coming down?",
+   "at": 101.96,
+   "until": 106.75,
+   "who": "<b>Donald Trump</b> President",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "People have fled",
+   "id": "stepdown-c18",
+   "claim": true,
+   "heat": 2.3,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": "the flight from and destruction of Ukraine",
+   "tag": null,
+   "appeal": "pathos",
+   "use": "plain",
+   "call_at": 106.75
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "That should have never happened. That's a war that should have never happened.",
+   "at": 106.83,
+   "until": 109.88,
+   "who": "<b>Donald Trump</b> President",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "Should have never happened",
+   "id": "stepdown-c19",
+   "claim": true,
+   "heat": 2.3,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": {
+    "label": "Repetition",
+    "kind": "move",
+    "words": "That's a war that should have never happened"
+   },
+   "appeal": "pathos",
+   "use": "plain",
+   "marks": [
+    {
+     "words": "war that should have never happened",
+     "at0": 108.29,
+     "at1": 109.95
+    }
+   ]
+  },
+  {
+   "speaker": "Donald Trump",
+   "text": "That's what angers me so much.",
+   "at": 109.92,
+   "until": 111.46,
+   "who": "<b>Donald Trump</b> President",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "What angers me",
+   "id": "stepdown-c20",
+   "claim": true,
+   "heat": 2,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "pathos",
+   "use": "plain",
+   "call_at": 110.45,
+   "call_at_words": "That's"
+  }
+ ],
+ "card": {
+  "pages": [
+   {
+    "id": "lines",
+    "title": "Line by line",
+    "at": 0.0
+   },
+   {
+    "id": "used",
+    "title": "What he used",
+    "at": 10.0
+   },
+   {
+    "id": "how",
+    "title": "How he spoke",
+    "at": 18.0
+   }
+  ],
+  "columns": [
+   {
+    "speaker": "Donald Trump",
+    "name": "Donald Trump",
+    "role": "President",
+    "answers": {
+     "ducked": 20,
+     "asked": 20
+    }
+   }
+  ],
+  "verdict": {
+   "Donald Trump": {
+    "c": "u",
+    "stamp": "Played it up",
+    "line": "4 of 20 played it up."
+   }
+  },
+  "receipts": {
+   "Donald Trump": []
+  },
+  "header": {
+   "label": "Steve Holland",
+   "text": "Do you take this [offer to step down] seriously?"
+  },
+  "answers_page": "how",
+  "parts": false,
+  "moves": true,
+  "lean": true,
+  "noUse": true,
+  "gap": 28
+ },
+ "target": {
+  "smaller": "",
+  "bigger": "his own power to have prevented the war",
+  "source": "calls-3run.json: no line reads as made smaller in any of the three runs, so there is no 'made smaller' text. What got bigger, word for word from video-readings.json inflates_what for stepdown-14 ('I wouldn't have even had to make a deal.').",
+  "scope": "line",
+  "from_at": 82.24
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmusreport.com",
+  "note": "Max 2026-12-15 4:09 PM PT: videos point people to litmusreport.com (pipeline/rulings/global.json bans the old address; producer.md step 5 names litmusreport.com)"
+ },
+ "hold": {
+  "secs": 24.0
+ },
+ "reference_note": "Built from pipeline/reference/spec-reference-v1.json (Producer run trump-zelensky-stepdown-20261216).",
+ "clips": [
+  {
+   "speaker": "Steve Holland",
+   "at": 0.3,
+   "question": true,
+   "label": "Steve Holland",
+   "who": "<b>Steve Holland</b> Reuters",
+   "answerer": "Donald Trump",
+   "asked": "Do you take this [offer to step down] seriously?"
+  },
+  {
+   "speaker": "Donald Trump",
+   "at": 12.9,
+   "label": "Steve Holland",
+   "who": "<b>Donald Trump</b> President",
+   "asked": "Do you take this [offer to step down] seriously?"
+  },
+  {
+   "speaker": "Steve Holland",
+   "at": 15.19,
+   "question": true,
+   "label": "Steve Holland",
+   "who": "<b>Steve Holland</b> Reuters",
+   "answerer": "Donald Trump",
+   "asked": "Do you take this [offer to step down] seriously?"
+  },
+  {
+   "speaker": "Donald Trump",
+   "at": 17.4,
+   "label": "Steve Holland",
+   "who": "<b>Donald Trump</b> President",
+   "asked": "Do you take this [offer to step down] seriously?"
+  }
+ ],
+ "answer_row": {
+  "ducked": 20,
+  "answered": []
+ },
+ "deviations": {
+  "card.answers_page": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.columns": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.header": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.parts": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.receipts": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.verdict": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].chips": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].short": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].who": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].id": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "report.speakers": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.pages": "v63+ card pages; at = seconds after close (the card is not in final.mp4: the spotlight end screen replaces it)",
+  "clips": "v63 clips array: Holland's question, Trump's first line (he cuts in), Holland's follow-up, then the answer, so every caption sits under its own speaker's name; no cut by LITMUS",
+  "answer_row": "D1 duck reading (duck-read.mjs on duck-plan.json, which adds line ids and said_before): 20 Ducked of 20 lines (lines 1, 6 and 13 read 'ducks'; the others carry)",
+  "template": "template-meter66.html, the template producer.md names; the reference file still says 65",
+  "lines[].marks": "the underlines, written by add_marks.py from picks.json and whisper word times (producer.md step 5a; the reference predates it)",
+  "focus": "spec.focus written by pick_focus.py --write (producer.md step 7c); the reference predates it",
+  "lines[].tag": "stepdown-c1: the meter's Repetition tag ('he should do it. Let him do it') is dropped from the live tags and the move count (6 to 5) because those words sit under the reporter's voice and cannot be timed from the audio (add_marks.py refused them)",
+  "endcard.url": "litmusreport.com, as producer.md step 5 and pipeline/rulings/global.json rule; the reference file still carries the old address",
+  "endcard.note": "the note names the ruling behind the new address",
+  "lines[].call_at": "template call_at (v27): claims with no underlined words land their call at their last word (the default), stated so check_short item 9 counts the needle from them; the last claim's call lands at clip 110.45, after \"That's\", so the count reads 20 of 20 about a second before the close (check_short item 25); the first claim's call ('Well, then he should do it', spoken over the reporter) lands at clip 19.52, as the first underlined words end, so the needle stays centred until then (check_short item 9)",
+  "lines[].call_at_words": "the words the last claim's early call lands on (check_short item 5)"
+ },
+ "asked": "We at Reuters had an interview with Ukraine President Zelensky today. He said he would be willing to step down and not seek reelection if it would help end the war with Russia. Do you take this seriously?",
+ "report": {
+  "style": "Pivots to a tally of losses",
+  "heat": 3.4,
+  "band": "Mixed Signals",
+  "dims": [
+   [
+    "framing",
+    "How he framed it",
+    3.5,
+    false
+   ],
+   [
+    "language",
+    "Loaded words",
+    3.3,
+    false
+   ],
+   [
+    "sourcing",
+    "One-sided",
+    3,
+    false
+   ],
+   [
+    "fallacies",
+    "Faulty reasoning",
+    4,
+    true
+   ],
+   [
+    "structure",
+    "Built for effect",
+    3.3,
+    false
+   ]
+  ],
+  "fallacies": [
+   {
+    "name": "Slippery slope",
+    "words": "If you did that, you just start a war and you could, you could be president or whatever it is for forever.",
+    "def": "One step to catastrophe."
+   },
+   {
+    "name": "Red herring",
+    "words": "So if you can think about Zelensky, he started out with a whole country that if I were president, he'd have the whole country.",
+    "def": "Swaps in an easier question."
+   },
+   {
+    "name": "Unsupported superlative",
+    "words": "I wouldn't have even had to make a deal.",
+    "def": "A 'most ever' left unchecked."
+   }
+  ],
+  "moves": [
+   {
+    "label": "Repetition",
+    "n": 5,
+    "def": "The same point hammered again."
+   },
+   {
+    "label": "Raising the stakes",
+    "n": 2,
+    "def": "Makes the matter sound bigger."
+   }
+  ],
+  "appeals": {
+   "facts": 9,
+   "trust": 3,
+   "emotion": 8
+  },
+  "hottest": {
+   "score": 3.4,
+   "text": "So if you can think about Zelensky, he started out with a whole country that if I were president, he'd have the whole country.",
+   "short": "…if I were president, he'd have the whole country."
+  },
+  "use": {
+   "numbers": 9,
+   "narrower": 0,
+   "credit": 0,
+   "bigger": 4,
+   "plain": 16
+  },
+  "run": {
+   "dial": "video-dial.json",
+   "readings": "video-readings.json",
+   "verdict": "verdict.json"
+  },
+  "speakers": {
+   "Donald Trump": {
+    "style": "Pivots to a tally of losses",
+    "heat": 3.4,
+    "band": "Mixed Signals",
+    "dims": [
+     [
+      "framing",
+      "How he framed it",
+      3.5,
+      false
+     ],
+     [
+      "language",
+      "Loaded words",
+      3.3,
+      false
+     ],
+     [
+      "sourcing",
+      "One-sided",
+      3,
+      false
+     ],
+     [
+      "fallacies",
+      "Faulty reasoning",
+      4,
+      true
+     ],
+     [
+      "structure",
+      "Built for effect",
+      3.3,
+      false
+     ]
+    ],
+    "fallacies": [
+     {
+      "name": "Slippery slope",
+      "words": "If you did that, you just start a war and you could, you could be president or whatever it is for forever.",
+      "def": "One step to catastrophe."
+     },
+     {
+      "name": "Red herring",
+      "words": "So if you can think about Zelensky, he started out with a whole country that if I were president, he'd have the whole country.",
+      "def": "Swaps in an easier question."
+     },
+     {
+      "name": "Unsupported superlative",
+      "words": "I wouldn't have even had to make a deal.",
+      "def": "A 'most ever' left unchecked."
+     }
+    ],
+    "moves": [
+     {
+      "label": "Repetition",
+      "n": 5,
+      "def": "The same point hammered again."
+     },
+     {
+      "label": "Raising the stakes",
+      "n": 2,
+      "def": "Makes the matter sound bigger."
+     }
+    ],
+    "appeals": {
+     "facts": 9,
+     "trust": 3,
+     "emotion": 8
+    },
+    "hottest": {
+     "score": 3.4,
+     "text": "So if you can think about Zelensky, he started out with a whole country that if I were president, he'd have the whole country.",
+     "short": "…if I were president, he'd have the whole country."
+    },
+    "use": {
+     "numbers": 9,
+     "narrower": 0,
+     "credit": 0,
+     "bigger": 4,
+     "plain": 16
+    }
+   }
+  }
+ },
+ "focus": {
+  "format": "did-they-answer",
+  "lead": "ducked",
+  "also": [],
+  "calm": null,
+  "why": "ducked 20 of 20",
+  "scores": {
+   "ducked": 1.0,
+   "heat": 0.35,
+   "up": 0.16,
+   "appeal": 0.16,
+   "moves": 0.125,
+   "down": 0.0,
+   "target": 0.0
+  }
+ }
+}

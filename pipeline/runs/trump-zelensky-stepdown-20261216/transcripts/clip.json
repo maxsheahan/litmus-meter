@@ -1,0 +1,318 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | AMX_INT8 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": false,
+		"vocab": 51864,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/root/shorts-env/models/ggml-small.en.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:01,420"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 1420
+			},
+			"text": " Thank you, sir"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:01,420",
+				"to": "00:00:05,800"
+			},
+			"offsets": {
+				"from": 1420,
+				"to": 5800
+			},
+			"text": " We we have Reuters had an interview with Ukraine president Zelensky today"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,000",
+				"to": "00:00:11,740"
+			},
+			"offsets": {
+				"from": 6000,
+				"to": 11740
+			},
+			"text": " He said he would be willing to step down and not seek reelection if it helped in the war with Russia"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:11,940",
+				"to": "00:00:13,940"
+			},
+			"offsets": {
+				"from": 11940,
+				"to": 13940
+			},
+			"text": " Is this well that he should do something?"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:15,180",
+				"to": "00:00:20,720"
+			},
+			"offsets": {
+				"from": 15180,
+				"to": 20720
+			},
+			"text": " He talks about it. Do you think this seriously? Well, let him do it. I mean, you know, there's no election"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:20,720",
+				"to": "00:00:25,880"
+			},
+			"offsets": {
+				"from": 20720,
+				"to": 25880
+			},
+			"text": " We've had wars and we've had election through wars you we've had numerous wars where we had elections"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:25,880",
+				"to": "00:00:32,080"
+			},
+			"offsets": {
+				"from": 25880,
+				"to": 32080
+			},
+			"text": " We didn't delay the election if you did that you just start a war and you could you could be president or whatever it is"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:32,080",
+				"to": "00:00:35,500"
+			},
+			"offsets": {
+				"from": 32080,
+				"to": 35500
+			},
+			"text": " For forever. I mean he's not look"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:36,440",
+				"to": "00:00:39,620"
+			},
+			"offsets": {
+				"from": 36440,
+				"to": 39620
+			},
+			"text": " Whether you like it or not. He started out with a whole country"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:40,560",
+				"to": "00:00:44,040"
+			},
+			"offsets": {
+				"from": 40560,
+				"to": 44040
+			},
+			"text": " Right a whole country and it was surrounded by sea on"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:46,000",
+				"to": "00:00:50,000"
+			},
+			"offsets": {
+				"from": 46000,
+				"to": 50000
+			},
+			"text": " One and a half sides a lot of sea a lot of ocean now"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:50,920",
+				"to": "00:00:56,200"
+			},
+			"offsets": {
+				"from": 50920,
+				"to": 56200
+			},
+			"text": " You've got 25% less of a country you've got maybe a million people dead"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:56,200",
+				"to": "00:01:03,160"
+			},
+			"offsets": {
+				"from": 56200,
+				"to": 63160
+			},
+			"text": " Nobody knows but certainly people dead people walking around or trying to walk around with no legs with no arms"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:03,160",
+				"to": "00:01:05,160"
+			},
+			"offsets": {
+				"from": 63160,
+				"to": 65160
+			},
+			"text": " Who got blown up people that are in?"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:05,920",
+				"to": "00:01:07,920"
+			},
+			"offsets": {
+				"from": 65920,
+				"to": 67920
+			},
+			"text": " institutions and people that are dead"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:08,520",
+				"to": "00:01:11,880"
+			},
+			"offsets": {
+				"from": 68520,
+				"to": 71880
+			},
+			"text": " probably over a million of that category and"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:12,760",
+				"to": "00:01:15,280"
+			},
+			"offsets": {
+				"from": 72760,
+				"to": 75280
+			},
+			"text": " He has about 25 percent less land"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:15,280",
+				"to": "00:01:22,120"
+			},
+			"offsets": {
+				"from": 75280,
+				"to": 82120
+			},
+			"text": " So if you can think about Zielinski, he started out with a whole country that if I were president he'd have the whole country"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:22,120",
+				"to": "00:01:25,200"
+			},
+			"offsets": {
+				"from": 82120,
+				"to": 85200
+			},
+			"text": " I wouldn't have even had to make a deal, you know, somebody said well, could you have made a deal?"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:25,200",
+				"to": "00:01:27,360"
+			},
+			"offsets": {
+				"from": 85200,
+				"to": 87360
+			},
+			"text": " I wouldn't have had to I wouldn't have made a deal"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:27,360",
+				"to": "00:01:30,780"
+			},
+			"offsets": {
+				"from": 87360,
+				"to": 90780
+			},
+			"text": " I don't think I would have had to but he started out with a country now"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:30,780",
+				"to": "00:01:35,560"
+			},
+			"offsets": {
+				"from": 90780,
+				"to": 95560
+			},
+			"text": " He's got 25% less of a country and he's got a million people that are either"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:36,280",
+				"to": "00:01:38,280"
+			},
+			"offsets": {
+				"from": 96280,
+				"to": 98280
+			},
+			"text": " badly injured wounded in"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:38,840",
+				"to": "00:01:40,840"
+			},
+			"offsets": {
+				"from": 98840,
+				"to": 100840
+			},
+			"text": " mental institutions are dead and"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:41,640",
+				"to": "00:01:47,940"
+			},
+			"offsets": {
+				"from": 101640,
+				"to": 107940
+			},
+			"text": " Yet people that have fled the country who's gonna stay there when buildings are coming down that should have never happened"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:47,940",
+				"to": "00:01:51,360"
+			},
+			"offsets": {
+				"from": 107940,
+				"to": 111360
+			},
+			"text": " That's a war that should have never happened. That's what angers me so much"
+		}
+	]
+}

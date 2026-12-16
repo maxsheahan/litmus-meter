@@ -1,0 +1,24 @@
+spec_diff: spec-v1.json against /home/user/litmus-meter/pipeline/reference/spec-reference-v1.json
+  justified  answer_row: added: {"ducked": 20, "answered": []}  -- D1 duck reading (duck-read.mjs on duck-plan.json, which adds line ids and said_before): 20 Ducked of 20 lines (lines 1, 6 and 13 read 'ducks'; the others carry)
+  justified  card.answers_page: added: "how"  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  card.columns: added: [{"speaker": "Donald Trump", "name": "Donald Trump", "role": "President", "answe  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  card.header: added: {"label": "Steve Holland", "text": "Do you take this [offer to step down] seriou  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  card.pages: added: [{"id": "lines", "title": "Line by line", "at": 0.0}, {"id": "used", "title": "W  -- v63+ card pages; at = seconds after close (the card is not in final.mp4: the spotlight end screen replaces it)
+  justified  card.parts: added: false  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  card.receipts: added: {"Donald Trump": []}  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  card.verdict: added: {"Donald Trump": {"c": "u", "stamp": "Played it up", "line": "4 of 20 played it   -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  clips: added: [{"speaker": "Steve Holland", "at": 0.3, "question": true, "label": "Steve Holla  -- v63 clips array: Holland's question, Trump's first line (he cuts in), Holland's follow-up, then the answer, so every caption sits under its own speaker's name; no cut by LITMUS
+  justified  endcard.url: "litmustimes.com" -> "litmusreport.com"  -- litmusreport.com, as producer.md step 5 and pipeline/rulings/global.json rule; the reference file still carries the old address
+  justified  template: "template-meter65.html" -> "template-meter66.html"  -- template-meter66.html, the template producer.md names; the reference file still says 65
+  justified  lines[].call_at: line key the reference does not carry  -- template call_at (v27): claims with no underlined words land their call at their last word (the default), stated so check_short item 9 counts the needle from them; the last claim's call lands at clip 110.45, after "That's", so the count reads 20 of 20 about a second before the close (check_short item 25); the first claim's call ('Well, then he should do it', spoken over the reporter) lands at clip 19.52, as the first underlined words end, so the needle stays centred until then (check_short item 9)
+  justified  lines[].call_at_words: line key the reference does not carry  -- the words the last claim's early call lands on (check_short item 5)
+  justified  lines[].chips: line key the reference does not carry  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  lines[].id: line key the reference does not carry  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  lines[].marks: line key the reference does not carry  -- the underlines, written by add_marks.py from picks.json and whisper word times (producer.md step 5a; the reference predates it)
+  justified  lines[].short: line key the reference does not carry  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  lines[].who: line key the reference does not carry  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  report.speakers: added  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  unused     deviations['endcard.note'] (nothing differs there; remove it)
+  unused     deviations['focus'] (nothing differs there; remove it)
+  unused     deviations['lines[].tag'] (nothing differs there; remove it)
+PASS: 0 unjustified or failing, 19 justified

@@ -1,0 +1,674 @@
+{
+ "video": null,
+ "video_md5": null,
+ "spec": "/root/run/spec-v1.json",
+ "spec_md5": "9fa132a379b3b08f9622f4f9973fe06f",
+ "template": "/home/user/litmus-meter/scripts/shorts/template-meter66.html",
+ "mode": "stills",
+ "mix": null,
+ "checked_at": "2026-12-16 11:22:00",
+ "runtime_s": 48.5,
+ "whisper_runs": 0,
+ "whisper_cache_hits": 0,
+ "item_secs": {
+  "1": 42.3,
+  "28": 0.0,
+  "20": 0.0,
+  "14": 0.0,
+  "36": 0.0,
+  "31": 0.0,
+  "37": 0.0,
+  "5": 0.0,
+  "4": 0.0,
+  "6": 0.0,
+  "40": 0.0,
+  "7": 0.0,
+  "8": 0.0,
+  "25": 0.0,
+  "26": 0.0,
+  "33": 0.0,
+  "41": 0.0,
+  "48": 0.0,
+  "43": 0.0,
+  "45": 0.0,
+  "42": 0.0,
+  "9": 0.0,
+  "10": 0.0,
+  "11": 0.0,
+  "13": 0.0,
+  "17": 6.1,
+  "18": 0.0,
+  "35": 0.0,
+  "38": 0.0,
+  "29": 0.0,
+  "19": 0.0,
+  "22": 0.0,
+  "23": 0.0,
+  "30": 0.0,
+  "34": 0.0,
+  "39": 0.0
+ },
+ "timing": [],
+ "overall": "STILLS FAIL",
+ "exit_code": 1,
+ "fails": 1,
+ "not_measured": 15,
+ "not_applicable": 0,
+ "rows": [
+  {
+   "item": 1,
+   "title": "Clip joins: flash/foreign frames, clicks, words cut at edits, sync",
+   "status": "NOT-MEASURED",
+   "evidence": [
+    "NOT-MEASURED: (stills) flash frames, frame match to the source, clicks and sync need the rendered video; the whole-thought judgment stays with the audit"
+   ],
+   "fails": [],
+   "partial": "left to the judgment audit: whole thought at every in/out (judgment-items.md)"
+  },
+  {
+   "item": 4,
+   "title": "Word onsets measured (sliding whisper + RMS)",
+   "status": "NOT-MEASURED",
+   "evidence": [
+    "NOT-MEASURED: (stills) word onsets taken from the spec's own word times (no --source-audio): not measured from any audio; items 5 and 6 compare each overlay with the spec's time for its words"
+   ],
+   "fails": []
+  },
+  {
+   "item": 5,
+   "title": "Nothing lands before its words",
+   "status": "PASS",
+   "evidence": [
+    "u 'let him do an election' first visible 18.033 vs 'let him do an election' (its own words) onset 18.010 (spec time, not measured): after by 0.02 s",
+    "badge '\u25cf Straight' first visible 20.433 vs 'election.' (the claim's last word) onset 20.400 (spec time, not measured): after by 0.03 s",
+    "chip 'Ducked the question' first visible 21.033 vs 'let him do an election' (the dodge it names (first underlined words of the answer)) onset 18.010 (spec time, not measured): after by 3.02 s",
+    "badge '\u25cf Straight' first visible 23.100 vs 'election.' (the claim's last word) onset 20.400 (spec time, not measured): after by 2.70 s",
+    "u 'numerous wars where we had elections' first visible 23.433 vs 'numerous wars where we had elections' (its own words) onset 23.400 (spec time, not measured): after by 0.03 s",
+    "badge '\u25cf Straight' first visible 27.067 vs 'election.' (the claim's last word) onset 20.400 (spec time, not measured): after by 6.67 s",
+    "u 'for forever' first visible 31.800 vs 'for forever' (its own words) onset 31.780 (spec time, not measured): after by 0.02 s",
+    "badge '\u25b2 Played up' first visible 32.700 vs 'election.' (the claim's last word) onset 20.400 (spec time, not measured): after by 12.30 s",
+    "u 'a whole country, right? A whole country' first visible 38.300 vs 'a whole country, right? A whole country' (its own words) onset 38.270 (spec time, not measured): after by 0.03 s",
+    "badge '\u25cf Straight' first visible 41.833 vs 'election.' (the claim's last word) onset 20.400 (spec time, not measured): after by 21.43 s",
+    "u 'A lot of sea, a lot of ocean' first visible 46.067 vs 'A lot of sea, a lot of ocean' (its own words) onset 46.040 (spec time, not measured): after by 0.03 s",
+    "badge '\u25cf Straight' first visible 49.500 vs 'election.' (the claim's last word) onset 20.400 (spec time, not measured): after by 29.10 s",
+    "badge '\u25cf Straight' first visible 52.600 vs 'election.' (the claim's last word) onset 20.400 (spec time, not measured): after by 32.20 s",
+    "u 'maybe a million people dead' first visible 53.900 vs 'maybe a million people dead' (its own words) onset 53.890 (spec time, not measured): after by 0.01 s",
+    "badge '\u25cf Straight' first visible 58.300 vs 'election.' (the claim's last word) onset 20.400 (spec time, not measured): after by 37.90 s",
+    "badge '\u25cf Straight' first visible 64.267 vs 'election.' (the claim's last word) onset 20.400 (spec time, not measured): after by 43.87 s",
+    "badge '\u25cf Straight' first visible 71.700 vs 'election.' (the claim's last word) onset 20.400 (spec time, not measured): after by 51.30 s",
+    "badge '\u25cf Straight' first visible 75.000 vs 'election.' (the claim's last word) onset 20.400 (spec time, not measured): after by 54.60 s",
+    "u 'he'd have the whole country' first visible 80.800 vs 'he'd have the whole country' (its own words) onset 80.780 (spec time, not measured): after by 0.02 s",
+    "badge '\u25b2 Played up' first visible 81.900 vs 'election.' (the claim's last word) onset 20.400 (spec time, not measured): after by 61.50 s",
+    "u 'even had to' first visible 82.367 vs 'even had to' (its own words) onset 82.340 (spec time, not measured): after by 0.03 s",
+    "badge '\u25b2 Played up' first visible 83.433 vs 'election.' (the claim's last word) onset 20.400 (spec time, not measured): after by 63.03 s",
+    "u 'I wouldn't have had to' first visible 84.933 vs 'I wouldn't have had to' (its own words) onset 84.900 (spec time, not measured): after by 0.03 s",
+    "badge '\u25cf Straight' first visible 88.633 vs 'election.' (the claim's last word) onset 20.400 (spec time, not measured): after by 68.23 s",
+    "badge '\u25cf Straight' first visible 92.800 vs 'election.' (the claim's last word) onset 20.400 (spec time, not measured): after by 72.40 s",
+    "u 'badly injured, wounded, in mental instit' first visible 96.000 vs 'badly injured, wounded, in mental instit' (its own words) onset 95.980 (spec time, not measured): after by 0.02 s",
+    "badge '\u25b2 Played up' first visible 101.633 vs 'election.' (the claim's last word) onset 20.400 (spec time, not measured): after by 81.23 s",
+    "badge '\u25cf Straight' first visible 106.467 vs 'election.' (the claim's last word) onset 20.400 (spec time, not measured): after by 86.07 s",
+    "u 'war that should have never happened' first visible 108.000 vs 'war that should have never happened' (its own words) onset 107.990 (spec time, not measured): after by 0.01 s",
+    "badge '\u25cf Straight' first visible 109.600 vs 'election.' (the claim's last word) onset 20.400 (spec time, not measured): after by 89.20 s",
+    "badge '\u25cf Straight' first visible 110.500 vs 'election.' (the claim's last word) onset 20.400 (spec time, not measured): after by 90.10 s"
+   ],
+   "fails": []
+  },
+  {
+   "item": 6,
+   "title": "Underlines: right words, start/end on them, share",
+   "status": "PASS",
+   "evidence": [
+    "underlined 60 of 350 answer words = 17% (max 25%)"
+   ],
+   "fails": []
+  },
+  {
+   "item": 7,
+   "title": "Chip-row: no same frame, no hiding, no covering",
+   "status": "PASS",
+   "evidence": [
+    "no two chip-row/note items land in one frame, none hidden and re-shown on camera, no overlay box overlaps another"
+   ],
+   "fails": []
+  },
+  {
+   "item": 8,
+   "title": "Calls with their man, clear before the cut",
+   "status": "PASS",
+   "evidence": [
+    "call '\u25cf Straight' up 20.433-21.267 with Donald Trump; his clip ends 111.560",
+    "call '\u25cf Straight' up 23.100-23.933 with Donald Trump; his clip ends 111.560",
+    "call '\u25cf Straight' up 27.067-27.933 with Donald Trump; his clip ends 111.560",
+    "call '\u25cf Straight' up 41.833-42.833 with Donald Trump; his clip ends 111.560",
+    "call '\u25cf Straight' up 49.500-50.467 with Donald Trump; his clip ends 111.560",
+    "call '\u25cf Straight' up 52.600-53.467 with Donald Trump; his clip ends 111.560",
+    "call '\u25cf Straight' up 58.300-59.133 with Donald Trump; his clip ends 111.560",
+    "call '\u25cf Straight' up 64.267-65.100 with Donald Trump; his clip ends 111.560",
+    "call '\u25cf Straight' up 71.700-72.800 with Donald Trump; his clip ends 111.560",
+    "call '\u25cf Straight' up 75.000-76.000 with Donald Trump; his clip ends 111.560",
+    "call '\u25cf Straight' up 88.633-89.433 with Donald Trump; his clip ends 111.560",
+    "call '\u25cf Straight' up 92.800-93.667 with Donald Trump; his clip ends 111.560",
+    "call '\u25cf Straight' up 106.467-107.333 with Donald Trump; his clip ends 111.560",
+    "call '\u25cf Straight' up 109.600-110.433 with Donald Trump; his clip ends 111.560",
+    "call '\u25cf Straight' up 110.500-111.567 with Donald Trump; his clip ends 111.560",
+    "call '\u25b2 Played up' up 32.700-33.600 with Donald Trump; his clip ends 111.560",
+    "call '\u25b2 Played up' up 81.900-82.767 with Donald Trump; his clip ends 111.560",
+    "call '\u25b2 Played up' up 83.433-84.267 with Donald Trump; his clip ends 111.560",
+    "call '\u25b2 Played up' up 101.633-102.467 with Donald Trump; his clip ends 111.560"
+   ],
+   "fails": []
+  },
+  {
+   "item": 9,
+   "title": "Needle",
+   "status": "PASS",
+   "evidence": [
+    "Trump 12.60-14.89: under 1 s between his first marked words (18.02) and the settle before the needle hides; swing not judged there",
+    "Trump 17.10-111.56: needle swings 34.7 deg (10th to 90th percentile, min 4) while he talks",
+    "needle before it hides at 111.23: still over the last 0.8 s (largest move 0.00 deg, rests at 32.4)",
+    "largest needle step inside a clip 9.5 deg at 32.000 (max 20)",
+    "Trump: needle within 0.0 deg of center before his first marked words at 18.020 (max 2)",
+    "Trump: needle within 0.0 deg of center before his first marked words at 18.010 (max 2)"
+   ],
+   "fails": [],
+   "partial": "only center-before-first-mark and step size; bounce and settle are judgment"
+  },
+  {
+   "item": 10,
+   "title": "Heat bars",
+   "status": "PASS",
+   "evidence": [
+    "TRUMP peak box within 1 segment of the top lit segment in 79% of 2891 frames (min 60%)"
+   ],
+   "fails": [],
+   "partial": "only peak-box riding and mark-heat ceilings; 'driven by rhetoric' is judgment"
+  },
+  {
+   "item": 11,
+   "title": "Live heat equals card heat",
+   "status": "PASS",
+   "evidence": [
+    "Donald Trump: live HEAT 3.4, card heat 3.4"
+   ],
+   "fails": []
+  },
+  {
+   "item": 13,
+   "title": "Spoken numbers equal the screen",
+   "status": "NOT-MEASURED",
+   "evidence": [
+    "NOT-MEASURED: no narration takes found, so no spoken number was read"
+   ],
+   "fails": [],
+   "partial": "decimals, percentages and 'N of M' must be on screen; plain counting numbers are listed, not failed; see the row for what is not parsed"
+  },
+  {
+   "item": 14,
+   "title": "Narration on its page, holds",
+   "status": "NOT-MEASURED",
+   "evidence": [
+    "NOT-MEASURED: no narration takes in the spec"
+   ],
+   "fails": []
+  },
+  {
+   "item": 17,
+   "title": "Layout: safe box, clipping, overlap, touching (1080 and 320)",
+   "status": "FAIL",
+   "evidence": [
+    "FAIL: '\u25cf' outside the safe box: (60,1523)-(75,1555), 111.50-121.00",
+    "FAIL: 'A lot of sea, a lot of ocean' outside the safe box: (94,1520)-(406,1590), 111.50-121.00",
+    "FAIL: '1.8' outside the safe box: (412,1596)-(460,1631), 111.50-121.00",
+    "FAIL: '25% less of a country' outside the safe box: (94,1664)-(439,1699), 111.50-121.00",
+    "FAIL: 'Maybe a million dead' outside the safe box: (94,1773)-(422,1808), 111.50-121.00",
+    "FAIL: '2.1' outside the safe box: (412,1814)-(460,1849), 111.50-121.00",
+    "FAIL: 'No legs, no arms' outside the safe box: (94,1918)-(355,1953), 111.50-121.00",
+    "FAIL: '2.6' outside the safe box: (412,1959)-(460,1994), 111.50-121.00",
+    "FAIL: '\u25b2' outside the safe box: (488,1523)-(513,1555), 111.50-121.00",
+    "FAIL: 'A million injured or dead' outside the safe box: (522,1520)-(838,1590), 111.50-121.00",
+    "FAIL: '3.1' outside the safe box: (840,1596)-(888,1631), 111.50-121.00",
+    "FAIL: 'People have fled' outside the safe box: (522,1664)-(789,1699), 111.50-121.00",
+    "FAIL: '2.3' outside the safe box: (840,1705)-(888,1740), 111.50-121.00",
+    "FAIL: 'Should have never happened' outside the safe box: (522,1773)-(818,1843), 111.50-121.00",
+    "FAIL: 'What angers me' outside the safe box: (522,1918)-(775,1953), 111.50-121.00",
+    "FAIL: '2.0' outside the safe box: (840,1959)-(888,1994), 111.50-121.00",
+    "FAIL: 'What he did with his claims' outside the safe box: (60,1506)-(369,1564), 121.50-129.00",
+    "FAIL: '4 of 20 played it up' outside the safe box: (60,1572)-(315,1602), 121.50-129.00",
+    "FAIL: '4 made it bigger' outside the safe box: (84,1646)-(266,1675), 121.50-129.00",
+    "FAIL: '16 plain' outside the safe box: (84,1677)-(166,1706), 121.50-129.00",
+    "phone render: 277 half-second frames rasterized at 320 px wide (device scale 320/1080); smallest text there 'One step to catastrophe.' 4 px tall (24 px at 1080) at 129.00; 'Swaps in an easier question.' 4 px tall (24 px at 1080) at 129.00; '16 plain' 5 px tall (24 px at 1080) at 129.00. Checklist 17 sets no size floor at 320, so these heights are listed for the audit; clipping, wash-out and touching at 320 are failed above when found"
+   ],
+   "fails": [
+    "'\u25cf' outside the safe box: (60,1523)-(75,1555), 111.50-121.00",
+    "'A lot of sea, a lot of ocean' outside the safe box: (94,1520)-(406,1590), 111.50-121.00",
+    "'1.8' outside the safe box: (412,1596)-(460,1631), 111.50-121.00",
+    "'25% less of a country' outside the safe box: (94,1664)-(439,1699), 111.50-121.00",
+    "'Maybe a million dead' outside the safe box: (94,1773)-(422,1808), 111.50-121.00",
+    "'2.1' outside the safe box: (412,1814)-(460,1849), 111.50-121.00",
+    "'No legs, no arms' outside the safe box: (94,1918)-(355,1953), 111.50-121.00",
+    "'2.6' outside the safe box: (412,1959)-(460,1994), 111.50-121.00",
+    "'\u25b2' outside the safe box: (488,1523)-(513,1555), 111.50-121.00",
+    "'A million injured or dead' outside the safe box: (522,1520)-(838,1590), 111.50-121.00",
+    "'3.1' outside the safe box: (840,1596)-(888,1631), 111.50-121.00",
+    "'People have fled' outside the safe box: (522,1664)-(789,1699), 111.50-121.00",
+    "'2.3' outside the safe box: (840,1705)-(888,1740), 111.50-121.00",
+    "'Should have never happened' outside the safe box: (522,1773)-(818,1843), 111.50-121.00",
+    "'What angers me' outside the safe box: (522,1918)-(775,1953), 111.50-121.00",
+    "'2.0' outside the safe box: (840,1959)-(888,1994), 111.50-121.00",
+    "'What he did with his claims' outside the safe box: (60,1506)-(369,1564), 121.50-129.00",
+    "'4 of 20 played it up' outside the safe box: (60,1572)-(315,1602), 121.50-129.00",
+    "'4 made it bigger' outside the safe box: (84,1646)-(266,1675), 121.50-129.00",
+    "'16 plain' outside the safe box: (84,1677)-(166,1706), 121.50-129.00"
+   ]
+  },
+  {
+   "item": 18,
+   "title": "Dashboard text >= 37 px",
+   "status": "PASS",
+   "evidence": [
+    "every dashboard text run >= 37 px"
+   ],
+   "fails": []
+  },
+  {
+   "item": 19,
+   "title": "Header clear of footage; no half-empty page",
+   "status": "PASS",
+   "evidence": [
+    "page 'Line by line' text ends y 1994: -43% of y 344-1500 blank for 9.7 s (max 40%)",
+    "page 'What he used' text ends y 1707: -18% of y 344-1500 blank for 7.8 s (max 40%)",
+    "page 'How he spoke' text ends y 1128: 32% of y 344-1500 blank for 6.0 s (max 40%)"
+   ],
+   "fails": []
+  },
+  {
+   "item": 20,
+   "title": "Loudness, true peak, bed per section, ending",
+   "status": "NOT-MEASURED",
+   "evidence": [
+    "NOT-MEASURED: (stills) loudness, true peak, the bed per section and the ending need the rendered mix"
+   ],
+   "fails": []
+  },
+  {
+   "item": 22,
+   "title": "Package and social lints",
+   "status": "NOT-MEASURED",
+   "evidence": [
+    "NOT-MEASURED: no --package given",
+    "NOT-MEASURED: no --social given"
+   ],
+   "fails": [],
+   "partial": "only dashes, banned words, spelling, scoring line, X length; quote exactness stays with the audit"
+  },
+  {
+   "item": 23,
+   "title": "Description numbers equal the video",
+   "status": "NOT-MEASURED",
+   "evidence": [
+    "NOT-MEASURED: no --package given"
+   ],
+   "fails": []
+  },
+  {
+   "item": 25,
+   "title": "Nothing on screen under its read time",
+   "status": "PASS",
+   "evidence": [
+    "every chip, call, tag, note and header readable for its words / 3.5 wps (min 0.8 s)"
+   ],
+   "fails": []
+  },
+  {
+   "item": 26,
+   "title": "No element shifts when another arrives",
+   "status": "PASS",
+   "evidence": [
+    "no chip, call, tag, note or underline moves more than 1.5 px while it is up"
+   ],
+   "fails": []
+  },
+  {
+   "item": 28,
+   "title": "No frozen or held frames",
+   "status": "NOT-MEASURED",
+   "evidence": [
+    "NOT-MEASURED: (stills) frozen or held frames need the rendered video"
+   ],
+   "fails": []
+  },
+  {
+   "item": 29,
+   "title": "Card columns line up",
+   "status": "PASS",
+   "evidence": [
+    "matching card rows start within 8 px across the columns"
+   ],
+   "fails": [],
+   "partial": "only row alignment; 'fits two men' wording is judgment"
+  },
+  {
+   "item": 30,
+   "title": "Package names the version",
+   "status": "NOT-MEASURED",
+   "evidence": [
+    "NOT-MEASURED: no --package given"
+   ],
+   "fails": [],
+   "partial": "left to the judgment audit: every tag names something in this cut (judgment-items.md); tags not word-for-word in the cut are listed in this row"
+  },
+  {
+   "item": 31,
+   "title": "Bed per card page",
+   "status": "NOT-MEASURED",
+   "evidence": [
+    "NOT-MEASURED: (stills) the bed per card page needs the rendered mix"
+   ],
+   "fails": []
+  },
+  {
+   "item": 33,
+   "title": "Footage-to-card switch",
+   "status": "NOT-MEASURED",
+   "evidence": [
+    "last chip-row item of the last clip, badge '\u25b2 Played up', at full opacity from 32.700: 78.46 s before the fade starts at 111.160 (min 1.2)",
+    "NOT-MEASURED: (stills) the dark-box scan and the footage-vs-overlay fade need the rendered video (the last item's full-opacity time is measured above from the DOM)"
+   ],
+   "fails": []
+  },
+  {
+   "item": 34,
+   "title": "Dated notes no later than write time",
+   "status": "NOT-MEASURED",
+   "evidence": [
+    "NOT-MEASURED: no --package given",
+    "spec: 0 clock stamps, none later than its write time 2026-12-16 11:21"
+   ],
+   "fails": []
+  },
+  {
+   "item": 35,
+   "title": "Card scale labels >= 26 px; card text >= 24 px",
+   "status": "PASS",
+   "evidence": [
+    "card scale labels >= 26 px, card text >= 24 px"
+   ],
+   "fails": []
+  },
+  {
+   "item": 36,
+   "title": "End card hold, music audible, fade <= 0.5 s",
+   "status": "NOT-MEASURED",
+   "evidence": [
+    "NOT-MEASURED: (stills) music over the end hold, its fade and the quiet before the end need the rendered mix (the hold after the last word is measured above)"
+   ],
+   "fails": []
+  },
+  {
+   "item": 37,
+   "title": "Bed under the voice; gap swell",
+   "status": "NOT-MEASURED",
+   "evidence": [
+    "NOT-MEASURED: (stills) the bed under the voice and the gap swell need the rendered mix"
+   ],
+   "fails": []
+  },
+  {
+   "item": 38,
+   "title": "Card column gutter >= 24 px",
+   "status": "PASS",
+   "evidence": [
+    "card column text >= 24 px apart"
+   ],
+   "fails": []
+  },
+  {
+   "item": 39,
+   "title": "Item 34 on RULINGS.md",
+   "status": "NOT-MEASURED",
+   "evidence": [
+    "NOT-MEASURED: no RULINGS.md"
+   ],
+   "fails": []
+  },
+  {
+   "item": 40,
+   "title": "Chips >= 0.3 s apart on their words",
+   "status": "PASS",
+   "evidence": [
+    "Trump chip row lands \u25cf Straight 20.433, Ducked the question 21.033, \u25cf Straight 23.100, \u25cf Straight 27.067, \u25b2 Played up 32.700, \u25cf Straight 41.833, \u25cf Straight 49.500, \u25cf Straight 52.600, \u25cf Straight 58.300, \u25cf Straight 64.267, \u25cf Straight 71.700, \u25cf Straight 75.000, \u25b2 Played up 81.900, \u25b2 Played up 83.433, \u25cf Straight 88.633, \u25cf Straight 92.800, \u25b2 Played up 101.633, \u25cf Straight 106.467, \u25cf Straight 109.600, \u25cf Straight 110.500"
+   ],
+   "fails": []
+  },
+  {
+   "item": 41,
+   "title": "Header stays until its footage is gone",
+   "status": "PASS",
+   "evidence": [
+    "the question header stays until the footage is gone (110.967-111.733 checked; footage opacity from the DOM (stills))"
+   ],
+   "fails": []
+  },
+  {
+   "item": 42,
+   "title": "",
+   "status": "PASS",
+   "evidence": [
+    "no initials on screen outside 25 known ones and spec.plain_words_ok [] (captions and quoted words not judged; the wording itself is still the audit's)"
+   ],
+   "fails": []
+  },
+  {
+   "item": 43,
+   "title": "",
+   "status": "PASS",
+   "evidence": [
+    "a header label is up whenever footage plays (0.00-111.56)"
+   ],
+   "fails": []
+  },
+  {
+   "item": 45,
+   "title": "",
+   "status": "PASS",
+   "evidence": [
+    "every caption sits under its own speaker's name line (unnamed speakers such as 'Reporter' not judged)"
+   ],
+   "fails": []
+  },
+  {
+   "item": 48,
+   "title": "",
+   "status": "PASS",
+   "evidence": [
+    "name lines carry no web address and no initials outside the known list"
+   ],
+   "fails": []
+  }
+ ],
+ "notes": [
+  "STILLS: no video. Template template-meter66.html; opening 0.000 s = 0 frames; footage fade starts 111.160, cut 111.560, end card 135.160; the page timeline (138.360 s) stands in for the file length; narration takes sit at their spec times",
+  "spelling list /root/.claude/hooks/american_spelling.py not found: British-spelling lint skipped"
+ ],
+ "not_covered": {
+  "2": "questions on screen vs tape (wording judgment)",
+  "3": "real parallel (judgment)",
+  "12": "narration true to tape, sources (judgment)",
+  "15": "card shows only what the Short shows (judgment + rulings)",
+  "16": "style lines plain and not disprovable (judgment)",
+  "21": "thumbnail claims (judgment)",
+  "24": "graphics self-explanatory (judgment)",
+  "27": "captions clean verbatim (needs the source captions)",
+  "32": "every factual claim sourced (judgment)",
+  "44": "no empty footage box on slates (video)",
+  "46": "running count settles >= 1 s before the slate (audit)",
+  "47": "headers add no unsourced fact (judgment)"
+ },
+ "thresholds": {
+  "FPS": 30,
+  "OPEN_DEFAULT_S": 0.0,
+  "SAFE_BOX": [
+   60,
+   888,
+   230,
+   1500
+  ],
+  "TEXT_MIN_PX": 24,
+  "DASH_MIN_PX": 37,
+  "CARD_SCALE_MIN_PX": 26,
+  "OVERLAP_MIN_PX": 2,
+  "INK_GAP_MIN_PX": 6,
+  "INK_DELTA": 60,
+  "CLIP_BAND_PX": 2,
+  "NEAR_PX": 24,
+  "ELEM_GAP_MIN_PX": 6,
+  "PHONE_W": 320,
+  "PHONE_INK_GAP_MIN_PX": 1,
+  "PHONE_CLIP_BAND_PX": 1,
+  "COL_GAP_MIN_PX": 24,
+  "ROW_ALIGN_PX": 8,
+  "HEADER_GAP_MIN_PX": 6,
+  "PAGE_BLANK_MAX": 0.4,
+  "PAGE_BLANK_MIN_S": 5.0,
+  "EARLY_TOL_S": 0.1,
+  "UL_LATE_TOL_S": 0.25,
+  "UL_SHARE_MAX": 0.25,
+  "UL_SENTENCE_MAX": 0.5,
+  "CHIP_GAP_S": 0.3,
+  "VIS_OP": 0.05,
+  "READ_OP": 0.5,
+  "FULL_OP": 0.95,
+  "READ_WPS": 3.5,
+  "READ_MIN_S": 0.8,
+  "LAST_FULL_MIN_S": 1.2,
+  "FADE_SYNC_MAX": 0.2,
+  "ALPHA_MIN_CONTRAST": 20.0,
+  "DARK_MARGIN": 30,
+  "SHIFT_MAX_PX": 1.5,
+  "HOLD_MIN_S": 0.9,
+  "FADE_MAX_S": 0.5,
+  "FADE_REF_DB": 3.0,
+  "TAIL_SILENT_MAX_S": 0.5,
+  "BED_AUDIBLE_LUFS": -40.0,
+  "AUDIBLE_DBFS": -45.0,
+  "LUFS_MIN": -15.5,
+  "LUFS_MAX": -13.5,
+  "TP_MAX": -2.0,
+  "BED_MIN_LU": 17.0,
+  "BED_MAX_LU": 22.0,
+  "GAP_SWELL_MAX_LU": 8.0,
+  "STEM_MATCH_R": 0.8,
+  "FLASH_MAX_FRAMES": 2,
+  "CUT_DIFF": 20.0,
+  "INITIALS_OK": [
+   "ABC",
+   "AI",
+   "CALM",
+   "CBS",
+   "CEO",
+   "CIA",
+   "CNN",
+   "EU",
+   "FBI",
+   "GOP",
+   "HOT",
+   "ICE",
+   "LITMUS",
+   "NATO",
+   "NBA",
+   "NBC",
+   "NFL",
+   "NPR",
+   "OK",
+   "PBS",
+   "TV",
+   "UK",
+   "UN",
+   "US",
+   "USA"
+  ],
+  "NEEDLE_SWING_MIN_DEG": 4.0,
+  "NEEDLE_CENTER_DEG": 10.0,
+  "NEEDLE_SETTLE_S": 0.8,
+  "NEEDLE_STILL_DEG": 0.5,
+  "ABA_STEP": 10.0,
+  "ABA_MAX_S": 0.5,
+  "ABA_BACK_FRAC": 0.5,
+  "JOIN_WIN_FRAMES": 3,
+  "WORD_CLOSE": 0.75,
+  "NEAR_STATIC_SRC": 0.2,
+  "EDGE_QUIET_DBFS": -50.0,
+  "FREEZE_DIFF": 0.03,
+  "SYNC_MAX_FRAMES": 1,
+  "SRC_MATCH_MARGIN": 1.0,
+  "CLICK_RATIO": 2.0,
+  "CLICK_EDIT_WIN_S": 0.03,
+  "EDGE_SPEECH_DBFS": -30.0,
+  "NEEDLE_STEP_MAX_DEG": 20.0,
+  "NEEDLE_ARC_DEG": 30.7,
+  "NEEDLE_REST_DEG": 2.0,
+  "PEAK_RIDE_MIN": 0.6,
+  "MARK_HEAT_SLACK_SEG": 1,
+  "WHISPER_JOBS": 4,
+  "ONSET_WIN_S": 2.2,
+  "ONSET_SEARCH_S": 0.8,
+  "ONSET_STEP_S": 0.05,
+  "ONSET_RMS_BACK_S": 0.45,
+  "ONSET_RMS_FWD_S": 0.03,
+  "ONSET_FW_CHECK_S": 0.15,
+  "ONSET_FW_TOL_S": 0.1,
+  "ONSET_FW_MODEL": "medium.en",
+  "ONSET_STOP": [
+   "a",
+   "an",
+   "and",
+   "at",
+   "i",
+   "in",
+   "is",
+   "it",
+   "of",
+   "on",
+   "or",
+   "so",
+   "that",
+   "the",
+   "to",
+   "was",
+   "we",
+   "which"
+  ],
+  "ONSET_SKIP_ALLOW_S": 0.2,
+  "ONSET_SCAN_S": 0.1,
+  "ONSET_DIP_DB": 6.0,
+  "NUM_TOL": 0.05,
+  "DOM_MATCH_MAX": 12.0,
+  "BANNED": [
+   "spy",
+   "lied",
+   "accurate",
+   "calibrated",
+   "unproven"
+  ],
+  "SPELLING_MODULE": "/root/.claude/hooks/american_spelling.py",
+  "GENERIC_TAGS": [
+   "how to spot spin",
+   "litmus",
+   "litmus meter",
+   "litmustimes",
+   "media literacy",
+   "news",
+   "news analysis",
+   "played down",
+   "played up",
+   "political language",
+   "politics",
+   "shorts"
+  ],
+  "SCORING_LINE": "better than it was, but not perfect",
+  "X_MAX_CHARS": 280,
+  "X_URL_CHARS": 23,
+  "CHECKLIST_ITEMS": 48,
+  "NUM_UNPARSED": "not parsed: ordinals (first, 1st), fractions (half, a third, quarter), 'dozen', 'a couple', ranges, and spoken years (twenty twenty-six is read as 20 and 26)"
+ }
+}
