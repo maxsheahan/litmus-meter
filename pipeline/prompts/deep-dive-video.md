@@ -31,6 +31,42 @@ raw.githubusercontent link (Max 2026-12-13 9:04 AM PT: "there's got to be a bett
 the heading, the thumbnail as the video's poster, `<video controls playsinline>`, files by relative path). Then ask the
 coordinator to publish that page as an artifact page and give Max that link. Upload only after he has watched it and said so.
 
+## Rulings from the 12-15 G20 video (Max 2026-12-15; hand-built and new-format videos)
+
+These bind every Deep Dive video and every new video format (Seven Headlines included). The scheduled Part B path below
+already shows nothing before upload; when a thread builds one by hand, these come first.
+- **Text before pixels.** Show Max the OUTLINE (beats, in text) and then the full SCRIPT (every on-screen line and every
+  voice line, in order, with timing) in chat, and wait for his yes on each. No render, no stills, no contact sheet before
+  it (Max 1:31 PM: "Don't render without approval. Want this new format to be spot on"; "No, not still frames, the
+  outline. We ran out of usage two days early last week"). With the script, send the scores of every headline it shows
+  ("I need to see the scoring before I approve").
+- **The Deep Dive comes first.** No video is scored, scripted for build, or rendered until that day's Deep Dive page is
+  finished AND Max has approved it (1:49 PM). When the outlet pool widens, the thread that widened it tells the video
+  builder, and the builder re-pulls the reporting package before writing a line.
+- **The video uses the Deep Dive's own graphics** (3:31 PM): capture them from the standalone page
+  (`litmus-private scripts/deep-dive-standalone.mjs <date> <snapshot> <out.html>`, then `?only=<section>`), never
+  separate video art. If a graphic is not good enough on a phone in a few seconds (a dense fact grid), upgrade it on the
+  site so page and video match; tell the paper thread, don't fork it. Name in the script which page graphic each beat uses.
+- **On-screen section labels are the page's own headings**, in page order (3:33 PM). Never Max's spoken arc words ("I know
+  this", "I didn't know that", "that's crazy"): those describe the arc, they are not copy.
+- **The John Oliver arc, built to one reveal** (1:45 PM, 3:34 PM): the familiar version first ("if you only read X, you'd
+  think Y"), then what the other reports add, then ONE "holy shit" beat held back until late (G20: Russia's own government
+  photographer shot Vance and Rubio laughing with Lavrov during the dinner where Trump insulted the guests, then Russia
+  posted them), then the full picture and the spread. One video of about 60 to 80 seconds; a long form only if Max asks.
+- **Counts over the right reports.** Any "told you both / only N carried X" count runs only over reports published after
+  the fact became public, and the cutoff time is on screen. Find the cutoff from the primary source itself (read the post),
+  not from the first outlet that carried it (G20: the photos went up at 9:50 p.m. ET Monday on Zakharova's Telegram, not
+  Tuesday morning; 13 / 14 / 2 of 27, not 14 / 14 / 2 of 28). Words like "most readers" give way to the true share.
+- **Source every on-screen claim and attribute it exactly.** Under each beat in the script, a `↳` line names the report
+  and quotes its words. Who posted, who wrote the caption, on which platform (the embassy in Kenya on X, not "Russia").
+  Hot frames are credited to the headlines ("The hottest headlines: ..."), never stated as fact. A column (e.g. the
+  Examiner's "Washington Secrets") is never labeled a news report. Verb-ladder entries come from news reports' own words,
+  never opinion or quoted posts, and never from a report we could read only the headline of.
+- **Images posted by the subject of the story** (Max 4:07 PM, on Zakharova's photos: "this is america. no kgb hre"): may
+  be shown at the reveal as news commentary, briefly, unaltered and uncropped, with the credit on screen the whole time
+  ("Photo: Russian Foreign Ministry / Maria Zakharova via Telegram"). Any other photo (the thumbnail's place photo) needs
+  its source and license named before the render.
+
 ## Part A (paper task): hand the story over
 
 1. **Story.** Take the lead's slug from `daily.json`. Load the BUILT site's snapshot (`litmus-client/dist/assets/snapshot-*.js`,
