@@ -21,7 +21,13 @@ Env (never printed): YT_CLIENT_ID, YT_REFRESH_TOKEN, and YT_CLIENT_SECRET only w
 In the "LITMUS Shorts" cloud environment the client secret is a network secret: the proxy adds HTTP Basic client
 auth to requests for oauth2.googleapis.com, so the run's box never holds it (Google accepts Basic auth for a refresh,
 measured 2026-12-04: 200; no auth at all: 400).
-Prints one JSON line: {"video_id", "privacy", "url", "thumbnail"}. Stdlib only.
+Prints one JSON line: {"video_id", "privacy", "url", "thumbnail", "site_entry"}. Stdlib only.
+Site step (Max 2026-12-15, "6 all 6"; the G20 video sat 3 hours off its Deep Dive page because no step put it there): a
+  held (hand-approved) upload must name its site story in the package, "story": "<litmus-private story slug>" (plus
+  "seconds"), or say "watch_only": true. --preflight refuses it otherwise. After the upload, "site_entry" is the exact
+  VIDEOS line for litmus-private litmus-client/src/lib/videos.ts; the uploading thread adds it (and the cover in
+  public/video-thumbs/<id>.jpg) to litmus-live and main and publishes in the same turn. Max's upload yes covers that
+  publish.
 With a thumbnail it waits (up to 15 min) for YouTube to finish processing and sets the thumbnail again: "thumbnail" is
 "set after processing" when that worked (Max 2026-12-13: a thumbnail set during processing showed as a video frame in
 the Studio Shorts grid).
@@ -50,7 +56,7 @@ def upload_privacy(env=None):
 def upload_tags(tags, env=None):
     """The tags to upload with: the package's, then litmus-auto, then litmus-hold when LITMUS_UPLOAD_HOLD is set."""
     env = os.environ if env is None else env
-    hold = (env.get("LITMUS_UPLOAD_HOLD") or "").strip().lower() in ("1", "true", "yes")
+    hold = is_hold(env)
     out = [t for t in tags if t not in (AUTO_TAG, HOLD_TAG)] + [AUTO_TAG]
     return out + [HOLD_TAG] if hold else out
 
@@ -70,7 +76,22 @@ def access_token():
         die(f"token refresh failed: HTTP {e.code} {e.read()[:200]!r}")
 
 
-def package_problems(pkg, thumb=None):
+def is_hold(env=None):
+    env = os.environ if env is None else env
+    return (env.get("LITMUS_UPLOAD_HOLD") or "").strip().lower() in ("1", "true", "yes")
+
+
+def site_entry(pkg, vid, published):
+    """The VIDEOS line for litmus-private's videos.ts, or None for a watch-only upload or one with no story named."""
+    if pkg.get("watch_only") or not pkg.get("story"):
+        return None
+    kind = pkg.get("kind", "short")
+    secs = int(pkg.get("seconds") or 0)
+    return (f'{{ id: {json.dumps(vid)}, kind: {json.dumps(kind)}, title: {json.dumps(pkg.get("title", ""))}, '
+            f'seconds: {secs}, published: {json.dumps(published)}, story: {json.dumps(pkg["story"])} }},')
+
+
+def package_problems(pkg, thumb=None, env=None):
     """Every refusal the uploader would make before sending a byte, as a list (empty = it would accept).
     --preflight runs only this, so a new format's thumbnail and description are checked when the cut is shown,
     not after Max's yes (2026-12-15: the first Seven Headlines upload was refused for its thumbnail layout and its
@@ -79,7 +100,12 @@ def package_problems(pkg, thumb=None):
     if thumb:  # Max 2026-12-13: never upload with a wrong thumbnail; checked before any upload starts
         from thumb_gate import check_thumb
         bad += ["thumbnail refused: " + p for p in check_thumb(thumb)]
-    title, desc, tags = pkg.get("title", ""), pkg.get("description", ""), upload_tags(pkg.get("tags", []))
+    title, desc, tags = pkg.get("title", ""), pkg.get("description", ""), upload_tags(pkg.get("tags", []), env)
+    if is_hold(env) and not pkg.get("story") and not pkg.get("watch_only"):
+        bad.append('a hand-approved upload names its site story ("story": "<slug>", "seconds": N) or says "watch_only": true,'
+                   ' so the same turn puts it on its page (Max 2026-12-15)')
+    if pkg.get("story") and not int(pkg.get("seconds") or 0):
+        bad.append('"seconds" (the cut length) is needed with "story" for the site entry')
     if not title or len(title) > 100:
         bad.append("title must be 1-100 characters")
     if len(desc.encode()) > 5000:
@@ -148,7 +174,10 @@ def main():
             tstate = "set after processing" if tstate == "set" else tstate
         else:
             tstate = f"{tstate}; NOT re-set after processing (processing {proc}): run set_thumbnail.py {vid} once it finishes"
-    print(json.dumps(dict(video_id=vid, privacy=privacy, url=f"https://youtube.com/shorts/{vid}", thumbnail=tstate)))
+    import datetime, zoneinfo
+    today = datetime.datetime.now(zoneinfo.ZoneInfo("America/Los_Angeles")).date().isoformat()
+    print(json.dumps(dict(video_id=vid, privacy=privacy, url=f"https://youtube.com/shorts/{vid}", thumbnail=tstate,
+                          site_entry=site_entry(pkg, vid, today))))
 
 
 def set_thumb(vid, thumb, tok):
