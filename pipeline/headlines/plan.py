@@ -1,0 +1,208 @@
+#!/usr/bin/env python3
+"""Steps 5-6 of the headlines video: put every beat on the theme's 91 BPM grid, resolve every cue to the word it lands
+on, and add the fixed closing beat and the voiced sign-off. Pure arithmetic: no model calls, no browser.
+
+Usage: python3 plan.py <production.json> <work-dir>
+  reads  <work-dir>/vo/voice.json (voice.py) and <work-dir>/assets/meta.json (capture.mjs)
+  writes <work-dir>/timeline.json (everything the stage draws, in seconds and frame pixels)
+         <work-dir>/info.json     (segment starts and voice starts, for the mix)
+
+Grid (Max 2026-12-16, standing): beat 0.661 s; the music plays alone for TWO beats (1.32 s) and the first word lands
+on a beat; every later segment starts on a beat, its voice 0.3 s in, and holds until its line is read plus 0.5 s.
+The file ends 1.0 to 2.5 s after the sign-off's last word, on a beat.
+Cue: "[seg:]word[#n][+/-seconds]" = the n-th word (from 0) in that segment's line that starts with `word`;
+"start" / "end" = the segment's first / the next segment's first beat; "vs" = its first voiced word.
+"""
+import json, math, os, re, sys
+
+BT, B0 = 0.661, 0.465
+FIRST_LEAD, LEAD, GAP = 2 * BT, 0.3, 0.5
+TAIL = (1.0, 2.5)
+TAIL_AIM = 1.5  # ceil to the next beat after last word + 1.5 s: the tail lands in 1.5..2.16 s
+FRAME_W, X0, STACK = 800, 60, (270, 1310)  # graphics 800 wide inside the safe box; captions own y 1330-1490
+CUE = re.compile(r"^(?:(?P<seg>[A-Za-z]\w*):)?(?P<w>[^#\s]+?)(?:#(?P<n>\d+))?(?P<off>[+-]\d*\.?\d+)?$")
+
+
+class PlanError(Exception):
+    pass
+
+
+def wnorm(w):
+    return re.sub(r"[^a-z0-9']", "", w.lower().replace("’", "'"))
+
+
+def grid(voice):
+    """Segment starts on the beat grid from the voiced durations."""
+    segs, k = {}, 0
+    order = [s["seg"] for s in voice["segs"]]
+    for i, s in enumerate(voice["segs"]):
+        lead = FIRST_LEAD if i == 0 else LEAD
+        start = round(k * BT, 3)
+        segs[s["seg"]] = {"start": start, "vs": round(start + lead, 3), "secs": s["secs"], "iv": s["iv"], "beats_at": k}
+        k += math.ceil((lead + s["secs"] + GAP) / BT)
+    last = segs[order[-1]]
+    end = last["vs"] + last["secs"]
+    total_beats = math.ceil((end + TAIL_AIM) / BT)
+    total = round(total_beats * BT, 3)
+    if not TAIL[0] - 1e-6 <= total - end <= TAIL[1]:
+        raise PlanError(f"tail {total - end:.2f} s outside {TAIL}")
+    for i, sid in enumerate(order):
+        segs[sid]["end"] = segs[order[i + 1]]["start"] if i + 1 < len(order) else total
+    return segs, order, total, total_beats
+
+
+def words(seg):
+    out = []
+    for a, b, txt in seg["iv"]:
+        ws = txt.split()
+        L = sum(len(w) + 1 for w in ws)
+        acc = 0
+        for w in ws:
+            out.append({"w": w, "t": seg["vs"] + a + (b - a) * acc / L, "e": seg["vs"] + a + (b - a) * (acc + len(w) + 1) / L})
+            acc += len(w) + 1
+    return out
+
+
+def resolve(cue, sid, segs):
+    m = CUE.match(str(cue).strip())
+    if not m:
+        raise PlanError(f"bad cue {cue!r}")
+    seg = segs.get(m["seg"] or sid)
+    if seg is None:
+        raise PlanError(f"cue {cue!r}: no segment {m['seg']}")
+    off = float(m["off"] or 0)
+    w = m["w"]
+    if w == "start": return round(seg["start"] + off, 3)
+    if w == "end": return round(seg["end"] + off, 3)
+    if w == "vs": return round(seg["vs"] + off, 3)
+    n, k = int(m["n"] or 0), 0
+    for x in words(seg):
+        if wnorm(x["w"]).startswith(wnorm(w)):
+            if k == n: return round(x["t"] + off, 3)
+            k += 1
+    raise PlanError(f"cue {cue!r} in {m['seg'] or sid}: no word starting with {w!r} (#{n})")
+
+
+def graphic(name, prod, meta):
+    """The PNG to draw, its crop and its size in frame px; rects come back scaled the same way."""
+    g = prod["graphics"][name]
+    base = g.get("of") or name
+    m = meta.get(base)
+    if m is None:
+        raise PlanError(f"graphic {base} was not captured")
+    sc = FRAME_W / m["w"]
+    y0, y1 = 0.0, float(m["h"])
+    if g.get("of"):
+        a, b = g["rows"]
+        kids = m["kids"]
+        if a >= len(kids) or (b is not None and b >= len(kids)):
+            raise PlanError(f"graphic {name}: rows {g['rows']} but {base} has {len(kids)} children")
+        y0 = 0.0 if a == 0 else kids[a]["y"] - 14
+        y1 = y1 if b is None else kids[b]["y"] - 14
+    return {"base": base, "m": m, "sc": sc, "y0": y0, "y1": y1}
+
+
+def scaled(r, G):
+    return {"x": round(r["x"] * G["sc"], 1), "y": round((r["y"] - G["y0"]) * G["sc"], 1), "w": round(r["w"] * G["sc"], 1), "h": round(r["h"] * G["sc"], 1)}
+
+
+def norm(s):
+    return re.sub(r"\s+", " ", s.replace("’", "'").replace("‘", "'")).strip().lower()
+
+
+def build(prod, voice, meta):
+    segs, order, total, total_beats = grid(voice)
+    beats = []
+    closing = prod["closing"]
+    payoff_t = resolve(closing["payoff"]["in"], closing["beat"], segs)
+    for b in prod["beats"][1:]:
+        sid, S = b["id"], segs[b["id"]]
+        items = []
+        for it in b.get("show", []):
+            tin = resolve(it["in"], sid, segs)
+            tout = resolve(it.get("out", "end"), sid, segs)
+            if sid == closing["beat"]:
+                tout = min(tout, payoff_t - 0.05)
+            if tout <= tin:
+                raise PlanError(f"beat {sid}: item {it} leaves before it enters ({tin} >= {tout})")
+            o = {"tin": tin, "tout": tout, "fx": it.get("fx", "up"), "center": bool(it.get("center"))}
+            if it.get("g"):
+                G = graphic(it["g"], prod, meta)
+                o.update(kind="img", name=it["g"], src=G["base"] + ".png", w=FRAME_W, h=round((G["y1"] - G["y0"]) * G["sc"], 1),
+                         crop=round(G["y0"] * G["sc"], 1), hls=[])
+                for h in it.get("hl", []):
+                    t = resolve(h["on"], sid, segs)
+                    if h.get("chip"):
+                        ch = [c for c in G["m"].get("chips", []) if norm(c["t"]).startswith(norm(h["chip"]))]
+                        if not ch: raise PlanError(f"beat {sid}: no chip {h['chip']!r} on {it['g']}")
+                        rects = [ch[0]]
+                    else:
+                        rects = G["m"]["phrases"].get(h["p"]) or []
+                        rects = [r for r in rects if r["y"] >= G["y0"] - 2 and r["y"] + r["h"] <= G["y1"] + 2]
+                        if not rects: raise PlanError(f"beat {sid}: phrase {h['p']!r} not on {it['g']}")
+                    for k, r in enumerate(rects):
+                        o["hls"].append({"kind": h["kind"], **scaled(r, G), "t": round(t + 0.18 * k, 3)})
+                if G["m"].get("N") is not None:
+                    fill = resolve(it["fill"], sid, segs)
+                    cnt = resolve(it.get("count", it["fill"]), sid, segs)
+                    o["fact"] = {"lit": G["base"] + ".1.png", "n": G["m"]["n"], "N": G["m"]["N"], "fill": fill, "count": cnt,
+                                 "bar": scaled(G["m"]["bar"], G), "cnt": scaled(G["m"]["count"], G),
+                                 "chips": [scaled(c, G) for c in G["m"]["chips"]], "full_w": FRAME_W}
+            elif it.get("strip"):
+                o.update(kind="strip", html=it["strip"])
+            elif it.get("quote"):
+                o.update(kind="quote", html=it["quote"], cite=it.get("cite", ""))
+            items.append(o)
+        if sid == closing["beat"] and closing.get("pull_quote"):
+            pq = closing["pull_quote"]
+            items.append({"kind": "pull", "html": pq["text"], "cite": pq.get("cite", ""), "tin": resolve(pq["in"], sid, segs),
+                          "tout": payoff_t - 0.05, "fx": "up", "center": False})
+        beats.append({"id": sid, "start": S["start"], "end": S["end"], "items": items})
+    so = segs["signoff"]
+    pay = {"lines": closing["payoff"]["lines"], "hot": closing["payoff"].get("hot", len(closing["payoff"]["lines"]) - 1), "tin": payoff_t, "tout": round(so["start"] + 0.1, 3)}  # held into the sign-off's first frames: no empty frame
+    echo = None
+    if closing.get("echo"):
+        e = closing["echo"]
+        echo = {"html": e["text"], "cite": e.get("cite", ""), "tin": resolve(e["in"], closing["beat"], segs), "tout": so["start"]}
+    sign = {"start": so["start"], "tag": resolve("the-0.05", "signoff", segs), "url": resolve("litmus-0.05", "signoff", segs),
+            "dot": resolve("dot", "signoff", segs)}
+    # captions: up to 4 words by spoken interval, every content beat, until the payoff's hard cut
+    caps = []
+    for sid in order[1:-1]:
+        ws = words(segs[sid]); g = []
+        for i, x in enumerate(ws):
+            g.append(x)
+            fw = re.fullmatch(r"(a|an|the|of|to|with|and|that|he|if|is)", x["w"], re.I)
+            if (len(g) >= 4 and not fw) or len(g) >= 5 or re.search(r"[.?!:,]$", x["w"]) or i == len(ws) - 1:
+                caps.append({"a": round(g[0]["t"], 3), "b": round(g[-1]["e"], 3), "t": re.sub(r"[.,:]$", "", " ".join(y["w"] for y in g))}); g = []
+    for i in range(len(caps) - 1):
+        if caps[i + 1]["a"] - caps[i]["b"] < 0.35: caps[i]["b"] = caps[i + 1]["a"]
+    caps = [c for c in caps if c["a"] < payoff_t - 0.1]
+    first = order[1]
+    return {
+        "total": total, "beats_total": total_beats, "bt": BT, "b0": B0, "stack": STACK, "x0": X0, "w": FRAME_W,
+        "opening": {"end": segs[first]["start"], "thumb_t": round(segs[first]["start"] - 0.3, 3)},
+        "segs": {k: {x: v[x] for x in ("start", "vs", "end", "secs", "beats_at")} for k, v in segs.items()},
+        "beats": beats, "payoff": pay, "echo": echo, "signoff": sign, "captions": caps,
+        "captions_from": segs[first]["start"],
+    }
+
+
+def main():
+    if len(sys.argv) != 3:
+        print(__doc__); sys.exit(2)
+    prod = json.load(open(sys.argv[1])); work = sys.argv[2]
+    voice = json.load(open(os.path.join(work, "vo", "voice.json")))
+    meta = json.load(open(os.path.join(work, "assets", "meta.json")))
+    try:
+        tl = build(prod, voice, meta)
+    except PlanError as e:
+        sys.exit(f"plan: {e}")
+    json.dump(tl, open(os.path.join(work, "timeline.json"), "w"), indent=1)
+    info = {"segments": [{"id": k, "start": v["start"], "vs": v["vs"]} for k, v in tl["segs"].items()], "total": tl["total"]}
+    json.dump(info, open(os.path.join(work, "info.json"), "w"), indent=1)
+    print(json.dumps({"total": tl["total"], "beats": tl["beats_total"], "seg_beats": {k: v["beats_at"] for k, v in tl["segs"].items()}}))
+
+
+if __name__ == "__main__":
+    main()

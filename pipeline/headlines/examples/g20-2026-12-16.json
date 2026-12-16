@@ -1,0 +1,74 @@
+{
+ "id": "g20-2026-12-16",
+ "date": "2026-12-16",
+ "title": {"noun": "G20", "count": "Thirteen"},
+ "page": {"html": "/mnt/project-files/headlines-skill/v4-reference/dd.html"},
+ "rulings": "/mnt/project-files/headlines-skill/v4-reference/rulings.json",
+ "graphics": {
+  "q1": {"section": "what", "select": ".question", "width": 340,
+         "set_html": "<b>The question</b>What did Trump say about Putin and Zelensky at the end of the G20?"},
+  "qfull": {"section": "what", "select": ".question", "width": 420},
+  "fox": {"section": "belief", "width": 340, "card": {"outlet": "Fox News", "heat": 1.9,
+          "headline": "President Trump declares America *‘undisputed leader of the world’* as G20 summit concludes"}},
+  "post": {"section": "belief", "width": 340, "card": {"outlet": "New York Post", "heat": 3.8,
+          "headline": "Trump *slams* Zelensky as ‘not a good president,’ urges him to step down or hold election"}},
+  "raw": {"section": "belief", "width": 340, "card": {"outlet": "Raw Story", "heat": 4.0,
+          "headline": "Trump *dodges* reporter's Putin question with *meandering rant*: 'I'm here to make peace'"}},
+  "exam": {"section": "belief", "width": 340, "card": {"outlet": "Washington Examiner", "heat": 1.0,
+          "headline": "Zelensky offers to step down if it secures peace with Russia: *‘I’m ready yesterday’*"}},
+  "verbs": {"section": "verbs", "width": 340, "clip": {"from": ".verb-scale", "to": ".heat-note"}, "chips": ".verbs .verb"},
+  "iyorplain": {"section": "iyor", "select": ".iyor-plain", "width": 420},
+  "iyor_top": {"of": "iyorplain", "rows": [0, 2]},
+  "iyor_rest": {"of": "iyorplain", "rows": [2, null]},
+  "mon": {"section": "how", "select": "ol.mech li", "index": 0, "width": 420},
+  "europe": {"section": "how", "select": "ol.mech li", "index": 1, "width": 420},
+  "tue": {"section": "how", "select": "ol.mech li", "index": 2, "width": 340},
+  "pm": {"section": "how", "select": "ol.mech li", "index": 3, "width": 340},
+  "fact": {"section": "missed", "width": 420, "factrow": {"label": "Trump's line + Europe's answer", "rows": ["Putin wants a deal", "Europe blames Putin"]}}
+ },
+ "beats": [
+  {"id": "b0", "line": "One G20. Thirteen headlines."},
+  {"id": "b1", "line": "What did Trump say about Putin and Zelensky at the end of the G20? Fox: he declares America undisputed leader of the world. The Post: he slams Zelensky. Raw Story: he dodges a reporter's Putin question with a meandering rant. Not one of them mentions Europe.",
+   "show": [
+    {"g": "q1", "in": "start-0.1", "out": "raw-0.1", "center": true},
+    {"g": "fox", "in": "fox-0.1", "out": "meandering+0.9", "hl": [{"p": "‘undisputed leader of the world’", "on": "undisputed", "kind": "u"}]},
+    {"g": "post", "in": "post-0.5", "out": "meandering+0.9", "hl": [{"p": "slams", "on": "slams", "kind": "u"}]},
+    {"g": "raw", "in": "raw-0.1", "out": "meandering+0.9", "hl": [{"p": "dodges", "on": "dodges", "kind": "u"}, {"p": "meandering rant", "on": "meandering", "kind": "u"}]},
+    {"g": "verbs", "in": "meandering+0.9", "out": "end", "hl": [{"chip": "declares", "on": "meandering+1.25", "kind": "ring"}, {"chip": "slams", "on": "meandering+1.6", "kind": "ring"}, {"chip": "dodges", "on": "meandering+1.95", "kind": "ring"}]},
+    {"strip": "Not one of them mentions Europe", "in": "not-0.05", "out": "end", "fx": "left"}
+   ]},
+  {"id": "b2", "line": "Read the Washington Post or the Journal and you'd know what those headlines leave out. Putin told the summit the war was not an invasion. Zelensky wasn't invited. And Europe answered: one person could end the killing now, and that is Putin.",
+   "show": [
+    {"g": "iyor_top", "in": "start", "out": "putin-0.15", "hl": [{"p": "undisputed leader of the world", "on": "you'd+0.2", "kind": "u"}]},
+    {"g": "iyor_rest", "in": "start+0.35", "out": "end", "hl": [{"p": "Washington Post", "on": "washington", "kind": "box"}, {"p": "Wall Street Journal", "on": "journal", "kind": "box"}, {"p": "believes Putin wants to make a deal", "on": "leave-0.6", "kind": "box"}, {"p": "not believe Zelensky wants one", "on": "leave+0.1", "kind": "box"}]},
+    {"g": "mon", "in": "putin+0.4", "out": "end", "hl": [{"p": "not an invasion", "on": "not", "kind": "box"}, {"p": "Zelensky was not invited", "on": "zelensky+0.1", "kind": "box"}]},
+    {"g": "europe", "in": "and#1-0.1", "out": "end", "hl": [{"p": "one person who could end the killing", "on": "one", "kind": "box"}, {"p": "President Putin", "on": "that+0.1", "kind": "box"}]}
+   ]},
+  {"id": "b3", "line": "Only eight of twenty-six reports put Trump's line beside Europe's answer.",
+   "show": [
+    {"g": "fact", "in": "start", "out": "end", "fill": "eight", "count": "beside-0.3"},
+    {"g": "qfull", "in": "beside+0.6", "out": "end"}
+   ]},
+  {"id": "b4", "line": "Tuesday, Zelensky said he'd step down if it ended the war: if the price is me, I'm ready yesterday.",
+   "show": [
+    {"g": "tue", "in": "start", "out": "end", "hl": [{"p": "If the price is me, I'm ready yesterday", "on": "if#1-0.05", "kind": "box"}]},
+    {"g": "exam", "in": "step-0.1", "out": "end", "hl": [{"p": "‘I’m ready yesterday’", "on": "i'm+0.05", "kind": "box"}]},
+    {"quote": "If the price is me, I’m ready yesterday.", "in": "if#1-0.05", "out": "end"}
+   ]},
+  {"id": "b5", "line": "That afternoon, Trump said he doesn't believe Zelensky wants a deal. The man who offered to quit.",
+   "show": [
+    {"g": "pm", "in": "start", "out": "end", "hl": [{"p": "I believe that Putin wants to make a deal", "on": "trump+0.1", "kind": "box"}, {"p": "I don't believe that Zelensky wants to make a deal", "on": "doesn't", "kind": "box"}]}
+   ]}
+ ],
+ "closing": {
+  "beat": "b5",
+  "pull_quote": {"text": "I don’t believe that Zelensky wants to make a deal.", "cite": "Trump · Tuesday, Doral", "in": "doesn't-0.1"},
+  "payoff": {"lines": ["The man", "who offered", "to quit."], "hot": 2, "in": "the-0.05"},
+  "echo": {"text": "If the price is me, I’m ready yesterday.", "cite": "Zelensky · Tuesday", "in": "quit+0.1"}
+ },
+ "signoff": {"line": "The full story is at litmus report dot com."},
+ "thumbnail": {"cards": [
+  {"outlet": "Fox News", "heat": 1.9, "headline": "President Trump declares America *‘undisputed leader of the world’* as G20 summit concludes"},
+  {"outlet": "Raw Story", "heat": 4.0, "headline": "Trump *dodges* reporter’s Putin question with *meandering rant*: ‘I’m here to make peace’"}
+ ]}
+}

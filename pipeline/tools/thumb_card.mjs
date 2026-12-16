@@ -76,6 +76,23 @@ export function validate(d, base = ".") {
   return errs;
 }
 
+// headlines opens the video for seconds (the stage draws the same layers), so it lives in the LITMUS safe box like every
+// video frame (Max 2026-12-16, measured TikTok overlays): the title shrinks until each line is <= 800 px wide and the
+// cards' bottom is <= 1500. pipeline/headlines/render.mjs calls this too, so the video's opening IS the thumbnail.
+export function fitHeadlines(pg) {
+  return pg.evaluate(async () => {
+    // measure with the real faces: fonts.ready alone can resolve before a face the new text uses has loaded, and a
+    // fallback face is wider, so the title would shrink further than it should (the video and the thumbnail differed)
+    const t = document.querySelector(".hx .ttl");
+    await Promise.all([...document.querySelectorAll(".hx .ttl, .hx .lg, .hx .on, .hx .chip, .hx .h")].map((e) => { const c = getComputedStyle(e);
+      return document.fonts.load(`${c.fontStyle} ${c.fontWeight} ${c.fontStretch} ${c.fontSize} ${c.fontFamily}`, e.textContent).catch(() => null); }));
+    await document.fonts.ready;
+    let fs = parseFloat(getComputedStyle(t).fontSize);
+    while ([...t.children].some((c) => c.scrollWidth > 800) && fs > 110) { fs -= 4; t.style.fontSize = fs + "px"; }
+    const cs = document.querySelector(".hx .cards"); const place = () => { if (cs) cs.style.top = Math.round(t.getBoundingClientRect().bottom + 44) + "px"; };
+    place(); while (cs && cs.getBoundingClientRect().bottom > 1500 && fs > 110) { fs -= 4; t.style.fontSize = fs + "px"; place(); } });
+}
+
 async function main() {
   const args = process.argv.slice(2);
   if (args[0] === "--check") {
@@ -97,12 +114,7 @@ async function main() {
   const perr = []; pg.on("pageerror", (e) => perr.push(String(e)));
   await pg.goto(pathToFileURL(page).href); await pg.evaluate(() => document.fonts.ready);
   await pg.evaluate((x) => window.draw(x), d);
-  // headlines opens the video for seconds (the stage draws the same frame), so it lives in the LITMUS safe box like every
-  // video frame (Max 2026-12-16, measured TikTok overlays): the title shrinks until each line is <= 800 px wide.
-  if (d.layout === "headlines") await pg.evaluate(() => { const t = document.querySelector(".hx .ttl"); let fs = parseFloat(getComputedStyle(t).fontSize);
-    while ([...t.children].some((c) => c.scrollWidth > 800) && fs > 110) { fs -= 4; t.style.fontSize = fs + "px"; }
-    const cs = document.querySelector(".hx .cards"); const place = () => { if (cs) cs.style.top = Math.round(t.getBoundingClientRect().bottom + 44) + "px"; };
-    place(); while (cs && cs.getBoundingClientRect().bottom > 1500 && fs > 110) { fs -= 4; t.style.fontSize = fs + "px"; place(); } });
+  if (d.layout === "headlines") await fitHeadlines(pg);
   await pg.evaluate(() => Promise.all([...document.images].map((im) => im.complete ? 0 : new Promise((ok) => { im.onload = im.onerror = ok; }))));
   await pg.evaluate(() => Promise.all([...document.querySelectorAll(".ph")].map((e) => new Promise((ok) => {
     const im = new Image(); im.onload = im.onerror = ok; im.src = getComputedStyle(e).backgroundImage.slice(5, -2);

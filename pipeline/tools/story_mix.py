@@ -5,6 +5,7 @@ fade at the very end. Target -14 to -15 LUFS, true peak <= -1.5 dBTP (producer.m
 
 Usage: python3 story_mix.py <silent.mp4> <silent-info.json> <vo-dir|none> <bed.mp3> <out.mp4>
   vo-dir holds <seg>.wav from story_vo.py; `none` mixes music only (text-only build).
+  A segment in info may carry "vs" (its voice start, seconds in the file); then that is where its line goes.
 Prints the VO starts (seconds in the file) as JSON, for end_tail.py: `end_tail.py out.mp4 vo-end "<starts>"` needs the
 narration dir laid out as 01.wav..; the check here is done by measuring the last line's end against the file end.
 """
@@ -24,12 +25,14 @@ def main():
     video, info_p, vo, bed, out = sys.argv[1:]
     info = json.load(open(info_p)); D = dur(video)
     starts = {s["id"]: s["start"] for s in info["segments"]}
+    vstart = {s["id"]: s["vs"] for s in info["segments"] if "vs" in s}
     lines = []
     if vo != "none":
         for n, (seg, st) in enumerate(starts.items()):
             w = os.path.join(vo, seg + ".wav")
             if os.path.exists(w):
-                at = st + (SIGNOFF_AT if seg == "s6" else FIRST_LEAD if n == 0 else LEAD)
+                vs = vstart.get(seg)  # a planner that already put the voice on the grid (pipeline/headlines/plan.py) says where
+                at = vs if vs is not None else st + (SIGNOFF_AT if seg == "s6" else FIRST_LEAD if n == 0 else LEAD)
                 lines.append((seg, w, round(at, 3), dur(w)))
     if lines and lines[0][2] < 2 * 0.661 - 0.02:
         sys.exit(f"story_mix: first voice word at {lines[0][2]:.2f} s; music must play alone for two beats (1.32 s) first (Max 2026-12-16)")

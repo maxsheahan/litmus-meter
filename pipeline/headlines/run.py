@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+"""The headlines video (ONE <NOUN>. <COUNT> HEADLINES.) in one command. Claude writes production.json and looks at the
+stills; every step here is a script, and each one stops the run when it fails (Max approved this outline 2026-12-16).
+
+Usage: python3 run.py <production.json> --work <dir> --review <dir> [--fonts <fontsource-dir>] [--private <litmus-private>] [--from N]
+  1  check_production.py   the file's own rules (title words, sign-off, rulings, cues)
+  2  page                  production.page.html, or a fresh build of the LIVE Deep Dive (litmus-private:
+                           live-snapshot.mjs --full, then deep-dive-standalone.mjs <page.date>)
+     check_production.py   again, against the page: count = outlets, headlines/heat/phrases/quotes word for word
+  3  capture.mjs           the page's graphics with the video stylesheet
+  4  voice.py              the anchor's lines (cached by text: unchanged lines are never re-billed)
+  5-6 plan.py              beat grid, cues, fixed closing beat, sign-off
+  7  render.mjs            thumbnail (thumb_card), opening layers, safe-box checks, silent video
+  8  checks.py             mix + blank / frozen / first word / tail / loudness / sign-off / thumbnail = opening
+  9  review.py             the review page with the exact thumbnail that uploads
+Uploading is not a step: it waits for Max's word, and the thumbnail uploads from <work>/thumb.jpg (a local path).
+"""
+import json, os, shutil, subprocess, sys, time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FONTS = os.path.join(HERE, "..", "longform", "ref-2026-12-07", "build", "fonts")
+
+
+def arg(name, default=None):
+    return sys.argv[sys.argv.index(name) + 1] if name in sys.argv else default
+
+
+def step(n, label, cmd, start):
+    if n < start:
+        return
+    t = time.time()
+    print(f"== {n} {label}", flush=True)
+    r = subprocess.run(cmd)
+    if r.returncode:
+        sys.exit(f"run: step {n} ({label}) failed; fix it and re-run with --from {n}")
+    print(f"   {label}: ok ({time.time() - t:.0f} s)", flush=True)
+
+
+def main():
+    if len(sys.argv) < 2 or "--work" not in sys.argv or "--review" not in sys.argv:
+        print(__doc__); sys.exit(2)
+    prod_p = os.path.abspath(sys.argv[1]); work = os.path.abspath(arg("--work")); review = os.path.abspath(arg("--review"))
+    fonts = os.path.abspath(arg("--fonts", FONTS)); start = int(arg("--from", 1))
+    os.makedirs(work, exist_ok=True)
+    prod = json.load(open(prod_p))
+    py, node = sys.executable, "node"
+    page = os.path.join(work, "page.html")
+    step(1, "check the production file", [py, os.path.join(HERE, "check_production.py"), prod_p], start)
+    if start <= 2:
+        pg = prod.get("page", {})
+        if pg.get("html"):
+            src = pg["html"] if os.path.isabs(pg["html"]) else os.path.join(os.path.dirname(prod_p), pg["html"])
+            shutil.copyfile(src, page)
+            print(f"== 2 page: {src}")
+        else:
+            priv = os.path.abspath(arg("--private", pg.get("private", os.path.expanduser("~/litmus-private"))))
+            snap = os.path.join(work, "live.json")
+            step(2, "snapshot the live edition", [node, os.path.join(priv, "scripts", "live-snapshot.mjs"), snap, "--full"], 2)
+            step(2, "build the Deep Dive page", [node, os.path.join(priv, "scripts", "deep-dive-standalone.mjs"), pg["date"], snap, page], 2)
+        step(2, "check against the page", [py, os.path.join(HERE, "check_production.py"), prod_p, "--page", page], 2)
+    step(3, "capture the page graphics", [node, os.path.join(HERE, "capture.mjs"), prod_p, page, os.path.join(work, "assets")], start)
+    step(4, "voice", [py, os.path.join(HERE, "voice.py"), prod_p, work], start)
+    step(5, "beat grid and closing beat", [py, os.path.join(HERE, "plan.py"), prod_p, work], start)
+    step(7, "render", [node, os.path.join(HERE, "render.mjs"), prod_p, work, fonts], start)
+    step(8, "mix and checks", [py, os.path.join(HERE, "checks.py"), work], start)
+    step(9, "review page", [py, os.path.join(HERE, "review.py"), prod_p, work, review], start)
+    print(json.dumps({"review": os.path.join(review, "index.html"), "upload_video": os.path.join(work, "final.mp4"),
+                      "upload_thumbnail": os.path.join(work, "thumb.jpg")}))
+
+
+if __name__ == "__main__":
+    main()

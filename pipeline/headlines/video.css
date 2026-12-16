@@ -1,0 +1,21 @@
+/* The video stylesheet (headlines video): applied over the Deep Dive page before its graphics are captured.
+   Flat paper cards with the ink top rule, no rounded corners, bolder chips; the fact row clone (#vidfl) drawn open. */
+.dd .mech:before{display:none!important}.dd .mech li .yr{display:none!important}
+.dd .mech li{padding:14px 16px 16px!important;background:#F1F0ED;border-top:10px solid #1E1F22;margin:0 0 10px}
+.dd .mech li b{font:800 17px/1.3 var(--sans)!important;color:#1E1F22}
+.dd .mech li span{font:500 17px/1.5 var(--sans)!important;color:#1E1F22!important}
+.dd .wall li{border-radius:0!important;border:0!important;border-top:10px solid #1E1F22!important;background:#F1F0ED!important}
+.dd .wall li b{color:#1E1F22!important;font-weight:800!important;font-size:13px!important}
+.dd .pill{font-size:13.5px!important;padding:6px 10px!important;font-weight:800!important}
+.dd .iyor-plain{border-radius:0!important;border:0!important;border-top:10px solid #1E1F22!important;background:#F1F0ED!important}
+.dd .iyor-plain p{color:#1E1F22!important}
+.dd .question{border-radius:0!important}
+.dd .verbs .verb{font-weight:800!important}
+.dd .heat-note{border-radius:0!important;color:#1E1F22!important;font-weight:500!important}
+.dd details.fl#vidfl{border-radius:0!important;border:0!important;border-top:10px solid #1E1F22!important;background:#F1F0ED!important;padding:16px 16px 18px!important}
+#vidfl summary{list-style:none!important}#vidfl summary::before,#vidfl summary::marker,#vidfl .fl-h::before,#vidfl .fl-h b::before{content:none!important;display:none!important}#vidfl .fl-h{display:flex!important;justify-content:space-between;gap:12px}#vidfl summary::-webkit-details-marker{display:none}#vidfl .fl-h{white-space:nowrap;font:800 18px/1.3 var(--sans)!important;color:#1E1F22;margin-bottom:12px!important}
+#vidfl .fl-h span{color:#1E1F22!important;font-weight:900!important;font-size:24px}
+#vidfl .fl-bar{display:block;height:16px!important;border-radius:4px;background:#ddd9d0}
+#vidfl .fl-bar i{display:block;height:100%;border-radius:4px;background:#1E6068}
+#vidfl .fl-c{gap:8px!important;margin-top:16px}
+#vidfl .chip{font:800 17px/1 var(--sans)!important;padding:9px 12px!important;min-height:38px!important;border-width:2px!important}
