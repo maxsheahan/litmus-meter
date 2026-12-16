@@ -6,6 +6,11 @@ they move the story. Every sheet follows the John Oliver beats: I know this / I 
 Every episode fills the slots; it does not invent a shape. Words and numbers come from the final Deep Dive package.
 
 Common rules (all sheets):
+- **Music first (Max 2026-12-16 9:52 AM, standing, every video):** the theme bed plays alone for at least one beat
+  (0.661 s on the Straight bed's grid) before the first voice word, "that dun dun dun dun and then talking". The first
+  word lands on a beat. Keep it in the first slot's timing (hook voice starts at 0.7 s or later, never at 0 s) and mix
+  the bed from file 0 as always; never edit the music. story_vo.py's LEAD (0.3 s) is per-segment and must be raised
+  for the first segment of a video so the opening segment starts at least one beat in (code follow-up when a build runs).
 - Open on one question (or the collision of the two extreme headlines); the last voice line answers it and is the
   most interesting line in the video, never a detail or a hedge.
 - "If you only read <A>, you'd know this. Read these others, you'd know this. That's the full story." is ONE combined
