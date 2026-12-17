@@ -66,5 +66,20 @@ class Preflight(unittest.TestCase):
         self.assertIn('PREFLIGHT', r.stdout)
 
 
+class PreflightSoft(unittest.TestCase):
+    def test_unreadable_vault_warns_and_exits_zero(self):
+        env = dict(os.environ, PATH='/nonexistent')  # no gh on PATH: the vault read fails
+        r = subprocess.run([sys.executable, os.path.join(HERE, 'preflight.py'), '--task', 'publish'],
+                           capture_output=True, text=True, env=env)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn('WARNING vault not readable', r.stdout)
+
+    def test_strict_exits_three(self):
+        env = dict(os.environ, PATH='/nonexistent')
+        r = subprocess.run([sys.executable, os.path.join(HERE, 'preflight.py'), '--task', 'publish', '--strict'],
+                           capture_output=True, text=True, env=env)
+        self.assertEqual(r.returncode, 3)
+
+
 if __name__ == '__main__':
     unittest.main()

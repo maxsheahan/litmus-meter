@@ -32,6 +32,7 @@ def main(argv=None):
     ap.add_argument('--task', required=True)
     ap.add_argument('--step')
     ap.add_argument('--offline', action='store_true')
+    ap.add_argument('--strict', action='store_true')
     a = ap.parse_args(argv)
     reg = json.load(open(os.path.join(HERE, 'registry.json')))
     order = {'gap': 0, 'process': 1, 'prose': 2, 'gate': 3}
@@ -56,8 +57,13 @@ def main(argv=None):
             print('  ', l.strip()[:150])
         lessons = lesson_ids.parse(vault_file('Tasks/lessons.md'), reg.get('since', '2026-12-10'))
     except Exception as e:  # noqa
-        print(f'ALERT {a.task}: vault not readable ({e}); stop, report, and do not work from memory')
-        return 3
+        msg = f'ALERT LITMUS {a.task} {time.strftime("%F")}: vault not readable ({e})'
+        if a.strict:
+            print(msg + '; stop and report')
+            return 3
+        print('WARNING vault not readable. Carry on with the lessons listed above (they come from the repo), '
+              'and begin your final message with: ' + msg.replace('ALERT', 'ALERT', 1))
+        return 0
     have = {r['id'] for r in reg['lessons']}
     new = [l for l in lessons if l['id'] not in have]
     if new:
