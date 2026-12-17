@@ -174,7 +174,8 @@ function drawGuest(g,t){
   else{$("mark").hidden=false;const x0=v/14*598,x=Math.max(7,Math.min(591,(v+0.9*bounce(t,1))/14*598));$("mark").style.left=x+"px";$("band").className="A"+(g.ph.stale?" stale":"");$("band").textContent=(g.ph.stale?"last line · ":"")+(g.ph.band||"");$("band").style.left=Math.min(468,Math.max(130,x0))+"px"} /* the band word stays put and inside the column; only the marker bounces (Max 12-15) */
   $("mark").style.opacity=g.ph.stale?0.4:1;
   drawVerdict(g);drawChips(g);tally(t)}
-function tally(t){const seen=new Map();for(const e of TL){if(e.t>t+1e-6)break;const g=e.guest;if(!g||!g.ph||!g.emphasis||g.emphasis.pending||!g.ph.unit)continue;const d=g.emphasis.direction;if(d==="downplay"||d==="overplay"||d==="neutral")seen.set(g.ph.unit,d)}
+function tally(t){if(S.tally){let r={down:0,up:0,straight:0,ducked:0};for(const e of S.tally){if(e.t>t+1e-6)break;r=e}$("tdn").textContent=r.down;$("tup").textContent=r.up;$("tst").textContent=r.straight;$("tdk").textContent=r.ducked;return} /* spec.tally = the meter's own counts by time (dashboard --meter-spec): body, end screen and cover then agree by construction */
+  const seen=new Map();for(const e of TL){if(e.t>t+1e-6)break;const g=e.guest;if(!g||!g.ph||!g.emphasis||g.emphasis.pending||!g.ph.unit)continue;const d=g.emphasis.direction;if(d==="downplay"||d==="overplay"||d==="neutral")seen.set(g.ph.unit,d)}
   const dk=new Set();for(const e of TL){if(e.t>t+1e-6)break;const g=e.guest;if(g&&g.ph&&g.answer&&(g.answer.label==="DEFLECTED"||g.answer.label==="REJECTED THE PREMISE"))dk.add((g.ph.unit||"").split(".")[0])}$("tdk").textContent=dk.size;
   let a=0,b=0,c=0;for(const d of seen.values()){if(d==="downplay")a++;else if(d==="overplay")b++;else c++}$("tdn").textContent=a;$("tup").textContent=b;$("tst").textContent=c}
 /* Verdict: "This line" = how the line was played; DUCKED (deflected or rejected the premise) takes the slot and relabels it "The answer".

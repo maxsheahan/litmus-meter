@@ -390,6 +390,9 @@ def _nums_caption(t):
 
 def body_tally(dash):
     """The dashboard's own counters at the last frame (template-dash2.html tally()): down, up, straight per unit."""
+    if dash.get("tally"):  # spec.tally = the meter's own counts (dashboard --meter-spec): the template shows these
+        t = dash["tally"][-1]
+        return {"down": t["down"], "up": t["up"], "straight": t["straight"]}
     seen = {}
     for e in dash["timeline"]:
         g = e.get("guest")
