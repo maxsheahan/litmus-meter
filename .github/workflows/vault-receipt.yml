@@ -1,0 +1,19 @@
+name: vault-receipt
+
+# Fails a PR whose body lacks `Vault-read: ROE <hex> REGISTRY <hex> <date>`. Shape, date and
+# accepted-hash check only; CI cannot read the private vault. See scripts/vault_receipt.py.
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  vault-receipt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: check the PR body
+        run: python3 scripts/vault_receipt.py check
