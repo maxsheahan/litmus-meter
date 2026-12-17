@@ -19,6 +19,9 @@ END = re.compile(r"""[.?!…]["'”’)\]]*$""")
 QOPEN = {"who", "whom", "whose", "what", "when", "where", "why", "how", "which", "did", "do", "does", "is", "are", "was", "were", "can",
          "could", "will", "would", "should", "shall", "have", "has", "had", "isn't", "aren't", "wasn't", "don't", "doesn't", "didn't",
          "won't", "wouldn't", "can't", "couldn't", "shouldn't", "haven't", "hasn't"}
+SUBORD = {"when", "where"}   # also open a subordinate clause; a question has an auxiliary right after them ("When did you ...")
+AUX = {"did", "do", "does", "is", "are", "was", "were", "can", "could", "will", "would", "should", "shall", "have", "has", "had",
+       "isn't", "aren't", "wasn't", "don't", "doesn't", "didn't", "won't", "wouldn't", "can't", "couldn't", "shouldn't"}
 MAX_RUN = 40          # words allowed between sentence ends
 QMAX = 30             # a question sentence is shorter than this; a longer "How ..." opener is a statement
 SPLIT = re.compile(r"(?<=[.?!…])[\"'”’)\]]*\s+")
@@ -36,6 +39,8 @@ def _question_shaped(s):
     ws = s.split()
     if ":" in " ".join(ws[:6]):  # "What comes next: Vance ..." is a label, not a question
         return False
+    if len(ws) > 1 and norm(ws[0]) in SUBORD and norm(ws[1]) not in AUX:
+        return False  # "When the rule was finally issued, you put out a press release." is a statement (Cantor 2026-12-17)
     return bool(ws) and norm(ws[0]) in QOPEN and len(ws) <= QMAX
 
 

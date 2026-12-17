@@ -301,6 +301,21 @@ def r8_underlines(c):
     return 2, f"{q['solid']} of {q['underlines']} sampled underlines are solid"
 
 
+PANE = (800, 450, 60, 442)   # the footage window of the dash2 template (template-dash2.html T.voice.video: x 60, y 442, w 800, h 450)
+
+
+def _video_pane(path):
+    """check_turns looks for the host's teal blazer as a share of the frame. The finished 1080x1920 file shows the footage in a small
+    window under the page, so the blazer never reaches 3% of the whole frame and every host page read as 'host not on screen'
+    (Cantor v6b, 2026-12-17: 20 false contradictions). Crop to the window first."""
+    import tempfile
+    out = os.path.join(tempfile.mkdtemp(prefix="pane-"), "pane.mp4")
+    w, h, x, y = PANE
+    r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", path, "-an", "-vf", f"crop={w}:{h}:{x}:{y},scale=320:-2",
+                        "-c:v", "libx264", "-preset", "ultrafast", "-crf", "28", out], capture_output=True)
+    return out if r.returncode == 0 and os.path.exists(out) else path
+
+
 def r9_turns(c):
     """Speaker turns, judged by word times plus footage (check_turns.py), never by pitch alone: a guest's emphatic speech lifts his
     pitch (Bessent 76.8-79.2 s is Lutnick), so a pitch match is advisory. A page whose footage contradicts its label is 0 (the
@@ -312,7 +327,7 @@ def r9_turns(c):
     for p in spec["pages"]:
         p["t0"] += off
         p["t1"] += off
-    bad = ct.check_footage(spec, c.need("final.mp4"))
+    bad = ct.check_footage(spec, _video_pane(c.need("final.mp4")))
     if bad:
         b = bad[0]
         return 0, (f"{len(bad)} caption page(s) contradict the footage: {b['t0'] - off:.1f}-{b['t1'] - off:.1f} s is labelled {b['label']} "

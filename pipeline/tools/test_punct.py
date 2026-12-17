@@ -20,6 +20,14 @@ class Punct(unittest.TestCase):
         pages = [pg("guest", "I said no and"), pg("guest", "that is false.", 2)]
         self.assertEqual(punct.problems(pages), [])
 
+    def test_when_clause_statement_is_not_a_question(self):
+        p = punct.problems([pg("interviewer", "When the rule was finally issued, you put out a press release.")])
+        self.assertEqual(p, [])
+
+    def test_when_did_question_with_a_period_still_fails(self):
+        p = punct.problems([pg("interviewer", "When did you delay the rule.")])
+        self.assertTrue(any("reads as a question" in x for x in p))
+
     def test_question_with_a_period_fails(self):
         p = punct.problems([pg("interviewer", "Did you ignore the president.")])
         self.assertTrue(any("reads as a question" in x for x in p))
