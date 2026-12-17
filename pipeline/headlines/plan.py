@@ -110,6 +110,14 @@ def norm(s):
     return re.sub(r"\s+", " ", s.replace("’", "'").replace("‘", "'")).strip().lower()
 
 
+def hook_info(prod):
+    """When the thumbnail's hook strip lands in the opening (same formula as stage.html: after the last card, 0.4 beat on)."""
+    th = prod.get("thumbnail", {})
+    if not th.get("hook"): return {}
+    k = 2.5 + 0.5 * (len(th.get("cards", [])) - 1) + 0.4
+    return {"hook_in": round(B0 + k * BT - 0.02, 3), "hook_text": th["hook"]}
+
+
 def build(prod, voice, meta):
     segs, order, total, total_beats = grid(voice)
     beats = []
@@ -181,7 +189,7 @@ def build(prod, voice, meta):
     first = order[1]
     return {
         "total": total, "beats_total": total_beats, "bt": BT, "b0": B0, "stack": STACK, "x0": X0, "w": FRAME_W,
-        "opening": {"end": segs[first]["start"], "thumb_t": round(segs[first]["start"] - 0.3, 3)},
+        "opening": {"end": segs[first]["start"], "thumb_t": round(segs[first]["start"] - 0.3, 3), **hook_info(prod)},
         "segs": {k: {x: v[x] for x in ("start", "vs", "end", "secs", "beats_at")} for k, v in segs.items()},
         "beats": beats, "payoff": pay, "echo": echo, "signoff": sign, "captions": caps,
         "captions_from": segs[first]["start"],
