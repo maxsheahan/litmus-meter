@@ -403,6 +403,9 @@ def r11_labels(c):
         raise Missing("fewer than three of meter, caption.txt, body tally and cover carry a count: " + ", ".join(got) + " found")
     ref = got["meter"]
     diffs = []
+    if d:
+        import check_marks
+        diffs += [f"underline vs call: {m}" for m in check_marks.problems(d, sp)]
     for k, v in got.items():
         for side in ("up", "down"):
             if v[side] is not None and v[side] != ref[side]:
