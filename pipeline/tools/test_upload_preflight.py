@@ -23,6 +23,12 @@ class T(unittest.TestCase):
         self.assertTrue(any("title" in b for b in package_problems(dict(GOOD, title="x" * 101))))
 
 
+    def test_before_grade_skips_only_the_rubric(self):
+        import tempfile, os
+        v = os.path.join(tempfile.mkdtemp(), "final.mp4"); open(v, "wb").write(b"x")
+        self.assertTrue(any("rubric" in b for b in package_problems(GOOD, video=v, check_rubric=True)))
+        self.assertFalse(any("rubric" in b for b in package_problems(GOOD, video=v, check_rubric=False)))
+
     # Site step (Max 2026-12-15): a held upload names its story so the same turn puts it on the page.
     def test_held_upload_without_story_refused(self):
         bad = package_problems(GOOD, env={"LITMUS_UPLOAD_HOLD": "1"})
