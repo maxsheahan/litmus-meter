@@ -65,13 +65,24 @@ def _speakers(an):
     return {s["id"]: s for s in an["conversation"]["speakers"]}
 
 
-def _chunks(words: list[dict], w0: int, w1: int, maxc: int = 96) -> list[tuple[int, int]]:
+def _chunks(words: list[dict], w0: int, w1: int, maxc: int = 52) -> list[tuple[int, int]]:
+    """Split a turn into caption pages that FIT the host/guest caption box (two lines, ~30 chars each at 598 px).
+    The old limit of 96 characters needed three or four lines, and the box clips at two, so the end of every long page
+    was cut off the moment it was spoken (Max, 12-17, Warren Shorts). Prefer to break after a sentence end or comma."""
     out, start, n = [], w0, 0
     for i in range(w0, w1 + 1):
         L = len(words[i]["w"]) + 1
         if n + L > maxc and i > start:
-            out.append((start, i - 1))
-            start, n = i, 0
+            cut = i - 1
+            # back up to the last sentence end or comma in the second half of the page, if there is one
+            for j in range(i - 1, start - 1, -1):
+                if sum(len(words[k]["w"]) + 1 for k in range(start, j + 1)) < maxc * 0.5:
+                    break
+                if words[j]["w"].rstrip().endswith((".", "?", "!", ",", ";", ":")):
+                    cut = j
+                    break
+            out.append((start, cut))
+            start, n = cut + 1, sum(len(words[k]["w"]) + 1 for k in range(cut + 1, i))
         n += L
     out.append((start, w1))
     return out

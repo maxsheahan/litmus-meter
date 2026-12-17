@@ -219,7 +219,9 @@ function frame(t){
   else{$("qk").innerHTML="<span>Context</span>";$("qt").textContent=S.interview.title}
   const talking=PAGES.some(p=>p.words.some(w=>tc>=w.t0-0.05&&tc<=w.t1+0.25));
   if(talking)$("mode").insertAdjacentHTML("beforeend",`<i class=live style="opacity:${(0.55+0.45*Math.abs(Math.sin(tc*3.4))).toFixed(2)}"></i>`);
-  drawGuest(st.guest,tc);drawInterviewer(st.interviewer);if(m!=="guest"||!st.guest){const fc=st.interviewer?.frame?.chips;$("cr2").innerHTML="";$("cr1").innerHTML=(fc||[]).map(x=>`<span class="chip">${esc(x)}</span>`).join("")}drawTranscript(tc);
+  drawGuest(st.guest,tc);drawInterviewer(st.interviewer);if(m!=="guest"||!st.guest){const fc=m==="guest"?st.interviewer?.frame?.chips:null;$("cr2").innerHTML="";$("cr1").innerHTML=(fc||[]).map(x=>`<span class="chip">${esc(x)}</span>`).join("")}
+  /* host pane has its own chip row (#ich), so the 76 px chip band above the dashboard stays empty while the host talks: close that gap (12-17, Max: "blank spot"). Moves at the pane swap midpoint, when both panes are invisible. */
+  $("dash").style.top=((k>=0.15?m:prev)==="guest"?1148:1076)+"px";drawTranscript(tc);
   for(const id of Object.keys(FIELD))pop(id,tc);
   if((st.interviewer?.frame?.head||"LISTENING")==="LISTENING"&&!st.interviewer?.frame?.note)$("ih").textContent="LISTENING"+".".repeat(1+Math.floor(tc*2.5)%3)}
 function buildEnd(){const it=Object.fromEntries(S.scorecard.items.map(x=>[x.key,x]));const f=S.strongest;const g=Object.values(S.speakers).find(s=>s.role==="guest");
