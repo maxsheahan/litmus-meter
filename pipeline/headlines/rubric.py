@@ -10,7 +10,7 @@ SAFE = (60, 860, 270, 1500)             # TikTok safe box x0, x1, y0, y1 (tiktok
 CAPTION_Y = (1330, 1490)
 WPS, PAD, FLOOR = 4.0, 0.7, 1.6         # a quote is up for words/4 + 0.7 s, never under 1.6 s
 OUTRO_MIN, OPENING_MIN = 3.0, 1.3       # seconds
-MAX_SECS = 75.0                         # "one minute is TikTok length" (G20 v4 shipped at 70 s)
+MAX_SECS = 90.0                         # Max 12-17: "if 60 seconds is too short, we can push it to 90" (G20 v4 shipped at 70 s)
 HEAT_SPREAD, MIN_CARDS = 1.5, 3
 BAND_WORDS = re.compile(r"\b(played (it )?(down|up)|plays? (it )?(down|up)|running hot|runs? hot|calm|straight|grounded|hyperbolic|hottest|coolest|heat)\b", re.I)
 

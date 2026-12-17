@@ -112,6 +112,7 @@ def check(prod, page_html=None, base="."):
     if not cue_ok(pay.get("in")): E("closing.payoff.in: the cue the hard cut lands on")
     for k in ("pull_quote", "echo"):
         if k in cl and (not str(cl[k].get("text", "")).strip() or not cue_ok(cl[k].get("in"))): E(f"closing.{k}: text and in")
+    errs += check_played_down(prod, beats)
     th = prod["thumbnail"].get("cards", [])
     if not 1 <= len(th) <= 3: E("thumbnail.cards: 1 to 3 cards")
     # wording rulings: the standing ones and the episode's
@@ -131,12 +132,42 @@ def check(prod, page_html=None, base="."):
     return errs, warns
 
 
+def check_played_down(prod, beats):
+    """The played-down count (Max 2026-12-17, "why no played-down line"): the video says what the page says, so the
+    production must voice AND show "N of M played it down"; check_page then proves the page carries the same count."""
+    pd = prod.get("played_down")
+    if not isinstance(pd, dict): return ["played_down is required: {\"n\": 14, \"of\": 31} (or {\"waived\": reason} for a page that has none; a waiver fails against a live page)"]
+    if pd.get("waived"): return []
+    n, m = pd.get("n"), pd.get("of")
+    if not (isinstance(n, int) and isinstance(m, int) and 0 < n <= m): return ["played_down needs integers n and of, 0 < n <= of"]
+    errs = []
+    said = [b for b in beats[1:] if re.search(rf"\b({num_word(n)}|{n})\b", norm(b.get("line", ""))) and re.search(rf"\b({num_word(m)}|{m})\b", norm(b.get("line", ""))) and re.search(r"played (it )?down", norm(b.get("line", "")))]
+    if not said: errs.append(f'no beat voices the played-down count: a line must say "{num_word(n)} of {num_word(m)}" and "played it down"')
+    else:
+        shown = any(re.search(rf"\b{n} of {m}\b", norm(i.get("strip", "") or i.get("quote", ""))) for b in said for i in b.get("show", []))
+        shown = shown or any(G.get("factrow") and i.get("g") == k for b in said for i in b.get("show", []) for k, G in prod["graphics"].items() if G.get("factrow") and re.search(rf"\b{n}\b", norm(G["factrow"].get("label", ""))))
+        if not shown: errs.append(f'the beat that voices "{n} of {m} played it down" must also show it: a strip or quote reading "{n} of {m} ..."')
+    return errs
+
+
+def page_played_down(dd):
+    """(n, of) the page carries: dd.playedDown {n, of}, else 'N of M ... played it down' in the page body."""
+    pd = dd.get("playedDown")
+    if isinstance(pd, dict) and isinstance(pd.get("n"), int) and isinstance(pd.get("of"), int): return pd["n"], pd["of"]
+    mm = re.search(r"(\d+)\s+of\s+(\d+)[^.<]{0,60}played (?:it )?down", re.sub(r"<[^>]+>", " ", dd.get("bodyHtml", "")), re.I)
+    return (int(mm.group(1)), int(mm.group(2))) if mm else None
+
+
 def check_page(prod, html, warns):
     errs = []
     E = errs.append
     dd, story = page_data(html)
     blob = norm(json.dumps([dd, story], ensure_ascii=False))
     members = story.get("members", [])
+    pp, pd = page_played_down(dd), prod.get("played_down", {})
+    if pp is None: E("the page carries no played-down count (dd.playedDown {n, of} or 'N of M ... played it down' in the body): fix the Deep Dive page, never the video; the run stops here")
+    elif pd.get("waived"): E(f"played_down is waived but the page carries {pp[0]} of {pp[1]}: use it")
+    elif (pd.get("n"), pd.get("of")) != pp: E(f"played_down {pd.get('n')} of {pd.get('of')} but the page says {pp[0]} of {pp[1]}")
     names = {x["name"] for x in dd.get("MX", [])} or {outlet(m["outletName"]) for m in members}
     want = num_word(len(names))
     if norm(prod["title"]["count"]) != want:

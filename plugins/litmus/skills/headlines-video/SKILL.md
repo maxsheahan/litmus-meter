@@ -34,6 +34,7 @@ Copy `pipeline/headlines/examples/g20-2026-12-16.json` (the shipped G20 v4 episo
   - Cue = `word[#n][+/-secs]` in that beat's line (the n-th word starting with it), or `start`, `end`, `vs`.
 - `closing` (fixed closing beat, on the LAST content beat): `pull_quote` (big quote, verbatim), `payoff` (1-4 lines in
   title type, the hard cut lands on `in`; `hot` = the orange line), `echo` (the answering quote under it).
+- `played_down`: `{"n": 14, "of": 31}`, required, must equal the page's own count (`dd.playedDown` or "N of M ... played it down" in its body). A beat's line says "fourteen of thirty-one ... played it down" and shows a strip/quote "14 of 31 ...". The run stops if the page carries no count: fix the page (Max 2026-12-17, "why no played-down line"), never invent it in the video. `{"waived": reason}` is only for old pages and fails against a page that has a count.
 - `signoff.line`: required, and must say "litmus report dot com" (the narrator always ends on it, over the outro).
 - `thumbnail.cards`: 1-3 headline cards (verbatim, heat = report score). Optional `thumbnail.hook`: one orange strip under
   the cards (at most 44 characters; Max 2026-12-17, e.g. "Not one of them mentions survivors"). The opening frame IS this thumbnail.
@@ -68,6 +69,6 @@ thumb_card, safe-box check at every settled moment), 8 mix + checks, 9 review pa
 - Everything inside the LITMUS safe box x 60-860, y 270-1500 (measured TikTok overlays); graphics 800 wide; captions
   y 1330-1490; the stack ends by y 1310 (a beat that needs more is drawn up to 10% smaller, else it fails).
 - Quotes, pull quotes, echoes and strips stay up words/4 + 0.7 s (floor 1.6 s); intro hold >= 1.3 s, payoff of 2+ lines,
-  outro card >= 3 s; >= 3 headline cards with a heat spread of 1.5+; 75 s at most (plan.py, `rubric.py`).
+  outro card >= 3 s; >= 3 headline cards with a heat spread of 1.5+; 90 s at most (plan.py, `rubric.py`).
 - No screen under 18% of the safe box for over 1 s; the file is 1080x1920 (checks.py).
 - No blank frame, nothing frozen over 3 s (target 2.4), -14..-15 LUFS, opening frame = thumbnail.

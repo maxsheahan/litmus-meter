@@ -23,12 +23,12 @@ Anything under 30, or any zero, goes back to production.json, not to Max.
 | 3 | Setup | "If you only read X you'd think Y; read the others and you'd know Z", said as narration. |
 | 4 | The turn | One omitted fact that is an event/number/quote/document, highlighted on the word it is spoken. |
 | 5 | Hot-to-cold | At least three headline cards with heat numbers, hottest and calmest both on screen (spread 1.5+); one band word said (played down, played up, running hot, calm). **[S]** cards/spread, warning on band word. A minute is enough for this: the cards ARE the scale. |
-| 6 | The count | N of M voiced and shown filling; the number moves the story. |
+| 6 | The count | N of M voiced and shown filling; the number moves the story. **The played-down count (N of M played it down) is on the page, voiced and shown in the production file.** **[S]** check_production stops the run if the page lacks it: fix the Deep Dive page, never the video. |
 | 7 | Quotes readable | Every quote, pull quote, echo and strip is up for words/4 + 0.7 s (floor 1.6 s). **[S]** |
 | 8 | Intro | Two beats of theme first, the title in the thumbnail design, opening frame = uploaded thumbnail. **[S]** |
 | 9 | Outro | Payoff in title type, echo quote under it, voiced sign-off over an outro card of 3+ s, snap back to the title. **[S]** |
 | 10 | Density | No screen under 18% of the safe box for more than 1 s; end screens carry a big quote, a payoff or a graphic, never one small card on empty. **[S]** |
-| 11 | TikTok format | 1080x1920, everything inside x 60-860, y 270-1500, graphics 800 wide, captions y 1330-1490, 75 s or under. **[S]** |
+| 11 | TikTok format | 1080x1920, everything inside x 60-860, y 270-1500, graphics 800 wide, captions y 1330-1490, 90 s or under. **[S]** |
 | 12 | Motion | Something changes every 2.4 s, no blank frame, no frozen stretch over 3 s. **[S]** |
 | 13 | Voice | Narrated, never listed; numbers voiced only if they move the story; titles name people. |
 | 14 | Accuracy | Every headline, heat, phrase and quote word for word from the page; count = outlets. **[S]** (check_production) |
