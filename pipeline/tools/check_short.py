@@ -26,6 +26,7 @@ import scipy.signal as ss
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import av  # noqa: E402
+import facts_block  # noqa: E402  (Max 2026-12-17: every video leads with "Just the facts")
 
 # ======================================================================================================================
 # THRESHOLDS. Each names its checklist item and where the number comes from. Nothing below this block hard-codes a limit.
@@ -143,7 +144,7 @@ ITEM_TITLES = {
     22: "Package and social lints", 23: "Description numbers equal the video", 25: "Nothing on screen under its read time",
     26: "No element shifts when another arrives", 28: "No frozen or held frames", 29: "Card columns line up",
     30: "Package names the version", 31: "Bed per card page", 33: "Footage-to-card switch", 34: "Dated notes no later than write time",
-    35: "Card scale labels >= 26 px; card text >= 24 px", 36: "End card hold, music audible, fade <= 0.5 s", 37: "Bed under the voice; gap swell",
+    35: "Card scale labels >= 26 px; card text >= 24 px", 36: "End card hold, music audible, fade <= 0.5 s", 37: "Bed under the voice; gap swell", 38: "Just the facts: sourced who-is and fact lines on the opening card",
     38: "Card column gutter >= 24 px", 39: "Item 34 on RULINGS.md", 40: "Chips >= 0.3 s apart on their words", 41: "Header stays until its footage is gone",
 }
 NOT_COVERED = {44: "audit: empty footage box on slates (rendered video)", 46: "audit: the running count is drawn outside the fields short-check reads", 47: "judgment: header facts need a spec.sources line",
@@ -161,6 +162,7 @@ PARTIAL_NOTES = {
     10: "only peak-box riding and mark-heat ceilings; 'driven by rhetoric' is judgment", 22: "only dashes, banned words, spelling, scoring line, X length; quote exactness stays with the audit",
     29: "only row alignment; 'fits two men' wording is judgment",
     30: "left to the judgment audit: every tag names something in this cut (judgment-items.md); tags not word-for-word in the cut are listed in this row",
+    38: "the facts-block rules only (sources, spin words, length, on the opening card); whether each fact is true stays with the audit",
     13: "decimals, percentages and 'N of M' must be on screen; plain counting numbers are listed, not failed; see the row for what is not parsed",
 }
 
@@ -1703,6 +1705,11 @@ def main():
                         + [c.get("asked", "") for c in spec["clips"]] + [c.get("who", "") for c in spec["clips"]] + [p["text"] for p in frames[-1]["pages"]]
                         + [d["text"] for d in tracks.values()] + [w for ws in take_words.values() for (w, x_, y_) in ws])
     cut_words = set(av.norm_words(re.sub(r"<[^>]+>", " ", cut_text)))
+    # 38: "Just the facts" (Max 2026-12-17: "any video from here on out gets it"): spec.justFacts is valid and the opening card shows it word for word
+    st38, msgs38 = facts_block.short_row(spec, (short, os.path.basename(a.spec), spec.get("id", "")), av.norm_words)
+    if st38 == "N/A": R.na(38, msgs38[0])
+    else:
+        for m38 in msgs38: R.add(38, st38, m38)
     if a.package and os.path.isfile(a.package):
         txt = lint(a.package, "package"); stamps(a.package, "package", 34)
         if SCORING_LINE not in txt:

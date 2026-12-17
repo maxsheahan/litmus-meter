@@ -17,6 +17,7 @@ import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "tools"))
 from ruling_lint import load_rulings, GLOBAL, norm as rnorm  # noqa: E402
+import facts_block  # noqa: E402  (Max 2026-12-17: every video leads with "Just the facts")
 
 WORDS = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
 TENS = {20: "twenty", 30: "thirty", 40: "forty", 50: "fifty", 60: "sixty", 70: "seventy", 80: "eighty", 90: "ninety"}
@@ -49,6 +50,26 @@ def outlet(name):
 
 def cue_ok(c):
     return isinstance(c, str) and CUE.match(c.strip()) is not None
+
+
+def facts_beat(prod, expected=None):
+    """[errors] the "Just the facts" beat (Max 2026-12-17: "any video from here on out gets it"): the first beat after the title is
+    id "facts", it shows the block as quote cards that stay up (an out cue each), and, with the page, the lines are the page's
+    justFacts word for word and in order. Exempt: the pieces made before the rule (facts_block.EXEMPT_SHORT_PATTERNS)."""
+    if str(prod.get("date", "")) < facts_block.FACTS_FROM or facts_block.exempt_short(prod.get("id", "")): return []
+    beats = prod.get("beats", [])
+    if len(beats) < 2 or beats[1].get("id") != "facts":
+        return ['no "Just the facts" beat: the beat right after the title card has id "facts" and shows the page\'s justFacts (who is who, 3-5 facts) before any headline']
+    errs = []
+    shown = [it for it in beats[1].get("show", []) if "quote" in it]
+    for it in shown:
+        if "out" not in it: errs.append(f'facts beat: quote card "{str(it["quote"])[:30]}" has no out cue; it must stay up long enough to read (rubric dwell)')
+    if expected is not None:
+        got = [norm(it["quote"]) for it in shown]
+        want = [norm(x) for x in facts_block.card_lines(expected)]
+        if got != want: errs.append(f"facts beat: the cards read {got} but the page's justFacts lines are {want}: word for word, who-is lines first, then the facts")
+    elif len(shown) < 2: errs.append("facts beat: shows fewer than 2 quote cards")
+    return errs
 
 
 def check(prod, page_html=None, base="."):
@@ -104,6 +125,7 @@ def check(prod, page_html=None, base="."):
             if it.get("g") and G.get(it["g"], {}).get("factrow") and not it.get("fill"): E(f"beat {b['id']}: fact row {it['g']} needs fill (the word the count is said on)")
     for name in G:
         if name not in used and not any(G[o].get("of") == name for o in G if o in used): warns.append(f"graphic {name} is captured but never shown")
+    errs += facts_beat(prod)
     cl = prod["closing"]
     if cl.get("beat") not in ids[1:]: E("closing.beat must name a content beat")
     elif cl["beat"] != ids[-1]: E("closing.beat must be the last beat before the sign-off")
@@ -205,6 +227,10 @@ def check_page(prod, html, warns):
     elif pd.get("waived"): E(f"played_down is waived but the page carries {pp[0]} of {pp[1]}: use it")
     elif (pd.get("n"), pd.get("of")) != pp: E(f"played_down {pd.get('n')} of {pd.get('of')} but the page says {pp[0]} of {pp[1]}")
     errs += page_approval(dd)
+    if str(prod.get("date", "")) >= facts_block.FACTS_FROM and not facts_block.exempt_short(prod.get("id", "")):
+        jf = dd.get("justFacts")
+        errs += [e for e in facts_block.validate(jf)]
+        errs += [e for e in facts_beat(prod, jf if isinstance(jf, dict) else None) if e.startswith("facts beat: the cards read")]
     names = {x["name"] for x in dd.get("MX", [])} or {outlet(m["outletName"]) for m in members}
     want = num_word(len(names))
     if norm(prod["title"]["count"]) != want:

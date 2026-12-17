@@ -27,6 +27,8 @@ def dwell_need(n_words):
 def lint_timeline(tl):
     """Failures for the finished plan: quotes on screen long enough, intro and outro present, graphics inside the box."""
     fails = []
+    if tl.get("facts_required") and (not tl["beats"] or tl["beats"][0]["id"] != "facts"):
+        fails.append('no "Just the facts" beat first after the title card (Max 2026-12-17): who is who and 3-5 sourced facts before any headline')
     def quote(label, html, tin, tout):
         need = dwell_need(words(html))
         if tout - tin < need - 1e-6:

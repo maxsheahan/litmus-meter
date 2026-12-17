@@ -12,8 +12,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 G20 = json.load(open(os.path.join(HERE, "examples", "g20-2026-12-16.json")))
 
 
+JUST = {"who": [{"name": "Chuck Grassley", "line": "Chuck Grassley is the senator from Iowa who chairs the Senate Judiciary Committee.", "source": "https://www.grassley.senate.gov/about"}],
+        "facts": [{"text": "The Senate voted 60 to 39 on Thursday to pass the bill.", "source": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00001.htm"},
+                  {"text": "The bill funds the government through January 30.", "source": "https://www.congress.gov/bill/119th-congress/house-bill/1"},
+                  {"text": "The House passed the same bill on Wednesday, 225 to 201.", "source": "https://clerk.house.gov/Votes"}]}
+
+
 def page(members, mx, facts):
-    dd = {"MX": mx, "facts": facts, "cards": [], "playedDown": {"n": 1, "of": 2}}
+    dd = {"MX": mx, "facts": facts, "cards": [], "playedDown": {"n": 1, "of": 2}, "justFacts": JUST}
     st = {"members": members}
     return f"<script>window.__DD={json.dumps(dd)};window.__STORY={json.dumps(st)};</script>"
 
@@ -25,6 +31,8 @@ def mini():
         "graphics": {"a": {"section": "belief", "card": {"outlet": "Fox News", "heat": 2.0, "headline": "Senate *passes* the bill"}},
                      "f": {"section": "missed", "factrow": {"label": "both", "rows": ["Passed", "Signed"]}}},
         "beats": [{"id": "b0", "line": "One vote. Two headlines."},
+                  {"id": "facts", "line": "First, who is who and what happened.",
+                   "show": [{"quote": t, "in": "start", "out": "end"} for t in cp.facts_block.card_lines(JUST)]},
                   {"id": "b1", "line": "Fox: the Senate passes the bill. One of two reports said so. One of two played it down.",
                    "show": [{"g": "a", "in": "fox", "hl": [{"p": "passes", "on": "passes", "kind": "u"}]},
                             {"g": "f", "in": "one", "fill": "one"}, {"strip": "1 of 2 played it down", "in": "one"}]}],
@@ -67,22 +75,22 @@ class CheckProduction(unittest.TestCase):
     def test_headline_heat_and_phrase_word_for_word(self):
         prod, html = mini()
         prod["graphics"]["a"]["card"]["heat"] = 3.0
-        prod["beats"][1]["show"][0]["hl"][0]["p"] = "rams through"
+        prod["beats"][2]["show"][0]["hl"][0]["p"] = "rams through"
         errs = cp.check(prod, html)[0]
         self.assertTrue(any("scores 2.0" in e for e in errs))
         self.assertTrue(any("rams through" in e for e in errs))
 
     def test_fact_count_must_be_said(self):
         prod, html = mini()
-        prod["beats"][1]["line"] = "Fox: the Senate passes the bill. Hardly anyone said so."
-        prod["beats"][1]["show"][1]["fill"] = "hardly"; prod["closing"]["payoff"]["in"] = "hardly"
+        prod["beats"][2]["line"] = "Fox: the Senate passes the bill. Hardly anyone said so."
+        prod["beats"][2]["show"][1]["fill"] = "hardly"; prod["closing"]["payoff"]["in"] = "hardly"
         errs = cp.check(prod, html)[0]
         self.assertTrue(any('"one"' in e for e in errs))  # "anyone" does not count as saying "one"
         self.assertTrue(any('"two"' in e for e in errs))
 
     def test_rulings(self):
         prod, _ = mini()
-        prod["beats"][1]["line"] += " More at litmustimes.com"
+        prod["beats"][2]["line"] += " More at litmustimes.com"
         self.assertTrue(any("litmustimes.com" in e for e in cp.check(prod)[0]))
 
     def test_closing_must_be_last_beat(self):
@@ -169,8 +177,8 @@ class PlayedDown(unittest.TestCase):
 
     def test_voiced_and_shown(self):
         p, _ = mini(); self.assertEqual(cp.check(p)[0], [])
-        p["beats"][1]["show"].pop(); self.assertTrue(any("must also show" in e for e in cp.check(p)[0]))
-        p, _ = mini(); p["beats"][1]["line"] = p["beats"][1]["line"].replace("One of two played it down.", "")
+        p["beats"][2]["show"].pop(); self.assertTrue(any("must also show" in e for e in cp.check(p)[0]))
+        p, _ = mini(); p["beats"][2]["line"] = p["beats"][2]["line"].replace("One of two played it down.", "")
         self.assertTrue(any("no beat voices" in e for e in cp.check(p)[0]))
 
     def test_page_must_carry_it(self):
@@ -258,3 +266,50 @@ class Rubric(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class JustTheFacts(unittest.TestCase):
+    """Max 2026-12-17: every video leads with the facts block. Each funnel's build without it must FAIL."""
+    def test_mini_with_the_card_passes(self):
+        p, html = mini()
+        self.assertEqual(cp.check(p, html)[0], [])
+
+    def test_no_facts_beat_fails(self):
+        p, html = mini()
+        p["beats"] = [b for b in p["beats"] if b["id"] != "facts"]
+        self.assertTrue(any('no "Just the facts" beat' in e for e in cp.check(p, html)[0]))
+
+    def test_facts_beat_must_come_right_after_the_title(self):
+        p, html = mini()
+        p["beats"][1], p["beats"][2] = p["beats"][2], p["beats"][1]
+        self.assertTrue(any('no "Just the facts" beat' in e for e in cp.check(p, html)[0]))
+
+    def test_page_without_the_block_fails(self):
+        p, html = mini()
+        bare = html.replace('"justFacts"', '"x"')
+        self.assertTrue(any("justFacts is missing" in e for e in cp.check(p, bare)[0]))
+
+    def test_cards_must_be_the_pages_lines(self):
+        p, html = mini()
+        p["beats"][1]["show"][1]["quote"] = "The Senate crushed the bill."
+        self.assertTrue(any("word for word" in e for e in cp.check(p, html)[0]))
+
+    def test_card_must_stay_up(self):
+        p, html = mini()
+        del p["beats"][1]["show"][0]["out"]
+        self.assertTrue(any("no out cue" in e for e in cp.check(p, html)[0]))
+
+    def test_spin_and_no_source_fail_on_the_page(self):
+        p, html = mini()
+        spun = html.replace("The bill funds the government through January 30.", "The shocking bill funds the government through January 30!")
+        self.assertTrue(any("spin words" in e for e in cp.check(p, spun)[0]))
+        nosrc = html.replace("https://clerk.house.gov/Votes", "")
+        self.assertTrue(any("no https source" in e for e in cp.check(p, nosrc)[0]))
+
+    def test_exempt_and_older_pieces_are_untouched(self):
+        p, html = mini()
+        p["beats"] = [b for b in p["beats"] if b["id"] != "facts"]
+        p["id"] = "veto-1217"
+        self.assertFalse(any("Just the facts" in e for e in cp.check(p)[0]))
+        p["id"], p["date"] = "t", "2026-12-16"
+        self.assertFalse(any("Just the facts" in e for e in cp.check(p)[0]))

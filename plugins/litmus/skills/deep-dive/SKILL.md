@@ -44,6 +44,13 @@ Floor: 20 outlets. Fewer only with two or more discovery passes recorded and `co
 
 ## 3. Write the data file (`components/deepdive/data/<date>.json`)
 Model on the one-shots. Same section ids, in order: what, belief, iyor, how, verbs, missed, build, heat, whole.
+- **Just the facts (Max 2026-12-17, every Deep Dive from today):** `justFacts` {who: [{name, line, source}], facts: [{text,
+  source}]} and, as the very first thing in `bodyHtml`, `<div class="dd-facts" id="just-the-facts">` (a `<h2>Just the facts</h2>`
+  and one `<li>` per line with its source link) above the first `<section>`. One flat who-is line per named person (office,
+  what the office does, one documented fact such as an ownership or a vote); 3-5 verifiable facts (what happened, when, the
+  number, the document); each sourced to a primary https URL; no adjectives, no spin words, no question or exclamation, 200
+  characters at most. Headlines are written to draw clicks and we do not play that game: the block comes first, the
+  competing headlines after. Gate: `justFactsProblems` in deepDiveSkill.ts (litmus-private).
 - Fact map by hand from each report's full text, `snip` verbatim under 30 words; counts only as `{{tokens}}`.
 - Cutoff from the primary source (the post, the vote, the filing), not from the first outlet.
 - Cards: 3+ reports with scores, headline word for word, hottest to calmest (spread 1.5+).

@@ -41,6 +41,10 @@ for the approval). The rest are graded by the reviewing Claude from the page its
 | 19 | Fairness and sourcing | Every quote attributed to who said it; one-sided labels in the writer's voice count as heat; no column labeled a news report; no spin added. |
 | 20 | Approval before video | Max's yes recorded on the page (`approval`, his words verbatim) before any video builds. **[S]** check_production |
 
+## Gate row (not scored, always enforced)
+**Just the facts (Max 2026-12-17).** The page opens with the facts block: who is who, 3-5 sourced facts, above every headline.
+**[S]** `justFactsProblems`; fails the build from 2026-12-17 (the veto page predates it).
+
 ## How to grade
 Open the preview on a phone-sized screen and at 1440, read every section top to bottom, run the checks, then put the
 table in the review reply: row, score, one line of evidence. State the total and the grade. Anything under an A lists

@@ -59,3 +59,8 @@ Anything under 30, or any zero, goes back to production.json, not to Max.
 Run `python3 run.py ...`, open every still, read the script aloud against the timeline, then fill the table above in the
 review reply: row, score, one line of evidence. State the total and the grade. Anything under an A lists the exact
 production.json change that lifts it, then re-run. Send Max the A cut only.
+
+## Gate row (not scored, always enforced)
+**Just the facts (Max 2026-12-17).** First beat after the title card is `facts`: the page's who-is lines and 3-5 sourced facts,
+word for word, held long enough to read. `check_production.py` `facts_beat`, `rubric.lint_timeline`; tests in
+`test_headlines.JustTheFacts`.

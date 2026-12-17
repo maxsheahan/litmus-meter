@@ -15,6 +15,13 @@ fails. Do not hand-edit the stage, timings or captures: change the production fi
 - Every word on screen comes from the page. Read the page's sections (`?only=what|belief|iyor|how|verbs|missed|build|heat`)
   before writing beats.
 
+## 0. The "Just the facts" beat (Max 2026-12-17: "any video from here on out gets it")
+The page's `justFacts` (who-is lines, then 3-5 sourced facts; written in the Deep Dive skill) is the first beat after the
+title card: `id: "facts"`, one `quote` show item per line, word for word and in that order, each with an `out` cue so it
+stays up (words/4 + 0.7 s). No headline, card or graphic before it. `check_production.py` fails the run when the beat is
+missing or not first, when its cards are not the page's lines, or when the page has no valid block; `plan.py`/`rubric.py`
+fail a plan whose first beat is not `facts`. Only the 12-17 veto video is exempt (`pipeline/tools/facts_block.py`).
+
 ## 1. Write production.json
 Copy `pipeline/headlines/examples/g20-2026-12-16.json` (the shipped G20 v4 episode) and change it. Fields:
 - `title`: `noun` (one word: G20, DINNER, VOTE) and `count`, the number of OUTLETS in the final package as a word.
@@ -64,7 +71,7 @@ thumb_card, safe-box check at every settled moment), 8 mix + checks, 9 review pa
   LOCAL path: the shared folder rewrites JPEG bytes and the thumbnail stamp then fails.
 
 ## What the scripts enforce (do not work around them)
-- Title form and count; the voiced litmusreport.com sign-off; Max's wording rulings.
+- Title form and count; the voiced litmusreport.com sign-off; Max's wording rulings; the "Just the facts" beat first (step 0).
 - Two beats (1.32 s) of the theme before the first word; every segment on the 91 BPM grid; the file ends 1.5-2.2 s
   after the last word, on a beat.
 - Everything inside the LITMUS safe box x 60-860, y 270-1500 (measured TikTok overlays); graphics 800 wide; captions

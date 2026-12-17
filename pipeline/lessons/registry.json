@@ -1324,6 +1324,54 @@
     "site"
    ],
    "note": "Gate applies to Deep Dive data dated 2026-12-18+: coverage floor and majors, reading rounds (no late gather, no re-read), BREAKING first, tags, circles, sections, played-down pair; page-label gate runs it in build-daily-site.sh. The rubric's judged rows stay prose."
+  },
+  {
+   "id": "2026-12-17-every-deep-dive-and-every-video-leads-with",
+   "title": "Every Deep Dive and every video leads with a Just the facts block before any headline or spin",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "litmus-client/src/components/deepdive/deepDiveSkill.ts",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "litmus-client/src/gates/deepDiveSkill.gate.test.ts",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/facts_block.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/check_production.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/test_headlines.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/check_short.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_facts_block.py",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "paper",
+    "site",
+    "shorts"
+   ],
+   "note": "Effective the moment it merged (Max: from here on out); exempt: the 12-17 veto Deep Dive and video and the four Warren Shorts. Deep Dive: justFactsProblems (litmus-private). Headlines: facts beat first (check_production facts_beat, rubric.lint_timeline). Shorts, interview Shorts, countdowns: check_short item 38. Whether each fact is true stays with the audit."
   }
  ]
 }
