@@ -45,7 +45,7 @@ dash2: yes (direct, 6 units in one exchange per analysis run, three analysis run
 | thumb_open.py | exit 0 after the audio was padded 0.07 s to the picture's length (the tool refuses when the mix's audio is shorter than the picture; same fault as the 12-16 and 12-17 runs; the tool needs a fix on main) |
 | check_short on the body (10b, full) | not run: it crashed on the dash2 body in today's first-slot run and does not model it |
 | upload.json | `"privacy": "unlisted"`, `"thumbnail": "set after processing"` |
-| watch_privacy.py | started after the upload; privacy-watch.json is committed when its 15 minutes end |
+| watch_privacy.py | 30 reads over 15 minutes, unlisted throughout, no change (privacy-watch.json) |
 | crosspost_record.py | exit 2: ALERT: cross-post keys missing for facebook (FB_PAGE_TOKEN, or FB_CROSSPOST=1 where the proxy holds the Page token); x (X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET). Dze5DkNm2uU is recorded and will NOT reach X or Facebook until Max adds them; TikTok is by hand. |
 
 ## Rebuilds (three body renders, one upload)
@@ -70,4 +70,4 @@ The prompt's limit is two fix-and-rebuilds. I counted the S1 rejoin (no re-rende
 - Listen. Every word decision is from machine transcripts and CNN's captions.
 - Check the numbers against the paper page (step 13): this box cannot see the built site. The Short's numbers are its own reading of this exchange.
 - Whisper's clip pass hallucinated in the first seconds; caption words come from the source-window pass, a second clip pass and CNN's captions, and word times from the source-window pass moved to measured onsets (align.py, refine.py, refine2.py).
-- This run fired at 04:45 Pacific and the upload finished about 07:25 Pacific, after the 04:37 paper.
+- This run fired at 04:45 Pacific and the upload finished about 05:50 Pacific, after the 04:37 paper.
