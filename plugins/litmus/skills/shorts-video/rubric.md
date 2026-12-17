@@ -1,7 +1,7 @@
 # Shorts rubric (interview Shorts: did-they-answer, friendly, pivot)
 
 Max, 2026-12-17: "The deep dive has a rubric and a grade. It has to reach an A to get published. Do we have anything like this for these shorts?" Now yes.
-Grader: `python3 pipeline/shorts/rubric.py <run-dir> --fonts $F [--judged judged.json]` writes `rubric.json` and `RUBRIC.md`. 20 rows x 2 = 40.
+Grader: `python3 pipeline/shorts/shorts_rubric.py <run-dir> --fonts $F [--judged judged.json]` writes `rubric.json` and `RUBRIC.md`. 20 rows x 2 = 40.
 **A = 36+, no zero, no row unmeasured.** A zero caps the grade at C. Only an A reaches Max, and `upload_youtube.py` refuses a video whose `rubric.json` is not an A graded on those exact bytes. A row whose evidence is missing is NOT MEASURED and scores 0.
 
 | # | Row | How | An A looks like |
@@ -27,7 +27,7 @@ Grader: `python3 pipeline/shorts/rubric.py <run-dir> --fonts $F [--judged judged
 | 19 | Accurate and fair | J | Names, titles, quotes word for word; title and caption claim no more than the exchange shows. |
 | 20 | Cold viewer | J | Someone who follows no politics can say who asked what and what the dodge was. |
 
-Judged rows: `rubric.py <dir> --packet` writes `judge-packet.md` (transcript, title, caption; no REPORT.md). A subagent that did not build the Short, given only the packet, the thumbnail and stills.jpg, writes `judged.json` with `"blind": true` and an evidence line per row.
+Judged rows: `shorts_rubric.py <dir> --packet` writes `judge-packet.md` (transcript, title, caption; no REPORT.md). A subagent that did not build the Short, given only the packet, the thumbnail and stills.jpg, writes `judged.json` with `"blind": true` and an evidence line per row.
 
 ## Grading flow (producer.md step 11b)
 1. Copy dash-spec.json, check-spotlight.json, end-data.json, thumb.json into the run dir; `caption_txt.py package.json caption.txt`.

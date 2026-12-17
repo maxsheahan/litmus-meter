@@ -8,7 +8,7 @@ that gets judge-packet.md (transcript, cover, caption, title; never REPORT.md or
 A row whose evidence is missing is NOT MEASURED and scores 0: the grader never gives credit for a file it could not read.
 
 Usage:
-  rubric.py <run-dir> [--fonts DIR] [--judged FILE] [--out DIR] [--packet]
+  shorts_rubric.py <run-dir> [--fonts DIR] [--judged FILE] [--out DIR] [--packet]
     <run-dir> holds final.mp4, REPORT.md, caption.txt, thumb.jpg, thumb-tiktok.jpg (+ .stamp.json), package.json and either
     a run/ folder or the files themselves: dash-spec.json, spec-v1.json, check-spotlight.json, end-data.json, thumb.json.
     --fonts   fontsource dir ($F from pipeline/setup.sh); runs scripts/shorts/caption-qa.mjs for rows 6-8

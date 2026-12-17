@@ -98,7 +98,7 @@ RUBRIC_A_FROM = "shorts-rubric/1"
 
 def rubric_problems(pkg, video):
     """Max 2026-12-17: "The deep dive has a rubric and a grade. It has to reach an A to get published. Do we have anything like
-    this for these shorts?" A Short uploads only with a rubric.json beside it (pipeline/shorts/rubric.py) that is an A, has no
+    this for these shorts?" A Short uploads only with a rubric.json beside it (pipeline/shorts/shorts_rubric.py) that is an A, has no
     zero and no unmeasured row, and was graded on THESE bytes. A package for a format with its own graded rubric says so:
     "rubric": "headlines" or "deep-dive"; formats with none yet say "rubric": "countdown" or "long-form". No other override."""
     import hashlib
@@ -107,11 +107,11 @@ def rubric_problems(pkg, video):
         return []
     r = os.path.join(os.path.dirname(os.path.abspath(video)), "rubric.json")
     if not os.path.isfile(r):
-        return ["no rubric.json beside the video: grade it with pipeline/shorts/rubric.py first; only an A uploads (Max 2026-12-17)"]
+        return ["no rubric.json beside the video: grade it with pipeline/shorts/shorts_rubric.py first; only an A uploads (Max 2026-12-17)"]
     try:
         g = json.load(open(r))
     except ValueError:
-        return ["rubric.json is not JSON: re-run pipeline/shorts/rubric.py"]
+        return ["rubric.json is not JSON: re-run pipeline/shorts/shorts_rubric.py"]
     bad = []
     if g.get("version") != RUBRIC_A_FROM:
         bad.append(f"rubric.json is version {g.get('version')!r}, not {RUBRIC_A_FROM}")
