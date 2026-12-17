@@ -192,6 +192,7 @@ window.setData=function(d){D=d;
   document.querySelector("#b-q .lit").dataset.txt=`ASKED · ${D.outlet}`.toUpperCase();
   $("b-qt").textContent=D.asked;
   $("b-big").innerHTML=["Did",D.last||"he","answer?"].map(w=>`<span class=w>${w}</span>`).join(" ");
+  { const big=$("b-big"); big.style.fontSize="190px"; const mx=Math.max(...[...big.children].map(w=>w.offsetWidth)); if(mx>800) big.style.fontSize=Math.floor(190*800/mx)+"px"; } // long surnames stay inside the TikTok safe box (x 60-860)
   const ducked=D.ducked>0;D._ducked=ducked;
   $("b-stamp").style.color=ducked?"var(--up)":"var(--ink)";$("b-stamp").textContent=ducked?"Ducked it":"Answered";
   $("b-sub").innerHTML=ducked?`Ducked ${D.ducked} of ${D.questions}`:`Ducked 0 of ${D.questions}`;
