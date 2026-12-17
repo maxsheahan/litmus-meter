@@ -43,7 +43,19 @@ class Block(unittest.TestCase):
     def test_deep_dive_block_needs_3_to_5_facts(self):
         b = {"who": BLOCK["who"], "facts": BLOCK["facts"] * 2}
         self.assertTrue(any("2 fact lines (needs 3-5)" in p for p in fb.validate(b)))
-        self.assertEqual(fb.validate({"who": BLOCK["who"], "facts": BLOCK["facts"] * 3}), [])
+        self.assertEqual(fb.validate({"who": BLOCK["who"], "facts": BLOCK["facts"] * 3, "tests": [{"claim": "He cut his ties", "fact": 0}]}), [])
+
+    def test_a_stated_reason_needs_the_fact_that_tests_it(self):
+        """Max 2026-12-17: any fact testing a stated reason or claim belongs in the block, even a small number."""
+        mk = lambda tests, facts=None: {"who": BLOCK["who"], "facts": facts or BLOCK["facts"] * 3, **({"tests": tests} if tests is not None else {})}
+        self.assertTrue(any("no tests entry" in p for p in fb.validate(mk(None))))
+        self.assertTrue(any("no tests entry" in p for p in fb.validate(mk([]))))
+        self.assertTrue(any("points at no fact line" in p for p in fb.validate(mk([{"claim": "x", "fact": 7}]))))
+        self.assertTrue(any("marked noSource but" in p for p in fb.validate(mk([{"claim": "x", "fact": 0, "noSource": True}]))))
+        none = BLOCK["facts"] * 2 + [{"text": "No report we read counts how many victims are named.", "source": "https://www.aljazeera.com/x"}]
+        self.assertTrue(any("mark it noSource" in p for p in fb.validate(mk([{"claim": "x", "fact": 2}], none))))
+        self.assertEqual(fb.validate(mk([{"claim": "x", "fact": 2, "noSource": True}], none)), [])
+        self.assertEqual(fb.validate(mk(None, BLOCK["facts"]), short=True), [])  # a Short's card is exempt from the tests entry
 
     def test_who_line_must_name_the_person(self):
         b = copy.deepcopy(BLOCK); b["who"][0]["name"] = "Elizabeth Warren"

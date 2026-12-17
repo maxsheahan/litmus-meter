@@ -50,7 +50,13 @@ Model on the one-shots. Same section ids, in order: what, belief, iyor, how, ver
   what the office does, one documented fact such as an ownership or a vote); 3-5 verifiable facts (what happened, when, the
   number, the document); each sourced to a primary https URL; no adjectives, no spin words, no question or exclamation, 200
   characters at most. Headlines are written to draw clicks and we do not play that game: the block comes first, the
-  competing headlines after. Gate: `justFactsProblems` in deepDiveSkill.ts (litmus-private).
+  competing headlines after. **Test every stated reason (Max
+  2026-12-17: "every fact's important, not just the big ones"):** if the story turns on a stated reason or claim (a veto message
+  saying it protects victims, a hearing answer, a vote's stated purpose), the block carries the fact that tests it, even a small
+  number (how many people are named, redacted, protected, paid, affected). `justFacts.tests` = [{claim, fact: index into
+  facts}], one per claim. If no report gives the number, the fact line says so ("No report we read counts ...") and the
+  entry is marked `noSource: true`; never invent a figure. A page with no `tests` entry, a dangling index, or a no-source line
+  not marked as such is refused. Gates: `justFactsProblems` in deepDiveSkill.ts (litmus-private).
 - Fact map by hand from each report's full text, `snip` verbatim under 30 words; counts only as `{{tokens}}`.
 - Cutoff from the primary source (the post, the vote, the filing), not from the first outlet.
 - Cards: 3+ reports with scores, headline word for word, hottest to calmest (spread 1.5+).
