@@ -23,6 +23,15 @@ class T(unittest.TestCase):
         b = dict(d["brief"], terms=[])
         self.assertTrue(any("globalism" in x for x in lint(b, d["lines"])))
 
+    def test_unpunctuated_or_mispunctuated_line_fails(self):
+        d = json.load(open(os.path.join(EX, "deep-dive-script-good.json")))
+        lines = [dict(x) for x in d["lines"]]
+        lines[1]["text"] = lines[1]["text"].rstrip(".?!")
+        self.assertTrue(any("does not end" in x for x in lint(d["brief"], lines)))
+        lines = [dict(x) for x in d["lines"]]
+        lines[1]["text"] = "Why did the story split."
+        self.assertTrue(any("reads as a question" in x for x in lint(d["brief"], lines)))
+
     def test_person_without_who_fails(self):
         d = json.load(open(os.path.join(EX, "deep-dive-script-good.json")))
         b = dict(d["brief"], people=[{"name": "JD Vance"}])

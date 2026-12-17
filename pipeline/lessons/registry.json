@@ -1488,13 +1488,19 @@
      "repo": "litmus-meter",
      "path": "pipeline/headlines/rubric.py",
      "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/script_lint.py",
+     "kind": "gate"
     }
    ],
    "applies_to": [
     "shorts",
-    "headlines"
+    "headlines",
+    "deep-dive-video"
    ],
-   "note": "Future videos only (Max 2026-12-17). Deep Dive video narration lines go through punct.py line_problems in its skill step."
+   "note": "Future videos only (Max 2026-12-17). Deep Dive video narration is gated by script_lint.py before voicing."
   }
  ]
 }

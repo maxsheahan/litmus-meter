@@ -27,6 +27,9 @@ class Punct(unittest.TestCase):
     def test_a_guest_sentence_that_opens_like_a_question_is_a_statement(self):
         self.assertEqual(punct.problems([pg("guest", "What I said is true.")]), [])
 
+    def test_a_label_with_a_colon_is_not_a_question(self):
+        self.assertEqual(punct.line_problems("What comes next: Vance is weighing a run."), [])
+
     def test_long_run_on_fails(self):
         self.assertTrue(any("sentence end" in p for p in punct.problems([pg("guest", " ".join(["word"] * 45) + ".")])))
 
