@@ -32,6 +32,7 @@ def mini():
         "closing": {"beat": "b1", "payoff": {"lines": ["It passed."], "in": "one"}},
         "signoff": {"line": "The full story is at litmus report dot com."},
         "thumbnail": {"cards": [{"outlet": "Fox News", "heat": 2.0, "headline": "Senate *passes* the bill"}]},
+        "tiktok_caption": {"text": "Why did the Senate pass the bill? One report says it passed. Full story: litmusreport.com", "hashtags": ["#news", "#Senate", "#LITMUS"]},
     }
     html = page([{"outletName": "Fox News — Politics", "title": "Senate passes the bill", "composite": 2.0},
                  {"outletName": "CNN", "title": "Bill clears Senate", "composite": 1.0}],
@@ -193,6 +194,16 @@ class Approval(unittest.TestCase):
         ok = dated.replace('"date": "2026-12-18"', '"date": "2026-12-18", "approval": {"by": "Max", "at": "2026-12-18T15:10:00Z", "words": "publish it"}')
         self.assertFalse(any("approval" in e for e in cp.check(p, ok)[0]))
         self.assertEqual(cp.page_approval({"date": "2026-12-17"}), [])
+
+
+class Caption(unittest.TestCase):
+    def test_caption_required(self):
+        p, _ = mini(); del p["tiktok_caption"]
+        self.assertTrue(any("tiktok_caption" in e for e in cp.check(p)[0]))
+        p, _ = mini(); p["tiktok_caption"]["text"] = "No link here, just words about the story."
+        self.assertTrue(any("litmusreport.com" in e for e in cp.check(p)[0]))
+        p, _ = mini(); p["tiktok_caption"]["hashtags"] = ["#one"]
+        self.assertTrue(any("hashtags" in e for e in cp.check(p)[0]))
 
 
 class Rubric(unittest.TestCase):

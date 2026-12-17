@@ -27,6 +27,11 @@ def main():
     stills = sorted(os.listdir(J("stills")))
     for s in stills:
         shutil.copyfile(J("stills", s), os.path.join(out, "stills", s))
+    tc = prod.get("tiktok_caption") or {}
+    if not str(tc.get("text", "")).strip() or not tc.get("hashtags"):
+        print("review: production has no tiktok_caption; every video ships with its TikTok description"); sys.exit(1)
+    caption = tc["text"].strip() + "\n\n" + " ".join(tc["hashtags"])
+    open(os.path.join(out, "caption.txt"), "w").write(caption + "\n")
     tl = json.load(open(J("timeline.json"))); ck = json.load(open(J("checks.json")))
     voice = json.load(open(J("vo", "voice.json")))
     title = f'One {prod["title"]["noun"]}. {prod["title"]["count"]} headlines.'
@@ -44,6 +49,8 @@ img.t{{width:270px;border:1px solid #ccc}}.st img{{width:160px;margin:0 6px 6px 
 <video src="cut-720.mp4" controls playsinline poster="thumb.jpg"></video>
 <h2>Thumbnail (this exact file uploads)</h2><img class=t src="thumb.jpg">
 {'<h2>TikTok cover</h2><img class=t src="thumb-tiktok-cover.jpg">' if has_cover else ''}
+<h2>TikTok description</h2><pre id=cap style="white-space:pre-wrap;background:#fff;border:1px solid #ccc;padding:10px">{e(caption)}</pre>
+<button onclick="navigator.clipboard.writeText(document.getElementById('cap').innerText).then(()=>this.textContent='Copied')" style="font:700 16px system-ui;padding:10px 16px">Copy description</button> <a href="caption.txt" download>caption.txt</a>
 <h2>Checks</h2><ul>{''.join(f'<li>{e(f)}</li>' for f in facts)}</ul>
 <h2>Lines</h2><table>{rows}</table>
 <h2>Stills</h2><div class=st>{''.join(f'<img src="stills/{e(s)}" title="{e(s)}">' for s in stills)}</div>

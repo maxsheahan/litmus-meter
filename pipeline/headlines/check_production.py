@@ -54,7 +54,7 @@ def cue_ok(c):
 def check(prod, page_html=None, base="."):
     errs, warns = [], []
     E = errs.append
-    for k in ("id", "date", "title", "graphics", "beats", "closing", "signoff", "thumbnail"):
+    for k in ("id", "date", "title", "graphics", "beats", "closing", "signoff", "thumbnail", "tiktok_caption"):
         if k not in prod: E(f"missing {k}")
     if errs: return errs, warns
     t = prod["title"]
@@ -113,6 +113,11 @@ def check(prod, page_html=None, base="."):
     for k in ("pull_quote", "echo"):
         if k in cl and (not str(cl[k].get("text", "")).strip() or not cue_ok(cl[k].get("in"))): E(f"closing.{k}: text and in")
     errs += check_played_down(prod, beats)
+    tc = prod.get("tiktok_caption") or {}
+    tx, tags = str(tc.get("text", "")).strip(), tc.get("hashtags", [])
+    if not 20 <= len(tx) <= 2000: E("tiktok_caption.text is required (20-2000 characters): the hook line Max pastes into TikTok")
+    if "litmusreport.com" not in tx: E("tiktok_caption.text must carry litmusreport.com")
+    if not (isinstance(tags, list) and 3 <= len(tags) <= 8 and all(re.fullmatch(r"#\w+", str(h)) for h in tags)): E("tiktok_caption.hashtags: 3 to 8 hashtags like #Trump")
     th = prod["thumbnail"].get("cards", [])
     if not 1 <= len(th) <= 3: E("thumbnail.cards: 1 to 3 cards")
     # wording rulings: the standing ones and the episode's
