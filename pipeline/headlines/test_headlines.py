@@ -204,6 +204,8 @@ class Caption(unittest.TestCase):
         self.assertTrue(any("litmusreport.com" in e for e in cp.check(p)[0]))
         p, _ = mini(); p["tiktok_caption"]["hashtags"] = ["#one"]
         self.assertTrue(any("hashtags" in e for e in cp.check(p)[0]))
+        p, _ = mini(); p["tiktok_caption"]["hashtags"] = ["#a", "#b", "#c", "#d", "#e", "#f"]
+        self.assertTrue(any("hashtags" in e for e in cp.check(p)[0]))
 
 
 class Rubric(unittest.TestCase):

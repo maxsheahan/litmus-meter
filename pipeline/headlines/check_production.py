@@ -117,7 +117,7 @@ def check(prod, page_html=None, base="."):
     tx, tags = str(tc.get("text", "")).strip(), tc.get("hashtags", [])
     if not 20 <= len(tx) <= 2000: E("tiktok_caption.text is required (20-2000 characters): the hook line Max pastes into TikTok")
     if "litmusreport.com" not in tx: E("tiktok_caption.text must carry litmusreport.com")
-    if not (isinstance(tags, list) and 3 <= len(tags) <= 8 and all(re.fullmatch(r"#\w+", str(h)) for h in tags)): E("tiktok_caption.hashtags: 3 to 8 hashtags like #Trump")
+    if not (isinstance(tags, list) and 3 <= len(tags) <= 5 and all(re.fullmatch(r"#\w+", str(h)) for h in tags)): E("tiktok_caption.hashtags: 3 to 5 hashtags like #Trump (TikTok takes about 5)")
     th = prod["thumbnail"].get("cards", [])
     if not 1 <= len(th) <= 3: E("thumbnail.cards: 1 to 3 cards")
     # wording rulings: the standing ones and the episode's
