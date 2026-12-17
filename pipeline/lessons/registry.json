@@ -1634,6 +1634,33 @@
     "videos",
     "threads"
    ]
+  },
+  {
+   "id": "2026-12-17-waving-a-question-off-as-fake-news-is-played-down",
+   "title": "Waving a question off as fake news is played down, however loud",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/check_marks.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_check_marks.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "tests/dismissal.test.ts",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "shorts",
+    "videos",
+    "scoring"
+   ]
   }
  ]
 }

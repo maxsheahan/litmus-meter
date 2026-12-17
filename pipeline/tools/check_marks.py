@@ -9,10 +9,16 @@ the render showed blue under a line the counter scored UP. Check: every downplay
 line's [at, until] must point the same way as that line's call, and every tally step must go the way its line's call says.
 A highlight outside every meter line, or a line the meter marked straight/unscored, is not judged.
 
+Second rule (Max 12-17, "If he's screaming it's fake news, he's downplaying it ... He's taking all authority from behind it"):
+a line that waves the question off as fake news, a hoax, a witch hunt or a lie is DOWNPLAYING however loud it is. A meter line
+whose text is such a dismissal and whose call is overplaying fails, so the rule holds for every cut, not only Cantor.
+
 Usage: check_marks.py <dash-spec.json> <spec-v1.json>. Exit 1 on a contradiction.
 """
 import json, sys
 
+import re
+DISMISS = re.compile(r"\b(fake news|hoax|witch[- ]hunt|total lie|complete lie|pack of lies|not real news|made[- ]up|smear)\b", re.I)
 DIR = {"downplay": "down", "overplay": "up"}
 CALL = {"downplaying": "down", "overplaying": "up"}
 
@@ -30,6 +36,10 @@ def problems(dash, meter, slack=0.25):
                     out.append(f"{h['at']:.2f} s: underline is {h['kind']} ({'blue' if want == 'down' else 'orange'}) "
                                f"but the meter called \"{l.get('text', '')[:50]}\" {l['call']} (counter goes {CALL[l['call']]})")
                 break
+    for l in meter.get("lines", []):
+        if l.get("call") == "overplaying" and DISMISS.search(l.get("text", "")):
+            out.append(f"{l.get('at', 0):.2f} s: \"{l['text'][:50]}\" waves the question off as fake or untrue, which is played DOWN "
+                       f"(Max 2026-12-17), however loud; the meter called it overplaying")
     tally = dash.get("tally") or []
     for prev, cur in zip(tally, tally[1:]):
         moved = [k for k in ("up", "down") if cur.get(k, 0) > prev.get(k, 0)]
