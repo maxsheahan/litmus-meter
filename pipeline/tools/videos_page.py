@@ -13,6 +13,8 @@ its series (2026-12-17: Cantor shipped without the stacked question layout the A
   videos_page.py build  --day YYYY-MM-DD --out DIR      copies files and writes DIR/index.html + manifest.json
   videos_page.py verify --day YYYY-MM-DD --out DIR [--id ID]   the delivery gate: exit 0 prints DELIVERED <path>
   videos_page.py check  --video V --package P.json      what upload_youtube.py asks before sending a byte
+  videos_page.py shown  --id ID                         run right after the page link goes to Max
+  videos_page.py unseen [--minutes 10]                  exit 1 listing cuts ready but not yet shown
   videos_page.py record --id ID --youtube-id YT         called by upload_youtube.py after a successful upload
 
 Ledger: pipeline/ledger/videos.json (env LITMUS_VIDEOS_LEDGER overrides). Commit it with the run; the page is built
@@ -235,6 +237,27 @@ def verify(led, day, out, only=None):
     return bad
 
 
+def mark_shown(led, id, now=None):
+    """Call right after the page link is posted to Max: the cut has been seen-by-offer, so it stops counting as unseen."""
+    for e in led["entries"]:
+        if e["id"] == id:
+            e["shown_at"] = (now or datetime.datetime.now(datetime.timezone.utc)).isoformat(timespec="seconds"); return True
+    return False
+
+
+def unseen(led, minutes=10, now=None):
+    """Staged cuts ready for more than `minutes` that Max has not been shown (2026-12-17: the Lutnick renders finished 9:50 and sat unseen for an hour)."""
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    out = []
+    for e in led["entries"]:
+        if e.get("status") != "staged" or e.get("shown_at") or not e.get("ready_at"):
+            continue
+        age = (now - datetime.datetime.fromisoformat(e["ready_at"])).total_seconds() / 60
+        if age > minutes:
+            out.append((e["id"], round(age)))
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -247,6 +270,8 @@ def main(argv=None):
     b = sub.add_parser("build"); b.add_argument("--day", default=today_pt()); b.add_argument("--out", required=True)
     v = sub.add_parser("verify"); v.add_argument("--day", default=today_pt()); v.add_argument("--out", required=True); v.add_argument("--id")
     c = sub.add_parser("check"); c.add_argument("--video", required=True); c.add_argument("--package", required=True); c.add_argument("--hold", action="store_true")
+    sh = sub.add_parser("shown"); sh.add_argument("--id", required=True)
+    un = sub.add_parser("unseen"); un.add_argument("--minutes", type=int, default=10)
     r = sub.add_parser("record"); r.add_argument("--id", required=True); r.add_argument("--youtube-id", required=True)
     a = ap.parse_args(argv)
     led = load()
@@ -269,6 +294,12 @@ def main(argv=None):
     if a.cmd == "check":
         bad = upload_problems(json.load(open(a.package)), a.video, a.hold, led)
         print("REFUSED: " + "; ".join(bad) if bad else "ok"); return 1 if bad else 0
+    if a.cmd == "shown":
+        ok = mark_shown(led, a.id); save(led) if ok else None; print("marked shown" if ok else "no such id"); return 0 if ok else 1
+    if a.cmd == "unseen":
+        u = unseen(led, a.minutes)
+        print("UNSEEN: " + ", ".join(f"{i} ready {m} min ago" for i, m in u) + ": post the page link to Max now" if u else "none")
+        return 1 if u else 0
     e = next((e for e in led["entries"] if e["id"] == a.id), None)
     if not e:
         print("no such staged id"); return 1
