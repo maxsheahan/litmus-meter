@@ -14,6 +14,8 @@ Cue: "[seg:]word[#n][+/-seconds]" = the n-th word (from 0) in that segment's lin
 "start" / "end" = the segment's first / the next segment's first beat; "vs" = its first voiced word.
 """
 import json, math, os, re, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+import facts_block  # noqa: E402
 
 BT, B0 = 0.661, 0.465
 FIRST_LEAD, LEAD, GAP = 2 * BT, 0.3, 0.5
@@ -193,7 +195,7 @@ def build(prod, voice, meta):
         "total": total, "beats_total": total_beats, "bt": BT, "b0": B0, "stack": STACK, "x0": X0, "w": FRAME_W,
         "opening": {"end": segs[first]["start"], "thumb_t": round(segs[first]["start"] - 0.3, 3), **hook_info(prod)},
         "segs": {k: {x: v[x] for x in ("start", "vs", "end", "secs", "beats_at")} for k, v in segs.items()},
-        "beats": beats, "payoff": pay, "echo": echo, "signoff": sign, "captions": caps,
+        "beats": beats, "facts_required": bool(str(prod.get("date", "")) >= facts_block.FACTS_FROM and not facts_block.exempt_short(prod.get("id", ""))), "payoff": pay, "echo": echo, "signoff": sign, "captions": caps,
         "captions_from": segs[first]["start"],
     }
 
