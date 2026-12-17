@@ -5,7 +5,8 @@
     rules; its BANNED list is a copy of this one, and headlines check_production re-validates the page's block here, so a
     page that slipped past the TS gate still stops the video)
   - headlines videos: check_production.py (page has the block, the first beat after the opening shows it word for word)
-  - Shorts, interview Shorts, countdowns: check_short.py item 38 (spec.justFacts, on screen in the opening)
+  - Shorts, interview Shorts, countdowns: check_short.py item 38 (spec.justFacts valid) and check_spotlight.py S8 (the card is drawn
+    in the finished file for its whole dwell; intro_render.mjs draws it after the intro's last hit)
 
 Shape: {"who": [{"name", "line", "source"}], "facts": [{"text", "source"}]}
   who    one flat line per named person: office, what the office does, a documented fact about them; a source URL
@@ -64,17 +65,33 @@ def validate(b, short=False):
     return out
 
 
-def short_row(spec, names, norm_words):
-    """(status, [messages]) for check_short item 38: spec.justFacts valid and shown word for word on the opening card
-    (spec.opening top / bottom / facts). status is PASS, FAIL or N/A (the exempt pieces made before the rule)."""
+FADE = 0.2                          # the card fades in over 0.2 s; the dwell is counted after it
+BEAT = 0.661                        # the Straight bed's beat (91 BPM grid; the intro's hits are cut to it)
+SHORT_WPS, SHORT_PAD, SHORT_FLOOR = 5.0, 0.7, 2.0   # a two-line Short card is read at 5 words/s (the headlines quote rule is 4/s)
+
+
+def words(s):
+    return len(re.findall(r"[A-Za-z0-9']+", re.sub(r"<[^>]+>", " ", str(s))))
+
+
+def short_dwell(b):
+    """Seconds the Short's facts card must stay up: its words / 5 + 0.7 s, never under 2.0 s (intro_render.mjs holds the same)."""
+    return round(max(SHORT_FLOOR, sum(words(x) for x in card_lines(b)) / SHORT_WPS + SHORT_PAD), 2)
+
+
+def short_hold(b):
+    """The card's hold: fade-in + dwell, in whole beats, so every later hit stays on the bed's beat grid (check_spotlight S4/S5 read the same)."""
+    import math
+    return round(math.ceil((short_dwell(b) + FADE) / BEAT - 1e-9) * BEAT, 3)
+
+
+def short_row(spec, names, norm_words=None):
+    """(status, [messages]) for check_short item 38: spec.justFacts is valid. Whether the card is DRAWN, and for how long, is
+    check_spotlight S8 on the finished file. status is PASS, FAIL or N/A (the exempt pieces made before the rule)."""
     if exempt_short(*names): return "N/A", ["a piece made before the rule (EXEMPT_SHORT_PATTERNS)"]
     probs = validate(spec.get("justFacts"), short=True)
     if probs: return "FAIL", probs
-    op = spec.get("opening") or {}
-    shown = " ".join(norm_words(re.sub(r"<[^>]+>", " ", " ".join([op.get("top", ""), op.get("bottom", ""), op.get("facts", "")]))))
-    miss = [ln for ln in card_lines(spec["justFacts"]) if " ".join(norm_words(ln)) not in shown]
-    if miss: return "FAIL", ["the opening card (opening.top / bottom / facts) does not show these lines word for word: " + "; ".join(m[:60] for m in miss)]
-    return "PASS", [f'justFacts: {len(spec["justFacts"]["who"])} who-is line(s), {len(spec["justFacts"]["facts"])} fact(s), each sourced, all on the opening card word for word']
+    return "PASS", [f'justFacts: {len(spec["justFacts"]["who"])} who-is line(s), {len(spec["justFacts"]["facts"])} fact(s), each sourced; the card holds {short_hold(spec["justFacts"])} s (check_spotlight S8 measures it drawn)']
 
 
 def applies_page(date, slug=""):

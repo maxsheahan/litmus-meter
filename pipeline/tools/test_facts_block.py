@@ -21,13 +21,12 @@ class ShortFunnels(unittest.TestCase):
         s = copy.deepcopy(SPEC); del s["justFacts"]
         st, m = row(s); self.assertEqual(st, "FAIL"); self.assertIn("justFacts is missing", m[0])
 
-    def test_interview_short_without_the_card_on_screen_fails(self):
-        s = copy.deepcopy(SPEC); s["opening"] = {"top": "Did anyone push back?", "bottom": "Garcia on CNN"}
-        st, m = row(s, "friendly-garcia-cnn"); self.assertEqual(st, "FAIL"); self.assertIn("word for word", m[0])
+    def test_interview_short_without_the_block_fails(self):
+        s = copy.deepcopy(SPEC); s["justFacts"]["who"] = []
+        st, m = row(s, "friendly-garcia-cnn"); self.assertEqual(st, "FAIL"); self.assertIn("no who-is line", m[0])
 
     def test_spin_unsourced_and_long_lines_fail(self):
         s = copy.deepcopy(SPEC); s["justFacts"]["facts"][0]["text"] = "He shockingly dumped his firm on his sons!"
-        s["opening"]["bottom"] = s["justFacts"]["facts"][0]["text"]
         self.assertTrue(any("spin words" in m for m in row(s)[1]))
         s = copy.deepcopy(SPEC); s["justFacts"]["who"][0]["source"] = ""
         self.assertTrue(any("no https source" in m for m in row(s)[1]))

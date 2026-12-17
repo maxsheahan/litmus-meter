@@ -1364,6 +1364,21 @@
      "repo": "litmus-meter",
      "path": "pipeline/tools/test_facts_block.py",
      "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/check_spotlight.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/intro_render.mjs",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_facts_card.py",
+     "kind": "test"
     }
    ],
    "applies_to": [
