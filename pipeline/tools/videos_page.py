@@ -1,0 +1,279 @@
+#!/usr/bin/env python3
+"""The day's single "LITMUS videos" page, the upload ledger, and the gates that hang off them. Stdlib only.
+
+Max, 2026-12-17: "We always put these in documents with the video, with the thumbnail, with the cover, with the
+caption." A video counts as DELIVERED only when it is on that day's one page with its player, download, cover and
+caption (`verify`). Saving it to a folder is not delivery. The same ledger refuses a clip that is already up
+(2026-12-17: CBS was rebuilt after Max had posted it) and a cut whose layout differs from the cuts already posted in
+its series (2026-12-17: Cantor shipped without the stacked question layout the Axios and CBS cuts use).
+
+  videos_page.py stage  --id ID --title T --video V --cover C --caption-file F [--series S] [--key K]
+                        [--spec dash-spec.json] [--render-flags "--flag ..."] [--layout-approval "<Max's words>"]
+                        [--supersedes YT_ID]            records the cut as ready; refuses on the gates below
+  videos_page.py build  --day YYYY-MM-DD --out DIR      copies files and writes DIR/index.html + manifest.json
+  videos_page.py verify --day YYYY-MM-DD --out DIR [--id ID]   the delivery gate: exit 0 prints DELIVERED <path>
+  videos_page.py check  --video V --package P.json      what upload_youtube.py asks before sending a byte
+  videos_page.py record --id ID --youtube-id YT         called by upload_youtube.py after a successful upload
+
+Ledger: pipeline/ledger/videos.json (env LITMUS_VIDEOS_LEDGER overrides). Commit it with the run; the page is built
+from it. Layout fingerprint = template + schema + analysis method + the sorted `--flags` the render ran with
+(paths and values dropped) + the spec's mode names, so a different template or a flag that is not in the posted
+cuts is a difference. It cannot see a difference that neither the spec nor the flags record.
+"""
+import argparse, datetime, hashlib, html, json, os, re, shutil, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DEFAULT_LEDGER = os.path.join(HERE, "..", "ledger", "videos.json")
+PARTS = ("video", "cover", "caption")
+
+
+def ledger_path(env=None):
+    return (env or os.environ).get("LITMUS_VIDEOS_LEDGER") or DEFAULT_LEDGER
+
+
+def load(path=None):
+    path = path or ledger_path()
+    if not os.path.exists(path):
+        return {"version": 1, "entries": []}
+    return json.load(open(path))
+
+
+def save(led, path=None):
+    path = path or ledger_path()
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    with open(path, "w") as f:
+        json.dump(led, f, indent=1, sort_keys=True)
+        f.write("\n")
+
+
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def slug(text):
+    return re.sub(r"[^a-z0-9]+", "-", str(text).lower()).strip("-")
+
+
+def today_pt(now=None):
+    from zoneinfo import ZoneInfo
+    return (now or datetime.datetime.now(ZoneInfo("America/Los_Angeles"))).date().isoformat()
+
+
+def layout_fingerprint(spec=None, flags=""):
+    """What a cut's layout is made of, from its dash spec and the flags the render ran with."""
+    spec = spec or {}
+    flag_names = sorted({t.split("=")[0] for t in str(flags).split() if t.startswith("--")})
+    modes = sorted({m.get("mode") for m in spec.get("modes", []) if isinstance(m, dict) and m.get("mode")})
+    return {"template": spec.get("template"), "schema": spec.get("schema"),
+            "analysis_method": spec.get("analysis_method"), "modes": modes, "flags": flag_names}
+
+
+def layout_diff(a, b):
+    return [f"{k}: {a.get(k)!r} vs {b.get(k)!r}" for k in sorted(set(a) | set(b)) if a.get(k) != b.get(k)]
+
+
+def posted(led, series, exclude_id=None):
+    return [e for e in led["entries"] if e.get("series") == series and e.get("status") == "uploaded"
+            and e.get("layout") and e.get("id") != exclude_id]
+
+
+def series_problems(entry, led):
+    """A cut in a series renders like the cuts already posted in it, unless Max approved the difference."""
+    if not entry.get("series") or entry.get("layout_approval"):
+        return []
+    prior = posted(led, entry["series"], entry.get("id"))
+    if not prior:
+        return []
+    ref = max(prior, key=lambda e: e.get("uploaded_at", ""))
+    diff = layout_diff(ref["layout"], entry.get("layout") or {})
+    if not diff:
+        return []
+    return [f"layout differs from the posted {entry['series']!r} cut {ref['id']} ({'; '.join(diff)}): render it like the posted cuts, "
+            f"or pass --layout-approval with Max's words approving the difference"]
+
+
+def duplicate_problems(key, digest, led, supersedes=None, own_id=None):
+    bad = []
+    for e in led["entries"]:
+        if e.get("status") != "uploaded" or e.get("id") == own_id:
+            continue
+        if supersedes and e.get("youtube_id") == supersedes:
+            continue
+        if digest and e.get("sha256") == digest:
+            bad.append(f"these exact bytes are already up as {e.get('youtube_id') or e['id']}")
+        elif key and e.get("key") == key:
+            bad.append(f"clip {key!r} is already up as {e.get('youtube_id') or e['id']}: a rebuild needs "
+                       f"\"supersedes\": \"<that video id>\" in the package, which says it replaces it")
+    return bad
+
+
+def part_problems(entry):
+    bad = []
+    for p in PARTS:
+        v = entry.get("caption_text") if p == "caption" else (entry.get("files") or {}).get(p)
+        if not v or (p != "caption" and not (os.path.isfile(v) and os.path.getsize(v) > 0)):
+            bad.append(f"{p} missing: the page needs the video, the cover and the caption")
+    return bad
+
+
+def stage(led, entry):
+    """Add or replace one ready cut. Returns the refusals (empty = staged)."""
+    entry = dict(entry, status="staged")
+    bad = part_problems(entry) + series_problems(entry, led)
+    bad += duplicate_problems(entry.get("key"), entry.get("sha256"), led, entry.get("supersedes"), entry["id"])
+    if bad:
+        return bad
+    led["entries"] = [e for e in led["entries"] if e["id"] != entry["id"]] + [dict(entry, ready_at=entry.get("ready_at") or
+                      datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"))]
+    return []
+
+
+def upload_problems(pkg, video, hold, led=None):
+    """The refusals upload_youtube.py adds: duplicate clip, then (hand-approved uploads) staged on the page with a series-true layout."""
+    led = led or load()
+    digest = sha256(video)
+    key = pkg.get("clip_key") or slug(pkg.get("title", ""))
+    bad = duplicate_problems(key, digest, led, pkg.get("supersedes"))
+    staged = [e for e in led["entries"] if e.get("sha256") == digest and e.get("status") in ("staged", "uploaded")]
+    if hold and not pkg.get("watch_only"):
+        if not staged:
+            bad.append("this cut is not staged on the day's LITMUS videos page: run videos_page.py stage (video, cover, caption) "
+                       "so Max reviews the cut on the page before it uploads")
+        else:
+            bad += part_problems(staged[-1]) + series_problems(staged[-1], led)
+    return bad
+
+
+def record_upload(led, digest, youtube_id, key=None, title=None, day=None, supersedes=None):
+    now = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
+    for e in led["entries"]:
+        if e.get("sha256") == digest and e.get("status") in ("staged", "uploaded"):
+            e.update(status="uploaded", youtube_id=youtube_id, uploaded_at=now, url=f"https://youtube.com/shorts/{youtube_id}")
+            return e
+    e = {"id": youtube_id, "key": key, "title": title, "sha256": digest, "day": day or today_pt(), "status": "uploaded",
+         "youtube_id": youtube_id, "uploaded_at": now, "url": f"https://youtube.com/shorts/{youtube_id}",
+         "supersedes": supersedes, "unstaged": True}
+    led["entries"].append(e)
+    return e
+
+
+# ---------------- the page ----------------
+CSS = ("body{font:16px/1.4 system-ui,sans-serif;margin:0 auto;max-width:640px;padding:12px;color:#111;background:#fff}"
+       "@media(prefers-color-scheme:dark){body{color:#eee;background:#111}.c{border-color:#444}textarea{background:#222;color:#eee}}"
+       ".c{border:1px solid #ccc;border-radius:10px;padding:10px;margin:14px 0}video{width:100%;max-height:70vh;background:#000}"
+       "img{width:100%;max-width:270px;display:block;margin:8px 0}a.b,button{display:inline-block;padding:10px 14px;margin:4px 6px 4px 0;"
+       "border:1px solid #888;border-radius:8px;background:none;color:inherit;font:inherit;text-decoration:none}"
+       "textarea{width:100%;box-sizing:border-box;min-height:7em;font:inherit}h1{font-size:1.2em}h2{font-size:1.05em;margin:0 0 6px}")
+JS = ("function cp(id,b){var t=document.getElementById(id);t.select();t.setSelectionRange(0,99999);"
+      "(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t.value):Promise.reject()).catch(function(){document.execCommand('copy')})"
+      ".finally(function(){b.textContent='Copied'})}")
+
+
+def build(led, day, out):
+    ents = [e for e in led["entries"] if e.get("day") == day and e.get("status") in ("staged", "uploaded") and not e.get("unstaged")]
+    os.makedirs(out, exist_ok=True)
+    man, cards = [], []
+    for e in sorted(ents, key=lambda e: e.get("ready_at", "")):
+        n = slug(e["id"])
+        row = {"id": e["id"], "title": e.get("title"), "files": {}}
+        for p, ext in (("video", ".mp4"), ("cover", ".jpg")):
+            src = (e.get("files") or {}).get(p)
+            if src and os.path.isfile(src):
+                name = f"{n}-{p}{os.path.splitext(src)[1] or ext}"
+                if os.path.abspath(src) != os.path.abspath(os.path.join(out, name)):
+                    shutil.copyfile(src, os.path.join(out, name))
+                row["files"][p] = name
+        row["caption"] = e.get("caption_text") or ""
+        man.append(row)
+        f, t = row["files"], html.escape(e.get("title") or e["id"])
+        link = f' · <a href="{html.escape(e["url"])}">YouTube</a>' if e.get("url") else ""
+        cards.append(f'<div class="c" id="{n}"><h2>{t}</h2><p>{html.escape(e.get("status", ""))}{link}</p>'
+                     f'<video controls playsinline preload="metadata" poster="{f.get("cover", "")}" src="{f.get("video", "")}"></video>'
+                     f'<a class="b" href="{f.get("video", "")}" download>Download video</a>'
+                     f'<img src="{f.get("cover", "")}" alt="cover"><a class="b" href="{f.get("cover", "")}" download>Download cover</a>'
+                     f'<textarea id="cap-{n}" readonly>{html.escape(row["caption"])}</textarea>'
+                     f'<button type="button" onclick="cp(\'cap-{n}\',this)">Copy caption</button></div>')
+    page = (f'<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            f'<meta name="color-scheme" content="light dark"><title>LITMUS videos {day}</title><style>{CSS}</style>'
+            f'<h1>LITMUS videos {day}</h1>{"".join(cards) or "<p>No videos staged for this day.</p>"}<script>{JS}</script>')
+    open(os.path.join(out, "index.html"), "w").write(page)
+    json.dump({"day": day, "entries": man}, open(os.path.join(out, "manifest.json"), "w"), indent=1)
+    return man
+
+
+def verify(led, day, out, only=None):
+    """The delivery gate. Returns the problems; empty means every wanted cut is on the page with all four parts."""
+    mf, idx = os.path.join(out, "manifest.json"), os.path.join(out, "index.html")
+    if not (os.path.isfile(mf) and os.path.isfile(idx)):
+        return [f"no page at {out}: run videos_page.py build"]
+    man = {m["id"]: m for m in json.load(open(mf)).get("entries", [])}
+    page = open(idx).read()
+    want = [e["id"] for e in led["entries"] if e.get("day") == day and e.get("status") in ("staged", "uploaded")
+            and not e.get("unstaged") and (not only or e["id"] == only)]
+    if only and not want:
+        return [f"{only} is not staged for {day}"]
+    bad = []
+    for i in want:
+        m = man.get(i)
+        if not m:
+            bad.append(f"{i} is not on the page")
+            continue
+        for p in ("video", "cover"):
+            f = m["files"].get(p)
+            if not f or not os.path.isfile(os.path.join(out, f)) or not os.path.getsize(os.path.join(out, f)):
+                bad.append(f"{i}: {p} file missing from the page folder")
+            elif f'href="{f}" download' not in page:
+                bad.append(f"{i}: no download link for the {p}")
+        if "<video" not in page or f'id="{slug(i)}"' not in page:
+            bad.append(f"{i}: no player on the page")
+        if not m.get("caption") or f'id="cap-{slug(i)}"' not in page:
+            bad.append(f"{i}: caption missing")
+    return bad
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    s = sub.add_parser("stage")
+    for a in ("id", "title", "video", "cover"):
+        s.add_argument("--" + a, required=True)
+    s.add_argument("--caption-file", required=True)
+    for a in ("series", "key", "spec", "render-flags", "layout-approval", "supersedes", "day"):
+        s.add_argument("--" + a)
+    b = sub.add_parser("build"); b.add_argument("--day", default=today_pt()); b.add_argument("--out", required=True)
+    v = sub.add_parser("verify"); v.add_argument("--day", default=today_pt()); v.add_argument("--out", required=True); v.add_argument("--id")
+    c = sub.add_parser("check"); c.add_argument("--video", required=True); c.add_argument("--package", required=True); c.add_argument("--hold", action="store_true")
+    r = sub.add_parser("record"); r.add_argument("--id", required=True); r.add_argument("--youtube-id", required=True)
+    a = ap.parse_args(argv)
+    led = load()
+    if a.cmd == "stage":
+        spec = json.load(open(a.spec)) if a.spec else {}
+        entry = {"id": a.id, "title": a.title, "series": a.series, "key": a.key or slug(a.title), "day": a.day or today_pt(),
+                 "sha256": sha256(a.video), "files": {"video": os.path.abspath(a.video), "cover": os.path.abspath(a.cover)},
+                 "caption_text": open(a.caption_file).read().strip(), "layout": layout_fingerprint(spec, a.render_flags or ""),
+                 "layout_approval": a.layout_approval, "supersedes": a.supersedes}
+        bad = stage(led, entry)
+        if bad:
+            print("REFUSED: " + "; ".join(bad)); return 1
+        save(led); print(f"STAGED {a.id}: next, videos_page.py build --out <dir>, then verify"); return 0
+    if a.cmd == "build":
+        n = len(build(led, a.day, a.out)); print(f"built {n} cut(s) at {a.out}"); return 0
+    if a.cmd == "verify":
+        bad = verify(led, a.day, a.out, a.id)
+        print("NOT DELIVERED: " + "; ".join(bad) if bad else f"DELIVERED {os.path.join(a.out, 'index.html')}")
+        return 1 if bad else 0
+    if a.cmd == "check":
+        bad = upload_problems(json.load(open(a.package)), a.video, a.hold, led)
+        print("REFUSED: " + "; ".join(bad) if bad else "ok"); return 1 if bad else 0
+    e = next((e for e in led["entries"] if e["id"] == a.id), None)
+    if not e:
+        print("no such staged id"); return 1
+    record_upload(led, e["sha256"], a.youtube_id); save(led); print(f"recorded {a.youtube_id}"); return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

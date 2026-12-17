@@ -1463,6 +1463,74 @@
     "shorts"
    ],
    "note": "Rows 18-20 are judged by a blind subagent; the grader refuses them unblind or without evidence"
+  },
+  {
+   "id": "2026-12-17-a-video-is-delivered-only-when-it-is-on",
+   "title": "A video is delivered only when it is on the day's single LITMUS videos page with player, download, cover and caption",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/videos_page.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_videos_page.py",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "shorts",
+    "videos"
+   ]
+  },
+  {
+   "id": "2026-12-17-a-clip-already-posted-is-never-rebuilt-and",
+   "title": "A clip already posted is never rebuilt and posted again; a rebuild names the video it replaces",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/videos_page.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_videos_page.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/upload_youtube.py",
+     "kind": "gate"
+    }
+   ],
+   "applies_to": [
+    "shorts",
+    "videos"
+   ]
+  },
+  {
+   "id": "2026-12-17-a-cut-in-a-series-renders-like-the-cuts",
+   "title": "A cut in a series renders with the same template and layout flags as the cuts already posted, unless Max approved the difference",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/videos_page.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_videos_page.py",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "shorts",
+    "videos"
+   ]
   }
  ]
 }
