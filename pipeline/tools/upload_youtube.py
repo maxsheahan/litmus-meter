@@ -91,7 +91,38 @@ def site_entry(pkg, vid, published):
             f'seconds: {secs}, published: {json.dumps(published)}, story: {json.dumps(pkg["story"])} }},')
 
 
-def package_problems(pkg, thumb=None, env=None):
+OWN_RUBRIC = ("headlines", "deep-dive")                # graded by their own rubric (plugins/litmus/skills/<name>/rubric.md)
+NO_RUBRIC_YET = ("countdown", "long-form")             # formats the Shorts rubric does not cover; named, so an exemption is a decision
+RUBRIC_A_FROM = "shorts-rubric/1"
+
+
+def rubric_problems(pkg, video):
+    """Max 2026-12-17: "The deep dive has a rubric and a grade. It has to reach an A to get published. Do we have anything like
+    this for these shorts?" A Short uploads only with a rubric.json beside it (pipeline/shorts/rubric.py) that is an A, has no
+    zero and no unmeasured row, and was graded on THESE bytes. A package for a format with its own graded rubric says so:
+    "rubric": "headlines" or "deep-dive"; formats with none yet say "rubric": "countdown" or "long-form". No other override."""
+    import hashlib
+    declared = str(pkg.get("rubric", "")).strip().lower()
+    if declared in OWN_RUBRIC + NO_RUBRIC_YET:
+        return []
+    r = os.path.join(os.path.dirname(os.path.abspath(video)), "rubric.json")
+    if not os.path.isfile(r):
+        return ["no rubric.json beside the video: grade it with pipeline/shorts/rubric.py first; only an A uploads (Max 2026-12-17)"]
+    try:
+        g = json.load(open(r))
+    except ValueError:
+        return ["rubric.json is not JSON: re-run pipeline/shorts/rubric.py"]
+    bad = []
+    if g.get("version") != RUBRIC_A_FROM:
+        bad.append(f"rubric.json is version {g.get('version')!r}, not {RUBRIC_A_FROM}")
+    if g.get("grade") != "A" or g.get("zeros") or g.get("unmeasured"):
+        bad.append(f"rubric grade is {g.get('grade')} ({g.get('total')}/40, zeros {g.get('zeros')}, not measured {g.get('unmeasured')}): only an A uploads; fix the rows in RUBRIC.md and re-grade")
+    if g.get("video_sha256") != hashlib.sha256(open(video, "rb").read()).hexdigest():
+        bad.append("rubric.json was graded on a different file than this video: re-grade the final.mp4 that uploads")
+    return bad
+
+
+def package_problems(pkg, thumb=None, env=None, video=None):
     """Every refusal the uploader would make before sending a byte, as a list (empty = it would accept).
     --preflight runs only this, so a new format's thumbnail and description are checked when the cut is shown,
     not after Max's yes (2026-12-15: the first Seven Headlines upload was refused for its thumbnail layout and its
@@ -112,6 +143,8 @@ def package_problems(pkg, thumb=None, env=None):
         bad.append("description over 5000 bytes")
     if len(",".join(tags)) > 500:
         bad.append("tags over 500 characters")
+    if video is not None:
+        bad += rubric_problems(pkg, video)
     first = desc.splitlines()[0].strip() if desc.strip() else ""
     if not first.startswith(("https://litmusreport.com", "https://litmustimes.com")):  # litmustimes.com 301s to litmusreport.com (2026-12-15); packages built before the switch still pass
         bad.append("line 1 of the description must be the litmusreport.com homepage link (Max, 2026-12-03)")
@@ -125,7 +158,7 @@ def main():
     video, pkg_f = args[0], args[1]
     thumb = args[2] if len(args) > 2 else None
     pkg = json.load(open(pkg_f))
-    bad = package_problems(pkg, thumb)
+    bad = package_problems(pkg, thumb, video=video)
     if bad:
         die("; ".join(bad))
     if "--preflight" in sys.argv:

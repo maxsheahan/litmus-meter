@@ -172,12 +172,22 @@
      "repo": "litmus-meter",
      "path": "pipeline/prompts/producer.md",
      "kind": "prose"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/shorts/rubric.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/shorts/test_rubric.py",
+     "kind": "test"
     }
    ],
    "applies_to": [
     "shorts"
    ],
-   "note": "Uploader preflight checks package; title opening variety is prose"
+   "note": "rubric row 14 (names the people; opening variety stays prose)"
   },
   {
    "id": "2026-12-11-review-media-goes-to-max-as-an-artifact",
@@ -534,18 +544,28 @@
   {
    "id": "2026-12-14-interview-shorts-show-the-whole-question-end-on",
    "title": "Interview Shorts show the whole question, end on a punchline, and Max picks the cut before any render",
-   "strength": "prose",
+   "strength": "gate",
    "enforcers": [
     {
      "repo": "litmus-meter",
      "path": "pipeline/prompts/producer.md",
      "kind": "prose"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/shorts/rubric.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/shorts/test_rubric.py",
+     "kind": "test"
     }
    ],
    "applies_to": [
     "shorts"
    ],
-   "note": "check_short has no whole-question check"
+   "note": "rubric rows 10 and 18"
   },
   {
    "id": "2026-12-14-end-screens-must-be-slow-enough-to-read",
@@ -561,12 +581,22 @@
      "repo": "litmus-meter",
      "path": "pipeline/tools/friendly_end.py",
      "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/shorts/rubric.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/shorts/test_rubric.py",
+     "kind": "test"
     }
    ],
    "applies_to": [
     "shorts"
    ],
-   "note": ""
+   "note": "rubric row 16 (friendly hold_x 2)"
   },
   {
    "id": "2026-12-14-an-established-format-runs-straight-from-its-recipe",
@@ -1210,34 +1240,54 @@
   {
    "id": "2026-12-17-a-cut-that-ends-on-a-punchline-must",
    "title": "A cut that ends on a punchline must still end on a sentence; \"no clipped word\" is not \"no cut-off speaker\"",
-   "strength": "prose",
+   "strength": "gate",
    "enforcers": [
     {
      "repo": "litmus-meter",
      "path": "pipeline/prompts/producer.md",
      "kind": "prose"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/shorts/rubric.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/shorts/test_rubric.py",
+     "kind": "test"
     }
    ],
    "applies_to": [
     "shorts"
    ],
-   "note": "No check that the last spoken words end a sentence"
+   "note": "sentence end is scripted in rubric row 18 (cap) and judged blind"
   },
   {
    "id": "2026-12-17-a-tiktok-cover-is-judged-inside-the-3",
    "title": "A TikTok cover is judged inside the 3:4 TikTok keeps, not the 9:16 we draw",
-   "strength": "prose",
+   "strength": "gate",
    "enforcers": [
     {
      "repo": "litmus-meter",
      "path": "pipeline/prompts/producer.md",
      "kind": "prose"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/shorts/rubric.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/shorts/test_rubric.py",
+     "kind": "test"
     }
    ],
    "applies_to": [
     "thumbnails"
    ],
-   "note": ""
+   "note": "rubric row 4 compares the cover centre to the uploaded thumbnail"
   },
   {
    "id": "2026-12-17-a-headlines-cut-is-graded-against-a-written",
@@ -1387,6 +1437,32 @@
     "shorts"
    ],
    "note": "Effective the moment it merged (Max: from here on out); exempt: the 12-17 veto Deep Dive and video and the four Warren Shorts. Deep Dive: justFactsProblems (litmus-private). Headlines: facts beat first (check_production facts_beat, rubric.lint_timeline). Shorts, interview Shorts, countdowns: check_short item 38. Whether each fact is true stays with the audit."
+  },
+  {
+   "id": "2026-12-17-a-short-is-graded-against-a-written-rubric",
+   "title": "A Short is graded against a written rubric and only an A uploads; the refusal is in the uploader, not in a recipe",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/shorts/rubric.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/shorts/test_rubric.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/upload_youtube.py",
+     "kind": "gate"
+    }
+   ],
+   "applies_to": [
+    "shorts"
+   ],
+   "note": "Rows 18-20 are judged by a blind subagent; the grader refuses them unblind or without evidence"
   }
  ]
 }

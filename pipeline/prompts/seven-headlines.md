@@ -178,6 +178,7 @@ after it is cut for TikTok first; the same 1080x1920 file then goes to Shorts. W
   `"seconds": N`, or `"watch_only": true`; upload_youtube.py (and `--preflight`) refuses it otherwise. After the upload
   it prints `site_entry`: the uploading thread adds that line and the cover to litmus-private videos.ts (a PR to main only; litmus-live is
   retired), merges when green and publishes in the same turn, with no extra card.
+- **Rubric key (2026-12-17).** This package.json carries `"rubric": "headlines"`; `upload_youtube.py` refuses a package without a Shorts-rubric A or a named exemption.
 
 ## Checks before it goes to Max
 
