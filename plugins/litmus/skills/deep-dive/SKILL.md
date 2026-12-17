@@ -1,0 +1,69 @@
+---
+name: deep-dive
+description: Build the LITMUS Deep Dive (the Story of the Day in the cards design, John Oliver arc) for one story, graded against a written rubric, with scripted checks that stop the build. Use for every Deep Dive, by hand or from the paper task, before any video of it.
+---
+
+# Deep Dive (the Story of the Day, cards design)
+
+Max, 2026-12-17: "Do we have one-shots and anti-patterns for the deep dive page?" ... "Yes, do that." The page is built in
+litmus-private; this skill is the order of work, the rubric it is graded on (`rubric.md`), the pages to copy
+(`one-shots.md`) and the misses never to repeat (`anti-patterns.md`). The scripted checks live where the page is built,
+so a miss stops the build:
+
+- `litmus-client/src/components/deepdive/deepDiveModel.ts` `checkDeepDive` (counts, verbatim headlines, cutoff, fact map)
+- `litmus-client/src/components/deepdive/deepDiveSkill.ts` `skillProblems` / `skillStoryProblems` (this skill's [S] rows),
+  run by `src/gates/deepDiveSkill.gate.test.ts` (every test run, CI) and the page-label gate in `build-daily-site.sh`
+- `scripts/inhouse/deep-dive-layout-check.mjs <url>` (375/768/1440 px, light and dark)
+- litmus-meter `pipeline/headlines/check_production.py` refuses a video of a page with no recorded approval
+
+Every page dated 2026-12-18 or later must pass them. Never weaken a check to get a page out: fix the page, or ship the
+paper in the plain template with the ALERT line (scripts/inhouse/README.md) and say why.
+
+## Never in the same thread
+Never build this skill (or change it) and a Deep Dive in the same thread (Max 2026-12-16: "it's been a disaster"). A Deep
+Dive thread uses the skill; it does not edit it.
+
+## 1. Pick (before 2 AM in the paper run)
+What leads Drudge and the fronts of the NYT, WaPo and WSJ; known people; a real heat range (an all-calm story gets no
+video). Record the pick reason in the run report.
+
+## 2. Gather EVERY outlet, then read once
+1. Roster feeds with every wording (`fetch-story.mts --query "a|b|c"`: supporters', opponents', procedural).
+2. Discovery passes outside the roster until `homogeneity-check.mjs --national` stops firing (two or more passes when it
+   fires), web search by outlet, pulled in with `--urls`.
+3. The majors (NYT, WaPo, WSJ) through Max's own subscriptions in his signed-in Chrome, when the Mac is on. Never an
+   archive or cache. A paywall with no subscription: headline + lede, marked partial.
+4. Anything that cannot be read goes into `coverage.missing` with the reason, and the page names it (`{{MISSING}}`).
+
+Only then start the first read. Record each reading round in `coverage.reads` ({at, articleIds}). After the first round,
+a report joins only if it was published after that round began, it is read and scored ALONE, and nothing already read
+is read again. Keep the reading files in `/mnt/project-files/<date>-deep-dive/` so a later thread can reuse them. The gate
+fails on a report read late that was there to gather, and on any report read twice.
+
+Floor: 20 outlets. Fewer only with two or more discovery passes recorded and `coverage.underFloor` saying why.
+
+## 3. Write the data file (`components/deepdive/data/<date>.json`)
+Model on the one-shots. Same section ids, in order: what, belief, iyor, how, verbs, missed, build, heat, whole.
+- Fact map by hand from each report's full text, `snip` verbatim under 30 words; counts only as `{{tokens}}`.
+- Cutoff from the primary source (the post, the vote, the filing), not from the first outlet.
+- Cards: 3+ reports with scores, headline word for word, hottest to calmest (spread 1.5+).
+- The played-down block (litmus-private PR 220): `playedDown` {k} names one report the story's reader marked played
+  down (written after the cutoff), and the page carries `<div class="pd" id="played-down">` with
+  "{{PLAYED_DOWN}} of {{PLAYED_JUDGED}} reports played something down" and the pair `{{PD_OUTLET}}`, `{{PD_WHAT}}`,
+  `{{PD_LOSES}}`. Every number comes from the story's reading; never type one. Copy the veto page's block.
+- Two reports from one outlet each get a `tag` ("veto", "explainer"); never "NYT 1 / NYT 2".
+- Timeline `when` is 6 characters at most ("Dec 10", "11:39", "Thu").
+- News that broke after the first read: `latest` {at, text, source} and the first line of the page under BREAKING.
+- Section headings are written headlines, never the arc words ("John Oliver", "the turn").
+
+## 4. Check, grade, show
+1. `npx vitest run src/gates/deepDiveSkill.gate.test.ts src/components/deepdive` (litmus-client) passes.
+2. Iterate on the standalone page (`scripts/deep-dive-standalone.mjs`, seconds); build the site once.
+3. `node scripts/inhouse/deep-dive-layout-check.mjs <preview-url>` passes.
+4. Grade it with `rubric.md`: table of 20 rows, one line of evidence each. Only an A (36+/40, no zero, every [S] passing)
+   goes to Max. Below A: fix and re-grade.
+5. Send Max the preview link (opens on his phone), the grade, and what is missing.
+
+## 5. Approval, then video
+When Max says yes, write `approval` {by: "Max", at, words: his words verbatim} into the data file (PR, merge when green).
+The headlines video refuses to build without it. When outlets are added after his yes, tell the video thread to re-pull.

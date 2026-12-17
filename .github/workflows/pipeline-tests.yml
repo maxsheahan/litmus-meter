@@ -1,0 +1,31 @@
+name: pipeline-tests
+
+# litmus-meter had no CI at all: the Shorts/headlines/lessons gates (ruling_lint, story_mix, safe_box,
+# check_short, upload preflight, thumb gate, rubric) only ran when a session remembered to run them.
+# This runs every Python test and the lesson-registry check on every pull request.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: pipeline tests and lesson registry
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38 # v5.4.0
+        with:
+          python-version: "3.12"
+      - name: ffmpeg (audio tests build fixtures with it)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: python -m pip install pytest numpy
+      - name: pipeline tests
+        run: PYTHONPATH=pipeline/analysis python -m pytest -q pipeline/tools pipeline/headlines pipeline/lessons pipeline/analysis
+      - name: lesson registry (paths exist, gate rows have a gate)
+        run: python pipeline/lessons/lesson_check.py --repo litmus-meter=.

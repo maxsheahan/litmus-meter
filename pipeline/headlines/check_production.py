@@ -54,7 +54,7 @@ def cue_ok(c):
 def check(prod, page_html=None, base="."):
     errs, warns = [], []
     E = errs.append
-    for k in ("id", "date", "title", "graphics", "beats", "closing", "signoff", "thumbnail"):
+    for k in ("id", "date", "title", "graphics", "beats", "closing", "signoff", "thumbnail", "tiktok_caption"):
         if k not in prod: E(f"missing {k}")
     if errs: return errs, warns
     t = prod["title"]
@@ -90,8 +90,8 @@ def check(prod, page_html=None, base="."):
     for b in beats[1:]:
         if not str(b.get("line", "")).strip(): E(f"beat {b.get('id')}: line missing")
         for it in b.get("show", []):
-            kinds = [k for k in ("g", "strip", "quote") if k in it]
-            if len(kinds) != 1: E(f"beat {b['id']}: each show item is one of g / strip / quote: {it}"); continue
+            kinds = [k for k in ("g", "strip", "quote", "stat") if k in it]
+            if len(kinds) != 1: E(f"beat {b['id']}: each show item is one of g / strip / quote / stat: {it}"); continue
             if it.get("g") and it["g"] not in G: E(f"beat {b['id']}: graphic {it['g']} is not in graphics")
             if it.get("g"): used.add(it["g"])
             for key in ("in", "out", "fill", "count"):
@@ -112,6 +112,12 @@ def check(prod, page_html=None, base="."):
     if not cue_ok(pay.get("in")): E("closing.payoff.in: the cue the hard cut lands on")
     for k in ("pull_quote", "echo"):
         if k in cl and (not str(cl[k].get("text", "")).strip() or not cue_ok(cl[k].get("in"))): E(f"closing.{k}: text and in")
+    errs += check_played_down(prod, beats)
+    tc = prod.get("tiktok_caption") or {}
+    tx, tags = str(tc.get("text", "")).strip(), tc.get("hashtags", [])
+    if not 20 <= len(tx) <= 2000: E("tiktok_caption.text is required (20-2000 characters): the hook line Max pastes into TikTok")
+    if "litmusreport.com" not in tx: E("tiktok_caption.text must carry litmusreport.com")
+    if not (isinstance(tags, list) and 3 <= len(tags) <= 5 and all(re.fullmatch(r"#\w+", str(h)) for h in tags)): E("tiktok_caption.hashtags: 3 to 5 hashtags like #Trump (TikTok takes about 5)")
     th = prod["thumbnail"].get("cards", [])
     if not 1 <= len(th) <= 3: E("thumbnail.cards: 1 to 3 cards")
     # wording rulings: the standing ones and the episode's
@@ -131,12 +137,74 @@ def check(prod, page_html=None, base="."):
     return errs, warns
 
 
+def check_played_down(prod, beats):
+    """The played-down count (Max 2026-12-17, "why no played-down line"): the video says what the page says, so the
+    production must voice AND show "N of M played it down"; check_page then proves the page carries the same count."""
+    pd = prod.get("played_down")
+    if not isinstance(pd, dict): return ["played_down is required: {\"n\": 14, \"of\": 31} (or {\"waived\": reason} for a page that has none; a waiver fails against a live page)"]
+    if pd.get("waived"): return []
+    n, m = pd.get("n"), pd.get("of")
+    if not (isinstance(n, int) and isinstance(m, int) and 0 < n <= m): return ["played_down needs integers n and of, 0 < n <= of"]
+    errs = []
+    said = [b for b in beats[1:] if re.search(rf"\b({num_word(n)}|{n})\b", norm(b.get("line", ""))) and re.search(rf"\b({num_word(m)}|{m})\b", norm(b.get("line", ""))) and re.search(r"played (it |something )?down", norm(b.get("line", "")))]
+    if not said: errs.append(f'no beat voices the played-down count: a line must say "{num_word(n)} of {num_word(m)}" and "played it down" or "played something down"')
+    else:
+        shown = any(re.search(rf"\b{n} of {m}\b", norm(i.get("strip", "") or i.get("quote", ""))) for b in said for i in b.get("show", []))
+        shown = shown or any(G.get("factrow") and i.get("g") == k for b in said for i in b.get("show", []) for k, G in prod["graphics"].items() if G.get("factrow") and re.search(rf"\b{n}\b", norm(G["factrow"].get("label", ""))))
+        if not shown: errs.append(f'the beat that voices "{n} of {m} played it down" must also show it: a strip or quote reading "{n} of {m} ..."')
+    return errs
+
+
+def rendered_text(html):
+    """The page's text after its own script filled the {{tokens}} (headless Chromium, the same engine the capture uses)."""
+    import subprocess, tempfile
+    with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False) as t: t.write(html)
+    js = ("const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage();"
+          "await p.goto('file://'+process.argv[1]);await p.waitForTimeout(800);console.log(await p.evaluate(()=>document.body.innerText));await b.close()})()")
+    r = subprocess.run(["node", "-e", js, t.name], capture_output=True, text=True, timeout=60)
+    return r.stdout if r.returncode == 0 else ""
+
+
+def page_played_down(dd, html="", story=None):
+    """(n, of) the page carries: dd.playedDown {n, of}, else 'N of M ... played it down' (or 'played something down', the
+    veto page's wording) in the page body or the rendered page text."""
+    pd = dd.get("playedDown")
+    if isinstance(pd, dict) and isinstance(pd.get("n"), int) and isinstance(pd.get("of"), int): return pd["n"], pd["of"]
+    pat = r"(\d+)\s+of\s+(\d+)[^.<]{0,60}played (?:it |something )?down"
+    mm = re.search(pat, re.sub(r"<[^>]+>", " ", dd.get("bodyHtml", "")), re.I) or re.search(pat, re.sub(r"<[^>]+>", " ", html), re.I)
+    if mm: return int(mm.group(1)), int(mm.group(2))
+    # the veto page writes "{{PLAYED_DOWN}} of {{PLAYED_JUDGED}} reports played something down", filled when the page
+    # renders: read the count the way a reader sees it, from the rendered page text
+    if "{{PLAYED_DOWN}}" in html:
+        mm = re.search(pat, rendered_text(html), re.I)
+        if mm: return int(mm.group(1)), int(mm.group(2))
+    return None
+
+
+APPROVAL_FROM = "2026-12-18"  # the Deep Dive skill's first day (litmus-private deepDiveSkill.ts DEEP_DIVE_SKILL_FROM)
+
+
+def page_approval(dd):
+    """[error] when the page has no recorded yes from Max (Max 2026-12-16: Deep Dive first, his approval second, video
+    third). The Deep Dive skill writes dd.approval {by, at, words} when he says yes; pages before the skill predate it."""
+    if str(dd.get("date", "")) < APPROVAL_FROM: return []
+    a = dd.get("approval")
+    if not isinstance(a, dict) or a.get("by") != "Max" or not str(a.get("words", "")).strip() or not a.get("at"):
+        return ["the Deep Dive has no recorded approval from Max (dd.approval {by: \"Max\", at, words}): no video builds before his yes"]
+    return []
+
+
 def check_page(prod, html, warns):
     errs = []
     E = errs.append
     dd, story = page_data(html)
     blob = norm(json.dumps([dd, story], ensure_ascii=False))
     members = story.get("members", [])
+    pp, pd = page_played_down(dd, html, story), prod.get("played_down", {})
+    if pp is None: E("the page carries no played-down count (dd.playedDown {n, of} or 'N of M ... played it down' in the body): fix the Deep Dive page, never the video; the run stops here")
+    elif pd.get("waived"): E(f"played_down is waived but the page carries {pp[0]} of {pp[1]}: use it")
+    elif (pd.get("n"), pd.get("of")) != pp: E(f"played_down {pd.get('n')} of {pd.get('of')} but the page says {pp[0]} of {pp[1]}")
+    errs += page_approval(dd)
     names = {x["name"] for x in dd.get("MX", [])} or {outlet(m["outletName"]) for m in members}
     want = num_word(len(names))
     if norm(prod["title"]["count"]) != want:
@@ -162,6 +230,7 @@ def check_page(prod, html, warns):
             for h in it.get("hl", []):
                 if h.get("p") and norm(h["p"]) not in blob: E(f'beat {b["id"]}: highlight "{h["p"]}" is not on the page word for word')
             if it.get("quote") and norm(it["quote"]) not in blob: E(f'beat {b["id"]}: quote is not on the page word for word: "{it["quote"]}"')
+            if it.get("stat") and (norm(it["stat"]) not in blob or (it.get("label") and norm(it["label"]) not in blob)): E(f'beat {b["id"]}: stat chip words are not on the page word for word: "{it["stat"]}" / "{it.get("label", "")}"')
             fr = G.get(it.get("g"), {}).get("factrow")
             if fr:
                 ids = {f["label"]: f["id"] for f in dd.get("facts", [])}

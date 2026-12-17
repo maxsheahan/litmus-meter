@@ -1,0 +1,61 @@
+# Headlines video rubric (ONE <NOUN>. <COUNT> HEADLINES.)
+
+Max, 2026-12-17: "We have pretty high criteria. Build a rubric." Grade every cut against this before Max sees it. Scripts
+enforce the rows marked **[S]** (`pipeline/headlines/rubric.py`, `checks.py`); the rest are graded by the reviewing Claude
+from the stills and the script, each scored 0-2. Total /40. **A = 36+ with no zero, and every [S] row passing.** B = 30-35.
+Anything under 30, or any zero, goes back to production.json, not to Max.
+
+## The John Oliver arc (one story in depth, in about a minute)
+1. **Cold open on a question** the viewer wants answered (the Deep Dive's question, in plain words).
+2. **The simple version**: three headlines that sound like three different stories (calm, middle, hot), each with its heat number.
+3. **"If you only read X, you'd think Y."** One outlet's frame, named, as the setup.
+4. **The turn**: what those headlines leave out, a specific event, number, quote or document from the page, never another outlet's analysis.
+5. **The count**: "only N of M reports carry both", the fact row filling.
+6. **The reveal**: one fact, the most interesting line, and the thing it contradicts (what he says / what happened).
+7. **The payoff**: the hard cut to two to four lines in title type that name the contradiction, the answering quote under it.
+8. **The sign-off and loop**: the voiced "litmus report dot com" over the outro card, then back to the title.
+
+## Scored rows (0 = absent or wrong, 1 = present but weak, 2 = an A)
+| # | Row | An A looks like |
+|---|---|---|
+| 1 | Cold open | Title hold = the thumbnail, the question on screen within the first beats, no throat-clearing. |
+| 2 | Spine | Question open, answer close; the payoff answers the question asked in beat 1. |
+| 3 | Setup | "If you only read X you'd think Y; read the others and you'd know Z", said as narration. |
+| 4 | The turn | One omitted fact that is an event/number/quote/document, highlighted on the word it is spoken. |
+| 5 | Hot-to-cold | At least three headline cards with heat numbers, hottest and calmest both on screen (spread 1.5+); one band word said (played down, played up, running hot, calm). **[S]** cards/spread, warning on band word. A minute is enough for this: the cards ARE the scale. |
+| 6 | The count | N of M voiced and shown filling; the number moves the story. **The played-down count (N of M played it down) is on the page, voiced and shown in the production file.** **[S]** check_production stops the run if the page lacks it: fix the Deep Dive page, never the video. |
+| 7 | Quotes readable | Every quote, pull quote, echo and strip is up for words/4 + 0.7 s (floor 1.6 s). **[S]** |
+| 8 | Intro | Two beats of theme first, the title in the thumbnail design, opening frame = uploaded thumbnail. **[S]** |
+| 9 | Outro | Payoff in title type, echo quote under it, voiced sign-off over an outro card of 3+ s, snap back to the title. **[S]** |
+| 10 | Density | No screen under 18% of the safe box for more than 1 s; end screens carry a big quote, a payoff or a graphic, never one small card on empty. **[S]** |
+| 11 | TikTok format | 1080x1920, everything inside x 60-860, y 270-1500, graphics 800 wide, captions y 1330-1490, 90 s or under. **[S]** |
+| 12 | Motion | Something changes every 2.4 s, no blank frame, no frozen stretch over 3 s. **[S]** |
+| 13 | Voice | Narrated, never listed; numbers voiced only if they move the story; titles name people. |
+| 14 | Accuracy | Every headline, heat, phrase and quote word for word from the page; count = outlets. **[S]** (check_production) |
+| 15 | Fairness | Played-down proof cites text; one-sided labels in the writer's voice count; no spin added to anyone's words. |
+| 16 | Ending line | Ends on the most interesting line, never minutiae; no trailing facts after the payoff. |
+| 17 | Audio | Theme bed untouched, -14..-15 LUFS, tail 1.0-2.5 s after the last word, on a beat. **[S]** |
+| 18 | Thumbnail | Verbatim cards, hook strip at most 44 characters, shown on the review page exactly as uploaded. |
+| 19 | Humor / punch | The dodge or the contradiction is the joke; a laugh line is not forced onto a serious story. |
+| 20 | Loop | Last frame returns to the title so the Short replays cleanly. |
+
+## One-shots (the shipped standard)
+- **G20 v4** (`pipeline/headlines/examples/g20-2026-12-16.json`, 70 s, 106 beats). Open: "What did Trump say about Putin and Zelensky at the end of the G20? Fox: he declares America undisputed leader of the world. The Post: he slams Zelensky. Raw Story: he dodges..." Turn: "Read the Washington Post or the Journal and you'd know what those headlines leave out." Count: "Only eight of twenty-six reports put Trump's line beside Europe's answer." Payoff: "The man / who offered / to quit." Sign-off: "The full story is at litmus report dot com."
+- **Cold open that works**: three outlets, three verbs (declares / slams / dodges), then the strip "Not one of them mentions Europe". Same shape for the veto episode: "Fox: he calls it unconstitutional... Not one of those headlines mentions survivors."
+- **Payoff that works**: the contradiction in four short lines in title type ("He says / it protects. / A survivor / says it's false."), the answering quote under it, held long enough to read.
+
+## Anti-patterns (each one cost Max a rejected cut)
+- A quote that flashes past (12-17: Trump's pull quote and the survivor's quote, both under 1.5 s).
+- Sparse end screens: one small card on an empty plate (12-17 veto draft sat at 13-17% fill for 6 s; G20 never under 21%).
+- Shorts layout, not TikTok: graphics to x 1020, captions at y 1490-1640 under TikTok's caption, mark at y 176 under the search bar.
+- Headline numbers missing: cards without heat pills, no hottest-to-calmest spread, no played-down/up count.
+- Blank seconds, self-drawn graphics instead of the Deep Dive page's own, a one-beat or missing theme intro.
+- Beat labels on screen ("I know this"), numbered segments outside countdowns, a list read aloud.
+- No voiced sign-off, or a sign-off that runs into the last second.
+- Spin added to someone's words; another outlet's analysis passed off as the missing fact.
+- Uploading before Max's word, or a thumbnail that is not the one the review page shows.
+
+## How to grade
+Run `python3 run.py ...`, open every still, read the script aloud against the timeline, then fill the table above in the
+review reply: row, score, one line of evidence. State the total and the grade. Anything under an A lists the exact
+production.json change that lifts it, then re-run. Send Max the A cut only.

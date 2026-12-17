@@ -7,6 +7,8 @@ Usage: python3 checks.py <work-dir> [--bed <music.mp3>]
 Fails (exit 1) on:
   - a blank frame: under 0.4% of the safe box differs from the background plate (a gap between graphics); the music's
     pickup before the first downbeat (0.465 s), where only the LITMUS mark shows, is not counted
+  - a sparse screen: under 18% of the safe box drawn for over 1.0 s (after the title hold)
+  - not 1080x1920, or over 90 s
   - a frozen stretch over 3.0 s (target 2.4 s: something moves at least every 2.4 s)
   - the first voice word before 1.32 s (two beats of music first), the tail outside 1.0-2.5 s, loudness outside
     -14..-15 LUFS / -1.5 dBTP (all three enforced by story_mix.py)
@@ -22,6 +24,10 @@ BED = os.path.join(HERE, "..", "music", "litmus-reading-take3-straight-bd9a4700.
 W, H = 270, 480  # frames are checked at quarter size
 BOX = (60 // 4, 860 // 4, 270 // 4, 1500 // 4)
 DIFF, BLANK_MIN, PICKUP = 40, 0.004, 0.465 + 0.1  # first downbeat + the title's slam-in
+# a sparse screen: less than 18% of the safe box drawn for over 1.0 s (Max 2026-12-17; G20 v4 never drops under 21%, the
+# first veto cut sat at 13-17% for 6 s). The title hold is exempt, it is the thumbnail.
+DENSITY_MIN, DENSITY_MAX_SECS, DENSITY_FROM = 0.18, 1.0, 2.0
+MAX_SECS = 90.0
 MOVED_PX, MOVED_MIN, FROZEN_TARGET, FROZEN_MAX = 16, 30, 2.4, 3.0  # a frame 'moves' when 30+ quarter-size pixels change by 16+ levels
 
 
@@ -39,16 +45,21 @@ def scan(video, bg, fps=30):
     x0, x1, y0, y1 = BOX
     plate = bg[y0:y1, x0:x1].astype(np.int16)
     blanks, runs, prev, run, longest, at = [], [], None, 0, 0, 0
+    thin, thin_run, thin_at, thin_worst = 0, 0, 0, 1.0
     for i, f in enumerate(frames(video)):
         box = f[y0:y1, x0:x1]
         frac = float((np.abs(box.astype(np.int16) - plate) > DIFF).mean())
         if frac < BLANK_MIN and i / fps >= PICKUP: blanks.append(round(i / fps, 2))
+        if i / fps >= DENSITY_FROM:
+            thin_run = thin_run + 1 if frac < DENSITY_MIN else 0
+            if thin_run > thin: thin, thin_at = thin_run, i
+            if frac < thin_worst: thin_worst = frac
         if prev is not None:
             moved = int((np.abs(f.astype(np.int16) - prev) > MOVED_PX).sum())
             run = run + 1 if moved < MOVED_MIN else 0
             if run > longest: longest, at = run, i
         prev = f.astype(np.int16)
-    return blanks, longest / fps, round((at - longest) / fps, 2)
+    return blanks, longest / fps, round((at - longest) / fps, 2), thin / fps, round((thin_at - thin) / fps, 2), round(thin_worst, 3)
 
 
 def image_diff(a, b):
@@ -80,7 +91,14 @@ def main():
             if so["at"] + so["secs"] > tl["total"] - 1.0 + 1e-3:
                 fails.append("the sign-off runs into the last second")
     bg = np.frombuffer(subprocess.check_output(["ffmpeg", "-v", "error", "-i", J("layers", "bg.png"), "-vf", f"scale={W}:{H},format=gray", "-f", "rawvideo", "-"]), np.uint8).reshape(H, W)
-    blanks, frozen, frozen_at = scan(J("silent.mp4"), bg)
+    blanks, frozen, frozen_at, thin, thin_at, thin_worst = scan(J("silent.mp4"), bg)
+    res.update(sparse_longest=round(thin, 2), sparse_at=thin_at, fill_min=thin_worst)
+    if thin > DENSITY_MAX_SECS: fails.append(f"sparse screen: under {DENSITY_MIN:.0%} of the safe box drawn for {thin:.1f} s from {thin_at} s (limit {DENSITY_MAX_SECS}); add a graphic, a bigger quote or a payoff card")
+    # TikTok format: 1080x1920 (9:16) and under the length limit
+    pr = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height:format=duration", "-of", "json", J("final.mp4")]))
+    res["format"] = f"{pr['streams'][0]['width']}x{pr['streams'][0]['height']}"
+    if res["format"] != "1080x1920": fails.append(f"final.mp4 is {res['format']}, TikTok needs 1080x1920 (9:16)")
+    if float(pr["format"]["duration"]) > MAX_SECS: fails.append(f"final.mp4 runs {float(pr['format']['duration']):.1f} s, over {MAX_SECS:.0f} s")
     res.update(blank_frames=blanks[:20], blank_count=len(blanks), longest_frozen=round(frozen, 2), frozen_at=frozen_at)
     if blanks: fails.append(f"{len(blanks)} blank frames (under {BLANK_MIN:.0%} of the safe box drawn), first at {blanks[0]} s")
     if frozen > FROZEN_MAX: fails.append(f"nothing moves for {frozen:.2f} s from {frozen_at} s (limit {FROZEN_MAX})")

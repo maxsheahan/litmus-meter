@@ -34,8 +34,11 @@ Copy `pipeline/headlines/examples/g20-2026-12-16.json` (the shipped G20 v4 episo
   - Cue = `word[#n][+/-secs]` in that beat's line (the n-th word starting with it), or `start`, `end`, `vs`.
 - `closing` (fixed closing beat, on the LAST content beat): `pull_quote` (big quote, verbatim), `payoff` (1-4 lines in
   title type, the hard cut lands on `in`; `hot` = the orange line), `echo` (the answering quote under it).
+- `played_down`: `{"n": 14, "of": 31}`, required, must equal the page's own count (`dd.playedDown` or "N of M ... played it down" in its body). A beat's line says "fourteen of thirty-one ... played it down" and shows a strip/quote "14 of 31 ...". The run stops if the page carries no count: fix the page (Max 2026-12-17, "why no played-down line"), never invent it in the video. `{"waived": reason}` is only for old pages and fails against a page that has a count.
+- `tiktok_caption`: required `{text, hashtags[3-5]}`; text is the hook line Max pastes into TikTok and must carry litmusreport.com. check_production stops the run without it; review.py writes `caption.txt` and shows it with a copy button on the review page (Max 2026-12-17).
 - `signoff.line`: required, and must say "litmus report dot com" (the narrator always ends on it, over the outro).
-- `thumbnail.cards`: 1-3 headline cards (verbatim, heat = report score). The opening frame IS this thumbnail.
+- `thumbnail.cards`: 1-3 headline cards (verbatim, heat = report score). Optional `thumbnail.hook`: one orange strip under
+  the cards (at most 44 characters; Max 2026-12-17, e.g. "Not one of them mentions survivors"). The opening frame IS this thumbnail.
 
 Story rules that still need judgment (yours): the question-open / answer-close spine; "if you only read X you'd think
 Y; read the others and you'd know Z"; narrate, never list; a number is voiced only if it moves the story; one reveal;
@@ -51,7 +54,9 @@ fact counts said), 3 capture graphics (video.css), 4 voice (cached by text: unch
 `voice.py ... --dry` shows what would bill), 5-6 beat grid + closing + sign-off, 7 render (thumbnail via
 thumb_card, safe-box check at every settled moment), 8 mix + checks, 9 review page. Re-run from a step with `--from N`.
 
-## 3. Review, then wait
+## 3. Grade against the rubric, review, then wait
+- Grade the cut with `rubric.md` (20 rows, A = 36+/40, no zero) and put the table in the review reply. Fix below-A rows in
+  production.json and re-run before anything goes to Max.
 - Look at every still in `<work>/stills/` (title, each graphic, payoff, sign-off, loop). Fix problems in
   production.json, never in the scripts' output.
 - Hand the review folder (`index.html`, `cut-720.mp4`, `thumb.jpg`) to the coordinator to publish for Max.
@@ -64,4 +69,7 @@ thumb_card, safe-box check at every settled moment), 8 mix + checks, 9 review pa
   after the last word, on a beat.
 - Everything inside the LITMUS safe box x 60-860, y 270-1500 (measured TikTok overlays); graphics 800 wide; captions
   y 1330-1490; the stack ends by y 1310 (a beat that needs more is drawn up to 10% smaller, else it fails).
+- Quotes, pull quotes, echoes and strips stay up words/4 + 0.7 s (floor 1.6 s); intro hold >= 1.3 s, payoff of 2+ lines,
+  outro card >= 3 s; >= 3 headline cards with a heat spread of 1.5+; 90 s at most (plan.py, `rubric.py`).
+- No screen under 18% of the safe box for over 1 s; the file is 1080x1920 (checks.py).
 - No blank frame, nothing frozen over 3 s (target 2.4), -14..-15 LUFS, opening frame = thumbnail.

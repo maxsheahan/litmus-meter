@@ -6,13 +6,14 @@ import copy, json, os, unittest
 import check_production as cp
 import plan
 import voice
+import rubric
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 G20 = json.load(open(os.path.join(HERE, "examples", "g20-2026-12-16.json")))
 
 
 def page(members, mx, facts):
-    dd = {"MX": mx, "facts": facts, "cards": []}
+    dd = {"MX": mx, "facts": facts, "cards": [], "playedDown": {"n": 1, "of": 2}}
     st = {"members": members}
     return f"<script>window.__DD={json.dumps(dd)};window.__STORY={json.dumps(st)};</script>"
 
@@ -24,12 +25,14 @@ def mini():
         "graphics": {"a": {"section": "belief", "card": {"outlet": "Fox News", "heat": 2.0, "headline": "Senate *passes* the bill"}},
                      "f": {"section": "missed", "factrow": {"label": "both", "rows": ["Passed", "Signed"]}}},
         "beats": [{"id": "b0", "line": "One vote. Two headlines."},
-                  {"id": "b1", "line": "Fox: the Senate passes the bill. One of two reports said so.",
+                  {"id": "b1", "line": "Fox: the Senate passes the bill. One of two reports said so. One of two played it down.",
                    "show": [{"g": "a", "in": "fox", "hl": [{"p": "passes", "on": "passes", "kind": "u"}]},
-                            {"g": "f", "in": "one", "fill": "one"}]}],
+                            {"g": "f", "in": "one", "fill": "one"}, {"strip": "1 of 2 played it down", "in": "one"}]}],
+        "played_down": {"n": 1, "of": 2},
         "closing": {"beat": "b1", "payoff": {"lines": ["It passed."], "in": "one"}},
         "signoff": {"line": "The full story is at litmus report dot com."},
         "thumbnail": {"cards": [{"outlet": "Fox News", "heat": 2.0, "headline": "Senate *passes* the bill"}]},
+        "tiktok_caption": {"text": "Why did the Senate pass the bill? One report says it passed. Full story: litmusreport.com", "hashtags": ["#news", "#Senate", "#LITMUS"]},
     }
     html = page([{"outletName": "Fox News — Politics", "title": "Senate passes the bill", "composite": 2.0},
                  {"outletName": "CNN", "title": "Bill clears Senate", "composite": 1.0}],
@@ -88,7 +91,10 @@ class CheckProduction(unittest.TestCase):
         self.assertTrue(any("last beat" in e for e in cp.check(prod)[0]))
 
     def test_g20_example_shape(self):
-        errs, _ = cp.check(copy.deepcopy(G20), None, HERE)
+        g = copy.deepcopy(G20)
+        # the example names a file on the build machine; CI has only the repo copy
+        g["rulings"] = os.path.join(HERE, "examples", "rulings-g20.json")
+        errs, _ = cp.check(g, None, HERE)
         self.assertEqual([e for e in errs if not e.startswith("ruling")], [])
 
     def test_num_word(self):
@@ -145,6 +151,109 @@ class Plan(unittest.TestCase):
         self.assertAlmostEqual(plan.resolve("end", "b1", segs), 20.0)
         with self.assertRaises(plan.PlanError):
             plan.resolve("europe", "b1", segs)
+
+
+def tl(**kw):
+    base = {"x0": 60, "total": 70.0, "opening": {"end": 1.32}, "payoff": {"lines": ["a", "b"]}, "signoff": {"start": 64.8},
+            "echo": {"html": "If the price is me, I'm ready yesterday.", "tin": 50.0, "tout": 54.0}, "beats": []}
+    base.update(kw); return base
+
+
+def beat(kind, html, tin, tout):
+    return {"id": "b9", "items": [{"kind": kind, "html": html, "tin": tin, "tout": tout}]}
+
+
+class PlayedDown(unittest.TestCase):
+    def test_required(self):
+        p, _ = mini(); del p["played_down"]; self.assertTrue(any("played_down" in e for e in cp.check(p)[0]))
+
+    def test_voiced_and_shown(self):
+        p, _ = mini(); self.assertEqual(cp.check(p)[0], [])
+        p["beats"][1]["show"].pop(); self.assertTrue(any("must also show" in e for e in cp.check(p)[0]))
+        p, _ = mini(); p["beats"][1]["line"] = p["beats"][1]["line"].replace("One of two played it down.", "")
+        self.assertTrue(any("no beat voices" in e for e in cp.check(p)[0]))
+
+    def test_page_must_carry_it(self):
+        p, html = mini()
+        bare = html.replace('"playedDown": {"n": 1, "of": 2}', '"x": 0')
+        self.assertTrue(any("no played-down count" in e for e in cp.check(p, bare)[0]))
+        p["played_down"] = {"n": 2, "of": 2}
+        self.assertTrue(any("but the page says 1 of 2" in e for e in cp.check(p, html)[0]))
+
+    def test_body_fallback_and_waiver(self):
+        self.assertEqual(cp.page_played_down({"bodyHtml": "<p>14 of 31 reports played it down</p>"}), (14, 31))
+        p, html = mini(); p["played_down"] = {"waived": "old"}
+        self.assertTrue(any("waived" in e for e in cp.check(p, html)[0]))
+
+
+class Approval(unittest.TestCase):
+    def test_page_from_the_skill_needs_max_yes(self):
+        p, html = mini()
+        dated = html.replace('"cards": []', '"cards": [], "date": "2026-12-18"')
+        self.assertTrue(any("no recorded approval" in e for e in cp.check(p, dated)[0]))
+        ok = dated.replace('"date": "2026-12-18"', '"date": "2026-12-18", "approval": {"by": "Max", "at": "2026-12-18T15:10:00Z", "words": "publish it"}')
+        self.assertFalse(any("approval" in e for e in cp.check(p, ok)[0]))
+        self.assertEqual(cp.page_approval({"date": "2026-12-17"}), [])
+
+
+class Caption(unittest.TestCase):
+    def test_caption_required(self):
+        p, _ = mini(); del p["tiktok_caption"]
+        self.assertTrue(any("tiktok_caption" in e for e in cp.check(p)[0]))
+        p, _ = mini(); p["tiktok_caption"]["text"] = "No link here, just words about the story."
+        self.assertTrue(any("litmusreport.com" in e for e in cp.check(p)[0]))
+        p, _ = mini(); p["tiktok_caption"]["hashtags"] = ["#one"]
+        self.assertTrue(any("hashtags" in e for e in cp.check(p)[0]))
+        p, _ = mini(); p["tiktok_caption"]["hashtags"] = ["#a", "#b", "#c", "#d", "#e", "#f"]
+        self.assertTrue(any("hashtags" in e for e in cp.check(p)[0]))
+
+
+class Rubric(unittest.TestCase):
+    def test_quote_dwell_scales_with_words(self):
+        q = "I don't believe that Zelensky wants to make a deal."  # 10 words: needs 3.2 s
+        self.assertEqual(rubric.dwell_need(10), 3.2)
+        self.assertTrue(any("needs 3.2" in f for f in rubric.lint_timeline(tl(beats=[beat("pull", q, 10.0, 11.5)]))))
+        self.assertEqual(rubric.lint_timeline(tl(beats=[beat("pull", q, 10.0, 13.3)])), [])
+
+    def test_opening_hook_flash_fails(self):
+        op = {"end": 5.3, "hook_text": "Not one of them mentions survivors", "hook_in": 4.99}
+        self.assertTrue(any("opening hook" in f for f in rubric.lint_timeline(tl(opening=op))))
+        op["hook_in"] = 3.0
+        self.assertEqual(rubric.lint_timeline(tl(opening=op)), [])
+
+    def test_small_capture_text_fails(self):
+        img = {"id": "b9", "items": [{"kind": "img", "name": "g", "w": 800, "minfont": 15.0, "tin": 1.0, "tout": 5.0}]}
+        self.assertTrue(any("rebuild it as a stat or quote chip" in f for f in rubric.lint_timeline(tl(beats=[img]))))
+        img["items"][0]["minfont"] = 40.0
+        self.assertEqual(rubric.lint_timeline(tl(beats=[img])), [])
+
+    def test_stat_chip_dwell(self):
+        self.assertTrue(any("stat" in f for f in rubric.lint_timeline(tl(beats=[beat("stat", "419 to 4", 1.0, 1.2)]))))
+
+    def test_flashed_echo_fails(self):
+        self.assertTrue(rubric.lint_timeline(tl(echo={"html": "It's false.", "tin": 50.0, "tout": 50.8})))
+
+    def test_intro_and_outro_required(self):
+        self.assertTrue(any("intro" in f for f in rubric.lint_timeline(tl(opening={"end": 0.4}))))
+        self.assertTrue(any("payoff" in f for f in rubric.lint_timeline(tl(payoff={"lines": ["one"]}))))
+        self.assertTrue(any("outro" in f for f in rubric.lint_timeline(tl(signoff={"start": 68.0}))))
+
+    def test_over_a_minute_and_a_bit_fails(self):
+        self.assertTrue(any("limit" in f for f in rubric.lint_timeline(tl(total=95.0, signoff={"start": 85.0}))))
+
+    def test_graphic_outside_safe_box(self):
+        b = {"id": "b1", "items": [{"kind": "img", "name": "x", "w": 960}]}
+        self.assertTrue(any("safe box" in f for f in rubric.lint_timeline(tl(beats=[b]))))
+
+    def test_g20_example_heat_spread_ok(self):
+        self.assertEqual(rubric.lint_production(G20)[0], [])
+
+    def test_heat_spread_and_card_count(self):
+        p = copy.deepcopy(G20)
+        for n in ("post", "raw"): p["graphics"][n]["card"]["heat"] = 1.5
+        self.assertTrue(rubric.lint_production(p)[0])
+        p = copy.deepcopy(G20); p["beats"][1]["show"] = [i for i in p["beats"][1]["show"] if i.get("g") not in ("post", "raw")]
+        self.assertTrue(any("cards" in f for f in rubric.lint_production(p)[0]))
 
 
 if __name__ == "__main__":

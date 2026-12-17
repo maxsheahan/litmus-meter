@@ -23,7 +23,13 @@ body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#23
 .hl.lit{border-radius:999px;transform:none;opacity:0;transform-origin:center}
 .strip{left:60px;max-width:800px;background:var(--up);color:#fff;font-family:A;font-weight:900;font-stretch:76%;font-size:50px;text-transform:uppercase;padding:12px 22px 8px;line-height:1;white-space:nowrap}
 .quote,.pull{left:60px;width:800px;font-family:N;font-weight:500;line-height:1.1;color:var(--cream)}
-.quote{font-size:68px}.pull{font-size:80px;line-height:1.08}
+.quote{font-size:68px}.pull{font-size:92px;line-height:1.06;box-sizing:border-box;background:var(--cream);color:#1B1B1F;padding:44px 44px 40px;border-radius:6px}.pull .cite{margin-top:26px}
+.img{box-shadow:0 10px 28px rgba(0,0,0,.5);border-radius:8px;overflow:hidden}
+.qcard{left:60px;width:800px;box-sizing:border-box;font-family:N;font-weight:500;font-size:86px;line-height:1.08;background:var(--cream);color:#1B1B1F;padding:36px 40px 34px;border-radius:6px;box-shadow:0 10px 28px rgba(0,0,0,.5)}
+.qcard .cite{margin-top:24px;font-size:40px}
+.stat{left:60px;width:800px;box-sizing:border-box;background:var(--cream);color:#1B1B1F;padding:36px 44px 40px;border-radius:6px;box-shadow:0 10px 28px rgba(0,0,0,.5);border-top:14px solid #1E1F22}
+.stat b{display:block;white-space:nowrap;font-family:A;font-weight:900;font-stretch:76%;font-size:236px;line-height:1;color:var(--up);text-transform:uppercase}
+.stat span{display:block;margin-top:14px;font-family:A;font-weight:800;font-size:62px;line-height:1.1}
 .cite{font-family:A;font-weight:900;font-size:38px;letter-spacing:.12em;color:var(--up);margin-top:20px;text-transform:uppercase}
 .oq{color:var(--up)}
 .ttl{font-family:A;font-weight:900;font-stretch:66%;text-transform:uppercase;line-height:.88;color:var(--cream);left:60px;width:800px;white-space:nowrap}
@@ -51,8 +57,9 @@ function setData(tl,layers){
   const oe=tl.opening.end;
   L(layers.lg,0,oe);
   layers.title.forEach((l,i)=>{const o=L(l,0,oe);o.e.style.transformOrigin="0% 60%";AN.push({el:o.e,t:bt(i),kind:"slam",from:i===1?1.9:1.55,dur:0.24})});
-  layers.cards.forEach((l,i)=>{const o=L(l,bt(3+i)-0.02,oe);AN.push({el:o.e,t:bt(3+i)-0.02,kind:"slide",dir:i%2?1:-1,dur:0.32});
-    if(l.ink){const k=L(l.ink,bt(3+i)+0.3,oe);AN.push({el:k.e,t:bt(3+i)+0.3,kind:"fade",dur:0.3})}});
+  layers.cards.forEach((l,i)=>{const ck=2.5+0.5*i,o=L(l,bt(ck)-0.02,oe);AN.push({el:o.e,t:bt(ck)-0.02,kind:"slide",dir:i%2?1:-1,dur:0.32});
+    if(l.ink){const k=L(l.ink,bt(ck)+0.3,oe);AN.push({el:k.e,t:bt(ck)+0.3,kind:"fade",dur:0.3})}});
+  if(layers.hook){const th=bt(2.5+0.5*(layers.cards.length-1)+0.4)-0.02,o=L(layers.hook,th,oe);AN.push({el:o.e,t:th,kind:"slide",dir:-1,dur:0.32})}
   // ---- content beats: stacked items
   for(const b of tl.beats){
     const its=b.items.map(x=>{let e;
@@ -68,8 +75,10 @@ function setData(tl,layers){
           f.chips.forEach((c,i)=>HL.push({d:spr(c,0),t:f.fill+0.2*i,kind:"pop"}));
           HL.push({d:spr(f.cnt,4,"outline:5px solid #E4581E;border-radius:6px"),t:f.count-0.0,kind:"pop"})}}
       else if(x.kind==="strip"){e=el(esc(x.html),"it strip","")}
-      else{e=el(`<span class=oq>“</span>${esc(x.html)}<span class=oq>”</span>`+(x.cite?`<div class=cite>${esc(x.cite)}</div>`:""),"it "+x.kind,"")}
-      if(x.kind==="strip")fit(e,800-44,30);  // the strip pads 22 px each side
+      else if(x.kind==="stat"){e=el(`<b>${esc(x.html)}</b>`+(x.label?`<span>${esc(x.label)}</span>`:""),"it stat","")}
+      else{e=el(`<span class=oq>“</span>${esc(x.html)}<span class=oq>”</span>`+(x.cite?`<div class=cite>${esc(x.cite)}</div>`:""),"it "+(x.kind==="quote"?"qcard":x.kind),"")}
+      if(x.kind==="strip")fit(e,800-44,30);
+      if(x.kind==="stat")fit(e.querySelector("b"),800-88,80);  // the strip pads 22 px each side
       return {x,e,h:x.kind==="img"?x.h:e.offsetHeight}});
     // events: every entry and exit; at each, lay out what is visible. If the tallest moment would run past the stack's
     // bottom, the whole beat is drawn smaller (one factor for the beat, never under 0.9); below that it fails.
@@ -93,7 +102,7 @@ function setData(tl,layers){
   fit(pay,800,120);item(pay,P.tin,P.tout,"none");
   [...pay.children].forEach((c,i)=>{c.style.transformOrigin="0% 60%";AN.push({el:c,t:P.tin+i*0.33,kind:"slam",from:i===P.hot?1.8:1.5,dur:0.24})});
   if(tl.echo){const E=tl.echo;const top=Math.round(300+pay.offsetHeight+70);
-    const e=el(`<span class=oq>“</span>${esc(E.html)}<span class=oq>”</span>`+(E.cite?`<div class=cite>${esc(E.cite)}</div>`:""),"it quote",`top:${top}px;font-size:72px`);item(e,E.tin,E.tout,"up")}
+    const e=el(`<span class=oq>“</span>${esc(E.html)}<span class=oq>”</span>`+(E.cite?`<div class=cite>${esc(E.cite)}</div>`:""),"it quote",`top:${top}px;font-size:132px`);item(e,E.tin,E.tout,"up")}
   // ---- sign-off: LITMUS mark, "The full story", litmusreport.com slams on the word (the anchor reads it), centred in the box
   const G=tl.signoff, cx=460, end=T-0.6;
   const ramp='<span class=ramp>'+[1,2,3,4,5,6,7,8,9].map(k=>`<i style="background:${heatC(1+(k-1)*0.45)}"></i>`).join("")+'</span>';
@@ -105,6 +114,11 @@ function setData(tl,layers){
   item(tag,Math.min(G.tag,G.start+0.1),end,"up");
   const url=el('litmusreport.com',"it",`top:970px;left:60px;width:800px;text-align:center;font-family:A;font-weight:900;font-stretch:80%;font-size:124px;color:#EFE6D4;white-space:nowrap`);
   fit(url,800,60);item(url,G.url,end,"none");AN.push({el:url,t:G.url,kind:"slam",from:1.5,dur:0.26,origin:"50% 50%"});
+  // heat strip: nine big blocks, the meter's ramp at poster size, so the outro card is never sparse (rubric row 10)
+  const strip=el([1,2,3,4,5,6,7,8,9].map(k=>`<i style="background:${heatC(1+(k-1)*0.45)}"></i>`).join(""),"it","top:1190px;left:60px;width:800px;height:260px;display:flex;gap:8px");
+  strip.querySelectorAll("i").forEach(b=>{b.style.cssText+="flex:1;display:block;height:100%"});
+  item(strip,G.start,end,"none");
+  strip.querySelectorAll("i").forEach((b,i)=>{b.style.transformOrigin="50% 100%";AN.push({el:b,t:G.start+i*0.02,kind:"grow",dur:0.15})});
   // "dot com": the URL underlines on the word, so the frame keeps moving to the loop
   const ul=el("","it",`left:${cx-200}px;width:400px;top:${970+url.offsetHeight+6}px;height:10px;background:#E4581E;border-radius:4px`);item(ul,G.dot,end,"none");
   HL.push({d:ul,t:G.dot,kind:"u",dur:0.5});

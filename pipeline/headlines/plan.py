@@ -110,6 +110,14 @@ def norm(s):
     return re.sub(r"\s+", " ", s.replace("’", "'").replace("‘", "'")).strip().lower()
 
 
+def hook_info(prod):
+    """When the thumbnail's hook strip lands in the opening (same formula as stage.html: after the last card, 0.4 beat on)."""
+    th = prod.get("thumbnail", {})
+    if not th.get("hook"): return {}
+    k = 2.5 + 0.5 * (len(th.get("cards", [])) - 1) + 0.4
+    return {"hook_in": round(B0 + k * BT - 0.02, 3), "hook_text": th["hook"]}
+
+
 def build(prod, voice, meta):
     segs, order, total, total_beats = grid(voice)
     beats = []
@@ -129,7 +137,7 @@ def build(prod, voice, meta):
             if it.get("g"):
                 G = graphic(it["g"], prod, meta)
                 o.update(kind="img", name=it["g"], src=G["base"] + ".png", w=FRAME_W, h=round((G["y1"] - G["y0"]) * G["sc"], 1),
-                         crop=round(G["y0"] * G["sc"], 1), hls=[])
+                         crop=round(G["y0"] * G["sc"], 1), hls=[], minfont=G["m"].get("minfont"))
                 for h in it.get("hl", []):
                     t = resolve(h["on"], sid, segs)
                     if h.get("chip"):
@@ -152,6 +160,8 @@ def build(prod, voice, meta):
                 o.update(kind="strip", html=it["strip"])
             elif it.get("quote"):
                 o.update(kind="quote", html=it["quote"], cite=it.get("cite", ""))
+            elif it.get("stat"):
+                o.update(kind="stat", html=it["stat"], label=it.get("label", ""))
             items.append(o)
         if sid == closing["beat"] and closing.get("pull_quote"):
             pq = closing["pull_quote"]
@@ -181,7 +191,7 @@ def build(prod, voice, meta):
     first = order[1]
     return {
         "total": total, "beats_total": total_beats, "bt": BT, "b0": B0, "stack": STACK, "x0": X0, "w": FRAME_W,
-        "opening": {"end": segs[first]["start"], "thumb_t": round(segs[first]["start"] - 0.3, 3)},
+        "opening": {"end": segs[first]["start"], "thumb_t": round(segs[first]["start"] - 0.3, 3), **hook_info(prod)},
         "segs": {k: {x: v[x] for x in ("start", "vs", "end", "secs", "beats_at")} for k, v in segs.items()},
         "beats": beats, "payoff": pay, "echo": echo, "signoff": sign, "captions": caps,
         "captions_from": segs[first]["start"],
@@ -198,6 +208,12 @@ def main():
         tl = build(prod, voice, meta)
     except PlanError as e:
         sys.exit(f"plan: {e}")
+    import rubric
+    pf, warns = rubric.lint_production(prod)
+    fails = pf + rubric.lint_timeline(tl)
+    for w in warns: print("plan: warning: " + w)
+    if fails:
+        sys.exit("plan: rubric checks failed (rubric.md):\n  " + "\n  ".join(fails))
     json.dump(tl, open(os.path.join(work, "timeline.json"), "w"), indent=1)
     info = {"segments": [{"id": k, "start": v["start"], "vs": v["vs"]} for k, v in tl["segs"].items()], "total": tl["total"]}
     json.dump(info, open(os.path.join(work, "info.json"), "w"), indent=1)

@@ -1,0 +1,1329 @@
+{
+ "version": 1,
+ "since": "2026-12-10",
+ "strengths": {
+  "gate": "a script, test or CI check fails the run",
+  "prose": "recipe or prompt text only",
+  "process": "conduct rule for threads, held by project instructions and preflight",
+  "gap": "nothing enforces it yet"
+ },
+ "lessons": [
+  {
+   "id": "2026-12-11-an-approved-look-is-not-done-until-the",
+   "title": "An approved look is not done until the recipe the scheduled runs read uses it",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/lessons/test_lessons.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/lessons/lesson_check.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/lessons/preflight.py",
+     "kind": "gate"
+    }
+   ],
+   "applies_to": [
+    "shorts",
+    "paper"
+   ],
+   "note": "Nightly lesson_check fails when a ruling has no registry row; every task runs preflight.py, which prints the current rulings and flags vault lessons with no row"
+  },
+  {
+   "id": "2026-12-11-ready-puts-the-new-format-on-the-page",
+   "title": "\"Ready\" puts the new format on the page readers land on; a new page ships with its click path",
+   "strength": "prose",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/README.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "site"
+   ],
+   "note": "Click path to a new page has no test"
+  },
+  {
+   "id": "2026-12-11-a-difference-viewers-will-notice-between-two-outputs",
+   "title": "A difference viewers will notice between two outputs of one product is Max's decision, said out loud",
+   "strength": "process",
+   "enforcers": [],
+   "applies_to": [
+    "shorts",
+    "videos"
+   ],
+   "note": "Max decides per-format differences; ask rule"
+  },
+  {
+   "id": "2026-12-11-a-did-they-answer-short-puts-the-dodged",
+   "title": "A did-they-answer Short puts the dodged question on screen in words",
+   "strength": "prose",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/prompts/producer.md",
+     "kind": "prose"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_page_match.py",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "shorts"
+   ],
+   "note": "Dodged question on screen is recipe text; page_match tests cover title/page"
+  },
+  {
+   "id": "2026-12-11-a-scheduled-step-is-proven-with-its-real",
+   "title": "A scheduled step is proven with its real credentials before it is scheduled, and a known failure goes to Max that hour",
+   "strength": "prose",
+   "enforcers": [
+    {
+     "repo": "second-brain-v2",
+     "path": "Resources/operator/litmus-nightly-lessons.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "tasks"
+   ],
+   "note": "No gate proves credentials before scheduling"
+  },
+  {
+   "id": "2026-12-11-a-cross-post-is-posted-only-when-it",
+   "title": "A cross-post is posted only when it shows on the profile",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_find_shorts.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_publish.py",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "shorts"
+   ],
+   "note": "Ledger and publish tests; profile read-back is prose"
+  },
+  {
+   "id": "2026-12-11-a-change-reaches-the-daily-runs-only-on",
+   "title": "A change reaches the daily runs only on the branch they read; every \"done\" names it",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "scripts/is-main.mjs",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "scripts/is-main-test.mjs",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "paper",
+    "site"
+   ],
+   "note": "Single branch main since 12-16; is-main gate refuses other branches"
+  },
+  {
+   "id": "2026-12-11-before-pitching-a-short-check-the-channel-for",
+   "title": "Before pitching a Short, check the channel for the same person and story",
+   "strength": "prose",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/prompts/scout.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "shorts"
+   ],
+   "note": ""
+  },
+  {
+   "id": "2026-12-11-short-titles-name-the-people-and-vary-how",
+   "title": "Short titles name the people and vary how they open",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_upload_preflight.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/prompts/producer.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "shorts"
+   ],
+   "note": "Uploader preflight checks package; title opening variety is prose"
+  },
+  {
+   "id": "2026-12-11-review-media-goes-to-max-as-an-artifact",
+   "title": "Review media goes to Max as an artifact page, never a bare mp4",
+   "strength": "prose",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/prompts/producer.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "shorts",
+    "videos"
+   ],
+   "note": ""
+  },
+  {
+   "id": "2026-12-12-green-prs-in-max-s-repos-merge-without",
+   "title": "Green PRs in Max's repos merge without asking",
+   "strength": "process",
+   "enforcers": [],
+   "applies_to": [
+    "all"
+   ],
+   "note": "Project instructions standing rule"
+  },
+  {
+   "id": "2026-12-12-a-ruling-counts-only-once-it-is-in",
+   "title": "A ruling counts only once it is in the file the live run reads",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/lessons/test_lessons.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/lessons/lesson_check.py",
+     "kind": "gate"
+    }
+   ],
+   "applies_to": [
+    "all"
+   ],
+   "note": "A ruling counts as wired only when registry.json names a gate; lesson_check exits 1 otherwise"
+  },
+  {
+   "id": "2026-12-12-when-max-says-something-is-broken-ask-whether",
+   "title": "When Max says something is broken, ask whether he means the scoring or the display",
+   "strength": "process",
+   "enforcers": [],
+   "applies_to": [
+    "all"
+   ],
+   "note": ""
+  },
+  {
+   "id": "2026-12-12-the-deep-dive-pick-checks-what-leads-drudge",
+   "title": "The deep dive pick checks what leads Drudge and the major papers",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/blindspot-audit.mjs",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/blindspot-audit-test.mjs",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/README.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "paper"
+   ],
+   "note": "Front-page check is in the paper task prompt (prose); blindspot audit is scripted"
+  },
+  {
+   "id": "2026-12-12-never-upload-a-video-that-may-need-replacing",
+   "title": "Never upload a video that may need replacing",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_upload_preflight.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/check-served-thumbs.mjs",
+     "kind": "gate"
+    }
+   ],
+   "applies_to": [
+    "uploads"
+   ],
+   "note": "Uploader --preflight refuses packages"
+  },
+  {
+   "id": "2026-12-13-the-humor-is-in-the-dodge-and-max",
+   "title": "The humor is in the dodge, and Max grades clips, not text",
+   "strength": "prose",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/examples/humor-guide.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "shorts"
+   ],
+   "note": "Judgment; no test possible"
+  },
+  {
+   "id": "2026-12-13-a-countdown-holds-viewers-no-1-is-funniest",
+   "title": "A countdown holds viewers: No. 1 is funniest, No. 5 and No. 3 are engaging",
+   "strength": "prose",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/examples/humor-guide.md",
+     "kind": "prose"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/prompts/producer-compilation.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "shorts"
+   ],
+   "note": ""
+  },
+  {
+   "id": "2026-12-13-kiss-the-ring-is-a-weekly-countdown-series",
+   "title": "Kiss the Ring is a weekly countdown series",
+   "strength": "prose",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/prompts/scout-compilation.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "shorts"
+   ],
+   "note": ""
+  },
+  {
+   "id": "2026-12-13-thumbnails-designed-one-big-face-never-a-frame",
+   "title": "Thumbnails: designed, one big face, never a frame or empty boxes, never a generated person",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_thumb_gate.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/thumb_gate.py",
+     "kind": "gate"
+    }
+   ],
+   "applies_to": [
+    "shorts",
+    "thumbnails"
+   ],
+   "note": ""
+  },
+  {
+   "id": "2026-12-13-a-deep-dive-script-pays-off-every-promise",
+   "title": "A deep-dive script pays off every promise and explains its loaded words",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_script_lint.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/script_lint.py",
+     "kind": "gate"
+    }
+   ],
+   "applies_to": [
+    "deep-dive-video"
+   ],
+   "note": ""
+  },
+  {
+   "id": "2026-12-13-a-carried-over-story-is-gathered-again-before",
+   "title": "A carried-over story is gathered again before its reading is reused",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/curated/new-since-base-test.mts",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/curated/new-since-base.mts",
+     "kind": "gate"
+    }
+   ],
+   "applies_to": [
+    "paper"
+   ],
+   "note": ""
+  },
+  {
+   "id": "2026-12-13-a-finding-line-counts-every-report-the-page",
+   "title": "A finding line counts every report the page counts",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "scripts/finding-line-test.mjs",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "scripts/finding-line.mjs",
+     "kind": "gate"
+    }
+   ],
+   "applies_to": [
+    "site",
+    "paper"
+   ],
+   "note": ""
+  },
+  {
+   "id": "2026-12-13-a-public-contact-is-a-litmus-address-never",
+   "title": "A public contact is a LITMUS address, never Max's own",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "litmus-client/src/gates/publicContact.gate.test.ts",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "site",
+    "youtube"
+   ],
+   "note": "Site only; the YouTube channel contact is not machine-checkable from the cloud"
+  },
+  {
+   "id": "2026-12-13-don-t-make-max-ask-twice-ask-where",
+   "title": "Don't make Max ask twice; ask where he sees the problem before guessing",
+   "strength": "process",
+   "enforcers": [],
+   "applies_to": [
+    "all"
+   ],
+   "note": ""
+  },
+  {
+   "id": "2026-12-13-when-many-asks-come-fast-keep-one-list",
+   "title": "When many asks come fast, keep one list and close each one",
+   "strength": "process",
+   "enforcers": [],
+   "applies_to": [
+    "all"
+   ],
+   "note": ""
+  },
+  {
+   "id": "2026-12-13-known-gap-not-a-rule-the-played-up",
+   "title": "Known gap, not a rule: the played-up meter misses calm boosterism",
+   "strength": "gap",
+   "enforcers": [],
+   "applies_to": [
+    "scoring"
+   ],
+   "note": "Declared known gap, not a rule"
+  },
+  {
+   "id": "2026-12-13-read-the-account-s-own-sign-in-method",
+   "title": "Read the account's own sign-in method before giving Max login steps",
+   "strength": "process",
+   "enforcers": [],
+   "applies_to": [
+    "all"
+   ],
+   "note": ""
+  },
+  {
+   "id": "2026-12-13-a-cut-waiting-on-max-s-yes-goes",
+   "title": "A cut waiting on Max's yes goes out alone, never inside a routine update",
+   "strength": "process",
+   "enforcers": [],
+   "applies_to": [
+    "all"
+   ],
+   "note": ""
+  },
+  {
+   "id": "2026-12-13-a-promised-check-is-reported-back-or-it",
+   "title": "A promised check is reported back, or it is a miss",
+   "strength": "process",
+   "enforcers": [],
+   "applies_to": [
+    "all"
+   ],
+   "note": ""
+  },
+  {
+   "id": "2026-12-13-any-place-max-must-go-gets-a-clickable",
+   "title": "Any place Max must go gets a clickable link",
+   "strength": "process",
+   "enforcers": [],
+   "applies_to": [
+    "all"
+   ],
+   "note": ""
+  },
+  {
+   "id": "2026-12-14-an-all-calm-story-gets-no-deep-dive",
+   "title": "An all-calm story gets no deep dive video; check the heat spread before scripting",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_pick_focus.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/prompts/deep-dive-video.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "deep-dive-video"
+   ],
+   "note": "Heat-spread check is in recipe; pick_focus tested"
+  },
+  {
+   "id": "2026-12-14-interview-shorts-show-the-whole-question-end-on",
+   "title": "Interview Shorts show the whole question, end on a punchline, and Max picks the cut before any render",
+   "strength": "prose",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/prompts/producer.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "shorts"
+   ],
+   "note": "check_short has no whole-question check"
+  },
+  {
+   "id": "2026-12-14-end-screens-must-be-slow-enough-to-read",
+   "title": "End screens must be slow enough to read",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_friendly_end.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/friendly_end.py",
+     "kind": "gate"
+    }
+   ],
+   "applies_to": [
+    "shorts"
+   ],
+   "note": ""
+  },
+  {
+   "id": "2026-12-14-an-established-format-runs-straight-from-its-recipe",
+   "title": "An established format runs straight from its recipe",
+   "strength": "process",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/prompts/producer.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "shorts"
+   ],
+   "note": ""
+  },
+  {
+   "id": "2026-12-14-a-review-cut-max-will-post-to-tiktok",
+   "title": "A review cut Max will post to TikTok carries a full-quality download and a 3:4 cover",
+   "strength": "prose",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/prompts/producer.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "review"
+   ],
+   "note": ""
+  },
+  {
+   "id": "2026-12-14-a-fix-that-shipped-on-a-video-reaches",
+   "title": "A fix that shipped on a video reaches main the same day",
+   "strength": "gap",
+   "enforcers": [],
+   "applies_to": [
+    "shorts"
+   ],
+   "note": "Nothing detects a template fix living on a branch only; CI on litmus-meter now blocks red PRs only"
+  },
+  {
+   "id": "2026-12-14-a-catch-up-build-posts-each-story-at",
+   "title": "A catch-up build posts each story at the time it broke",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/test-stamp-posted.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/stamp-posted.py",
+     "kind": "gate"
+    }
+   ],
+   "applies_to": [
+    "paper"
+   ],
+   "note": ""
+  },
+  {
+   "id": "2026-12-15-a-new-format-is-approved-as-text-before",
+   "title": "A new format is approved as text before any pixel",
+   "strength": "process",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/prompts/producer.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "shorts",
+    "videos"
+   ],
+   "note": ""
+  },
+  {
+   "id": "2026-12-15-the-video-waits-for-the-approved-deep-dive",
+   "title": "The video waits for the approved Deep Dive and re-pulls the package when outlets widen",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/check_production.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/test_headlines.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "plugins/litmus/skills/deep-dive/SKILL.md",
+     "kind": "prose"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/prompts/deep-dive-video.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "deep-dive-video"
+   ],
+   "note": "check_production refuses a headlines video of a Deep Dive dated 2026-12-18+ with no dd.approval from Max (page_approval). 'Never a skill and a Deep Dive in one thread' stays conduct (SKILL.md)."
+  },
+  {
+   "id": "2026-12-15-seven-headlines-uses-news-reports-only-a-real",
+   "title": "Seven Headlines uses news reports only, a real heat gap, and the outlet's own label",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_seven_data.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/seven_data.py",
+     "kind": "gate"
+    }
+   ],
+   "applies_to": [
+    "headlines"
+   ],
+   "note": ""
+  },
+  {
+   "id": "2026-12-15-the-john-oliver-arc-with-the-page-s",
+   "title": "The John Oliver arc, with the page's own headings and one held-back reveal",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "litmus-client/src/components/deepdive/deepDiveModel.test.ts",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "deep-dive"
+   ],
+   "note": ""
+  },
+  {
+   "id": "2026-12-15-every-deep-dive-uses-the-approved-cards-design",
+   "title": "Every Deep Dive uses the approved cards design; iterate on the standalone page",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "litmus-client/src/components/deepdive/deepDive20261217.test.ts",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "litmus-client/src/gates/deepDiveSkill.gate.test.ts",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "deep-dive",
+    "paper"
+   ],
+   "note": "Per-day test is written by the paper task; fails build if absent for the date"
+  },
+  {
+   "id": "2026-12-15-the-video-reuses-the-deep-dive-s-graphics",
+   "title": "The video reuses the Deep Dive's graphics; a weak graphic is fixed on the site",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/test_headlines.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/check_production.py",
+     "kind": "gate"
+    }
+   ],
+   "applies_to": [
+    "headlines"
+   ],
+   "note": ""
+  },
+  {
+   "id": "2026-12-15-independent-sections-go-to-parallel-sub-agents",
+   "title": "Independent sections go to parallel sub-agents",
+   "strength": "prose",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/README.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "deep-dive"
+   ],
+   "note": "Method preference, no test possible"
+  },
+  {
+   "id": "2026-12-15-told-you-both-counts-only-reports-published-after",
+   "title": "\"Told you both\" counts only reports published after the fact was public",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/curated/new-since-base-test.mts",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/prompts/deep-dive-video.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "deep-dive",
+    "played-down"
+   ],
+   "note": ""
+  },
+  {
+   "id": "2026-12-15-source-every-on-screen-claim-and-attribute-it",
+   "title": "Source every on-screen claim and attribute it exactly",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/source_check.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/source_check.py",
+     "kind": "gate"
+    }
+   ],
+   "applies_to": [
+    "videos"
+   ],
+   "note": ""
+  },
+  {
+   "id": "2026-12-15-a-blind-grading-sheet-shows-enough-text-to",
+   "title": "A blind grading sheet shows enough text to grade",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "scripts/accuracy/grading-page-test.mjs",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "grading"
+   ],
+   "note": ""
+  },
+  {
+   "id": "2026-12-15-scorer-a-one-sided-label-is-running-hot",
+   "title": "Scorer: a one-sided label is Running hot; a piece built from quoted insults is at least Running hot",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/method-rules-test.mjs",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/METHOD-framing.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "scoring"
+   ],
+   "note": "No blind-replay test with Max grades; METHOD text and rule test only"
+  },
+  {
+   "id": "2026-12-15-paywalled-text-only-through-max-s-own-logins",
+   "title": "Paywalled text only through Max's own logins, never an archive",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "scripts/check-no-archive.mjs",
+     "kind": "gate"
+    }
+   ],
+   "applies_to": [
+    "paper"
+   ],
+   "note": ""
+  },
+  {
+   "id": "2026-12-15-one-owner-per-piece-of-work-the-coordinator",
+   "title": "One owner per piece of work; the coordinator routes, threads don't double up",
+   "strength": "process",
+   "enforcers": [],
+   "applies_to": [
+    "coordinator"
+   ],
+   "note": ""
+  },
+  {
+   "id": "2026-12-15-the-site-is-light-only-read-every-site",
+   "title": "The site is light-only; read every site change back on a phone in dark AND light mode",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "litmus-client/src/gates/lightOnly.gate.test.ts",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "site"
+   ],
+   "note": ""
+  },
+  {
+   "id": "2026-12-15-a-review-page-for-media-max-posts-has",
+   "title": "A review page for media Max posts has working downloads for video and thumbnail plus the caption",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/review.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/test_headlines.py",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "review"
+   ],
+   "note": "Headlines review page checks; Shorts review page is prose"
+  },
+  {
+   "id": "2026-12-15-a-new-format-passes-the-uploader-s-gates",
+   "title": "A new format passes the uploader's gates before its first cut is shown",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_upload_preflight.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/upload_youtube.py",
+     "kind": "gate"
+    }
+   ],
+   "applies_to": [
+    "uploads"
+   ],
+   "note": ""
+  },
+  {
+   "id": "2026-12-15-no-paid-tiktok-promotion-for-litmus",
+   "title": "No paid TikTok promotion for LITMUS",
+   "strength": "prose",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/prompts/producer.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "shorts"
+   ],
+   "note": ""
+  },
+  {
+   "id": "2026-12-15-a-site-fix-max-asked-for-publishes-on",
+   "title": "A site fix Max asked for publishes on the gates with no card, at any minute",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": ".github/workflows/hand-fix-deploy.yml",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "scripts/hand-build-test.mjs",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "site"
+   ],
+   "note": ""
+  },
+  {
+   "id": "2026-12-15-an-uploaded-video-goes-on-its-story-page",
+   "title": "An uploaded video goes on its story page in the same turn",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "litmus-client/src/components/deepdive/deepDiveVideo.test.ts",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/prompts/producer.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "uploads"
+   ],
+   "note": "Page test exists; the step \"same turn\" is prose"
+  },
+  {
+   "id": "2026-12-15-wording-rulings-are-a-gate-before-voicing-and",
+   "title": "Wording rulings are a gate before voicing and before every render",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_ruling_lint.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/ruling_lint.py",
+     "kind": "gate"
+    }
+   ],
+   "applies_to": [
+    "videos"
+   ],
+   "note": ""
+  },
+  {
+   "id": "2026-12-15-a-name-that-matches-nothing-gets-a-question",
+   "title": "A name that matches nothing gets a question within 2 minutes",
+   "strength": "process",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/prompts/producer.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "all"
+   ],
+   "note": ""
+  },
+  {
+   "id": "2026-12-15-a-domain-switch-moves-every-check-url-in",
+   "title": "A domain switch moves every check URL in the same change",
+   "strength": "gap",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/README.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "deploys",
+    "tasks"
+   ],
+   "note": "Live task prompts (hourly Shorts, watchdog, nightly lessons) still name litmus-live or litmustimes.com. prompt_lint.py catches it; closes when the prompt edits Max is shown are applied"
+  },
+  {
+   "id": "2026-12-15-one-owner-and-one-relay-per-max-message",
+   "title": "One owner and one relay per Max message; relay a finished result at once",
+   "strength": "process",
+   "enforcers": [],
+   "applies_to": [
+    "coordinator"
+   ],
+   "note": ""
+  },
+  {
+   "id": "2026-12-15-small-site-fixes-go-to-a-standing-site",
+   "title": "Small site fixes go to a standing site desk on Sonnet; briefs link the approved design",
+   "strength": "process",
+   "enforcers": [],
+   "applies_to": [
+    "coordinator"
+   ],
+   "note": ""
+  },
+  {
+   "id": "2026-12-15-usage-budget-a-free-hourly-crawl-plus-three",
+   "title": "Usage budget: a free hourly crawl plus three scoring runs (chosen, not built)",
+   "strength": "process",
+   "enforcers": [],
+   "applies_to": [
+    "automations"
+   ],
+   "note": "Decision, not a rule"
+  },
+  {
+   "id": "2026-12-16-every-video-opens-on-two-beats-of-theme",
+   "title": "Every video opens on two beats of theme music before any voice",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_story_vo_lead.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/story_mix.py",
+     "kind": "gate"
+    }
+   ],
+   "applies_to": [
+    "videos"
+   ],
+   "note": ""
+  },
+  {
+   "id": "2026-12-16-tiktok-text-and-graphics-stay-inside-one-measured",
+   "title": "TikTok text and graphics stay inside one measured house box",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/safe_box.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/check_short.py",
+     "kind": "gate"
+    }
+   ],
+   "applies_to": [
+    "videos"
+   ],
+   "note": ""
+  },
+  {
+   "id": "2026-12-16-blind-grade-misses-become-method-rules-and-the",
+   "title": "Blind-grade misses become METHOD rules, and the page must be re-tested blind",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/method-rules-test.mjs",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "scoring"
+   ],
+   "note": ""
+  },
+  {
+   "id": "2026-12-16-site-changes-ship-from-one-branch-main-litmus",
+   "title": "Site changes ship from one branch: main; litmus-live is retired",
+   "strength": "gap",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "scripts/is-main.mjs",
+     "kind": "gate"
+    }
+   ],
+   "applies_to": [
+    "site",
+    "tasks"
+   ],
+   "note": "is-main gate exists in the repo; hourly Shorts and nightly lessons task prompts still say litmus-live. Closes when the prompt edits are applied"
+  },
+  {
+   "id": "2026-12-16-relay-max-s-words-verbatim-efficient-never-means",
+   "title": "Relay Max's words verbatim; \"efficient\" never means fewer quality checks",
+   "strength": "process",
+   "enforcers": [],
+   "applies_to": [
+    "coordinator"
+   ],
+   "note": ""
+  },
+  {
+   "id": "2026-12-16-small-page-fixes-go-to-the-site-desk",
+   "title": "Small page fixes go to the Site desk every time; relay every thread milestone at once",
+   "strength": "process",
+   "enforcers": [],
+   "applies_to": [
+    "coordinator"
+   ],
+   "note": ""
+  },
+  {
+   "id": "2026-12-16-deep-dive-first-his-approval-second-video-third",
+   "title": "Deep Dive first, his approval second, video third; never build a skill and a Deep Dive together",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/check_production.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/test_headlines.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "plugins/litmus/skills/deep-dive/SKILL.md",
+     "kind": "prose"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/prompts/deep-dive-video.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "deep-dive-video"
+   ],
+   "note": "check_production refuses a headlines video of a Deep Dive dated 2026-12-18+ with no dd.approval from Max (page_approval). 'Never a skill and a Deep Dive in one thread' stays conduct (SKILL.md)."
+  },
+  {
+   "id": "2026-12-17-a-cut-that-ends-on-a-punchline-must",
+   "title": "A cut that ends on a punchline must still end on a sentence; \"no clipped word\" is not \"no cut-off speaker\"",
+   "strength": "prose",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/prompts/producer.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "shorts"
+   ],
+   "note": "No check that the last spoken words end a sentence"
+  },
+  {
+   "id": "2026-12-17-a-tiktok-cover-is-judged-inside-the-3",
+   "title": "A TikTok cover is judged inside the 3:4 TikTok keeps, not the 9:16 we draw",
+   "strength": "prose",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/prompts/producer.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "thumbnails"
+   ],
+   "note": ""
+  },
+  {
+   "id": "2026-12-17-a-headlines-cut-is-graded-against-a-written",
+   "title": "A headlines cut is graded against a written rubric before Max sees it; quotes, end screens, TikTok box and the hot-to-cold numbers are scripted checks",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/test_headlines.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/rubric.py",
+     "kind": "gate"
+    }
+   ],
+   "applies_to": [
+    "headlines"
+   ],
+   "note": ""
+  },
+  {
+   "id": "2026-12-17-every-deep-dive-carries-a-computed-played-down",
+   "title": "Every Deep Dive carries a computed played-down block; a count that lives only in the reading never reaches the page",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "litmus-client/src/components/deepdive/deepDiveModel.ts",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "litmus-client/src/components/deepdive/deepDive20261217.test.ts",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/check_production.py",
+     "kind": "gate"
+    }
+   ],
+   "applies_to": [
+    "paper",
+    "site",
+    "shorts"
+   ],
+   "note": "checkDeepDive (page-label gate) refuses a page dated 2026-12-17+ with no {{PLAYED_DOWN}} block or a pair the reading does not mark (litmus-private PR 220); check_production reads the count for the video."
+  },
+  {
+   "id": "2026-12-17-gather-every-outlet-before-the-first-read-a",
+   "title": "Gather every outlet before the first read; a Deep Dive is graded against a written rubric with scripted checks",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "litmus-client/src/components/deepdive/deepDiveSkill.ts",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "litmus-client/src/gates/deepDiveSkill.gate.test.ts",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/deep-dive-layout-check.mjs",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/deep-dive-layout-check-test.mjs",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "plugins/litmus/skills/deep-dive/rubric.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "paper",
+    "site"
+   ],
+   "note": "Gate applies to Deep Dive data dated 2026-12-18+: coverage floor and majors, reading rounds (no late gather, no re-read), BREAKING first, tags, circles, sections, played-down pair; page-label gate runs it in build-daily-site.sh. The rubric's judged rows stay prose."
+  }
+ ]
+}
