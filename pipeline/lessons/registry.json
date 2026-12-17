@@ -1590,6 +1590,50 @@
     "shorts",
     "videos"
    ]
+  },
+  {
+   "id": "2026-12-17-a-finished-render-is-shown-to-max-the-same",
+   "title": "A finished render is shown to Max the same minute: ready cuts not yet shown are listed by a check",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/videos_page.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_videos_page.py",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "shorts",
+    "videos",
+    "threads"
+   ]
+  },
+  {
+   "id": "2026-12-17-no-eta-without-a-check-that-reports-hit",
+   "title": "No ETA without a check that reports hit or miss",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/eta.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_eta.py",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "shorts",
+    "videos",
+    "threads"
+   ]
   }
  ]
 }

@@ -58,3 +58,5 @@ Tests run on Vitest; a change to logic ships with a test that fails without it.
 **PR receipt.** Every PR body carries one line from `python scripts/vault_receipt.py print` (fetches the vault rules and lesson registry, hashes them): `Vault-read: ROE <hex> REGISTRY <hex> <date>`; CI (`vault-receipt`) fails without it. Commit the updated `.github/vault-receipt-accepted.txt`. It proves the fetch ran, not that it was understood. Exempt only with `Receipt-exempt: <reason>` in the body. Green PRs are merged by the `pr-sweep` workflow; Max is told in the daily `PR sweep` issue.
 
 <!-- Everything below this line is hand-owned: project-claude-md.py never rewrites it. Put workflows and traps here that no source records. -->
+
+- Gates for threads (2026-12-17): `pipeline/tools/videos_page.py` (day's videos page; `unseen` lists ready cuts not yet shown), `pipeline/tools/eta.py` (no ETA without a recorded check; `overdue` lists missed ones), `pipeline/tools/work_cache.py` (reuse scores and renders). Details live in each script's docstring.

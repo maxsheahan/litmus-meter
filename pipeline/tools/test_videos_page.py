@@ -123,5 +123,20 @@ class Uploader(Base):
         self.assertEqual((r["status"], r["youtube_id"]), ("uploaded", "ABCDEFGHIJK"))
 
 
+class Ready(Base):
+    def test_ready_and_unshown_for_over_ten_minutes_is_flagged(self):
+        import datetime
+        e = self.entry("lutnick"); vp.stage(self.led, e)
+        later = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(minutes=61)
+        self.assertEqual([i for i, _ in vp.unseen(self.led, 10, later)], ["lutnick"])
+        self.assertEqual(vp.unseen(self.led, 10), [])
+
+    def test_shown_clears_it(self):
+        import datetime
+        vp.stage(self.led, self.entry("lutnick")); vp.mark_shown(self.led, "lutnick")
+        later = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(minutes=61)
+        self.assertEqual(vp.unseen(self.led, 10, later), [])
+
+
 if __name__ == "__main__":
     unittest.main()
