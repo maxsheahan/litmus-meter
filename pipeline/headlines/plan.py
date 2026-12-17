@@ -137,7 +137,7 @@ def build(prod, voice, meta):
             if it.get("g"):
                 G = graphic(it["g"], prod, meta)
                 o.update(kind="img", name=it["g"], src=G["base"] + ".png", w=FRAME_W, h=round((G["y1"] - G["y0"]) * G["sc"], 1),
-                         crop=round(G["y0"] * G["sc"], 1), hls=[])
+                         crop=round(G["y0"] * G["sc"], 1), hls=[], minfont=G["m"].get("minfont"))
                 for h in it.get("hl", []):
                     t = resolve(h["on"], sid, segs)
                     if h.get("chip"):
@@ -160,6 +160,8 @@ def build(prod, voice, meta):
                 o.update(kind="strip", html=it["strip"])
             elif it.get("quote"):
                 o.update(kind="quote", html=it["quote"], cite=it.get("cite", ""))
+            elif it.get("stat"):
+                o.update(kind="stat", html=it["stat"], label=it.get("label", ""))
             items.append(o)
         if sid == closing["beat"] and closing.get("pull_quote"):
             pq = closing["pull_quote"]

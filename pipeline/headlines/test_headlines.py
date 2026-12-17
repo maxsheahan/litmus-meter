@@ -208,6 +208,15 @@ class Rubric(unittest.TestCase):
         op["hook_in"] = 3.0
         self.assertEqual(rubric.lint_timeline(tl(opening=op)), [])
 
+    def test_small_capture_text_fails(self):
+        img = {"id": "b9", "items": [{"kind": "img", "name": "g", "w": 800, "minfont": 15.0, "tin": 1.0, "tout": 5.0}]}
+        self.assertTrue(any("rebuild it as a stat or quote chip" in f for f in rubric.lint_timeline(tl(beats=[img]))))
+        img["items"][0]["minfont"] = 40.0
+        self.assertEqual(rubric.lint_timeline(tl(beats=[img])), [])
+
+    def test_stat_chip_dwell(self):
+        self.assertTrue(any("stat" in f for f in rubric.lint_timeline(tl(beats=[beat("stat", "419 to 4", 1.0, 1.2)]))))
+
     def test_flashed_echo_fails(self):
         self.assertTrue(rubric.lint_timeline(tl(echo={"html": "It's false.", "tin": 50.0, "tout": 50.8})))
 
