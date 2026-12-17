@@ -51,8 +51,9 @@ def tone(f0, secs, sr=16000):
 
 def audio_for(pages, off, f0s, total):
     a = np.zeros(int((off + total) * 16000), np.float32)
-    for p in pages:
-        s, e = int((off + p["t0"]) * 16000), int((off + p["t1"]) * 16000)
+    for i, p in enumerate(pages):
+        end = pages[i + 1]["t0"] if i + 1 < len(pages) else p["t1"]  # the speaker keeps talking through the gap to the next page
+        s, e = int((off + p["t0"]) * 16000), int((off + end) * 16000)
         a[s:e] = tone(f0s[p["speaker"]], (e - s) / 16000)[:e - s]
     return a
 
@@ -120,6 +121,10 @@ class Fake(R.Ctx):
 
     def caption_qa(self):
         return self.kw["cqa"]
+
+
+import check_turns as _ct
+_ct.check_footage = lambda spec, video: []  # no real ffmpeg on /fake/final.mp4; row-9 tests patch their own
 
 
 def stamp_ok(ctx):
@@ -217,25 +222,59 @@ class Rows(unittest.TestCase):
         self.assertEqual(self.row(8, cqa=bad)[0], 0)
         self.assertEqual(self.row(8, cqa={"pages": 4, "underlines": 0, "solid": 0, "fails": []})[0], 0)
 
-    # ---- row 9: the Bessent defect, the meter switched to Warren mid-Lutnick answer
-    def test_speaker_turns_match_the_audio(self):
-        self.assertEqual(self.row(9)[0], 2)
+    # ---- row 9: the Bessent defect (meter on the wrong speaker), judged by footage + word times, pitch only advisory
+    def r9(self, footage=(), judged=None, **kw):
+        import check_turns as ct
+        orig = ct.check_footage
+        ct.check_footage = lambda spec, video: list(footage)
+        try:
+            c = Fake(**kw)
+            if judged:
+                c._judged = judged
+            return R.r9_turns(c)
+        finally:
+            ct.check_footage = orig
 
-    def test_a_caption_page_on_the_wrong_speaker_fails(self):
-        f = copy.deepcopy(FILES)
-        pg = f["dash-spec.json"]["pages"]
-        wrong = page("U5", "guest", 14.0, "The part that is clear is that you did not slow the flow of chips to China at all")
-        pg.append(wrong)
-        c = Fake(f)
-        c.audio = lambda: audio_for(pg[:-1], 5.3, {"host": 240, "guest": 130}, 40) + audio_for([dict(wrong, speaker="host")], 5.3, {"host": 240, "guest": 130}, 40)
-        s, ev = R.r9_turns(c)
-        self.assertEqual(s, 0, ev)
-        self.assertIn("wrong speaker", ev)
+    def test_turns_with_pitch_jumps_and_clean_footage_pass(self):
+        self.assertEqual(self.r9()[0], 2)
 
-    def test_voices_that_pitch_alike_cannot_be_proven(self):
-        s, ev = self.row(9, f0={"host": 200, "guest": 215})
+    def test_a_page_the_footage_contradicts_is_zero(self):
+        s, ev = self.r9(footage=[{"t0": 20.0, "t1": 25.0, "label": "host", "host_on_screen": 0.0, "text": "The part that is clear"}])
+        self.assertEqual(s, 0)
+        self.assertIn("contradict the footage", ev)
+
+    def test_loud_guest_pitch_is_not_a_fail(self):
+        # Bessent 76.8-79.2 s: Lutnick's emphatic speech reads as the host's pitch. Pitch alone never fails a row.
+        s, ev = self.r9(f0={"host": 200, "guest": 215})
         self.assertEqual(s, 1)
-        self.assertIn("not separable", ev)
+        self.assertIn("unproven", ev)
+
+    def test_unproven_boundary_needs_a_blind_judge_to_reach_two(self):
+        j = {"blind": True, "rows": {"9": {"score": 2, "evidence": "Listened at 8.5 s: the voice changes from Lutnick to Warren."}}}
+        self.assertEqual(self.r9(f0={"host": 200, "guest": 215}, judged=j)[0], 2)
+        j["blind"] = False
+        self.assertEqual(self.r9(f0={"host": 200, "guest": 215}, judged=j)[0], 1)
+
+    def test_thumbnail_sha_mismatch_on_the_project_files_mount_is_not_measured(self):
+        import thumb_gate
+        thumb_gate.check_thumb = lambda p: ["sha256 differs from its stamp"]
+        c = Fake(); c.dir = "/mnt/project-files/lutnick-warren/bessent-v4"
+        with self.assertRaises(R.Missing):
+            R.r3_thumb_file(c)
+        c.dir = "/home/user/run"
+        self.assertEqual(R.r3_thumb_file(c)[0], 0)  # a local run folder with a mismatch is a real failure
+
+    def test_grading_writes_the_judge_packet_without_being_asked(self):
+        d = tempfile.mkdtemp()
+        json.dump(FILES["dash-spec.json"], open(os.path.join(d, "dash-spec.json"), "w"))
+        json.dump(FILES["check-spotlight.json"], open(os.path.join(d, "check-spotlight.json"), "w"))
+        open(os.path.join(d, "caption.txt"), "w").write(TEXTS["caption.txt"])
+        R.main(["x", d])
+        pk = os.path.join(d, "judge-packet.md")
+        self.assertTrue(os.path.isfile(pk))
+        txt = open(pk).read()
+        self.assertIn("Transcript", txt)
+        self.assertNotIn("REPORT", txt.split("## Title")[1])
 
     # ---- row 10
     def test_question_must_open_the_cut_whole(self):
