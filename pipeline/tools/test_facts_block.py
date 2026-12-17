@@ -67,4 +67,44 @@ class Block(unittest.TestCase):
         self.assertFalse(fb.applies_page("2026-12-16"))
 
 
+PAGE = {"date": "2026-12-18",
+        "bodyHtml": '<p class="lede"><span class="dd-breaking">Breaking</span><b>Congress overrode.</b> The House voted 415 to 5 and the Senate 98 to 1.</p>',
+        "facts": [{"id": "vote", "label": "419 to 4", "text": "The House passed it 419 to 4."}, {"id": "gop", "label": "Republicans", "text": "Sen. Cotton opposed it."},
+                  {"id": "rare", "label": "rare", "text": "Something only two reports say, 12 times."}],
+        "MX": [{"facts": {"vote": True, "gop": True, "rare": i < 2}} for i in range(4)],
+        "justFacts": {"who": [{"name": "A", "line": "A is a senator.", "source": "https://x.gov/a"}],
+                      "facts": [{"text": "The House passed it 419 to 4, then overrode it 415 to 5; the Senate overrode it 98 to 1.", "source": "https://x.gov/b"}],
+                      "covers": {"vote": {"line": "facts:0"}, "gop": {"omit": "named in the story body, not a number"}}}}
+
+
+def probs(p): return [m for _, m in fb.completeness(p)]
+
+
+class Completeness(unittest.TestCase):
+    """Max 2026-12-17 "every fact's important, not just the big ones": the block carries what the fact map and BREAKING line carry."""
+    def test_complete_block_passes(self): self.assertEqual(probs(PAGE), [])
+
+    def test_stale_outcome_fails(self):  # the veto page: block says "would have become law" while BREAKING says it was overridden
+        p = copy.deepcopy(PAGE); p["justFacts"]["facts"][0]["text"] = "The House passed it 419 to 4."
+        self.assertTrue(any("415" in m and "BREAKING" in m for m in probs(p)))
+
+    def test_fact_in_many_reports_needs_cover_or_reasoned_omit(self):
+        p = copy.deepcopy(PAGE); del p["justFacts"]["covers"]["gop"]
+        self.assertTrue(any('"gop"' in m for m in probs(p)))
+        p["justFacts"]["covers"]["gop"] = {"omit": "no"}
+        self.assertTrue(any("reason" in m for m in probs(p)))
+
+    def test_cover_line_must_hold_the_numbers(self):
+        p = copy.deepcopy(PAGE); p["justFacts"]["facts"][0]["text"] = "The House overrode it 415 to 5; the Senate 98 to 1."
+        self.assertTrue(any('"vote"' in m and "419" in m for m in probs(p)))
+
+    def test_rare_fact_and_unknown_id(self):
+        self.assertFalse(any('"rare"' in m for m in probs(PAGE)))  # in 2 reports: under CARRIED_BY
+        p = copy.deepcopy(PAGE); p["justFacts"]["covers"]["ghost"] = {"omit": "padding the covers map to pass"}
+        self.assertTrue(any("ghost" in m for m in probs(p)))
+
+    def test_grade_table_has_five_rows(self):
+        g = fb.grade(PAGE); self.assertEqual(len(g), 5); self.assertTrue(all(x[1] in ("PASS", "FAIL") for x in g))
+
+
 if __name__ == "__main__": unittest.main()
