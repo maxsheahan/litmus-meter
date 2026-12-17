@@ -19,3 +19,5 @@
 #vidfl .fl-bar i{display:block;height:100%;border-radius:4px;background:#1E6068}
 #vidfl .fl-c{gap:8px!important;margin-top:16px}
 #vidfl .chip{font:800 17px/1 var(--sans)!important;padding:9px 12px!important;min-height:38px!important;border-width:2px!important}
+/* the grounded dot chart: a framed card like the other graphics (Max 2026-12-17: "no frame and looks cheap") */
+.dd .hcols{background:#F1F0ED!important;border-top:10px solid #1E1F22!important;padding:18px 16px 16px!important;box-sizing:border-box}
