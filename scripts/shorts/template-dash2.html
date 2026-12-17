@@ -108,6 +108,7 @@ body{width:1080px;height:1920px;background:var(--paper);color:var(--ink);font-fa
 #end .in{left:60px;top:272px;width:800px;transform:scale(.93);transform-origin:0 0} /* safe-fit: scaled from its top-left so it stops at x 860 */
 </style>
 
+<div id=fontload style="position:absolute;left:-9999px;visibility:hidden"><span style="font-family:N">x</span><span style="font-family:N;font-weight:500">x</span><span style="font-family:N;font-style:italic">x</span><span style="font-family:I">x</span><span style="font-family:I;font-weight:600">x</span></div>
 <div id=brand><div class=mk><span class=ramp id=ramp></span><span>LITMUS</span></div><div id=mode class=A></div></div>
 <div id=q><div class="k A" id=qk></div><div class=t id=qt></div></div>
 <div id=foot></div>
@@ -145,7 +146,7 @@ function track(arr,t,dur){ /* value eased from the previous value over dur secon
   let i=-1;for(let k=0;k<arr.length;k++){if(arr[k].t<=t+1e-6)i=k;else break}
   if(i<0)return null;const cur=arr[i];if(cur.v===null)return null;const prev=i>0&&arr[i-1].v!==null?arr[i-1].v:cur.v;
   return prev+(cur.v-prev)*spring((t-cur.t)/dur)}
-function setup(spec){S=spec;spec.highlights.forEach(h=>{if(h.kind!=="request"&&h.w1-h.w0>2)h.w0=h.w1-2});TL=spec.timeline;PAGES=spec.pages;HL=spec.highlights;MODES=spec.modes;
+function setup(spec){S=spec;spec.highlights.forEach(h=>{if(h.kind!=="request"&&h.w1-h.w0>2)h.w0=h.w1-2});TL=spec.timeline;PAGES=repage(spec.pages);HL=spec.highlights;MODES=spec.modes;
   $("ramp").innerHTML=RAMP.map(c=>`<i style="background:${c}"></i>`).join("");
   $("strip").innerHTML=[2,4,6,7,8,10,12].map(v=>`<i style="left:${v/14*598-1}px${v===7?";width:3px;background:#1E1F22":""}"></i>`).join("");
   let pv;for(const e of TL){const g=e.guest,p=g&&g.ph&&!g.ph.pending?g.ph.display:null;
@@ -197,6 +198,23 @@ function drawChips(g){const f=g.fallacy,L=f.label||"",row2=[];
 function drawInterviewer(i){
   const f=i.frame;$("ih").textContent=f?f.head:"LISTENING";$("ih").classList.toggle("prov",!f||!!f.provisional);
   $("in").textContent=f&&f.note?f.note:"";$("ich").innerHTML=f&&f.chips?f.chips.map(x=>`<span class="chip host">${esc(String(x).toLowerCase())}</span>`).join(""):""}
+/* Captions fill line 1, then line 2, and the page turns only when the next word would not fit (measured in the real box, same font):
+   Max 12-17, "just have 2 lines... when it fills up, you go to the next line". Turns are re-joined first, so a page never ends early on a sentence. */
+function repage(pages){
+  const m=document.createElement("div");m.id="tx";m.style.visibility="hidden";m.style.height="auto";m.style.overflow="visible";document.body.appendChild(m);
+  const out=[];let i=0;
+  while(i<pages.length){
+    let j=i;const turn=[];
+    while(j<pages.length&&pages[j].uid===pages[i].uid){turn.push(...pages[j].words);j++}
+    const base=pages[i];m.className=base.role==="guest"?"":"int";
+    const lh=parseFloat(getComputedStyle(m).lineHeight);let cur=[];
+    for(const w of turn){
+      cur.push(w);m.innerHTML=cur.map(x=>`<span>${esc(x.w)}</span>`).join(" ");
+      if(m.scrollHeight>lh*2+4&&cur.length>1){cur.pop();out.push({...base,t0:cur[0].t0,t1:cur[cur.length-1].t1,words:cur});cur=[w]}
+    }
+    if(cur.length)out.push({...base,t0:cur[0].t0,t1:cur[cur.length-1].t1,words:cur});
+    i=j}
+  m.remove();return out}
 function drawTranscript(t){
   const p=last(PAGES,t,"t0");if(!p){$("tx").innerHTML="";$("wn").textContent="";$("wr").textContent="";return}
   const sp=S.speakers[p.speaker];$("wn").textContent=sp.name;$("wr").textContent=sp.label||sp.affiliation||"";
