@@ -53,6 +53,7 @@ function setData(tl,layers){
   layers.title.forEach((l,i)=>{const o=L(l,0,oe);o.e.style.transformOrigin="0% 60%";AN.push({el:o.e,t:bt(i),kind:"slam",from:i===1?1.9:1.55,dur:0.24})});
   layers.cards.forEach((l,i)=>{const o=L(l,bt(3+i)-0.02,oe);AN.push({el:o.e,t:bt(3+i)-0.02,kind:"slide",dir:i%2?1:-1,dur:0.32});
     if(l.ink){const k=L(l.ink,bt(3+i)+0.3,oe);AN.push({el:k.e,t:bt(3+i)+0.3,kind:"fade",dur:0.3})}});
+  if(layers.hook){const th=bt(3+layers.cards.length)-0.02,o=L(layers.hook,th,oe);AN.push({el:o.e,t:th,kind:"slide",dir:-1,dur:0.32})}
   // ---- content beats: stacked items
   for(const b of tl.beats){
     const its=b.items.map(x=>{let e;

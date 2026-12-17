@@ -35,6 +35,12 @@ class Check(unittest.TestCase):
         d = dict(HEADLINES, cards=[{"outlet": "Fox News", "heat": 0, "headline": "x"}]); r = check(d)
         self.assertEqual(r.returncode, 1); self.assertIn("heat", r.stderr)
 
+    def test_headlines_hook_strip_passes(self):
+        r = check(dict(HEADLINES, hook="Not one of them mentions survivors")); self.assertEqual(r.returncode, 0, r.stderr)
+
+    def test_headlines_hook_too_long_fails(self):
+        r = check(dict(HEADLINES, hook="x" * 45)); self.assertEqual(r.returncode, 1); self.assertIn("hook", r.stderr)
+
     def test_seven_passes_without_a_name(self):
         r = check(SEVEN); self.assertEqual(r.returncode, 0, r.stderr)
 

@@ -27,7 +27,7 @@ const tl = JSON.parse(readFileSync(join(work, "timeline.json"), "utf8"));
 const fails = [];
 
 // ---- thumbnail: the reviewed design, rendered and stamped by thumb_card (the uploader accepts only its stamp)
-const thumb = { layout: "headlines", noun: prod.title.noun, count: prod.title.count, cards: prod.thumbnail.cards };
+const thumb = { layout: "headlines", noun: prod.title.noun, count: prod.title.count, cards: prod.thumbnail.cards, ...(prod.thumbnail.hook ? { hook: prod.thumbnail.hook } : {}) };
 writeFileSync(join(work, "thumb.json"), JSON.stringify(thumb, null, 1));
 execFileSync("node", [join(here, "../tools/thumb_card.mjs"), join(work, "thumb.json"), fonts, join(work, "thumb.jpg")], { stdio: "inherit" });
 
@@ -41,11 +41,12 @@ const L = join(work, "layers"); mkdirSync(L, { recursive: true });
   const pg = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
   await pg.goto(pathToFileURL(tp).href); await pg.evaluate(() => document.fonts.ready);
   await pg.evaluate((x) => window.draw(x), thumb); await fitHeadlines(pg);
-  await pg.screenshot({ path: join(L, "bg.png"), clip: { x: 0, y: 0, width: 1080, height: 1920 } , omitBackground: false, style: ".hx .lg,.hx .ttl,.hx .cards{visibility:hidden!important}" });
+  await pg.screenshot({ path: join(L, "bg.png"), clip: { x: 0, y: 0, width: 1080, height: 1920 } , omitBackground: false, style: ".hx .lg,.hx .ttl,.hx .cards,.hx .hook{visibility:hidden!important}" });
   const els = await pg.evaluate(() => {
     const R = (e) => { const r = e.getBoundingClientRect(); return { x: Math.floor(r.left) - 8, y: Math.floor(r.top) - 8, w: Math.ceil(r.width) + 16, h: Math.ceil(r.height) + 16 }; };
     const tag = (e, id) => { e.setAttribute("data-layer", id); return id; };
     const out = { lg: { id: tag(document.querySelector(".hx .lg"), "lg"), ...R(document.querySelector(".hx .lg")) }, title: [], cards: [] };
+    const hk = document.querySelector(".hx .hook"); if (hk) out.hook = { id: tag(hk, "hook"), ...R(hk) };
     [...document.querySelectorAll(".hx .ttl > div")].forEach((e, i) => out.title.push({ id: tag(e, "t" + i), ...R(e) }));
     [...document.querySelectorAll(".hx .card")].forEach((e, i) => out.cards.push({ id: tag(e, "c" + i), ...R(e) }));
     return out;
@@ -63,6 +64,7 @@ const L = join(work, "layers"); mkdirSync(L, { recursive: true });
     c.ink = await shoot(l, `c${i}-ink.png`);
     layers.cards.push(c);
   }
+  if (els.hook) layers.hook = await shoot(els.hook, "hook.png");
   writeFileSync(join(L, "layers.json"), JSON.stringify(layers, null, 1));
   await pg.close();
 }

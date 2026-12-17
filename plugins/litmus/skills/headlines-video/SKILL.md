@@ -35,7 +35,8 @@ Copy `pipeline/headlines/examples/g20-2026-12-16.json` (the shipped G20 v4 episo
 - `closing` (fixed closing beat, on the LAST content beat): `pull_quote` (big quote, verbatim), `payoff` (1-4 lines in
   title type, the hard cut lands on `in`; `hot` = the orange line), `echo` (the answering quote under it).
 - `signoff.line`: required, and must say "litmus report dot com" (the narrator always ends on it, over the outro).
-- `thumbnail.cards`: 1-3 headline cards (verbatim, heat = report score). The opening frame IS this thumbnail.
+- `thumbnail.cards`: 1-3 headline cards (verbatim, heat = report score). Optional `thumbnail.hook`: one orange strip under
+  the cards (at most 44 characters; Max 2026-12-17, e.g. "Not one of them mentions survivors"). The opening frame IS this thumbnail.
 
 Story rules that still need judgment (yours): the question-open / answer-close spine; "if you only read X you'd think
 Y; read the others and you'd know Z"; narrate, never list; a number is voiced only if it moves the story; one reveal;
