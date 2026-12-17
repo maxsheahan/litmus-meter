@@ -90,7 +90,10 @@ class CheckProduction(unittest.TestCase):
         self.assertTrue(any("last beat" in e for e in cp.check(prod)[0]))
 
     def test_g20_example_shape(self):
-        errs, _ = cp.check(copy.deepcopy(G20), None, HERE)
+        g = copy.deepcopy(G20)
+        # the example names a file on the build machine; CI has only the repo copy
+        g["rulings"] = os.path.join(HERE, "examples", "rulings-g20.json")
+        errs, _ = cp.check(g, None, HERE)
         self.assertEqual([e for e in errs if not e.startswith("ruling")], [])
 
     def test_num_word(self):
