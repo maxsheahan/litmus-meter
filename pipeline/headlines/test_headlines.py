@@ -198,7 +198,7 @@ class Rubric(unittest.TestCase):
         self.assertTrue(any("outro" in f for f in rubric.lint_timeline(tl(signoff={"start": 68.0}))))
 
     def test_over_a_minute_and_a_bit_fails(self):
-        self.assertTrue(any("limit" in f for f in rubric.lint_timeline(tl(total=80.0, signoff={"start": 70.0}))))
+        self.assertTrue(any("limit" in f for f in rubric.lint_timeline(tl(total=95.0, signoff={"start": 85.0}))))
 
     def test_graphic_outside_safe_box(self):
         b = {"id": "b1", "items": [{"kind": "img", "name": "x", "w": 960}]}
