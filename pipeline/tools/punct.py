@@ -34,6 +34,8 @@ def sentences(text):
 
 def _question_shaped(s):
     ws = s.split()
+    if ":" in " ".join(ws[:6]):  # "What comes next: Vance ..." is a label, not a question
+        return False
     return bool(ws) and norm(ws[0]) in QOPEN and len(ws) <= QMAX
 
 
