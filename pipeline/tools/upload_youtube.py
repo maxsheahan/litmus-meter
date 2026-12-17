@@ -145,6 +145,10 @@ def package_problems(pkg, thumb=None, env=None, video=None):
         bad.append("tags over 500 characters")
     if video is not None:
         bad += rubric_problems(pkg, video)
+        # Max 2026-12-17: a clip already up is not rebuilt and posted again (CBS), and a hand-approved cut is staged on the
+        # day's LITMUS videos page, in its series' layout, before it uploads (videos_page.py).
+        from videos_page import upload_problems
+        bad += upload_problems(pkg, video, is_hold(env))
     first = desc.splitlines()[0].strip() if desc.strip() else ""
     if not first.startswith(("https://litmusreport.com", "https://litmustimes.com")):  # litmustimes.com 301s to litmusreport.com (2026-12-15); packages built before the switch still pass
         bad.append("line 1 of the description must be the litmusreport.com homepage link (Max, 2026-12-03)")
@@ -207,6 +211,14 @@ def main():
             tstate = "set after processing" if tstate == "set" else tstate
         else:
             tstate = f"{tstate}; NOT re-set after processing (processing {proc}): run set_thumbnail.py {vid} once it finishes"
+    try:  # the ledger entry is what the duplicate refusal and the videos page read; commit pipeline/ledger/videos.json with the run
+        import videos_page
+        led = videos_page.load()
+        videos_page.record_upload(led, videos_page.sha256(video), vid, key=pkg.get("clip_key") or videos_page.slug(title), title=title,
+                                  supersedes=pkg.get("supersedes"))
+        videos_page.save(led)
+    except OSError as e:
+        print(f"ALERT: upload ledger not written ({e}): add this video to pipeline/ledger/videos.json by hand", file=sys.stderr)
     import datetime, zoneinfo
     today = datetime.datetime.now(zoneinfo.ZoneInfo("America/Los_Angeles")).date().isoformat()
     print(json.dumps(dict(video_id=vid, privacy=privacy, url=f"https://youtube.com/shorts/{vid}", thumbnail=tstate,
