@@ -29,9 +29,6 @@ INTRO_MIN = 1.32                          # two beats of the theme before any vo
 MAX_HASHTAGS = 5                          # TikTok caption (headlines check_production uses the same ceiling)
 LEN_A, LEN_B = 105.0, 120.0               # seconds: a proposed ceiling set from the 97-107 s Warren cuts, not a Max ruling; one constant to change
 OPEN_DIFF_A, OPEN_DIFF_B = 10.0, 25.0     # mean gray difference, opening frame vs thumb.jpg (0-255, 108x192)
-F0_SEPARATION = 50.0                      # Hz between host and guest pitch before pitch can judge a turn
-F0_MIN_FRAMES, F0_MIN_SECS = 25, 1.0      # a page is judged only with this much voiced audio, and a mismatch counts from this long
-F0_FAIL_SECS = 1.0
 BAND_FILL = 90                            # quarter-size ink pixels outside the box that count a frame as spilling
 BANNED = ("accurate", "calibrated", "unproven")   # tagline rule (producer.md)
 DASHES = ("\u2014", "\u2013")
@@ -159,6 +156,11 @@ class Ctx:
             self.cache["audio"] = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
         return self.cache["audio"]
 
+    def audio_wav(self):
+        """final.mp4's audio as int16 (the scale check_turns.py reads from a wav)."""
+        import numpy as np
+        return (self.audio() * 32768).astype(np.int16)
+
     def image(self, name, size=None):
         from PIL import Image
         im = Image.open(self.need(name)).convert("RGB")
@@ -216,6 +218,9 @@ def r3_thumb_file(c):
     if not c.path("thumb.jpg.stamp.json"):
         raise Missing("thumb.jpg.stamp.json is missing: nothing proves thumb_card.mjs drew this exact file")
     bad = check_thumb(p)
+    if bad and os.path.abspath(c.dir).startswith("/mnt/project-files"):
+        # the project-files mount rewrites JPEG bytes, so a sha256 mismatch here proves nothing about the file thumb_card drew
+        raise Missing("graded from /mnt/project-files, which rewrites JPEG bytes: grade the local run folder (producer.md step 11b) before it is copied there")
     if bad:
         return 0, "; ".join(bad)
     return 2, "thumb.jpg matches its thumb_card.mjs stamp (sha256) and a current layout"
@@ -292,64 +297,30 @@ def r8_underlines(c):
     return 2, f"{q['solid']} of {q['underlines']} sampled underlines are solid"
 
 
-def f0_of(seg, sr=16000):
-    import numpy as np
-    out, n, h = [], 640, 320
-    lo, hi = int(sr / 400), int(sr / 70)
-    for i in range(0, len(seg) - n, h):
-        f = seg[i:i + n]
-        if np.sqrt((f ** 2).mean()) < 0.03:
-            continue
-        f = f - f.mean()
-        ac = np.correlate(f, f, "full")[n - 1:]
-        if ac[0] <= 0:
-            continue
-        k = lo + int(np.argmax(ac[lo:hi]))
-        if ac[k] / ac[0] > 0.75:
-            out.append(sr / k)
-    return out
-
-
-def turn_check(pages, audio, off, sr=16000):
-    """pages = [{speaker, t0, t1}]; returns (status, host_ref, guest_ref, mismatches). The reference pitch of each side comes from
-    its FIRST turn (the question is certainly the host's, the first answer certainly the guest's); a later page that sits nearer
-    the other side's reference, by 30+ Hz, for a second or more, is on the wrong speaker."""
-    import numpy as np
-    med = []
-    for p in pages:
-        v = f0_of(audio[int((off + p["t0"]) * sr):int((off + p["t1"]) * sr)], sr)
-        med.append((float(np.median(v)) if len(v) >= F0_MIN_FRAMES else None, len(v)))
-
-    def ref(role):
-        first = next((p["uid"] for p in pages if p["speaker"] == role), None)
-        vals = [m for p, (m, n) in zip(pages, med) if p["speaker"] == role and p.get("uid") == first and m]
-        return float(np.median(vals)) if vals else None
-    h, g = ref("host"), ref("guest")
-    if h is None or g is None or abs(h - g) < F0_SEPARATION:
-        return "unseparable", h, g, []
-    bad = []
-    for p, (m, n) in zip(pages, med):
-        if m is None or p["t1"] - p["t0"] < F0_MIN_SECS:
-            continue
-        own, other = (h, g) if p["speaker"] == "host" else (g, h)
-        if abs(m - other) + 30 < abs(m - own):
-            bad.append({"t0": p["t0"], "t1": p["t1"], "labelled": p["speaker"], "f0": round(m), "own_ref": round(own), "other_ref": round(other)})
-    return "ok", h, g, bad
-
-
 def r9_turns(c):
+    """Speaker turns, judged by word times plus footage (check_turns.py), never by pitch alone: a guest's emphatic speech lifts his
+    pitch (Bessent 76.8-79.2 s is Lutnick), so a pitch match is advisory. A page whose footage contradicts its label is 0 (the
+    camera follows the speaker); a boundary with no pitch jump and no footage proof is 1 until a blind judge confirms it."""
+    import check_turns as ct, copy
     d = c.json("dash-spec.json")
     off = c.intro_secs()
-    pages = [{"speaker": p["speaker"], "uid": p["uid"], "t0": p["t0"], "t1": p["t1"]} for p in d["pages"]]
-    st, h, g, bad = turn_check(pages, c.audio(), off)
-    if st == "unseparable":
-        return 1, "the two voices are not separable by pitch here (host and guest within 50 Hz), so the turns could not be proven; a blind listen must confirm them"
-    secs = sum(b["t1"] - b["t0"] for b in bad)
-    if secs >= F0_FAIL_SECS:
+    spec = copy.deepcopy(d)
+    for p in spec["pages"]:
+        p["t0"] += off
+        p["t1"] += off
+    bad = ct.check_footage(spec, c.need("final.mp4"))
+    if bad:
         b = bad[0]
-        return 0, (f"{secs:.1f} s of captions sit on the wrong speaker: {b['t0']:.1f}-{b['t1']:.1f} s is labelled {b['labelled']} but its pitch "
-                   f"({b['f0']} Hz) is the other voice's (host {h:.0f} Hz, guest {g:.0f} Hz); {len(bad)} page(s)")
-    return 2, f"every caption page matches its voice by pitch (host {h:.0f} Hz, guest {g:.0f} Hz)"
+        return 0, (f"{len(bad)} caption page(s) contradict the footage: {b['t0'] - off:.1f}-{b['t1'] - off:.1f} s is labelled {b['label']} "
+                   f"but the host is on screen in {b['host_on_screen']:.0%} of its frames ('{b['text']}')")
+    review, unsure = ct.check(spec, c.audio_wav(), 16000)
+    if not review:
+        return 2, f"every speaker change has a pitch jump of 30+ Hz and no page contradicts the footage ({len(unsure)} boundaries too quiet to read)"
+    r = c.judged() and (c.judged().get("rows") or {}).get("9")
+    if r and c.judged().get("blind") is True and r.get("score") == 2 and len((r.get("evidence") or "").strip()) >= 40:
+        return 2, "blind judge confirms the turns: " + r["evidence"].strip()
+    t = ", ".join(f"{x['t'] - off:.1f} s" for x in review[:4])
+    return 1, f"footage contradicts nothing, but no pitch jump at the speaker change(s) at {t}: unproven until a blind judge confirms them (row 9 in judged.json)"
 
 
 def r10_question(c):
@@ -654,6 +625,8 @@ def md(res, name=""):
         out.append(f"| {r['n']} | {r['title']} | {r['kind']} | {r['score']} | {r['evidence'].replace('|', '/')} |")
     if res["unmeasured"]:
         out += ["", f"Not measured (scored 0): rows {', '.join(map(str, res['unmeasured']))}."]
+    if res.get("judge_packet") and {18, 19, 20} & set(res["unmeasured"]):
+        out += ["", f"Judge packet written: {res['judge_packet']}. Give ONLY it (plus thumb.jpg and the stills sheet) to a subagent that did not build the Short; it writes judged.json; re-run with --judged."]
     if res["grade"] != "A":
         out += ["", "What lifts it:"] + [f"- {x}" for x in lifts(res)]
     return "\n".join(out) + "\n"
@@ -692,13 +665,16 @@ def main(argv):
         print(os.path.join(out, "judge-packet.md"))
         return 0
     res = grade(c)
+    if c.path("dash-spec.json", run=True) and not judged:
+        open(os.path.join(out, "judge-packet.md"), "w").write(packet(c))  # rows 18-20 need a blind judge: the packet is made on every grade
+        res["judge_packet"] = os.path.join(out, "judge-packet.md")
     try:
         res["video_sha256"] = hashlib.sha256(open(c.need("final.mp4"), "rb").read()).hexdigest()
     except Missing:
         res["video_sha256"] = None
     json.dump(res, open(os.path.join(out, "rubric.json"), "w"), indent=1)
     open(os.path.join(out, "RUBRIC.md"), "w").write(md(res, os.path.basename(d.rstrip("/"))))
-    print(json.dumps({"grade": res["grade"], "total": res["total"], "zeros": res["zeros"], "unmeasured": res["unmeasured"]}))
+    print(json.dumps({"grade": res["grade"], "total": res["total"], "zeros": res["zeros"], "unmeasured": res["unmeasured"], "judge_packet": res.get("judge_packet")}))
     return 0 if res["grade"] == "A" else 1
 
 
