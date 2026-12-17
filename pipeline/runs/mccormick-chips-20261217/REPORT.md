@@ -45,7 +45,7 @@ dash2: yes (direct, 3 model calls per analysis run, three analysis runs, dash-qa
 | Audit v2 (`audit-v2.md`, a second agent, items 3, 4, 5a, 2b, 6) | **FAIL items 3, 4.** 3: v1's words fixed; "must" 0.35 s early, "And the" 0.28 s late, "win." 0.20 s early, "are" 0.18 s late. 4: the picture ran on silently for 0.9 s after the out point (my freeze was cut wrong). 5a PASS: the body now ends on "REFUSED" |
 | v3 (uploaded) | Both v2 failures fixed and measured by the builder, not re-audited by an agent (two rebuilds used): the picture is still from 53.72 s to the end screen (max pixel difference 2); "And the", "are", "must", "win." and "reports." each appear within 0.05 s of their speech onset (frames in w-sheet.jpg) |
 | upload.json | `"privacy": "unlisted"`, `"thumbnail": "set after processing"` |
-| watch_privacy.py | started at upload; privacy-watch.json is committed when its 15 minutes end |
+| watch_privacy.py | 30 reads over 15 minutes, unlisted throughout, no change (privacy-watch.json) |
 | crosspost_record.py | exit 2: ALERT: cross-post keys missing for facebook (FB_PAGE_TOKEN, or FB_CROSSPOST=1 where the proxy holds the Page token); x (X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET). wOm4awxkdl0 is recorded and will NOT reach X or Facebook until Max adds them; TikTok is by hand. |
 
 ## Needs Max's eye
