@@ -61,6 +61,13 @@ def main(argv: list[str]) -> int:
         json.dump(spec, open(argv[3], "w"), indent=1)
         print(json.dumps({"events": len(spec["timeline"]), "seconds": spec["clip_seconds"]}))
         return 0
+    if cmd == "meter-lines":  # <dash-spec> <spec-v1> <out> [--offset s]: the guest panel, underlines and counters follow the meter's lines
+        from . import dashboard
+        off = float(argv[argv.index("--offset") + 1]) if "--offset" in argv else 0.0
+        out = dashboard.apply_meter_lines(json.load(open(argv[1])), json.load(open(argv[2])), off)
+        json.dump(out, open(argv[3], "w"), indent=1)
+        print(json.dumps({"events": len(out["timeline"]), "tally": out["tally"][-1]}))
+        return 0
     print(__doc__)
     return 2
 

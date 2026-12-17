@@ -263,7 +263,7 @@ def speech_envelope(path: str, fps: int = 15) -> dict:
     return {"fps": fps, "v": [min(9, round(9 * r / ref)) if ref else 0 for r in rms]}
 
 
-def meter_tally(spec_v1: dict) -> list[dict]:
+def meter_tally(spec_v1: dict, offset: float = 0.0) -> list[dict]:
     """Running counts of the meter's per-line calls, stamped when each line closes: [{t, down, up, straight, ducked}].
     A line is ducked when it carries a duck chip. The same counts feed the end screen and cover, so the body never
     disagrees with them (Shorts rubric row 11)."""
@@ -277,7 +277,7 @@ def meter_tally(spec_v1: dict) -> list[dict]:
             c[{"downplaying": "down", "overplaying": "up", "straight": "straight"}.get(call, "straight")] += 1
         if ducked:
             c["ducked"] += 1
-        out.append({"t": round(float(l["until"]), 2), **c})
+        out.append({"t": round(float(l["until"]) + offset, 2), **c})
     return out
 
 
@@ -497,3 +497,84 @@ def build_spec(an: dict, meta: dict, video: str | None, meter: dict | None = Non
             "timeline": timeline, "scorecard": sc, "strongest": sf,
             "top_open": an["unresolved"][0] if an["unresolved"] else None,
             "ph_scale": {"low": ph.LOW_END, "high": ph.HIGH_END, "max": 14, "mid": 7}}
+
+
+CALL_DIR = {"downplaying": "downplay", "overplaying": "overplay", "straight": "neutral"}
+
+
+def apply_meter_lines(spec: dict, spec_v1: dict, offset: float = 0.0) -> dict:
+    """Make the guest panel read the METER, line by line (Max 2026-12-17: Bessent v6 showed a reading only at 63.0 s and 79.2 s
+    during Lutnick's answer, and a DUCKED label next to a counter that said 0 ducked; Cantor v6b showed a blue underline under a
+    line the counter scored up). The analysis reads whole units; the meter's spec-v1 already scored every line (3 runs). With
+    this, the p/H reading, the call word ("played down"), the answer label (ducked only when the meter's duck chip is on the
+    line), the underline colour and the counters all come from spec-v1, so two scorers can no longer contradict each other on
+    one screen. offset = seconds to add to spec-v1 times to land on this spec's clock (Bessent: -0.5, spec-v1 is clip.mp4 time and
+    the dash clip is clip-d2). Appeal, fallacy and evidence stay what the analysis said at that time."""
+    import copy
+    from . import ph as phmod
+    spec = copy.deepcopy(spec)
+    lines = [l for l in sorted(spec_v1.get("lines", []), key=lambda l: l.get("until", 0)) if l.get("call") in CALL_DIR]
+    guest_idx = [i for i, e in enumerate(spec["timeline"]) if e.get("guest") and (e["guest"].get("ph") or {}).get("unit")]
+    originals = [(spec["timeline"][i]["t"], spec["timeline"][i]["guest"]) for i in guest_idx]
+    closes = [round(float(l["until"]) + offset, 2) for l in lines]
+    last_t = closes[-1] if closes else None
+
+    pending = next((copy.deepcopy(e["guest"]) for e in spec["timeline"] if (e.get("guest") or {}).get("ph", {}).get("pending")), None)
+    starts = [m["t0"] for m in spec.get("modes", []) if m.get("mode") == "guest"]
+
+    def state(t, base):
+        t0 = max((x for x in starts if x <= t + 1e-6), default=0.0)   # this guest turn: a reading from the previous answer is not shown
+        k = max((j for j, c in enumerate(closes) if t0 - 1e-6 <= c <= t + 1e-6), default=None)
+        g = copy.deepcopy(base)
+        if k is None:
+            return copy.deepcopy(pending) if pending else g
+        l = lines[k]
+        r = phmod.from_legacy_heat(l) or {}
+        d = CALL_DIR[l["call"]]
+        ducked = any(ch.get("kind") == "duck" for ch in l.get("chips") or [])
+        stale = t > closes[k] + 1e-6
+        g["ph"] = {"display": r.get("display"), "band": r.get("band"), "unit": f"M{k + 1}", **({"stale": True} if stale else {})}
+        g["emphasis"] = {"pos": {"downplay": -0.62, "overplay": 0.62, "neutral": 0.0}[d], "direction": d,
+                         "target": l.get("shrank") or l.get("grew") or "the line", "basis": "observable_language" if d != "neutral" else "none",
+                         **({"stale": True} if stale else {})}
+        g["answer"] = {"label": "DEFLECTED" if ducked else "ANSWERED", "final": k == len(lines) - 1 and not stale,
+                       "state": "deflected" if ducked else "answered", "in_cut": False}
+        return g
+
+    def orig_at(t):
+        prev = [g for (ot, g) in originals if ot <= t + 1e-6]
+        return prev[-1] if prev else (originals[0][1] if originals else {})
+
+    for i in guest_idx:
+        e = spec["timeline"][i]
+        e["guest"] = state(e["t"], e["guest"])
+    have = {round(e["t"], 2) for e in spec["timeline"]}
+    for c in closes:
+        if c in have or not guest_idx:
+            continue
+        prior = [e for e in spec["timeline"] if e["t"] <= c]
+        base = copy.deepcopy(prior[-1]) if prior else copy.deepcopy(spec["timeline"][0])
+        base["t"], base["src"] = c, c
+        base["guest"] = state(c, orig_at(c))
+        spec["timeline"].append(base)
+    spec["timeline"].sort(key=lambda e: e["t"])
+    words = [w for p in spec["pages"] for w in p["words"]]
+    hl = [h for h in spec.get("highlights", []) if h.get("kind") not in ("overplay", "downplay")]
+    for l, c in zip(lines, closes):
+        if l["call"] == "straight":
+            continue
+        norm = lambda x: "".join(ch for ch in x.lower() if ch.isalnum() or ch == "'")
+        win = [w for w in words if float(l["at"]) + offset - 0.3 <= w["t0"] <= c + 0.05]
+        for m in l.get("marks") or []:
+            want = [norm(x) for x in str(m.get("words", "")).split()]
+            hit = next((j for j in range(len(win) - len(want) + 1) if want and [norm(w["w"]) for w in win[j:j + len(want)]] == want), None)
+            if hit is not None:
+                ws = win[hit:hit + len(want)]
+            else:  # the mark's own word times
+                a, b = float(m["at0"]) + offset, float(m["at1"]) + offset
+                ws = [w for w in win if a - 0.05 <= (w["t0"] + w["t1"]) / 2 <= b + 0.05]
+            if ws:
+                hl.append({"w0": ws[0]["i"], "w1": ws[-1]["i"], "kind": CALL_DIR[l["call"]], "at": c, "label": None})
+    spec["highlights"] = hl
+    spec["tally"] = meter_tally(spec_v1, offset)
+    return spec
