@@ -35,7 +35,7 @@ Copy `pipeline/headlines/examples/g20-2026-12-16.json` (the shipped G20 v4 episo
 - `closing` (fixed closing beat, on the LAST content beat): `pull_quote` (big quote, verbatim), `payoff` (1-4 lines in
   title type, the hard cut lands on `in`; `hot` = the orange line), `echo` (the answering quote under it).
 - `played_down`: `{"n": 14, "of": 31}`, required, must equal the page's own count (`dd.playedDown` or "N of M ... played it down" in its body). A beat's line says "fourteen of thirty-one ... played it down" and shows a strip/quote "14 of 31 ...". The run stops if the page carries no count: fix the page (Max 2026-12-17, "why no played-down line"), never invent it in the video. `{"waived": reason}` is only for old pages and fails against a page that has a count.
-- `tiktok_caption`: required `{text, hashtags[3-8]}`; text is the hook line Max pastes into TikTok and must carry litmusreport.com. check_production stops the run without it; review.py writes `caption.txt` and shows it with a copy button on the review page (Max 2026-12-17).
+- `tiktok_caption`: required `{text, hashtags[3-5]}`; text is the hook line Max pastes into TikTok and must carry litmusreport.com. check_production stops the run without it; review.py writes `caption.txt` and shows it with a copy button on the review page (Max 2026-12-17).
 - `signoff.line`: required, and must say "litmus report dot com" (the narrator always ends on it, over the outro).
 - `thumbnail.cards`: 1-3 headline cards (verbatim, heat = report score). Optional `thumbnail.hook`: one orange strip under
   the cards (at most 44 characters; Max 2026-12-17, e.g. "Not one of them mentions survivors"). The opening frame IS this thumbnail.
