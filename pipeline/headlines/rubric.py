@@ -4,7 +4,8 @@ the cut read as Shorts not TikTok, the hot-to-cold numbers were missing). Pure f
 timeline.json, run by plan.py before anything renders; checks.py adds the pixel checks (density, format) on the file.
 The graded rubric these enforce part of is plugins/litmus/skills/headlines-video/rubric.md.
 """
-import re
+import os, re, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
 
 SAFE = (60, 860, 270, 1500)             # TikTok safe box x0, x1, y0, y1 (tiktok-safe-zone.md, 2026-12-16)
 CAPTION_Y = (1330, 1490)
@@ -73,6 +74,11 @@ def lint_production(prod):
         fails.append(f"only {len(heats)} headline cards with a heat number on screen (needs >= {MIN_CARDS}: hottest, calmest and one between)")
     elif max(heats) - min(heats) < HEAT_SPREAD:
         fails.append(f"the cards' heat runs {min(heats)}-{max(heats)}, a spread under {HEAT_SPREAD}: show the hottest and the calmest")
+    import punct  # Max 2026-12-17: accurate punctuation (periods, question marks) on everything a video says or shows
+    for b in prod["beats"]:
+        fails += punct.line_problems(b["line"], f"beat {b.get('id', '?')} line")
+    if prod.get("signoff"):
+        fails += punct.line_problems(prod["signoff"]["line"], "signoff line")
     text = " ".join(b["line"] for b in prod["beats"]) + " " + " ".join(i.get("strip", "") for b in prod["beats"] for i in b.get("show", []))
     if not BAND_WORDS.search(text):
         warns.append("no band word voiced or on screen (played down / played up / running hot / calm): the hot-to-cold read is missing")

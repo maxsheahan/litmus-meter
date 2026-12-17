@@ -74,3 +74,6 @@ Model on the one-shots. Same section ids, in order: what, belief, iyor, how, ver
 ## 5. Approval, then video
 When Max says yes, write `approval` {by: "Max", at, words: his words verbatim} into the data file (PR, merge when green).
 The headlines video refuses to build without it. When outlets are added after his yes, tell the video thread to re-pull.
+
+## Punctuation in the video (Max 2026-12-17)
+For future Deep Dive videos every narrated line and caption carries accurate punctuation (periods, question marks). Before voicing, run `python3 pipeline/tools/punct.py` logic over each line (`punct.line_problems(line)` returns the failures) and fix any it lists; a line that does not end in . ? or !, or a question ending in a period, does not get voiced.

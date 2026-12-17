@@ -212,6 +212,17 @@ class Rows(unittest.TestCase):
         bad["fails"] = [{"kind": "clipped", "t": 9.8, "why": "page needs 3 lines"}]
         self.assertEqual(self.row(6, cqa=bad)[0], 0)
 
+    def test_missing_punctuation_is_a_zero_on_row_6(self):
+        # Max 2026-12-17: accurate punctuation. A guest turn with no period, or a question with a period, fails the captions row.
+        f = copy.deepcopy(FILES)
+        f["dash-spec.json"]["pages"][1]["words"][-1]["w"] = "false"
+        s, ev = R.r6_captions(Fake(files=f))
+        self.assertEqual(s, 0)
+        self.assertIn("punctuation", ev)
+        f = copy.deepcopy(FILES)
+        f["dash-spec.json"]["pages"][0]["words"][-1]["w"] = "chips."
+        self.assertEqual(R.r6_captions(Fake(files=f))[0], 0)
+
     def test_blank_band_fails(self):
         bad = {"pages": 4, "underlines": 3, "solid": 3, "fails": [{"kind": "band", "t": 30, "why": "141 px blank under host captions"}]}
         self.assertEqual(self.row(7, cqa=bad)[0], 0)

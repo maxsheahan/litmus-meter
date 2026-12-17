@@ -80,3 +80,6 @@ thumb_card, safe-box check at every settled moment), 8 mix + checks, 9 review pa
   outro card >= 3 s; >= 3 headline cards with a heat spread of 1.5+; 90 s at most (plan.py, `rubric.py`).
 - No screen under 18% of the safe box for over 1 s; the file is 1080x1920 (checks.py).
 - No blank frame, nothing frozen over 3 s (target 2.4), -14..-15 LUFS, opening frame = thumbnail.
+
+## Punctuation (Max 2026-12-17)
+"For future videos, we need accurate punctuation. Periods, question marks, all that stuff." `rubric.lint_production` (run by plan.py before any render) fails a beat line or the sign-off that does not end in . ? or !, or that opens like a question and ends in a period (`pipeline/tools/punct.py`).
