@@ -24,7 +24,7 @@ class Base(unittest.TestCase):
     def entry(self, id, flags="--stills", series="Hearing cuts", spec=SPEC, body=None, **kw):
         v, c = self.files(id, body or id.encode())
         e = {"id": id, "title": f"{id} title", "series": series, "key": id, "day": "2026-12-17", "sha256": vp.sha256(v),
-             "files": {"video": v, "cover": c}, "caption_text": "cap " + id, "layout": vp.layout_fingerprint(spec, flags)}
+             "files": {"video": v, "cover": c}, "caption_text": "cap " + id, "layout": vp.layout_fingerprint(spec, flags), "mirror": "/x"}
         e.update(kw)
         return e
 
@@ -121,6 +121,40 @@ class Uploader(Base):
     def test_record_upload_marks_uploaded(self):
         e = self.entry("h"); vp.stage(self.led, e); r = vp.record_upload(self.led, e["sha256"], "ABCDEFGHIJK")
         self.assertEqual((r["status"], r["youtube_id"]), ("uploaded", "ABCDEFGHIJK"))
+
+
+class Mirror(Base):
+    def runfolder(self):
+        r = os.path.join(self.d, "run"); os.makedirs(os.path.join(r, "score-cache")); 
+        open(os.path.join(r, "analysis.json"), "w").write("{}"); open(os.path.join(r, "score-cache", "dial-1.json"), "w").write("{}")
+        open(os.path.join(r, "big.mp4"), "wb").write(b"v"); return r
+
+    def test_unmirrored_run_folder_is_refused(self):
+        r, root = self.runfolder(), os.path.join(self.d, "shared")
+        bad = vp.mirror_problems(r, "2026-12-17", "bessent", root)
+        self.assertTrue(any("analysis.json missing" in b for b in bad))
+
+    def test_mirrored_run_folder_passes_and_a_changed_file_fails(self):
+        r, root = self.runfolder(), os.path.join(self.d, "shared")
+        vp.mirror_run(r, "2026-12-17", "bessent", root)
+        self.assertEqual(vp.mirror_problems(r, "2026-12-17", "bessent", root), [])
+        self.assertTrue(os.path.isfile(os.path.join(root, "2026-12-17", "bessent", "score-cache", "dial-1.json")))
+        self.assertFalse(os.path.exists(os.path.join(root, "2026-12-17", "bessent", "big.mp4")))
+        open(os.path.join(r, "analysis.json"), "w").write('{"new": 1}')
+        self.assertTrue(any("differs" in b for b in vp.mirror_problems(r, "2026-12-17", "bessent", root)))
+
+    def test_no_shared_folder_or_no_run_dir_is_refused(self):
+        self.assertTrue(vp.mirror_problems(self.runfolder(), "d", "i", None))
+        self.assertTrue(vp.mirror_problems(None, "d", "i", "/x"))
+
+    def test_stage_and_delivery_need_the_mirror_record(self):
+        e = self.entry("a"); e.pop("mirror")
+        self.assertTrue(any("not mirrored" in b for b in vp.stage(self.led, e)))
+        vp.stage(self.led, self.entry("b")); out = os.path.join(self.d, "out"); vp.build(self.led, "2026-12-17", out)
+        self.assertEqual(vp.verify(self.led, "2026-12-17", out), [])
+        for en in self.led["entries"]:
+            en["mirror"] = None
+        self.assertTrue(any("not mirrored" in b for b in vp.verify(self.led, "2026-12-17", out)))
 
 
 class Ready(Base):

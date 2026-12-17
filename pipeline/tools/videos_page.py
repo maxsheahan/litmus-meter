@@ -7,7 +7,7 @@ caption (`verify`). Saving it to a folder is not delivery. The same ledger refus
 (2026-12-17: CBS was rebuilt after Max had posted it) and a cut whose layout differs from the cuts already posted in
 its series (2026-12-17: Cantor shipped without the stacked question layout the Axios and CBS cuts use).
 
-  videos_page.py stage  --id ID --title T --video V --cover C --caption-file F [--series S] [--key K]
+  videos_page.py stage  --id ID --title T --video V --cover C --caption-file F --run-dir RUN [--series S] [--key K]
                         [--spec dash-spec.json] [--render-flags "--flag ..."] [--layout-approval "<Max's words>"]
                         [--supersedes YT_ID]            records the cut as ready; refuses on the gates below
   videos_page.py build  --day YYYY-MM-DD --out DIR      copies files and writes DIR/index.html + manifest.json
@@ -122,10 +122,69 @@ def part_problems(entry):
     return bad
 
 
+MIRROR_EXT = (".json", ".jsonl", ".txt", ".md", ".csv", ".tsv", ".srt", ".vtt", ".html", ".mjs", ".py", ".sh")
+MIRROR_MAX_BYTES = 5 * 1024 * 1024
+MIRROR_SKIP = ("node_modules", ".git")
+
+
+def mirror_root(env=None):
+    """The shared folder every thread can read: LITMUS_RUN_MIRROR, else /mnt/project-files/runs where that mount exists."""
+    env = env or os.environ
+    if env.get("LITMUS_RUN_MIRROR"):
+        return env["LITMUS_RUN_MIRROR"]
+    return "/mnt/project-files/runs" if os.path.isdir("/mnt/project-files") else None
+
+
+def run_files(run_dir):
+    """The run folder's analysis, queue, score, spec and caption files (small text and json), relative paths."""
+    out = []
+    for root, dirs, files in os.walk(run_dir):
+        dirs[:] = [d for d in dirs if d not in MIRROR_SKIP]
+        for f in files:
+            p = os.path.join(root, f)
+            if f.endswith(MIRROR_EXT) and os.path.getsize(p) <= MIRROR_MAX_BYTES:
+                out.append(os.path.relpath(p, run_dir))
+    return sorted(out)
+
+
+def mirror_dest(root, day, id):
+    return os.path.join(root, day, slug(id))
+
+
+def mirror_run(run_dir, day, id, root):
+    dest = mirror_dest(root, day, id)
+    for rel in run_files(run_dir):
+        t = os.path.join(dest, rel); os.makedirs(os.path.dirname(t), exist_ok=True)
+        shutil.copyfile(os.path.join(run_dir, rel), t)
+    return dest
+
+
+def mirror_problems(run_dir, day, id, root):
+    """Max 2026-12-17: Bessent lost its analysis when its old thread stopped and had to rebuild it. A run folder lives on a
+    thread's own machine until it is mirrored: every analysis, queue and score file must be in the shared folder, byte for byte."""
+    if not run_dir or not os.path.isdir(run_dir):
+        return ["no run folder: pass --run-dir (the folder with the analysis, queues and scoring files)"]
+    files = run_files(run_dir)
+    if not files:
+        return [f"{run_dir} holds no analysis, queue or score files to mirror: is this the run folder?"]
+    if not root:
+        return ["no shared folder here (/mnt/project-files or LITMUS_RUN_MIRROR): the run folder cannot be mirrored"]
+    dest, bad = mirror_dest(root, day, id), []
+    for rel in files:
+        t = os.path.join(dest, rel)
+        if not os.path.isfile(t):
+            bad.append(f"{rel} missing from {dest}")
+        elif sha256(t) != sha256(os.path.join(run_dir, rel)):
+            bad.append(f"{rel} differs from {dest}")
+    return bad[:6] + ([f"... {len(bad) - 6} more"] if len(bad) > 6 else [])
+
+
 def stage(led, entry):
     """Add or replace one ready cut. Returns the refusals (empty = staged)."""
     entry = dict(entry, status="staged")
     bad = part_problems(entry) + series_problems(entry, led)
+    if not entry.get("mirror"):
+        bad.append("run folder not mirrored to the shared folder: run videos_page.py stage with --run-dir")
     bad += duplicate_problems(entry.get("key"), entry.get("sha256"), led, entry.get("supersedes"), entry["id"])
     if bad:
         return bad
@@ -234,6 +293,9 @@ def verify(led, day, out, only=None):
             bad.append(f"{i}: no player on the page")
         if not m.get("caption") or f'id="cap-{slug(i)}"' not in page:
             bad.append(f"{i}: caption missing")
+        ent = next((e for e in led["entries"] if e["id"] == i), {})
+        if not ent.get("mirror"):
+            bad.append(f"{i}: run folder not mirrored to the shared folder")
     return bad
 
 
@@ -265,6 +327,7 @@ def main(argv=None):
     for a in ("id", "title", "video", "cover"):
         s.add_argument("--" + a, required=True)
     s.add_argument("--caption-file", required=True)
+    s.add_argument("--run-dir", required=True)
     for a in ("series", "key", "spec", "render-flags", "layout-approval", "supersedes", "day"):
         s.add_argument("--" + a)
     b = sub.add_parser("build"); b.add_argument("--day", default=today_pt()); b.add_argument("--out", required=True)
@@ -281,6 +344,13 @@ def main(argv=None):
                  "sha256": sha256(a.video), "files": {"video": os.path.abspath(a.video), "cover": os.path.abspath(a.cover)},
                  "caption_text": open(a.caption_file).read().strip(), "layout": layout_fingerprint(spec, a.render_flags or ""),
                  "layout_approval": a.layout_approval, "supersedes": a.supersedes}
+        root = mirror_root()
+        if root and os.path.isdir(a.run_dir) and run_files(a.run_dir):
+            mirror_run(a.run_dir, entry["day"], a.id, root)
+        mb = mirror_problems(a.run_dir, entry["day"], a.id, root)
+        if mb:
+            print("REFUSED: run folder not mirrored: " + "; ".join(mb)); return 1
+        entry["mirror"] = mirror_dest(root, entry["day"], a.id)
         bad = stage(led, entry)
         if bad:
             print("REFUSED: " + "; ".join(bad)); return 1
