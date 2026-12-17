@@ -47,9 +47,10 @@ Model on the one-shots. Same section ids, in order: what, belief, iyor, how, ver
 - Fact map by hand from each report's full text, `snip` verbatim under 30 words; counts only as `{{tokens}}`.
 - Cutoff from the primary source (the post, the vote, the filing), not from the first outlet.
 - Cards: 3+ reports with scores, headline word for word, hottest to calmest (spread 1.5+).
-- `playedDown` {n, of, pair {down, full, fact}}: n and of from the story's reader; the pair is one report that left the
-  fact out beside one that carried it, both written after the cutoff. The top section says
-  "{{PLAYED_DOWN}} of {{PLAYED_DOWN_OF}} reports played it down."
+- The played-down block (litmus-private PR 220): `playedDown` {k} names one report the story's reader marked played
+  down (written after the cutoff), and the page carries `<div class="pd" id="played-down">` with
+  "{{PLAYED_DOWN}} of {{PLAYED_JUDGED}} reports played something down" and the pair `{{PD_OUTLET}}`, `{{PD_WHAT}}`,
+  `{{PD_LOSES}}`. Every number comes from the story's reading; never type one. Copy the veto page's block.
 - Two reports from one outlet each get a `tag` ("veto", "explainer"); never "NYT 1 / NYT 2".
 - Timeline `when` is 6 characters at most ("Dec 10", "11:39", "Thu").
 - News that broke after the first read: `latest` {at, text, source} and the first line of the page under BREAKING.

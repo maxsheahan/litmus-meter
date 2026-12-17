@@ -23,9 +23,8 @@ What it lacked (now checked): 17 outlets, no played-down line, no coverage recor
 - Chips by what the report is: "NYT · veto", "NYT · reaction", "NYT · explainer", "Reuters · override push".
 - Halves: Trump's reason (victims) against the survivors; only a handful of reports carried the survivors, and the page
   names them.
-- Played down: the run counted 14 of 31. The page itself did not say it; the gate test's one-shot adds the record
-  (`src/gates/deepDiveSkill.gate.test.ts`), with an illustrative pair (Fox News, no survivors, beside BBC News, which
-  carries them). On a real page the `down` half must be a report the story's reader called played down (the gate checks
-  it against the story), and from 12-18 every page must carry the line.
-What it cost: outlets added in three waves (18, 24, 31) and four full re-reads, and the override sat below the top until
+- Played down: the computed block (PR 220), "{{PLAYED_DOWN}} of {{PLAYED_JUDGED}} reports played something down", the
+  run's 14 of 31, with its pair (`playedDown.k` = Fox News, `f06`). Copy this block on every page.
+What it lacked (now checked from 12-18): a coverage record and a `latest` record for the BREAKING line. What it cost:
+outlets added in three waves (18, 24, 31) and four full re-reads, and the override sat below the top until
 Max asked.

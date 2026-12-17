@@ -651,8 +651,23 @@
   {
    "id": "2026-12-15-the-video-waits-for-the-approved-deep-dive",
    "title": "The video waits for the approved Deep Dive and re-pulls the package when outlets widen",
-   "strength": "prose",
+   "strength": "gate",
    "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/check_production.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/test_headlines.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "plugins/litmus/skills/deep-dive/SKILL.md",
+     "kind": "prose"
+    },
     {
      "repo": "litmus-meter",
      "path": "pipeline/prompts/deep-dive-video.md",
@@ -662,7 +677,7 @@
    "applies_to": [
     "deep-dive-video"
    ],
-   "note": ""
+   "note": "check_production refuses a headlines video of a Deep Dive dated 2026-12-18+ with no dd.approval from Max (page_approval). 'Never a skill and a Deep Dive in one thread' stays conduct (SKILL.md)."
   },
   {
    "id": "2026-12-15-seven-headlines-uses-news-reports-only-a-real",
@@ -709,6 +724,11 @@
     {
      "repo": "litmus-private",
      "path": "litmus-client/src/components/deepdive/deepDive20261217.test.ts",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "litmus-client/src/gates/deepDiveSkill.gate.test.ts",
      "kind": "test"
     }
    ],
@@ -1159,8 +1179,23 @@
   {
    "id": "2026-12-16-deep-dive-first-his-approval-second-video-third",
    "title": "Deep Dive first, his approval second, video third; never build a skill and a Deep Dive together",
-   "strength": "prose",
+   "strength": "gate",
    "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/check_production.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/test_headlines.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "plugins/litmus/skills/deep-dive/SKILL.md",
+     "kind": "prose"
+    },
     {
      "repo": "litmus-meter",
      "path": "pipeline/prompts/deep-dive-video.md",
@@ -1170,7 +1205,7 @@
    "applies_to": [
     "deep-dive-video"
    ],
-   "note": "Paper task ruling (a) says no auto video; no code gate stops one"
+   "note": "check_production refuses a headlines video of a Deep Dive dated 2026-12-18+ with no dd.approval from Max (page_approval). 'Never a skill and a Deep Dive in one thread' stays conduct (SKILL.md)."
   },
   {
    "id": "2026-12-17-a-cut-that-ends-on-a-punchline-must",
@@ -1224,6 +1259,71 @@
     "headlines"
    ],
    "note": ""
+  },
+  {
+   "id": "2026-12-17-every-deep-dive-carries-a-computed-played-down",
+   "title": "Every Deep Dive carries a computed played-down block; a count that lives only in the reading never reaches the page",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "litmus-client/src/components/deepdive/deepDiveModel.ts",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "litmus-client/src/components/deepdive/deepDive20261217.test.ts",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/check_production.py",
+     "kind": "gate"
+    }
+   ],
+   "applies_to": [
+    "paper",
+    "site",
+    "shorts"
+   ],
+   "note": "checkDeepDive (page-label gate) refuses a page dated 2026-12-17+ with no {{PLAYED_DOWN}} block or a pair the reading does not mark (litmus-private PR 220); check_production reads the count for the video."
+  },
+  {
+   "id": "2026-12-17-gather-every-outlet-before-the-first-read-a",
+   "title": "Gather every outlet before the first read; a Deep Dive is graded against a written rubric with scripted checks",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "litmus-client/src/components/deepdive/deepDiveSkill.ts",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "litmus-client/src/gates/deepDiveSkill.gate.test.ts",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/deep-dive-layout-check.mjs",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/deep-dive-layout-check-test.mjs",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "plugins/litmus/skills/deep-dive/rubric.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "paper",
+    "site"
+   ],
+   "note": "Gate applies to Deep Dive data dated 2026-12-18+: coverage floor and majors, reading rounds (no late gather, no re-read), BREAKING first, tags, circles, sections, played-down pair; page-label gate runs it in build-daily-site.sh. The rubric's judged rows stay prose."
   }
  ]
 }

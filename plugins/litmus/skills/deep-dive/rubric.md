@@ -26,7 +26,7 @@ for the approval). The rest are graded by the reviewing Claude from the page its
 | 4 | Every outlet | 20+ outlets, or two+ discovery passes and the reason; NYT, WaPo and WSJ read or named missing with why; missing outlets named on the page. **[S]** |
 | 5 | Cutoff | From the primary source (the post, the vote, the filing), stated on the page; counts only over reports after it. **[S]** checkDeepDive |
 | 6 | Fact map | Every report read by hand in full text, each carried fact with its own verbatim passage; counts all computed. **[S]** checkDeepDive |
-| 7 | Played down | "N of M reports played it down" in the top section, N and M from the story's reader, with a matched pair (one that left the fact out beside one that carried it, both after the cutoff). **[S]** |
+| 7 | Played down | The played-down block: "N of M reports played something down", N and M computed from the story's reading, with one matched pair the reading marks (what it left out, what that loses). **[S]** checkDeepDive + skill gate |
 | 8 | Headline | The contradiction in plain words; names the people; a reader knows what the page will answer. |
 | 9 | Breaking | News after the first read is the page's first line under BREAKING, with its source and time. **[S]** |
 | 10 | Headlines wall | The loudest headlines, word for word, loaded words marked with a gloss. **[S]** verbatim |
