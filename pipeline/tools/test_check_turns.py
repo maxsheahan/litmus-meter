@@ -1,0 +1,36 @@
+import unittest
+import numpy as np
+import check_turns as ct
+
+SR = 16000
+
+
+def tone(f, secs):
+    t = np.arange(int(SR * secs)) / SR
+    return (6000 * np.sin(2 * np.pi * f * t) * (1 + 0.3 * np.sin(2 * np.pi * 3 * t))).astype(np.int16)
+
+
+def spec(boundary):
+    w = lambda t: [{"w": "x", "t0": t, "t1": t + 0.5}]
+    return {"pages": [
+        {"role": "guest", "ack": False, "t0": 0.0, "t1": 4.0, "words": w(0)},
+        {"role": "interviewer", "ack": False, "t0": boundary, "t1": 8.0, "words": w(boundary)},
+    ]}
+
+
+class Turns(unittest.TestCase):
+    def test_pitch_jump_passes(self):
+        x = np.concatenate([tone(120, 4), tone(240, 4)])
+        bad, _ = ct.check(spec(4.0), x, SR)
+        self.assertEqual(bad, [])
+
+    def test_same_voice_across_boundary_is_flagged(self):
+        # the Bessent bug: the host label starts in the middle of the guest's continuous speech
+        x = tone(120, 8)
+        bad, _ = ct.check(spec(4.0), x, SR)
+        self.assertEqual(len(bad), 1)
+        self.assertEqual(bad[0]["to"], "interviewer")
+
+
+if __name__ == "__main__":
+    unittest.main()

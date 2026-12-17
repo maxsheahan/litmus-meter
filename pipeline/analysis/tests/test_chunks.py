@@ -23,5 +23,16 @@ class Chunks(unittest.TestCase):
         self.assertEqual(pages[-1][1], 1)
 
 
+class MeterTally(unittest.TestCase):
+    def test_counts_follow_the_meters_calls(self):
+        from litmus_analysis.dashboard import meter_tally
+        v1 = {"lines": [
+            {"until": 10, "call": "overplaying"}, {"until": 20, "call": "downplaying"},
+            {"until": 30, "call": "overplaying", "chips": [{"kind": "duck"}]}, {"until": 40}]}
+        t = meter_tally(v1)
+        self.assertEqual(t[-1], {"t": 30.0, "down": 1, "up": 2, "straight": 0, "ducked": 1})
+        self.assertEqual(t[0]["up"], 0)
+
+
 if __name__ == "__main__":
     unittest.main()

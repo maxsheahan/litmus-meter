@@ -263,6 +263,24 @@ def speech_envelope(path: str, fps: int = 15) -> dict:
     return {"fps": fps, "v": [min(9, round(9 * r / ref)) if ref else 0 for r in rms]}
 
 
+def meter_tally(spec_v1: dict) -> list[dict]:
+    """Running counts of the meter's per-line calls, stamped when each line closes: [{t, down, up, straight, ducked}].
+    A line is ducked when it carries a duck chip. The same counts feed the end screen and cover, so the body never
+    disagrees with them (Shorts rubric row 11)."""
+    out, c = [{"t": 0.0, "down": 0, "up": 0, "straight": 0, "ducked": 0}], {"down": 0, "up": 0, "straight": 0, "ducked": 0}
+    for l in sorted(spec_v1.get("lines", []), key=lambda l: l.get("until", 0)):
+        call = l.get("call")
+        ducked = any(ch.get("kind") == "duck" for ch in l.get("chips") or [])
+        if not call and not ducked:
+            continue
+        if call:
+            c[{"downplaying": "down", "overplaying": "up", "straight": "straight"}.get(call, "straight")] += 1
+        if ducked:
+            c["ducked"] += 1
+        out.append({"t": round(float(l["until"]), 2), **c})
+    return out
+
+
 def build_spec(an: dict, meta: dict, video: str | None, meter: dict | None = None, hold: bool = False) -> dict:
     an = copy.deepcopy(an)
     conv = an["conversation"]
