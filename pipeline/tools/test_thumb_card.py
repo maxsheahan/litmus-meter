@@ -24,6 +24,14 @@ HEADLINES = {"layout": "headlines", "noun": "G20", "count": "Thirteen",
              "cards": [{"outlet": "Fox News", "heat": 1.9, "headline": "Trump declares *undisputed leader*"}]}
 
 
+class TikTokCover(unittest.TestCase):
+    def test_box_is_the_centered_three_by_four(self):
+        P = json.load(open(os.path.join(HERE, "..", "analysis", "safe-areas", "profiles.json")))["tiktok_cover_box"]
+        self.assertEqual((P["x1"] - P["x0"]) * 4, (P["y1"] - P["y0"]) * 3)
+        self.assertEqual(P["y0"] + P["y1"], 1920)  # centered
+        self.assertAlmostEqual(0.75 * 1920, P["y1"] - P["y0"])  # the cover scale fills the box exactly
+
+
 class Check(unittest.TestCase):
     def test_headlines_passes_without_panels(self):
         r = check(HEADLINES); self.assertEqual(r.returncode, 0, r.stderr)
