@@ -1569,6 +1569,27 @@
     "shorts",
     "videos"
    ]
+  },
+  {
+   "id": "2026-12-17-a-change-to-one-thing-redoes-only-that-thing",
+   "title": "A change to one thing redoes only that thing: scores are reused unless the plan or scorer changed, renders unless spec, template or flags changed",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/work_cache.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_work_cache.py",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "shorts",
+    "videos"
+   ]
   }
  ]
 }
