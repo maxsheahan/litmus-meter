@@ -1,0 +1,1934 @@
+{
+ "schema": "litmus.analysis/1",
+ "method": "exchange-analysis-v1",
+ "conversation": {
+  "schema": "litmus.conversation/1",
+  "interview": {
+   "id": "mccormick-chips-20261217",
+   "title": "McCormick on the report that Trump promised China more chips",
+   "program": "The Story with Martha MacCallum",
+   "network": "Fox News",
+   "date": "2026-12-16",
+   "background": "The segment was about Nvidia chips reaching China, the day before Commerce Secretary Howard Lutnick testifies to the Senate Banking Committee; McCormick is one of the senators who will question him. MacCallum had just compared the U.S.-China technology rivalry to the nuclear and space races."
+  },
+  "source": {
+   "url": "https://www.foxnews.com/video/6409810908112",
+   "duration": 49.58,
+   "description": "Fox News's own published video of the segment (The Story with Martha MacCallum), 48 s, transcribed word by word with whisper.cpp small.en."
+  },
+  "speakers": [
+   {
+    "id": "host",
+    "name": "Martha MacCallum",
+    "affiliation": "Fox News",
+    "label": "FOX NEWS",
+    "role": "interviewer"
+   },
+   {
+    "id": "guest",
+    "name": "Dave McCormick",
+    "affiliation": "U.S. Senator, R-Pa.",
+    "label": "SENATOR, R-PA",
+    "role": "guest"
+   }
+  ],
+  "edits": [
+   [
+    0.0,
+    49.58
+   ]
+  ],
+  "words": [
+   {
+    "i": 0,
+    "w": "There's",
+    "t0": 0.17,
+    "t1": 0.47
+   },
+   {
+    "i": 1,
+    "w": "reporting",
+    "t0": 0.47,
+    "t1": 1.05
+   },
+   {
+    "i": 2,
+    "w": "from",
+    "t0": 1.05,
+    "t1": 1.37
+   },
+   {
+    "i": 3,
+    "w": "Chinese",
+    "t0": 1.37,
+    "t1": 1.8
+   },
+   {
+    "i": 4,
+    "w": "media",
+    "t0": 1.8,
+    "t1": 2.16
+   },
+   {
+    "i": 5,
+    "w": "that",
+    "t0": 2.16,
+    "t1": 2.39
+   },
+   {
+    "i": 6,
+    "w": "President",
+    "t0": 2.39,
+    "t1": 2.94
+   },
+   {
+    "i": 7,
+    "w": "Trump,",
+    "t0": 2.94,
+    "t1": 3.25
+   },
+   {
+    "i": 8,
+    "w": "in",
+    "t0": 3.25,
+    "t1": 3.32
+   },
+   {
+    "i": 9,
+    "w": "their",
+    "t0": 3.32,
+    "t1": 3.44
+   },
+   {
+    "i": 10,
+    "w": "meetings",
+    "t0": 3.44,
+    "t1": 3.98
+   },
+   {
+    "i": 11,
+    "w": "at",
+    "t0": 3.98,
+    "t1": 4.2
+   },
+   {
+    "i": 12,
+    "w": "the",
+    "t0": 4.2,
+    "t1": 4.3
+   },
+   {
+    "i": 13,
+    "w": "G20,",
+    "t0": 4.37,
+    "t1": 5.25
+   },
+   {
+    "i": 14,
+    "w": "promised",
+    "t0": 5.37,
+    "t1": 6.11
+   },
+   {
+    "i": 15,
+    "w": "more",
+    "t0": 6.22,
+    "t1": 6.54
+   },
+   {
+    "i": 16,
+    "w": "chips",
+    "t0": 6.54,
+    "t1": 7.24
+   },
+   {
+    "i": 17,
+    "w": "to",
+    "t0": 7.24,
+    "t1": 7.29
+   },
+   {
+    "i": 18,
+    "w": "China.",
+    "t0": 7.29,
+    "t1": 8.2
+   },
+   {
+    "i": 19,
+    "w": "That",
+    "t0": 8.1,
+    "t1": 8.43
+   },
+   {
+    "i": 20,
+    "w": "has",
+    "t0": 8.43,
+    "t1": 8.67
+   },
+   {
+    "i": 21,
+    "w": "not",
+    "t0": 8.67,
+    "t1": 8.77
+   },
+   {
+    "i": 22,
+    "w": "been",
+    "t0": 8.77,
+    "t1": 9.09
+   },
+   {
+    "i": 23,
+    "w": "substantiated",
+    "t0": 9.09,
+    "t1": 9.76
+   },
+   {
+    "i": 24,
+    "w": "on",
+    "t0": 9.76,
+    "t1": 9.87
+   },
+   {
+    "i": 25,
+    "w": "the",
+    "t0": 9.87,
+    "t1": 10.04
+   },
+   {
+    "i": 26,
+    "w": "White",
+    "t0": 10.04,
+    "t1": 10.33
+   },
+   {
+    "i": 27,
+    "w": "House",
+    "t0": 10.33,
+    "t1": 10.62
+   },
+   {
+    "i": 28,
+    "w": "side.",
+    "t0": 10.62,
+    "t1": 11.12
+   },
+   {
+    "i": 29,
+    "w": "You know, do",
+    "t0": 11.38,
+    "t1": 11.44
+   },
+   {
+    "i": 30,
+    "w": "you",
+    "t0": 11.88,
+    "t1": 11.96
+   },
+   {
+    "i": 31,
+    "w": "have",
+    "t0": 11.95,
+    "t1": 12.01
+   },
+   {
+    "i": 32,
+    "w": "anything",
+    "t0": 12.05,
+    "t1": 12.48
+   },
+   {
+    "i": 33,
+    "w": "to",
+    "t0": 12.48,
+    "t1": 12.62
+   },
+   {
+    "i": 34,
+    "w": "share",
+    "t0": 12.62,
+    "t1": 13.01
+   },
+   {
+    "i": 35,
+    "w": "with",
+    "t0": 13.01,
+    "t1": 13.32
+   },
+   {
+    "i": 36,
+    "w": "us",
+    "t0": 13.32,
+    "t1": 13.51
+   },
+   {
+    "i": 37,
+    "w": "on",
+    "t0": 13.51,
+    "t1": 13.69
+   },
+   {
+    "i": 38,
+    "w": "that?",
+    "t0": 13.69,
+    "t1": 14.24
+   },
+   {
+    "i": 39,
+    "w": "What",
+    "t0": 14.24,
+    "t1": 14.41
+   },
+   {
+    "i": 40,
+    "w": "do",
+    "t0": 14.41,
+    "t1": 14.49
+   },
+   {
+    "i": 41,
+    "w": "you",
+    "t0": 14.49,
+    "t1": 14.71
+   },
+   {
+    "i": 42,
+    "w": "think",
+    "t0": 14.71,
+    "t1": 14.91
+   },
+   {
+    "i": 43,
+    "w": "about",
+    "t0": 14.91,
+    "t1": 15.13
+   },
+   {
+    "i": 44,
+    "w": "that",
+    "t0": 15.13,
+    "t1": 15.21
+   },
+   {
+    "i": 45,
+    "w": "report?",
+    "t0": 15.27,
+    "t1": 15.64
+   },
+   {
+    "i": 46,
+    "w": "Do",
+    "t0": 15.64,
+    "t1": 15.81
+   },
+   {
+    "i": 47,
+    "w": "you",
+    "t0": 15.81,
+    "t1": 15.87
+   },
+   {
+    "i": 48,
+    "w": "think",
+    "t0": 15.87,
+    "t1": 16.11
+   },
+   {
+    "i": 49,
+    "w": "it's",
+    "t0": 16.11,
+    "t1": 16.31
+   },
+   {
+    "i": 50,
+    "w": "true?",
+    "t0": 16.31,
+    "t1": 16.64
+   },
+   {
+    "i": 51,
+    "w": "Well,",
+    "t0": 16.82,
+    "t1": 16.98
+   },
+   {
+    "i": 52,
+    "w": "there's",
+    "t0": 17.06,
+    "t1": 17.37
+   },
+   {
+    "i": 53,
+    "w": "two",
+    "t0": 17.37,
+    "t1": 17.54
+   },
+   {
+    "i": 54,
+    "w": "things",
+    "t0": 17.6,
+    "t1": 17.88
+   },
+   {
+    "i": 55,
+    "w": "we",
+    "t0": 17.96,
+    "t1": 18.02
+   },
+   {
+    "i": 56,
+    "w": "need",
+    "t0": 18.01,
+    "t1": 18.22
+   },
+   {
+    "i": 57,
+    "w": "to",
+    "t0": 18.22,
+    "t1": 18.33
+   },
+   {
+    "i": 58,
+    "w": "do",
+    "t0": 18.33,
+    "t1": 18.44
+   },
+   {
+    "i": 59,
+    "w": "to",
+    "t0": 18.44,
+    "t1": 18.55
+   },
+   {
+    "i": 60,
+    "w": "win",
+    "t0": 18.55,
+    "t1": 18.72
+   },
+   {
+    "i": 61,
+    "w": "the",
+    "t0": 18.72,
+    "t1": 18.89
+   },
+   {
+    "i": 62,
+    "w": "AI",
+    "t0": 18.89,
+    "t1": 19.04
+   },
+   {
+    "i": 63,
+    "w": "race.",
+    "t0": 19.04,
+    "t1": 19.48
+   },
+   {
+    "i": 64,
+    "w": "One",
+    "t0": 19.48,
+    "t1": 19.65
+   },
+   {
+    "i": 65,
+    "w": "is",
+    "t0": 19.73,
+    "t1": 19.79
+   },
+   {
+    "i": 66,
+    "w": "to",
+    "t0": 19.75,
+    "t1": 19.95
+   },
+   {
+    "i": 67,
+    "w": "maintain",
+    "t0": 19.95,
+    "t1": 20.37
+   },
+   {
+    "i": 68,
+    "w": "the",
+    "t0": 20.37,
+    "t1": 20.47
+   },
+   {
+    "i": 69,
+    "w": "innovation",
+    "t0": 20.47,
+    "t1": 21.03
+   },
+   {
+    "i": 70,
+    "w": "at",
+    "t0": 21.03,
+    "t1": 21.14
+   },
+   {
+    "i": 71,
+    "w": "home,",
+    "t0": 21.14,
+    "t1": 21.47
+   },
+   {
+    "i": 72,
+    "w": "and",
+    "t0": 21.65,
+    "t1": 21.71
+   },
+   {
+    "i": 73,
+    "w": "the",
+    "t0": 21.64,
+    "t1": 21.88
+   },
+   {
+    "i": 74,
+    "w": "other",
+    "t0": 21.88,
+    "t1": 22.07
+   },
+   {
+    "i": 75,
+    "w": "is",
+    "t0": 22.07,
+    "t1": 22.18
+   },
+   {
+    "i": 76,
+    "w": "to",
+    "t0": 22.18,
+    "t1": 22.42
+   },
+   {
+    "i": 77,
+    "w": "make",
+    "t0": 22.42,
+    "t1": 22.51
+   },
+   {
+    "i": 78,
+    "w": "sure",
+    "t0": 22.51,
+    "t1": 22.73
+   },
+   {
+    "i": 79,
+    "w": "that",
+    "t0": 22.73,
+    "t1": 22.95
+   },
+   {
+    "i": 80,
+    "w": "the",
+    "t0": 22.95,
+    "t1": 23.11
+   },
+   {
+    "i": 81,
+    "w": "Chinese",
+    "t0": 23.11,
+    "t1": 23.6
+   },
+   {
+    "i": 82,
+    "w": "don't",
+    "t0": 23.6,
+    "t1": 24.03
+   },
+   {
+    "i": 83,
+    "w": "steal",
+    "t0": 24.03,
+    "t1": 24.49
+   },
+   {
+    "i": 84,
+    "w": "or",
+    "t0": 24.49,
+    "t1": 24.57
+   },
+   {
+    "i": 85,
+    "w": "get",
+    "t0": 24.57,
+    "t1": 24.81
+   },
+   {
+    "i": 86,
+    "w": "access",
+    "t0": 24.81,
+    "t1": 25.3
+   },
+   {
+    "i": 87,
+    "w": "to",
+    "t0": 25.3,
+    "t1": 25.46
+   },
+   {
+    "i": 88,
+    "w": "our",
+    "t0": 25.46,
+    "t1": 25.7
+   },
+   {
+    "i": 89,
+    "w": "most",
+    "t0": 25.7,
+    "t1": 26.03
+   },
+   {
+    "i": 90,
+    "w": "advanced",
+    "t0": 26.03,
+    "t1": 26.69
+   },
+   {
+    "i": 91,
+    "w": "chips.",
+    "t0": 26.69,
+    "t1": 27.4
+   },
+   {
+    "i": 92,
+    "w": "And the",
+    "t0": 27.3,
+    "t1": 27.61,
+    "asr_fix": {
+     "heard": "The"
+    }
+   },
+   {
+    "i": 93,
+    "w": "President's",
+    "t0": 27.61,
+    "t1": 28.38
+   },
+   {
+    "i": 94,
+    "w": "been",
+    "t0": 28.38,
+    "t1": 28.77
+   },
+   {
+    "i": 95,
+    "w": "very",
+    "t0": 28.77,
+    "t1": 28.94
+   },
+   {
+    "i": 96,
+    "w": "clear,",
+    "t0": 28.94,
+    "t1": 29.43
+   },
+   {
+    "i": 97,
+    "w": "and",
+    "t0": 29.65,
+    "t1": 29.71
+   },
+   {
+    "i": 98,
+    "w": "I",
+    "t0": 29.64,
+    "t1": 29.8
+   },
+   {
+    "i": 99,
+    "w": "think,",
+    "t0": 29.8,
+    "t1": 30.34
+   },
+   {
+    "i": 100,
+    "w": "wisely,",
+    "t0": 30.23,
+    "t1": 30.76
+   },
+   {
+    "i": 101,
+    "w": "that",
+    "t0": 30.76,
+    "t1": 31.03
+   },
+   {
+    "i": 102,
+    "w": "lagging",
+    "t0": 31.27,
+    "t1": 31.6
+   },
+   {
+    "i": 103,
+    "w": "chips,",
+    "t0": 31.6,
+    "t1": 32.02
+   },
+   {
+    "i": 104,
+    "w": "chips",
+    "t0": 32.02,
+    "t1": 32.37
+   },
+   {
+    "i": 105,
+    "w": "that",
+    "t0": 32.37,
+    "t1": 32.77
+   },
+   {
+    "i": 106,
+    "w": "are",
+    "t0": 32.77,
+    "t1": 32.84
+   },
+   {
+    "i": 107,
+    "w": "a",
+    "t0": 32.84,
+    "t1": 33.01
+   },
+   {
+    "i": 108,
+    "w": "couple",
+    "t0": 33.01,
+    "t1": 33.31
+   },
+   {
+    "i": 109,
+    "w": "years",
+    "t0": 33.31,
+    "t1": 33.73
+   },
+   {
+    "i": 110,
+    "w": "behind",
+    "t0": 33.73,
+    "t1": 34.03
+   },
+   {
+    "i": 111,
+    "w": "the",
+    "t0": 34.03,
+    "t1": 34.23
+   },
+   {
+    "i": 112,
+    "w": "leading",
+    "t0": 34.23,
+    "t1": 34.7
+   },
+   {
+    "i": 113,
+    "w": "chips,",
+    "t0": 34.45,
+    "t1": 35.24
+   },
+   {
+    "i": 114,
+    "w": "are",
+    "t0": 35.04,
+    "t1": 35.41
+   },
+   {
+    "i": 115,
+    "w": "chips",
+    "t0": 35.41,
+    "t1": 35.78
+   },
+   {
+    "i": 116,
+    "w": "that",
+    "t0": 35.78,
+    "t1": 35.96
+   },
+   {
+    "i": 117,
+    "w": "we",
+    "t0": 35.96,
+    "t1": 36.09
+   },
+   {
+    "i": 118,
+    "w": "can",
+    "t0": 36.09,
+    "t1": 36.29
+   },
+   {
+    "i": 119,
+    "w": "share",
+    "t0": 36.29,
+    "t1": 36.61
+   },
+   {
+    "i": 120,
+    "w": "more",
+    "t0": 36.61,
+    "t1": 36.89
+   },
+   {
+    "i": 121,
+    "w": "broadly.",
+    "t0": 36.89,
+    "t1": 37.64
+   },
+   {
+    "i": 122,
+    "w": "But the",
+    "t0": 37.54,
+    "t1": 37.86,
+    "asr_fix": {
+     "heard": "The"
+    }
+   },
+   {
+    "i": 123,
+    "w": "more",
+    "t0": 37.86,
+    "t1": 38.15
+   },
+   {
+    "i": 124,
+    "w": "advanced",
+    "t0": 38.15,
+    "t1": 38.79
+   },
+   {
+    "i": 125,
+    "w": "chips",
+    "t0": 38.55,
+    "t1": 39.11
+   },
+   {
+    "i": 126,
+    "w": "really",
+    "t0": 39.28,
+    "t1": 39.55
+   },
+   {
+    "i": 127,
+    "w": "give",
+    "t0": 39.55,
+    "t1": 39.84
+   },
+   {
+    "i": 128,
+    "w": "us",
+    "t0": 39.84,
+    "t1": 40.03
+   },
+   {
+    "i": 129,
+    "w": "a",
+    "t0": 40.03,
+    "t1": 40.05
+   },
+   {
+    "i": 130,
+    "w": "unique",
+    "t0": 40.05,
+    "t1": 40.58
+   },
+   {
+    "i": 131,
+    "w": "advantage",
+    "t0": 40.58,
+    "t1": 41.15
+   },
+   {
+    "i": 132,
+    "w": "in",
+    "t0": 41.15,
+    "t1": 41.28
+   },
+   {
+    "i": 133,
+    "w": "this",
+    "t0": 41.28,
+    "t1": 41.62
+   },
+   {
+    "i": 134,
+    "w": "AI",
+    "t0": 41.62,
+    "t1": 41.72
+   },
+   {
+    "i": 135,
+    "w": "competition",
+    "t0": 41.72,
+    "t1": 42.53
+   },
+   {
+    "i": 136,
+    "w": "with",
+    "t0": 42.53,
+    "t1": 43.01
+   },
+   {
+    "i": 137,
+    "w": "China,",
+    "t0": 43.01,
+    "t1": 43.64
+   },
+   {
+    "i": 138,
+    "w": "which",
+    "t0": 43.64,
+    "t1": 44.11
+   },
+   {
+    "i": 139,
+    "w": "we",
+    "t0": 44.11,
+    "t1": 44.31
+   },
+   {
+    "i": 140,
+    "w": "really",
+    "t0": 44.38,
+    "t1": 44.87
+   },
+   {
+    "i": 141,
+    "w": "must",
+    "t0": 45.21,
+    "t1": 45.27
+   },
+   {
+    "i": 142,
+    "w": "win.",
+    "t0": 45.42,
+    "t1": 45.84
+   },
+   {
+    "i": 143,
+    "w": "And so I",
+    "t0": 45.84,
+    "t1": 46.01,
+    "asr_fix": {
+     "heard": "I"
+    }
+   },
+   {
+    "i": 144,
+    "w": "won't",
+    "t0": 46.01,
+    "t1": 46.31
+   },
+   {
+    "i": 145,
+    "w": "respond",
+    "t0": 46.37,
+    "t1": 46.73
+   },
+   {
+    "i": 146,
+    "w": "to",
+    "t0": 46.73,
+    "t1": 46.81
+   },
+   {
+    "i": 147,
+    "w": "any",
+    "t0": 46.81,
+    "t1": 47.0
+   },
+   {
+    "i": 148,
+    "w": "unverified",
+    "t0": 47.0,
+    "t1": 47.65
+   },
+   {
+    "i": 149,
+    "w": "reports.",
+    "t0": 47.73,
+    "t1": 48.36
+   }
+  ],
+  "turns": [
+   {
+    "id": "T01",
+    "speaker": "host",
+    "role": "interviewer",
+    "t0": 0.17,
+    "t1": 16.64,
+    "utterances": [
+     "U001",
+     "U002",
+     "U003",
+     "U004",
+     "U005"
+    ],
+    "attribution": "from the pitch's question start/end words (no automatic diarization in LITMUS)",
+    "substantive": true
+   },
+   {
+    "id": "T02",
+    "speaker": "guest",
+    "role": "guest",
+    "t0": 16.82,
+    "t1": 48.36,
+    "utterances": [
+     "U006",
+     "U007",
+     "U008",
+     "U009",
+     "U010"
+    ],
+    "attribution": "from the pitch's question start/end words (no automatic diarization in LITMUS)",
+    "substantive": true
+   }
+  ],
+  "utterances": [
+   {
+    "id": "U001",
+    "turn": "T01",
+    "speaker": "host",
+    "role": "interviewer",
+    "w0": 0,
+    "w1": 18,
+    "t0": 0.17,
+    "t1": 8.2,
+    "text": "There's reporting from Chinese media that President Trump, in their meetings at the G20, promised more chips to China.",
+    "ack": false,
+    "in_excerpt": 1.0
+   },
+   {
+    "id": "U002",
+    "turn": "T01",
+    "speaker": "host",
+    "role": "interviewer",
+    "w0": 19,
+    "w1": 28,
+    "t0": 8.1,
+    "t1": 11.12,
+    "text": "That has not been substantiated on the White House side.",
+    "ack": false,
+    "in_excerpt": 1.0
+   },
+   {
+    "id": "U003",
+    "turn": "T01",
+    "speaker": "host",
+    "role": "interviewer",
+    "w0": 29,
+    "w1": 38,
+    "t0": 11.38,
+    "t1": 14.24,
+    "text": "You know, do you have anything to share with us on that?",
+    "ack": false,
+    "in_excerpt": 1.0
+   },
+   {
+    "id": "U004",
+    "turn": "T01",
+    "speaker": "host",
+    "role": "interviewer",
+    "w0": 39,
+    "w1": 45,
+    "t0": 14.24,
+    "t1": 15.64,
+    "text": "What do you think about that report?",
+    "ack": false,
+    "in_excerpt": 1.0
+   },
+   {
+    "id": "U005",
+    "turn": "T01",
+    "speaker": "host",
+    "role": "interviewer",
+    "w0": 46,
+    "w1": 50,
+    "t0": 15.64,
+    "t1": 16.64,
+    "text": "Do you think it's true?",
+    "ack": false,
+    "in_excerpt": 1.0
+   },
+   {
+    "id": "U006",
+    "turn": "T02",
+    "speaker": "guest",
+    "role": "guest",
+    "w0": 51,
+    "w1": 63,
+    "t0": 16.82,
+    "t1": 19.48,
+    "text": "Well, there's two things we need to do to win the AI race.",
+    "ack": false,
+    "in_excerpt": 1.0
+   },
+   {
+    "id": "U007",
+    "turn": "T02",
+    "speaker": "guest",
+    "role": "guest",
+    "w0": 64,
+    "w1": 91,
+    "t0": 19.48,
+    "t1": 27.4,
+    "text": "One is to maintain the innovation at home, and the other is to make sure that the Chinese don't steal or get access to our most advanced chips.",
+    "ack": false,
+    "in_excerpt": 1.0
+   },
+   {
+    "id": "U008",
+    "turn": "T02",
+    "speaker": "guest",
+    "role": "guest",
+    "w0": 92,
+    "w1": 121,
+    "t0": 27.3,
+    "t1": 37.64,
+    "text": "And the President's been very clear, and I think, wisely, that lagging chips, chips that are a couple years behind the leading chips, are chips that we can share more broadly.",
+    "ack": false,
+    "in_excerpt": 1.0
+   },
+   {
+    "id": "U009",
+    "turn": "T02",
+    "speaker": "guest",
+    "role": "guest",
+    "w0": 122,
+    "w1": 142,
+    "t0": 37.54,
+    "t1": 45.84,
+    "text": "But the more advanced chips really give us a unique advantage in this AI competition with China, which we really must win.",
+    "ack": false,
+    "in_excerpt": 1.0
+   },
+   {
+    "id": "U010",
+    "turn": "T02",
+    "speaker": "guest",
+    "role": "guest",
+    "w0": 143,
+    "w1": 149,
+    "t0": 45.84,
+    "t1": 48.36,
+    "text": "And so I won't respond to any unverified reports.",
+    "ack": false,
+    "in_excerpt": 1.0
+   }
+  ],
+  "asr_fixes_applied": [
+   92,
+   122,
+   143
+  ],
+  "turn_hints": []
+ },
+ "exchanges": [
+  {
+   "id": "E1",
+   "turns": {
+    "id": "E1",
+    "interviewer_turn": "T01",
+    "lead_in_turns": [],
+    "answer_turns": [
+     "T02"
+    ],
+    "other_turns": [],
+    "next_turn": null
+   },
+   "interviewer": {
+    "speaker": "host",
+    "utterance_functions": [
+     {
+      "uid": "U001",
+      "function": "context",
+      "display_at": 8.2
+     },
+     {
+      "uid": "U002",
+      "function": "context",
+      "display_at": 11.12
+     },
+     {
+      "uid": "U003",
+      "function": "direct_question",
+      "display_at": 14.24
+     },
+     {
+      "uid": "U004",
+      "function": "direct_question",
+      "display_at": 15.64
+     },
+     {
+      "uid": "U005",
+      "function": "direct_question",
+      "display_at": 16.64
+     }
+    ],
+    "question": {
+     "request_ids": [
+      "U003",
+      "U004",
+      "U005"
+     ],
+     "central_request": "Say whether the guest has information on, and what he thinks of, the report that Trump promised China more chips, and whether it is true.",
+     "subquestions": [
+      "Does he have anything to share on the report?",
+      "What does he think about the report?",
+      "Does he think it is true?"
+     ],
+     "requests": {
+      "facts": true,
+      "explanation": false,
+      "justification": false,
+      "reaction": true,
+      "commitment": false
+     },
+     "time_frame": "G20 meetings, recent",
+     "embedded_assumptions": [
+      "The Chinese media report exists and describes a promise of more chips"
+     ],
+     "premises": [
+      {
+       "text": "Chinese media report that Trump promised more chips to China at the G20",
+       "status": "attributed",
+       "attributed_to": "Chinese media",
+       "interviewer_adopts": false
+      },
+      {
+       "text": "The claim has not been substantiated on the White House side",
+       "status": "established",
+       "attributed_to": null,
+       "interviewer_adopts": true
+      }
+     ],
+     "alternative_readings": [
+      "Asks mainly for the senator's view on chip policy, with the report as a prompt"
+     ],
+     "type": "reaction",
+     "directness": "compound",
+     "framing": {
+      "label": "attributed_criticism",
+      "secondary": [
+       "neutral"
+      ],
+      "note": "Report attributed to Chinese media; noted as unsubstantiated"
+     },
+     "specificity": "specific",
+     "answerability": "clear_opportunity",
+     "difficulty": "moderate",
+     "target": "Chip report reaction",
+     "display_at": 16.64
+    },
+    "relation_to_previous": {
+     "label": "opening_question",
+     "refers_to": [],
+     "note": "First exchange; follows her comparison to nuclear and space races.",
+     "display_at": 8.2
+    },
+    "assertions": [
+     {
+      "utterance_ids": [
+       "U002"
+      ],
+      "quote": "That has not been substantiated on the White House side.",
+      "ph_raw": 1.2,
+      "emphasis": "neutral",
+      "fallacy": null,
+      "note": "Plain caveat; interviewer qualifies the report.",
+      "span": {
+       "w0": 19,
+       "w1": 28,
+       "t0": 8.1,
+       "t1": 11.12,
+       "uid": "U002"
+      },
+      "ph": {
+       "raw": 1.2,
+       "display": 0.7,
+       "band": "Calm",
+       "scale": "1-5 internal, 0-14 display",
+       "source": "exchange analysis"
+      },
+      "display_at": 11.12
+     }
+    ],
+    "t0": 0.17,
+    "t1": 16.64
+   },
+   "answer": {
+    "speaker": "guest",
+    "t0": 16.82,
+    "t1": 48.36,
+    "units": [
+     {
+      "id": "E1.A1",
+      "utterance_ids": [
+       "U006",
+       "U007"
+      ],
+      "function": "argument",
+      "t0": 16.82,
+      "t1": 27.4,
+      "ph": {
+       "reading": {
+        "raw": 1.8,
+        "display": 2.8,
+        "band": "Grounded",
+        "scale": "1-5 internal, 0-14 display",
+        "source": "exchange analysis (rubric.ts bands)"
+       },
+       "second_reading": null,
+       "review": false,
+       "features": [
+        {
+         "quote": "most",
+         "family": "superlative",
+         "functions": true,
+         "span": {
+          "w0": 89,
+          "w1": 89,
+          "t0": 25.7,
+          "t1": 26.03,
+          "uid": "U007"
+         }
+        }
+       ],
+       "note": "Plain two-part framing with one mild superlative.",
+       "display_at": 27.4
+      },
+      "emphasis": [
+       {
+        "direction": "overplay",
+        "basis": "observable_language",
+        "target": "importance of advanced chips",
+        "words": "most advanced chips",
+        "reference_point": null,
+        "note": "Superlative frames the chips as top-tier and critical.",
+        "span": {
+         "w0": 89,
+         "w1": 91,
+         "t0": 25.7,
+         "t1": 27.4,
+         "uid": "U007"
+        },
+        "display_at": 27.4
+       }
+      ],
+      "appeal": {
+       "primary": "reasoning",
+       "secondary": [],
+       "descriptor": "Two-part strategy",
+       "quote": "there's two things we need to do to win the AI race",
+       "function": "Sets a framework for judging chip policy",
+       "note": "Lays out a structure, not authority or feeling.",
+       "confidence": "medium",
+       "span": {
+        "w0": 52,
+        "w1": 63,
+        "t0": 17.06,
+        "t1": 19.48,
+        "uid": "U006"
+       },
+       "display_at": 27.4
+      },
+      "fallacy": {
+       "status": "no_argument",
+       "name": null,
+       "argument": "",
+       "premises": [],
+       "conclusion": "",
+       "relation": "",
+       "defect": "",
+       "strongest_alternative": "",
+       "context_resolves": false,
+       "words": [],
+       "complete_after": null,
+       "note": "Framework statement with no inference defect.",
+       "spans": [],
+       "display_at": 27.4
+      },
+      "devices": [
+       {
+        "name": "Reframing",
+        "words": "two things we need to do to win the AI race",
+        "span": {
+         "w0": 53,
+         "w1": 63,
+         "t0": 17.37,
+         "t1": 19.48,
+         "uid": "U006"
+        },
+        "display_at": 19.48
+       }
+      ],
+      "claims": [
+       {
+        "id": "E1.c1",
+        "quote": "there's two things we need to do to win the AI race",
+        "type": "opinion",
+        "checkable": false,
+        "materiality": "medium",
+        "invites_scrutiny": false,
+        "evidence": {
+         "class": "opinion",
+         "mentioned": null,
+         "supplied": false,
+         "relevant": "partly",
+         "sufficient": "not_applicable",
+         "note": "Policy view on what winning requires."
+        },
+        "local_id": "c1",
+        "span": {
+         "w0": 52,
+         "w1": 63,
+         "t0": 17.06,
+         "t1": 19.48,
+         "uid": "U006"
+        },
+        "display_at": 27.4,
+        "speaker": "guest"
+       }
+      ]
+     },
+     {
+      "id": "E1.A2",
+      "utterance_ids": [
+       "U008",
+       "U009"
+      ],
+      "function": "argument",
+      "t0": 27.3,
+      "t1": 45.84,
+      "ph": {
+       "reading": {
+        "raw": 2.0,
+        "display": 3.5,
+        "band": "Grounded",
+        "scale": "1-5 internal, 0-14 display",
+        "source": "exchange analysis (rubric.ts bands)"
+       },
+       "second_reading": null,
+       "review": false,
+       "features": [
+        {
+         "quote": "very",
+         "family": "absolute",
+         "functions": false,
+         "span": {
+          "w0": 95,
+          "w1": 95,
+          "t0": 28.77,
+          "t1": 28.94,
+          "uid": "U008"
+         }
+        },
+        {
+         "quote": "i think",
+         "family": "hedge",
+         "functions": true,
+         "span": {
+          "w0": 98,
+          "w1": 99,
+          "t0": 29.64,
+          "t1": 30.34,
+          "uid": "U008"
+         }
+        }
+       ],
+       "note": "Hedged and specific on lagging chips; firmer 'must win' line.",
+       "display_at": 45.84
+      },
+      "emphasis": [
+       {
+        "direction": "overplay",
+        "basis": "observable_language",
+        "target": "advantage from advanced chips",
+        "words": "unique advantage",
+        "reference_point": null,
+        "note": "Frames advanced chips as a singular edge.",
+        "span": {
+         "w0": 130,
+         "w1": 131,
+         "t0": 40.05,
+         "t1": 41.15,
+         "uid": "U009"
+        },
+        "display_at": 45.84
+       }
+      ],
+      "appeal": {
+       "primary": "trust",
+       "secondary": [
+        "reasoning"
+       ],
+       "descriptor": "Presidential position",
+       "quote": "the President's been very clear",
+       "function": "Relies on the President's stated line to separate chip tiers",
+       "note": "Cites the President's position, plus a rationale on advantage.",
+       "confidence": "medium",
+       "span": null,
+       "display_at": 45.84,
+       "review_note": "supporting quote not verbatim"
+      },
+      "fallacy": {
+       "status": "none",
+       "name": null,
+       "argument": "Lagging chips can be shared; advanced chips give an edge; so restrict advanced chips.",
+       "premises": [
+        "Lagging chips are a couple years behind",
+        "Advanced chips give a unique advantage"
+       ],
+       "conclusion": "Advanced chips should be kept from China",
+       "relation": "Tiered risk justifies tiered access",
+       "defect": "",
+       "strongest_alternative": "Coherent policy distinction",
+       "context_resolves": true,
+       "words": [],
+       "complete_after": "U009",
+       "note": "No defect identified.",
+       "spans": [],
+       "display_at": 45.84
+      },
+      "devices": [],
+      "claims": [
+       {
+        "id": "E1.c4",
+        "quote": "which we really must win",
+        "type": "value_judgment",
+        "checkable": false,
+        "materiality": "low",
+        "invites_scrutiny": false,
+        "evidence": {
+         "class": "opinion",
+         "mentioned": null,
+         "supplied": false,
+         "relevant": "partly",
+         "sufficient": "not_applicable",
+         "note": "Statement of priority."
+        },
+        "local_id": "c4",
+        "span": {
+         "w0": 138,
+         "w1": 142,
+         "t0": 43.64,
+         "t1": 45.84,
+         "uid": "U009"
+        },
+        "display_at": 45.84,
+        "speaker": "guest"
+       }
+      ]
+     },
+     {
+      "id": "E1.A3",
+      "utterance_ids": [
+       "U010"
+      ],
+      "function": "non_answer",
+      "t0": 45.84,
+      "t1": 48.36,
+      "ph": {
+       "reading": {
+        "raw": 1.2,
+        "display": 0.7,
+        "band": "Calm",
+        "scale": "1-5 internal, 0-14 display",
+        "source": "exchange analysis (rubric.ts bands)"
+       },
+       "second_reading": null,
+       "review": false,
+       "features": [],
+       "note": "Calm, plain refusal.",
+       "display_at": 48.36
+      },
+      "emphasis": [],
+      "appeal": {
+       "primary": "none",
+       "secondary": [],
+       "descriptor": "Declining to comment",
+       "quote": "I won't respond to any unverified reports",
+       "function": "Closes off the question about the report",
+       "note": "States a refusal, no persuasive resource.",
+       "confidence": "medium",
+       "span": null,
+       "display_at": 48.36
+      },
+      "fallacy": {
+       "status": "no_argument",
+       "name": null,
+       "argument": "",
+       "premises": [],
+       "conclusion": "",
+       "relation": "",
+       "defect": "",
+       "strongest_alternative": "",
+       "context_resolves": false,
+       "words": [],
+       "complete_after": null,
+       "note": "Declination, not an argument.",
+       "spans": [],
+       "display_at": 48.36
+      },
+      "devices": [],
+      "claims": []
+     }
+    ],
+    "responsiveness": {
+     "progression": [
+      {
+       "after": "U007",
+       "state": "pending",
+       "addressed": [],
+       "unresolved": [
+        "Whether he has info on the report",
+        "Whether he thinks it is true"
+       ],
+       "display_at": 27.4
+      },
+      {
+       "after": "U009",
+       "state": "pivoted",
+       "addressed": [],
+       "unresolved": [
+        "Whether he has info on the report",
+        "Whether he thinks it is true"
+       ],
+       "display_at": 45.84
+      },
+      {
+       "after": "U010",
+       "state": "refused",
+       "addressed": [],
+       "unresolved": [
+        "Whether he has info on the report",
+        "Whether he thinks it is true"
+       ],
+       "display_at": 48.36
+      }
+     ],
+     "final": {
+      "state": "refused",
+      "addressed": [
+       "General chip-policy stance as context"
+      ],
+      "unresolved": [
+       "Anything to share on the report",
+       "Whether he thinks it is true"
+      ],
+      "explanation": "He gave general policy context, then declined to respond to the report, so neither the information nor the truth question was answered.",
+      "display_at": 48.36
+     }
+    }
+   },
+   "follow_through": {
+    "available": "no_next_turn_in_source",
+    "next_turn_utterance_ids": [],
+    "per_claim": [
+     {
+      "claim_id": "c2",
+      "action": "opportunity_unavailable_in_source",
+      "note": "Segment ends after the answer; no next turn."
+     }
+    ],
+    "unanswered_component": {
+     "pursued": null,
+     "note": "Source ends, so pursuit of the report question cannot be assessed."
+    },
+    "display_at": 48.36
+   },
+   "missed_opportunities": [],
+   "unresolved": [
+    {
+     "text": "Did Trump promise China more chips at the G20?",
+     "priority": 1,
+     "refers_to": [
+      "previous_answer"
+     ],
+     "kind": "unanswered_component",
+     "display_at": 48.36,
+     "editorial": true
+    },
+    {
+     "text": "Where has the President stated the lagging-chip position?",
+     "priority": 2,
+     "refers_to": [
+      "c2"
+     ],
+     "kind": "unsupported_claim",
+     "display_at": 48.36,
+     "editorial": true
+    },
+    {
+     "text": "Do the lagging and advanced chip tiers hold in practice?",
+     "priority": 3,
+     "refers_to": [
+      "c2",
+      "c3"
+     ],
+     "kind": "cannot_determine",
+     "display_at": 48.36,
+     "editorial": true
+    }
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "E1.c1",
+   "exchange": "E1",
+   "speaker": "guest",
+   "quote": "there's two things we need to do to win the AI race",
+   "span": {
+    "w0": 52,
+    "w1": 63,
+    "t0": 17.06,
+    "t1": 19.48,
+    "uid": "U006"
+   },
+   "t0": 17.06,
+   "type": "opinion",
+   "checkable": false,
+   "materiality": "medium",
+   "invites_scrutiny": false,
+   "evidence": {
+    "class": "opinion",
+    "mentioned": null,
+    "supplied": false,
+    "relevant": "partly",
+    "sufficient": "not_applicable",
+    "note": "Policy view on what winning requires."
+   },
+   "actions": [],
+   "status": "no_opportunity_in_source",
+   "eligible_for_scrutiny": false
+  },
+  {
+   "id": "E1.c4",
+   "exchange": "E1",
+   "speaker": "guest",
+   "quote": "which we really must win",
+   "span": {
+    "w0": 138,
+    "w1": 142,
+    "t0": 43.64,
+    "t1": 45.84,
+    "uid": "U009"
+   },
+   "t0": 43.64,
+   "type": "value_judgment",
+   "checkable": false,
+   "materiality": "low",
+   "invites_scrutiny": false,
+   "evidence": {
+    "class": "opinion",
+    "mentioned": null,
+    "supplied": false,
+    "relevant": "partly",
+    "sufficient": "not_applicable",
+    "note": "Statement of priority."
+   },
+   "actions": [],
+   "status": "no_opportunity_in_source",
+   "eligible_for_scrutiny": false
+  }
+ ],
+ "unresolved": [
+  {
+   "text": "Did Trump promise China more chips at the G20?",
+   "priority": 1,
+   "refers_to": [
+    "previous_answer"
+   ],
+   "kind": "unanswered_component",
+   "display_at": 48.36,
+   "editorial": true,
+   "exchange": "E1"
+  },
+  {
+   "text": "Where has the President stated the lagging-chip position?",
+   "priority": 2,
+   "refers_to": [
+    "c2"
+   ],
+   "kind": "unsupported_claim",
+   "display_at": 48.36,
+   "editorial": true,
+   "exchange": "E1"
+  },
+  {
+   "text": "Do the lagging and advanced chip tiers hold in practice?",
+   "priority": 3,
+   "refers_to": [
+    "c2",
+    "c3"
+   ],
+   "kind": "cannot_determine",
+   "display_at": 48.36,
+   "editorial": true,
+   "exchange": "E1"
+  }
+ ],
+ "scorecard": {
+  "scope": "full source segment",
+  "items": [
+   {
+    "key": "questions_asked",
+    "n": 1,
+    "of": null,
+    "population": "substantive interviewer questions that got an answer in the source",
+    "rule": "exchange has a parsed question and an answer"
+   },
+   {
+    "key": "answered",
+    "n": 0,
+    "of": 1,
+    "population": "substantive questions",
+    "rule": "final responsiveness = answered"
+   },
+   {
+    "key": "partially",
+    "n": 0,
+    "of": 1,
+    "population": "substantive questions",
+    "rule": "final = partially or indirectly answered"
+   },
+   {
+    "key": "not_answered",
+    "n": 1,
+    "of": 1,
+    "population": "substantive questions",
+    "rule": "final = pivoted, deflected, evaded or refused"
+   },
+   {
+    "key": "checkable_claims",
+    "n": 0,
+    "of": 2,
+    "population": "claims the guest made (all types)",
+    "rule": "claim.checkable"
+   },
+   {
+    "key": "supported_in_exchange",
+    "n": 0,
+    "of": 0,
+    "population": "checkable guest claims",
+    "rule": "evidence class documented, identifiable source or data supplied"
+   },
+   {
+    "key": "eligible_for_scrutiny",
+    "n": 0,
+    "of": 2,
+    "population": "claims the guest made",
+    "rule": "invites scrutiny AND (checkable OR materiality medium/high)"
+   },
+   {
+    "key": "challenged",
+    "n": 0,
+    "of": 0,
+    "population": "eligible claims the interviewer had a chance to answer",
+    "rule": "a later interviewer turn challenged, sought evidence, clarified or returned"
+   },
+   {
+    "key": "left_standing",
+    "n": 0,
+    "of": 0,
+    "population": "eligible claims the interviewer had a chance to answer",
+    "rule": "next turn(s) acknowledged, accepted or moved on"
+   },
+   {
+    "key": "unanswered_at_close",
+    "n": 0,
+    "of": 0,
+    "population": "eligible claims",
+    "rule": "made in the last answer; the interviewer's next turn closed the segment"
+   },
+   {
+    "key": "missed_follow_ups",
+    "n": 0,
+    "of": null,
+    "population": "LITMUS editorial findings",
+    "rule": "all four conditions in interviewer.md 8.9"
+   },
+   {
+    "key": "fallacies_identified",
+    "n": 0,
+    "of": 1,
+    "population": "guest units that present an argument",
+    "rule": "status identified after verification"
+   },
+   {
+    "key": "fallacies_possible",
+    "n": 0,
+    "of": 1,
+    "population": "guest units that present an argument",
+    "rule": "status possible"
+   }
+  ]
+ },
+ "strongest_finding": null,
+ "rejected": [
+  {
+   "where": "E1 A2 appeal",
+   "quote": "the President's been very clear",
+   "reason": "not verbatim in the cited utterances"
+  },
+  {
+   "where": "E1 A2 device",
+   "quote": "the President's been very clear",
+   "reason": "not verbatim in the cited utterances"
+  },
+  {
+   "where": "E1 A2 claim",
+   "quote": "the President's been very clear, and I think, wisely, that lagging chips, chips that are a couple years behind the leading chips, are chips that we can share more broadly",
+   "reason": "not verbatim in the cited utterances"
+  },
+  {
+   "where": "E1 A2 claim",
+   "quote": "the more advanced chips really give us a unique advantage in this AI competition with China",
+   "reason": "not verbatim in the cited utterances"
+  },
+  {
+   "where": "E1 A3 appeal",
+   "quote": "I won't respond to any unverified reports",
+   "reason": "not verbatim in the cited utterances"
+  },
+  {
+   "where": "E1 A3 device",
+   "quote": "And so I won't respond to any unverified reports",
+   "reason": "not verbatim in the cited utterances"
+  }
+ ],
+ "usage": [
+  {
+   "key": "5244f9b801cae735cfd6",
+   "model": "sonnet",
+   "method": "exchange-analysis-v1",
+   "chars_in": 43138,
+   "est_tokens_in": 10784,
+   "model_usage": {
+    "claude-sonnet-5-5": {
+     "inputTokens": 6,
+     "outputTokens": 10800,
+     "cacheReadInputTokens": 39295,
+     "cacheCreationInputTokens": 5938,
+     "webSearchRequests": 0,
+     "costUSD": 0.1356935,
+     "contextWindow": 1000000,
+     "maxOutputTokens": 128000,
+     "thinkingTokens": 816,
+     "cacheCreationEphemeral5mInputTokens": 0,
+     "cacheCreationEphemeral1hInputTokens": 5938,
+     "canonicalModel": "claude-sonnet-5-5",
+     "provider": "firstParty",
+     "costBasis": "list"
+    }
+   },
+   "cost_usd": 0.1356935,
+   "cached": true,
+   "exchange": "E1"
+  }
+ ],
+ "review": {
+  "status": "machine analysis; not human-adjudicated",
+  "flags": []
+ }
+}

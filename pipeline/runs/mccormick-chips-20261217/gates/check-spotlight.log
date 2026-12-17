@@ -1,0 +1,8 @@
+S1 PASS  1080x1920 30.00 fps, 63.267 s; intro 5.300 + body close 49.58 + end 8.367 = 63.247
+S2 PASS  mean luma diff vs each part's render: intro 0.1, intro end 0.1, body 0.0, body mid 0.1, end 0.1, end last 0.0
+S3 PASS  intro question: "Reporting from Chinese media that President Trump promised more chips to China. Do you think it's true?"; end 'Did he answer?' beat question: "Reporting from Chinese media that President Trump promised more chips to China. Do you think it's true?"
+S4 PASS  bed under the intro vs the Straight bed file: lag +12 ms, correlation 0.87 (the take B hits are cut to this bed starting at 0)
+S5 PASS  10 of 10 end-screen hits within one frame of a music onset (median 23 ms)
+S6 PASS  -14.3 LUFS, true peak -2.3 dBTP
+S7 PASS  {"verdict": "PASS", "narration": "none", "file_end_s": 63.267, "tail_music_rms_dbfs": -34.8, "problems": []}
+check_spotlight: PASS

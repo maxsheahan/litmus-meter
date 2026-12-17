@@ -1,0 +1,68 @@
+{
+ "verdict": {
+  "score": 1.9,
+  "band": "Grounded",
+  "base": 1.86,
+  "raised": [
+   "loaded framing"
+  ],
+  "dims": {
+   "framing": 3,
+   "language": 1.5,
+   "sourcing": 1.5,
+   "fallacies": 1,
+   "structure": 1.5
+  },
+  "fallacies": []
+ },
+ "style_name": "States policy, then declines the question",
+ "summary_text": "The speaker said the United States needs to do two things to win the AI race: keep innovating at home and keep China from stealing or getting access to its most advanced chips. He said the president has made clear that older chips, a couple of years behind the leading ones, can be shared more widely, and he called that position wise. He said the most advanced chips give the United States a unique advantage in its AI competition with China, and that the country must win that competition. He said he would not respond to unverified reports.",
+ "why": "A short, plain answer whose only charge is the win-lose frame of \"win the AI race,\" with no epithets or fallacies before he declines to address \"any unverified reports.\"",
+ "line_stats": {
+  "lines": 6,
+  "score": 1.6,
+  "band": "Grounded",
+  "counts": {
+   "Proportionate": 2,
+   "Grounded": 4,
+   "Mixed Signals": 0,
+   "Running Hot": 0,
+   "Hyperbolic": 0
+  },
+  "hottest": [
+   {
+    "seq": 4,
+    "text": "But the more advanced chips really give us a unique advantage in this AI competition with China, which we really must win.",
+    "score": 2,
+    "reason": "Plain policy point, tilted a little by \"unique advantage\" and the stakes phrase \"we really must win\"."
+   },
+   {
+    "seq": 3,
+    "text": "And the president's been very clear, and I think wisely, that lagging chips, chips that are a couple years behind the leading chips, are chips that we can share more broadly.",
+    "score": 1.8,
+    "reason": "Mostly a plain statement of policy, tilted slightly by the approving aside \"I think wisely\" and \"very clear\"."
+   },
+   {
+    "seq": 2,
+    "text": "And the other is to make sure that the Chinese don't steal or get access to our most advanced chips.",
+    "score": 1.7,
+    "reason": "A plain policy goal; \"steal\" and \"our\" add a mild us-versus-China tilt."
+   }
+  ],
+  "calmest": [
+   {
+    "seq": 1,
+    "text": "One is to maintain the innovation at home.",
+    "score": 1.3,
+    "reason": "A plain policy goal, \"maintain the innovation at home,\" with no loaded wording."
+   },
+   {
+    "seq": 5,
+    "text": "And so I won't respond to any unverified reports.",
+    "score": 1.3,
+    "reason": "A plain, neutral refusal to comment, using the descriptive word \"unverified\" with no loaded language."
+   }
+  ]
+ },
+ "cost_usd": 0
+}

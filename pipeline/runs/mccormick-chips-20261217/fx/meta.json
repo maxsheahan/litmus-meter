@@ -1,0 +1,223 @@
+{
+ "interview": {
+  "id": "mccormick-chips-20261217",
+  "title": "McCormick on the report that Trump promised China more chips",
+  "program": "The Story with Martha MacCallum",
+  "network": "Fox News",
+  "date": "2026-12-16",
+  "background": "The segment was about Nvidia chips reaching China, the day before Commerce Secretary Howard Lutnick testifies to the Senate Banking Committee; McCormick is one of the senators who will question him. MacCallum had just compared the U.S.-China technology rivalry to the nuclear and space races."
+ },
+ "source": {
+  "url": "https://www.foxnews.com/video/6409810908112",
+  "duration": 49.58,
+  "description": "Fox News's own published video of the segment (The Story with Martha MacCallum), 48 s, transcribed word by word with whisper.cpp small.en."
+ },
+ "speakers": [
+  {
+   "id": "host",
+   "name": "Martha MacCallum",
+   "affiliation": "Fox News",
+   "label": "FOX NEWS",
+   "role": "interviewer"
+  },
+  {
+   "id": "guest",
+   "name": "Dave McCormick",
+   "affiliation": "U.S. Senator, R-Pa.",
+   "label": "SENATOR, R-PA",
+   "role": "guest"
+  }
+ ],
+ "turn_attribution": "from the pitch's question start/end words (no automatic diarization in LITMUS)",
+ "asr_fixes": [
+  {
+   "from": "The",
+   "to": "And the",
+   "next": "President's"
+  },
+  {
+   "from": "The",
+   "to": "But the",
+   "next": "more"
+  },
+  {
+   "from": "I",
+   "to": "And so I",
+   "next": "won't"
+  }
+ ],
+ "excerpt": {
+  "clip": "clip.mp4",
+  "edits": [
+   [
+    0.0,
+    49.58
+   ]
+  ]
+ },
+ "manual_word_fixes": [
+  {
+   "heard": "Do",
+   "now": "You know, do",
+   "where": "first 'Do you have anything', clip 11.2 s",
+   "why": "three of four Whisper small.en passes on the fuller clip heard 'You know, do you have anything'; edited in source-words.json because asr_fixes would also change 'Do you think it's true'"
+  }
+ ],
+ "asr_fixes_why": "Conjunctions this word-level pass dropped; four of six Whisper small.en passes over the same audio heard 'And the president's', 'But the more advanced', 'And so I won't' (transcripts/ and REPORT.md).",
+ "word_time_fixes": {
+  "why": "audit v1 item 3: Whisper put these word starts inside the silence before the word; moved to the 10 ms RMS speech onset in clip.wav; audit v2 item 3 added the second batch",
+  "fixes": [
+   {
+    "word": "G20,",
+    "whisper_t0": 4.3,
+    "rms_onset": 4.37
+   },
+   {
+    "word": "promised",
+    "whisper_t0": 5.25,
+    "rms_onset": 5.37
+   },
+   {
+    "word": "more",
+    "whisper_t0": 6.11,
+    "rms_onset": 6.22
+   },
+   {
+    "word": "You know, do",
+    "whisper_t0": 11.12,
+    "rms_onset": 11.38
+   },
+   {
+    "word": "you",
+    "whisper_t0": 11.29,
+    "rms_onset": 11.9
+   },
+   {
+    "word": "report?",
+    "whisper_t0": 15.21,
+    "rms_onset": 15.27
+   },
+   {
+    "word": "Well,",
+    "whisper_t0": 16.64,
+    "rms_onset": 16.82
+   },
+   {
+    "word": "there's",
+    "whisper_t0": 16.98,
+    "rms_onset": 17.06
+   },
+   {
+    "word": "things",
+    "whisper_t0": 17.54,
+    "rms_onset": 17.6
+   },
+   {
+    "word": "we",
+    "whisper_t0": 17.88,
+    "rms_onset": 17.96
+   },
+   {
+    "word": "is",
+    "whisper_t0": 19.65,
+    "rms_onset": 19.73
+   },
+   {
+    "word": "and",
+    "whisper_t0": 21.47,
+    "rms_onset": 21.65
+   },
+   {
+    "word": "and",
+    "whisper_t0": 29.43,
+    "rms_onset": 29.65
+   },
+   {
+    "word": "lagging",
+    "whisper_t0": 31.03,
+    "rms_onset": 31.27
+   },
+   {
+    "word": "really",
+    "whisper_t0": 39.11,
+    "rms_onset": 39.28
+   },
+   {
+    "word": "really",
+    "whisper_t0": 44.31,
+    "rms_onset": 44.38
+   },
+   {
+    "word": "respond",
+    "whisper_t0": 46.31,
+    "rms_onset": 46.37
+   },
+   {
+    "word": "That",
+    "whisper_t0": 8.2,
+    "rms_onset": 8.1
+   },
+   {
+    "word": "you",
+    "whisper_t0": 11.9,
+    "rms_onset": 11.88
+   },
+   {
+    "word": "have",
+    "whisper_t0": 11.55,
+    "rms_onset": 11.95
+   },
+   {
+    "word": "anything",
+    "whisper_t0": 11.83,
+    "rms_onset": 12.05
+   },
+   {
+    "word": "The",
+    "whisper_t0": 27.57,
+    "rms_onset": 27.3
+   },
+   {
+    "word": "wisely,",
+    "whisper_t0": 30.34,
+    "rms_onset": 30.23
+   },
+   {
+    "word": "chips,",
+    "whisper_t0": 34.7,
+    "rms_onset": 34.45
+   },
+   {
+    "word": "are",
+    "whisper_t0": 35.24,
+    "rms_onset": 35.04
+   },
+   {
+    "word": "The",
+    "whisper_t0": 37.64,
+    "rms_onset": 37.54
+   },
+   {
+    "word": "chips",
+    "whisper_t0": 38.79,
+    "rms_onset": 38.55
+   },
+   {
+    "word": "must",
+    "whisper_t0": 44.87,
+    "rms_onset": 45.21
+   },
+   {
+    "word": "win.",
+    "whisper_t0": 45.25,
+    "rms_onset": 45.42
+   },
+   {
+    "word": "reports.",
+    "whisper_t0": 47.65,
+    "rms_onset": 47.73
+   }
+  ]
+ },
+ "hold": "footage ends at 48.38; the last frame is frozen in silence for 1.2 s (48.38 to 49.58) so the final answer state shows before the end screen (audit v1 item 5)"
+}

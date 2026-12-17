@@ -1,0 +1,15 @@
+readings 1 rc=0
+readings 2 rc=0
+dial 1 rc=0
+readings 3 rc=0
+dial 3 rc=0
+dial 2 rc=0
+duck rc=0
+analyze rc=0
+body rc=0
+check_short body rc=1
+check_short body rc=2
+check_short body rc=2
+check_short body rc=2
+check_short body rc=1
+check_short body rc=1

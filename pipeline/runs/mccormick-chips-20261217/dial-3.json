@@ -1,0 +1,102 @@
+{
+ "scored_at": "2026-12-17T10:25:45.303Z",
+ "cost_usd": 0,
+ "lines": {
+  "chips-1": {
+   "status": "scored",
+   "score": 1.5,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Asked if the president promised China more chips, the line turns to \"two things we need to do to win the AI race\" and doesn't address the report.",
+   "reason": "A plain setup line; \"win the AI race\" adds only a mild competitive frame.",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "two things we need to do"
+    }
+   ],
+   "appeal": "logos",
+   "text": "Well, there's two things we need to do to win the AI race."
+  },
+  "chips-6": {
+   "status": "scored",
+   "score": 1.4,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"I won't respond to any unverified reports\" openly declines to comment without making the reported promise smaller. Not answering is not downplaying by itself.",
+   "reason": "A plain refusal to comment, and \"unverified\" repeats the host's own note that the report has not been substantiated.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "And so I won't respond to any unverified reports."
+  },
+  "chips-5": {
+   "status": "scored",
+   "score": 2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A statement of policy belief about advanced chips and the AI race; it skips the chips question but offers no reassurance or credit.",
+   "reason": "A plain policy point with a mild push from \"unique advantage\" and \"which we really must win\".",
+   "devices": [
+    "Raising the stakes"
+   ],
+   "device_detail": [
+    {
+     "label": "Raising the stakes",
+     "kind": "move",
+     "words": "which we really must win"
+    }
+   ],
+   "appeal": "logos",
+   "text": "But the more advanced chips really give us a unique advantage in this AI competition with China, which we really must win."
+  },
+  "chips-2": {
+   "status": "scored",
+   "score": 1.3,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "States a policy priority, \"maintain the innovation at home,\" without shrinking or enlarging anything.",
+   "reason": "A plain policy goal, \"maintain the innovation at home,\" stated with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "One is to maintain the innovation at home."
+  },
+  "chips-3": {
+   "status": "scored",
+   "score": 1.6,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "States a policy goal, keeping the Chinese from getting \"our most advanced chips\", without making anything larger or smaller than it is.",
+   "reason": "A plain two-part policy goal; only the word \"steal\" adds a mild tilt against the Chinese.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "And the other is to make sure that the Chinese don't steal or get access to our most advanced chips."
+  },
+  "chips-4": {
+   "status": "scored",
+   "score": 1.8,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Asked whether the president promised China more chips, he recasts it as sharing only \"lagging chips\" and doesn't say whether the report is accurate.",
+   "reason": "Plain policy description with a mild tilt from \"very clear\" and the hedged praise \"I think wisely\".",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "lagging chips, chips that are a couple"
+    }
+   ],
+   "appeal": "logos",
+   "text": "And the president's been very clear, and I think wisely, that lagging chips, chips that are a couple years behind the leading chips, are chips that we can share more broadly."
+  }
+ }
+}
