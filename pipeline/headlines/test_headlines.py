@@ -15,7 +15,8 @@ G20 = json.load(open(os.path.join(HERE, "examples", "g20-2026-12-16.json")))
 JUST = {"who": [{"name": "Chuck Grassley", "line": "Chuck Grassley is the senator from Iowa who chairs the Senate Judiciary Committee.", "source": "https://www.grassley.senate.gov/about"}],
         "facts": [{"text": "The Senate voted 60 to 39 on Thursday to pass the bill.", "source": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00001.htm"},
                   {"text": "The bill funds the government through January 30.", "source": "https://www.congress.gov/bill/119th-congress/house-bill/1"},
-                  {"text": "The House passed the same bill on Wednesday, 225 to 201.", "source": "https://clerk.house.gov/Votes"}]}
+                  {"text": "The House passed the same bill on Wednesday, 225 to 201.", "source": "https://clerk.house.gov/Votes"}],
+        "tests": [{"claim": "The bill funds the government", "fact": 1}]}
 
 
 def page(members, mx, facts):

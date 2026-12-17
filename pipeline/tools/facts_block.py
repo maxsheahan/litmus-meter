@@ -8,7 +8,7 @@
   - Shorts, interview Shorts, countdowns: check_short.py item 38 (spec.justFacts valid) and check_spotlight.py S8 (the card is drawn
     in the finished file for its whole dwell; intro_render.mjs draws it after the intro's last hit)
 
-Shape: {"who": [{"name", "line", "source"}], "facts": [{"text", "source"}]}
+Shape: {"who": [{"name", "line", "source"}], "facts": [{"text", "source"}], "tests": [{"claim", "fact", "noSource"?}]}  (tests: pages and headlines videos only)
   who    one flat line per named person: office, what the office does, a documented fact about them; a source URL
   facts  3-5 verifiable lines on the page / headlines video; 1-2 on a Short; each with a source URL
 Neutral by construction: no evaluative words (BANNED), no question or exclamation, every line <= LINE_MAX characters,
@@ -28,6 +28,8 @@ BANNED = ("slams blasts destroys destroyed rips torches eviscerates explosive sh
 # the in-progress pieces made before the rule: the 12-17 veto Deep Dive and its video, the four Warren Shorts
 EXEMPT_DEEP_DIVE_SLUGS = ("epstein-files-transparency-act-ii-becomes-law-e9v4tm",)
 EXEMPT_SHORT_PATTERNS = (r"veto", r"warren.*(axios|bessent|cbs|state|cantor)", r"(axios|bessent|cbs|cantor).*warren")
+# A fact line that says nobody gives the number (Max 2026-12-17): the honest line when no report counts the thing that tests a claim.
+NO_SOURCE = re.compile(r"\bno (report|outlet|source|article)\b", re.I)
 URL = re.compile(r"^https://[^\s/]+\.[^\s/]+/\S*$")
 
 
@@ -62,6 +64,24 @@ def validate(b, short=False):
             bad = sorted({w for w in re.findall(r"[a-z][a-z-]*", t.lower()) if w in BANNED or any(len(b) >= 6 and w.startswith(b) for b in BANNED)})
             if bad: out.append(f'justFacts: {label} line uses spin words {bad}: "{t[:50]}"')
             if not URL.match(str(r.get("source", ""))): out.append(f'justFacts: {label} line has no https source: "{t[:50]}"')
+    if not short: out += claim_tests(b)
+    return out
+
+
+def claim_tests(b):
+    """Max 2026-12-17: any fact that tests a stated reason or claim in the story belongs in the block, even a small number ("every
+    fact's important, not just the big ones"). b["tests"] = [{"claim", "fact": index into facts, "noSource": bool}]: the stated
+    reason(s) the story turns on, each tied to the fact line that tests it. If no report gives the number, that fact line says so
+    ("No report we read counts ...") and the entry is marked noSource. A page or headlines video with no tests entry fails."""
+    facts, tests = b.get("facts") or [], b.get("tests") or []
+    if not tests: return ["justFacts: no tests entry: name the stated reason or claim the story turns on and the fact line that tests it (or a fact line saying no report gives the number, with noSource)"]
+    out = []
+    for t in tests:
+        claim, i = str(t.get("claim", "")).strip(), t.get("fact")
+        if not claim: out.append("justFacts: a tests entry names no claim")
+        elif not isinstance(i, int) or isinstance(i, bool) or not 0 <= i < len(facts): out.append(f'justFacts: the tests entry for "{claim[:40]}" points at no fact line (fact: {i})')
+        elif bool(NO_SOURCE.search(str(facts[i].get("text", "")))) != bool(t.get("noSource")):
+            out.append(f'justFacts: the tests entry for "{claim[:40]}" ' + ("is marked noSource but its fact line does not say no report gives the number" if t.get("noSource") else "points at a fact line that says no report gives the number, so mark it noSource"))
     return out
 
 
