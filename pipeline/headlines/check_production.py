@@ -141,8 +141,8 @@ def check_played_down(prod, beats):
     n, m = pd.get("n"), pd.get("of")
     if not (isinstance(n, int) and isinstance(m, int) and 0 < n <= m): return ["played_down needs integers n and of, 0 < n <= of"]
     errs = []
-    said = [b for b in beats[1:] if re.search(rf"\b({num_word(n)}|{n})\b", norm(b.get("line", ""))) and re.search(rf"\b({num_word(m)}|{m})\b", norm(b.get("line", ""))) and re.search(r"played (it )?down", norm(b.get("line", "")))]
-    if not said: errs.append(f'no beat voices the played-down count: a line must say "{num_word(n)} of {num_word(m)}" and "played it down"')
+    said = [b for b in beats[1:] if re.search(rf"\b({num_word(n)}|{n})\b", norm(b.get("line", ""))) and re.search(rf"\b({num_word(m)}|{m})\b", norm(b.get("line", ""))) and re.search(r"played (it |something )?down", norm(b.get("line", "")))]
+    if not said: errs.append(f'no beat voices the played-down count: a line must say "{num_word(n)} of {num_word(m)}" and "played it down" or "played something down"')
     else:
         shown = any(re.search(rf"\b{n} of {m}\b", norm(i.get("strip", "") or i.get("quote", ""))) for b in said for i in b.get("show", []))
         shown = shown or any(G.get("factrow") and i.get("g") == k for b in said for i in b.get("show", []) for k, G in prod["graphics"].items() if G.get("factrow") and re.search(rf"\b{n}\b", norm(G["factrow"].get("label", ""))))
@@ -150,12 +150,30 @@ def check_played_down(prod, beats):
     return errs
 
 
-def page_played_down(dd):
-    """(n, of) the page carries: dd.playedDown {n, of}, else 'N of M ... played it down' in the page body."""
+def rendered_text(html):
+    """The page's text after its own script filled the {{tokens}} (headless Chromium, the same engine the capture uses)."""
+    import subprocess, tempfile
+    with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False) as t: t.write(html)
+    js = ("const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage();"
+          "await p.goto('file://'+process.argv[1]);await p.waitForTimeout(800);console.log(await p.evaluate(()=>document.body.innerText));await b.close()})()")
+    r = subprocess.run(["node", "-e", js, t.name], capture_output=True, text=True, timeout=60)
+    return r.stdout if r.returncode == 0 else ""
+
+
+def page_played_down(dd, html="", story=None):
+    """(n, of) the page carries: dd.playedDown {n, of}, else 'N of M ... played it down' (or 'played something down', the
+    veto page's wording) in the page body or the rendered page text."""
     pd = dd.get("playedDown")
     if isinstance(pd, dict) and isinstance(pd.get("n"), int) and isinstance(pd.get("of"), int): return pd["n"], pd["of"]
-    mm = re.search(r"(\d+)\s+of\s+(\d+)[^.<]{0,60}played (?:it )?down", re.sub(r"<[^>]+>", " ", dd.get("bodyHtml", "")), re.I)
-    return (int(mm.group(1)), int(mm.group(2))) if mm else None
+    pat = r"(\d+)\s+of\s+(\d+)[^.<]{0,60}played (?:it |something )?down"
+    mm = re.search(pat, re.sub(r"<[^>]+>", " ", dd.get("bodyHtml", "")), re.I) or re.search(pat, re.sub(r"<[^>]+>", " ", html), re.I)
+    if mm: return int(mm.group(1)), int(mm.group(2))
+    # the veto page writes "{{PLAYED_DOWN}} of {{PLAYED_JUDGED}} reports played something down", filled when the page
+    # renders: read the count the way a reader sees it, from the rendered page text
+    if "{{PLAYED_DOWN}}" in html:
+        mm = re.search(pat, rendered_text(html), re.I)
+        if mm: return int(mm.group(1)), int(mm.group(2))
+    return None
 
 
 def check_page(prod, html, warns):
@@ -164,7 +182,7 @@ def check_page(prod, html, warns):
     dd, story = page_data(html)
     blob = norm(json.dumps([dd, story], ensure_ascii=False))
     members = story.get("members", [])
-    pp, pd = page_played_down(dd), prod.get("played_down", {})
+    pp, pd = page_played_down(dd, html, story), prod.get("played_down", {})
     if pp is None: E("the page carries no played-down count (dd.playedDown {n, of} or 'N of M ... played it down' in the body): fix the Deep Dive page, never the video; the run stops here")
     elif pd.get("waived"): E(f"played_down is waived but the page carries {pp[0]} of {pp[1]}: use it")
     elif (pd.get("n"), pd.get("of")) != pp: E(f"played_down {pd.get('n')} of {pd.get('of')} but the page says {pp[0]} of {pp[1]}")
