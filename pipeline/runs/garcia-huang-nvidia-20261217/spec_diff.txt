@@ -1,0 +1,24 @@
+spec_diff: spec-v1.json against /home/user/litmus-meter/pipeline/reference/spec-reference-v1.json
+  justified  answer_row: added: {"ducked": 0, "answered": []}  -- D1 duck reading (duck-read.mjs on duck-plan.json): 0 Ducked of 21 lines
+  justified  card.answers_page: added: "how"  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  card.columns: added: [{"speaker": "Robert Garcia", "name": "Robert Garcia", "role": "Representative,   -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  card.header: added: {"label": "Erin Burnett", "text": "At this point, can he keep running that compa  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  card.pages: added: [{"id": "lines", "title": "Line by line", "at": 0.0}, {"id": "used", "title": "W  -- v63+ card pages; at = seconds after close (the card is not in final.mp4: the friendly end screen replaces it)
+  justified  card.parts: added: false  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  card.receipts: added: {"Robert Garcia": []}  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  card.verdict: added: {"Robert Garcia": {"c": "u", "stamp": "Played it up", "line": "2 of 20 played it  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  clips: added: [{"speaker": "Erin Burnett", "at": 0.0, "question": true, "label": "Erin Burnett  -- v63 clips array: Burnett's question and Garcia's reply, so every caption sits under its own speaker's name; no cut by LITMUS
+  justified  endcard.note: missing (reference has it)  -- litmusreport.com (Max 2026-12-15: videos point people to litmusreport.com; producer.md step 5; the reference file still carries the older domain)
+  justified  endcard.url: "litmustimes.com" -> "litmusreport.com"  -- litmusreport.com (Max 2026-12-15: videos point people to litmusreport.com; producer.md step 5; the reference file still carries the older domain)
+  justified  hold.secs: 24.0 -> 18.2  -- build_spec.py --hold-still 12 sets the hold from the card pages; the old report card is not in final.mp4
+  justified  standing: added: {"source": "standing.json (F1, 3 runs, majority)", "claims": 8, "left_standing":  -- spec.standing: the F1 left-standing reading (standing.json), friendly format, producer.md step 4c
+  justified  template: "template-meter65.html" -> "template-meter66.html"  -- template-meter66.html, the template producer.md names; the reference file still says 65
+  justified  lines[].chips: line key the reference does not carry  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  lines[].id: line key the reference does not carry  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  lines[].marks: line key the reference does not carry  -- the underlines, written by add_marks.py from picks.json and word times (producer.md step 5a; the reference predates it)
+  justified  lines[].short: line key the reference does not carry  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  lines[].who: line key the reference does not carry  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  report.speakers: added  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  unused     deviations['endcard'] (nothing differs there; remove it)
+  unused     deviations['lines[].text'] (nothing differs there; remove it)
+PASS: 0 unjustified or failing, 20 justified

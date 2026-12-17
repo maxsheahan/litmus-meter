@@ -1,0 +1,126 @@
+{
+ "scored_at": "2026-12-17T12:58:47.371Z",
+ "cost_usd": 0,
+ "lines": {
+  "host-1": {
+   "status": "noclaim",
+   "score": 1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A broken setup to a question that neither enlarges nor shrinks anything.",
+   "reason": "A filler lead-in to a question that asserts nothing; \"you hear all of this\" uses no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "Congressman Garcia, you know, you hear all of this, just maybe the basic."
+  },
+  "host-2": {
+   "status": "noclaim",
+   "score": 1.3,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A transition pointing to a detail in Will's reporting before the question, with nothing made larger or smaller.",
+   "reason": "This is the anchor setting up her question; \"so important to think about\" is mild emphasis, not a claim.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "I was saying one thing in Will's reporting there, basic but so important to think about."
+  },
+  "host-5": {
+   "status": "scored",
+   "score": 1.4,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "The line gives a count credited to a named reporter about testimony and does not enlarge it with any verdict words.",
+   "reason": "A count credited to the correspondent (\"Will counts\") with quoted phrases, and putting the number first adds only slight emphasis.",
+   "devices": [
+    "Citing the record"
+   ],
+   "device_detail": [
+    {
+     "label": "Citing the record",
+     "kind": "move",
+     "words": "260 times, Will counts"
+    }
+   ],
+   "appeal": "logos",
+   "text": "260 times, Will counts, that he used \"I don't know\" or \"I don't recall\" in his testimony."
+  },
+  "host-6": {
+   "status": "scored",
+   "score": 2.5,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "The anchor makes a pointed charge by contrasting his memory with his \"I don't recall\" answers, without enlarging it past the line.",
+   "reason": "\"photographic memory,\" set against his 260 \"I don't recall\" answers, suggests evasion without saying so; \"a guy\" is mildly dismissive.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "This is a guy with a photographic memory."
+  },
+  "host-4": {
+   "status": "scored",
+   "score": 2.3,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "The line draws a conditional inference, \"if you wanted to blackmail them,\" from the previous line's point and does not state blackmail as fact.",
+   "reason": "The point about leverage is reasoned, but bringing in \"blackmail\" tilts it toward alarm, even though it is put as a hypothetical.",
+   "devices": [
+    "Raising the stakes"
+   ],
+   "device_detail": [
+    {
+     "label": "Raising the stakes",
+     "kind": "move",
+     "words": "if you wanted to blackmail them"
+    }
+   ],
+   "appeal": "logos",
+   "text": "And that's the definition of leverage, right, over somebody, if you wanted to blackmail them."
+  },
+  "host-3": {
+   "status": "scored",
+   "score": 2.4,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "She states a premise drawn from the reporting in plain words, with no absolute, epithet or catastrophe word.",
+   "reason": "A firm comparative claim about what Beijing knows, stated flatly with no source named and framed as \"so important\"",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "The Chinese government knows more about what Jensen Huang did and with whom than the U.S. government."
+  },
+  "host-8": {
+   "status": "scored",
+   "score": 1.4,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "An interviewer's plain question about whether he can keep running the company, with no enlargement or shrinking.",
+   "reason": "A plain open question about his fitness to lead, with only a mild tilt in \"At this point\" and no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "At this point, can he keep running that company effectively?"
+  },
+  "host-7": {
+   "status": "scored",
+   "score": 2.7,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "\"The whole reason\" gives his memory as the single cause of his job, which goes further than the line shows.",
+   "reason": "The sweeping \"the whole reason\" builds on \"photographic memory\" to suggest, without saying so, that his \"I don't recall\" answers are not believable.",
+   "devices": [
+    "Unsupported superlative"
+   ],
+   "device_detail": [
+    {
+     "label": "Unsupported superlative",
+     "kind": "fallacy",
+     "words": "the whole reason he's the CEO"
+    }
+   ],
+   "appeal": "logos",
+   "text": "That's the whole reason he's the CEO of Nvidia."
+  }
+ }
+}

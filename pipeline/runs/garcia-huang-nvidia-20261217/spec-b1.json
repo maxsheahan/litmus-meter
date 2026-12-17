@@ -1,0 +1,671 @@
+{
+ "template": "template-meter66.html",
+ "speaker": "Robert Garcia",
+ "occasion": "CNN, Erin Burnett OutFront \u00b7 Dec. 16, 2026",
+ "voice": {
+  "file": "clip.mp4",
+  "video": "clip.mp4",
+  "start": 0.0,
+  "end": 114.05,
+  "fade_out": 0.04,
+  "cut_note": "clip.mp4 = CNN's own video page 'Top Dem on Oversight Cmte: Huang should not be running Nvidia' (Erin Burnett OutFront, cnn.com/2026/12/16/politics/video/ebof-top-dem-huang-should-not-be-running-nvidia, the page's own HLS stream, 1920x1080), video seconds 4.95 to 119.45 (only 0 to 150 was downloaded, as src.mp4; clip second t = video 4.95 + t). Footage in at clip 0.00 (video 4.95), inside the 0.6 s silence (5 ms RMS under -38 dB) between Burnett's introduction ('...soon to be the chairman.') and 'Congressman Garcia', which starts at clip 0.57. Footage out: render23 closes the footage 0.4 s before voice.end, at clip 113.65 (video 118.60), inside the 0.59 s silence after 'to be answered.'; Burnett's next word ('Yeah') starts at clip 113.91 and is outside. The clip's sound is faded to silence over clip 113.56 to 113.60. No cut inside: one continuous take of the whole question and the whole answer. Caption line starts are on 10 ms RMS speech onsets in clip.wav where a silence precedes them, otherwise on Whisper word times. Dropped before the in point: Burnett's hand-off from Will Ripley's report and her introduction of Garcia. Dropped after: Burnett's reply (quoted on the end screen) and the rest of the interview."
+ },
+ "source_line": "Video and audio: CNN, December 16, 2026. Scored by the LITMUS meter on December 17.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "Erin Burnett",
+   "text": "Congressman Garcia, you know, you hear all of this, just maybe the basic.",
+   "at": 0.57,
+   "until": 4.05,
+   "who": "<b>Erin Burnett</b> CNN"
+  },
+  {
+   "speaker": "Erin Burnett",
+   "text": "I was saying one thing in Will's reporting there, basic but so important to think about.",
+   "at": 4.09,
+   "until": 9.2,
+   "who": "<b>Erin Burnett</b> CNN"
+  },
+  {
+   "speaker": "Erin Burnett",
+   "text": "The Chinese government knows more about what Jensen Huang did and with whom than the U.S. government.",
+   "at": 9.65,
+   "until": 16.08,
+   "who": "<b>Erin Burnett</b> CNN"
+  },
+  {
+   "speaker": "Erin Burnett",
+   "text": "And that's the definition of leverage, right, over somebody, if you wanted to blackmail them.",
+   "at": 16.46,
+   "until": 20.87,
+   "who": "<b>Erin Burnett</b> CNN"
+  },
+  {
+   "speaker": "Erin Burnett",
+   "text": "260 times, Will counts, that he used \"I don't know\" or \"I don't recall\" in his testimony.",
+   "at": 21.35,
+   "until": 25.81,
+   "who": "<b>Erin Burnett</b> CNN"
+  },
+  {
+   "speaker": "Erin Burnett",
+   "text": "This is a guy with a photographic memory.",
+   "at": 25.96,
+   "until": 27.35,
+   "who": "<b>Erin Burnett</b> CNN"
+  },
+  {
+   "speaker": "Erin Burnett",
+   "text": "That's the whole reason he's the CEO of Nvidia.",
+   "at": 27.88,
+   "until": 29.82,
+   "who": "<b>Erin Burnett</b> CNN"
+  },
+  {
+   "speaker": "Erin Burnett",
+   "text": "At this point, can he keep running that company effectively?",
+   "at": 30.06,
+   "until": 33.09,
+   "who": "<b>Erin Burnett</b> CNN"
+  },
+  {
+   "speaker": "Robert Garcia",
+   "text": "Absolutely not.",
+   "at": 35.2,
+   "until": 36.26,
+   "who": "<b>Robert Garcia</b> Representative, D-Calif.",
+   "chips": [],
+   "short": "Absolutely not",
+   "id": "nvidia-c1",
+   "claim": true,
+   "heat": 2.2,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "pathos",
+   "use": "plain"
+  },
+  {
+   "speaker": "Robert Garcia",
+   "text": "I mean, he should not be running the company at all.",
+   "at": 36.38,
+   "until": 38.28,
+   "who": "<b>Robert Garcia</b> Representative, D-Calif.",
+   "chips": [],
+   "short": "Should not run the company",
+   "id": "nvidia-c2",
+   "claim": true,
+   "heat": 2,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain"
+  },
+  {
+   "speaker": "Robert Garcia",
+   "text": "This is a national security crisis.",
+   "at": 38.75,
+   "until": 41.5,
+   "who": "<b>Robert Garcia</b> Representative, D-Calif.",
+   "chips": [],
+   "short": "A national security crisis",
+   "id": "nvidia-c3",
+   "claim": true,
+   "heat": 3,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": "Huang situation as a national security crisis",
+   "tag": {
+    "label": "Raising the stakes",
+    "kind": "move",
+    "words": "This is a national security crisis"
+   },
+   "appeal": "pathos",
+   "use": "bigger"
+  },
+  {
+   "speaker": "Robert Garcia",
+   "text": "This has serious national security implications for the United States, for our allies.",
+   "at": 41.9,
+   "until": 46.98,
+   "who": "<b>Robert Garcia</b> Representative, D-Calif.",
+   "chips": [],
+   "short": "Implications for U.S. and allies",
+   "id": "nvidia-c4",
+   "claim": true,
+   "heat": 1.9,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": "the national security danger of the Huang affair, to the US and allies",
+   "tag": {
+    "label": "Raising the stakes",
+    "kind": "move",
+    "words": "for the United States, for our allies"
+   },
+   "appeal": "logos",
+   "use": "plain"
+  },
+  {
+   "speaker": "Robert Garcia",
+   "text": "And let's be really clear.",
+   "at": 47.42,
+   "until": 49.17,
+   "who": "<b>Robert Garcia</b> Representative, D-Calif.",
+   "chips": [],
+   "short": "Let's be clear",
+   "id": "nvidia-c5",
+   "claim": false,
+   "heat": 1.3,
+   "status": "noclaim",
+   "call": null,
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": null,
+   "use": null
+  },
+  {
+   "speaker": "Robert Garcia",
+   "text": "We have someone that not just had this affair with a possible Chinese spy.",
+   "at": 49.26,
+   "until": 54.48,
+   "who": "<b>Robert Garcia</b> Representative, D-Calif.",
+   "chips": [],
+   "short": "Affair with a possible spy",
+   "id": "nvidia-c6",
+   "claim": true,
+   "heat": 2.2,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": {
+    "label": "Raising the stakes",
+    "kind": "move",
+    "words": "not just had this affair"
+   },
+   "appeal": "logos",
+   "use": "plain"
+  },
+  {
+   "speaker": "Robert Garcia",
+   "text": "He was having multiple affairs with other women from other countries.",
+   "at": 54.78,
+   "until": 59.24,
+   "who": "<b>Robert Garcia</b> Representative, D-Calif.",
+   "chips": [],
+   "short": "Multiple affairs, other countries",
+   "id": "nvidia-c7",
+   "claim": true,
+   "heat": 2.2,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": {
+    "label": "Raising the stakes",
+    "kind": "move",
+    "words": "multiple affairs with other women"
+   },
+   "appeal": "logos",
+   "use": "plain"
+  },
+  {
+   "speaker": "Robert Garcia",
+   "text": "And it's something that, by the way, was not disclosed.",
+   "at": 59.44,
+   "until": 62.04,
+   "who": "<b>Robert Garcia</b> Representative, D-Calif.",
+   "chips": [],
+   "short": "Not disclosed",
+   "id": "nvidia-c8",
+   "claim": true,
+   "heat": 1.5,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain"
+  },
+  {
+   "speaker": "Robert Garcia",
+   "text": "He had a national security clearance.",
+   "at": 62.04,
+   "until": 63.84,
+   "who": "<b>Robert Garcia</b> Representative, D-Calif.",
+   "chips": [],
+   "short": "Had a security clearance",
+   "id": "nvidia-c9",
+   "claim": true,
+   "heat": 1.3,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain"
+  },
+  {
+   "speaker": "Robert Garcia",
+   "text": "As part of that clearance, he should have just been disclosing all of this information, which he did not do.",
+   "at": 64.38,
+   "until": 70.41,
+   "who": "<b>Robert Garcia</b> Representative, D-Calif.",
+   "chips": [],
+   "short": "Should have disclosed it",
+   "id": "nvidia-c10",
+   "claim": true,
+   "heat": 1.6,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain"
+  },
+  {
+   "speaker": "Robert Garcia",
+   "text": "And so the questions here are really important.",
+   "at": 70.41,
+   "until": 73.76,
+   "who": "<b>Robert Garcia</b> Representative, D-Calif.",
+   "chips": [],
+   "short": "Questions are important",
+   "id": "nvidia-c11",
+   "claim": true,
+   "heat": 1.5,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain"
+  },
+  {
+   "speaker": "Robert Garcia",
+   "text": "The investigations are going to continue.",
+   "at": 74.22,
+   "until": 76.41,
+   "who": "<b>Robert Garcia</b> Representative, D-Calif.",
+   "chips": [],
+   "short": "Investigations will continue",
+   "id": "nvidia-c12",
+   "claim": true,
+   "heat": 1.2,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain"
+  },
+  {
+   "speaker": "Robert Garcia",
+   "text": "And what's the most outrageous is here you have the president who is invested himself.",
+   "at": 76.41,
+   "until": 82.45,
+   "who": "<b>Robert Garcia</b> Representative, D-Calif.",
+   "chips": [],
+   "short": "The president is invested",
+   "id": "nvidia-c13",
+   "claim": true,
+   "heat": 3,
+   "status": "scored",
+   "call": "overplaying",
+   "shrank": null,
+   "grew": "the president's personal investment",
+   "tag": null,
+   "appeal": "pathos",
+   "use": "bigger"
+  },
+  {
+   "speaker": "Robert Garcia",
+   "text": "He and his family are invested in Nvidia,",
+   "at": 82.52,
+   "until": 85.02,
+   "who": "<b>Robert Garcia</b> Representative, D-Calif.",
+   "chips": [],
+   "short": "His family is invested in Nvidia",
+   "id": "nvidia-c14",
+   "claim": true,
+   "heat": 1.5,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain"
+  },
+  {
+   "speaker": "Robert Garcia",
+   "text": "and they are the ones out there, particularly the president, defending him, saying that he should be rehired.",
+   "at": 85.41,
+   "until": 91.25,
+   "who": "<b>Robert Garcia</b> Representative, D-Calif.",
+   "chips": [],
+   "short": "The president defends him",
+   "id": "nvidia-c15",
+   "claim": true,
+   "heat": 2.6,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": "the president's self-interested defense of Huang",
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain"
+  },
+  {
+   "speaker": "Robert Garcia",
+   "text": "J.D. Vance calling into the board meeting.",
+   "at": 91.25,
+   "until": 93.42,
+   "who": "<b>Robert Garcia</b> Representative, D-Calif.",
+   "chips": [],
+   "short": "Vance called the board",
+   "id": "nvidia-c16",
+   "claim": true,
+   "heat": 1.6,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain"
+  },
+  {
+   "speaker": "Robert Garcia",
+   "text": "This is someone that should have been gone from the company, certainly not been back in charge,",
+   "at": 93.81,
+   "until": 98.87,
+   "who": "<b>Robert Garcia</b> Representative, D-Calif.",
+   "chips": [],
+   "short": "Should have been gone",
+   "id": "nvidia-c17",
+   "claim": true,
+   "heat": 2.3,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain"
+  },
+  {
+   "speaker": "Robert Garcia",
+   "text": "and we should be investigating his actions.",
+   "at": 99.41,
+   "until": 101.88,
+   "who": "<b>Robert Garcia</b> Representative, D-Calif.",
+   "chips": [],
+   "short": "Investigate his actions",
+   "id": "nvidia-c18",
+   "claim": true,
+   "heat": 2.2,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain"
+  },
+  {
+   "speaker": "Robert Garcia",
+   "text": "We have no idea exactly who this woman is, who Ms. Huang is.",
+   "at": 101.88,
+   "until": 105.75,
+   "who": "<b>Robert Garcia</b> Representative, D-Calif.",
+   "chips": [],
+   "short": "Who is Ms. Huang?",
+   "id": "nvidia-c19",
+   "claim": true,
+   "heat": 1.6,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain"
+  },
+  {
+   "speaker": "Robert Garcia",
+   "text": "We have no idea what information she may have taken from, not just, not just him, but about the company.",
+   "at": 106.15,
+   "until": 111.77,
+   "who": "<b>Robert Garcia</b> Representative, D-Calif.",
+   "chips": [],
+   "short": "What did she take?",
+   "id": "nvidia-c20",
+   "claim": true,
+   "heat": 2.2,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain"
+  },
+  {
+   "speaker": "Robert Garcia",
+   "text": "So a lot of questions to be answered.",
+   "at": 111.77,
+   "until": 113.65,
+   "who": "<b>Robert Garcia</b> Representative, D-Calif.",
+   "chips": [],
+   "short": "Questions to be answered",
+   "id": "nvidia-c21",
+   "claim": true,
+   "heat": 1.3,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": null,
+   "appeal": "logos",
+   "use": "plain"
+  }
+ ],
+ "card": {
+  "pages": [
+   {
+    "id": "lines",
+    "title": "Line by line",
+    "at": 0.0
+   },
+   {
+    "id": "used",
+    "title": "What he used",
+    "at": 10.0
+   },
+   {
+    "id": "how",
+    "title": "How he spoke",
+    "at": 18.0
+   }
+  ],
+  "columns": [
+   {
+    "speaker": "Robert Garcia",
+    "name": "Robert Garcia",
+    "role": "Representative, D-Calif.",
+    "answers": {
+     "ducked": 0,
+     "asked": 1
+    }
+   }
+  ],
+  "verdict": {
+   "Robert Garcia": {
+    "c": "u",
+    "stamp": "Played it up",
+    "line": "2 of 20 played it up."
+   }
+  },
+  "receipts": {
+   "Robert Garcia": []
+  },
+  "header": {
+   "label": "Erin Burnett",
+   "text": "At this point, can he keep running that company effectively?"
+  },
+  "answers_page": "how",
+  "parts": false,
+  "moves": true,
+  "lean": true,
+  "noUse": true,
+  "gap": 28
+ },
+ "target": {
+  "smaller": "",
+  "bigger": "the Huang affair as a national security crisis",
+  "source": "video-readings.json inflates_what for nvidia-3 ('This is a national security crisis.': 'Huang situation as a national security crisis'), one of the two lines read as made bigger (calls-3run.json, strict rule); the other is nvidia-13 ('the president's personal investment'). No line reads as made smaller.",
+  "scope": "line",
+  "from_at": 38.75
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmusreport.com"
+ },
+ "hold": {
+  "secs": 18.2
+ },
+ "reference_note": "Built from pipeline/reference/spec-reference-v1.json (Producer run garcia-huang-nvidia-20261217).",
+ "clips": [
+  {
+   "speaker": "Erin Burnett",
+   "at": 0.0,
+   "question": true,
+   "label": "Erin Burnett",
+   "who": "<b>Erin Burnett</b> CNN",
+   "answerer": "Robert Garcia",
+   "asked": "At this point, can he keep running that company effectively?"
+  },
+  {
+   "speaker": "Robert Garcia",
+   "at": 34.9,
+   "label": "Erin Burnett",
+   "who": "<b>Robert Garcia</b> Representative, D-Calif.",
+   "asked": "At this point, can he keep running that company effectively?"
+  }
+ ],
+ "answer_row": {
+  "ducked": 0,
+  "answered": []
+ },
+ "deviations": {
+  "card.answers_page": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.columns": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.header": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.parts": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.receipts": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.verdict": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].chips": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].short": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].who": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].id": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "report.speakers": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.pages": "v63+ card pages; at = seconds after close (the card is not in final.mp4: the friendly end screen replaces it)",
+  "clips": "v63 clips array: Burnett's question and Garcia's reply, so every caption sits under its own speaker's name; no cut by LITMUS",
+  "answer_row": "D1 duck reading (duck-read.mjs on duck-plan.json): 0 Ducked of 21 lines",
+  "template": "template-meter66.html, the template producer.md names; the reference file still says 65",
+  "lines[].marks": "the underlines, written by add_marks.py from picks.json and word times (producer.md step 5a; the reference predates it)",
+  "hold.secs": "build_spec.py --hold-still 12 sets the hold from the card pages; the old report card is not in final.mp4",
+  "endcard": "litmusreport.com (Max 2026-12-15: videos point people to litmusreport.com; producer.md step 5; the reference file still carries the older domain)",
+  "endcard.url": "litmusreport.com (Max 2026-12-15: videos point people to litmusreport.com; producer.md step 5; the reference file still carries the older domain)",
+  "endcard.note": "litmusreport.com (Max 2026-12-15: videos point people to litmusreport.com; producer.md step 5; the reference file still carries the older domain)",
+  "lines[].text": "rebuild 2 (audit v1 item 2): the caption of line 10 reads 'he should have just been disclosing'; the scored text in video-plan.json lacks 'just' (a filler word; CNN's captions drop it, three Whisper passes and the audio at clip 66.16 carry it)",
+  "standing": "spec.standing: the F1 left-standing reading (standing.json), friendly format, producer.md step 4c"
+ },
+ "asked": "At this point, can he keep running that company effectively?",
+ "report": {
+  "style": "Agrees, then escalates to alarm",
+  "heat": 3.5,
+  "band": "Running Hot",
+  "dims": [
+   [
+    "framing",
+    "How he framed it",
+    3.2,
+    false
+   ],
+   [
+    "language",
+    "Loaded words",
+    2.8,
+    false
+   ],
+   [
+    "sourcing",
+    "One-sided",
+    3,
+    false
+   ],
+   [
+    "fallacies",
+    "Faulty reasoning",
+    2.5,
+    true
+   ],
+   [
+    "structure",
+    "Built for effect",
+    3,
+    true
+   ]
+  ],
+  "fallacies": [
+   {
+    "name": "Ad hominem",
+    "words": "He and his family are invested in Nvidia,",
+    "def": "Attacks the person instead."
+   }
+  ],
+  "moves": [
+   {
+    "label": "Raising the stakes",
+    "n": 4
+   }
+  ],
+  "appeals": {
+   "facts": 17,
+   "trust": 0,
+   "emotion": 3
+  },
+  "hottest": {
+   "score": 3,
+   "text": "This is a national security crisis."
+  },
+  "use": {
+   "numbers": 17,
+   "narrower": 0,
+   "credit": 0,
+   "bigger": 2,
+   "plain": 18
+  },
+  "run": {
+   "dial": "video-dial.json",
+   "readings": "video-readings.json",
+   "verdict": "verdict.json"
+  }
+ }
+}

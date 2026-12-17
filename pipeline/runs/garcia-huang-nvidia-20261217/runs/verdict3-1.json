@@ -1,0 +1,75 @@
+{
+ "verdict": {
+  "score": 3.5,
+  "band": "Running Hot",
+  "base": 3.07,
+  "raised": [
+   "alarm before facts",
+   "loaded framing together with alarm before facts"
+  ],
+  "dims": {
+   "framing": 3.5,
+   "language": 3,
+   "sourcing": 3,
+   "fallacies": 2.5,
+   "structure": 3
+  },
+  "fallacies": [
+   {
+    "name": "Ad hominem",
+    "words": "He and his family are invested in Nvidia,",
+    "def": "Attacks the person, not the argument."
+   }
+  ]
+ },
+ "style_name": "Direct verdict, then crisis framing",
+ "summary_text": "The speaker said Jensen Huang should not be running Nvidia and described the matter as a national security crisis for the United States and its allies. The speaker said Huang had affairs with a woman described as a possible Chinese spy and with other women from other countries, and that he did not disclose this as his security clearance required. The speaker said the president and his family are invested in Nvidia and that the president defended Huang and supported his rehiring, and that J.D. Vance called into the board meeting. The speaker said investigations will continue and that it is not known who Ms. Huang is or what information she may have taken.",
+ "why": "The speaker answers directly, but verdict framing such as \"a national security crisis\" and \"the most outrageous\" and linking the president's defense to his investment raise the score; no opposing view appears.",
+ "line_stats": {
+  "lines": 20,
+  "score": 1.9,
+  "band": "Grounded",
+  "counts": {
+   "Proportionate": 3,
+   "Grounded": 14,
+   "Mixed Signals": 3,
+   "Running Hot": 0,
+   "Hyperbolic": 0
+  },
+  "hottest": [
+   {
+    "seq": 2,
+    "text": "This is a national security crisis.",
+    "score": 3,
+    "reason": "The bare verdict \"national security crisis\" raises the stakes but gives no specifics to back it."
+   },
+   {
+    "seq": 12,
+    "text": "And what's the most outrageous is here you have the president who is invested himself.",
+    "score": 3,
+    "reason": "The speaker's own verdict \"the most outrageous\" frames the charge before he states it, and the claim that the president is \"invested himself\" comes with no specifics."
+   },
+   {
+    "seq": 14,
+    "text": "and they are the ones out there, particularly the president, defending him, saying that he should be rehired.",
+    "score": 2.6,
+    "reason": "A plain charge that pairs the family's investment with the president defending Huang, framed by the mild pointing phrase \"they are the ones out there\""
+   }
+  ],
+  "calmest": [
+   {
+    "seq": 11,
+    "text": "The investigations are going to continue.",
+    "score": 1.2,
+    "reason": "A plain statement of intent with neutral wording and no loaded words."
+   },
+   {
+    "seq": 8,
+    "text": "He had a national security clearance.",
+    "score": 1.3,
+    "reason": "Plain factual statement with a neutral verb and no loaded words."
+   }
+  ]
+ },
+ "cost_usd": 0
+}

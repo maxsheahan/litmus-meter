@@ -1,0 +1,8 @@
+S1 PASS  1080x1920 30.00 fps, 150.067 s; intro 5.300 + body close 114.081 + end 30.667 = 150.048
+S2 PASS  mean luma diff vs each part's render: intro 0.1, intro end 0.1, body 0.0, body mid 0.1, end 0.0, end last 0.0
+S3 PASS  friendly intro: host's words "“…That's the whole reason he's the CEO of Nvidia. At this point, can he keep running that company effectively?”" found in the spec's host lines
+S4 PASS  bed under the intro vs the Straight bed file: lag +12 ms, correlation 0.87 (the take B hits are cut to this bed starting at 0)
+S5 PASS  18 of 18 end-screen hits within one frame of a music onset (median 9 ms)
+S6 PASS  -14.3 LUFS, true peak -2.1 dBTP
+S7 PASS  {"verdict": "PASS", "narration": "none", "file_end_s": 150.067, "tail_music_rms_dbfs": -36.3, "problems": []}
+check_spotlight: PASS

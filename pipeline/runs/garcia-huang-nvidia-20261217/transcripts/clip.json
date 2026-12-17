@@ -1,0 +1,483 @@
+{
+	"systeminfo": "WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | AMX_INT8 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "small",
+		"multilingual": false,
+		"vocab": 51864,
+		"audio": {
+			"ctx": 1500,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"text": {
+			"ctx": 448,
+			"state": 768,
+			"head": 12,
+			"layer": 12
+		},
+		"mels": 80,
+		"ftype": 1
+	},
+	"params": {
+		"model": "/root/shorts-env/models/ggml-small.en.bin",
+		"language": "en",
+		"translate": false
+	},
+	"result": {
+		"language": "en"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:02,000"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 2000
+			},
+			"text": " this is so important to think"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,000",
+				"to": "00:00:02,640"
+			},
+			"offsets": {
+				"from": 2000,
+				"to": 2640
+			},
+			"text": " about, but it's so important to"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:02,640",
+				"to": "00:00:06,080"
+			},
+			"offsets": {
+				"from": 2640,
+				"to": 6080
+			},
+			"text": " think about what's going on in"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,080",
+				"to": "00:00:07,280"
+			},
+			"offsets": {
+				"from": 6080,
+				"to": 7280
+			},
+			"text": " the U. S. Congressman Garcia."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:07,280",
+				"to": "00:00:08,240"
+			},
+			"offsets": {
+				"from": 7280,
+				"to": 8240
+			},
+			"text": " You know, you hear all of this"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:08,240",
+				"to": "00:00:08,800"
+			},
+			"offsets": {
+				"from": 8240,
+				"to": 8800
+			},
+			"text": " just maybe the basic. I was"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:08,800",
+				"to": "00:00:11,720"
+			},
+			"offsets": {
+				"from": 8800,
+				"to": 11720
+			},
+			"text": " saying one thing in Will's"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:11,720",
+				"to": "00:00:13,720"
+			},
+			"offsets": {
+				"from": 11720,
+				"to": 13720
+			},
+			"text": " reporting there. Basic but so"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:13,720",
+				"to": "00:00:15,280"
+			},
+			"offsets": {
+				"from": 13720,
+				"to": 15280
+			},
+			"text": " important to think about the"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:15,280",
+				"to": "00:00:15,880"
+			},
+			"offsets": {
+				"from": 15280,
+				"to": 15880
+			},
+			"text": " Chinese government knows more"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:15,880",
+				"to": "00:00:18,480"
+			},
+			"offsets": {
+				"from": 15880,
+				"to": 18480
+			},
+			"text": " about what Jensen Huang did and"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:18,480",
+				"to": "00:00:20,880"
+			},
+			"offsets": {
+				"from": 18480,
+				"to": 20880
+			},
+			"text": " with whom. Then the U. S"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:20,880",
+				"to": "00:00:22,320"
+			},
+			"offsets": {
+				"from": 20880,
+				"to": 22320
+			},
+			"text": " government. And that's the"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:22,320",
+				"to": "00:00:23,520"
+			},
+			"offsets": {
+				"from": 22320,
+				"to": 23520
+			},
+			"text": " definition of leverage right"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:23,520",
+				"to": "00:00:25,960"
+			},
+			"offsets": {
+				"from": 23520,
+				"to": 25960
+			},
+			"text": " over somebody if you wanted to"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:25,960",
+				"to": "00:00:27,720"
+			},
+			"offsets": {
+				"from": 25960,
+				"to": 27720
+			},
+			"text": " blackmail them 260 times will"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:27,720",
+				"to": "00:00:28,800"
+			},
+			"offsets": {
+				"from": 27720,
+				"to": 28800
+			},
+			"text": " counts that he used. I don't"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:28,800",
+				"to": "00:00:29,920"
+			},
+			"offsets": {
+				"from": 28800,
+				"to": 29920
+			},
+			"text": " know, or I don't recall in his"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:29,920",
+				"to": "00:00:35,720"
+			},
+			"offsets": {
+				"from": 29920,
+				"to": 35720
+			},
+			"text": " At this point, can he keep running that company effectively?"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:35,720",
+				"to": "00:00:36,720"
+			},
+			"offsets": {
+				"from": 35720,
+				"to": 36720
+			},
+			"text": " Absolutely not."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:36,720",
+				"to": "00:00:39,000"
+			},
+			"offsets": {
+				"from": 36720,
+				"to": 39000
+			},
+			"text": " I mean, he should not be running the company at all."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:39,000",
+				"to": "00:00:41,960"
+			},
+			"offsets": {
+				"from": 39000,
+				"to": 41960
+			},
+			"text": " This is a national security crisis."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:41,960",
+				"to": "00:00:47,840"
+			},
+			"offsets": {
+				"from": 41960,
+				"to": 47840
+			},
+			"text": " This has serious national security implications for the United States, for our allies."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:47,840",
+				"to": "00:00:49,440"
+			},
+			"offsets": {
+				"from": 47840,
+				"to": 49440
+			},
+			"text": " And let's be really clear."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:49,440",
+				"to": "00:00:54,800"
+			},
+			"offsets": {
+				"from": 49440,
+				"to": 54800
+			},
+			"text": " We have someone that not just had this affair with a possible Chinese spy."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:54,800",
+				"to": "00:00:59,600"
+			},
+			"offsets": {
+				"from": 54800,
+				"to": 59600
+			},
+			"text": " He was having multiple affairs with other women from other countries."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:59,600",
+				"to": "00:01:02,080"
+			},
+			"offsets": {
+				"from": 59600,
+				"to": 62080
+			},
+			"text": " And it's something that, by the way, was not disclosed."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:02,080",
+				"to": "00:01:04,460"
+			},
+			"offsets": {
+				"from": 62080,
+				"to": 64460
+			},
+			"text": " He had a national security clearance."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:04,460",
+				"to": "00:01:08,760"
+			},
+			"offsets": {
+				"from": 64460,
+				"to": 68760
+			},
+			"text": " As part of that clearance, he should have been disclosing all of this information, which"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:08,760",
+				"to": "00:01:10,500"
+			},
+			"offsets": {
+				"from": 68760,
+				"to": 70500
+			},
+			"text": " he did not do."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:10,500",
+				"to": "00:01:14,320"
+			},
+			"offsets": {
+				"from": 70500,
+				"to": 74320
+			},
+			"text": " And so the questions here are really important."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:14,320",
+				"to": "00:01:16,740"
+			},
+			"offsets": {
+				"from": 74320,
+				"to": 76740
+			},
+			"text": " The investigations are going to continue."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:16,740",
+				"to": "00:01:22,560"
+			},
+			"offsets": {
+				"from": 76740,
+				"to": 82560
+			},
+			"text": " And what's the most outrageous is that here you have the president who has invested himself."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:22,560",
+				"to": "00:01:25,640"
+			},
+			"offsets": {
+				"from": 82560,
+				"to": 85640
+			},
+			"text": " He and his family are invested in NVIDIA."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:25,640",
+				"to": "00:01:29,780"
+			},
+			"offsets": {
+				"from": 85640,
+				"to": 89780
+			},
+			"text": " And they are the ones out there, and particularly the president, defending him, saying that"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:29,780",
+				"to": "00:01:34,060"
+			},
+			"offsets": {
+				"from": 89780,
+				"to": 94060
+			},
+			"text": " he should be rehired, J.D. Vance calling him to the board meeting."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:34,060",
+				"to": "00:01:38,260"
+			},
+			"offsets": {
+				"from": 94060,
+				"to": 98260
+			},
+			"text": " This is someone that should have been gone from the company, certainly not been back"
+		},
+		{
+			"timestamps": {
+				"from": "00:01:38,260",
+				"to": "00:01:41,980"
+			},
+			"offsets": {
+				"from": 98260,
+				"to": 101980
+			},
+			"text": " in charge, and we should be investigating his actions."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:41,980",
+				"to": "00:01:46,220"
+			},
+			"offsets": {
+				"from": 101980,
+				"to": 106220
+			},
+			"text": " We have no idea exactly who this woman is, who Ms. Wong is."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:46,220",
+				"to": "00:01:51,820"
+			},
+			"offsets": {
+				"from": 106220,
+				"to": 111820
+			},
+			"text": " We have no idea what information she may have taken from not just him, but about the company."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:51,820",
+				"to": "00:01:53,380"
+			},
+			"offsets": {
+				"from": 111820,
+				"to": 113380
+			},
+			"text": " So a lot of questions will be answered."
+		}
+	]
+}

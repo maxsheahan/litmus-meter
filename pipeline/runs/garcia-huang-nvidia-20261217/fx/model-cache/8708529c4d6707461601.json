@@ -1,0 +1,866 @@
+{
+ "answer": {
+  "interviewer": {
+   "utterances": [
+    {
+     "id": "U001",
+     "function": "context"
+    },
+    {
+     "id": "U002",
+     "function": "context"
+    },
+    {
+     "id": "U003",
+     "function": "own_assertion"
+    },
+    {
+     "id": "U004",
+     "function": "own_assertion"
+    },
+    {
+     "id": "U005",
+     "function": "own_assertion"
+    },
+    {
+     "id": "U006",
+     "function": "context"
+    },
+    {
+     "id": "U007",
+     "function": "own_assertion"
+    },
+    {
+     "id": "U008",
+     "function": "own_assertion"
+    },
+    {
+     "id": "U009",
+     "function": "direct_question"
+    }
+   ],
+   "question": {
+    "request_ids": [
+     "U009"
+    ],
+    "central_request": "Say whether Huang can still run Nvidia effectively given the reported leverage and his testimony.",
+    "subquestions": [
+     "Can Huang keep running Nvidia effectively at this point?"
+    ],
+    "requests": {
+     "facts": false,
+     "explanation": false,
+     "justification": false,
+     "reaction": true,
+     "commitment": false
+    },
+    "time_frame": "Present, after the Dec. 3 testimony",
+    "embedded_assumptions": [
+     "China holds leverage over Huang",
+     "His memory lapses in testimony were not genuine",
+     "His memory is why he is CEO"
+    ],
+    "premises": [
+     {
+      "text": "The Chinese government knows more about Huang's conduct than the U.S. government does",
+      "status": "unsupported",
+      "attributed_to": null,
+      "interviewer_adopts": true
+     },
+     {
+      "text": "That knowledge is leverage that could be used to blackmail him",
+      "status": "contested",
+      "attributed_to": null,
+      "interviewer_adopts": true
+     },
+     {
+      "text": "Huang said 'I don't know' or 'I don't recall' 260 times in his testimony",
+      "status": "attributed",
+      "attributed_to": "Will Ripley",
+      "interviewer_adopts": false
+     },
+     {
+      "text": "Huang has a photographic memory, and it is the whole reason he is CEO",
+      "status": "unsupported",
+      "attributed_to": null,
+      "interviewer_adopts": true
+     }
+    ],
+    "alternative_readings": [
+     "Asks whether the board's reinstatement was a sound decision",
+     "Asks whether the blackmail risk makes him unfit"
+    ],
+    "type": "confirmation",
+    "directness": "direct",
+    "framing": {
+     "label": "leading",
+     "secondary": [
+      "embedded_assumption",
+      "contestable_premise"
+     ],
+     "note": "Sets up blackmail leverage and memory premises before asking"
+    },
+    "specificity": "specific",
+    "answerability": "clear_opportunity",
+    "difficulty": "easy",
+    "target": "Huang's fitness as CEO"
+   },
+   "assertions": [
+    {
+     "utterance_ids": [
+      "U003",
+      "U004"
+     ],
+     "quote": "The Chinese government knows more about what Jensen Huang did and with whom than the U.S.",
+     "ph_raw": 2.8,
+     "emphasis": "overplay",
+     "fallacy": null,
+     "note": "Stated as fact; no source for the comparison is given in this turn."
+    },
+    {
+     "utterance_ids": [
+      "U005"
+     ],
+     "quote": "that's the definition of leverage, right, over somebody, if you wanted to blackmail them",
+     "ph_raw": 3,
+     "emphasis": "overplay",
+     "fallacy": null,
+     "note": "Frames the reported knowledge as blackmail leverage; conditional wording tempers it."
+    },
+    {
+     "utterance_ids": [
+      "U007"
+     ],
+     "quote": "This is a guy with a photographic memory.",
+     "ph_raw": 2.4,
+     "emphasis": "neutral",
+     "fallacy": null,
+     "note": "Factual-sounding descriptor with no source; sets up the memory-lapse contrast."
+    },
+    {
+     "utterance_ids": [
+      "U008"
+     ],
+     "quote": "That's the whole reason he's the CEO of Nvidia.",
+     "ph_raw": 3.2,
+     "emphasis": "overplay",
+     "fallacy": null,
+     "note": "Sweeping causal claim about why he is CEO; reads as rhetorical emphasis."
+    }
+   ],
+   "relation_to_previous": {
+    "label": "opening_question",
+    "refers_to": [],
+    "note": "First exchange; follows the Ripley report aired just before."
+   }
+  },
+  "answer": {
+   "units": [
+    {
+     "id": "a1",
+     "utterance_ids": [
+      "U010",
+      "U011"
+     ],
+     "function": "claim",
+     "ph": {
+      "raw": 2.7,
+      "features": [
+       {
+        "quote": "Absolutely",
+        "family": "certainty",
+        "functions": true
+       },
+       {
+        "quote": "all",
+        "family": "absolute",
+        "functions": true
+       }
+      ],
+      "contextual_note": "Categorical verdict, delivered as a direct answer to a yes/no question."
+     },
+     "emphasis": [],
+     "appeal": {
+      "primary": "none",
+      "secondary": [],
+      "descriptor": "Direct verdict",
+      "quote": "he should not be running the company at all",
+      "function": "Gives the requested judgment before any reasons.",
+      "note": "Position statement; reasons follow in later units.",
+      "confidence": "medium"
+     },
+     "fallacy": {
+      "status": "no_argument",
+      "name": null,
+      "argument": "",
+      "premises": [],
+      "conclusion": "Huang should not run Nvidia",
+      "relation": "",
+      "defect": "",
+      "strongest_alternative": "A direct answer with reasons given afterward",
+      "context_resolves": true,
+      "words": [],
+      "complete_after": null,
+      "note": "Bare verdict; reasons come in a3 and a5."
+     },
+     "devices": [],
+     "claims": [
+      {
+       "id": "c1",
+       "quote": "he should not be running the company at all",
+       "type": "opinion",
+       "checkable": false,
+       "materiality": "high",
+       "invites_scrutiny": false,
+       "evidence": {
+        "class": "opinion",
+        "mentioned": null,
+        "supplied": false,
+        "relevant": "not_applicable",
+        "sufficient": "not_applicable",
+        "note": "A normative judgment; reasons follow in later units."
+       }
+      }
+     ]
+    },
+    {
+     "id": "a2",
+     "utterance_ids": [
+      "U012",
+      "U013"
+     ],
+     "function": "claim",
+     "ph": {
+      "raw": 3.4,
+      "features": [
+       {
+        "quote": "crisis",
+        "family": "catastrophe",
+        "functions": true
+       }
+      ],
+      "contextual_note": "National security is a serious subject, but 'crisis' is asserted without specifics here."
+     },
+     "emphasis": [
+      {
+       "direction": "overplay",
+       "basis": "observable_language",
+       "target": "national security stakes",
+       "words": "This is a national security crisis",
+       "reference_point": null,
+       "note": "Amplifying label; scale not shown in this unit."
+      }
+     ],
+     "appeal": {
+      "primary": "emotion",
+      "secondary": [],
+      "descriptor": "Security alarm",
+      "quote": "This has serious national security implications for the United States, for our allies.",
+      "function": "Raises stakes to support the removal verdict.",
+      "note": "Relies on alarm about security rather than detail.",
+      "confidence": "medium"
+     },
+     "fallacy": {
+      "status": "no_argument",
+      "name": null,
+      "argument": "",
+      "premises": [],
+      "conclusion": "",
+      "relation": "",
+      "defect": "",
+      "strongest_alternative": "Stakes-setting statement later backed by a3",
+      "context_resolves": true,
+      "words": [],
+      "complete_after": null,
+      "note": "Assertion of stakes without inference."
+     },
+     "devices": [
+      {
+       "name": "Repetition",
+       "words": "national security implications"
+      }
+     ],
+     "claims": [
+      {
+       "id": "c2",
+       "quote": "This is a national security crisis.",
+       "type": "value_judgment",
+       "checkable": false,
+       "materiality": "high",
+       "invites_scrutiny": true,
+       "evidence": {
+        "class": "opinion",
+        "mentioned": null,
+        "supplied": false,
+        "relevant": "not_applicable",
+        "sufficient": "not_applicable",
+        "note": "Characterization; no specifics given in this unit."
+       }
+      }
+     ]
+    },
+    {
+     "id": "a3",
+     "utterance_ids": [
+      "U014",
+      "U015",
+      "U016",
+      "U017",
+      "U018",
+      "U019"
+     ],
+     "function": "argument",
+     "ph": {
+      "raw": 2.3,
+      "features": [
+       {
+        "quote": "just",
+        "family": "bounded",
+        "functions": false
+       },
+       {
+        "quote": "just",
+        "family": "bounded",
+        "functions": false
+       },
+       {
+        "quote": "all",
+        "family": "scope_inflation",
+        "functions": true
+       }
+      ],
+      "contextual_note": "Mostly plain factual statements; 'just' is additive here, not minimizing."
+     },
+     "emphasis": [
+      {
+       "direction": "overplay",
+       "basis": "observable_language",
+       "target": "scope of affairs",
+       "words": "not just had this affair with a possible Chinese spy",
+       "reference_point": null,
+       "note": "Widens the issue from one relationship to several."
+      }
+     ],
+     "appeal": {
+      "primary": "reasoning",
+      "secondary": [
+       "trust"
+      ],
+      "descriptor": "Clearance disclosure duty",
+      "quote": "As part of that clearance, he should have just been disclosing all of this information, which he did not do.",
+      "function": "Links the clearance to a duty and a breach.",
+      "note": "Rule-based inference; the rule is not cited.",
+      "confidence": "medium"
+     },
+     "fallacy": {
+      "status": "none",
+      "name": null,
+      "argument": "Huang held a clearance, clearance requires disclosure, he did not disclose, so he is unfit.",
+      "premises": [
+       "He had a clearance",
+       "Clearance requires disclosure",
+       "He did not disclose"
+      ],
+      "conclusion": "He should not run the company",
+      "relation": "Breach of a disclosure duty is offered as grounds for removal",
+      "defect": "",
+      "strongest_alternative": "Valid if the premises hold",
+      "context_resolves": true,
+      "words": [],
+      "complete_after": "U019",
+      "note": "Rests on unverified factual premises, not a reasoning defect."
+     },
+     "devices": [
+      {
+       "name": "Selective emphasis",
+       "words": "not just had this affair with a possible Chinese spy"
+      }
+     ],
+     "claims": [
+      {
+       "id": "c3",
+       "quote": "He was having multiple affairs with other women from other countries.",
+       "type": "factual",
+       "checkable": true,
+       "materiality": "high",
+       "invites_scrutiny": true,
+       "evidence": {
+        "class": "unsupported_assertion",
+        "mentioned": null,
+        "supplied": false,
+        "relevant": "unclear",
+        "sufficient": "no",
+        "note": "The preceding CNN report is not cited here; no detail given."
+       }
+      },
+      {
+       "id": "c4",
+       "quote": "He had a national security clearance.",
+       "type": "factual",
+       "checkable": true,
+       "materiality": "high",
+       "invites_scrutiny": true,
+       "evidence": {
+        "class": "unsupported_assertion",
+        "mentioned": null,
+        "supplied": false,
+        "relevant": "yes",
+        "sufficient": "no",
+        "note": "Stated flatly; type and status of clearance not given."
+       }
+      },
+      {
+       "id": "c5",
+       "quote": "he should have just been disclosing all of this information, which he did not do",
+       "type": "legal",
+       "checkable": true,
+       "materiality": "high",
+       "invites_scrutiny": true,
+       "evidence": {
+        "class": "unsupported_assertion",
+        "mentioned": null,
+        "supplied": false,
+        "relevant": "yes",
+        "sufficient": "no",
+        "note": "No rule or filing cited for the duty or the nondisclosure."
+       }
+      }
+     ]
+    },
+    {
+     "id": "a4",
+     "utterance_ids": [
+      "U020",
+      "U021"
+     ],
+     "function": "transition",
+     "ph": {
+      "raw": 1.6,
+      "features": [],
+      "contextual_note": "Plain forward-looking statement."
+     },
+     "emphasis": [],
+     "appeal": {
+      "primary": "none",
+      "secondary": [],
+      "descriptor": "Ongoing inquiry",
+      "quote": "The investigations are going to continue.",
+      "function": "Signals continuing oversight.",
+      "note": "Statement of expectation.",
+      "confidence": "medium"
+     },
+     "fallacy": {
+      "status": "no_argument",
+      "name": null,
+      "argument": "",
+      "premises": [],
+      "conclusion": "",
+      "relation": "",
+      "defect": "",
+      "strongest_alternative": "Plain statement",
+      "context_resolves": true,
+      "words": [],
+      "complete_after": null,
+      "note": "No inference."
+     },
+     "devices": [],
+     "claims": [
+      {
+       "id": "c6",
+       "quote": "The investigations are going to continue.",
+       "type": "prediction",
+       "checkable": true,
+       "materiality": "low",
+       "invites_scrutiny": false,
+       "evidence": {
+        "class": "opinion",
+        "mentioned": null,
+        "supplied": false,
+        "relevant": "not_applicable",
+        "sufficient": "not_applicable",
+        "note": "Guest is a ranking committee member; prediction is within his remit."
+       }
+      }
+     ]
+    },
+    {
+     "id": "a5",
+     "utterance_ids": [
+      "U022",
+      "U023",
+      "U024",
+      "U025",
+      "U026"
+     ],
+     "function": "argument",
+     "ph": {
+      "raw": 3.3,
+      "features": [
+       {
+        "quote": "most",
+        "family": "superlative",
+        "functions": true
+       },
+       {
+        "quote": "out there",
+        "family": "hedge",
+        "functions": false
+       },
+       {
+        "quote": "certainly",
+        "family": "certainty",
+        "functions": true
+       }
+      ],
+      "contextual_note": "'Most outrageous' is a verdict word; the conflict-of-interest point is concrete."
+     },
+     "emphasis": [
+      {
+       "direction": "overplay",
+       "basis": "observable_language",
+       "target": "president's role in defending Huang",
+       "words": "what's the most outrageous",
+       "reference_point": null,
+       "note": "Ranks this as the worst part."
+      }
+     ],
+     "appeal": {
+      "primary": "emotion",
+      "secondary": [
+       "reasoning"
+      ],
+      "descriptor": "Outrage, conflict of interest",
+      "quote": "what's the most outrageous is here you have the president who is invested himself",
+      "function": "Frames the president's stake as a conflict of interest.",
+      "note": "Indignation carries the point; a financial-interest claim is implied.",
+      "confidence": "medium"
+     },
+     "fallacy": {
+      "status": "none",
+      "name": null,
+      "argument": "The president and family hold Nvidia stakes and press for his return, so their stance is self-interested.",
+      "premises": [
+       "Trump family is invested in Nvidia",
+       "They defend Huang"
+      ],
+      "conclusion": "Huang should be gone and the president's actions investigated",
+      "relation": "Financial interest is offered as reason to scrutinize",
+      "defect": "",
+      "strongest_alternative": "Reasonable conflict-of-interest argument if the premises hold",
+      "context_resolves": true,
+      "words": [],
+      "complete_after": "U026",
+      "note": "Premises unsupported here but the inference is not defective."
+     },
+     "devices": [
+      {
+       "name": "Motive attribution",
+       "words": "He and his family are invested in Nvidia"
+      }
+     ],
+     "claims": [
+      {
+       "id": "c7",
+       "quote": "He and his family are invested in Nvidia",
+       "type": "factual",
+       "checkable": true,
+       "materiality": "high",
+       "invites_scrutiny": true,
+       "evidence": {
+        "class": "unsupported_assertion",
+        "mentioned": null,
+        "supplied": false,
+        "relevant": "yes",
+        "sufficient": "no",
+        "note": "No holdings or disclosures cited."
+       }
+      },
+      {
+       "id": "c8",
+       "quote": "Vance calling into the board meeting",
+       "type": "factual",
+       "checkable": true,
+       "materiality": "medium",
+       "invites_scrutiny": true,
+       "evidence": {
+        "class": "unsupported_assertion",
+        "mentioned": null,
+        "supplied": false,
+        "relevant": "yes",
+        "sufficient": "no",
+        "note": "Reported event stated without source."
+       }
+      },
+      {
+       "id": "c9",
+       "quote": "they are the ones out there, particularly the president, defending him, saying that he should be rehired",
+       "type": "factual",
+       "checkable": true,
+       "materiality": "medium",
+       "invites_scrutiny": true,
+       "evidence": {
+        "class": "unsupported_assertion",
+        "mentioned": null,
+        "supplied": false,
+        "relevant": "yes",
+        "sufficient": "no",
+        "note": "No statements quoted or dated."
+       }
+      }
+     ]
+    },
+    {
+     "id": "a6",
+     "utterance_ids": [
+      "U027",
+      "U028",
+      "U029",
+      "U030"
+     ],
+     "function": "claim",
+     "ph": {
+      "raw": 2.4,
+      "features": [
+       {
+        "quote": "just",
+        "family": "bounded",
+        "functions": false
+       },
+       {
+        "quote": "just",
+        "family": "bounded",
+        "functions": false
+       }
+      ],
+      "contextual_note": "Uncertainty framing; 'just' is additive, not minimizing."
+     },
+     "emphasis": [
+      {
+       "direction": "overplay",
+       "basis": "observable_language",
+       "target": "unknowns about the woman",
+       "words": "We have no idea what information she may have taken",
+       "reference_point": null,
+       "note": "Stresses scale of unknown risk, including to the company."
+      }
+     ],
+     "appeal": {
+      "primary": "emotion",
+      "secondary": [
+       "reasoning"
+      ],
+      "descriptor": "Fear of the unknown",
+      "quote": "We have no idea what information she may have taken from, not just, not just him, but about the company.",
+      "function": "Uses uncertainty to support the removal verdict.",
+      "note": "Argues from what is not known.",
+      "confidence": "medium"
+     },
+     "fallacy": {
+      "status": "possible",
+      "name": "Appeal to ignorance",
+      "argument": "Because we do not know what she took, the risk is serious enough to remove him.",
+      "premises": [
+       "The woman's identity and data access are unknown"
+      ],
+      "conclusion": "Huang should be removed and investigated",
+      "relation": "Unknowns are treated as grounds for severity",
+      "defect": "Absence of information is treated as support for a harmful inference",
+      "strongest_alternative": "A fair call for investigation given real unknowns",
+      "context_resolves": false,
+      "words": [
+       "We have no idea exactly who this woman is",
+       "We have no idea what information she may have taken"
+      ],
+      "complete_after": "U030",
+      "note": "Reads more as call for inquiry; 'may have' hedges."
+     },
+     "devices": [],
+     "claims": [
+      {
+       "id": "c10",
+       "quote": "We have no idea exactly who this woman is",
+       "type": "factual",
+       "checkable": true,
+       "materiality": "medium",
+       "invites_scrutiny": false,
+       "evidence": {
+        "class": "opinion",
+        "mentioned": null,
+        "supplied": false,
+        "relevant": "yes",
+        "sufficient": "unclear",
+        "note": "Statement of what is publicly known; senators' view is in background only."
+       }
+      }
+     ]
+    }
+   ],
+   "responsiveness": {
+    "progression": [
+     {
+      "after": "U011",
+      "state": "answered",
+      "addressed": [
+       "Can he keep running Nvidia effectively"
+      ],
+      "unresolved": []
+     },
+     {
+      "after": "U019",
+      "state": "answered",
+      "addressed": [
+       "Can he keep running Nvidia effectively",
+       "Reasons for removal"
+      ],
+      "unresolved": [
+       "Blackmail leverage premise"
+      ]
+     },
+     {
+      "after": "U030",
+      "state": "answered",
+      "addressed": [
+       "Can he keep running Nvidia effectively",
+       "Reasons for removal"
+      ],
+      "unresolved": [
+       "Blackmail leverage premise",
+       "Memory lapses in testimony"
+      ]
+     }
+    ],
+    "final": {
+     "state": "answered",
+     "addressed": [
+      "Direct verdict on whether he can keep running Nvidia",
+      "Security and disclosure grounds"
+     ],
+     "unresolved": [
+      "Effectiveness as operator",
+      "Leverage and memory premises"
+     ],
+     "explanation": "Guest answers 'Absolutely not' at once and gives reasons; he does not engage the memory or operating-effectiveness framing."
+    }
+   }
+  },
+  "follow_through": {
+   "available": "no_next_turn_in_source",
+   "next_turn_utterance_ids": [],
+   "per_claim": [
+    {
+     "claim_id": "c2",
+     "action": "opportunity_unavailable_in_source",
+     "note": "No next turn in source."
+    },
+    {
+     "claim_id": "c3",
+     "action": "opportunity_unavailable_in_source",
+     "note": "Segment ends with the answer; no interviewer turn follows."
+    },
+    {
+     "claim_id": "c4",
+     "action": "opportunity_unavailable_in_source",
+     "note": "No next turn in source."
+    },
+    {
+     "claim_id": "c5",
+     "action": "opportunity_unavailable_in_source",
+     "note": "No next turn in source."
+    },
+    {
+     "claim_id": "c7",
+     "action": "opportunity_unavailable_in_source",
+     "note": "No next turn in source."
+    },
+    {
+     "claim_id": "c8",
+     "action": "opportunity_unavailable_in_source",
+     "note": "No next turn in source."
+    },
+    {
+     "claim_id": "c9",
+     "action": "opportunity_unavailable_in_source",
+     "note": "No next turn in source."
+    }
+   ],
+   "unanswered_component": {
+    "pursued": null,
+    "note": "No next turn exists in the source, so pursuit cannot be judged."
+   }
+  },
+  "missed_opportunities": [],
+  "unresolved": [
+   {
+    "text": "What rule required Huang to disclose the affairs?",
+    "priority": 1,
+    "refers_to": [
+     "c5"
+    ],
+    "kind": "unsupported_claim"
+   },
+   {
+    "text": "What shows Huang held a clearance and did not report?",
+    "priority": 1,
+    "refers_to": [
+     "c4",
+     "c5"
+    ],
+    "kind": "unsupported_claim"
+   },
+   {
+    "text": "What evidence shows multiple affairs with women abroad?",
+    "priority": 2,
+    "refers_to": [
+     "c3"
+    ],
+    "kind": "unsupported_claim"
+   },
+   {
+    "text": "What is the basis for the president's family stake in Nvidia?",
+    "priority": 2,
+    "refers_to": [
+     "c7"
+    ],
+    "kind": "unsupported_claim"
+   },
+   {
+    "text": "Does China know more than the U.S. government does?",
+    "priority": 2,
+    "refers_to": [
+     "previous_answer"
+    ],
+    "kind": "contested_premise"
+   },
+   {
+    "text": "Was Huang's memory-lapse testimony evasive or genuine?",
+    "priority": 3,
+    "refers_to": [
+     "previous_answer"
+    ],
+    "kind": "contested_premise"
+   }
+  ]
+ },
+ "usage": {
+  "model_usage": {
+   "claude-sonnet-5-5": {
+    "inputTokens": 4,
+    "outputTokens": 16107,
+    "cacheReadInputTokens": 25293,
+    "cacheCreationInputTokens": 12848,
+    "webSearchRequests": 0,
+    "costUSD": 0.2149993,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 2653,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 12848,
+    "canonicalModel": "claude-sonnet-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "cost_usd": 0.2149993
+ },
+ "user": "INTERVIEW: Garcia on whether Jensen Huang can keep running Nvidia. Erin Burnett OutFront, CNN, 2026-12-16.\nSPEAKERS: Erin Burnett (interviewer, CNN); Robert Garcia (guest, U.S. Representative, D-Calif.)\nBACKGROUND (from the editor, not from a speaker): Nvidia CEO Jensen Huang testified to the Senate Banking Committee on Dec. 3 about Nvidia chips reaching China and his affair with a businesswoman senators called a possible Chinese agent; the board removed him and he was reinstated. Just before this, CNN aired a report by Will Ripley from Taipei on new details of Huang's affairs. Garcia is the top Democrat on the House Oversight Committee.\nSOURCE: CNN's own published video of the segment (Erin Burnett OutFront), clip seconds 0 to 114; caption words from Whisper small.en passes read against CNN's own captions, word times from the Whisper word pass moved to measured speech onsets The source runs 114 s and is the complete segment as published; nothing before or after it is available. The video excerpt shows source seconds 0.0-114.1.\nEXCHANGE: E1. PREVIOUSLY: This is the first exchange.\nLEDGER OF EARLIER CLAIMS (id: speaker: quote [status so far]):\n  (none)\n\nINTERVIEWER TURN:\nU001 Erin Burnett (interviewer): Congressman Garcia, you know, you hear all of this, just maybe the basic.  [candidates: absolute: \"all\"; minimizer: \"just\"; hedge: \"maybe\"]\nU002 Erin Burnett (interviewer): I was saying one thing in Will's reporting there, basic but so important to think about.\nU003 Erin Burnett (interviewer): The Chinese government knows more about what Jensen Huang did and with whom than the U.S.\nU004 Erin Burnett (interviewer): government.\nU005 Erin Burnett (interviewer): And that's the definition of leverage, right, over somebody, if you wanted to blackmail them.\nU006 Erin Burnett (interviewer): 260 times, Will counts, that he used \"I don't know\" or \"I don't recall\" in his testimony.\nU007 Erin Burnett (interviewer): This is a guy with a photographic memory.\nU008 Erin Burnett (interviewer): That's the whole reason he's the CEO of Nvidia.\nU009 Erin Burnett (interviewer): At this point, can he keep running that company effectively?\n\nANSWER:\nU010 Robert Garcia (guest): Absolutely not.  [candidates: absolute: \"absolutely\"]\nU011 Robert Garcia (guest): I mean, he should not be running the company at all.  [candidates: absolute: \"all\"]\nU012 Robert Garcia (guest): This is a national security crisis.  [candidates: catastrophe: \"crisis\"]\nU013 Robert Garcia (guest): This has serious national security implications for the United States, for our allies.\nU014 Robert Garcia (guest): And let's be really clear.\nU015 Robert Garcia (guest): We have someone that not just had this affair with a possible Chinese spy.  [candidates: minimizer: \"just\"]\nU016 Robert Garcia (guest): He was having multiple affairs with other women from other countries.\nU017 Robert Garcia (guest): And it's something that, by the way, was not disclosed.\nU018 Robert Garcia (guest): He had a national security clearance.\nU019 Robert Garcia (guest): As part of that clearance, he should have just been disclosing all of this information, which he did not do.  [candidates: minimizer: \"just\"; absolute: \"all\"]\nU020 Robert Garcia (guest): And so the questions here are really important.\nU021 Robert Garcia (guest): The investigations are going to continue.\nU022 Robert Garcia (guest): And what's the most outrageous is here you have the president who is invested himself.  [candidates: superlative: \"most\"]\nU023 Robert Garcia (guest): He and his family are invested in Nvidia, and they are the ones out there, particularly the president, defending him, saying that he should be rehired.  [candidates: minimizer: \"out there\"]\nU024 Robert Garcia (guest): J.D.\nU025 Robert Garcia (guest): Vance calling into the board meeting.\nU026 Robert Garcia (guest): This is someone that should have been gone from the company, certainly not been back in charge, and we should be investigating his actions.  [candidates: certainty: \"certainly\"]\nU027 Robert Garcia (guest): We have no idea exactly who this woman is, who Ms.\nU028 Robert Garcia (guest): Huang is.\nU029 Robert Garcia (guest): We have no idea what information she may have taken from, not just, not just him, but about the company.  [candidates: minimizer: \"just\"; minimizer: \"just\"]\nU030 Robert Garcia (guest): So a lot of questions to be answered.\n\nNEXT INTERVIEWER TURN (read for follow-through only):\n(the source ends; no next turn)\n\nGive claims local ids c1, c2... Refer to ledger claims by their ledger id."
+}

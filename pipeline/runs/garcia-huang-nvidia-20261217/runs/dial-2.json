@@ -1,0 +1,314 @@
+{
+ "scored_at": "2026-12-17T12:58:24.580Z",
+ "cost_usd": 0,
+ "lines": {
+  "nvidia-5": {
+   "status": "noclaim",
+   "score": 1.3,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "The filler transition \"let's be really clear\" does not size anything, and the speaker is making a charge, not answering one.",
+   "reason": "A transition phrase that sets up the next point and asserts nothing yet.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "And let's be really clear."
+  },
+  "nvidia-2": {
+   "status": "scored",
+   "score": 2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "He states a firm position in plain words, \"should not be running the company at all\", without making anything bigger than it is.",
+   "reason": "A firm opinion in plain words, with \"at all\" adding mild emphasis but no epithet or alarm.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "I mean, he should not be running the company at all."
+  },
+  "nvidia-3": {
+   "status": "scored",
+   "score": 3.2,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "The verdict \"national security crisis\" frames the matter as a threat to the country, and the line offers no specifics to support that size.",
+   "reason": "The speaker gives his own verdict, \"national security crisis\", with no specifics in the line to back it.",
+   "devices": [
+    "Raising the stakes"
+   ],
+   "device_detail": [
+    {
+     "label": "Raising the stakes",
+     "kind": "move",
+     "words": "This is a national security crisis"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "This is a national security crisis."
+  },
+  "nvidia-4": {
+   "status": "scored",
+   "score": 2.2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"Serious implications\" is a firm charge about a security matter, and its strength fits the subject without catastrophe words.",
+   "reason": "\"Serious national security implications\" is a firm verdict with no specifics, and adding the allies raises the stakes, but the wording stays measured.",
+   "devices": [
+    "Raising the stakes"
+   ],
+   "device_detail": [
+    {
+     "label": "Raising the stakes",
+     "kind": "move",
+     "words": "for the United States, for our allies"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "This has serious national security implications for the United States, for our allies."
+  },
+  "nvidia-1": {
+   "status": "scored",
+   "score": 2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A firm \"Absolutely not\" gives a direct answer to whether Huang can keep running Nvidia. It is a plain position and doesn't make anything bigger.",
+   "reason": "A firm one-word verdict answering a direct question, with the intensifier \"Absolutely\" but no epithet or alarm.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "Absolutely not."
+  },
+  "nvidia-6": {
+   "status": "scored",
+   "score": 2.3,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A specific charge about the affair, stated firmly and hedged with \"possible\". The line itself does not make it bigger.",
+   "reason": "The charge is hedged with \"possible\", but \"Chinese spy\" is a sharper word than \"agent\", and \"not just\" sets up a bigger accusation still to come.",
+   "devices": [
+    "Raising the stakes"
+   ],
+   "device_detail": [
+    {
+     "label": "Raising the stakes",
+     "kind": "move",
+     "words": "not just had this affair"
+    }
+   ],
+   "appeal": "logos",
+   "text": "We have someone that not just had this affair with a possible Chinese spy."
+  },
+  "nvidia-8": {
+   "status": "scored",
+   "score": 1.5,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "The speaker makes a specific charge, \"was not disclosed,\" in plain words with nothing added to make it bigger.",
+   "reason": "A plain charge, \"was not disclosed,\" with only the mild emphasis of \"by the way.\"",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "And it's something that, by the way, was not disclosed."
+  },
+  "nvidia-9": {
+   "status": "scored",
+   "score": 1.3,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "States one checkable fact, \"had a national security clearance,\" as part of a charge, without adding any size to it.",
+   "reason": "A short plain statement with a neutral verb and no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "He had a national security clearance."
+  },
+  "nvidia-10": {
+   "status": "scored",
+   "score": 1.6,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A specific charge in firm, plain words, \"should have been disclosing\" and \"which he did not do\", with nothing enlarged.",
+   "reason": "A plain charge about disclosure duties under a clearance, firmly stated with \"which he did not do\" but no loaded adjectives.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "As part of that clearance, he should have been disclosing all of this information, which he did not do."
+  },
+  "nvidia-7": {
+   "status": "scored",
+   "score": 2.2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A plain, specific charge about Huang's conduct, drawn from the reporting just aired, with no absolutes or epithets.",
+   "reason": "The \"not just... multiple affairs\" build-up stacks the charges for effect, but the wording stays factual and \"possible\" hedges the spy claim.",
+   "devices": [
+    "Raising the stakes"
+   ],
+   "device_detail": [
+    {
+     "label": "Raising the stakes",
+     "kind": "move",
+     "words": "multiple affairs with other women"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "He was having multiple affairs with other women from other countries."
+  },
+  "nvidia-11": {
+   "status": "scored",
+   "score": 1.5,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "Calling the questions \"really important\" follows from the clearance charge and doesn't make it any bigger.",
+   "reason": "A plain statement of how much the issue matters, with only a mild \"really important\".",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "And so the questions here are really important."
+  },
+  "nvidia-12": {
+   "status": "scored",
+   "score": 1.1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"going to continue\" is a plain statement of intent with nothing made bigger or smaller.",
+   "reason": "A plain statement of intent with a neutral verb and no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "The investigations are going to continue."
+  },
+  "nvidia-16": {
+   "status": "scored",
+   "score": 1.6,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A specific charge in plain words, \"calling into the board meeting\", with no absolute or epithet attached.",
+   "reason": "Plain fragment naming an action, Vance calling into the board meeting, offered as one more sign of the administration's involvement; no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "J.D. Vance calling into the board meeting."
+  },
+  "nvidia-13": {
+   "status": "scored",
+   "score": 2.9,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "The superlative verdict \"the most outrageous\" makes the charge sound bigger, and the line gives no specifics about the investment.",
+   "reason": "The plain charge that the president is invested comes wrapped in the speaker's own verdict \"the most outrageous\".",
+   "devices": [
+    "Raising the stakes"
+   ],
+   "device_detail": [
+    {
+     "label": "Raising the stakes",
+     "kind": "move",
+     "words": "what's the most outrageous is here"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "And what's the most outrageous is here you have the president who is invested himself."
+  },
+  "nvidia-17": {
+   "status": "scored",
+   "score": 2.3,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A plain judgment that Huang should have been removed, given as the speaker's charge and not enlarged with absolutes.",
+   "reason": "A firm opinion that he \"should have been gone,\" said in plain words with mild emphasis from \"certainly.\"",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "This is someone that should have been gone from the company, certainly not been back in charge,"
+  },
+  "nvidia-18": {
+   "status": "scored",
+   "score": 2.2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A firm charge and a call to investigate his actions, in plain words with no enlargement.",
+   "reason": "Finishes a firm verdict that he \"should have been gone\" with a plain call to investigate; no charged adjectives.",
+   "devices": [
+    "Direct ask"
+   ],
+   "device_detail": [
+    {
+     "label": "Direct ask",
+     "kind": "move",
+     "words": "we should be investigating his actions"
+    }
+   ],
+   "appeal": "logos",
+   "text": "and we should be investigating his actions."
+  },
+  "nvidia-15": {
+   "status": "scored",
+   "score": 2.7,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A specific charge, that the invested president is defending Huang and wants him rehired, made in plain words.",
+   "reason": "Ties the family's stake in Nvidia to the president's defense of Huang, framed by the earlier verdict 'the most outrageous'.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "and they are the ones out there, particularly the president, defending him, saying that he should be rehired."
+  },
+  "nvidia-14": {
+   "status": "scored",
+   "score": 1.5,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "The speaker makes a specific charge in plain words, \"invested in Nvidia\", without any absolute or catastrophe word.",
+   "reason": "A plain statement of a financial tie, using the neutral verb \"are invested\" and no charged adjectives.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "He and his family are invested in Nvidia,"
+  },
+  "nvidia-21": {
+   "status": "scored",
+   "score": 1.3,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"A lot of questions to be answered\" is a mild, plain statement that things are still unknown.",
+   "reason": "Plain summary that questions remain, with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "So a lot of questions to be answered."
+  },
+  "nvidia-19": {
+   "status": "scored",
+   "score": 1.6,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "States in plain words that \"we have no idea\" who she is, as part of the speaker's own call for an investigation.",
+   "reason": "Plainly says her identity is still unknown, with only a slight suggestive tilt in \"no idea\"",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "We have no idea exactly who this woman is, who Ms. Huang is."
+  },
+  "nvidia-20": {
+   "status": "scored",
+   "score": 2,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A hedged concern with \"may have taken,\" stated as an open question and not as a catastrophe or a verdict.",
+   "reason": "A hedged concern (\"may have taken\") that widens the possible harm from him to the company without claiming it happened.",
+   "devices": [
+    "Raising the stakes"
+   ],
+   "device_detail": [
+    {
+     "label": "Raising the stakes",
+     "kind": "move",
+     "words": "not just him, but about the company"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "We have no idea what information she may have taken from, not just, not just him, but about the company."
+  }
+ }
+}

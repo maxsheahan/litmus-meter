@@ -1,0 +1,118 @@
+{
+ "scored_at": "2026-12-17T12:58:50.452Z",
+ "cost_usd": 0,
+ "lines": {
+  "host-1": {
+   "status": "noclaim",
+   "score": 1,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A transition that sets up a question, \"you hear all of this,\" with no size given to anything.",
+   "reason": "A plain address that leads into a question and asserts nothing.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "Congressman Garcia, you know, you hear all of this, just maybe the basic."
+  },
+  "host-2": {
+   "status": "noclaim",
+   "score": 1.3,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A transition that points to a detail in Will's reporting before the question; it makes nothing bigger or smaller.",
+   "reason": "An anchor's lead-in to her question; \"so important\" is mild emphasis.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": null,
+   "text": "I was saying one thing in Will's reporting there, basic but so important to think about."
+  },
+  "host-5": {
+   "status": "scored",
+   "score": 1.4,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A sourced count of quoted testimony phrases, given plainly with no absolute or verdict attached.",
+   "reason": "A specific count attributed to the correspondent, with the testimony phrases quoted and no loaded words of her own.",
+   "devices": [
+    "Citing the record"
+   ],
+   "device_detail": [
+    {
+     "label": "Citing the record",
+     "kind": "move",
+     "words": "260 times, Will counts"
+    }
+   ],
+   "appeal": "logos",
+   "text": "260 times, Will counts, that he used \"I don't know\" or \"I don't recall\" in his testimony."
+  },
+  "host-6": {
+   "status": "scored",
+   "score": 2.4,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "The anchor is making a pointed charge about the testimony with a specific contrast, not enlarging stakes or answering a charge.",
+   "reason": "The plain claim of a \"photographic memory,\" set against the 260 \"I don't know\" answers, suggests evasion without saying it, and \"a guy\" is a little dismissive.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "This is a guy with a photographic memory."
+  },
+  "host-4": {
+   "status": "scored",
+   "score": 2.6,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"definition of leverage\" is a conditional inference from the previous line, and \"if you wanted to\" keeps the blackmail point hedged rather than enlarged.",
+   "reason": "Moves from what China knows to \"blackmail\", but frames it as a conditional \"if you wanted to\" and puts it to the guest as a question",
+   "devices": [
+    "Raising the stakes"
+   ],
+   "device_detail": [
+    {
+     "label": "Raising the stakes",
+     "kind": "move",
+     "words": "if you wanted to blackmail them"
+    }
+   ],
+   "appeal": "logos",
+   "text": "And that's the definition of leverage, right, over somebody, if you wanted to blackmail them."
+  },
+  "host-3": {
+   "status": "scored",
+   "score": 2.3,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "She draws a plain comparison from the reporting with no absolutes, epithets or claims of catastrophe.",
+   "reason": "A pointed comparison, \"knows more... than the U.S. government\", framed as a takeaway from the reporting and stated flatly with no charged adjectives",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "The Chinese government knows more about what Jensen Huang did and with whom than the U.S. government."
+  },
+  "host-8": {
+   "status": "scored",
+   "score": 1.3,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "An open question about his fitness to lead, put in neutral words without making the issue bigger or smaller.",
+   "reason": "A plain, open question about whether he can run the company effectively, with no loaded words.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "At this point, can he keep running that company effectively?"
+  },
+  "host-7": {
+   "status": "scored",
+   "score": 2.6,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "A pointed charge that his claimed lack of memory clashes with \"the whole reason he's the CEO.\" The anchor makes the charge and is not answering one.",
+   "reason": "\"Photographic memory\" and \"the whole reason\" are set against his 260 \"I don't recall\" answers, which suggests he is dodging without saying it outright.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "logos",
+   "text": "That's the whole reason he's the CEO of Nvidia."
+  }
+ }
+}
