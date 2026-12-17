@@ -85,6 +85,71 @@ def claim_tests(b):
     return out
 
 
+COMPLETE_FROM = "2026-12-18"       # the completeness rubric below binds pages dated from here (the 12-17 veto page is graded by it, not failed)
+CARRIED_BY = 3                     # a fact-map entry carried by this many reports must be in the block or omitted with a reason
+OMIT_WHY_MIN = 15                  # characters: "not important" is not a reason
+NUM = re.compile(r"\d[\d,.]*\d|\d")
+
+
+def _nums(s):
+    return {n.rstrip(".,") for n in NUM.findall(re.sub(r"<[^>]+>", " ", str(s)))}
+
+
+def _line(b, ref):
+    kind, _, i = str(ref).partition(":")
+    rows = {"who": [w.get("line", "") for w in b.get("who") or []], "facts": [f.get("text", "") for f in b.get("facts") or []]}.get(kind)
+    return rows[int(i)] if rows is not None and i.isdigit() and int(i) < len(rows) else None
+
+
+def completeness(page):
+    """Max 2026-12-17 ("every fact's important, not just the big ones"): the block must carry what the story's own fact map and its
+    BREAKING line carry. page = the Deep Dive data file. Returns [(rule, problem)]; empty = complete.
+      K1 every number in the page's BREAKING/latest line is in the block (a block that says "would have become law" after the override fails)
+      K2 every fact-map entry carried by CARRIED_BY+ reports has justFacts.covers[id] = {"line": "facts:N"|"who:N"} (that line holds every
+         number of the entry) or {"omit": reason of OMIT_WHY_MIN+ characters}; an entry with no number is covered by any named line.
+      K3 covers names only ids that exist (no padding)"""
+    b = page.get("justFacts") or {}
+    out = []
+    html = str(page.get("bodyHtml", ""))
+    m = re.search(r'class="dd-breaking"[^>]*>.*?</span>(.*?)</p>', html, re.S)
+    breaking = (m.group(1) if m else "") + " " + str((page.get("latest") or {}).get("text", ""))
+    have = _nums(" ".join(_lines(b)))
+    for n in sorted(_nums(breaking) - have):
+        out.append(("K1", f'the BREAKING line carries the number {n} and the block does not: the block states the latest outcome, not the day-old one'))
+    fmap, mx, covers = page.get("facts") or [], page.get("MX") or [], b.get("covers") or {}
+    if not isinstance(fmap, list): fmap = []
+    ids = {f.get("id") for f in fmap}
+    for k in covers:
+        if k not in ids: out.append(("K3", f'covers names "{k}", which is not in the fact map'))
+    for f in fmap:
+        fid = f.get("id")
+        n = sum(1 for r in mx if (r.get("facts") or {}).get(fid))
+        if n < CARRIED_BY: continue
+        c = covers.get(fid)
+        if not c: out.append(("K2", f'"{fid}" ({f.get("label", "")}) is in {n} reports and the block neither covers it nor omits it with a reason')); continue
+        if "omit" in c:
+            if len(str(c["omit"]).strip()) < OMIT_WHY_MIN: out.append(("K2", f'"{fid}" is omitted without a reason of {OMIT_WHY_MIN}+ characters'))
+            continue
+        line = _line(b, c.get("line"))
+        if line is None: out.append(("K2", f'"{fid}" points at {c.get("line")}, which is not a line of the block')); continue
+        miss = sorted(_nums(f.get("text", "")) - _nums(line))
+        if miss: out.append(("K2", f'"{fid}" ({f.get("label", "")}) says {", ".join(miss)} and the line it points at does not'))
+    return out
+
+
+def grade(page):
+    """The rubric as a table for a review reply: (row, PASS|FAIL, evidence). Same rules the gates run."""
+    b = page.get("justFacts")
+    base = validate(b) if isinstance(b, dict) else ["justFacts is missing"]
+    comp = completeness(page) if isinstance(b, dict) else []
+    rows = [("R1 shape: who-is line per person, 3-5 sourced facts, no spin, <=200 chars", base)]
+    tests = [x for x in base if "tests entry" in x or "noSource" in x]
+    rows += [("R2 every stated reason has the fact that tests it (or a marked no-source line)", tests)]
+    for rule, label in (("K1", "R3 the latest outcome is in the block"), ("K2", "R4 every fact in 3+ reports is in the block or omitted with a reason"), ("K3", "R5 covers names real fact ids")):
+        rows.append((label, [m for r, m in comp if r == rule]))
+    return [(r, "PASS" if not p else "FAIL", "; ".join(p) or "ok") for r, p in rows]
+
+
 FADE = 0.2                          # the card fades in over 0.2 s; the dwell is counted after it
 BEAT = 0.661                        # the Straight bed's beat (91 BPM grid; the intro's hits are cut to it)
 SHORT_WPS, SHORT_PAD, SHORT_FLOOR = 5.0, 0.7, 2.0   # a two-line Short card is read at 5 words/s (the headlines quote rule is 4/s)
@@ -129,5 +194,8 @@ def norm(s):
 
 
 if __name__ == "__main__":
+    if "--grade" in sys.argv:
+        g = grade(json.load(open(sys.argv[sys.argv.index("--grade") + 1])))
+        print("\n".join(f"{st}  {r}  | {ev}" for r, st, ev in g)); sys.exit(1 if any(x[1] == "FAIL" for x in g) else 0)
     b = json.load(open(sys.argv[1])); p = validate(b.get("justFacts", b), short="--short" in sys.argv)
     print("\n".join(p) or "facts_block: PASS"); sys.exit(1 if p else 0)

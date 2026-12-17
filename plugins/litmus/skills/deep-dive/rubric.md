@@ -43,7 +43,7 @@ for the approval). The rest are graded by the reviewing Claude from the page its
 
 ## Gate row (not scored, always enforced)
 **Just the facts (Max 2026-12-17).** The page opens with the facts block: who is who, 3-5 sourced facts, above every headline.
-**[S]** `justFactsProblems`; fails the build from 2026-12-17 (the veto page predates it).
+**[S]** `justFactsProblems`; fails the build from 2026-12-17 (the veto page predates it). Completeness rows R3-R5 of `facts-rubric.md` fail it from 2026-12-18.
 
 ## How to grade
 Open the preview on a phone-sized screen and at 1440, read every section top to bottom, run the checks, then put the

@@ -57,6 +57,8 @@ Model on the one-shots. Same section ids, in order: what, belief, iyor, how, ver
   facts}], one per claim. If no report gives the number, the fact line says so ("No report we read counts ...") and the
   entry is marked `noSource: true`; never invent a figure. A page with no `tests` entry, a dangling index, or a no-source line
   not marked as such is refused. Gates: `justFactsProblems` in deepDiveSkill.ts (litmus-private).
+  **Completeness (from 12-18):** the block carries every number in the BREAKING line (`justFacts.covers` names every fact in 3+ reports: a
+  line that holds its numbers, or an `omit` with a reason). Grade with `facts-rubric.md`; `facts_block.py --grade <data.json>` prints the table.
 - Fact map by hand from each report's full text, `snip` verbatim under 30 words; counts only as `{{tokens}}`.
 - Cutoff from the primary source (the post, the vote, the filing), not from the first outlet.
 - Cards: 3+ reports with scores, headline word for word, hottest to calmest (spread 1.5+).
