@@ -53,5 +53,12 @@
     "y0": 270,
     "y1": 1500,
     "why": "LITMUS rule (Max 2026-12-16): every word a viewer must read sits in this box on every vertical format, the intersection of the measured TikTok profile and YouTube organic. Was x 60-888, y 230-1500. All layout gates read it from here (pipeline/tools/safe_box.mjs, safe_box.py)."
+  },
+  "tiktok_cover_box": {
+    "x0": 0,
+    "x1": 1080,
+    "y0": 240,
+    "y1": 1680,
+    "why": "What TikTok's cover keeps of a 1080x1920 image (Max 2026-12-17, measured on his cover picker screenshot): the picker shows the full width and a 2:3 window (y ~150-1770); the profile grid keeps a centered 3:4 (1080x1440, y 240-1680) and greys out the rest. Words outside it are cut or covered ('DID HE ANSWER?' and 'DUCKED' were). pipeline/tools/thumb_card.mjs makes the cover by scaling the card to 0.75 so all of it sits in this box."
   }
 }

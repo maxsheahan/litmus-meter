@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 const here = dirname(fileURLToPath(import.meta.url));
 export const PROFILES = JSON.parse(readFileSync(join(here, "../analysis/safe-areas/profiles.json"), "utf8"));
 export const SAFE = PROFILES.house_box; // {x0, x1, y0, y1}
+export const COVER = PROFILES.tiktok_cover_box; // {x0, x1, y0, y1}: what TikTok keeps of a 1080x1920 cover
 export const outside = (x0, y0, x1, y1, tol = 1) => x0 < SAFE.x0 - tol || x1 > SAFE.x1 + tol || y0 < SAFE.y0 - tol || y1 > SAFE.y1 + tol;
 
 // Every visible text run on the page at time t (frame(t) already called by the caller), as page-pixel boxes, with the

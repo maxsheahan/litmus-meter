@@ -93,8 +93,30 @@ export function fitHeadlines(pg) {
     place(); while (cs && cs.getBoundingClientRect().bottom > 1500 && fs > 110) { fs -= 4; t.style.fontSize = fs + "px"; place(); } });
 }
 
+// TikTok keeps only the centered 3:4 of a 1080x1920 cover (Max 2026-12-17: "DID HE ANSWER?" and "DUCKED" were cut, the past
+// few covers were oversized). The cover is the same design scaled to 0.75 (810x1440) and centered in that box, the sides
+// filled with a blurred copy of the card; every word then sits in y 240-1680. Returns the card's boxes mapped into cover space.
+export const COVER_SCALE = 0.75;
+export const coverPath = (out) => out.replace(/\.jpg$/i, "") + "-tiktok-cover.jpg";
+export async function makeCover(browser, src, out) {
+  const pg = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
+  const url = pathToFileURL(resolve(src)).href, w = Math.round(1080 * COVER_SCALE), h = Math.round(1920 * COVER_SCALE);
+  const page = join(mkdtempSync(join(tmpdir(), "cover-")), "cover.html");
+  writeFileSync(page, `<!doctype html><body style="margin:0;width:1080px;height:1920px;overflow:hidden;background:#141518;position:relative">
+<img src="${url}" style="position:absolute;left:-60px;top:-60px;width:1200px;height:2040px;object-fit:cover;filter:blur(36px) brightness(.55)">
+<img src="${url}" style="position:absolute;left:${(1080 - w) / 2}px;top:${(1920 - h) / 2}px;width:${w}px;height:${h}px"></body>`);
+  await pg.goto(pathToFileURL(page).href);
+  await pg.evaluate(() => Promise.all([...document.images].map((im) => im.complete ? 0 : new Promise((ok) => { im.onload = im.onerror = ok; }))));
+  await pg.screenshot({ path: out, type: "jpeg", quality: 92 });
+  await pg.close();
+}
+
 async function main() {
   const args = process.argv.slice(2);
+  if (args[0] === "--cover") { // node thumb_card.mjs --cover <thumb.jpg> [out.jpg]: cover from an existing 1080x1920 thumbnail
+    const { chromium } = createRequire(import.meta.url)("playwright"); const b = await chromium.launch();
+    const out = args[2] || coverPath(args[1]); await makeCover(b, args[1], out); await b.close(); console.log(out); return;
+  }
   if (args[0] === "--check") {
     const f = args[1]; const d = JSON.parse(readFileSync(f, "utf8")); const errs = validate(d, dirname(resolve(f)));
     if (errs.length) { console.error(errs.join("\n")); process.exit(1); }
@@ -133,6 +155,7 @@ async function main() {
     return [{ text, x0: q.left | 0, y0: q.top | 0, x1: q.right | 0, y1: q.bottom | 0, over }];
   }));
   await pg.screenshot({ path: out, type: "jpeg", quality: 90 });
+  const cover = coverPath(out); await makeCover(b, out, cover);
   await b.close();
   // two text boxes may not overlap (a stamp over a name hides the name)
   const hit = (a, b) => a.text !== b.text && Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0) > 10 && Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0) > 10;
@@ -144,7 +167,11 @@ async function main() {
   const bad = boxes.filter((q) => (frameLayout ? (q.x0 < SAFE.x0 - 1 || q.x1 > SAFE.x1 + 1 || q.y0 < SAFE.y0 - 1 || q.y1 > SAFE.y1 + 1) : (q.x0 < 8 || q.x1 > 1072 || q.y0 < 30 || q.y1 > 1890)) || q.over);
   if (perr.length) { console.error("page error: " + perr.join(" | ")); process.exit(1); }
   if (bad.length) { console.error("TEXT OUTSIDE or OVERFLOWING: " + JSON.stringify(bad)); process.exit(1); }
-  console.log(`${out}: ${boxes.length} text boxes, all inside`);
+  // the TikTok cover is the card at 0.75 centered: check every word's mapped box against what TikTok keeps
+  const { COVER } = await import("./safe_box.mjs"), m = (v, o) => o + (v - o) * COVER_SCALE;
+  const cbad = boxes.filter((q) => m(q.x0, 540) < COVER.x0 || m(q.x1, 540) > COVER.x1 || m(q.y0, 960) < COVER.y0 || m(q.y1, 960) > COVER.y1);
+  if (cbad.length) { console.error("TEXT OUTSIDE THE TIKTOK COVER BOX: " + JSON.stringify(cbad)); process.exit(1); }
+  console.log(`${out} + ${cover}: ${boxes.length} text boxes, all inside`);
   // Provenance stamp (Max 2026-12-13, fifth wrong thumbnail in two days: a rebuild re-used an earlier run's thumb.jpg in a
   // retired layout). upload_youtube.py and set_thumbnail.py refuse a thumbnail without a stamp that matches its bytes.
   const { createHash } = await import("node:crypto");
