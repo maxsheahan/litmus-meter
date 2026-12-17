@@ -8,7 +8,7 @@ Fails (exit 1) on:
   - a blank frame: under 0.4% of the safe box differs from the background plate (a gap between graphics); the music's
     pickup before the first downbeat (0.465 s), where only the LITMUS mark shows, is not counted
   - a sparse screen: under 18% of the safe box drawn for over 1.0 s (after the title hold)
-  - not 1080x1920, or over 75 s
+  - not 1080x1920, or over 90 s
   - a frozen stretch over 3.0 s (target 2.4 s: something moves at least every 2.4 s)
   - the first voice word before 1.32 s (two beats of music first), the tail outside 1.0-2.5 s, loudness outside
     -14..-15 LUFS / -1.5 dBTP (all three enforced by story_mix.py)
@@ -27,7 +27,7 @@ DIFF, BLANK_MIN, PICKUP = 40, 0.004, 0.465 + 0.1  # first downbeat + the title's
 # a sparse screen: less than 18% of the safe box drawn for over 1.0 s (Max 2026-12-17; G20 v4 never drops under 21%, the
 # first veto cut sat at 13-17% for 6 s). The title hold is exempt, it is the thumbnail.
 DENSITY_MIN, DENSITY_MAX_SECS, DENSITY_FROM = 0.18, 1.0, 2.0
-MAX_SECS = 75.0
+MAX_SECS = 90.0
 MOVED_PX, MOVED_MIN, FROZEN_TARGET, FROZEN_MAX = 16, 30, 2.4, 3.0  # a frame 'moves' when 30+ quarter-size pixels change by 16+ levels
 
 

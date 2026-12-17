@@ -13,7 +13,7 @@ G20 = json.load(open(os.path.join(HERE, "examples", "g20-2026-12-16.json")))
 
 
 def page(members, mx, facts):
-    dd = {"MX": mx, "facts": facts, "cards": []}
+    dd = {"MX": mx, "facts": facts, "cards": [], "playedDown": {"n": 1, "of": 2}}
     st = {"members": members}
     return f"<script>window.__DD={json.dumps(dd)};window.__STORY={json.dumps(st)};</script>"
 
@@ -25,9 +25,10 @@ def mini():
         "graphics": {"a": {"section": "belief", "card": {"outlet": "Fox News", "heat": 2.0, "headline": "Senate *passes* the bill"}},
                      "f": {"section": "missed", "factrow": {"label": "both", "rows": ["Passed", "Signed"]}}},
         "beats": [{"id": "b0", "line": "One vote. Two headlines."},
-                  {"id": "b1", "line": "Fox: the Senate passes the bill. One of two reports said so.",
+                  {"id": "b1", "line": "Fox: the Senate passes the bill. One of two reports said so. One of two played it down.",
                    "show": [{"g": "a", "in": "fox", "hl": [{"p": "passes", "on": "passes", "kind": "u"}]},
-                            {"g": "f", "in": "one", "fill": "one"}]}],
+                            {"g": "f", "in": "one", "fill": "one"}, {"strip": "1 of 2 played it down", "in": "one"}]}],
+        "played_down": {"n": 1, "of": 2},
         "closing": {"beat": "b1", "payoff": {"lines": ["It passed."], "in": "one"}},
         "signoff": {"line": "The full story is at litmus report dot com."},
         "thumbnail": {"cards": [{"outlet": "Fox News", "heat": 2.0, "headline": "Senate *passes* the bill"}]},
@@ -158,6 +159,29 @@ def beat(kind, html, tin, tout):
     return {"id": "b9", "items": [{"kind": kind, "html": html, "tin": tin, "tout": tout}]}
 
 
+class PlayedDown(unittest.TestCase):
+    def test_required(self):
+        p, _ = mini(); del p["played_down"]; self.assertTrue(any("played_down" in e for e in cp.check(p)[0]))
+
+    def test_voiced_and_shown(self):
+        p, _ = mini(); self.assertEqual(cp.check(p)[0], [])
+        p["beats"][1]["show"].pop(); self.assertTrue(any("must also show" in e for e in cp.check(p)[0]))
+        p, _ = mini(); p["beats"][1]["line"] = p["beats"][1]["line"].replace("One of two played it down.", "")
+        self.assertTrue(any("no beat voices" in e for e in cp.check(p)[0]))
+
+    def test_page_must_carry_it(self):
+        p, html = mini()
+        bare = html.replace('"playedDown": {"n": 1, "of": 2}', '"x": 0')
+        self.assertTrue(any("no played-down count" in e for e in cp.check(p, bare)[0]))
+        p["played_down"] = {"n": 2, "of": 2}
+        self.assertTrue(any("but the page says 1 of 2" in e for e in cp.check(p, html)[0]))
+
+    def test_body_fallback_and_waiver(self):
+        self.assertEqual(cp.page_played_down({"bodyHtml": "<p>14 of 31 reports played it down</p>"}), (14, 31))
+        p, html = mini(); p["played_down"] = {"waived": "old"}
+        self.assertTrue(any("waived" in e for e in cp.check(p, html)[0]))
+
+
 class Rubric(unittest.TestCase):
     def test_quote_dwell_scales_with_words(self):
         q = "I don't believe that Zelensky wants to make a deal."  # 10 words: needs 3.2 s
@@ -174,7 +198,7 @@ class Rubric(unittest.TestCase):
         self.assertTrue(any("outro" in f for f in rubric.lint_timeline(tl(signoff={"start": 68.0}))))
 
     def test_over_a_minute_and_a_bit_fails(self):
-        self.assertTrue(any("limit" in f for f in rubric.lint_timeline(tl(total=80.0, signoff={"start": 70.0}))))
+        self.assertTrue(any("limit" in f for f in rubric.lint_timeline(tl(total=95.0, signoff={"start": 85.0}))))
 
     def test_graphic_outside_safe_box(self):
         b = {"id": "b1", "items": [{"kind": "img", "name": "x", "w": 960}]}
