@@ -10,8 +10,9 @@ Each has a check that now fails the build, named in brackets.
 3. **Outlets added in waves (12-17).** 18, then 24, then 31 reports: every addition redid the blind reads, four full
    re-reads, hours lost (Max 8:07 AM: "we could do full litmus runs with thousands of articles in this time"). Gather
    everything first; later, score only new reports. [coverage.reads: late gather, read twice]
-4. **No played-down line (12-15, 12-16, 12-17).** No Deep Dive said how many reports played the story down, so the video
-   had nothing to say (Max: "why no played-down line"). [playedDown with its pair, in the top section]
+4. **No played-down line (12-15, 12-16, 12-17 until PR 220).** No Deep Dive said how many reports played the story
+   down, so the video had nothing to say (Max: "Why doesn't it have a play down line?"). [the computed block and its
+   pair, checkDeepDive]
 5. **The override buried (12-17).** The House's 415-5 vote went in under the fold until Max asked. [latest leads, under
    BREAKING]
 6. **"NYT 1 / NYT 2" (12-17).** Two reports from one outlet were numbered. [tags]
