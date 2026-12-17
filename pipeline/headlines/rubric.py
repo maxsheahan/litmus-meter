@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""Deterministic rubric checks for the headlines video (Max, 2026-12-17: quotes flashed past, end screens looked sparse,
+the cut read as Shorts not TikTok, the hot-to-cold numbers were missing). Pure functions over production.json and
+timeline.json, run by plan.py before anything renders; checks.py adds the pixel checks (density, format) on the file.
+The graded rubric these enforce part of is plugins/litmus/skills/headlines-video/rubric.md.
+"""
+import re
+
+SAFE = (60, 860, 270, 1500)             # TikTok safe box x0, x1, y0, y1 (tiktok-safe-zone.md, 2026-12-16)
+CAPTION_Y = (1330, 1490)
+WPS, PAD, FLOOR = 4.0, 0.7, 1.6         # a quote is up for words/4 + 0.7 s, never under 1.6 s
+OUTRO_MIN, OPENING_MIN = 3.0, 1.3       # seconds
+MAX_SECS = 75.0                         # "one minute is TikTok length" (G20 v4 shipped at 70 s)
+HEAT_SPREAD, MIN_CARDS = 1.5, 3
+BAND_WORDS = re.compile(r"\b(played (it )?(down|up)|plays? (it )?(down|up)|running hot|runs? hot|calm|straight|grounded|hyperbolic|hottest|coolest|heat)\b", re.I)
+
+
+def words(html):
+    return len(re.sub(r"<[^>]+>", " ", html or "").replace("*", " ").split())
+
+
+def dwell_need(n_words):
+    return round(max(FLOOR, n_words / WPS + PAD), 2)
+
+
+def lint_timeline(tl):
+    """Failures for the finished plan: quotes on screen long enough, intro and outro present, graphics inside the box."""
+    fails = []
+    def quote(label, html, tin, tout):
+        need = dwell_need(words(html))
+        if tout - tin < need - 1e-6:
+            fails.append(f"{label} {html[:40]!r} is on screen {tout - tin:.2f} s, needs {need} s ({words(html)} words at {WPS}/s + {PAD} s, floor {FLOOR} s)")
+    for b in tl["beats"]:
+        for it in b["items"]:
+            if it["kind"] in ("quote", "pull", "strip"):
+                quote(f"{b['id']} {it['kind']}", it["html"], it["tin"], it["tout"])
+            if it["kind"] == "img":
+                x0 = tl["x0"]
+                if x0 < SAFE[0] or x0 + it["w"] > SAFE[1]:
+                    fails.append(f"{b['id']} graphic {it['name']} spans x {x0}-{x0 + it['w']}, outside the TikTok safe box {SAFE[0]}-{SAFE[1]}")
+    if tl.get("echo"):
+        e = tl["echo"]; quote("echo", e["html"], e["tin"], e["tout"])
+    # intro: the opening hold (thumbnail design) must exist; outro: payoff in title type + voiced sign-off card with room to land
+    if tl["opening"]["end"] < OPENING_MIN:
+        fails.append(f"no intro: the title hold is {tl['opening']['end']:.2f} s (needs >= {OPENING_MIN})")
+    p = tl.get("payoff")
+    if not p or len(p["lines"]) < 2:
+        fails.append("no payoff screen (2+ lines in title type) before the sign-off")
+    if not tl.get("echo") and not any(i["kind"] == "pull" for b in tl["beats"] for i in b["items"]):
+        fails.append("the closing has neither a pull quote nor an echo quote")
+    outro = tl["total"] - tl["signoff"]["start"]
+    if outro < OUTRO_MIN:
+        fails.append(f"outro card is {outro:.2f} s (needs >= {OUTRO_MIN}) so the sign-off cannot land")
+    if tl["total"] > MAX_SECS:
+        fails.append(f"{tl['total']:.1f} s is over the {MAX_SECS:.0f} s TikTok limit")
+    return fails
+
+
+def lint_production(prod):
+    """(fails, warnings) from the production file: the hot-to-cold numbers must be on screen, in a minute."""
+    fails, warns = [], []
+    shown = {i.get("g") for b in prod["beats"] for i in b.get("show", [])}
+    heats = [g["card"]["heat"] for n, g in prod["graphics"].items() if g.get("card") and n in shown]
+    if len(heats) < MIN_CARDS:
+        fails.append(f"only {len(heats)} headline cards with a heat number on screen (needs >= {MIN_CARDS}: hottest, calmest and one between)")
+    elif max(heats) - min(heats) < HEAT_SPREAD:
+        fails.append(f"the cards' heat runs {min(heats)}-{max(heats)}, a spread under {HEAT_SPREAD}: show the hottest and the calmest")
+    text = " ".join(b["line"] for b in prod["beats"]) + " " + " ".join(i.get("strip", "") for b in prod["beats"] for i in b.get("show", []))
+    if not BAND_WORDS.search(text):
+        warns.append("no band word voiced or on screen (played down / played up / running hot / calm): the hot-to-cold read is missing")
+    return fails, warns

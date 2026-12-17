@@ -52,7 +52,9 @@ fact counts said), 3 capture graphics (video.css), 4 voice (cached by text: unch
 `voice.py ... --dry` shows what would bill), 5-6 beat grid + closing + sign-off, 7 render (thumbnail via
 thumb_card, safe-box check at every settled moment), 8 mix + checks, 9 review page. Re-run from a step with `--from N`.
 
-## 3. Review, then wait
+## 3. Grade against the rubric, review, then wait
+- Grade the cut with `rubric.md` (20 rows, A = 36+/40, no zero) and put the table in the review reply. Fix below-A rows in
+  production.json and re-run before anything goes to Max.
 - Look at every still in `<work>/stills/` (title, each graphic, payoff, sign-off, loop). Fix problems in
   production.json, never in the scripts' output.
 - Hand the review folder (`index.html`, `cut-720.mp4`, `thumb.jpg`) to the coordinator to publish for Max.
@@ -65,4 +67,7 @@ thumb_card, safe-box check at every settled moment), 8 mix + checks, 9 review pa
   after the last word, on a beat.
 - Everything inside the LITMUS safe box x 60-860, y 270-1500 (measured TikTok overlays); graphics 800 wide; captions
   y 1330-1490; the stack ends by y 1310 (a beat that needs more is drawn up to 10% smaller, else it fails).
+- Quotes, pull quotes, echoes and strips stay up words/4 + 0.7 s (floor 1.6 s); intro hold >= 1.3 s, payoff of 2+ lines,
+  outro card >= 3 s; >= 3 headline cards with a heat spread of 1.5+; 75 s at most (plan.py, `rubric.py`).
+- No screen under 18% of the safe box for over 1 s; the file is 1080x1920 (checks.py).
 - No blank frame, nothing frozen over 3 s (target 2.4), -14..-15 LUFS, opening frame = thumbnail.

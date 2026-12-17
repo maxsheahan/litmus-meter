@@ -198,6 +198,12 @@ def main():
         tl = build(prod, voice, meta)
     except PlanError as e:
         sys.exit(f"plan: {e}")
+    import rubric
+    pf, warns = rubric.lint_production(prod)
+    fails = pf + rubric.lint_timeline(tl)
+    for w in warns: print("plan: warning: " + w)
+    if fails:
+        sys.exit("plan: rubric checks failed (rubric.md):\n  " + "\n  ".join(fails))
     json.dump(tl, open(os.path.join(work, "timeline.json"), "w"), indent=1)
     info = {"segments": [{"id": k, "start": v["start"], "vs": v["vs"]} for k, v in tl["segs"].items()], "total": tl["total"]}
     json.dump(info, open(os.path.join(work, "info.json"), "w"), indent=1)

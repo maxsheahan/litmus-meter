@@ -6,6 +6,7 @@ import copy, json, os, unittest
 import check_production as cp
 import plan
 import voice
+import rubric
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 G20 = json.load(open(os.path.join(HERE, "examples", "g20-2026-12-16.json")))
@@ -145,6 +146,49 @@ class Plan(unittest.TestCase):
         self.assertAlmostEqual(plan.resolve("end", "b1", segs), 20.0)
         with self.assertRaises(plan.PlanError):
             plan.resolve("europe", "b1", segs)
+
+
+def tl(**kw):
+    base = {"x0": 60, "total": 70.0, "opening": {"end": 1.32}, "payoff": {"lines": ["a", "b"]}, "signoff": {"start": 64.8},
+            "echo": {"html": "If the price is me, I'm ready yesterday.", "tin": 50.0, "tout": 54.0}, "beats": []}
+    base.update(kw); return base
+
+
+def beat(kind, html, tin, tout):
+    return {"id": "b9", "items": [{"kind": kind, "html": html, "tin": tin, "tout": tout}]}
+
+
+class Rubric(unittest.TestCase):
+    def test_quote_dwell_scales_with_words(self):
+        q = "I don't believe that Zelensky wants to make a deal."  # 10 words: needs 3.2 s
+        self.assertEqual(rubric.dwell_need(10), 3.2)
+        self.assertTrue(any("needs 3.2" in f for f in rubric.lint_timeline(tl(beats=[beat("pull", q, 10.0, 11.5)]))))
+        self.assertEqual(rubric.lint_timeline(tl(beats=[beat("pull", q, 10.0, 13.3)])), [])
+
+    def test_flashed_echo_fails(self):
+        self.assertTrue(rubric.lint_timeline(tl(echo={"html": "It's false.", "tin": 50.0, "tout": 50.8})))
+
+    def test_intro_and_outro_required(self):
+        self.assertTrue(any("intro" in f for f in rubric.lint_timeline(tl(opening={"end": 0.4}))))
+        self.assertTrue(any("payoff" in f for f in rubric.lint_timeline(tl(payoff={"lines": ["one"]}))))
+        self.assertTrue(any("outro" in f for f in rubric.lint_timeline(tl(signoff={"start": 68.0}))))
+
+    def test_over_a_minute_and_a_bit_fails(self):
+        self.assertTrue(any("limit" in f for f in rubric.lint_timeline(tl(total=80.0, signoff={"start": 70.0}))))
+
+    def test_graphic_outside_safe_box(self):
+        b = {"id": "b1", "items": [{"kind": "img", "name": "x", "w": 960}]}
+        self.assertTrue(any("safe box" in f for f in rubric.lint_timeline(tl(beats=[b]))))
+
+    def test_g20_example_heat_spread_ok(self):
+        self.assertEqual(rubric.lint_production(G20)[0], [])
+
+    def test_heat_spread_and_card_count(self):
+        p = copy.deepcopy(G20)
+        for n in ("post", "raw"): p["graphics"][n]["card"]["heat"] = 1.5
+        self.assertTrue(rubric.lint_production(p)[0])
+        p = copy.deepcopy(G20); p["beats"][1]["show"] = [i for i in p["beats"][1]["show"] if i.get("g") not in ("post", "raw")]
+        self.assertTrue(any("cards" in f for f in rubric.lint_production(p)[0]))
 
 
 if __name__ == "__main__":
