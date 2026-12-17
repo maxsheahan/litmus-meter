@@ -202,6 +202,12 @@ class Rubric(unittest.TestCase):
         self.assertTrue(any("needs 3.2" in f for f in rubric.lint_timeline(tl(beats=[beat("pull", q, 10.0, 11.5)]))))
         self.assertEqual(rubric.lint_timeline(tl(beats=[beat("pull", q, 10.0, 13.3)])), [])
 
+    def test_opening_hook_flash_fails(self):
+        op = {"end": 5.3, "hook_text": "Not one of them mentions survivors", "hook_in": 4.99}
+        self.assertTrue(any("opening hook" in f for f in rubric.lint_timeline(tl(opening=op))))
+        op["hook_in"] = 3.0
+        self.assertEqual(rubric.lint_timeline(tl(opening=op)), [])
+
     def test_flashed_echo_fails(self):
         self.assertTrue(rubric.lint_timeline(tl(echo={"html": "It's false.", "tin": 50.0, "tout": 50.8})))
 

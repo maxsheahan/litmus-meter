@@ -41,6 +41,9 @@ def lint_timeline(tl):
     if tl.get("echo"):
         e = tl["echo"]; quote("echo", e["html"], e["tin"], e["tout"])
     # intro: the opening hold (thumbnail design) must exist; outro: payoff in title type + voiced sign-off card with room to land
+    op = tl["opening"]
+    if op.get("hook_text"):  # Max 12-17: the opener's hook strip was up 0.3 s; it is read like any quote
+        quote("opening hook", op["hook_text"], op["hook_in"], op["end"])
     if tl["opening"]["end"] < OPENING_MIN:
         fails.append(f"no intro: the title hold is {tl['opening']['end']:.2f} s (needs >= {OPENING_MIN})")
     p = tl.get("payoff")
