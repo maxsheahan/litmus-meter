@@ -12,7 +12,8 @@
 //                exactly 1 panel (one big face, last name), "words" (the story in 3 to 5 plain words, at most 34
 //                characters, *word* for orange), "series" (default "Daily Deep Dive"). No heat lane, no tally.
 //    headlines (ONE <NOUN>. <COUNT> HEADLINES., Max 2026-12-16): no panels; "noun", "count" (outlets, as a word), "cards":
-//                1 to 3 {outlet, heat, headline (verbatim; *phrase* = orange underline)}. The video's opening frame uses the same rules.
+//                1 to 3 {outlet, heat, headline (verbatim; *phrase* = orange underline)}; optional "hook" (Max 2026-12-17): one orange
+//                strip under the cards, at most 44 characters. The video's opening frame uses the same rules.
 //    seven (ONE <NOUN>. SEVEN HEADLINES., Max 2026-12-15): exactly 1 panel, the night's own photo, drawn UNCROPPED as a print
 //                over the orange circle; "noun" (1 word, at most 9 letters: DINNER, VOTE), "credit" (required, on screen),
 //                "strips" (0 to 4 headline-card images, relative to thumb.json, drawn whole behind the photo). No name.
@@ -49,6 +50,7 @@ export function validate(d, base = ".") {
     if (!/^[A-Za-z-]{3,12}$/.test(String(d.count || "").trim())) errs.push("headlines needs count: the outlet count as a word (THIRTEEN), counted in the final package");
     const C = Array.isArray(d.cards) ? d.cards : [];
     if (C.length < 1 || C.length > 3) errs.push("headlines takes 1 to 3 cards");
+    if (d.hook !== undefined && !/^[^*_]{3,44}$/.test(String(d.hook))) errs.push("headlines hook: one short line, 3 to 44 characters (the orange strip under the cards)");
     C.forEach((c, i) => {
       if (!String(c.outlet || "").trim()) errs.push(`card ${i}: outlet missing`);
       if (!String(c.headline || "").trim()) errs.push(`card ${i}: headline missing (the report's own, verbatim)`);
@@ -84,13 +86,17 @@ export function fitHeadlines(pg) {
     // measure with the real faces: fonts.ready alone can resolve before a face the new text uses has loaded, and a
     // fallback face is wider, so the title would shrink further than it should (the video and the thumbnail differed)
     const t = document.querySelector(".hx .ttl");
-    await Promise.all([...document.querySelectorAll(".hx .ttl, .hx .lg, .hx .on, .hx .chip, .hx .h")].map((e) => { const c = getComputedStyle(e);
+    await Promise.all([...document.querySelectorAll(".hx .ttl, .hx .lg, .hx .on, .hx .chip, .hx .h, .hx .hook")].map((e) => { const c = getComputedStyle(e);
       return document.fonts.load(`${c.fontStyle} ${c.fontWeight} ${c.fontStretch} ${c.fontSize} ${c.fontFamily}`, e.textContent).catch(() => null); }));
     await document.fonts.ready;
     let fs = parseFloat(getComputedStyle(t).fontSize);
     while ([...t.children].some((c) => c.scrollWidth > 800) && fs > 110) { fs -= 4; t.style.fontSize = fs + "px"; }
-    const cs = document.querySelector(".hx .cards"); const place = () => { if (cs) cs.style.top = Math.round(t.getBoundingClientRect().bottom + 44) + "px"; };
-    place(); while (cs && cs.getBoundingClientRect().bottom > 1500 && fs > 110) { fs -= 4; t.style.fontSize = fs + "px"; place(); } });
+    const hk = document.querySelector(".hx .hook"); if (hk) { let hs = parseFloat(getComputedStyle(hk).fontSize); while (hk.scrollWidth > 800 && hs > 30) { hs -= 2; hk.style.fontSize = hs + "px"; } }
+    const cs = document.querySelector(".hx .cards");
+    const place = () => { if (cs) cs.style.top = Math.round(t.getBoundingClientRect().bottom + 44) + "px";
+      if (cs && hk) hk.style.top = Math.round(cs.getBoundingClientRect().bottom + 18) + "px"; };
+    const bottom = () => (hk || cs).getBoundingClientRect().bottom;
+    place(); while (cs && bottom() > 1500 && fs > 110) { fs -= 4; t.style.fontSize = fs + "px"; place(); } });
 }
 
 // TikTok keeps only the centered 3:4 of a 1080x1920 cover (Max 2026-12-17: "DID HE ANSWER?" and "DUCKED" were cut, the past
