@@ -16,6 +16,9 @@ Items (each PASS / FAIL with what was measured):
  S5 end on the beat: the end screen's hits (end.json) sit within one frame of a music onset, at least 70 percent of them
  S6 loudness -14 to -15 LUFS, true peak at or under -1.5 dBTP
  S7 music under the end card to the end (end_tail.py none) unless narration was used (then end_tail.py with the vo dir)
+ S8 Just the facts (Max 2026-12-17): the intro data carries valid sourced justFacts (pipeline/tools/facts_block.py), the render's hold is the rule's
+    (words/5 + 0.7 s after a 0.2 s fade, in whole beats), and in the finished file the card is drawn: paper-coloured frame with ink text
+    for the whole dwell, matching the intro's own render. N/A only for the pieces made before the rule (facts_block.EXEMPT_SHORT_PATTERNS)
 Exit 0 all PASS, 1 any FAIL, 2 usage or missing input."""
 import json, os, re, subprocess, sys
 import numpy as np
@@ -60,6 +63,38 @@ def peaks(tt, flux, k=1.5):
     m = np.median(flux); thr = m + k * np.median(np.abs(flux - m))
     i = np.where((flux[1:-1] > flux[:-2]) & (flux[1:-1] >= flux[2:]) & (flux[1:-1] > thr))[0] + 1
     return tt[i]
+
+
+def facts_item(final, intro_path, info, idata, names):
+    """(ok, note) for S8: the Just the facts card is on screen in the finished file for its whole dwell (Max 2026-12-17)."""
+    import facts_block as fb
+    if fb.exempt_short(*names):
+        return True, "N/A: a piece made before the rule (facts_block.EXEMPT_SHORT_PATTERNS)"
+    jf = idata.get("justFacts")
+    probs = fb.validate(jf, short=True)
+    if probs:
+        return False, "; ".join(probs)
+    fx = info.get("facts")
+    if not fx:
+        return False, "intro-info.json has no facts window: the intro was rendered without the Just the facts card (intro_render.mjs with justFacts in the intro data)"
+    need, hold = fb.short_dwell(jf), fb.short_hold(jf)
+    if abs(fx["need"] - need) > 0.011 or abs(fx["hold"] - hold) > 0.002 or fx["lines"] != fb.card_lines(jf):
+        return False, "the render's card (need %s s, hold %s s) is not the rule's for these lines (need %s s, hold %s s)" % (fx["need"], fx["hold"], need, hold)
+    t0, t1 = fx["start"] + fb.FADE, fx["end"]
+    ts = np.arange(t0, t1 - 0.03, 1.0 / 6)
+    ok_t = []
+    for t in ts:
+        f = frame_b(final, t)
+        if f is None:
+            continue
+        paper = float((f > 225).mean()); ink = float((f < 90).mean())
+        if paper >= 0.80 and ink >= 0.004:
+            ok_t.append(float(t))
+    shown = (max(ok_t) - min(ok_t) + 1.0 / 6) if ok_t else 0.0
+    same_ = [frame_b(final, (t0 + t1) / 2), frame_b(intro_path, (t0 + t1) / 2)]
+    diff = float(np.abs(same_[0] - same_[1]).mean()) if all(x is not None for x in same_) else 99.0
+    ok = len(ok_t) == len(ts) and shown + 0.001 >= need and diff < 12
+    return ok, "card drawn %.2f s of the %.2f s dwell (%d of %d frames paper with ink, window %.2f-%.2f s); mid-window luma diff vs the intro's own render %.1f; hold %.3f s = whole beats" % (shown, need, len(ok_t), len(ts), t0, t1, diff, hold)
 
 
 def main(argv):
@@ -149,6 +184,14 @@ def main(argv):
     else:
         r = sh(sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "end_tail.py"), final, "none", "")
     add("S7", r.returncode == 0, r.stdout.strip())
+    try:
+        sp = json.load(open(os.path.join(run, "spec-v1.json")))
+    except Exception:
+        sp = {}
+    ok8, note8 = facts_item(final, os.path.join(run, "intro.mp4"), info, idata, (os.path.basename(os.path.abspath(run)), idata.get("last", ""), idata.get("asked", "")))
+    if ok8 and sp.get("justFacts") and sp["justFacts"] != idata.get("justFacts"):
+        ok8, note8 = False, "the intro's justFacts is not the spec's (spec-v1.json): the card on screen must be the block the spec carries"
+    add("S8", ok8, note8)
 
     fails = [x for x in R if x["verdict"] == "FAIL"]
     res = {"verdict": "FAIL" if fails else "PASS", "close": round(C, 3), "items": R}

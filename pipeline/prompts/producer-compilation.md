@@ -72,3 +72,6 @@ As producer.md. Then `mkdir -p ~/run && cd ~/run`, one folder per segment: `seg1
 ## Outputs and report
 
 As producer.md, under `pipeline/runs/<slug>-<yyyymmdd>/`: every `seg<i>/` folder (spec, plan, transcripts, runs, duck reading, but not `clip.mp4`), `manifest.json`, `out/spec-c-v1.json`, `out/compile-report.json`, the checks, the audit, the contact sheet, `package.json`, `REPORT.md`, and `final.mp4` if under 50 MB. Never commit `tape.mp4`, `tape-work/` or a clip. `REPORT.md` also says: the format; each segment's source, window, call and count; which candidate segments were dropped and why; the party and network spread; and that no narration was voiced.
+
+## Just the facts (Max 2026-12-17: "any video from here on out gets it")
+Every compilation Short carries `justFacts` (producer.md step 5a) in its spec AND in intro-data.json: intro_render.mjs draws the card after the intro, check_short item 38 and check_spotlight S8 fail the run without it. Pieces made before the rule are exempt by name only.
