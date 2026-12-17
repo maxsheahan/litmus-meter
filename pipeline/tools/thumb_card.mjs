@@ -96,10 +96,18 @@ export function fitHeadlines(pg) {
     let fs = parseFloat(getComputedStyle(t).fontSize);
     while ([...t.children].some((c) => c.scrollWidth > 800) && fs > 110) { fs -= 4; t.style.fontSize = fs + "px"; }
     const hk = document.querySelector(".hx .hook"); if (hk) { let hs = parseFloat(getComputedStyle(hk).fontSize); while (hk.scrollWidth > 800 && hs > 30) { hs -= 2; hk.style.fontSize = hs + "px"; } }
-    const cs = document.querySelector(".hx .cards");
-    const place = () => { if (cs) cs.style.top = Math.round(t.getBoundingClientRect().bottom + 44) + "px";
-      if (cs && hk) hk.style.top = Math.round(cs.getBoundingClientRect().bottom + 18) + "px"; };
-    const bottom = () => (hk || cs).getBoundingClientRect().bottom;
+    const cs = document.querySelector(".hx .cards"), hx = document.querySelector(".hx"), lg = document.querySelector(".hx .lg");
+    // the look (thumb-template.html HX) sets the order of the blocks (title, cards, strip OR cards, strip, title), how far the
+    // block sits down the frame, and its alignment; look 0 reproduces the original fixed positions exactly
+    const order = hx.dataset.order || "tcs", dy = Number(hx.dataset.dy || 0), right = hx.dataset.ta === "right";
+    const place = () => {
+      lg.style.top = 270 + dy + "px";
+      if (order === "tcs") { t.style.top = 336 + dy + "px"; if (cs) cs.style.top = Math.round(t.getBoundingClientRect().bottom + 44) + "px"; }
+      else { if (cs) cs.style.top = 336 + dy + "px"; }
+      if (cs && hk) hk.style.top = Math.round(cs.getBoundingClientRect().bottom + 18) + "px";
+      if (hk && right) hk.style.left = 60 + 800 - hk.offsetWidth + "px";
+      if (order === "cts") t.style.top = Math.round(((hk || cs).getBoundingClientRect().bottom) + 46) + "px"; };
+    const bottom = () => order === "cts" ? t.getBoundingClientRect().bottom : (hk || cs).getBoundingClientRect().bottom;
     place(); while (cs && bottom() > 1500 && fs > 110) { fs -= 4; t.style.fontSize = fs + "px"; place(); } });
 }
 

@@ -37,37 +37,60 @@ body{width:1080px;height:1920px;overflow:hidden;background:var(--ink);font-famil
    as its thumbnail; the video's first frames are drawn with these same rules, so the frame and the thumbnail match) */
 @font-face{font-family:NR;font-weight:500;src:url({{FONTS}}/newsreader/files/newsreader-latin-500-normal.woff2)}
 .hx{position:absolute;inset:0;background:#23252a;color:#F1F0ED}
+.hx .bgx{background-size:cover}
 .hx .bgx{position:absolute;inset:-80px;background:radial-gradient(ellipse at 30% 30%,#4a4c52 0,#2c2e33 50%,#1b1c20 100%)}
 .hx .tex{position:absolute;inset:0;opacity:.5;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
-.hx .lg{position:absolute;left:60px;top:270px;display:flex;align-items:center;gap:16px;font-family:A;font-weight:900;font-size:34px;letter-spacing:.3em;color:#EFE6D4}
+.hx .lg{position:absolute;left:60px;top:270px;display:flex;align-items:center;gap:16px;font-family:A;font-weight:900;font-size:34px;letter-spacing:.3em;color:var(--fg,#EFE6D4)}
 .hx .ramp{display:flex;gap:5px;align-items:flex-end}.hx .ramp i{width:8px;border-radius:2px}
-.hx .ttl{position:absolute;left:60px;top:336px;white-space:nowrap;font-family:A;font-weight:900;font-stretch:66%;text-transform:uppercase;line-height:.88;color:#EFE6D4;font-size:180px}
-.hx .ttl .o{color:#E4581E}
+.hx .ttl{position:absolute;left:60px;top:336px;white-space:nowrap;font-family:A;font-weight:900;font-stretch:66%;text-transform:uppercase;line-height:.88;color:var(--fg,#EFE6D4);font-size:180px;width:800px;text-align:var(--ta,left)}
+.hx .ttl .o{color:var(--acc,#E4581E)}
 .hx .cards{position:absolute;left:60px;width:800px;top:830px;display:flex;flex-direction:column;gap:18px}
-.hx .card{position:relative;width:800px;background:#F1F0ED;color:#1E1F22;border-top:12px solid #1E1F22;padding:18px 26px 22px}
+.hx .card{position:relative;width:800px;background:var(--cbg,#F1F0ED);color:var(--cfg,#1E1F22);border-top:12px solid var(--crule,#1E1F22);padding:18px 26px 22px}
 .hx .who{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .hx .on{font-family:A;font-weight:900;font-stretch:78%;font-size:42px;text-transform:uppercase}
 .hx .chip{font-family:A;font-weight:900;font-size:40px;letter-spacing:.05em;color:#fff;padding:6px 14px 4px;border-radius:5px}
 .hx .h{font-family:NR;font-weight:500;font-size:42px;line-height:1.12}
-.hx .hook{position:absolute;left:60px;max-width:800px;background:#E4581E;color:#fff;font-family:A;font-weight:900;font-stretch:76%;font-size:50px;text-transform:uppercase;padding:12px 22px 8px;line-height:1;white-space:nowrap}
-.hx mark{background:none;color:inherit;box-shadow:inset 0 -.42em 0 rgba(228,88,30,.55)}
+.hx .hook{position:absolute;left:60px;max-width:800px;background:var(--hbg,#E4581E);color:var(--hfg,#fff);font-family:A;font-weight:900;font-stretch:76%;font-size:50px;text-transform:uppercase;padding:12px 22px 8px;line-height:1;white-space:nowrap}
+.hx mark{background:none;color:inherit;box-shadow:inset 0 -.42em 0 var(--mark,rgba(228,88,30,.55))}
 em{font-style:normal;color:var(--up2)} em.d{color:var(--down2)}
 </style></head><body><div id="root"></div>
 <script>
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 // *word* -> orange, _word_ -> teal (accent words in headlines); everything else is escaped
 const acc = (s) => esc(s).replace(/\*([^*]+)\*/g, "<em>$1</em>").replace(/_([^_]+)_/g, '<em class="d">$1</em>');
-// Looks (Max 2026-12-17: Shorts posted back to back must not look identical). Look 0 is the approved graphite design,
-// unchanged. Looks 1-4 change only the background family (never the orange/teal that carry up/down, never any layout box),
-// so every safe-box gate holds for every look. thumb_card.mjs picks the look (tools/look_pick.mjs) and records it in d.look.
-const LOOKS = [
-  { name: "graphite", g: ["#4a4c52", "#2c2e33", "#1b1c20"], ink: "#141518", s7: ["#3d3f45", "#26282d", "#161719"] },
-  { name: "slate",    g: ["#40506c", "#27344d", "#141a29"], ink: "#0f1420", s7: ["#34425c", "#212b40", "#101521"] },
-  { name: "forest",   g: ["#3f5d4e", "#26392f", "#131c17"], ink: "#0e1511", s7: ["#344f42", "#21322a", "#101814"] },
-  { name: "umber",    g: ["#605039", "#3b2f22", "#1e1812"], ink: "#16110c", s7: ["#524430", "#33291d", "#191410"] },
-  { name: "violet",   g: ["#4d4466", "#302b41", "#171522"], ink: "#100f19", s7: ["#413957", "#2a2639", "#131220"] },
+// Looks (Max 2026-12-17: Shorts posted back to back must not look identical, and "they're way too similar" to a recolor).
+// Look 0 is the approved dark design, unchanged. Looks 1-4 change the composition AND the light of the frame: a light
+// paper field, a solid orange field, a deep teal field, a black field; cards above or below the title, the block high
+// or low in the frame, text left or right. Orange/teal still mean up/down on the heat chips. Every look stays inside
+// the house box, so every gate holds. thumb_card.mjs picks the look (tools/look_pick.mjs) and records it in d.look.
+// headlines: bg = CSS background, fg title, acc the count word, cbg/cfg/crule the cards, hbg/hfg the hook strip, mark the
+// underline; order "tcs" = title, cards, strip, "cts" = cards, strip, title; dy shifts the block down; ta its alignment.
+const HX = [
+  { bg: "radial-gradient(ellipse at 30% 30%,#4a4c52 0,#2c2e33 50%,#1b1c20 100%)", fg: "#EFE6D4", acc: "#E4581E", cbg: "#F1F0ED", cfg: "#1E1F22", crule: "#1E1F22", hbg: "#E4581E", hfg: "#fff", mark: "rgba(228,88,30,.55)", order: "tcs", dy: 0, ta: "left" },
+  { bg: "linear-gradient(160deg,#F1E9D6 0,#E6DCC3 100%)", fg: "#1E1F22", acc: "#C84A12", cbg: "#1E1F22", cfg: "#F1F0ED", crule: "#E4581E", hbg: "#1E1F22", hfg: "#F1E9D6", mark: "rgba(240,122,40,.7)", order: "cts", dy: 20, ta: "left" },
+  { bg: "linear-gradient(200deg,#F06A2A 0,#D4501A 55%,#B8420F 100%)", fg: "#141518", acc: "#FFF3DC", cbg: "#FFF3DC", cfg: "#141518", crule: "#141518", hbg: "#141518", hfg: "#fff", mark: "rgba(228,88,30,.5)", order: "tcs", dy: 180, ta: "left" },
+  { bg: "radial-gradient(ellipse at 70% 20%,#2E8791 0,#1B5A63 55%,#0F363C 100%)", fg: "#F3EEE2", acc: "#FFC15E", cbg: "#F3EEE2", cfg: "#12303A", crule: "#FFC15E", hbg: "#FFC15E", hfg: "#12303A", mark: "rgba(228,88,30,.5)", order: "cts", dy: 90, ta: "right" },
+  { bg: "linear-gradient(180deg,#0A0A0B 0,#16171A 100%)", fg: "#FFFFFF", acc: "#E4581E", cbg: "#FFFFFF", cfg: "#0A0A0B", crule: "#E4581E", hbg: "#FFFFFF", hfg: "#0A0A0B", mark: "rgba(228,88,30,.6)", order: "tcs", dy: 330, ta: "right" },
 ];
-const lk = (d) => LOOKS[(d.look | 0)] || LOOKS[0];
+// deepdive: ink = the colour the photo fades into and the frame stands on; flip puts the face low and the words high;
+// hard = a hard-edged photo block instead of a fade; right = text flush right; name/words colours; tag = series strip.
+const DD = [
+  { ink: "#141518", acc: "#F07A28", flip: false, hard: false, right: false, name: "#fff", words: "#fff", tagbg: "#F07A28", tagfg: "#141518", light: false },
+  { ink: "#EDE4CF", acc: "#C84A12", flip: true, hard: false, right: false, name: "#1E1F22", words: "#1E1F22", tagbg: "#1E1F22", tagfg: "#F1E9D6", light: true },
+  { ink: "#E4581E", acc: "#FFF3DC", flip: false, hard: true, right: false, name: "#141518", words: "#141518", tagbg: "#141518", tagfg: "#fff", light: false },
+  { ink: "#12434B", acc: "#FFC15E", flip: false, hard: false, right: true, name: "#F3EEE2", words: "#F3EEE2", tagbg: "#FFC15E", tagfg: "#12303A", light: false },
+  { ink: "#0A0A0B", acc: "#F07A28", flip: true, hard: true, right: false, name: "#fff", words: "#fff", tagbg: "#fff", tagfg: "#0A0A0B", light: false },
+];
+// seven: the night's photo print over a circle; bg = 3 radial stops, circle, fg, acc (the SEVEN), credit text
+const SV = [
+  { s7: ["#3d3f45", "#26282d", "#161719"], circle: "#E4581E", fg: "#EFE6D4", acc: "#E4581E", cr: "#cfccc4" },
+  { flip: true, s7: ["#F4ECD9", "#E7DDC4", "#D9CDB1"], circle: "#1E1F22", fg: "#1E1F22", acc: "#C84A12", cr: "#4a4a44" },
+  { s7: ["#F57A38", "#DA5420", "#B8420F"], circle: "#F8EFDC", fg: "#141518", acc: "#FFF3DC", cr: "#3a1a0a" },
+  { flip: true, s7: ["#2E8791", "#1B5A63", "#0F363C"], circle: "#FFC15E", fg: "#F3EEE2", acc: "#FFC15E", cr: "#cfe3e4" },
+  { s7: ["#1b1c1f", "#0d0d0f", "#050506"], circle: "#F1F0ED", fg: "#FFFFFF", acc: "#E4581E", cr: "#bdbdbd" },
+];
+const LOOKS = HX;
+const lk = (d) => (d.layout === "seven" ? SV : d.layout === "deepdive" ? DD : HX)[d.look | 0] || (d.layout === "seven" ? SV : d.layout === "deepdive" ? DD : HX)[0];
 const rad = (g, at) => `radial-gradient(ellipse at ${at},${g[0]} 0,${g[1]} 50%,${g[2]} 100%)`;
 const BRAND = `<div class="brand"><div class="bars"><i style="background:#9aa;height:22px"></i><i style="background:#d7a27a;height:28px"></i><i style="background:#E08B4A;height:34px"></i><i style="background:var(--up);height:34px"></i></div>LITMUS</div>`;
 const TOPFADE = `<div class="fade" style="top:0;height:220px;background:linear-gradient(rgba(20,21,24,.85),transparent)"></div>`;
@@ -141,13 +164,24 @@ const L = {
   // Daily Deep Dive (Max 2026-12-13 "Deep dive sucks too": the 12-12 card packed in series tag, story words, a row of
   // faces, heat lane and played-down count). Now: one big face, the name, and the story in 3 to 5 plain words.
   deepdive(d) {
-    const p = d.panels[0];
-    let h = `<div class="ph" style="left:0;top:0;width:1080px;height:1320px;background-image:url('${p.photo}');background-size:cover;background-position:${p.focus || "50% 20%"}"></div>`;
-    h += `<div class="fade" style="top:860px;height:460px;background:linear-gradient(transparent,var(--ink))"></div>` + TOPFADE + BRAND;
-    h += `<div class="series" data-text>${esc(d.series || "Daily Deep Dive")}</div>`;
-    h += `<div class="hl" data-text style="left:50px;top:1130px;font-size:${fit(p.name.length, 300, 170, 1800)}px">${esc(p.name)}</div>`;
-    const w = d.words.replace(/[*_]/g, "").length;
-    h += `<div class="hl" data-text style="left:56px;top:1420px;font-size:${w > 22 ? 118 : 140}px;font-stretch:80%;line-height:.92;white-space:normal;width:970px">${acc(d.words)}</div>`;
+    const p = d.panels[0], k = lk(d), ph = (top, hgt) => `<div class="ph" style="left:0;top:${top}px;width:1080px;height:${hgt}px;background-image:url('${p.photo}');background-size:cover;background-position:${p.focus || "50% 20%"}"></div>`;
+    const fade = (top, hgt, dir) => `<div class="fade" style="top:${top}px;height:${hgt}px;background:linear-gradient(${dir},${k.ink},transparent)"></div>`;
+    const side = k.right ? "right:56px;text-align:right" : "left:56px";
+    const w = d.words.replace(/[*_]/g, "").length, nameFs = fit(p.name.length, 300, 170, 1800);
+    let h = "";
+    if (!k.flip) { // face on top, name and words under it
+      const bottom = k.hard ? 1120 : 1320;
+      h += ph(0, bottom) + (k.hard ? "" : fade(860, 460, "to bottom").replace(`${k.ink},transparent`, `transparent,${k.ink}`));
+    } else { // face low, name and words above it
+      h += ph(1010, 910) + (k.hard ? "" : fade(1010, 300, "to bottom"));
+    }
+    if (!k.light) h += TOPFADE;
+    h += k.light ? BRAND.replace('class="brand"', 'class="brand" style="color:#1E1F22"') : BRAND;
+    const tag = `background:${k.tagbg};color:${k.tagfg};${k.right ? "left:auto;right:60px" : ""}`;
+    h += `<div class="series" data-text style="${tag}${k.flip ? ";top:150px" : ""}">${esc(d.series || "Daily Deep Dive")}</div>`;
+    const nameTop = k.flip ? 300 : k.hard ? 1170 : 1130, wordsTop = k.flip ? 300 + Math.round(nameFs * 0.86) + 28 : k.hard ? 1170 + Math.round(nameFs * 0.86) + 30 : 1420;
+    h += `<div class="hl" data-text style="${k.right ? "right:50px" : "left:50px"};top:${nameTop}px;font-size:${nameFs}px;color:${k.name}">${esc(p.name)}</div>`;
+    h += `<div class="hl" data-text style="${side};top:${wordsTop}px;font-size:${w > 22 ? 118 : 140}px;font-stretch:80%;line-height:.92;white-space:normal;width:970px;color:${k.words};--up2:${k.acc}">${acc(d.words)}</div>`;
     return h;
   },
   // headlines: the noun line, the outlet count in orange, HEADLINES., then 1 to 3 headline cards (outlet, heat chip,
@@ -155,7 +189,7 @@ const L = {
   headlines(d) {
     const heatC = (h) => { const a = [47, 127, 134], b = [228, 88, 30], f = Math.min(1, Math.max(0, (h - 1) / 3.5)); return `rgb(${a.map((x, i) => Math.round(x + (b[i] - x) * f)).join(",")})`; };
     const mk = (s) => esc(s).replace(/\*([^*]+)\*/g, "<mark>$1</mark>");
-    let h = `<div class="hx"><div class="bgx" style="background:${rad(lk(d).g, '30% 30%')}"></div><div class="tex"></div>`;
+    const k = lk(d); let h = `<div class="hx" data-order="${k.order}" data-dy="${k.dy}" data-ta="${k.ta}" style="--fg:${k.fg};--acc:${k.acc};--cbg:${k.cbg};--cfg:${k.cfg};--crule:${k.crule};--hbg:${k.hbg};--hfg:${k.hfg};--mark:${k.mark};--ta:${k.ta}"><div class="bgx" style="background:${k.bg}"></div><div class="tex"></div>`;
     h += `<div class="lg"><span class="ramp">${[1, 2, 3, 4, 5].map((k) => `<i style="height:${10 + k * 7}px;background:${heatC(k)}"></i>`).join("")}</span><span>LITMUS</span></div>`;
     h += `<div class="ttl"><div data-text>One ${esc(d.noun)}.</div><div class="o" data-text>${esc(d.count)}</div><div data-text>Headlines.</div></div>`;
     h += `<div class="cards">`;
@@ -167,20 +201,20 @@ const L = {
   seven(d) {
     const p = d.panels[0], S = d.strips || [];
     const pos = [["-120px", "300px", -7], ["640px", "280px", 6], ["-140px", "720px", 4], ["660px", "700px", -5]];
-    let h = `<div style="position:absolute;inset:0;background:${rad(lk(d).s7, '30% 25%')}"></div><div class="grain"></div>`;
-    h += `<div style="position:absolute;left:180px;top:220px;width:720px;height:720px;border-radius:50%;background:#E4581E;box-shadow:inset 0 0 120px rgba(0,0,0,.25)"></div>`;
-    S.forEach((src, i) => { const [x, y, r] = pos[i]; h += `<div class="strip" style="left:${x};top:${y};transform:rotate(${r}deg)"><img src="${src}"></div>`; });
-    h += `<div class="print"><img src="${p.photo}"></div>`;
-    h += `<div class="credit7" data-text>${esc(d.credit)}</div>`;
-    h += `<div class="big7 hl" data-text>One ${esc(d.noun)}.<br><b>Seven</b><br>Headlines.</div>`;
+    const v = lk(d), sh = v.flip ? 640 : 0; let h = `<div style="position:absolute;inset:0;background:${rad(v.s7, '30% 25%')}"></div><div class="grain"></div>`;
+    h += `<div style="position:absolute;left:180px;top:${220 + sh}px;width:720px;height:720px;border-radius:50%;background:${v.circle};box-shadow:inset 0 0 120px rgba(0,0,0,.25)"></div>`;
+    S.forEach((src, i) => { const [x, y, r] = pos[i]; h += `<div class="strip" style="left:${x};top:${parseInt(y) + sh}px;transform:rotate(${r}deg)"><img src="${src}"></div>`; });
+    h += `<div class="print" style="top:${330 + sh}px"><img src="${p.photo}"></div>`;
+    h += `<div class="credit7" data-text style="color:${v.cr};top:${v.flip ? 1592 : 1012}px">${esc(d.credit)}</div>`;
+    h += `<div class="big7 hl" data-text style="color:${v.fg};top:${v.flip ? 250 : 1070}px">One ${esc(d.noun)}.<br><b style="color:${v.acc}">Seven</b><br>Headlines.</div>`;
     const C = ["#2F7F86", "#3f8f8a", "#6b9a8c", "#a69a6e", "#c08a3e", "#C05A16", "#b8452a", "#a33a2a"];
-    h += `<div class="mark7" data-text><span class="b">${C.map((c) => `<i style="background:${c}"></i>`).join("")}</span>LITMUS</div>`;
+    h += `<div class="mark7" data-text style="color:${v.fg}"><span class="b">${C.map((c) => `<i style="background:${c}"></i>`).join("")}</span>LITMUS</div>`;
     return h;
   },
 };
 // a .follow stamp sits just right of the text drawn before it; with no room there it goes above that text, right-aligned
 window.draw = (d) => {
-  document.getElementById("root").innerHTML = `<div class="t" style="--ink:${lk(d).ink}">${L[d.layout](d)}</div>`;
+  document.getElementById("root").innerHTML = `<div class="t" style="--ink:${d.layout === 'deepdive' ? lk(d).ink : '#141518'};${d.layout === 'deepdive' ? 'background:' + lk(d).ink : ''}">${L[d.layout](d)}</div>`;
   for (const st of document.querySelectorAll(".stamp.follow")) {
     let prev = st.previousElementSibling; while (prev && !prev.hasAttribute("data-text")) prev = prev.previousElementSibling;
     if (!prev) continue;

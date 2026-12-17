@@ -148,3 +148,15 @@ class Looks(unittest.TestCase):
         for bad in (5, -1, "1", 1.5):
             r = check(dict(HEADLINES, look=bad)); self.assertEqual(r.returncode, 1, bad); self.assertIn("look", r.stderr)
         r = check(dict(HEADLINES, look=3)); self.assertEqual(r.returncode, 0, r.stderr)
+
+
+class LookTables(unittest.TestCase):
+    """The picker hands out 0..LOOK_COUNT-1 for every layout, so each look table in the template must have that many entries."""
+
+    def test_every_layout_has_a_look_for_every_number(self):
+        import re
+        tpl = open(os.path.join(HERE, "..", "cards", "thumb-template.html")).read()
+        n = int(re.search(r"LOOK_COUNT = (\d+)", open(os.path.join(HERE, "look_pick.mjs")).read()).group(1))
+        for name in ("HX", "DD", "SV"):
+            body = re.search(r"const %s = \[\n(.*?)\n\];" % name, tpl, re.S).group(1)
+            self.assertEqual(len(re.findall(r"^  \{", body, re.M)), n, name)
