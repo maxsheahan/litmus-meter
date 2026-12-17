@@ -52,6 +52,9 @@ def echo(label, screen, said, need=0.6):
 def lint(brief, lines, data=None):
     errs = []
     by = {x["seg"]: x["text"] for x in lines}
+    import punct  # Max 2026-12-17: accurate punctuation on every narrated line of future videos
+    for x in lines:
+        errs += punct.line_problems(x["text"], f"line {x['seg']}")
     for x in lines:
         seg, t = x["seg"], x["text"].strip()
         if seg == "s6":

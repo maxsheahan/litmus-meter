@@ -269,10 +269,14 @@ def _cqa_fails(c, kinds):
 
 
 def r6_captions(c):
+    import punct
+    pp = punct.problems(c.json("dash-spec.json")["pages"])
+    if pp:  # Max 2026-12-17: "we need accurate punctuation. Periods, question marks, all that stuff."
+        return 0, f"{len(pp)} caption punctuation problem(s), first: {pp[0]}"
     q, f = _cqa_fails(c, ("fill", "clipped"))
     if f:
         return 0, f"{len(f)} caption pages wrong, first at {f[0]['t']} s: {f[0]['why']}"
-    return 2, f"{q['pages']} caption pages measured in the real template: each fills two lines before it pages, none needs a third"
+    return 2, f"{q['pages']} caption pages measured in the real template: each fills two lines before it pages, none needs a third; every turn ends in . ? or ! and questions carry their question mark"
 
 
 def r7_band(c):

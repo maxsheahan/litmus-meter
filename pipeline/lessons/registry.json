@@ -1465,6 +1465,44 @@
    "note": "Rows 18-20 are judged by a blind subagent; the grader refuses them unblind or without evidence"
   },
   {
+   "id": "2026-12-17-captions-and-voiced-lines-carry-real-punctuation",
+   "title": "Captions and voiced lines carry periods and question marks; a turn with none, or a question ending in a period, fails the cut",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/punct.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_punct.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/shorts/shorts_rubric.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/rubric.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/script_lint.py",
+     "kind": "gate"
+    }
+   ],
+   "applies_to": [
+    "shorts",
+    "headlines",
+    "deep-dive-video"
+   ],
+   "note": "Future videos only (Max 2026-12-17). Deep Dive video narration is gated by script_lint.py before voicing."
+  },
+  {
    "id": "2026-12-17-a-video-is-delivered-only-when-it-is-on",
    "title": "A video is delivered only when it is on the day's single LITMUS videos page with player, download, cover and caption",
    "strength": "gate",

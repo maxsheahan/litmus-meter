@@ -1,0 +1,46 @@
+name: pr-sweep
+
+# Merges green PRs (Max's standing rule: merge when green, then tell him) and, once a
+# day at 16:00 UTC (8 AM Pacific), reports what is stuck. Deterministic script, no AI
+# calls, no secrets beyond the job's GITHUB_TOKEN. See scripts/pr_sweep.py.
+# Note: a merge made with GITHUB_TOKEN does not start other workflows by itself.
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+    - cron: "0 16 * * *"
+  workflow_run:
+    workflows: [pipeline-tests, vault-receipt]
+    types: [completed]
+  pull_request:
+    types: [opened, ready_for_review, synchronize]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: merge or report
+        default: merge
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  checks: read
+  statuses: read
+  actions: read
+
+concurrency:
+  group: pr-sweep
+  cancel-in-progress: false
+
+jobs:
+  pr-sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GITHUB_REPOSITORY: ${{ github.repository }}
+      SWEEP_MODE: ${{ github.event_name == 'schedule' && github.event.schedule == '0 16 * * *' && 'report' || (github.event_name == 'workflow_dispatch' && inputs.mode) || 'merge' }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: sweep
+        run: |
+          if [ "$SWEEP_MODE" = "report" ]; then python3 scripts/pr_sweep.py --report; else python3 scripts/pr_sweep.py --merge; fi

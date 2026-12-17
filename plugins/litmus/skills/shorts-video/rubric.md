@@ -11,7 +11,7 @@ Grader: `python3 pipeline/shorts/shorts_rubric.py <run-dir> --fonts $F [--judged
 | 3 | Thumbnail is the upload file | S | thumb.jpg.stamp.json sha256 matches, current layout (thumb_gate). |
 | 4 | TikTok cover | S | thumb-tiktok.jpg centre 810x1440 equals the uploaded thumbnail: face, name, words inside the 3:4 TikTok keeps. |
 | 5 | Safe box | S | Body frames scanned each second: nothing drawn outside x 60-860, y 270-1500. |
-| 6 | Captions fill and page | S | caption-qa.mjs on the real template: a page that is not the turn's last holds two full lines; none needs three. |
+| 6 | Captions fill, page and punctuate | S | `punct.py`: every speaker turn ends in . ? or !, a question carries its ?, no 40-word run without a sentence end (Max 2026-12-17); caption-qa.mjs on the real template: a page that is not the turn's last holds two full lines; none needs three. |
 | 7 | No blank band | S | No gap over 80 px (host) / 130 px (guest) under the caption box. |
 | 8 | Solid underlines | S | Every underline solid; played lines carry underlines. |
 | 9 | Speaker turns | S | Pitch of every caption page matches its labelled speaker (host/guest references from each side's first turn). Voices within 50 Hz cannot be proven: row 1, needs a blind listen. |
