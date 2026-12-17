@@ -17,6 +17,8 @@
 //    seven (ONE <NOUN>. SEVEN HEADLINES., Max 2026-12-15): exactly 1 panel, the night's own photo, drawn UNCROPPED as a print
 //                over the orange circle; "noun" (1 word, at most 9 letters: DINNER, VOTE), "credit" (required, on screen),
 //                "strips" (0 to 4 headline-card images, relative to thumb.json, drawn whole behind the photo). No name.
+//    "look":    0 to 4 (optional): the background family, see LOOKS in the template. Left out, look_pick.mjs picks the one used longest
+//                ago and never the previous video's, keyed by the thumb.json's folder, and this file is rewritten with it. Look 0 is the approved graphite.
 //    "panels": [{"photo": "<jpg/png path, relative to thumb.json>", "name": "<LAST NAME, never a job>",
 //                "stamp": {"text": "Ducked", "tone": "up" | "down"}, "quote": "<their words, verbatim>",
 //                "big": "2020" (stack: big label instead of the name), "lead": true (lineup: first panel drawn large),
@@ -28,12 +30,14 @@ import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join, resolve, dirname } from "node:path";
 import { pathToFileURL } from "node:url";
+import { choose, LOOK_COUNT } from "./look_pick.mjs";
 
 const COUNTS = { solo: [1, 1], stack: [2, 2], lineup: [2, 6], deepdive: [1, 1], seven: [1, 1], headlines: [0, 0] };
 
 export function validate(d, base = ".") {
   const errs = [];
   if (!COUNTS[d.layout]) return [`layout must be one of ${Object.keys(COUNTS).join(", ")}`];
+  if (d.look !== undefined && !(Number.isInteger(d.look) && d.look >= 0 && d.look < LOOK_COUNT)) errs.push(`look must be a whole number 0 to ${LOOK_COUNT - 1} (or left out, so look_pick.mjs picks one)`);
   const [lo, hi] = COUNTS[d.layout];
   const P = Array.isArray(d.panels) ? d.panels : [];
   if (P.length < lo || P.length > hi) errs.push(`${d.layout} takes ${lo === hi ? lo : `${lo} to ${hi}`} panels, got ${P.length}`);
@@ -133,6 +137,7 @@ async function main() {
   const d = JSON.parse(readFileSync(f, "utf8")); const base = dirname(resolve(f));
   const errs = validate(d, base);
   if (errs.length) { console.error(errs.join("\n")); process.exit(1); }
+  if (d.look === undefined) { d.look = choose(dirname(resolve(f))); writeFileSync(f, JSON.stringify(d, null, 1) + "\n"); }
   d.panels = (d.panels || []).map((p) => ({ ...p, photo: pathToFileURL(resolve(base, p.photo)).href }));
   if (d.strips) d.strips = d.strips.map((x) => pathToFileURL(resolve(base, x)).href);
   const tpl = readFileSync(new URL("../cards/thumb-template.html", import.meta.url), "utf8").replaceAll("{{FONTS}}", pathToFileURL(resolve(fonts)).href);

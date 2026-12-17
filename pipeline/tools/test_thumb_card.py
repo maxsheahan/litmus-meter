@@ -113,3 +113,38 @@ class DeepDive(unittest.TestCase):
     def test_old_busy_fields_fail(self):
         d = json.loads(json.dumps(DD)); d["tally"] = "_5 of 6_ played it down"
         r = check(d); self.assertEqual(r.returncode, 1); self.assertIn("tally", r.stderr)
+
+
+class Looks(unittest.TestCase):
+    """Videos posted back to back must not share a background look (Max 2026-12-17). Run: python3 -B -m unittest test_thumb_card"""
+
+    def pick(self, key, ledger, dry=True):
+        env = dict(os.environ, LOOK_LEDGER=ledger)
+        r = subprocess.run(["node", os.path.join(HERE, "look_pick.mjs"), key] + (["--dry"] if dry else []), capture_output=True, text=True, env=env)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        return int(r.stdout.strip())
+
+    def test_back_to_back_never_repeat_and_cycle_all_five(self):
+        with tempfile.TemporaryDirectory() as t:
+            led = os.path.join(t, "ledger.json")
+            seq = [self.pick(f"story-{i}", led, dry=False) for i in range(10)]
+            self.assertTrue(all(a != b for a, b in zip(seq, seq[1:])), seq)
+            self.assertEqual(sorted(set(seq)), [0, 1, 2, 3, 4], seq)
+            self.assertEqual(sorted(seq[:5]), [0, 1, 2, 3, 4], seq)  # every look is used once before any repeats
+
+    def test_same_key_keeps_its_look_on_rerender(self):
+        with tempfile.TemporaryDirectory() as t:
+            led = os.path.join(t, "ledger.json")
+            a = self.pick("story-a", led, dry=False); self.pick("story-b", led, dry=False)
+            self.assertEqual(self.pick("story-a", led, dry=False), a)
+            self.assertEqual(len(json.load(open(led))), 2)
+
+    def test_dry_run_writes_nothing(self):
+        with tempfile.TemporaryDirectory() as t:
+            led = os.path.join(t, "ledger.json"); self.pick("story-a", led)
+            self.assertFalse(os.path.exists(led))
+
+    def test_look_out_of_range_fails_check(self):
+        for bad in (5, -1, "1", 1.5):
+            r = check(dict(HEADLINES, look=bad)); self.assertEqual(r.returncode, 1, bad); self.assertIn("look", r.stderr)
+        r = check(dict(HEADLINES, look=3)); self.assertEqual(r.returncode, 0, r.stderr)

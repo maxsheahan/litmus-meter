@@ -31,6 +31,8 @@ const thumb = { layout: "headlines", noun: prod.title.noun, count: prod.title.co
 writeFileSync(join(work, "thumb.json"), JSON.stringify(thumb, null, 1));
 execFileSync("node", [join(here, "../tools/thumb_card.mjs"), join(work, "thumb.json"), fonts, join(work, "thumb.jpg")], { stdio: "inherit" });
 
+thumb.look = JSON.parse(readFileSync(join(work, "thumb.json"), "utf8")).look; // thumb_card picked it; the opening frame must match
+
 const browser = await chromium.launch();
 
 // ---- opening layers, cut from thumb_card's own template + fit, one element at a time on a transparent page
