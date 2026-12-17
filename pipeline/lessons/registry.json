@@ -1661,6 +1661,28 @@
     "videos",
     "scoring"
    ]
+  },
+  {
+   "id": "2026-12-17-a-videos-run-folder-is-mirrored-to-the-shared",
+   "title": "A video's run folder (analysis, queues, scores) is mirrored to the shared folder before the cut counts as staged or delivered",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/videos_page.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_videos_page.py",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "shorts",
+    "videos",
+    "threads"
+   ]
   }
  ]
 }
