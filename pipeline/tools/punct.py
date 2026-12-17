@@ -41,6 +41,8 @@ def _question_shaped(s):
         return False
     if len(ws) > 1 and norm(ws[0]) in SUBORD and norm(ws[1]) not in AUX:
         return False  # "When the rule was finally issued, you put out a press release." is a statement (Cantor 2026-12-17)
+    if norm(ws[0]) == "which" and len(ws) > 8:
+        return False  # "Which is the fancy DC way of saying it was your job ..." is a statement (Bessent 2026-12-17)
     return bool(ws) and norm(ws[0]) in QOPEN and len(ws) <= QMAX
 
 

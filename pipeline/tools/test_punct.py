@@ -59,6 +59,10 @@ class Punct(unittest.TestCase):
         self.assertEqual(txt, "So, I want to ask: did you decide? No. That is false.")
         self.assertEqual(punct.problems(pages), [])
 
+    def test_which_statement_opener_is_not_a_question(self):
+        self.assertFalse(punct._question_shaped("Which is the fancy DC way of saying it was your job and you refused to do it."))
+        self.assertTrue(punct._question_shaped("Which is it?"))
+
     def test_real_unpunctuated_spec_fails(self):
         f = os.path.join(HERE, "..", "shorts", "fixtures", "dash-spec-bessent.json")
         self.assertTrue(punct.problems(json.load(open(f))["pages"]))
