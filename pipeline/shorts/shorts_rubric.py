@@ -526,6 +526,11 @@ def r15_audio(c):
     dur = c.duration()
     if dur <= LEN_A:
         return 2, f"{s['S6']['note']}; music runs under the end card to the end; {dur:.1f} s long"
+    ex = (c.json("package.json", required=False) or {}).get("length_exemption")
+    if dur > LEN_A and isinstance(ex, dict) and ex.get("approved_by") == "Max" and len(str(ex.get("quote", "")).strip()) >= 15 \
+            and float(ex.get("up_to_seconds", 0)) >= dur:
+        return 2, (f"{s['S6']['note']}; {dur:.1f} s is over the {LEN_A:.0f} s ceiling but Max approved this length "
+                   f"(package length_exemption, up to {float(ex['up_to_seconds']):.0f} s): \"{str(ex['quote']).strip()[:120]}\"")
     if dur <= LEN_B:
         return 1, f"audio passes ({s['S6']['note']}) but the cut is {dur:.1f} s, over {LEN_A:.0f} s: cut a beat"
     return 0, f"{dur:.1f} s is over the {LEN_B:.0f} s ceiling"

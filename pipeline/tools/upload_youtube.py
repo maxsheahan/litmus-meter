@@ -9,7 +9,7 @@ asks for that with LITMUS_UPLOAD_PRIVACY=unlisted. Any other value, "public" inc
 makes a video public.
 
 Usage: upload_youtube.py [--preflight] <video.mp4> <package.json> [thumbnail.jpg|png]
---preflight: run every check the upload would make (thumbnail gate, title, description line 1, tags), print
+--preflight [--before-grade]: run every check the upload would make (thumbnail gate, title, description line 1, tags), print
   {"preflight": "ok"} and stop. Run it when the cut is shown to Max, so his yes is never met by a refusal.
 Env LITMUS_UPLOAD_PRIVACY: "private" (default) or "unlisted".
 Env LITMUS_UPLOAD_HOLD=1: add the tag litmus-hold. publish_due.py never makes a held video public unless a run names
@@ -122,7 +122,7 @@ def rubric_problems(pkg, video):
     return bad
 
 
-def package_problems(pkg, thumb=None, env=None, video=None):
+def package_problems(pkg, thumb=None, env=None, video=None, check_rubric=True):
     """Every refusal the uploader would make before sending a byte, as a list (empty = it would accept).
     --preflight runs only this, so a new format's thumbnail and description are checked when the cut is shown,
     not after Max's yes (2026-12-15: the first Seven Headlines upload was refused for its thumbnail layout and its
@@ -144,7 +144,8 @@ def package_problems(pkg, thumb=None, env=None, video=None):
     if len(",".join(tags)) > 500:
         bad.append("tags over 500 characters")
     if video is not None:
-        bad += rubric_problems(pkg, video)
+        if check_rubric:
+            bad += rubric_problems(pkg, video)
         # Max 2026-12-17: a clip already up is not rebuilt and posted again (CBS), and a hand-approved cut is staged on the
         # day's LITMUS videos page, in its series' layout, before it uploads (videos_page.py).
         from videos_page import upload_problems
@@ -156,15 +157,23 @@ def package_problems(pkg, thumb=None, env=None, video=None):
 
 
 def main():
-    args = [a for a in sys.argv[1:] if a != "--preflight"]
+    args = [a for a in sys.argv[1:] if a not in ("--preflight", "--before-grade")]
     if len(args) < 2:
         die(__doc__)
     video, pkg_f = args[0], args[1]
     thumb = args[2] if len(args) > 2 else None
     pkg = json.load(open(pkg_f))
-    bad = package_problems(pkg, thumb, video=video)
+    # --before-grade: every check except the rubric grade. Rubric row 17 needs "preflight ok" recorded, and the real preflight
+    # refuses until the grade is an A, so a cut could never get there (Cantor v6c, 2026-12-17). Never combined with an upload.
+    before = "--before-grade" in sys.argv
+    if before and "--preflight" not in sys.argv:
+        die("--before-grade only works with --preflight")
+    bad = package_problems(pkg, thumb, video=video, check_rubric=not before)
     if bad:
         die("; ".join(bad))
+    if before:
+        print(json.dumps(dict(preflight="ok", rubric="not checked (before the grade)", video=video, thumbnail=thumb)))
+        return
     if "--preflight" in sys.argv:
         print(json.dumps(dict(preflight="ok", video=video, thumbnail=thumb)))
         return

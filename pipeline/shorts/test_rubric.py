@@ -358,6 +358,17 @@ class Rows(unittest.TestCase):
         f = copy.deepcopy(FILES); f["check-spotlight.json"]["items"][5]["verdict"] = "FAIL"
         self.assertEqual(self.row(15, files=f)[0], 0)
 
+    def test_length_exemption_needs_maxs_words_and_covers_the_length(self):
+        ok = {"approved_by": "Max", "quote": "126 seconds is fine.", "up_to_seconds": 127}
+        f = copy.deepcopy(FILES); f.setdefault("package.json", {})["length_exemption"] = ok
+        self.assertEqual(self.row(15, files=f, dur=125.0)[0], 2)
+        f["package.json"]["length_exemption"] = dict(ok, up_to_seconds=120)
+        self.assertEqual(self.row(15, files=f, dur=125.0)[0], 0)
+        f["package.json"]["length_exemption"] = dict(ok, quote="")
+        self.assertEqual(self.row(15, files=f, dur=125.0)[0], 0)
+        f["package.json"]["length_exemption"] = dict(ok, approved_by="Claude")
+        self.assertEqual(self.row(15, files=f, dur=125.0)[0], 0)
+
     # ---- row 16
     def test_end_screen(self):
         self.assertEqual(self.row(16)[0], 2)
