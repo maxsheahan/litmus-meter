@@ -39,7 +39,7 @@ body{width:1080px;height:1920px;background:var(--paper);color:var(--ink);font-fa
 #tx .w{color:var(--ink);visibility:hidden}#tx .w.on{visibility:visible} /* no phantom words: a word appears when it is spoken */
 #tx .w.hl-downplay{text-decoration:underline;text-decoration-color:var(--down);text-decoration-thickness:5px;text-underline-offset:7px}
 #tx .w.hl-overplay{text-decoration:underline;text-decoration-color:var(--up);text-decoration-thickness:5px;text-underline-offset:7px}
-#tx .w.hl-ph{text-decoration:underline dotted;text-decoration-color:var(--ink);text-decoration-thickness:4px;text-underline-offset:7px}
+#tx .w.hl-ph{text-decoration:underline solid;text-decoration-color:var(--ink);text-decoration-thickness:4px;text-underline-offset:7px}
 #tx .w.hl-fallacy{background:rgba(134,106,12,.2);box-shadow:inset 0 -4px 0 var(--logic)}
 #tx .w.hl-request{text-decoration:underline;text-decoration-color:var(--soft);text-decoration-thickness:2px;text-underline-offset:7px}
 #chips{position:absolute;left:262px;top:1066px;width:598px;height:76px}
@@ -108,6 +108,7 @@ body{width:1080px;height:1920px;background:var(--paper);color:var(--ink);font-fa
 #end .in{left:60px;top:272px;width:800px;transform:scale(.93);transform-origin:0 0} /* safe-fit: scaled from its top-left so it stops at x 860 */
 </style>
 
+<div id=fontload style="position:absolute;left:-9999px;visibility:hidden"><span style="font-family:N">x</span><span style="font-family:N;font-weight:500">x</span><span style="font-family:N;font-style:italic">x</span><span style="font-family:I">x</span><span style="font-family:I;font-weight:600">x</span></div>
 <div id=brand><div class=mk><span class=ramp id=ramp></span><span>LITMUS</span></div><div id=mode class=A></div></div>
 <div id=q><div class="k A" id=qk></div><div class=t id=qt></div></div>
 <div id=foot></div>
@@ -145,7 +146,7 @@ function track(arr,t,dur){ /* value eased from the previous value over dur secon
   let i=-1;for(let k=0;k<arr.length;k++){if(arr[k].t<=t+1e-6)i=k;else break}
   if(i<0)return null;const cur=arr[i];if(cur.v===null)return null;const prev=i>0&&arr[i-1].v!==null?arr[i-1].v:cur.v;
   return prev+(cur.v-prev)*spring((t-cur.t)/dur)}
-function setup(spec){S=spec;spec.highlights.forEach(h=>{if(h.kind!=="request"&&h.w1-h.w0>2)h.w0=h.w1-2});TL=spec.timeline;PAGES=spec.pages;HL=spec.highlights;MODES=spec.modes;
+function setup(spec){S=spec;spec.highlights.forEach(h=>{if(h.kind!=="request"&&h.w1-h.w0>2)h.w0=h.w1-2});TL=spec.timeline;PAGES=repage(spec.pages);HL=spec.highlights;MODES=spec.modes;
   $("ramp").innerHTML=RAMP.map(c=>`<i style="background:${c}"></i>`).join("");
   $("strip").innerHTML=[2,4,6,7,8,10,12].map(v=>`<i style="left:${v/14*598-1}px${v===7?";width:3px;background:#1E1F22":""}"></i>`).join("");
   let pv;for(const e of TL){const g=e.guest,p=g&&g.ph&&!g.ph.pending?g.ph.display:null;
@@ -197,6 +198,23 @@ function drawChips(g){const f=g.fallacy,L=f.label||"",row2=[];
 function drawInterviewer(i){
   const f=i.frame;$("ih").textContent=f?f.head:"LISTENING";$("ih").classList.toggle("prov",!f||!!f.provisional);
   $("in").textContent=f&&f.note?f.note:"";$("ich").innerHTML=f&&f.chips?f.chips.map(x=>`<span class="chip host">${esc(String(x).toLowerCase())}</span>`).join(""):""}
+/* Captions fill line 1, then line 2, and the page turns only when the next word would not fit (measured in the real box, same font):
+   Max 12-17, "just have 2 lines... when it fills up, you go to the next line". Turns are re-joined first, so a page never ends early on a sentence. */
+function repage(pages){
+  const m=document.createElement("div");m.id="tx";m.style.visibility="hidden";m.style.height="auto";m.style.overflow="visible";document.body.appendChild(m);
+  const out=[];let i=0;
+  while(i<pages.length){
+    let j=i;const turn=[];
+    while(j<pages.length&&pages[j].uid===pages[i].uid){turn.push(...pages[j].words);j++}
+    const base=pages[i];m.className=base.role==="guest"?"":"int";
+    const lh=parseFloat(getComputedStyle(m).lineHeight);let cur=[];
+    for(const w of turn){
+      cur.push(w);m.innerHTML=cur.map(x=>`<span>${esc(x.w)}</span>`).join(" ");
+      if(m.scrollHeight>lh*2+4&&cur.length>1){cur.pop();out.push({...base,t0:cur[0].t0,t1:cur[cur.length-1].t1,words:cur});cur=[w]}
+    }
+    if(cur.length)out.push({...base,t0:cur[0].t0,t1:cur[cur.length-1].t1,words:cur});
+    i=j}
+  m.remove();return out}
 function drawTranscript(t){
   const p=last(PAGES,t,"t0");if(!p){$("tx").innerHTML="";$("wn").textContent="";$("wr").textContent="";return}
   const sp=S.speakers[p.speaker];$("wn").textContent=sp.name;$("wr").textContent=sp.label||sp.affiliation||"";
@@ -219,7 +237,9 @@ function frame(t){
   else{$("qk").innerHTML="<span>Context</span>";$("qt").textContent=S.interview.title}
   const talking=PAGES.some(p=>p.words.some(w=>tc>=w.t0-0.05&&tc<=w.t1+0.25));
   if(talking)$("mode").insertAdjacentHTML("beforeend",`<i class=live style="opacity:${(0.55+0.45*Math.abs(Math.sin(tc*3.4))).toFixed(2)}"></i>`);
-  drawGuest(st.guest,tc);drawInterviewer(st.interviewer);if(m!=="guest"||!st.guest){const fc=st.interviewer?.frame?.chips;$("cr2").innerHTML="";$("cr1").innerHTML=(fc||[]).map(x=>`<span class="chip">${esc(x)}</span>`).join("")}drawTranscript(tc);
+  drawGuest(st.guest,tc);drawInterviewer(st.interviewer);if(m!=="guest"||!st.guest){const fc=m==="guest"?st.interviewer?.frame?.chips:null;$("cr2").innerHTML="";$("cr1").innerHTML=(fc||[]).map(x=>`<span class="chip">${esc(x)}</span>`).join("")}
+  /* host pane has its own chip row (#ich), so the 76 px chip band above the dashboard stays empty while the host talks: close that gap (12-17, Max: "blank spot"). Moves at the pane swap midpoint, when both panes are invisible. */
+  $("dash").style.top=((k>=0.15?m:prev)==="guest"?1148:1076)+"px";drawTranscript(tc);
   for(const id of Object.keys(FIELD))pop(id,tc);
   if((st.interviewer?.frame?.head||"LISTENING")==="LISTENING"&&!st.interviewer?.frame?.note)$("ih").textContent="LISTENING"+".".repeat(1+Math.floor(tc*2.5)%3)}
 function buildEnd(){const it=Object.fromEntries(S.scorecard.items.map(x=>[x.key,x]));const f=S.strongest;const g=Object.values(S.speakers).find(s=>s.role==="guest");
