@@ -123,7 +123,11 @@ async function measure(p, el, D, phrases, chipSel) {
       while (i >= 0) { const r = document.createRange(); r.setStart(...at(i)); r.setEnd(...at(i + nd.length));
         out.push(...[...r.getClientRects()].filter((q) => q.width > 1).map(R)); i = hay.indexOf(nd, i + nd.length); }
       phrases[t] = out; }
-    return { w: Math.round(eb.width * D), h: Math.round(eb.height * D), kids: [...e.children].map((c) => R(c.getBoundingClientRect())), phrases };
+    // smallest text on the graphic, in frame px (the PNG is drawn at half its width)
+    let minfont = 1e9; const w2 = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+    while ((n = w2.nextNode())) { if (!n.textContent.trim()) continue; const par = n.parentElement, cs = getComputedStyle(par);
+      if (cs.visibility === "hidden" || cs.display === "none" || +cs.opacity === 0) continue; minfont = Math.min(minfont, parseFloat(cs.fontSize) * D / 2); }
+    return { w: Math.round(eb.width * D), h: Math.round(eb.height * D), minfont: minfont === 1e9 ? null : Math.round(minfont * 10) / 10, kids: [...e.children].map((c) => R(c.getBoundingClientRect())), phrases };
   }, [el, phrases, D]);
   if (chipSel) m.chips = await rectsOf(p, el, D, chipSel);
   return m;

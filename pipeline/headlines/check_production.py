@@ -90,8 +90,8 @@ def check(prod, page_html=None, base="."):
     for b in beats[1:]:
         if not str(b.get("line", "")).strip(): E(f"beat {b.get('id')}: line missing")
         for it in b.get("show", []):
-            kinds = [k for k in ("g", "strip", "quote") if k in it]
-            if len(kinds) != 1: E(f"beat {b['id']}: each show item is one of g / strip / quote: {it}"); continue
+            kinds = [k for k in ("g", "strip", "quote", "stat") if k in it]
+            if len(kinds) != 1: E(f"beat {b['id']}: each show item is one of g / strip / quote / stat: {it}"); continue
             if it.get("g") and it["g"] not in G: E(f"beat {b['id']}: graphic {it['g']} is not in graphics")
             if it.get("g"): used.add(it["g"])
             for key in ("in", "out", "fill", "count"):
@@ -225,6 +225,7 @@ def check_page(prod, html, warns):
             for h in it.get("hl", []):
                 if h.get("p") and norm(h["p"]) not in blob: E(f'beat {b["id"]}: highlight "{h["p"]}" is not on the page word for word')
             if it.get("quote") and norm(it["quote"]) not in blob: E(f'beat {b["id"]}: quote is not on the page word for word: "{it["quote"]}"')
+            if it.get("stat") and (norm(it["stat"]) not in blob or (it.get("label") and norm(it["label"]) not in blob)): E(f'beat {b["id"]}: stat chip words are not on the page word for word: "{it["stat"]}" / "{it.get("label", "")}"')
             fr = G.get(it.get("g"), {}).get("factrow")
             if fr:
                 ids = {f["label"]: f["id"] for f in dd.get("facts", [])}

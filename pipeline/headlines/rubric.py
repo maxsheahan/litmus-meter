@@ -9,6 +9,7 @@ import re
 SAFE = (60, 860, 270, 1500)             # TikTok safe box x0, x1, y0, y1 (tiktok-safe-zone.md, 2026-12-16)
 CAPTION_Y = (1330, 1490)
 WPS, PAD, FLOOR = 4.0, 0.7, 1.6         # a quote is up for words/4 + 0.7 s, never under 1.6 s
+MIN_FONT = 28                             # px in the 1080x1920 frame: no captured text smaller than this
 OUTRO_MIN, OPENING_MIN = 3.0, 1.3       # seconds
 MAX_SECS = 90.0                         # Max 12-17: "if 60 seconds is too short, we can push it to 90" (G20 v4 shipped at 70 s)
 HEAT_SPREAD, MIN_CARDS = 1.5, 3
@@ -32,9 +33,11 @@ def lint_timeline(tl):
             fails.append(f"{label} {html[:40]!r} is on screen {tout - tin:.2f} s, needs {need} s ({words(html)} words at {WPS}/s + {PAD} s, floor {FLOOR} s)")
     for b in tl["beats"]:
         for it in b["items"]:
-            if it["kind"] in ("quote", "pull", "strip"):
-                quote(f"{b['id']} {it['kind']}", it["html"], it["tin"], it["tout"])
+            if it["kind"] in ("quote", "pull", "strip", "stat"):
+                quote(f"{b['id']} {it['kind']}", it["html"] + " " + it.get("label", ""), it["tin"], it["tout"])
             if it["kind"] == "img":
+                if it.get("minfont") is not None and it["minfont"] < MIN_FONT:  # Max 2026-12-17: drab captures; small text is rebuilt as a chip
+                    fails.append(f"{b['id']} graphic {it['name']} has text {it['minfont']:.0f} px tall in the frame (minimum {MIN_FONT} px): rebuild it as a stat or quote chip")
                 x0 = tl["x0"]
                 if x0 < SAFE[0] or x0 + it["w"] > SAFE[1]:
                     fails.append(f"{b['id']} graphic {it['name']} spans x {x0}-{x0 + it['w']}, outside the TikTok safe box {SAFE[0]}-{SAFE[1]}")
