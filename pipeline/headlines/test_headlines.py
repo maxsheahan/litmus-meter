@@ -256,6 +256,12 @@ class Rubric(unittest.TestCase):
     def test_g20_example_heat_spread_ok(self):
         self.assertEqual(rubric.lint_production(G20)[0], [])
 
+    def test_unpunctuated_or_wrong_voiced_lines_fail(self):
+        p = copy.deepcopy(G20); p["beats"][0]["line"] = p["beats"][0]["line"].rstrip(".?!")
+        self.assertTrue(any("does not end" in f for f in rubric.lint_production(p)[0]))
+        p = copy.deepcopy(G20); p["beats"][0]["line"] = "Why did the headlines split."
+        self.assertTrue(any("reads as a question" in f for f in rubric.lint_production(p)[0]))
+
     def test_heat_spread_and_card_count(self):
         p = copy.deepcopy(G20)
         for n in ("post", "raw"): p["graphics"][n]["card"]["heat"] = 1.5
