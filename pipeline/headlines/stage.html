@@ -25,11 +25,11 @@ body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#23
 .quote,.pull{left:60px;width:800px;font-family:N;font-weight:500;line-height:1.1;color:var(--cream)}
 .quote{font-size:68px}.pull{font-size:92px;line-height:1.06;box-sizing:border-box;background:var(--cream);color:#1B1B1F;padding:44px 44px 40px;border-radius:6px}.pull .cite{margin-top:26px}
 .img{box-shadow:0 10px 28px rgba(0,0,0,.5);border-radius:8px;overflow:hidden}
-.qcard{left:60px;width:800px;box-sizing:border-box;font-family:N;font-weight:500;font-size:60px;line-height:1.1;background:var(--cream);color:#1B1B1F;padding:36px 40px 34px;border-radius:6px;box-shadow:0 10px 28px rgba(0,0,0,.5)}
-.qcard .cite{margin-top:20px;font-size:34px}
-.stat{left:60px;width:800px;box-sizing:border-box;background:var(--cream);color:#1B1B1F;padding:30px 40px 34px;border-radius:6px;box-shadow:0 10px 28px rgba(0,0,0,.5);border-top:14px solid #1E1F22}
-.stat b{display:block;font-family:A;font-weight:900;font-stretch:76%;font-size:170px;line-height:1;color:var(--up);text-transform:uppercase}
-.stat span{display:block;margin-top:12px;font-family:A;font-weight:800;font-size:46px;line-height:1.1}
+.qcard{left:60px;width:800px;box-sizing:border-box;font-family:N;font-weight:500;font-size:86px;line-height:1.08;background:var(--cream);color:#1B1B1F;padding:36px 40px 34px;border-radius:6px;box-shadow:0 10px 28px rgba(0,0,0,.5)}
+.qcard .cite{margin-top:24px;font-size:40px}
+.stat{left:60px;width:800px;box-sizing:border-box;background:var(--cream);color:#1B1B1F;padding:36px 44px 40px;border-radius:6px;box-shadow:0 10px 28px rgba(0,0,0,.5);border-top:14px solid #1E1F22}
+.stat b{display:block;white-space:nowrap;font-family:A;font-weight:900;font-stretch:76%;font-size:236px;line-height:1;color:var(--up);text-transform:uppercase}
+.stat span{display:block;margin-top:14px;font-family:A;font-weight:800;font-size:62px;line-height:1.1}
 .cite{font-family:A;font-weight:900;font-size:38px;letter-spacing:.12em;color:var(--up);margin-top:20px;text-transform:uppercase}
 .oq{color:var(--up)}
 .ttl{font-family:A;font-weight:900;font-stretch:66%;text-transform:uppercase;line-height:.88;color:var(--cream);left:60px;width:800px;white-space:nowrap}
@@ -77,7 +77,8 @@ function setData(tl,layers){
       else if(x.kind==="strip"){e=el(esc(x.html),"it strip","")}
       else if(x.kind==="stat"){e=el(`<b>${esc(x.html)}</b>`+(x.label?`<span>${esc(x.label)}</span>`:""),"it stat","")}
       else{e=el(`<span class=oq>“</span>${esc(x.html)}<span class=oq>”</span>`+(x.cite?`<div class=cite>${esc(x.cite)}</div>`:""),"it "+(x.kind==="quote"?"qcard":x.kind),"")}
-      if(x.kind==="strip")fit(e,800-44,30);  // the strip pads 22 px each side
+      if(x.kind==="strip")fit(e,800-44,30);
+      if(x.kind==="stat")fit(e.querySelector("b"),800-88,80);  // the strip pads 22 px each side
       return {x,e,h:x.kind==="img"?x.h:e.offsetHeight}});
     // events: every entry and exit; at each, lay out what is visible. If the tallest moment would run past the stack's
     // bottom, the whole beat is drawn smaller (one factor for the beat, never under 0.9); below that it fails.
