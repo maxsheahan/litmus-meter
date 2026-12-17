@@ -47,6 +47,7 @@ raw.githubusercontent link (Max 2026-12-13 9:04 AM PT: "there's got to be a bett
 `/mnt/project-files/<folder>/`: the 720p faststart mp4, `thumb.jpg`, and a simple `index.html` player page (the title as
 the heading, the thumbnail as the video's poster, `<video controls playsinline>`, files by relative path). Then ask the
 coordinator to publish that page as an artifact page and give Max that link. Upload only after he has watched it and said so. The page needs working download buttons for the video and the thumbnail and a paste-ready caption, and `upload_youtube.py --preflight` must pass before the link goes to him (producer.md rulings, 2026-12-15).
+   **Rubric key (2026-12-17):** this package.json carries `"rubric": "deep-dive"`; `upload_youtube.py` refuses a package without a Shorts-rubric A or a named exemption.
 
 ## Rulings from the 12-15 G20 video (Max 2026-12-15; hand-built and new-format videos)
 
