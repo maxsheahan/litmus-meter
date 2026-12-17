@@ -64,7 +64,22 @@ def facts_beat(prod, expected=None):
     shown = [it for it in beats[1].get("show", []) if "quote" in it]
     for it in shown:
         if "out" not in it: errs.append(f'facts beat: quote card "{str(it["quote"])[:30]}" has no out cue; it must stay up long enough to read (rubric dwell)')
-    if expected is not None:
+    pick = prod.get("facts_pick")  # Max 2026-12-17: a 60 s ad shows the Shorts-size card (1 who line + 1-2 facts) picked from the page's block
+    if pick is not None:
+        who_i, fact_i = pick.get("who", []), pick.get("facts", [])
+        if len(who_i) != 1 or not facts_block.SHORT_MIN <= len(fact_i) <= facts_block.SHORT_MAX:
+            errs.append(f"facts_pick: needs 1 who-is line and {facts_block.SHORT_MIN}-{facts_block.SHORT_MAX} facts (got {len(who_i)} and {len(fact_i)})")
+        if expected is not None:
+            who, facts = expected.get("who") or [], expected.get("facts") or []
+            try: lines = [who[i]["line"] for i in who_i] + [facts[i]["text"] for i in fact_i]
+            except (IndexError, KeyError, TypeError): return errs + ["facts_pick: an index is not in the page's justFacts block"]
+            if list(who_i) != sorted(who_i) or list(fact_i) != sorted(fact_i): errs.append("facts_pick: keep the page's order")
+            for ln in lines:
+                if len(ln) > facts_block.SHORT_LINE_MAX: errs.append(f'facts_pick: a card line is {len(ln)} characters (max {facts_block.SHORT_LINE_MAX}, read in 2-3 s): "{ln[:40]}..."')
+            got = [norm(it["quote"]) for it in shown]
+            if got != [norm(x) for x in lines]: errs.append(f"facts beat: the cards read {got} but the picked justFacts lines are {[norm(x) for x in lines]}: word for word, who-is line first, then the facts")
+        elif len(shown) != len(who_i) + len(fact_i): errs.append("facts beat: the cards are not the picked lines")
+    elif expected is not None:
         got = [norm(it["quote"]) for it in shown]
         want = [norm(x) for x in facts_block.card_lines(expected)]
         if got != want: errs.append(f"facts beat: the cards read {got} but the page's justFacts lines are {want}: word for word, who-is lines first, then the facts")
@@ -230,7 +245,7 @@ def check_page(prod, html, warns):
     if str(prod.get("date", "")) >= facts_block.FACTS_FROM and not facts_block.exempt_short(prod.get("id", "")):
         jf = dd.get("justFacts")
         errs += [e for e in facts_block.validate(jf)]
-        errs += [e for e in facts_beat(prod, jf if isinstance(jf, dict) else None) if e.startswith("facts beat: the cards read")]
+        errs += [e for e in facts_beat(prod, jf if isinstance(jf, dict) else None) if e.startswith(("facts beat: the cards read", "facts beat: the cards are not", "facts_pick"))]
     names = {x["name"] for x in dd.get("MX", [])} or {outlet(m["outletName"]) for m in members}
     want = num_word(len(names))
     if norm(prod["title"]["count"]) != want:

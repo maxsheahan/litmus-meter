@@ -319,3 +319,36 @@ class JustTheFacts(unittest.TestCase):
         self.assertFalse(any("Just the facts" in e for e in cp.check(p)[0]))
         p["id"], p["date"] = "t", "2026-12-16"
         self.assertFalse(any("Just the facts" in e for e in cp.check(p)[0]))
+
+
+class AdFactsCard(unittest.TestCase):
+    """Max 2026-12-17: a 60 s ad shows the Shorts-size card, 1 who line + 1-2 facts picked from the page's block."""
+    def picked(self):
+        p, html = mini()
+        p["facts_pick"] = {"who": [0], "facts": [0, 2]}
+        shown = [it for it in p["beats"][1]["show"] if "quote" in it]
+        want = [JUST["who"][0]["line"], JUST["facts"][0]["text"], JUST["facts"][2]["text"]]
+        p["beats"][1]["show"] = [dict(shown[0], quote=w) for w in want]
+        return p, html
+
+    def test_pick_passes(self):
+        p, html = self.picked()
+        self.assertEqual(cp.check(p, html)[0], [])
+
+    def test_a_card_that_is_not_the_pick_fails(self):
+        p, html = self.picked()
+        p["beats"][1]["show"][2]["quote"] = JUST["facts"][1]["text"]
+        self.assertTrue(any("picked justFacts lines" in e for e in cp.check(p, html)[0]))
+
+    def test_three_facts_fail(self):
+        p, html = self.picked()
+        p["facts_pick"]["facts"] = [0, 1, 2]
+        self.assertTrue(any("facts_pick: needs 1 who-is line" in e for e in cp.check(p, html)[0]))
+
+    def test_long_line_fails(self):
+        p, html = self.picked()
+        long_html = html.replace("The bill funds the government through January 30.", "The bill funds the government through January 30 and it also does many other plain things, each one listed here at length so the line runs long.")
+        p["beats"][1]["show"][1]["quote"] = "The bill funds the government through January 30 and it also does many other plain things, each one listed here at length so the line runs long."
+        p["facts_pick"]["facts"] = [1, 2]
+        p["beats"][1]["show"][2]["quote"] = JUST["facts"][2]["text"]
+        self.assertTrue(any("max 140" in e for e in cp.check(p, long_html)[0]))

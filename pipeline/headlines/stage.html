@@ -76,7 +76,7 @@ function setData(tl,layers){
           HL.push({d:spr(f.cnt,4,"outline:5px solid #E4581E;border-radius:6px"),t:f.count-0.0,kind:"pop"})}}
       else if(x.kind==="strip"){e=el(esc(x.html),"it strip","")}
       else if(x.kind==="stat"){e=el(`<b>${esc(x.html)}</b>`+(x.label?`<span>${esc(x.label)}</span>`:""),"it stat","")}
-      else{e=el(`<span class=oq>“</span>${esc(x.html)}<span class=oq>”</span>`+(x.cite?`<div class=cite>${esc(x.cite)}</div>`:""),"it "+(x.kind==="quote"?"qcard":x.kind),"")}
+      else{e=el(`<span class=oq>“</span>${esc(x.html)}<span class=oq>”</span>`+(x.cite?`<div class=cite>${esc(x.cite)}</div>`:""),"it "+(x.kind==="quote"?"qcard":x.kind),x.size?`font-size:${x.size}px;padding:24px 32px 22px`:"")}
       if(x.kind==="strip")fit(e,800-44,30);
       if(x.kind==="stat")fit(e.querySelector("b"),800-88,80);  // the strip pads 22 px each side
       return {x,e,h:x.kind==="img"?x.h:e.offsetHeight}});

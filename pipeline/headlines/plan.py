@@ -161,7 +161,7 @@ def build(prod, voice, meta):
             elif it.get("strip"):
                 o.update(kind="strip", html=it["strip"])
             elif it.get("quote"):
-                o.update(kind="quote", html=it["quote"], cite=it.get("cite", ""))
+                o.update(kind="quote", html=it["quote"], cite=it.get("cite", ""), size=it.get("size"))
             elif it.get("stat"):
                 o.update(kind="stat", html=it["stat"], label=it.get("label", ""))
             items.append(o)

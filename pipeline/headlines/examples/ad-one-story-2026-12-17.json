@@ -1,0 +1,241 @@
+{
+ "id": "ad-one-story-2026-12-17",
+ "date": "2026-12-17",
+ "played_down": {
+  "n": 14,
+  "of": 31
+ },
+ "title": {
+  "noun": "story",
+  "count": "Twenty-seven"
+ },
+ "page": {
+  "html": "/tmp/ad/page.html"
+ },
+ "facts_pick": {
+  "who": [
+   0
+  ],
+  "facts": [
+   1,
+   4
+  ]
+ },
+ "graphics": {
+  "hill": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "The Hill",
+    "heat": 1.4,
+    "headline": "Trump *vetoes* Epstein files bill at the *last minute*"
+   }
+  },
+  "beast": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "The Daily Beast",
+    "heat": 3.5,
+    "headline": "Trump *Launches Wild* Last-Minute *Bid to Block* Epstein Files"
+   }
+  },
+  "fox": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "Fox News",
+    "heat": 1.0,
+    "headline": "Trump vetoes Epstein files bill, calls legislation *‘unconstitutional’*"
+   }
+  },
+  "verbs": {
+   "section": "verbs",
+   "width": 340,
+   "clip": {
+    "from": ".verb-scale",
+    "to": ".heat-note"
+   },
+   "chips": ".verbs .verb"
+  },
+  "fact": {
+   "section": "missed",
+   "width": 420,
+   "factrow": {
+    "label": "Trump's reason + the survivors",
+    "rows": [
+     "Trump: it would harm victims",
+     "Survivors back the bill"
+    ]
+   }
+  }
+ },
+ "beats": [
+  {
+   "id": "b0",
+   "line": "One story. Twenty-seven headlines."
+  },
+  {
+   "id": "facts",
+   "line": "Here are the facts. Nothing added. Nothing left out. Read them first, before any headline gets a say.",
+   "show": [
+    {
+     "quote": "Donald Trump is the president. His veto message called the bill “patently unconstitutional.”",
+     "in": "here-0.3",
+     "out": "end",
+     "size": 50
+    },
+    {
+     "quote": "The House passed it 419 to 4 on Dec. 1. The Senate passed it by unanimous consent on Dec. 2.",
+     "in": "facts-0.1",
+     "out": "end",
+     "size": 50
+    },
+    {
+     "quote": "Some of Epstein’s victims and their families condemned the veto and urged Congress to override it.",
+     "in": "nothing-0.1",
+     "out": "end",
+     "size": 50
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "line": "Same veto. The Hill says Trump vetoes a bill. The Daily Beast says he launches a wild bid to block it.",
+   "show": [
+    {
+     "g": "hill",
+     "in": "start",
+     "out": "end",
+     "hl": [
+      {
+       "p": "vetoes",
+       "on": "vetoes",
+       "kind": "u"
+      }
+     ]
+    },
+    {
+     "g": "beast",
+     "in": "daily-0.1",
+     "out": "end",
+     "hl": [
+      {
+       "p": "Launches Wild",
+       "on": "launches",
+       "kind": "u"
+      },
+      {
+       "p": "Bid to Block",
+       "on": "bid",
+       "kind": "u"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "line": "We score the language, not the side. One headline is calm. One is running hot.",
+   "show": [
+    {
+     "g": "verbs",
+     "in": "start",
+     "out": "end",
+     "hl": [
+      {
+       "chip": "vetoes",
+       "on": "calm-0.2",
+       "kind": "ring"
+      },
+      {
+       "chip": "Launches Wild... Bid to Block",
+       "on": "hot-0.1",
+       "kind": "ring"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "line": "Then there is what a report leaves out. Only five of thirty-one carry Trump's reason beside the survivors. Fourteen of thirty-one reports played something down. Every day, one story gets this treatment.",
+   "show": [
+    {
+     "g": "fact",
+     "in": "start",
+     "out": "end",
+     "fill": "five",
+     "count": "five-0.1"
+    },
+    {
+     "strip": "14 of 31 reports played something down",
+     "in": "fourteen-0.1",
+     "out": "end",
+     "fx": "left"
+    }
+   ]
+  },
+  {
+   "id": "b5",
+   "line": "Trump called the bill patently unconstitutional. A survivor called the veto a really ridiculous move on his part.",
+   "show": [
+    {
+     "g": "fox",
+     "in": "start",
+     "out": "survivor+0.1",
+     "hl": [
+      {
+       "p": "‘unconstitutional’",
+       "on": "patently+0.2",
+       "kind": "u"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "closing": {
+  "beat": "b5",
+  "pull_quote": {
+   "text": "a really ridiculous move on his part.",
+   "cite": "Danielle Bensky · survivor",
+   "in": "survivor+0.2"
+  },
+  "payoff": {
+   "lines": [
+    "One story.",
+    "Every outlet.",
+    "Who left it out."
+   ],
+   "hot": 2,
+   "in": "part+0.6"
+  }
+ },
+ "signoff": {
+  "line": "The full story is at litmus report dot com."
+ },
+ "tiktok_caption": {
+  "text": "One veto. Twenty-seven headlines. Same night, very different words, and 14 of 31 reports played something down. Today's story, scored: litmusreport.com",
+  "hashtags": [
+   "#news",
+   "#Trump",
+   "#Epstein",
+   "#media"
+  ]
+ },
+ "thumbnail": {
+  "cards": [
+   {
+    "outlet": "The Hill",
+    "heat": 1.4,
+    "headline": "Trump *vetoes* Epstein files bill at the *last minute*"
+   },
+   {
+    "outlet": "The Daily Beast",
+    "heat": 3.5,
+    "headline": "Trump *Launches Wild* Last-Minute *Bid to Block* Epstein Files"
+   }
+  ]
+ }
+}
