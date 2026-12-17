@@ -176,6 +176,19 @@ def page_played_down(dd, html="", story=None):
     return None
 
 
+APPROVAL_FROM = "2026-12-18"  # the Deep Dive skill's first day (litmus-private deepDiveSkill.ts DEEP_DIVE_SKILL_FROM)
+
+
+def page_approval(dd):
+    """[error] when the page has no recorded yes from Max (Max 2026-12-16: Deep Dive first, his approval second, video
+    third). The Deep Dive skill writes dd.approval {by, at, words} when he says yes; pages before the skill predate it."""
+    if str(dd.get("date", "")) < APPROVAL_FROM: return []
+    a = dd.get("approval")
+    if not isinstance(a, dict) or a.get("by") != "Max" or not str(a.get("words", "")).strip() or not a.get("at"):
+        return ["the Deep Dive has no recorded approval from Max (dd.approval {by: \"Max\", at, words}): no video builds before his yes"]
+    return []
+
+
 def check_page(prod, html, warns):
     errs = []
     E = errs.append
@@ -186,6 +199,7 @@ def check_page(prod, html, warns):
     if pp is None: E("the page carries no played-down count (dd.playedDown {n, of} or 'N of M ... played it down' in the body): fix the Deep Dive page, never the video; the run stops here")
     elif pd.get("waived"): E(f"played_down is waived but the page carries {pp[0]} of {pp[1]}: use it")
     elif (pd.get("n"), pd.get("of")) != pp: E(f"played_down {pd.get('n')} of {pd.get('of')} but the page says {pp[0]} of {pp[1]}")
+    errs += page_approval(dd)
     names = {x["name"] for x in dd.get("MX", [])} or {outlet(m["outletName"]) for m in members}
     want = num_word(len(names))
     if norm(prod["title"]["count"]) != want:

@@ -185,6 +185,16 @@ class PlayedDown(unittest.TestCase):
         self.assertTrue(any("waived" in e for e in cp.check(p, html)[0]))
 
 
+class Approval(unittest.TestCase):
+    def test_page_from_the_skill_needs_max_yes(self):
+        p, html = mini()
+        dated = html.replace('"cards": []', '"cards": [], "date": "2026-12-18"')
+        self.assertTrue(any("no recorded approval" in e for e in cp.check(p, dated)[0]))
+        ok = dated.replace('"date": "2026-12-18"', '"date": "2026-12-18", "approval": {"by": "Max", "at": "2026-12-18T15:10:00Z", "words": "publish it"}')
+        self.assertFalse(any("approval" in e for e in cp.check(p, ok)[0]))
+        self.assertEqual(cp.page_approval({"date": "2026-12-17"}), [])
+
+
 class Rubric(unittest.TestCase):
     def test_quote_dwell_scales_with_words(self):
         q = "I don't believe that Zelensky wants to make a deal."  # 10 words: needs 3.2 s
