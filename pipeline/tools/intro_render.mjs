@@ -31,30 +31,43 @@ if (errs.length || !(total > 0)) { console.error("intro_render: page error", err
 // (0.661 s), so every later hit stays on the beat grid. Same numbers as facts_block.py short_dwell / short_hold; check_spotlight S8
 // measures the card in the finished file. The intro's own frames are untouched.
 let facts = null;
+const STYLE = process.env.JF_STYLE || "paper";
 if (d.justFacts) {
   const J = d.justFacts, lines = [...J.who.map((w) => w.line), ...J.facts.map((f) => f.text)];
   const nw = lines.reduce((a, l) => a + (l.match(/[A-Za-z0-9']+/g) || []).length, 0);
   const need = Math.round(Math.max(2.0, nw / 5 + 0.7) * 100) / 100, hold = Math.round(Math.ceil((need + 0.2) / 0.661 - 1e-9) * 0.661 * 1000) / 1000;  // + the 0.2 s fade-in
   const host = (u) => new URL(u).hostname.replace(/^www\./, "");
-  await p.evaluate(([J, hostsW, hostsF]) => {
+  await p.evaluate(([J, hostsW, hostsF, STYLE]) => {
     const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+    const dark = STYLE === "dark";
+    const C = dark ? { bg: "#0F1014", ink: "#FFFFFF", sub: "#A9ABB3", rule: "#FFFFFF", tabInk: "#0F1014", chip: "#FFFFFF" } : { bg: "#F1F0ED", ink: "#1E1F22", sub: "#55565C", rule: "#1E1F22", tabInk: "#1E1F22", chip: "#1E1F22" };
     const st = document.createElement("style");
-    st.textContent = `#jf{position:absolute;left:0;top:0;width:1080px;height:1920px;background:#F1F0ED;opacity:0;z-index:99999}
-#jf .in{position:absolute;left:60px;top:330px;width:780px;color:#1E1F22}
-#jf .lab{font-family:A;font-weight:900;font-stretch:80%;font-size:34px;letter-spacing:.2em;text-transform:uppercase;border-top:10px solid #1E1F22;padding-top:18px;margin-bottom:40px}
-#jf .w{font-family:A;font-weight:800;font-stretch:90%;font-size:54px;line-height:1.12;margin:0 0 6px}
-#jf .f{font-family:N;font-weight:500;font-size:48px;line-height:1.18;margin:0 0 6px}
-#jf .s{font-family:I;font-weight:600;font-size:26px;letter-spacing:.04em;color:#45464B;margin:0 0 34px}`;
+    st.textContent = `#jf{position:absolute;left:0;top:0;width:1080px;height:1920px;background:${C.bg};opacity:0;z-index:99999;overflow:hidden}
+#jf .in{position:absolute;left:60px;top:300px;width:780px;color:${C.ink}}
+#jf .mk{display:flex;align-items:center;gap:12px;font-family:A;font-weight:900;font-size:30px;letter-spacing:.2em;height:34px;margin-bottom:34px}
+#jf .ramp{display:flex;gap:4px;align-items:flex-end}#jf .ramp i{width:9px;height:26px;border-radius:2px}
+#jf .lab{display:inline-block;background:#F07F2A;color:${C.tabInk};font-family:A;font-weight:900;font-stretch:76%;font-size:64px;letter-spacing:.05em;text-transform:uppercase;line-height:1;padding:12px 26px 14px;margin-bottom:44px}
+#jf .tag{font-family:A;font-weight:900;font-stretch:80%;font-size:26px;letter-spacing:.22em;color:#F07F2A;text-transform:uppercase;margin:0 0 8px}
+#jf .w{font-family:A;font-weight:900;font-stretch:76%;font-size:82px;line-height:.98;text-transform:uppercase;margin:0 0 14px}
+#jf .w mark{background:none;color:#F07F2A}
+#jf .f{font-family:N;font-weight:500;font-size:50px;line-height:1.14;margin:0 0 12px}
+#jf .row{border-top:8px solid ${C.rule};padding-top:22px;margin-top:34px}
+#jf .s{display:inline-block;font-family:I;font-weight:600;font-size:24px;letter-spacing:.14em;text-transform:uppercase;color:${C.sub};border:2px solid ${C.sub};padding:5px 14px 4px;margin:0}
+#jf .bar{position:absolute;left:60px;top:1450px;width:780px;height:10px;background:#F07F2A}`;
     document.head.appendChild(st);
     const el = document.createElement("div"); el.id = "jf";
-    el.innerHTML = '<div class=in><div class=lab>Just the facts</div>' +
-      J.who.map((w, i) => `<div class=w>${esc(w.line)}</div><div class=s>${esc(hostsW[i])}</div>`).join("") +
-      J.facts.map((f, i) => `<div class=f>${esc(f.text)}</div><div class=s>${esc(hostsF[i])}</div>`).join("") + '</div>';
+    const RAMP = ["#C0C9CE", "#B7AE8E", "#C1893C", "#C05A16", "#AD3118"];
+    const mk = '<div class=mk><span class=ramp>' + RAMP.map((c, i) => `<i style="background:${c};height:${14 + i * 4}px"></i>`).join("") + '</span><span>LITMUS</span></div>';
+    const hl = (w) => { const L = esc(w.line), n = esc(w.name || ""); return n && L.includes(n) ? L.replace(n, `<mark>${n}</mark>`) : L; };
+    const chip = (h) => `<div class=s>Source: ${esc(h)}</div>`;
+    el.innerHTML = '<div class=in>' + mk + '<div class=lab>Just the facts</div>' +
+      J.who.map((w, i) => `<div class=tag>Who</div><div class=w>${hl(w)}</div>${chip(hostsW[i])}`).join("") +
+      J.facts.map((f, i) => `<div class=row><div class=tag>Fact ${J.facts.length > 1 ? i + 1 : ""}</div><div class=f>${esc(f.text)}</div>${chip(hostsF[i])}</div>`).join("") + '</div><div class=bar></div>';
     document.body.appendChild(el);
     const inn = el.querySelector(".in"); let k = 1;   // shrink until it ends inside the safe box (y 1500) with room to spare
-    while (inn.getBoundingClientRect().bottom > 1440 && k > 0.6) { k -= 0.04; inn.querySelectorAll(".w,.f,.s,.lab").forEach((e) => { e.style.fontSize = parseFloat(getComputedStyle(e).fontSize) * 0.96 + "px"; }); }
+    while (inn.getBoundingClientRect().bottom > 1400 && k > 0.6) { k -= 0.04; inn.querySelectorAll(".w,.f,.s,.lab,.tag").forEach((e) => { e.style.fontSize = parseFloat(getComputedStyle(e).fontSize) * 0.96 + "px"; }); }
     const hh = inn.getBoundingClientRect().height; inn.style.top = Math.max(300, Math.round(885 - hh / 2)) + "px";   // centred in the safe box (y 270-1500)
-  }, [J, J.who.map((w) => host(w.source)), J.facts.map((f) => host(f.source))]);
+  }, [J, J.who.map((w) => host(w.source)), J.facts.map((f) => host(f.source)), STYLE]);
   facts = { start: total, end: Math.round((total + hold) * 1000) / 1000, need, hold, lines };
   total = facts.end;
   await p.evaluate(([t0]) => {
