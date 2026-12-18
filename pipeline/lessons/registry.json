@@ -1736,6 +1736,38 @@
     "shorts",
     "videos"
    ]
+  },
+  {
+   "id": "2026-12-18-thumbnail-and-cover-text-is-a-punchline-never",
+   "title": "Thumbnail and cover text is a punchline, never a summary; thumb_card refuses a line that is not the speaker's own words or a flagged hook",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/punchline_gate.mjs",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/thumb_card.mjs",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/thumb_gate.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_punchline_gate.py",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "shorts",
+    "videos",
+    "threads"
+   ]
   }
  ]
 }

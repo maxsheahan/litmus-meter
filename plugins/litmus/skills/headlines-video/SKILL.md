@@ -45,7 +45,7 @@ Copy `pipeline/headlines/examples/g20-2026-12-16.json` (the shipped G20 v4 episo
 - `tiktok_caption`: required `{text, hashtags[3-5]}`; text is the hook line Max pastes into TikTok and must carry litmusreport.com. check_production stops the run without it; review.py writes `caption.txt` and shows it with a copy button on the review page (Max 2026-12-17).
 - `signoff.line`: required, and must say "litmus report dot com" (the narrator always ends on it, over the outro).
 - `thumbnail.cards`: 1-3 headline cards (verbatim, heat = report score). Optional `thumbnail.hook`: one orange strip under
-  the cards (at most 44 characters; Max 2026-12-17, e.g. "Not one of them mentions survivors"). The opening frame IS this thumbnail.
+  the cards (at most 44 characters; Max 2026-12-17, e.g. "Not one of them mentions survivors"). It is a punchline (Max 2026-12-18, `punchline_gate.mjs`): a quoted line from a report or a flagged hook (`thumbnail.punch: {kind: hook, why}`), never a summary like "How outlets covered it". The opening frame IS this thumbnail.
 
 Story rules that still need judgment (yours): the question-open / answer-close spine; "if you only read X you'd think
 Y; read the others and you'd know Z"; narrate, never list; a number is voiced only if it moves the story; one reveal;

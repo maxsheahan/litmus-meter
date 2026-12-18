@@ -42,6 +42,8 @@ fails on a report read late that was there to gather, and on any report read twi
 
 Floor: 20 outlets. Fewer only with two or more discovery passes recorded and `coverage.underFloor` saying why.
 
+**Video thumbnail and cover text (Max 2026-12-18):** the Deep Dive video's card line is a punchline, never a summary: a speaker's own memorable line from the story, word for word, or a flagged hook; `pipeline/tools/punchline_gate.mjs` (run by `thumb_card.mjs`) refuses "X tells Y", "making the...", "how..." and anything not in the transcript. Record the best quotable lines while you read (`quotes` in your notes) so the video step has them.
+
 ## 3. Write the data file (`components/deepdive/data/<date>.json`)
 Model on the one-shots. Same section ids, in order: what, belief, iyor, how, verbs, missed, build, heat, whole.
 - **Just the facts (Max 2026-12-17, every Deep Dive from today):** `justFacts` {who: [{name, line, source}], facts: [{text,

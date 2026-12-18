@@ -31,4 +31,8 @@ def check_thumb(path):
         errs.append(f"{path} is not the image thumb_card.mjs drew (sha256 differs from its stamp): re-render it")
     if s.get("layout") not in CURRENT_LAYOUTS:
         errs.append(f"layout {s.get('layout')!r} is retired; use one of {', '.join(CURRENT_LAYOUTS)} (single Shorts: deepdive, one face)")
+    # Max 2026-12-18: punchlines, not summaries. thumb_card.mjs refuses a summary before it draws and records which proof
+    # passed (quote | hook | exempt); a stamp without it was drawn before the gate existed or by something else: re-render.
+    if s.get("punchline") not in ("quote", "hook", "exempt"):
+        errs.append("the stamp has no punchline proof (punchline_gate.mjs): re-render with thumb_card.mjs so the card's line is checked as the speaker's own words or a flagged hook")
     return errs

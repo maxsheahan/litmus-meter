@@ -17,6 +17,10 @@
 //    seven (ONE <NOUN>. SEVEN HEADLINES., Max 2026-12-15): exactly 1 panel, the night's own photo, drawn UNCROPPED as a print
 //                over the orange circle; "noun" (1 word, at most 9 letters: DINNER, VOTE), "credit" (required, on screen),
 //                "strips" (0 to 4 headline-card images, relative to thumb.json, drawn whole behind the photo). No name.
+//    PUNCHLINE (Max 2026-12-18, punchline_gate.mjs): the layout's one line (deepdive words, lineup headline, stack band, solo kicker,
+//                headlines hook) is the speaker's own words, word for word (… marks a cut), proved by "transcript": "<file of what they
+//                said>"; or "punch": {"kind": "hook", "why": "<why it is a sharp line>"} for a hook of ours, which still may not read
+//                as a summary ("X tells Y", "making the...", "how...", "...look bad"). seven is exempt. A panel "quote" must be in the transcript too.
 //    "theme": "ink" (default) | "orange" | "teal" | "cream" | "blue"   the cover's palette (Max 2026-12-17/18: every TikTok cover
 //                must look different; pipeline/tools/cover_gate.py refuses a cover too close to any from the last 14 days)
 //    "arrange": "flip"                   deepdive only: photo at the bottom, name and words on top
@@ -31,6 +35,7 @@ import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join, resolve, dirname } from "node:path";
 import { pathToFileURL } from "node:url";
+import { punchErrors, PUNCH_FIELD } from "./punchline_gate.mjs";
 
 export const THEMES = ["ink", "orange", "teal", "cream", "blue"], ARRANGES = ["", "flip"];
 const COUNTS = { solo: [1, 1], stack: [2, 2], lineup: [2, 6], deepdive: [1, 1], seven: [1, 1], headlines: [0, 0] };
@@ -82,6 +87,7 @@ export function validate(d, base = ".") {
     if (p.stamp && !String(p.stamp.text || "").trim()) errs.push(`panel ${i}: stamp text empty`);
     if (p.lead && (d.layout !== "lineup" || i !== 0)) errs.push(`panel ${i}: only a lineup's first panel can be the lead`);
   });
+  errs.push(...punchErrors(d, base)); // Max 2026-12-18: a punchline on the card, never a summary (punchline_gate.mjs)
   return errs;
 }
 
@@ -190,7 +196,7 @@ async function main() {
   const { createHash } = await import("node:crypto");
   const sha = createHash("sha256").update(readFileSync(out)).digest("hex");
   const theme = d.theme || "ink", arrange = d.arrange || "";
-  writeFileSync(out + ".stamp.json", JSON.stringify({ layout: d.layout, theme, arrange, look: `${d.layout}|${theme}|${arrange || "plain"}`, sha256: sha, thumb_json: resolve(f), rendered_at: new Date().toISOString() }) + "\n");
+  writeFileSync(out + ".stamp.json", JSON.stringify({ layout: d.layout, theme, arrange, look: `${d.layout}|${theme}|${arrange || "plain"}`, sha256: sha, punchline: d.layout === "seven" || !PUNCH_FIELD[d.layout] || !String(d[PUNCH_FIELD[d.layout]] ?? "").trim() ? "exempt" : (d.punch?.kind || "quote"), thumb_json: resolve(f), rendered_at: new Date().toISOString() }) + "\n");
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) main();
