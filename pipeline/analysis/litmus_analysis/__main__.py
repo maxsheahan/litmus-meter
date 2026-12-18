@@ -68,6 +68,12 @@ def main(argv: list[str]) -> int:
         json.dump(out, open(argv[3], "w"), indent=1)
         print(json.dumps({"events": len(out["timeline"]), "tally": out["tally"][-1]}))
         return 0
+    if cmd == "statement-frames":  # <dash-spec> <frames.json> <out>: stack a host's statements' framing in the host pane
+        from . import dashboard
+        out = dashboard.apply_statement_frames(json.load(open(argv[1])), json.load(open(argv[2])))
+        json.dump(out, open(argv[3], "w"), indent=1)
+        print(json.dumps({"events": len(out["timeline"])}))
+        return 0
     print(__doc__)
     return 2
 

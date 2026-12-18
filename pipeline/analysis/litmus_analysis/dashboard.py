@@ -499,6 +499,61 @@ def build_spec(an: dict, meta: dict, video: str | None, meter: dict | None = Non
             "ph_scale": {"low": ph.LOW_END, "high": ph.HIGH_END, "max": 14, "mid": 7}}
 
 
+def apply_statement_frames(spec: dict, frames: list[dict]) -> dict:
+    """Stack a statement-maker's framing in the host pane the way a question's is stacked (Max 2026-12-18: "Kennedy's questions need
+    to stack. Look at Elizabeth Warren. It stacks what she does, and then it says the way that she frames her question"). A host who
+    asks no question (Kennedy, Dec 17: statements) got only a grey provisional "OWN ASSERTION" and no chips or note, because the
+    analysis frames only questions. frames = [{"uids": ["U001", "U002"], "head": "...", "chips": ["a", "b", "c"], "note": "..."}]:
+    from the first word of the first uid to the first word of the next host move, the pane shows head + chips + note, not provisional.
+    Never overrides a question's own frame. Refuses a frame with no head, note or exactly three chips, an unknown uid, and any host
+    unit left uncovered while no question's frame covers it (every statement the host makes is framed or the build stops)."""
+    import copy
+    spec = copy.deepcopy(spec)
+    host = [p for p in spec["pages"] if p["speaker"] == "host"]
+    first = {}
+    for p in host:
+        first.setdefault(p["uid"], p["t0"])
+    seen = set()
+    for f in frames:
+        if not f.get("head") or not f.get("note") or len(f.get("chips") or []) != 3:
+            raise ValueError(f"statement frame needs head, note and three chips: {f}")
+        for u in f["uids"]:
+            if u not in first:
+                raise ValueError(f"statement frame names {u}, not a host unit")
+            seen.add(u)
+    frames = sorted(frames, key=lambda f: first[f["uids"][0]])
+    starts = [first[f["uids"][0]] for f in frames]
+    tl = spec["timeline"]
+    for k, f in enumerate(frames):
+        t0 = starts[k]
+        # a frame holds from its first word to just before the next host unit that is not its own (pages are one run per unit)
+        mine = [p["t1"] for p in host if p["uid"] in f["uids"]]
+        nxt = [q["t0"] for q in host if q["uid"] not in f["uids"] and q["t0"] > t0 and q["t0"] >= max(mine) - 1e-6]
+        t1 = min(nxt) if nxt else max(mine) + 1e-6
+        if not any(abs(e["t"] - t0) < 1e-6 for e in tl):
+            prior = [e for e in tl if e["t"] <= t0]
+            base = copy.deepcopy(prior[-1]) if prior else copy.deepcopy(tl[0])
+            base["t"], base["src"] = t0, t0
+            if base.get("interviewer") and (base["interviewer"].get("frame") or {}).get("applied"):
+                base["interviewer"]["frame"] = {"head": "LISTENING", "note": None, "provisional": True}  # earlier statement's frame, not a question's
+            tl.append(base)
+        for e in tl:
+            if t0 - 1e-6 <= e["t"] < t1 - 1e-6:
+                i = e.get("interviewer")
+                if i is None or (i.get("frame") or {}).get("provisional") or not i.get("frame") or i["frame"].get("head") in (None, "LISTENING"):
+                    i = e["interviewer"] = i or {}
+                    i["frame"] = {"head": f["head"], "note": f["note"], "chips": list(f["chips"]), "applied": True}
+    tl.sort(key=lambda e: e["t"])
+    spec["frame_label"] = "Statement framing" if not any(e.get("question") for e in tl) else "Framing"
+    def framed_at(t):
+        cur = [e for e in tl if e["t"] <= t + 1e-6]
+        return bool(cur and ((cur[-1].get("interviewer") or {}).get("frame") or {}).get("chips"))
+    bare = [u for u in first if u not in seen and not framed_at(first[u] + 0.01)]
+    if bare:
+        raise ValueError(f"host units with no frame: {bare}")
+    return spec
+
+
 CALL_DIR = {"downplaying": "downplay", "overplaying": "overplay", "straight": "neutral"}
 
 

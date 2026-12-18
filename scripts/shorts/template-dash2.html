@@ -124,7 +124,7 @@ body{width:1080px;height:1920px;background:var(--paper);color:var(--ink);font-fa
   <div id=r2><div id=tally><div class=tl><span class=dn><b id=tdn></b><em>down</em></span><span class=up><b id=tup></b><em>up</em></span><span class=st><b id=tst></b><em>straight</em></span><span class=dk><b id=tdk></b><em>ducked</em></span></div></div></div>
  </div>
  <div class=pane id=ip>
-  <div id=ifr><span class=lab>Question framing</span><div class="h A" id=ih></div><div class=ch id=ich></div><div class=n id=in></div></div>
+  <div id=ifr><span class=lab id=ifl>Question framing</span><div class="h A" id=ih></div><div class=ch id=ich></div><div class=n id=in></div></div>
  </div>
 </div>
 <div id=end><div class=in id=endin></div></div>
@@ -197,6 +197,7 @@ function drawChips(g){const f=g.fallacy,L=f.label||"",row2=[];
     const mk=x=>{m.textContent=x;return m.offsetWidth};let txt="Leans on "+kind+(w?": "+w:"");if(w&&mk(txt)+8>620)txt="Leans on "+kind;row1=`<span class="chip ap">${esc(txt)}</span>`}
   $("cr1").innerHTML=row1;$("cr2").innerHTML=row2.join("")}
 function drawInterviewer(i){
+  $("ifl").textContent=S.frame_label||"Question framing";
   const f=i.frame;$("ih").textContent=f?f.head:"LISTENING";$("ih").classList.toggle("prov",!f||!!f.provisional);
   $("in").textContent=f&&f.note?f.note:"";$("ich").innerHTML=f&&f.chips?f.chips.map(x=>`<span class="chip host">${esc(String(x).toLowerCase())}</span>`).join(""):""}
 /* Captions fill line 1, then line 2, and the page turns only when the next word would not fit (measured in the real box, same font):
