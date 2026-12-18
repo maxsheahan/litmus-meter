@@ -124,7 +124,7 @@ class Fake(R.Ctx):
 
 
 import check_turns as _ct
-_ct.check_footage = lambda spec, video: []  # no real ffmpeg on /fake/final.mp4; row-9 tests patch their own
+_ct.check_footage = lambda spec, video, refs=None: []  # no real ffmpeg on /fake/final.mp4; row-9 tests patch their own
 
 
 def stamp_ok(ctx):
@@ -237,7 +237,7 @@ class Rows(unittest.TestCase):
     def r9(self, footage=(), judged=None, **kw):
         import check_turns as ct
         orig = ct.check_footage
-        ct.check_footage = lambda spec, video: list(footage)
+        ct.check_footage = lambda spec, video, refs=None: list(footage)
         try:
             c = Fake(**kw)
             if judged:

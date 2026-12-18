@@ -1,6 +1,10 @@
 import unittest
 import numpy as np
-import check_turns as ct
+import importlib.util, os
+# a private copy of the module: test_rubric.py replaces check_turns.check_footage with a stub when both run in one process
+_spec = importlib.util.spec_from_file_location("check_turns_under_test", os.path.join(os.path.dirname(os.path.abspath(__file__)), "check_turns.py"))
+ct = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(ct)
 
 SR = 16000
 
