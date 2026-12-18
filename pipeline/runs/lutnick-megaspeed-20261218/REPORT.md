@@ -1,6 +1,6 @@
 # lutnick-megaspeed-20261218: REPORT
 
-**Mode: FULL, built and gated; NOT YET UPLOADED (waiting on the blind judge, rubric rows 18 to 20, and the independent audit, which a worker fork cannot spawn).** final.mp4 86.2 s, 1080x1920, md5 see SHORT-build section. No ElevenLabs call (narration off). Nothing is public.
+**Mode: FULL, v2 built and gated (fix round 1); NOT YET UPLOADED (waiting on a fresh blind judge for rubric rows 18 to 20; the first audit's FAILs are fixed in v2).** final.mp4 86.2 s, 1080x1920, md5 see SHORT-build section. No ElevenLabs call (narration off). Nothing is public.
 
 dash2: yes (direct, 3 model calls in one analysis run, dash-qa failures 0, body counters set to the meter's tally with --meter-spec)
 
@@ -41,3 +41,26 @@ dash2: yes (direct, 3 model calls in one analysis run, dash-qa failures 0, body 
 - The end screen carries "Denies, then dismisses the sources" and "stated plainly" for a reply the duck reading calls an answer; there is no "Did he answer?" beat because he answered.
 - The dash2 analysis and the meter disagree on line 3 (see Reading).
 - Captions are majority readings across Whisper passes; Whisper small.en spells Bessent "Besant" and Megaspeed "mega-speed" (fixed by hand).
+
+## v2 (fix round 1, after the audit and the first blind judge)
+final.mp4 md5 `24af5e5fd644740e1a3e365e84ee73dc` (86.2 s). First judge scored v1 2 of 6 on rows 18-20 (grade C 30/40); audit FAILs: body label "THIS LINE: PLAYED DOWN" under line 3, caption lost the spoken "quote,", Bessent's quote end. Changes:
+- dash2 `emphasis` downplay entries and the "downplay" highlight removed from out/dash-spec.json (the meter and the end card say 0 played down; body, end card, caption and cover now all read 0 of 3). Patched in the JSON, not by a new model run: the dash2 analysis itself still reads Warren's "sourcing" as downplayed.
+- Caption restores "quote," (U003 "were, quote, \"in"); Bessent's quote now ends after "for months." and "But Commerce has the pen," is Warren's own gloss (clip.txt, spec-v1, package.json, caption.txt, base-spec, qtimes).
+- Framing card: "QUOTING A CRITIC" became "SETTING CONTEXT" and "EMBEDDED ASSUMPTION" (with its note about Warren's wording) became "DIRECT QUESTION", no note; nothing now labels a quoted speaker.
+- Intro facts: Lutnick's source is the banking.senate.gov hearing page (it names him); justFacts equal in spec-v1 and intro-data.
+- Title now names the roles: "Commerce Sec. Lutnick to Sen. Warren: “He was wrong when he said that on television”" (84 characters); social_text line 1 matches.
+- Cut end unchanged ("The CBS report was wrong."): ending on "...fake news, unsourced." would change the 3-claim count, spec-v1 and the end card; kept.
+- Funnel: body-side group rerun with body, intro, thumb and end in parallel (funnel-timing.json).
+- Not changed: p/H meter shows two scales (2.8 Grounded then 7.0 Mixed Signals on 0 to 14) and the end card heat 2.9; the audit flagged it as mixed scopes.
+
+### v2 gates
+| Gate | Result |
+|---|---|
+| dash-qa | failures 0 |
+| blame_gate | PASS |
+| social_text exit 0 | social_text.py package.json exit 0 |
+| check_spotlight | PASS S1 to S8 |
+| end_tail | PASS (tail -38.3 dBFS) |
+| Loudness | -14.5 LUFS, -2.2 dBTP |
+| thumb_open | ok (audio padded to 86.2 s first) |
+| Rubric scripted (no judge) | 31/40 with rows 18-20 unmeasured; row 17 waits on the upload preflight line, which only runs once the grade is A: record it after the judge |

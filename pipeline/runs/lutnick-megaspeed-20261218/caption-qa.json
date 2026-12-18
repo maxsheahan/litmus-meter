@@ -1,0 +1,130 @@
+{
+ "spec": "/home/user/litmus-meter/pipeline/runs/lutnick-megaspeed-20261218/dash-spec.json",
+ "template": "template-dash2.html",
+ "pages": 17,
+ "fails": [],
+ "measured": [
+  {
+   "i": 0,
+   "t": 4.69,
+   "role": "interviewer",
+   "lines": 2,
+   "band": 52
+  },
+  {
+   "i": 1,
+   "t": 8.72,
+   "role": "interviewer",
+   "lines": 2,
+   "band": 52
+  },
+  {
+   "i": 2,
+   "t": 13.7,
+   "role": "interviewer",
+   "lines": 2,
+   "band": 52
+  },
+  {
+   "i": 3,
+   "t": 14.61,
+   "role": "interviewer",
+   "lines": 1,
+   "band": 52
+  },
+  {
+   "i": 4,
+   "t": 19.22,
+   "role": "interviewer",
+   "lines": 2,
+   "band": 52
+  },
+  {
+   "i": 5,
+   "t": 22.59,
+   "role": "interviewer",
+   "lines": 2,
+   "band": 52
+  },
+  {
+   "i": 6,
+   "t": 24.7,
+   "role": "interviewer",
+   "lines": 1,
+   "band": 52
+  },
+  {
+   "i": 7,
+   "t": 30.86,
+   "role": "interviewer",
+   "lines": 2,
+   "band": 52
+  },
+  {
+   "i": 8,
+   "t": 36.58,
+   "role": "interviewer",
+   "lines": 2,
+   "band": 52
+  },
+  {
+   "i": 9,
+   "t": 37.94,
+   "role": "interviewer",
+   "lines": 1,
+   "band": 52
+  },
+  {
+   "i": 10,
+   "t": 41.93,
+   "role": "interviewer",
+   "lines": 2,
+   "band": 52
+  },
+  {
+   "i": 11,
+   "t": 46.8,
+   "role": "interviewer",
+   "lines": 2,
+   "band": 52
+  },
+  {
+   "i": 12,
+   "t": 50.45,
+   "role": "interviewer",
+   "lines": 2,
+   "band": 52
+  },
+  {
+   "i": 13,
+   "t": 54.13,
+   "role": "guest",
+   "lines": 2,
+   "band": 124
+  },
+  {
+   "i": 14,
+   "t": 56.99,
+   "role": "guest",
+   "lines": 1,
+   "band": 124
+  },
+  {
+   "i": 15,
+   "t": 60.29,
+   "role": "guest",
+   "lines": 2,
+   "band": 124
+  },
+  {
+   "i": 16,
+   "t": 62.18,
+   "role": "guest",
+   "lines": 1,
+   "band": 124
+  }
+ ],
+ "underlines": 1,
+ "solid": 1,
+ "verdict": "PASS"
+}

@@ -9,10 +9,10 @@ Score each row 0, 1 or 2 with an evidence line of at least 40 characters that qu
 - Row 20, a cold viewer gets it: someone who follows no politics can say who asked what, what the answer dodged or claimed, and why it matters, from the title, the question and the answer alone. 0 = needs outside knowledge; 1 = gets it after a re-read; 2 = immediate.
 
 ## Title
-Lutnick to Warren on Bessent: “He was wrong when he said that on television”
+Commerce Sec. Lutnick to Sen. Warren: “He was wrong when he said that on television”
 
 ## Caption
-Lutnick to Warren on Bessent: “He was wrong when he said that on television”
+Commerce Sec. Lutnick to Sen. Warren: “He was wrong when he said that on television”
 He answered the yes-or-no: “No.” 0 of 3 claims played it down. Language 2.9 of 5.
 https://litmusreport.com/
 
@@ -24,7 +24,7 @@ https://litmusreport.com/
 “He was wrong when he said that on television.”
 
 On Dec. 17, 2026, at the Senate Banking Committee's hearing "Oversight of U.S. Export Controls," Sen. Elizabeth Warren (D-Mass.) asked Commerce Secretary Howard Lutnick:
-"For over a year, the administration knew that Megaspeed might be diverting massive amounts of chips to China. And as I said, you didn't put Megaspeed on the blacklist until three weeks ago, until it was all a big public blowup. On November 13th, Secretary of the Treasury Bessent said in an interview that the Department of Treasury, the Department of Defense, the Department of State, and the U.S. Trade Representative, all four of them were, quote, "in favor of putting Megaspeed on the entity list for months, but Commerce has the pen," which is the fancy D.C. way of saying it was your job and you refused to do it. So, yes or no, was Secretary Bessent telling the truth that you refused to put Megaspeed on the export control blacklist for months?"
+"For over a year, the administration knew that Megaspeed might be diverting massive amounts of chips to China. And as I said, you didn't put Megaspeed on the blacklist until three weeks ago, until it was all a big public blowup. On November 13th, Secretary of the Treasury Bessent said in an interview that the Department of Treasury, the Department of Defense, the Department of State, and the U.S. Trade Representative, all four of them were, quote, "in favor of putting Megaspeed on the entity list for months." But Commerce has the pen, which is the fancy D.C. way of saying it was your job and you refused to do it. So, yes or no, was Secretary Bessent telling the truth that you refused to put Megaspeed on the export control blacklist for months?"
 
 Lutnick answered:
 "No, he was wrong when he said that on television, and you quoted all sorts of fake news. I'm tired of listening to fake news, unsourced. The CBS report was wrong."

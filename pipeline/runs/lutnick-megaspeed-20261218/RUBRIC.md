@@ -17,7 +17,7 @@
 | 11 | Cover, body, end and caption give the same count | S | 1 | meter, body and caption agree (0 up, 0 down); the cover's words were not in the folder (thumb.json) so it was not compared |
 | 12 | Just the facts card leads (who is who, sourced) | S | 2 | the Just the facts card is drawn for its whole dwell and equals the spec's block (S8 PASS) |
 | 13 | caption.txt: litmusreport link, at most 5 hashtags, clean words, a punchline first line | S | 2 | 5 TikTok hashtags (max 5), litmusreport.com present, no dashes or banned words |
-| 14 | Title names the people (and the outlet on a friendly) and carries their own line | S | 2 | title names Elizabeth Warren and Howard Lutnick (76 characters) and carries the speaker's own line |
+| 14 | Title names the people (and the outlet on a friendly) and carries their own line | S | 2 | title names Elizabeth Warren and Howard Lutnick (84 characters) and carries the speaker's own line |
 | 15 | Loudness, music tail, length | S | 2 | -14.5 LUFS, true peak -2.2 dBTP; music runs under the end card to the end; 86.2 s long |
 | 16 | End screen readable, on the beat, litmusreport.com | S | 2 | end screen on the beat (S5), card says litmusreport.com |
 | 17 | Every gate ran and is recorded | S | 0 | REPORT.md does not record: upload preflight, social_text |
