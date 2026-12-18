@@ -8,7 +8,7 @@ Usage: python3 check_production.py <production.json> [--page <page.html>]
   highlight phrase and quote word for word, each fact row's count against the line that says it.
 Exit 0 prints "check_production: PASS"; exit 1 lists every problem.
 
-Rules come from Max (2026-12-15/16): title form ONE <NOUN>. <COUNT> HEADLINES. with the count = outlets in the final
+Rules come from Max (2026-12-15/16; the fixed title form retired 2026-12-18 for the spine hook, title.lines): legacy title form ONE <NOUN>. <COUNT> HEADLINES. with the count = outlets in the final
 package; the narrator always ends on a voiced sign-off saying litmusreport.com; every highlighted phrase is the page's
 own words; the fixed closing beat (pull quote, payoff in title type, voiced sign-off, loop to the title).
 """
@@ -52,6 +52,30 @@ def cue_ok(c):
     return isinstance(c, str) and CUE.match(c.strip()) is not None
 
 
+HOOK_FROM = "2026-12-18"  # Max 2026-12-18: the title is the spine hook, not "One <noun>. <count> headlines."
+
+
+def hook_lines(t):
+    """The title lines when valid (2-3 lines, 3-16 characters each, no quotes or markup), else []. The last line is drawn in orange."""
+    L = t.get("lines")
+    if not (isinstance(L, list) and 2 <= len(L) <= 3 and all(isinstance(x, str) and re.fullmatch(r"[^*_\"]{3,16}", x.strip()) for x in L)): return []
+    return [x.strip() for x in L]
+
+
+def hook_problems(prod, dd=None):
+    """[errors] hook then facts (Max 2026-12-18: every Deep Dive video opens on the spine hook, Just the facts right after it): the
+    title names a person of the page's spine (dd.spine.people, else any who-is name in justFacts)."""
+    if str(prod.get("date", "")) < HOOK_FROM: return []
+    lines = hook_lines(prod.get("title", {}))
+    if not lines: return []
+    people = [str(x) for x in ((dd or {}).get("spine", {}) or {}).get("people", [])]
+    if not people: people = [str(w.get("name", "")) for w in (((dd or {}).get("justFacts") or {}).get("who") or [])]
+    last = [p.split()[-1].lower() for p in people if p.strip()]
+    if last and not any(re.search(r"\b" + re.escape(l) + r"\b", " ".join(lines).lower()) for l in last):
+        return [f'the title hook names none of the page\'s people ({", ".join(people)}): the hook is the spine, e.g. "Massie got voted out."']
+    return []
+
+
 def facts_beat(prod, expected=None):
     """[errors] the "Just the facts" beat (Max 2026-12-17: "any video from here on out gets it"): the first beat after the title is
     id "facts", it shows the block as quote cards that stay up (an out cue each), and, with the page, the lines are the page's
@@ -79,14 +103,23 @@ def check(prod, page_html=None, base="."):
         if k not in prod: E(f"missing {k}")
     if errs: return errs, warns
     t = prod["title"]
-    noun, count = str(t.get("noun", "")).strip(), str(t.get("count", "")).strip()
-    if not re.fullmatch(r"[A-Za-z0-9]{2,9}", noun): E("title.noun: one word, 2 to 9 letters or digits (G20, DINNER)")
-    if not re.fullmatch(r"[A-Za-z-]{3,14}", count): E("title.count: the outlet count as a word (Thirteen)")
+    legacy = str(prod.get("date", "")) < HOOK_FROM
+    if "lines" in t or not legacy:
+        # Max 2026-12-18: the title is per story and follows the spine; the fixed "One <noun>. <count> headlines." is retired.
+        title_lines = hook_lines(t)
+        if not title_lines: E('title.lines: 2 or 3 short lines of the spine hook that name the person (["Massie got voted out.", "His bill beat Trump."])')
+        noun = count = ""
+    else:
+        noun, count = str(t.get("noun", "")).strip(), str(t.get("count", "")).strip()
+        title_lines = [f"One {noun}.", count, "Headlines."]
+        if not re.fullmatch(r"[A-Za-z0-9]{2,9}", noun): E("title.noun: one word, 2 to 9 letters or digits (G20, DINNER)")
+        if not re.fullmatch(r"[A-Za-z-]{3,14}", count): E("title.count: the outlet count as a word (Thirteen)")
     beats = prod["beats"]
     ids = [b.get("id") for b in beats]
     if len(set(ids)) != len(ids): E("beat ids must be unique")
-    if not beats or norm(beats[0].get("line", "")) != norm(f"One {noun}. {count} headlines."):
-        E(f'the first beat says the title and nothing else: "One {noun}. {count} headlines."')
+    want_title = " ".join(title_lines)
+    if not beats or norm(beats[0].get("line", "")) != norm(want_title):
+        E(f'the first beat says the title and nothing else: "{want_title}"')
     if beats and beats[0].get("show"): E("the first beat is the title card (the thumbnail design); it takes no show list")
     so = prod["signoff"]
     if not str(so.get("line", "")).strip(): E("signoff.line is required: the narrator always ends on a voiced sign-off (Max 2026-12-16)")
@@ -126,6 +159,7 @@ def check(prod, page_html=None, base="."):
     for name in G:
         if name not in used and not any(G[o].get("of") == name for o in G if o in used): warns.append(f"graphic {name} is captured but never shown")
     errs += facts_beat(prod)
+    errs += hook_problems(prod)
     cl = prod["closing"]
     if cl.get("beat") not in ids[1:]: E("closing.beat must name a content beat")
     elif cl["beat"] != ids[-1]: E("closing.beat must be the last beat before the sign-off")
@@ -231,10 +265,12 @@ def check_page(prod, html, warns):
         jf = dd.get("justFacts")
         errs += [e for e in facts_block.validate(jf)]
         errs += [e for e in facts_beat(prod, jf if isinstance(jf, dict) else None) if e.startswith("facts beat: the cards read")]
+    errs += hook_problems(prod, dd)
     names = {x["name"] for x in dd.get("MX", [])} or {outlet(m["outletName"]) for m in members}
-    want = num_word(len(names))
-    if norm(prod["title"]["count"]) != want:
-        E(f'title.count says {prod["title"]["count"]}, the package has {len(names)} outlets ("{want}")')
+    if "count" in prod["title"]:  # legacy title only
+        want = num_word(len(names))
+        if norm(prod["title"]["count"]) != want:
+            E(f'title.count says {prod["title"]["count"]}, the package has {len(names)} outlets ("{want}")')
     titles = {norm(m["title"]): m for m in members}
     for name, g in prod["graphics"].items():
         c = g.get("card")

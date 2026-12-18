@@ -1,9 +1,9 @@
 ---
 name: headlines-video
-description: Build the LITMUS headlines video (ONE <NOUN>. <COUNT> HEADLINES.) from an approved Deep Dive. Claude writes one production.json and reviews the stills; scripts do everything else. Use after Max approves the day's Deep Dive and asks for its video.
+description: Build the LITMUS headlines video (opens on the story's spine hook, then Just the facts) from an approved Deep Dive. Claude writes one production.json and reviews the stills; scripts do everything else. Use after Max approves the day's Deep Dive and asks for its video.
 ---
 
-# Headlines video (ONE <NOUN>. <COUNT> HEADLINES.)
+# Headlines video (spine hook, then Just the facts)
 
 Deterministic by design (Max, 2026-12-16): Claude writes ONE file, `production.json`, runs ONE command, and looks at
 the stills. Every other step is a script in `litmus-meter/pipeline/headlines/`, and each step stops the run when it
@@ -24,7 +24,7 @@ fail a plan whose first beat is not `facts`. Only the 12-17 veto video is exempt
 
 ## 1. Write production.json
 Copy `pipeline/headlines/examples/g20-2026-12-16.json` (the shipped G20 v4 episode) and change it. Fields:
-- `title`: `noun` (one word: G20, DINNER, VOTE) and `count`, the number of OUTLETS in the final package as a word.
+- `title`: `lines`, the spine hook in 2 or 3 short lines (3 to 16 characters each, the last drawn in orange) that name the person the Deep Dive's `spine` is about, e.g. `["Massie lost.", "His bill", "beat Trump."]` (Max 2026-12-18: "We want to start with the hook... force the Massie hook"). The title is per story and follows the spine; the fixed "One <noun>. <count> headlines." form (`noun`, `count`) is retired and only pieces dated before 2026-12-18 still use it. `check_production` fails a hook that names none of the page's people. Hook, then Just the facts, then everything else.
 - `page`: `{"date": "YYYY-MM-DD"}` builds the LIVE Deep Dive (needs a litmus-private checkout with `npm ci` done in
   litmus-client), or `{"html": "/path/page.html"}` for a page you already built.
 - `rulings`: the episode's rulings.json, if it has one (standing rulings load automatically).
@@ -32,7 +32,7 @@ Copy `pipeline/headlines/examples/g20-2026-12-16.json` (the shipped G20 v4 episo
   `select` (+`index`), `card` (a headline card: outlet, heat = the report's score, headline verbatim with `*phrase*`
   marked), `clip` (`from`/`to` selectors; `chips` for a chip list), `factrow` (`label`, `rows` = fact labels that must
   ALL be true), or `of` + `rows` (a crop of another graphic by its child rows). `width`: 340 (big type) or 420.
-- `beats`: `b0` is the title and says exactly "One <noun>. <count> headlines."; it shows the thumbnail design.
+- `beats`: `b0` is the hook: its line is the `title.lines` joined with spaces and nothing else; it shows the thumbnail design. The beat right after it is `facts` (section 0).
   Each later beat has a `line` (what the anchor reads) and a `show` list. Items stack from the top of the safe box,
   in order, and re-flow when one enters or leaves (`center: true` centres a lone item):
   - `{"g": name, "in": cue, "out": cue, "hl": [{"p": phrase | "chip": text, "on": cue, "kind": "u"|"box"|"ring"}]}`

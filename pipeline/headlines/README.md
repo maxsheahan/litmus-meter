@@ -1,4 +1,4 @@
-# Headlines video (ONE <NOUN>. <COUNT> HEADLINES.)
+# Headlines video (spine hook, then Just the facts; `title.lines`, 2026-12-18)
 
 Scripted pipeline behind the `headlines-video` skill (`plugins/litmus/skills/headlines-video/SKILL.md`).
 Claude writes `production.json`; `run.py` does the rest: check_production.py, capture.mjs (+ video.css),

@@ -58,8 +58,12 @@ export function validate(d, base = ".") {
     for (const k of ["headline", "heat", "tally"]) if (d[k] !== undefined) errs.push(`deepdive no longer takes "${k}" (one face, the name, 3 to 5 words)`);
   }
   if (d.layout === "headlines") {
-    if (!/^[A-Za-z0-9]{2,9}$/.test(String(d.noun || "").trim())) errs.push("headlines needs noun: one word, 2 to 9 letters or digits (G20, DINNER)");
-    if (!/^[A-Za-z-]{3,12}$/.test(String(d.count || "").trim())) errs.push("headlines needs count: the outlet count as a word (THIRTEEN), counted in the final package");
+    if (d.lines !== undefined) {  // 2026-12-18: the spine hook replaces "One <noun>. <count> Headlines."
+      if (!(Array.isArray(d.lines) && d.lines.length >= 2 && d.lines.length <= 3 && d.lines.every((x) => /^[^*_"]{3,16}$/.test(String(x).trim())))) errs.push("headlines lines: 2 or 3 short lines (3 to 16 characters each), the last drawn in orange");
+    } else {
+      if (!/^[A-Za-z0-9]{2,9}$/.test(String(d.noun || "").trim())) errs.push("headlines needs noun: one word, 2 to 9 letters or digits (G20, DINNER)");
+      if (!/^[A-Za-z-]{3,12}$/.test(String(d.count || "").trim())) errs.push("headlines needs count: the outlet count as a word (THIRTEEN), counted in the final package");
+    }
     const C = Array.isArray(d.cards) ? d.cards : [];
     if (C.length < 1 || C.length > 3) errs.push("headlines takes 1 to 3 cards");
     if (d.hook !== undefined && !/^[^*_]{3,44}$/.test(String(d.hook))) errs.push("headlines hook: one short line, 3 to 44 characters (the orange strip under the cards)");

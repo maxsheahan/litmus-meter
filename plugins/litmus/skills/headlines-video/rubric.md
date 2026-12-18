@@ -1,4 +1,4 @@
-# Headlines video rubric (ONE <NOUN>. <COUNT> HEADLINES.)
+# Headlines video rubric (spine hook, then Just the facts)
 
 Max, 2026-12-17: "We have pretty high criteria. Build a rubric." Grade every cut against this before Max sees it. Scripts
 enforce the rows marked **[S]** (`pipeline/headlines/rubric.py`, `checks.py`); the rest are graded by the reviewing Claude
@@ -18,7 +18,7 @@ Anything under 30, or any zero, goes back to production.json, not to Max.
 ## Scored rows (0 = absent or wrong, 1 = present but weak, 2 = an A)
 | # | Row | An A looks like |
 |---|---|---|
-| 1 | Cold open | Title hold = the thumbnail, the question on screen within the first beats, no throat-clearing. |
+| 1 | Cold open | Title hold = the thumbnail and it is the spine hook (names the person the Deep Dive is about, Max 2026-12-18), Just the facts right after it, the question on screen next, no throat-clearing. **[S]** `hook_problems`. |
 | 2 | Spine | Question open, answer close; the payoff answers the question asked in beat 1. |
 | 3 | Setup | "If you only read X you'd think Y; read the others and you'd know Z", said as narration. |
 | 4 | The turn | One omitted fact that is an event/number/quote/document, highlighted on the word it is spoken. |
@@ -61,6 +61,8 @@ review reply: row, score, one line of evidence. State the total and the grade. A
 production.json change that lifts it, then re-run. Send Max the A cut only.
 
 ## Gate row (not scored, always enforced)
+**Hook, then facts (Max 2026-12-18).** Every Deep Dive video opens on the spine hook (`title.lines`, naming the page's person; the fixed "One <noun>. <count> headlines." is retired) and the beat right after it is the Just the facts beat. `check_production.py` `hook_problems` and `facts_beat`; tests in `test_headlines.CheckProduction`.
+
 **Just the facts (Max 2026-12-17).** First beat after the title card is `facts`: the page's who-is lines and 3-5 sourced facts,
 word for word, held long enough to read. `check_production.py` `facts_beat`, `rubric.lint_timeline`; tests in
 `test_headlines.JustTheFacts`.
