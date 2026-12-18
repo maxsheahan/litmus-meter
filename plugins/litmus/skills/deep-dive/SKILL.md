@@ -23,6 +23,12 @@ paper with the ALERT line (scripts/inhouse/README.md) and say why. The plain tem
 Never build this skill (or change it) and a Deep Dive in the same thread (Max 2026-12-16: "it's been a disaster"). A Deep
 Dive thread uses the skill; it does not edit it.
 
+## 0. Angle (Max 2026-12-18: "We're always telling stories")
+Before writing, list the buried facts and choose the headline question by rubric rows 21-24: the question is the most story-like
+one, a person with an arc, not a record or a statistic. Write it as `spine` {arc, people} in the data file; every person named gets a
+who-is line; the record and the other angles become cards in the same arc. Plain words only; tokens in {{double}} braces.
+Checked by `angleProblems` (deepDiveSkill.ts).
+
 ## 1. Pick (before 2 AM in the paper run)
 What leads Drudge and the fronts of the NYT, WaPo and WSJ; known people; a real heat range (an all-calm story gets no
 video). Record the pick reason in the run report.
@@ -77,7 +83,7 @@ Model on the one-shots. Same section ids, in order: what, belief, iyor, how, ver
 1. `npx vitest run src/gates/deepDiveSkill.gate.test.ts src/components/deepdive` (litmus-client) passes.
 2. Iterate on the standalone page (`scripts/deep-dive-standalone.mjs`, seconds); build the site once.
 3. `node scripts/inhouse/deep-dive-layout-check.mjs <preview-url>` passes.
-4. Grade it with `rubric.md`: table of 20 rows, one line of evidence each. Only an A (36+/40, no zero, every [S] passing)
+4. Grade it with `rubric.md`: table of 24 rows, one line of evidence each. Only an A (44+/48, no zero, every [S] passing)
    goes to Max. Below A: fix and re-grade.
 5. Send Max the preview link (opens on his phone), the grade, and what is missing.
 

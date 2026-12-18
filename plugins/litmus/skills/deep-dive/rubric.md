@@ -3,8 +3,8 @@
 Max, 2026-12-17: one-shots, anti-patterns and a rubric for the Deep Dive, like the headlines video's. Grade every page
 against this before Max sees it. Rows marked **[S]** are scripts that stop the build (litmus-private
 `deepDiveModel.ts` checkDeepDive, `deepDiveSkill.ts`, `deep-dive-layout-check.mjs`; litmus-meter `check_production.py`
-for the approval). The rest are graded by the reviewing Claude from the page itself, each 0-2. Total /40.
-**A = 36+ with no zero and every [S] row passing.** B = 30-35. Under 30 or any zero: fix the page, not the grade.
+for the approval). The rest are graded by the reviewing Claude from the page itself, each 0-2. Total /48.
+**A = 44+ with no zero and every [S] row passing.** B = 36-43. Under 36 or any zero: fix the page, not the grade.
 
 ## The John Oliver arc (one story, in depth)
 1. **The question** in the headline: the contradiction in one line ("Trump said X. Y had happened.").
@@ -39,6 +39,10 @@ for the approval). The rest are graded by the reviewing Claude from the page its
 | 17 | Chips and labels | A report reads by what it is ("NYT · veto"), never "NYT 1 / NYT 2"; headings are written, never the arc words. **[S]** tags |
 | 18 | Desktop and phone | A real desktop layout at 1440 (no phone column), phone at 375 and 768 with no sideways scroll, light AND dark. **[S]** layout check |
 | 19 | Fairness and sourcing | Every quote attributed to who said it; one-sided labels in the writer's voice count as heat; no column labeled a news report; no spin added. |
+| 21 | Angle: a person with an arc | The question box is the most story-like buried fact: a person with an arc (who they were, what was done to them, what they did), never a record or a statistic. Test: could you tell it to a friend in one breath as a story? "The man Trump got voted out of Congress led the bill that beat him" passes; "first override in his second term" fails. The arc is named in `spine.arc`. **[S]** record-framed headline or arc fails (`angleProblems`, from 12-19) |
+| 22 | Who is who | Every person the question or the spine names has a who-is line in Just the facts. **[S]** `angleProblems` (`spine.people` plus names in the headline) |
+| 23 | Supporting angles as cards | The record, the vote count and the other angles sit as cards inside the same arc, in service of the question; never a rival headline or a second story. |
+| 24 | Plain language | No pipeline words on the page ("kept texts", "fact map", "the reading", "composite"); tokens are {{double}} braces only, a single-brace {N} prints raw and fails the build. **[S]** `angleProblems` (jargon list and braces, from 12-18) |
 | 20 | Approval before video | Max's yes recorded on the page (`approval`, his words verbatim) before any video builds. **[S]** check_production |
 
 ## Gate row (not scored, always enforced)

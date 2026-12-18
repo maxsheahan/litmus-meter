@@ -28,3 +28,9 @@ What it lacked (now checked): 17 outlets, no played-down line, no coverage recor
 What it lacked (now checked from 12-18): a coverage record and a `latest` record for the BREAKING line. What it cost:
 outlets added in three waves (18, 24, 31) and four full re-reads, and the override sat below the top until
 Max asked.
+
+## The story angle, 2026-12-18 (an angle one-shot, graded by rows 21-24, not a page to copy)
+Massie's revenge. The buried fact the 12-18 page led with was "the first override in Trump's second term": true, a record. The
+story-like fact is a person with an arc: "The man Trump got voted out of Congress led the bill that beat him" (2 of 127). Spine: `arc` = Massie's revenge, `people` = Massie, Trump, Johnson. The
+first-override fact stays as a card. Use it to see the choice, then grade your own page by the rubric; never copy the line.
+
