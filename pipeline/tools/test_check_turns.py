@@ -32,5 +32,40 @@ class Turns(unittest.TestCase):
         self.assertEqual(bad[0]["to"], "interviewer")
 
 
+class FootageRefs(unittest.TestCase):
+    """A host who is not Warren (Kennedy, 2026-12-17) is recognised from reference frames, not the teal blazer."""
+
+    def _video(self, d, colours):
+        import subprocess, os
+        parts = []
+        for i, c in enumerate(colours):
+            f = os.path.join(d, f"p{i}.mp4")
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"color=c={c}:s=160x90:r=4:d=3", "-pix_fmt", "yuv420p", f], check=True)
+            parts.append(f)
+        lst = os.path.join(d, "l.txt")
+        open(lst, "w").write("".join(f"file '{p}'\n" for p in parts))
+        out = os.path.join(d, "v.mp4")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", out], check=True)
+        return out
+
+    def test_reference_frames_label_host_and_guest_pages(self):
+        import tempfile, os
+        from PIL import Image
+        d = tempfile.mkdtemp()
+        Image.new("RGB", (160, 90), "gray").save(os.path.join(d, "h.png"))
+        Image.new("RGB", (160, 90), "white").save(os.path.join(d, "g.png"))
+        json_path = os.path.join(d, "turn-refs.json")
+        open(json_path, "w").write('{"host": ["h.png"], "guest": ["g.png"]}')
+        refs = ct.load_refs(json_path)
+        v = self._video(d, ["gray", "white"])          # 0-3 s host on camera, 3-6 s guest on camera
+        self.assertEqual(ct.host_on_screen(v, 0.0, 2.5, refs), 1.0)
+        self.assertEqual(ct.host_on_screen(v, 3.2, 5.8, refs), 0.0)
+        ok = {"pages": [{"role": "interviewer", "ack": False, "t0": 0.0, "t1": 3.0, "words": [{"w": "q"}]},
+                        {"role": "guest", "ack": False, "t0": 3.1, "t1": 6.0, "words": [{"w": "a"}]}]}
+        self.assertEqual(ct.check_footage(ok, v, refs), [])
+        swapped = {"pages": [dict(ok["pages"][0], role="guest"), dict(ok["pages"][1], role="interviewer")]}
+        self.assertEqual(len(ct.check_footage(swapped, v, refs)), 2)
+
+
 if __name__ == "__main__":
     unittest.main()
