@@ -94,6 +94,8 @@ def facts_beat(prod, expected=None):
         want = [norm(x) for x in facts_block.card_lines(expected)]
         if got != want: errs.append(f"facts beat: the cards read {got} but the page's justFacts lines are {want}: word for word, who-is lines first, then the facts")
     elif len(shown) < 2: errs.append("facts beat: shows fewer than 2 quote cards")
+    if expected is not None and str(prod.get("date", "")) >= polish.POLISH_FROM and int(beats[1].get("who", 1)) != len(expected.get("who", [])):
+        errs.append(f'facts beat: "who" is {beats[1].get("who", 1)} but the page names {len(expected.get("who", []))} who-is lines: set who so the dark card labels them')
     return errs
 
 
@@ -265,7 +267,7 @@ def check_page(prod, html, warns):
     if str(prod.get("date", "")) >= facts_block.FACTS_FROM and not facts_block.exempt_short(prod.get("id", "")):
         jf = dd.get("justFacts")
         errs += [e for e in facts_block.validate(jf)]
-        errs += [e for e in facts_beat(prod, jf if isinstance(jf, dict) else None) if e.startswith("facts beat: the cards read")]
+        errs += [e for e in facts_beat(prod, jf if isinstance(jf, dict) else None) if e.startswith(("facts beat: the cards read", "facts beat: \"who\""))]
     errs += hook_problems(prod, dd)
     errs += polish.people_problems(prod, dd)  # Max 2026-12-18: every person named on screen has a face and a name card
     names = {x["name"] for x in dd.get("MX", [])} or {outlet(m["outletName"]) for m in members}
