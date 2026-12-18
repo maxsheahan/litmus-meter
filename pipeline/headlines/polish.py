@@ -143,7 +143,7 @@ def _raw(args):
     return subprocess.check_output(["ffmpeg", "-v", "error", *args, "-"])
 
 
-def file_problems(final, bed, thumb=None, cover=None, facts_at=None):
+def file_problems(final, bed, thumb=None, cover=None, facts_at=None, offset=0.0):
     """The checks that read the finished file: dark facts card at facts_at seconds (if given), one theme onset, TikTok cover (if given)."""
     out, SR = [], 8000
     if facts_at is not None:
@@ -151,7 +151,7 @@ def file_problems(final, bed, thumb=None, cover=None, facts_at=None):
         out += facts_card_problems(fr)
     audio = lambda *a: np.frombuffer(_raw([*a, "-ac", "1", "-ar", str(SR), "-f", "f32le"]), np.float32)
     mix = audio("-i", final)
-    out += music_problems(audio("-t", f"{len(mix) / SR:.2f}", "-i", bed), mix, SR)
+    out += music_problems(audio("-t", f"{len(mix) / SR:.2f}", "-i", bed), mix, SR, offset=offset)
     if cover is not None:
         import os
         if not os.path.exists(cover): out.append("no thumb-tiktok-cover.jpg: thumb_card.mjs writes it next to thumb.jpg (TikTok keeps only the 3:4 centre)")
@@ -164,7 +164,7 @@ def file_problems(final, bed, thumb=None, cover=None, facts_at=None):
 if __name__ == "__main__":
     import argparse, sys
     a = argparse.ArgumentParser(description="Polish gates on a finished video: one theme onset, TikTok cover, optional dark facts card. Exit 1 on any failure.")
-    a.add_argument("final"); a.add_argument("bed"); a.add_argument("--thumb"); a.add_argument("--cover"); a.add_argument("--facts-at", type=float)
+    a.add_argument("final"); a.add_argument("bed"); a.add_argument("--thumb"); a.add_argument("--cover"); a.add_argument("--facts-at", type=float); a.add_argument("--offset", type=float, default=0.0, help="seconds of cold open before the theme")
     r = a.parse_args()
-    f = file_problems(r.final, r.bed, r.thumb, r.cover, r.facts_at)
+    f = file_problems(r.final, r.bed, r.thumb, r.cover, r.facts_at, r.offset)
     print("polish: FAIL\n  " + "\n  ".join(f) if f else "polish: PASS"); sys.exit(1 if f else 0)

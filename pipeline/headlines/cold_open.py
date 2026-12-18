@@ -54,7 +54,7 @@ def _lower_third(label, source):
 
 
 FIT = ("[0:v]split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30[bg];"
-       "[b]scale=1080:-2:force_original_aspect_ratio=decreasing[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2")
+       "[b]scale=1080:-2:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2")
 
 
 def build_prefix(spec, tmp):
