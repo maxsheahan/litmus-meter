@@ -134,7 +134,7 @@ Everything below must be uploaded by 09:30 Pacific.
 2. Output: `$R/work/final.mp4`, `$R/work/thumb.jpg` (thumb_card's stamped render, the punchline gate runs inside it),
    `$R/work/thumb-tiktok-cover.jpg`, `$R/review/caption.txt`. Credits: add every line of `$R/credits.json` to the description as "Photos: ...".
    For the paper's page the card image is `ffmpeg -i $R/work/thumb.jpg -vf scale=540:960 $R/thumb-540.jpg` (never a frame of the video).
-3. Punchline, never a summary (Max 2026-12-18): the thumbnail hook, title, caption line 1 and description line 2 pass
+3. Punchline, never a summary (Max 2026-12-18; gate `$X/punchline_gate.mjs`, run by `thumb_card.mjs`): the thumbnail hook, title, caption line 1 and description line 2 pass
    `python3 $X/punch_text.py package.json` (add `"transcript"` and, for a hook, `"punch"`).
 4. Package and upload as in step 5 below, from `$R/work/final.mp4` and `$R/work/thumb.jpg`.
 
