@@ -13,7 +13,8 @@ def check(d, photos=("a.jpg", "b.jpg")):
         return subprocess.run(["node", os.path.join(HERE, "thumb_card.mjs"), "--check", f], capture_output=True, text=True)
 
 
-SOLO = {"layout": "solo", "kicker": "on *Jensen Huang*", "panels": [{"photo": "a.jpg", "name": "Trump", "stamp": {"text": "Ducked", "tone": "up"}}]}
+HOOK = {"kind": "hook", "why": "the line he opens with, in his own register"}
+SOLO = {"layout": "solo", "kicker": "Ask me about Jensen", "punch": HOOK, "panels": [{"photo": "a.jpg", "name": "Trump", "stamp": {"text": "Ducked", "tone": "up"}}]}
 
 
 SEVEN = {"layout": "seven", "noun": "Dinner", "credit": "Photo: Russian Foreign Ministry / Maria Zakharova via Telegram",
@@ -42,7 +43,7 @@ class Looks(unittest.TestCase):
 
     def test_flip_is_for_the_deepdive_layout_only(self):
         r = check(dict(SOLO, arrange="flip")); self.assertEqual(r.returncode, 1); self.assertIn("flip", r.stderr)
-        dd = {"layout": "deepdive", "words": "Three of six", "arrange": "flip", "panels": [{"photo": "a.jpg", "name": "Lutnick"}]}
+        dd = {"layout": "deepdive", "words": "Three of six", "punch": HOOK, "arrange": "flip", "panels": [{"photo": "a.jpg", "name": "Lutnick"}]}
         self.assertEqual(check(dd).returncode, 0)
 
 
@@ -58,10 +59,10 @@ class Check(unittest.TestCase):
         self.assertEqual(r.returncode, 1); self.assertIn("heat", r.stderr)
 
     def test_headlines_hook_strip_passes(self):
-        r = check(dict(HEADLINES, hook="Not one of them mentions survivors")); self.assertEqual(r.returncode, 0, r.stderr)
+        r = check(dict(HEADLINES, hook="Not one of them mentions survivors", punch=HOOK)); self.assertEqual(r.returncode, 0, r.stderr)
 
     def test_headlines_hook_too_long_fails(self):
-        r = check(dict(HEADLINES, hook="x" * 45)); self.assertEqual(r.returncode, 1); self.assertIn("hook", r.stderr)
+        r = check(dict(HEADLINES, hook="x" * 45, punch=HOOK)); self.assertEqual(r.returncode, 1); self.assertIn("hook", r.stderr)
 
     def test_seven_passes_without_a_name(self):
         r = check(SEVEN); self.assertEqual(r.returncode, 0, r.stderr)
@@ -95,7 +96,7 @@ class Check(unittest.TestCase):
         r = check(d); self.assertEqual(r.returncode, 1); self.assertIn("takes 2 panels", r.stderr)
 
     def test_lineup_needs_headline(self):
-        d = {"layout": "lineup", "panels": [{"photo": "a.jpg", "name": "A"}, {"photo": "b.jpg", "name": "B"}]}
+        d = {"layout": "lineup", "punch": HOOK, "panels": [{"photo": "a.jpg", "name": "A"}, {"photo": "b.jpg", "name": "B"}]}
         r = check(d); self.assertEqual(r.returncode, 1); self.assertIn("headline", r.stderr)
 
     def test_missing_photo_fails(self):
@@ -107,7 +108,7 @@ if __name__ == "__main__":
     unittest.main()
 
 
-DD = {"layout": "deepdive", "words": "Tells G20 *globalism is over*", "panels": [{"photo": "a.jpg", "name": "VANCE"}]}
+DD = {"layout": "deepdive", "words": "*Globalism is over,* folks", "punch": HOOK, "panels": [{"photo": "a.jpg", "name": "VANCE"}]}
 
 
 class DeepDive(unittest.TestCase):
@@ -121,7 +122,7 @@ class DeepDive(unittest.TestCase):
         r = check(d); self.assertEqual(r.returncode, 1); self.assertIn("1 panels", r.stderr)
 
     def test_too_many_words_fail(self):
-        d = json.loads(json.dumps(DD)); d["words"] = "How seven outlets told the shutdown deal"
+        d = json.loads(json.dumps(DD)); d["words"] = "Seven outlets told the shutdown deal"
         r = check(d); self.assertEqual(r.returncode, 1); self.assertIn("3 to 5 words", r.stderr)
 
     def test_old_busy_fields_fail(self):

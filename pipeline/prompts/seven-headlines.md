@@ -66,6 +66,8 @@ the theme bed plays alone for TWO beats
 
 ## Thumbnail (the franchise identity)
 
+Punchline rule (Max 2026-12-18; `punchline_gate.mjs` via `thumb_card.mjs`): the seven layout is exempt because its noun is a label, but any headlines-layout `hook` strip is a punchline (a quoted line or a flagged hook with `punch.why`), never a summary. A card with no punchline proof in its stamp cannot upload.
+
 Canonical reference: `reference/seven-headlines/one-vote-thumb.png` (Max's thumbnail for the reference episode, sent
 2026-12-15). Keep its hierarchy on every episode: textured charcoal background; torn newspaper strips left and right; a
 black-and-white photo of the PLACE or THING at the centre (the Capitol dome for a vote) in front of a large burnt-orange
