@@ -49,6 +49,10 @@ class Prompts(unittest.TestCase):
         t = self.GOOD + 'Build from litmus-live.\n'
         self.assertTrue(any('litmus-live' in x for x in prompt_lint.lint(t)))
 
+    def test_retired_window_and_golive_time_fail(self):
+        for bad in ('the no-deploy-near-:20 rule stands', 'the paper must be live by 06:15 PT'):
+            self.assertTrue(prompt_lint.lint(self.GOOD + '\n' + bad), bad)
+
     def test_retired_mentioned_as_retired_ok(self):
         t = self.GOOD + '`litmus-live` is retired, never build from it.\n'
         self.assertEqual(prompt_lint.lint(t), [])

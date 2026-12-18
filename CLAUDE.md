@@ -59,4 +59,6 @@ Tests run on Vitest; a change to logic ships with a test that fails without it.
 
 <!-- Everything below this line is hand-owned: project-claude-md.py never rewrites it. Put workflows and traps here that no source records. -->
 
+- **Quick patch is the only fix path (Max, 2026-12-18).** A live page: edit the one file, squash-merge, `scripts/quick-patch.sh` in litmus-private (hand-fix-deploy, read back). A finished video: `pipeline/tools/video_patch.py replace|overlay|audio` splices only the changed seconds and encodes once (check stills with `-ss` before `-i`). No re-render, rescore or new audit unless Max asks.
+
 - Gates for threads (2026-12-17): `pipeline/tools/videos_page.py` (day's videos page; `unseen` lists ready cuts not yet shown), `pipeline/tools/eta.py` (no ETA without a recorded check; `overdue` lists missed ones), `pipeline/tools/work_cache.py` (reuse scores and renders). Details live in each script's docstring.
