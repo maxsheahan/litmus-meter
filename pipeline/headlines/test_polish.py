@@ -135,5 +135,17 @@ class WhoCount(unittest.TestCase):
         self.assertTrue(any('"who" is 3' in e for e in cp.facts_beat(prod, JUST)))
 
 
+class Autofill(unittest.TestCase):
+    def test_who_and_people_come_from_the_page(self):
+        import autofill
+        prod = {"beats": [{"id": "b0"}, {"id": "facts"}]}
+        dd = {"spine": {"people": ["Thomas Massie"]}, "justFacts": {"who": [{"name": "Thomas Massie"}, {"name": "Donald Trump"}]}}
+        out = autofill.fill(prod, dd, [{"name": "Thomas Massie", "photo": "massie.jpg"}])
+        self.assertEqual(out["beats"][1]["who"], 2)
+        self.assertEqual(out["people"], [{"name": "Thomas Massie", "photo": "massie.jpg", "name_card": True}])
+        out = autofill.fill(prod, dd)   # no portrait found: the gate refuses it later
+        self.assertEqual(out["people"][0]["photo"], "")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,6 +1,6 @@
 // Render a ONE <EVENT>. SEVEN HEADLINES. video (pipeline/cards/seven-headlines.html) to a silent 1080x1920 30 fps mp4
 // plus <out>-info.json. Data comes from seven_data.py (the paper's own headlines and heat). Same renderer and safe-box
-// gate as story_video.mjs. --thumb writes <out>-thumb.jpg: the intro's settled frame, which IS the thumbnail design
+// gate. --thumb writes <out>-thumb.jpg: the intro's settled frame, which IS the thumbnail design
 // (Max 2026-12-13: every Short opens on its thumbnail), so the thumbnail and the first second always match.
 // Usage: node seven_video.mjs <seven-data.json> <out.mp4> <fontsource-dir> [--check|--stills <t>...|--thumb]
 // GATE: exit 1 on a page error or any text box outside the LITMUS safe box (profiles.json house_box via safe_box.mjs) once its segment has landed.

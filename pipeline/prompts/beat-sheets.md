@@ -14,7 +14,7 @@ Common rules (all sheets):
   sits inside x 60-860, y 270-1500 (`pipeline/analysis/safe-areas/profiles.json` house_box). TikTok's search bar covers
   y 140-250, its like/comment/share column x 880+ from y 725 to 1690, its account name and caption y 1530-1690, and the
   phone crops ~47 px each side. Every layout gate reads the box from that file (`tools/safe_box.mjs`, `safe_box.py`):
-  precheck.mjs, check_short.py item 17, intro_render.mjs, focus_end_render.mjs, story_video.mjs, seven_video.mjs,
+  precheck.mjs, check_short.py item 17, intro_render.mjs, focus_end_render.mjs, seven_video.mjs,
   thumb_card.mjs (layout headlines, an opening frame), dash-qa.mjs. A frame outside it fails the run; never widen the box
   to pass, shorten the text or fix the card.
 - Open on one question (or the collision of the two extreme headlines); the last voice line answers it and is the
