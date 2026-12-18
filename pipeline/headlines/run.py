@@ -12,6 +12,7 @@ Usage: python3 run.py <production.json> --work <dir> --review <dir> [--fonts <fo
   5-6 plan.py              beat grid, cues, fixed closing beat, sign-off
   7  render.mjs            thumbnail (thumb_card), opening layers, safe-box checks, silent video
   8  checks.py             mix + blank / frozen / first word / tail / loudness / sign-off / thumbnail = opening
+  8b cold_open.py          3-5 s of public footage (or a still with a quote card) before the hook; the theme starts once after it
   9  review.py             the review page with the exact thumbnail that uploads
 Uploading is not a step: it waits for Max's word, and the thumbnail uploads from <work>/thumb.jpg (a local path).
 """
@@ -19,6 +20,13 @@ import json, os, shutil, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONTS = os.path.join(HERE, "..", "longform", "ref-2026-12-07", "build", "fonts")
+
+
+def _bed():
+    sys.path.insert(0, HERE); import checks; return checks.BED
+
+
+BED = _bed()
 
 
 def arg(name, default=None):
@@ -63,6 +71,7 @@ def main():
     step(5, "beat grid and closing beat", [py, os.path.join(HERE, "plan.py"), prod_p, work], start)
     step(7, "render", [node, os.path.join(HERE, "render.mjs"), prod_p, work, fonts], start)
     step(8, "mix and checks", [py, os.path.join(HERE, "checks.py"), work], start)
+    step(8.5, "cold open (clip or still, then the theme once; never fails the whole video)", [py, os.path.join(HERE, "cold_open.py"), work, prod_p, "--bed", BED], start)
     step(9, "review page", [py, os.path.join(HERE, "review.py"), prod_p, work, review], start)
     print(json.dumps({"review": os.path.join(review, "index.html"), "upload_video": os.path.join(work, "final.mp4"),
                       "upload_thumbnail": os.path.join(work, "thumb.jpg")}))
