@@ -1,0 +1,145 @@
+#!/usr/bin/env python3
+"""Cold open for the Deep Dive video (Max 2026-12-18): 3-5 s of real public footage of the key moment (the presiding officer
+announcing the override) BEFORE the spine hook, with a lower-third label. The theme starts once, after the clip (the body's
+audio begins with the bed at file 0, so prefixing the clip makes the single onset land at the clip's length).
+
+Sources: public-domain / US-government footage reachable from the cloud (house.gov, senate.gov, whitehouse.gov, DVIDS). Never
+YouTube or C-SPAN. No clean clip: a still with a quote card, and the result says so. No still either: mode "none" with a note.
+Nothing here ever fails the whole video; check() only fails a cold open that is present but wrong.
+
+production.json:  "cold_open": {"clip": "<url|path>", "start": 12.0, "secs": 4.0, "label": "House overrides veto, 415-5",
+                  "source": "house.gov", "still": "<url|path>", "quote": "<the line>"}
+Usage: python3 cold_open.py <work-dir> <production.json> [--bed theme.mp3]   (after checks.py passes: body.mp4 <- final.mp4)
+Writes <work>/cold_open.json and replaces final.mp4 (the body is kept as body.mp4).
+"""
+import json, os, shutil, subprocess, sys, glob
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+MIN_SECS, MAX_SECS = 3.0, 5.0
+OK_HOSTS = ("house.gov", "senate.gov", "whitehouse.gov", "dvidshub.net", "defense.gov")
+BAD_HOSTS = ("youtube.com", "youtu.be", "c-span.org")
+SAFE = (60, 270, 860, 1500)  # x0, y0, x1, y1 house box (analysis/safe-areas/profiles.json)
+
+
+def host_ok(url):
+    if not url.startswith("http"): return True
+    h = url.split("/")[2].lower()
+    if any(h == b or h.endswith("." + b) for b in BAD_HOSTS): return False
+    return any(h == g or h.endswith("." + g) for g in OK_HOSTS)
+
+
+def _font():
+    for p in glob.glob(os.path.join(os.path.dirname(__file__), "..", "longform", "ref-2026-12-07", "build", "fonts", "**", "*.ttf"), recursive=True) + \
+             ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"]:
+        if os.path.exists(p): return p
+    return ""
+
+
+def _txt(s):
+    return s.replace("\\", "\\\\").replace(":", "\\:").replace("'", "\u2019").replace("%", "\\%")
+
+
+def _get(src, dest):
+    if src.startswith("http"):
+        subprocess.run(["curl", "-sSfL", "--max-time", "60", "-o", dest, src], check=True)
+    else:
+        shutil.copy(src, dest)
+
+
+def _lower_third(label, source):
+    f = _font(); ff = f":fontfile={f}" if f else ""
+    return (f"drawbox=x={SAFE[0]}:y=1280:w={SAFE[2]-SAFE[0]}:h=150:color=black@0.72:t=fill,"
+            f"drawtext=text='{_txt(label)}'{ff}:fontcolor=white:fontsize=46:x={SAFE[0]+24}:y=1304,"
+            f"drawtext=text='{_txt(source)}'{ff}:fontcolor=0xF07F2A:fontsize=34:x={SAFE[0]+24}:y=1376")
+
+
+FIT = ("[0:v]split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30[bg];"
+       "[b]scale=1080:-2:force_original_aspect_ratio=decreasing[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2")
+
+
+def build_prefix(spec, tmp):
+    """Returns (path, mode, note). Tries the clip, then the still + quote card; mode 'none' when neither works."""
+    secs = float(spec.get("secs") or 4.0)
+    label, source = spec.get("label", ""), spec.get("source", "")
+    tail = f",{_lower_third(label, source)},fade=t=out:st={secs-0.15:.2f}:d=0.15,fps=30,format=yuv420p[v]"
+    out = os.path.join(tmp, "prefix.mp4")
+    note = ""
+    clip = spec.get("clip")
+    if clip and not host_ok(clip): note = f"clip host not allowed ({clip.split('/')[2]}); "
+    elif clip:
+        try:
+            src = os.path.join(tmp, "clip.src"); _get(clip, src)
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(spec.get("start", 0)), "-t", f"{secs:.2f}", "-i", src,
+                            "-filter_complex", FIT + tail, "-map", "[v]", "-map", "0:a:0?", "-af", f"aresample=48000,loudnorm=I=-16:TP=-2,apad=whole_dur={secs:.2f},atrim=0:{secs:.2f},afade=t=out:st={secs-0.15:.2f}:d=0.15",
+                            "-ac", "2", "-c:v", "libx264", "-crf", "20", "-c:a", "aac", "-b:a", "192k", "-t", f"{secs:.2f}", out], check=True, capture_output=True)
+            return out, "clip", note.strip()
+        except Exception as e:
+            note += f"clip failed ({type(e).__name__}); "
+    still = spec.get("still")
+    if still and host_ok(still):
+        try:
+            img = os.path.join(tmp, "still.src"); _get(still, img)
+            q = spec.get("quote", "")
+            f = _font(); ff = f":fontfile={f}" if f else ""
+            qcard = f",drawbox=x={SAFE[0]}:y=560:w={SAFE[2]-SAFE[0]}:h=420:color=black@0.7:t=fill,drawtext=text='\u201c{_txt(q)}\u201d'{ff}:fontcolor=white:fontsize=54:x={SAFE[0]+30}:y=640:line_spacing=12" if q else ""
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-t", f"{secs:.2f}", "-i", img, "-f", "lavfi", "-t", f"{secs:.2f}", "-i", "anullsrc=r=48000:cl=stereo",
+                            "-filter_complex", FIT + qcard + tail, "-map", "[v]", "-map", "1:a", "-c:v", "libx264", "-crf", "20", "-c:a", "aac", "-b:a", "192k", "-t", f"{secs:.2f}", out], check=True, capture_output=True)
+            return out, "still", (note + "no clean clip: still with quote card").strip()
+        except Exception as e:
+            note += f"still failed ({type(e).__name__}); "
+    return None, "none", (note + "no clip and no still: video runs without a cold open").strip()
+
+
+def attach(work, spec):
+    body, final = os.path.join(work, "body.mp4"), os.path.join(work, "final.mp4")
+    if not os.path.exists(body): shutil.copy(final, body)
+    tmp = os.path.join(work, "cold_open_tmp"); os.makedirs(tmp, exist_ok=True)
+    pre, mode, note = build_prefix(spec, tmp)
+    res = {"mode": mode, "note": note, "secs": 0.0}
+    if pre:
+        res["secs"] = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", pre]).decode())
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", pre, "-i", body, "-filter_complex",
+                        "[0:v]setsar=1,fps=30[v0];[1:v]setsar=1,fps=30[v1];[0:a]aresample=48000,aformat=channel_layouts=stereo[a0];[1:a]aresample=48000,aformat=channel_layouts=stereo[a1];"
+                        "[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][a]", "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-crf", "18", "-c:a", "aac", "-b:a", "192k",
+                        "-movflags", "+faststart", final], check=True)
+    json.dump(res, open(os.path.join(work, "cold_open.json"), "w"), indent=1)
+    return res
+
+
+def problems(res, onset):
+    """res = cold_open.json; onset = the theme's measured first onset in final.mp4 (seconds) or None when not measured.
+    Passes: clip present, or the fallback noted, length 3-5 s, one theme onset at the clip's end. mode 'none' passes only with a note."""
+    out = []
+    mode = res.get("mode")
+    if mode not in ("clip", "still", "none"): return ["cold open: no result recorded (cold_open.json missing or malformed)"]
+    if mode == "none":
+        return [] if res.get("note") else ["cold open: skipped with no reason noted"]
+    if mode == "still" and not res.get("note"): out.append("cold open: still used but the fallback is not noted")
+    if not MIN_SECS - 0.05 <= res.get("secs", 0) <= MAX_SECS + 0.05: out.append(f"cold open runs {res.get('secs', 0):.2f} s, needs {MIN_SECS:.0f} to {MAX_SECS:.0f}")
+    if onset is not None and abs(onset - res.get("secs", 0)) > 0.1: out.append(f"theme onset at {onset:.2f} s, not right after the cold open ({res.get('secs', 0):.2f} s)")
+    return out
+
+
+def main():
+    if len(sys.argv) < 3: print(__doc__); sys.exit(2)
+    work, prod_p = sys.argv[1:3]
+    spec = json.load(open(prod_p)).get("cold_open")
+    if not spec:
+        print("cold_open: none in production.json; skipped (note it there with \"cold_open\": {\"skip\": \"why\"})"); return
+    if spec.get("skip"):
+        json.dump({"mode": "none", "note": spec["skip"], "secs": 0.0}, open(os.path.join(work, "cold_open.json"), "w")); return
+    res = attach(work, spec)
+    print(json.dumps(res))
+    bed = sys.argv[sys.argv.index("--bed") + 1] if "--bed" in sys.argv else None
+    if res["mode"] != "none" and bed:
+        import numpy as np, polish
+        SR = 8000
+        aud = lambda *a: np.frombuffer(subprocess.check_output(["ffmpeg", "-v", "error", *a, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"]), np.float32)
+        mix = aud("-i", os.path.join(work, "final.mp4"))
+        errs = polish.music_problems(aud("-t", f"{len(mix)/SR:.2f}", "-i", bed), mix, SR, offset=res["secs"])
+        errs += problems(res, None)
+        if errs: sys.exit("cold_open: " + "; ".join(errs))
+
+
+if __name__ == "__main__":
+    main()
