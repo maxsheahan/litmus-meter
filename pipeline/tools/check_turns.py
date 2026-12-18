@@ -57,27 +57,46 @@ def check(spec, x, sr, min_jump=30.0, win=0.8):
     return bad, unsure
 
 
-def host_on_screen(video, t0, t1):
-    """fraction of frames in [t0,t1] where the teal blazer covers more than 3% of the frame"""
+def load_refs(path):
+    """turn-refs.json = {"host": ["frame.jpg", ...], "guest": ["frame.jpg", ...]} (paths relative to the json): one or more frames of each
+    person on camera, picked by eye. Used instead of the teal blazer for any host who is not Warren (Kennedy, 2026-12-17: the blazer
+    test read every Kennedy page as 'host not on screen', so no Kennedy cut could pass row 9)."""
+    from PIL import Image
+    base = os.path.dirname(os.path.abspath(path))
+    j = json.load(open(path))
+    sig = lambda f: np.array(Image.open(os.path.join(base, f)).convert("L").resize((32, 18))).astype(float)
+    return {k: [sig(f) for f in j[k]] for k in ("host", "guest")}
+
+
+def host_on_screen(video, t0, t1, refs=None):
+    """fraction of frames in [t0,t1] where the host is on camera: the teal blazer covers more than 3% of the frame (Warren), or, with
+    `refs` (load_refs), the frame is closer to a host reference frame than to any guest reference frame"""
     from PIL import Image
     d = tempfile.mkdtemp()
     subprocess.run(["ffmpeg", "-v", "error", "-ss", str(t0), "-t", str(max(t1 - t0, 0.3)), "-i", video, "-vf", "fps=4,scale=160:90",
                     os.path.join(d, "f%03d.png")], check=True)
     hits = []
     for f in sorted(glob.glob(os.path.join(d, "f*.png"))):
-        a = np.array(Image.open(f).convert("RGB")).astype(int)
-        hits.append(((a[..., 2] > a[..., 0] + 40) & (a[..., 1] > a[..., 0] + 10)).mean() > 0.03)
+        im = Image.open(f)
+        if refs:
+            g = np.array(im.convert("L").resize((32, 18))).astype(float)
+            dh = min(np.abs(g - r).mean() for r in refs["host"])
+            dg = min(np.abs(g - r).mean() for r in refs["guest"])
+            hits.append(dh < dg)
+        else:
+            a = np.array(im.convert("RGB")).astype(int)
+            hits.append(((a[..., 2] > a[..., 0] + 40) & (a[..., 1] > a[..., 0] + 10)).mean() > 0.03)
         os.remove(f)
     os.rmdir(d)
     return sum(hits) / len(hits) if hits else None
 
 
-def check_footage(spec, video):
+def check_footage(spec, video, refs=None):
     bad = []
     for p in spec["pages"]:
         if p.get("ack") or p["t1"] - p["t0"] < 2.5:
             continue
-        frac = host_on_screen(video, p["t0"], p["t1"])
+        frac = host_on_screen(video, p["t0"], p["t1"], refs)
         if frac is None:
             continue
         host = p["role"] in ("host", "interviewer")
@@ -98,7 +117,10 @@ def main(argv):
     if w.getnchannels() > 1:
         x = x[:: w.getnchannels()]
     review, unsure = check(spec, x, w.getframerate(), mj)
-    bad = check_footage(spec, a[2]) if len(a) > 2 else []
+    refs = load_refs(argv[argv.index("--refs") + 1]) if "--refs" in argv else None
+    if "--refs" in argv:
+        a = [s for s in a if s != argv[argv.index("--refs") + 1]]
+    bad = check_footage(spec, a[2], refs) if len(a) > 2 else []
     print(json.dumps({"turn_check": "fail" if bad else "ok", "footage_contradictions": bad, "pitch_review": review, "unsure": unsure}, indent=1))
     return 1 if bad else 0
 

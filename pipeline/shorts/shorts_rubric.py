@@ -327,7 +327,9 @@ def r9_turns(c):
     for p in spec["pages"]:
         p["t0"] += off
         p["t1"] += off
-    bad = ct.check_footage(spec, _video_pane(c.need("final.mp4")))
+    rp = os.path.join(c.dir, "turn-refs.json") if hasattr(c, "dir") else "turn-refs.json"
+    refs = ct.load_refs(rp) if os.path.exists(rp) else None   # a host who is not Warren: reference frames instead of the teal blazer
+    bad = ct.check_footage(spec, _video_pane(c.need("final.mp4")), refs)
     if bad:
         b = bad[0]
         return 0, (f"{len(bad)} caption page(s) contradict the footage: {b['t0'] - off:.1f}-{b['t1'] - off:.1f} s is labelled {b['label']} "
