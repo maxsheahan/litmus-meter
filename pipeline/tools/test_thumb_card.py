@@ -32,6 +32,20 @@ class TikTokCover(unittest.TestCase):
         self.assertAlmostEqual(0.75 * 1920, P["y1"] - P["y0"])  # the cover scale fills the box exactly
 
 
+class Looks(unittest.TestCase):
+    def test_every_theme_is_accepted(self):
+        for th in ("ink", "orange", "teal", "cream", "blue"):
+            r = check(dict(SOLO, theme=th)); self.assertEqual(r.returncode, 0, r.stderr)
+
+    def test_unknown_theme_is_refused(self):
+        r = check(dict(SOLO, theme="neon")); self.assertEqual(r.returncode, 1); self.assertIn("theme", r.stderr)
+
+    def test_flip_is_for_the_deepdive_layout_only(self):
+        r = check(dict(SOLO, arrange="flip")); self.assertEqual(r.returncode, 1); self.assertIn("flip", r.stderr)
+        dd = {"layout": "deepdive", "words": "Three of six", "arrange": "flip", "panels": [{"photo": "a.jpg", "name": "Lutnick"}]}
+        self.assertEqual(check(dd).returncode, 0)
+
+
 class Check(unittest.TestCase):
     def test_headlines_passes_without_panels(self):
         r = check(HEADLINES); self.assertEqual(r.returncode, 0, r.stderr)

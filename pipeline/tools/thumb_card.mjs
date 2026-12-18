@@ -17,6 +17,9 @@
 //    seven (ONE <NOUN>. SEVEN HEADLINES., Max 2026-12-15): exactly 1 panel, the night's own photo, drawn UNCROPPED as a print
 //                over the orange circle; "noun" (1 word, at most 9 letters: DINNER, VOTE), "credit" (required, on screen),
 //                "strips" (0 to 4 headline-card images, relative to thumb.json, drawn whole behind the photo). No name.
+//    "theme": "ink" (default) | "orange" | "teal" | "cream" | "blue"   the cover's palette (Max 2026-12-17/18: every TikTok cover
+//                must look different; pipeline/tools/cover_gate.py refuses a cover too close to any from the last 14 days)
+//    "arrange": "flip"                   deepdive only: photo at the bottom, name and words on top
 //    "panels": [{"photo": "<jpg/png path, relative to thumb.json>", "name": "<LAST NAME, never a job>",
 //                "stamp": {"text": "Ducked", "tone": "up" | "down"}, "quote": "<their words, verbatim>",
 //                "big": "2020" (stack: big label instead of the name), "lead": true (lineup: first panel drawn large),
@@ -29,6 +32,7 @@ import { tmpdir } from "node:os";
 import { join, resolve, dirname } from "node:path";
 import { pathToFileURL } from "node:url";
 
+export const THEMES = ["ink", "orange", "teal", "cream", "blue"], ARRANGES = ["", "flip"];
 const COUNTS = { solo: [1, 1], stack: [2, 2], lineup: [2, 6], deepdive: [1, 1], seven: [1, 1], headlines: [0, 0] };
 
 export function validate(d, base = ".") {
@@ -37,6 +41,9 @@ export function validate(d, base = ".") {
   const [lo, hi] = COUNTS[d.layout];
   const P = Array.isArray(d.panels) ? d.panels : [];
   if (P.length < lo || P.length > hi) errs.push(`${d.layout} takes ${lo === hi ? lo : `${lo} to ${hi}`} panels, got ${P.length}`);
+  if (d.theme !== undefined && !THEMES.includes(d.theme)) errs.push(`theme must be one of ${THEMES.join(", ")}`);
+  if (d.arrange !== undefined && !ARRANGES.includes(d.arrange)) errs.push(`arrange must be "flip" or left out`);
+  if (d.arrange === "flip" && d.layout !== "deepdive") errs.push("arrange flip is for the deepdive layout only");
   if (d.layout === "lineup" && !d.headline) errs.push("lineup needs a headline");
   if (d.layout === "deepdive") {
     const w = String(d.words || "").replace(/[*_]/g, "").trim(), n = w ? w.split(/\s+/).length : 0;
@@ -182,7 +189,8 @@ async function main() {
   // retired layout). upload_youtube.py and set_thumbnail.py refuse a thumbnail without a stamp that matches its bytes.
   const { createHash } = await import("node:crypto");
   const sha = createHash("sha256").update(readFileSync(out)).digest("hex");
-  writeFileSync(out + ".stamp.json", JSON.stringify({ layout: d.layout, sha256: sha, thumb_json: resolve(f), rendered_at: new Date().toISOString() }) + "\n");
+  const theme = d.theme || "ink", arrange = d.arrange || "";
+  writeFileSync(out + ".stamp.json", JSON.stringify({ layout: d.layout, theme, arrange, look: `${d.layout}|${theme}|${arrange || "plain"}`, sha256: sha, thumb_json: resolve(f), rendered_at: new Date().toISOString() }) + "\n");
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) main();

@@ -7,6 +7,14 @@ SPEC = {"template": "template-dash2.html", "schema": "litmus.dash-spec/1", "anal
 GOOD_PKG = {"title": "Axios question: one ask", "description": "https://litmusreport.com/\nx", "tags": ["news"], "rubric": "headlines"}
 
 
+def fake_fp(seed, look="unknown", hot=None):
+    """A synthetic cover fingerprint that differs from every other seed's in shapes and colours."""
+    import hashlib
+    h = hashlib.sha256(seed.encode()).hexdigest() * 2
+    hist = [0.0] * 64; hist[hot if hot is not None else int(h[:6], 16) % 64] = 1.0
+    return {"dhash": h[:64], "hist": hist, "look": look}
+
+
 class Base(unittest.TestCase):
     def setUp(self):
         self.d = tempfile.mkdtemp()
@@ -24,7 +32,8 @@ class Base(unittest.TestCase):
     def entry(self, id, flags="--stills", series="Hearing cuts", spec=SPEC, body=None, **kw):
         v, c = self.files(id, body or id.encode())
         e = {"id": id, "title": f"{id} title", "series": series, "key": id, "day": "2026-12-17", "sha256": vp.sha256(v),
-             "files": {"video": v, "cover": c}, "caption_text": "cap " + id, "layout": vp.layout_fingerprint(spec, flags), "mirror": "/x"}
+             "files": {"video": v, "cover": c}, "caption_text": "cap " + id, "layout": vp.layout_fingerprint(spec, flags), "mirror": "/x",
+             "cover_fp": fake_fp(id), "cover_sha": vp.sha256(c)}
         e.update(kw)
         return e
 
