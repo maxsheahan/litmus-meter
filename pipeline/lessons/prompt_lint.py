@@ -11,6 +11,7 @@ RETIRED = [
     (r'claude/yosemite-video-pipeline', 'yosemite branch is retired'),
     (r'no-deploy-near-:20|:15 and :25 past the hour|:15-:25', 'the no-deploy window is retired (12-15; rule 7: a fix goes live at once by quick patch)'),
     (r'(live|publish)[^\n]{0,40}(06:15|6:15 AM|06:30|6:30 AM)', 'the paper goes live at 09:00 PT (12-18, rule 8), not 06:15/06:30'),
+    (r'Resources/litmus-deep-dive|--slot deep-dive|slot: deep-dive', 'the paper/Short hand-off for the Deep Dive video is retired (12-18); one task builds it from the cards page'),
     (r'blueandyellow44', 'old account name; the vault repo is maxsheahan/second-brain-v2'),
 ]
 CHECK_HOST = re.compile(r'(fetch|curl|read|open|read back)[^\n]{0,80}litmustimes\.com', re.I)

@@ -62,6 +62,10 @@ class Prompts(unittest.TestCase):
         self.assertTrue(any('litmustimes' in x for x in prompt_lint.lint(t)))
 
 
+    def test_retired_deepdive_handoff(self):
+        self.assertTrue(prompt_lint.lint(self.GOOD + 'write Resources/litmus-deep-dive/x.json\n'))
+
+
 class Preflight(unittest.TestCase):
     def test_offline_runs(self):
         r = subprocess.run([sys.executable, os.path.join(HERE, 'preflight.py'), '--task', 'paper', '--offline'],
