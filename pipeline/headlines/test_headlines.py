@@ -248,6 +248,20 @@ class Caption(unittest.TestCase):
         self.assertTrue(any("hashtags" in e for e in cp.check(p)[0]))
 
 
+class LengthWaiver(unittest.TestCase):
+    def tl(self, total, waiver=None):
+        return {"total": total, "beats": [], "length_waiver": waiver, "x0": 60, "w": 800}
+
+    def test_over_90_fails_without_waiver(self):
+        self.assertTrue(any("over the 90 s" in f for f in rubric.length_problems(self.tl(95))))
+
+    def test_waiver_needs_max_words_and_a_ceiling_over_the_length(self):
+        ok = {"by": "Max", "words": "it's fine", "max_secs": 100}
+        self.assertFalse(any("over the 90 s" in f for f in rubric.length_problems(self.tl(95, ok))))
+        self.assertTrue(any("over the 90 s" in f for f in rubric.length_problems(self.tl(105, ok))))
+        self.assertTrue(any("over the 90 s" in f for f in rubric.length_problems(self.tl(95, {"by": "Claude", "words": "x", "max_secs": 100}))))
+
+
 class Rubric(unittest.TestCase):
     def test_quote_dwell_scales_with_words(self):
         q = "I don't believe that Zelensky wants to make a deal."  # 10 words: needs 3.2 s

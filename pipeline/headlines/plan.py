@@ -161,10 +161,15 @@ def build(prod, voice, meta):
             elif it.get("strip"):
                 o.update(kind="strip", html=it["strip"])
             elif it.get("quote"):
-                o.update(kind="quote", html=it["quote"], cite=it.get("cite", ""))
+                if sid == "facts":  # Max 2026-12-18: the facts are the dark card (name in orange, face, source chip), never a plain quote
+                    o.update(kind="jf", html=it["quote"], cite="", name=it.get("name", ""), src=it.get("src", ""), face=_face(it.get("face"), WORK[0]))
+                else:
+                    o.update(kind="quote", html=it["quote"], cite=it.get("cite", ""))
             elif it.get("stat"):
                 o.update(kind="stat", html=it["stat"], label=it.get("label", ""))
             items.append(o)
+        if sid == "facts" and items:  # the orange tab over the dark facts cards (polish gate 2)
+            items.insert(0, {"kind": "jftab", "html": "Just the facts", "tin": min(i["tin"] for i in items), "tout": max(i["tout"] for i in items), "fx": "up", "center": False})
         if sid == closing["beat"] and closing.get("pull_quote"):
             pq = closing["pull_quote"]
             items.append({"kind": "pull", "html": pq["text"], "cite": pq.get("cite", ""), "tin": resolve(pq["in"], sid, segs),
@@ -195,15 +200,27 @@ def build(prod, voice, meta):
         "total": total, "beats_total": total_beats, "bt": BT, "b0": B0, "stack": STACK, "x0": X0, "w": FRAME_W,
         "opening": {"end": segs[first]["start"], "thumb_t": round(segs[first]["start"] - 0.3, 3), **hook_info(prod)},
         "segs": {k: {x: v[x] for x in ("start", "vs", "end", "secs", "beats_at")} for k, v in segs.items()},
-        "beats": beats, "facts_required": bool(str(prod.get("date", "")) >= facts_block.FACTS_FROM and not facts_block.exempt_short(prod.get("id", ""))), "polish_required": bool(str(prod.get("date", "")) >= "2026-12-18"), "payoff": pay, "echo": echo, "signoff": sign, "captions": caps,
+        "beats": beats, "facts_required": bool(str(prod.get("date", "")) >= facts_block.FACTS_FROM and not facts_block.exempt_short(prod.get("id", ""))), "length_waiver": prod.get("length_waiver"), "polish_required": bool(str(prod.get("date", "")) >= "2026-12-18"), "payoff": pay, "echo": echo, "signoff": sign, "captions": caps,
         "captions_from": segs[first]["start"],
     }
+
+
+WORK = ["."]
+
+
+def _face(path, work):
+    """Copy a portrait into <work>/assets/faces and return the name the stage loads (None without one)."""
+    if not path: return None
+    import shutil
+    d = os.path.join(work, "assets", "faces"); os.makedirs(d, exist_ok=True)
+    dst = os.path.join(d, os.path.basename(path)); shutil.copyfile(path, dst)
+    return "faces/" + os.path.basename(path)
 
 
 def main():
     if len(sys.argv) != 3:
         print(__doc__); sys.exit(2)
-    prod = json.load(open(sys.argv[1])); work = sys.argv[2]
+    prod = json.load(open(sys.argv[1])); work = sys.argv[2]; WORK[0] = work
     voice = json.load(open(os.path.join(work, "vo", "voice.json")))
     meta = json.load(open(os.path.join(work, "assets", "meta.json")))
     try:

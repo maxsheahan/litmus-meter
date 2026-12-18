@@ -25,6 +25,13 @@ def dwell_need(n_words):
     return round(max(FLOOR, n_words / WPS + PAD), 2)
 
 
+def length_problems(tl):
+    """Over 90 s fails unless Max's own quoted words waive it for this cut, with a ceiling in seconds at or above the length (lesson 2026-12-17)."""
+    w = tl.get("length_waiver") or {}
+    waived = w.get("by") == "Max" and str(w.get("words", "")).strip() and float(w.get("max_secs", 0)) >= tl["total"]
+    return [] if tl["total"] <= MAX_SECS or waived else [f"{tl['total']:.1f} s is over the {MAX_SECS:.0f} s TikTok limit"]
+
+
 def lint_timeline(tl):
     """Failures for the finished plan: quotes on screen long enough, intro and outro present, graphics inside the box."""
     fails = []
@@ -36,7 +43,7 @@ def lint_timeline(tl):
             fails.append(f"{label} {html[:40]!r} is on screen {tout - tin:.2f} s, needs {need} s ({words(html)} words at {WPS}/s + {PAD} s, floor {FLOOR} s)")
     for b in tl["beats"]:
         for it in b["items"]:
-            if it["kind"] in ("quote", "pull", "strip", "stat"):
+            if it["kind"] in ("quote", "pull", "strip", "stat", "jf"):
                 quote(f"{b['id']} {it['kind']}", it["html"] + " " + it.get("label", ""), it["tin"], it["tout"])
             if it["kind"] == "img":
                 if it.get("minfont") is not None and it["minfont"] < MIN_FONT:  # Max 2026-12-17: drab captures; small text is rebuilt as a chip
@@ -60,8 +67,7 @@ def lint_timeline(tl):
     outro = tl["total"] - tl["signoff"]["start"]
     if outro < OUTRO_MIN:
         fails.append(f"outro card is {outro:.2f} s (needs >= {OUTRO_MIN}) so the sign-off cannot land")
-    if tl["total"] > MAX_SECS:
-        fails.append(f"{tl['total']:.1f} s is over the {MAX_SECS:.0f} s TikTok limit")
+    fails += length_problems(tl)
     import polish  # Max 2026-12-18: polish gates (crisp captures, no flashing, hook beat); bound to productions from 12-18
     fails += polish.timeline_problems(tl)
     return fails

@@ -36,6 +36,11 @@ body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#23
 .img{box-shadow:0 10px 28px rgba(0,0,0,.5);border-radius:8px;overflow:hidden}
 .qcard{left:60px;width:800px;box-sizing:border-box;font-family:N;font-weight:500;font-size:86px;line-height:1.08;background:var(--cream);color:#1B1B1F;padding:36px 40px 34px;border-radius:6px;box-shadow:0 10px 28px rgba(0,0,0,.5)}
 .qcard .cite{margin-top:24px;font-size:40px}
+.jftab{left:60px;display:inline-block;background:#F07F2A;color:#0F1014;font-family:A;font-weight:900;font-size:34px;letter-spacing:.12em;text-transform:uppercase;padding:9px 20px 5px}
+.jf{left:60px;width:800px;box-sizing:border-box;display:flex;gap:22px;align-items:center;background:#0F1014;color:#fff;border-top:10px solid #E4581E;padding:18px 24px 20px;box-shadow:0 10px 28px rgba(0,0,0,.5)}
+.jf .fc{flex:none;width:118px;height:118px;border-radius:50%;background-size:cover;background-position:50% 18%;border:4px solid #E4581E}
+.jf .tx{flex:1;font-family:A;font-weight:600;font-size:34px;line-height:1.2}.jf .tx b{color:#FF8A4C;font-weight:900}
+.jf .src{display:inline-block;margin-top:10px;font-family:A;font-weight:800;font-size:28px;letter-spacing:.08em;text-transform:uppercase;color:#0F1014;background:#fff;padding:4px 12px 2px;border-radius:3px}
 .stat{left:60px;width:800px;box-sizing:border-box;background:var(--cream);color:#1B1B1F;padding:36px 44px 40px;border-radius:6px;box-shadow:0 10px 28px rgba(0,0,0,.5);border-top:14px solid #1E1F22}
 .stat b{display:block;white-space:nowrap;font-family:A;font-weight:900;font-stretch:76%;font-size:236px;line-height:1;color:var(--up);text-transform:uppercase}
 .stat span{display:block;margin-top:14px;font-family:A;font-weight:800;font-size:62px;line-height:1.1}
@@ -93,6 +98,9 @@ function setData(tl,layers){
           f.chips.forEach((c,i)=>HL.push({d:spr(c,0),t:f.fill+0.2*i,kind:"pop"}));
           HL.push({d:spr(f.cnt,4,"outline:5px solid #E4581E;border-radius:6px"),t:f.count-0.0,kind:"pop"})}}
       else if(x.kind==="strip"){e=el(esc(x.html),"it strip","")}
+      else if(x.kind==="jftab"){e=el(esc(x.html),"it jftab","")}
+      else if(x.kind==="jf"){const nm=x.name&&x.html.startsWith(x.name)?`<b>${esc(x.name)}</b>${esc(x.html.slice(x.name.length))}`:esc(x.html);
+        e=el((x.face?`<div class=fc style="background-image:url(ASSETS/${x.face})"></div>`:"")+`<div class=tx>${nm}${x.src?`<div class=src>${esc(x.src)}</div>`:""}</div>`,"it jf","")}
       else if(x.kind==="stat"){e=el(`<b>${esc(x.html)}</b>`+(x.label?`<span>${esc(x.label)}</span>`:""),"it stat","")}
       else{e=el(`<span class=oq>“</span>${esc(x.html)}<span class=oq>”</span>`+(x.cite?`<div class=cite>${esc(x.cite)}</div>`:""),"it "+(x.kind==="quote"?"qcard":x.kind),"")}
       if(x.kind==="strip")fit(e,800-44,30);
