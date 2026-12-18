@@ -1,0 +1,428 @@
+{
+ "answer": {
+  "interviewer": {
+   "utterances": [
+    {
+     "id": "U001",
+     "function": "own_assertion"
+    },
+    {
+     "id": "U002",
+     "function": "context"
+    },
+    {
+     "id": "U003",
+     "function": "quoted_criticism"
+    },
+    {
+     "id": "U004",
+     "function": "own_assertion"
+    },
+    {
+     "id": "U005",
+     "function": "direct_question"
+    }
+   ],
+   "question": {
+    "request_ids": [
+     "U005"
+    ],
+    "central_request": "Say yes or no whether Bessent truthfully said Lutnick refused to blacklist Megaspeed for months.",
+    "subquestions": [
+     "Was Bessent telling the truth that Lutnick refused to list Megaspeed for months?"
+    ],
+    "requests": {
+     "facts": true,
+     "explanation": false,
+     "justification": false,
+     "reaction": false,
+     "commitment": false
+    },
+    "time_frame": "The months before the listing three weeks earlier",
+    "embedded_assumptions": [
+     "Commerce alone controlled the listing",
+     "Other agencies favored listing for months",
+     "Not listing amounted to refusal"
+    ],
+    "premises": [
+     {
+      "text": "Bessent said four agencies favored listing Megaspeed for months",
+      "status": "attributed",
+      "attributed_to": "Bessent",
+      "interviewer_adopts": false
+     },
+     {
+      "text": "Megaspeed was listed only three weeks ago",
+      "status": "established",
+      "attributed_to": null,
+      "interviewer_adopts": true
+     },
+     {
+      "text": "The administration knew for over a year Megaspeed might be diverting chips",
+      "status": "contested",
+      "attributed_to": null,
+      "interviewer_adopts": true
+     },
+     {
+      "text": "Lutnick refused to do it",
+      "status": "contested",
+      "attributed_to": null,
+      "interviewer_adopts": true
+     }
+    ],
+    "alternative_readings": [
+     "Asks only whether Bessent's quoted words were accurate, not whether refusal was the right word"
+    ],
+    "type": "confirmation",
+    "directness": "direct",
+    "framing": {
+     "label": "embedded_assumption",
+     "secondary": [
+      "adversarial",
+      "loaded_language"
+     ],
+     "note": "Treats 'refused' as settled in her own voice before asking"
+    },
+    "specificity": "specific",
+    "answerability": "clear_opportunity",
+    "difficulty": "moderate",
+    "target": "Bessent's Megaspeed claim"
+   },
+   "assertions": [
+    {
+     "utterance_ids": [
+      "U001"
+     ],
+     "quote": "you didn't put Megaspeed on the blacklist until three weeks ago, until it was all a big public blow-up",
+     "ph_raw": 2.8,
+     "emphasis": "overplay",
+     "fallacy": null,
+     "note": "Implies the listing was driven by publicity, not stated evidence."
+    },
+    {
+     "utterance_ids": [
+      "U003",
+      "U004"
+     ],
+     "quote": "way of saying it was your job and you refused to do it",
+     "ph_raw": 3,
+     "emphasis": "overplay",
+     "fallacy": null,
+     "note": "Her gloss of 'has the pen' as refusal goes beyond the Bessent quote."
+    }
+   ],
+   "relation_to_previous": {
+    "label": "opening_question",
+    "refers_to": [],
+    "note": "First exchange in the segment."
+   }
+  },
+  "answer": {
+   "units": [
+    {
+     "id": "a1",
+     "utterance_ids": [
+      "U006"
+     ],
+     "function": "claim",
+     "ph": {
+      "raw": 1.8,
+      "features": [],
+      "contextual_note": "Plain direct denial."
+     },
+     "emphasis": [
+      {
+       "direction": "not_applicable",
+       "basis": "none",
+       "target": "none",
+       "words": null,
+       "reference_point": null,
+       "note": "No target is sized."
+      }
+     ],
+     "appeal": {
+      "primary": "none",
+      "secondary": [],
+      "descriptor": "Direct denial",
+      "quote": "No, he was wrong when he said that on television.",
+      "function": "Answers the yes/no question by contradicting Bessent.",
+      "note": "Bare denial with no reason given.",
+      "confidence": "medium"
+     },
+     "fallacy": {
+      "status": "no_argument",
+      "name": null,
+      "argument": "",
+      "premises": [],
+      "conclusion": "",
+      "relation": "",
+      "defect": "",
+      "strongest_alternative": "",
+      "context_resolves": false,
+      "words": [],
+      "complete_after": null,
+      "note": "Assertion with no inference."
+     },
+     "devices": [],
+     "claims": [
+      {
+       "id": "c1",
+       "quote": "he was wrong when he said that on television",
+       "type": "factual",
+       "checkable": true,
+       "materiality": "high",
+       "invites_scrutiny": true,
+       "evidence": {
+        "class": "unsupported_assertion",
+        "mentioned": null,
+        "supplied": false,
+        "note": "No account of the Megaspeed timeline or Commerce's role.",
+        "relevant": "not_applicable",
+        "sufficient": "no"
+       }
+      }
+     ]
+    },
+    {
+     "id": "a2",
+     "utterance_ids": [
+      "U007",
+      "U008",
+      "U009"
+     ],
+     "function": "argument",
+     "ph": {
+      "raw": 3,
+      "features": [
+       {
+        "quote": "all sorts of fake news",
+        "family": "scope_inflation",
+        "functions": true
+       },
+       {
+        "quote": "all",
+        "family": "absolute",
+        "functions": true
+       },
+       {
+        "quote": "report",
+        "family": "bounded",
+        "functions": false
+       }
+      ],
+      "contextual_note": "'Fake news' is a loaded label applied broadly with no specifics."
+     },
+     "emphasis": [
+      {
+       "direction": "downplay",
+       "basis": "observable_language",
+       "target": "Warren's sourcing",
+       "words": "fake news unsourced",
+       "reference_point": null,
+       "note": "Frames the question as baseless, though she cited Bessent."
+      }
+     ],
+     "appeal": {
+      "primary": "emotion",
+      "secondary": [
+       "trust"
+      ],
+      "descriptor": "Irritation at accusation",
+      "quote": "I'm tired of listening to fake news unsourced.",
+      "function": "Casts the questioning as illegitimate instead of rebutting it.",
+      "note": "Frustration carries the point; no evidence offered.",
+      "confidence": "medium"
+     },
+     "fallacy": {
+      "status": "possible",
+      "name": "Poisoning the well",
+      "argument": "Her material is fake news, so it can be dismissed.",
+      "premises": [
+       "Warren quoted fake news",
+       "It was unsourced"
+      ],
+      "conclusion": "The allegations need no answer on the merits.",
+      "relation": "Labeling the source is meant to discredit its content.",
+      "defect": "Labels sources instead of addressing the content; Warren did cite Bessent.",
+      "strongest_alternative": "Venting that the CBS report was wrong, a denial and not an inference.",
+      "context_resolves": false,
+      "words": [
+       "you quoted all sorts of fake news",
+       "I'm tired of listening to fake news unsourced"
+      ],
+      "complete_after": "U009",
+      "note": "Charitable reading is a denial of the reports."
+     },
+     "devices": [
+      {
+       "name": "Personal criticism",
+       "words": "you quoted all sorts of fake news"
+      },
+      {
+       "name": "Reframing",
+       "words": "I'm tired of listening to fake news unsourced"
+      }
+     ],
+     "claims": [
+      {
+       "id": "c2",
+       "quote": "you quoted all sorts of fake news",
+       "type": "factual",
+       "checkable": true,
+       "materiality": "medium",
+       "invites_scrutiny": true,
+       "evidence": {
+        "class": "unsupported_assertion",
+        "mentioned": null,
+        "supplied": false,
+        "note": "No item named as false. Warren quoted Bessent, not a news story.",
+        "relevant": "not_applicable",
+        "sufficient": "no"
+       }
+      },
+      {
+       "id": "c3",
+       "quote": "The CBS report was wrong.",
+       "type": "factual",
+       "checkable": true,
+       "materiality": "high",
+       "invites_scrutiny": true,
+       "evidence": {
+        "class": "unsupported_assertion",
+        "mentioned": "The CBS report",
+        "supplied": false,
+        "note": "Report is not described in this exchange; no error identified.",
+        "relevant": "unclear",
+        "sufficient": "no"
+       }
+      }
+     ]
+    }
+   ],
+   "responsiveness": {
+    "progression": [
+     {
+      "after": "U006",
+      "state": "answered",
+      "addressed": [
+       "Whether Bessent told the truth"
+      ],
+      "unresolved": []
+     },
+     {
+      "after": "U009",
+      "state": "answered",
+      "addressed": [
+       "Whether Bessent told the truth"
+      ],
+      "unresolved": [
+       "Whether Commerce delayed the listing",
+       "Why the listing came three weeks ago"
+      ]
+     }
+    ],
+    "final": {
+     "state": "answered",
+     "addressed": [
+      "Whether Bessent told the truth"
+     ],
+     "unresolved": [
+      "Whether Commerce delayed the listing",
+      "Why the listing came three weeks ago"
+     ],
+     "explanation": "He gives a direct no to the yes/no question, then attacks the sourcing without supporting the denial."
+    }
+   }
+  },
+  "follow_through": {
+   "available": "no_next_turn_in_source",
+   "next_turn_utterance_ids": [],
+   "per_claim": [
+    {
+     "claim_id": "c1",
+     "action": "opportunity_unavailable_in_source",
+     "note": "Source ends after the answer."
+    },
+    {
+     "claim_id": "c2",
+     "action": "opportunity_unavailable_in_source",
+     "note": "Source ends after the answer."
+    },
+    {
+     "claim_id": "c3",
+     "action": "opportunity_unavailable_in_source",
+     "note": "Source ends after the answer."
+    }
+   ],
+   "unanswered_component": {
+    "pursued": null,
+    "note": "Cannot determine; no next turn in the source."
+   }
+  },
+  "missed_opportunities": [],
+  "unresolved": [
+   {
+    "text": "Did Commerce delay listing Megaspeed, and why was it listed three weeks ago?",
+    "priority": 1,
+    "refers_to": [
+     "c1"
+    ],
+    "kind": "unsupported_claim"
+   },
+   {
+    "text": "Which reports or statements does he call fake news?",
+    "priority": 2,
+    "refers_to": [
+     "c2"
+    ],
+    "kind": "unsupported_claim"
+   },
+   {
+    "text": "What in the CBS report was wrong?",
+    "priority": 2,
+    "refers_to": [
+     "c3"
+    ],
+    "kind": "unsupported_claim"
+   },
+   {
+    "text": "Did the administration know for over a year of possible diversion?",
+    "priority": 2,
+    "refers_to": [
+     "previous_answer"
+    ],
+    "kind": "contested_premise"
+   },
+   {
+    "text": "How did the other agencies' positions compare with Bessent's account?",
+    "priority": 3,
+    "refers_to": [
+     "previous_answer"
+    ],
+    "kind": "cannot_determine"
+   }
+  ]
+ },
+ "usage": {
+  "model_usage": {
+   "claude-sonnet-5-5": {
+    "inputTokens": 6,
+    "outputTokens": 8794,
+    "cacheReadInputTokens": 28509,
+    "cacheCreationInputTokens": 16016,
+    "webSearchRequests": 0,
+    "costUSD": 0.1548669,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 691,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 16016,
+    "canonicalModel": "claude-sonnet-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "cost_usd": 0.1548669
+ },
+ "user": "INTERVIEW: Lutnick on whether Bessent told the truth about Megaspeed. Oversight of U.S. Export Controls, U.S. Senate Banking Committee, 2026-12-17.\nSPEAKERS: Elizabeth Warren (interviewer, U.S. Senator, D-Mass.); Howard Lutnick (guest, Secretary of Commerce)\nBACKGROUND (from the editor, not from a speaker): Senate Banking Committee hearing on U.S. export controls, Dec. 17, 2026: Commerce Secretary Lutnick testified on Nvidia chips smuggled to China and on Megaspeed, a company the administration blacklisted three weeks earlier. Warren had just said his own investigators went around him because cases died inside Commerce.\nSOURCE: U.S. Senate Banking Committee's own published video of the segment (Oversight of U.S. Export Controls), 62 s, transcribed word by word with whisper.cpp small.en. The source runs 62 s and is the complete segment as published; nothing before or after it is available. The video excerpt shows source seconds 0.0-62.4.\nEXCHANGE: E1. PREVIOUSLY: This is the first exchange.\nLEDGER OF EARLIER CLAIMS (id: speaker: quote [status so far]):\n  (none)\n\nINTERVIEWER TURN:\nU001 Elizabeth Warren (interviewer): For over a year, the administration knew that Megaspeed might be diverting massive amounts of chips to China, and as I said, you didn't put Megaspeed on the blacklist until three weeks ago, until it was all a big public blow-up.  [candidates: hedge: \"might\"; amplifier: \"massive\"; absolute: \"all\"]\nU002 Elizabeth Warren (interviewer): On November 13th, Secretary of the Treasury Bessent said in an interview that the Department of Treasury, the Department of Defense, the Department of State, and the U.S.\nU003 Elizabeth Warren (interviewer): Trade Representative all four of them were \"in favor of putting Megaspeed on the entity list for months,\" but commerce has the pen, which is the fancy D.C.  [candidates: absolute: \"all\"]\nU004 Elizabeth Warren (interviewer): way of saying it was your job and you refused to do it.\nU005 Elizabeth Warren (interviewer): So yes or no, was Secretary Bessent telling the truth that you refused to put Megaspeed on the export control blacklist for months?\n\nANSWER:\nU006 Howard Lutnick (guest): No, he was wrong when he said that on television.\nU007 Howard Lutnick (guest): And you quoted all sorts of fake news.  [candidates: absolute: \"all\"]\nU008 Howard Lutnick (guest): I'm tired of listening to fake news unsourced.\nU009 Howard Lutnick (guest): The CBS report was wrong.  [candidates: bounded: \"report\"]\n\nNEXT INTERVIEWER TURN (read for follow-through only):\n(the source ends; no next turn)\n\nGive claims local ids c1, c2... Refer to ledger claims by their ledger id."
+}

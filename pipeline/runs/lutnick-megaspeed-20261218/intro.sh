@@ -1,0 +1,1 @@
+source ~/shorts-env/env.sh; cd ~/run; node /home/user/litmus-meter/pipeline/tools/intro_render.mjs did-they-answer intro-data.json intro.mp4 $F && node /home/user/litmus-meter/pipeline/tools/intro_render.mjs did-they-answer intro-data.json intro.mp4 $F --stills 1.2 2.6 5.5

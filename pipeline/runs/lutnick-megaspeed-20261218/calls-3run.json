@@ -1,0 +1,49 @@
+{
+ "megaspeed": {
+  "lines": [
+   {
+    "index": 0,
+    "text": "No, he was wrong when he said that on television, and you quoted all sorts of fake news.",
+    "score": 3.4,
+    "dial": "downplaying",
+    "shrinks": false,
+    "inflates": true,
+    "call_or": "smaller",
+    "call": "straight",
+    "runs_agree": 0,
+    "shrinks_what": "",
+    "move": "selective_answer"
+   },
+   {
+    "index": 1,
+    "text": "I'm tired of listening to fake news, unsourced.",
+    "score": 3.4,
+    "dial": "downplaying",
+    "shrinks": false,
+    "inflates": true,
+    "call_or": "smaller",
+    "call": "straight",
+    "runs_agree": 0,
+    "shrinks_what": "",
+    "move": "selective_answer"
+   },
+   {
+    "index": 2,
+    "text": "The CBS report was wrong.",
+    "score": 2.2,
+    "dial": "downplaying",
+    "shrinks": false,
+    "inflates": false,
+    "call_or": "smaller",
+    "call": "straight",
+    "runs_agree": 0,
+    "shrinks_what": "",
+    "move": "selective_answer"
+   }
+  ],
+  "claims": 3,
+  "made_smaller": 0,
+  "made_bigger": 0,
+  "unanimous_smaller": 0
+ }
+}

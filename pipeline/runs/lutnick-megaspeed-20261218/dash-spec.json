@@ -1,0 +1,2886 @@
+{
+ "template": "template-dash2.html",
+ "lines": [
+  {
+   "uid": "U006",
+   "t0": 50.48,
+   "at": 54.16,
+   "display": 2.8,
+   "band": "Grounded"
+  },
+  {
+   "uid": "U007",
+   "t0": 54.16,
+   "at": 57.019,
+   "display": null,
+   "band": null
+  },
+  {
+   "uid": "U008",
+   "t0": 57.019,
+   "at": 60.32,
+   "display": null,
+   "band": null
+  },
+  {
+   "uid": "U009",
+   "t0": 60.32,
+   "at": 62.21,
+   "display": 7.0,
+   "band": "Mixed Signals"
+  }
+ ],
+ "schema": "litmus.dash-spec/1",
+ "analysis_method": "exchange-analysis-v1",
+ "interview": {
+  "id": "lutnick-megaspeed-20261218",
+  "title": "Lutnick on whether Bessent told the truth about Megaspeed",
+  "program": "Oversight of U.S. Export Controls",
+  "network": "U.S. Senate Banking Committee",
+  "date": "2026-12-17",
+  "background": "Senate Banking Committee hearing on U.S. export controls, Dec. 17, 2026: Commerce Secretary Lutnick testified on Nvidia chips smuggled to China and on Megaspeed, a company the administration blacklisted three weeks earlier. Warren had just said his own investigators went around him because cases died inside Commerce."
+ },
+ "speakers": {
+  "host": {
+   "id": "host",
+   "name": "Elizabeth Warren",
+   "affiliation": "U.S. Senator, D-Mass.",
+   "label": "SENATOR, D-MA",
+   "role": "interviewer"
+  },
+  "guest": {
+   "id": "guest",
+   "name": "Howard Lutnick",
+   "affiliation": "Secretary of Commerce",
+   "label": "COMMERCE SECRETARY",
+   "role": "guest"
+  }
+ },
+ "clip_seconds": 62.4,
+ "end_card": 7.0,
+ "voice": {
+  "file": "/root/run/clip.mp4",
+  "video": "/root/run/clip.mp4",
+  "start": 0.0,
+  "end": 62.4,
+  "fade_out": 0.04
+ },
+ "cuts": [],
+ "source_seconds": 62.4,
+ "pages": [
+  {
+   "uid": "U001",
+   "speaker": "host",
+   "role": "interviewer",
+   "ack": false,
+   "t0": 0.14,
+   "t1": 2.94,
+   "words": [
+    {
+     "i": 0,
+     "w": "For",
+     "t0": 0.14,
+     "t1": 0.43
+    },
+    {
+     "i": 1,
+     "w": "over",
+     "t0": 0.43,
+     "t1": 0.69
+    },
+    {
+     "i": 2,
+     "w": "a",
+     "t0": 0.69,
+     "t1": 0.79
+    },
+    {
+     "i": 3,
+     "w": "year,",
+     "t0": 0.79,
+     "t1": 1.47
+    },
+    {
+     "i": 4,
+     "w": "the",
+     "t0": 1.47,
+     "t1": 1.57
+    },
+    {
+     "i": 5,
+     "w": "administration",
+     "t0": 1.57,
+     "t1": 2.4
+    },
+    {
+     "i": 6,
+     "w": "knew",
+     "t0": 2.4,
+     "t1": 2.68
+    },
+    {
+     "i": 7,
+     "w": "that",
+     "t0": 2.68,
+     "t1": 2.94
+    }
+   ]
+  },
+  {
+   "uid": "U001",
+   "speaker": "host",
+   "role": "interviewer",
+   "ack": false,
+   "t0": 2.94,
+   "t1": 6.41,
+   "words": [
+    {
+     "i": 8,
+     "w": "Megaspeed",
+     "t0": 2.94,
+     "t1": 4.22
+    },
+    {
+     "i": 9,
+     "w": "might",
+     "t0": 4.22,
+     "t1": 4.62
+    },
+    {
+     "i": 10,
+     "w": "be",
+     "t0": 4.62,
+     "t1": 4.72
+    },
+    {
+     "i": 11,
+     "w": "diverting",
+     "t0": 4.72,
+     "t1": 5.36
+    },
+    {
+     "i": 12,
+     "w": "massive",
+     "t0": 5.36,
+     "t1": 5.84
+    },
+    {
+     "i": 13,
+     "w": "amounts",
+     "t0": 5.84,
+     "t1": 6.26
+    },
+    {
+     "i": 14,
+     "w": "of",
+     "t0": 6.26,
+     "t1": 6.41
+    }
+   ]
+  },
+  {
+   "uid": "U001",
+   "speaker": "host",
+   "role": "interviewer",
+   "ack": false,
+   "t0": 6.41,
+   "t1": 8.0,
+   "words": [
+    {
+     "i": 15,
+     "w": "chips",
+     "t0": 6.41,
+     "t1": 6.7
+    },
+    {
+     "i": 16,
+     "w": "to",
+     "t0": 6.7,
+     "t1": 6.82
+    },
+    {
+     "i": 17,
+     "w": "China.",
+     "t0": 6.82,
+     "t1": 7.26
+    },
+    {
+     "i": 18,
+     "w": "And",
+     "t0": 7.26,
+     "t1": 7.57
+    },
+    {
+     "i": 19,
+     "w": "as",
+     "t0": 7.57,
+     "t1": 7.57
+    },
+    {
+     "i": 20,
+     "w": "I",
+     "t0": 7.57,
+     "t1": 7.73
+    },
+    {
+     "i": 21,
+     "w": "said,",
+     "t0": 7.73,
+     "t1": 8.0
+    }
+   ]
+  },
+  {
+   "uid": "U001",
+   "speaker": "host",
+   "role": "interviewer",
+   "ack": false,
+   "t0": 8.0,
+   "t1": 10.72,
+   "words": [
+    {
+     "i": 22,
+     "w": "you",
+     "t0": 8.0,
+     "t1": 8.189
+    },
+    {
+     "i": 23,
+     "w": "didn't",
+     "t0": 8.189,
+     "t1": 8.56
+    },
+    {
+     "i": 24,
+     "w": "put",
+     "t0": 8.56,
+     "t1": 8.75
+    },
+    {
+     "i": 25,
+     "w": "Megaspeed",
+     "t0": 8.75,
+     "t1": 9.38
+    },
+    {
+     "i": 26,
+     "w": "on",
+     "t0": 9.38,
+     "t1": 9.5
+    },
+    {
+     "i": 27,
+     "w": "the",
+     "t0": 9.5,
+     "t1": 9.73
+    },
+    {
+     "i": 28,
+     "w": "blacklist",
+     "t0": 9.73,
+     "t1": 10.47
+    },
+    {
+     "i": 29,
+     "w": "until",
+     "t0": 10.47,
+     "t1": 10.72
+    }
+   ]
+  },
+  {
+   "uid": "U001",
+   "speaker": "host",
+   "role": "interviewer",
+   "ack": false,
+   "t0": 10.72,
+   "t1": 13.73,
+   "words": [
+    {
+     "i": 30,
+     "w": "three",
+     "t0": 10.72,
+     "t1": 10.96
+    },
+    {
+     "i": 31,
+     "w": "weeks",
+     "t0": 10.96,
+     "t1": 11.39
+    },
+    {
+     "i": 32,
+     "w": "ago,",
+     "t0": 11.39,
+     "t1": 11.8
+    },
+    {
+     "i": 33,
+     "w": "until",
+     "t0": 11.8,
+     "t1": 12.39
+    },
+    {
+     "i": 34,
+     "w": "it",
+     "t0": 12.39,
+     "t1": 12.44
+    },
+    {
+     "i": 35,
+     "w": "was",
+     "t0": 12.44,
+     "t1": 12.64
+    },
+    {
+     "i": 36,
+     "w": "all",
+     "t0": 12.64,
+     "t1": 12.89
+    },
+    {
+     "i": 37,
+     "w": "a",
+     "t0": 12.89,
+     "t1": 12.98
+    },
+    {
+     "i": 38,
+     "w": "big",
+     "t0": 12.98,
+     "t1": 13.22
+    },
+    {
+     "i": 39,
+     "w": "public",
+     "t0": 13.22,
+     "t1": 13.73
+    }
+   ]
+  },
+  {
+   "uid": "U001",
+   "speaker": "host",
+   "role": "interviewer",
+   "ack": false,
+   "t0": 13.73,
+   "t1": 14.64,
+   "words": [
+    {
+     "i": 40,
+     "w": "blowup.",
+     "t0": 13.73,
+     "t1": 14.64
+    }
+   ]
+  },
+  {
+   "uid": "U002",
+   "speaker": "host",
+   "role": "interviewer",
+   "ack": false,
+   "t0": 14.64,
+   "t1": 18.11,
+   "words": [
+    {
+     "i": 41,
+     "w": "On",
+     "t0": 14.64,
+     "t1": 14.79
+    },
+    {
+     "i": 42,
+     "w": "November",
+     "t0": 14.79,
+     "t1": 15.35
+    },
+    {
+     "i": 43,
+     "w": "13th,",
+     "t0": 15.35,
+     "t1": 16.12
+    },
+    {
+     "i": 44,
+     "w": "Secretary",
+     "t0": 16.12,
+     "t1": 16.7
+    },
+    {
+     "i": 45,
+     "w": "of",
+     "t0": 16.7,
+     "t1": 16.84
+    },
+    {
+     "i": 46,
+     "w": "the",
+     "t0": 16.84,
+     "t1": 17.05
+    },
+    {
+     "i": 47,
+     "w": "Treasury",
+     "t0": 17.05,
+     "t1": 17.62
+    },
+    {
+     "i": 48,
+     "w": "Bessent",
+     "t0": 17.62,
+     "t1": 18.11
+    }
+   ]
+  },
+  {
+   "uid": "U002",
+   "speaker": "host",
+   "role": "interviewer",
+   "ack": false,
+   "t0": 18.11,
+   "t1": 20.67,
+   "words": [
+    {
+     "i": 49,
+     "w": "said",
+     "t0": 18.11,
+     "t1": 18.32
+    },
+    {
+     "i": 50,
+     "w": "in",
+     "t0": 18.32,
+     "t1": 18.49
+    },
+    {
+     "i": 51,
+     "w": "an",
+     "t0": 18.49,
+     "t1": 18.85
+    },
+    {
+     "i": 52,
+     "w": "interview",
+     "t0": 18.85,
+     "t1": 19.25
+    },
+    {
+     "i": 53,
+     "w": "that",
+     "t0": 19.25,
+     "t1": 19.53
+    },
+    {
+     "i": 54,
+     "w": "the",
+     "t0": 19.53,
+     "t1": 19.73
+    },
+    {
+     "i": 55,
+     "w": "Department",
+     "t0": 19.73,
+     "t1": 20.52
+    },
+    {
+     "i": 56,
+     "w": "of",
+     "t0": 20.62,
+     "t1": 20.67
+    }
+   ]
+  },
+  {
+   "uid": "U002",
+   "speaker": "host",
+   "role": "interviewer",
+   "ack": false,
+   "t0": 20.67,
+   "t1": 22.46,
+   "words": [
+    {
+     "i": 57,
+     "w": "Treasury,",
+     "t0": 20.67,
+     "t1": 21.15
+    },
+    {
+     "i": 58,
+     "w": "the",
+     "t0": 21.15,
+     "t1": 21.31
+    },
+    {
+     "i": 59,
+     "w": "Department",
+     "t0": 21.31,
+     "t1": 21.94
+    },
+    {
+     "i": 60,
+     "w": "of",
+     "t0": 21.94,
+     "t1": 22.0
+    },
+    {
+     "i": 61,
+     "w": "Defense,",
+     "t0": 22.0,
+     "t1": 22.46
+    }
+   ]
+  },
+  {
+   "uid": "U002",
+   "speaker": "host",
+   "role": "interviewer",
+   "ack": false,
+   "t0": 22.46,
+   "t1": 24.73,
+   "words": [
+    {
+     "i": 62,
+     "w": "the",
+     "t0": 22.46,
+     "t1": 22.62
+    },
+    {
+     "i": 63,
+     "w": "Department",
+     "t0": 22.62,
+     "t1": 23.15
+    },
+    {
+     "i": 64,
+     "w": "of",
+     "t0": 23.15,
+     "t1": 23.29
+    },
+    {
+     "i": 65,
+     "w": "State,",
+     "t0": 23.29,
+     "t1": 23.64
+    },
+    {
+     "i": 66,
+     "w": "and",
+     "t0": 23.64,
+     "t1": 23.81
+    },
+    {
+     "i": 67,
+     "w": "the",
+     "t0": 23.81,
+     "t1": 23.99
+    },
+    {
+     "i": 68,
+     "w": "U.S.",
+     "t0": 23.99,
+     "t1": 24.73
+    }
+   ]
+  },
+  {
+   "uid": "U003",
+   "speaker": "host",
+   "role": "interviewer",
+   "ack": false,
+   "t0": 24.73,
+   "t1": 28.48,
+   "words": [
+    {
+     "i": 69,
+     "w": "Trade",
+     "t0": 24.73,
+     "t1": 24.76
+    },
+    {
+     "i": 70,
+     "w": "Representative,",
+     "t0": 24.76,
+     "t1": 24.94
+    },
+    {
+     "i": 71,
+     "w": "all",
+     "t0": 26.009,
+     "t1": 26.44
+    },
+    {
+     "i": 72,
+     "w": "four",
+     "t0": 26.44,
+     "t1": 26.63
+    },
+    {
+     "i": 73,
+     "w": "of",
+     "t0": 26.63,
+     "t1": 26.83
+    },
+    {
+     "i": 74,
+     "w": "them",
+     "t0": 26.83,
+     "t1": 27.2
+    },
+    {
+     "i": 75,
+     "w": "were,",
+     "t0": 27.2,
+     "t1": 27.65
+    },
+    {
+     "i": 76,
+     "w": "\"in",
+     "t0": 27.65,
+     "t1": 28.48
+    }
+   ]
+  },
+  {
+   "uid": "U003",
+   "speaker": "host",
+   "role": "interviewer",
+   "ack": false,
+   "t0": 28.48,
+   "t1": 32.49,
+   "words": [
+    {
+     "i": 77,
+     "w": "favor",
+     "t0": 28.48,
+     "t1": 29.41
+    },
+    {
+     "i": 78,
+     "w": "of",
+     "t0": 29.41,
+     "t1": 29.71
+    },
+    {
+     "i": 79,
+     "w": "putting",
+     "t0": 29.71,
+     "t1": 30.02
+    },
+    {
+     "i": 80,
+     "w": "Megaspeed",
+     "t0": 30.02,
+     "t1": 30.89
+    },
+    {
+     "i": 81,
+     "w": "on",
+     "t0": 30.89,
+     "t1": 31.0
+    },
+    {
+     "i": 82,
+     "w": "the",
+     "t0": 31.0,
+     "t1": 31.2
+    },
+    {
+     "i": 83,
+     "w": "entity",
+     "t0": 31.2,
+     "t1": 31.8
+    },
+    {
+     "i": 84,
+     "w": "list",
+     "t0": 31.8,
+     "t1": 32.2
+    },
+    {
+     "i": 85,
+     "w": "for",
+     "t0": 32.2,
+     "t1": 32.49
+    }
+   ]
+  },
+  {
+   "uid": "U003",
+   "speaker": "host",
+   "role": "interviewer",
+   "ack": false,
+   "t0": 32.49,
+   "t1": 35.68,
+   "words": [
+    {
+     "i": 86,
+     "w": "months,",
+     "t0": 32.49,
+     "t1": 33.4
+    },
+    {
+     "i": 87,
+     "w": "but",
+     "t0": 33.4,
+     "t1": 33.7
+    },
+    {
+     "i": 88,
+     "w": "Commerce",
+     "t0": 33.7,
+     "t1": 34.5
+    },
+    {
+     "i": 89,
+     "w": "has",
+     "t0": 34.5,
+     "t1": 34.85
+    },
+    {
+     "i": 90,
+     "w": "the",
+     "t0": 34.85,
+     "t1": 35.1
+    },
+    {
+     "i": 91,
+     "w": "pen,\"",
+     "t0": 35.1,
+     "t1": 35.68
+    }
+   ]
+  },
+  {
+   "uid": "U003",
+   "speaker": "host",
+   "role": "interviewer",
+   "ack": false,
+   "t0": 35.68,
+   "t1": 37.97,
+   "words": [
+    {
+     "i": 92,
+     "w": "which",
+     "t0": 35.68,
+     "t1": 36.1
+    },
+    {
+     "i": 93,
+     "w": "is",
+     "t0": 36.1,
+     "t1": 36.3
+    },
+    {
+     "i": 94,
+     "w": "the",
+     "t0": 36.3,
+     "t1": 36.61
+    },
+    {
+     "i": 95,
+     "w": "fancy",
+     "t0": 36.61,
+     "t1": 37.1
+    },
+    {
+     "i": 96,
+     "w": "D.C.",
+     "t0": 37.1,
+     "t1": 37.97
+    }
+   ]
+  },
+  {
+   "uid": "U004",
+   "speaker": "host",
+   "role": "interviewer",
+   "ack": false,
+   "t0": 37.97,
+   "t1": 41.42,
+   "words": [
+    {
+     "i": 97,
+     "w": "way",
+     "t0": 37.97,
+     "t1": 38.09
+    },
+    {
+     "i": 98,
+     "w": "of",
+     "t0": 38.09,
+     "t1": 38.12
+    },
+    {
+     "i": 99,
+     "w": "saying",
+     "t0": 38.12,
+     "t1": 38.6
+    },
+    {
+     "i": 100,
+     "w": "it",
+     "t0": 38.6,
+     "t1": 38.79
+    },
+    {
+     "i": 101,
+     "w": "was",
+     "t0": 38.79,
+     "t1": 39.08
+    },
+    {
+     "i": 102,
+     "w": "your",
+     "t0": 39.08,
+     "t1": 39.49
+    },
+    {
+     "i": 103,
+     "w": "job",
+     "t0": 39.49,
+     "t1": 39.76
+    },
+    {
+     "i": 104,
+     "w": "and",
+     "t0": 39.76,
+     "t1": 40.05
+    },
+    {
+     "i": 105,
+     "w": "you",
+     "t0": 40.05,
+     "t1": 40.61
+    },
+    {
+     "i": 106,
+     "w": "refused",
+     "t0": 40.61,
+     "t1": 41.03
+    },
+    {
+     "i": 107,
+     "w": "to",
+     "t0": 41.03,
+     "t1": 41.22
+    },
+    {
+     "i": 108,
+     "w": "do",
+     "t0": 41.22,
+     "t1": 41.42
+    }
+   ]
+  },
+  {
+   "uid": "U004",
+   "speaker": "host",
+   "role": "interviewer",
+   "ack": false,
+   "t0": 41.42,
+   "t1": 41.96,
+   "words": [
+    {
+     "i": 109,
+     "w": "it.",
+     "t0": 41.42,
+     "t1": 41.96
+    }
+   ]
+  },
+  {
+   "uid": "U005",
+   "speaker": "host",
+   "role": "interviewer",
+   "ack": false,
+   "t0": 41.96,
+   "t1": 45.15,
+   "words": [
+    {
+     "i": 110,
+     "w": "So,",
+     "t0": 41.96,
+     "t1": 42.12
+    },
+    {
+     "i": 111,
+     "w": "yes",
+     "t0": 42.12,
+     "t1": 42.36
+    },
+    {
+     "i": 112,
+     "w": "or",
+     "t0": 42.36,
+     "t1": 42.519
+    },
+    {
+     "i": 113,
+     "w": "no,",
+     "t0": 42.519,
+     "t1": 42.85
+    },
+    {
+     "i": 114,
+     "w": "was",
+     "t0": 42.85,
+     "t1": 43.08
+    },
+    {
+     "i": 115,
+     "w": "Secretary",
+     "t0": 43.08,
+     "t1": 43.97
+    },
+    {
+     "i": 116,
+     "w": "Bessent",
+     "t0": 43.97,
+     "t1": 44.39
+    },
+    {
+     "i": 117,
+     "w": "telling",
+     "t0": 44.39,
+     "t1": 44.84
+    },
+    {
+     "i": 118,
+     "w": "the",
+     "t0": 44.84,
+     "t1": 45.15
+    }
+   ]
+  },
+  {
+   "uid": "U005",
+   "speaker": "host",
+   "role": "interviewer",
+   "ack": false,
+   "t0": 45.15,
+   "t1": 48.26,
+   "words": [
+    {
+     "i": 119,
+     "w": "truth",
+     "t0": 45.15,
+     "t1": 45.61
+    },
+    {
+     "i": 120,
+     "w": "that",
+     "t0": 45.61,
+     "t1": 45.8
+    },
+    {
+     "i": 121,
+     "w": "you",
+     "t0": 45.8,
+     "t1": 46.44
+    },
+    {
+     "i": 122,
+     "w": "refused",
+     "t0": 46.44,
+     "t1": 46.6
+    },
+    {
+     "i": 123,
+     "w": "to",
+     "t0": 46.6,
+     "t1": 46.83
+    },
+    {
+     "i": 124,
+     "w": "put",
+     "t0": 46.83,
+     "t1": 47.0
+    },
+    {
+     "i": 125,
+     "w": "Megaspeed",
+     "t0": 47.0,
+     "t1": 47.879
+    },
+    {
+     "i": 126,
+     "w": "on",
+     "t0": 47.879,
+     "t1": 48.01
+    },
+    {
+     "i": 127,
+     "w": "the",
+     "t0": 48.01,
+     "t1": 48.26
+    }
+   ]
+  },
+  {
+   "uid": "U005",
+   "speaker": "host",
+   "role": "interviewer",
+   "ack": false,
+   "t0": 48.26,
+   "t1": 50.48,
+   "words": [
+    {
+     "i": 128,
+     "w": "export",
+     "t0": 48.26,
+     "t1": 48.6
+    },
+    {
+     "i": 129,
+     "w": "control",
+     "t0": 48.6,
+     "t1": 49.06
+    },
+    {
+     "i": 130,
+     "w": "blacklist",
+     "t0": 49.06,
+     "t1": 49.85
+    },
+    {
+     "i": 131,
+     "w": "for",
+     "t0": 49.85,
+     "t1": 49.89
+    },
+    {
+     "i": 132,
+     "w": "months?",
+     "t0": 49.89,
+     "t1": 50.48
+    }
+   ]
+  },
+  {
+   "uid": "U006",
+   "speaker": "guest",
+   "role": "guest",
+   "ack": false,
+   "t0": 50.48,
+   "t1": 54.16,
+   "words": [
+    {
+     "i": 133,
+     "w": "No,",
+     "t0": 50.48,
+     "t1": 50.95
+    },
+    {
+     "i": 134,
+     "w": "he",
+     "t0": 50.95,
+     "t1": 51.11
+    },
+    {
+     "i": 135,
+     "w": "was",
+     "t0": 51.11,
+     "t1": 51.43
+    },
+    {
+     "i": 136,
+     "w": "wrong",
+     "t0": 51.43,
+     "t1": 52.0
+    },
+    {
+     "i": 137,
+     "w": "when",
+     "t0": 52.0,
+     "t1": 52.29
+    },
+    {
+     "i": 138,
+     "w": "he",
+     "t0": 52.29,
+     "t1": 52.43
+    },
+    {
+     "i": 139,
+     "w": "said",
+     "t0": 52.43,
+     "t1": 52.72
+    },
+    {
+     "i": 140,
+     "w": "that",
+     "t0": 52.72,
+     "t1": 53.06
+    },
+    {
+     "i": 141,
+     "w": "on",
+     "t0": 53.06,
+     "t1": 53.2
+    },
+    {
+     "i": 142,
+     "w": "television,",
+     "t0": 53.2,
+     "t1": 54.16
+    }
+   ]
+  },
+  {
+   "uid": "U007",
+   "speaker": "guest",
+   "role": "guest",
+   "ack": false,
+   "t0": 54.16,
+   "t1": 57.019,
+   "words": [
+    {
+     "i": 143,
+     "w": "and",
+     "t0": 54.16,
+     "t1": 54.42
+    },
+    {
+     "i": 144,
+     "w": "you",
+     "t0": 54.42,
+     "t1": 54.73
+    },
+    {
+     "i": 145,
+     "w": "quoted",
+     "t0": 54.73,
+     "t1": 55.19
+    },
+    {
+     "i": 146,
+     "w": "all",
+     "t0": 55.19,
+     "t1": 55.45
+    },
+    {
+     "i": 147,
+     "w": "sorts",
+     "t0": 55.45,
+     "t1": 55.88
+    },
+    {
+     "i": 148,
+     "w": "of",
+     "t0": 55.88,
+     "t1": 56.05
+    },
+    {
+     "i": 149,
+     "w": "fake",
+     "t0": 56.05,
+     "t1": 56.39
+    },
+    {
+     "i": 150,
+     "w": "news.",
+     "t0": 56.39,
+     "t1": 57.019
+    }
+   ]
+  },
+  {
+   "uid": "U008",
+   "speaker": "guest",
+   "role": "guest",
+   "ack": false,
+   "t0": 57.019,
+   "t1": 60.32,
+   "words": [
+    {
+     "i": 151,
+     "w": "I'm",
+     "t0": 57.019,
+     "t1": 57.26
+    },
+    {
+     "i": 152,
+     "w": "tired",
+     "t0": 57.26,
+     "t1": 57.67
+    },
+    {
+     "i": 153,
+     "w": "of",
+     "t0": 57.67,
+     "t1": 57.83
+    },
+    {
+     "i": 154,
+     "w": "listening",
+     "t0": 57.83,
+     "t1": 58.56
+    },
+    {
+     "i": 155,
+     "w": "to",
+     "t0": 58.56,
+     "t1": 58.72
+    },
+    {
+     "i": 156,
+     "w": "fake",
+     "t0": 58.72,
+     "t1": 59.07
+    },
+    {
+     "i": 157,
+     "w": "news,",
+     "t0": 59.07,
+     "t1": 59.46
+    },
+    {
+     "i": 158,
+     "w": "unsourced.",
+     "t0": 59.46,
+     "t1": 60.32
+    }
+   ]
+  },
+  {
+   "uid": "U009",
+   "speaker": "guest",
+   "role": "guest",
+   "ack": false,
+   "t0": 60.32,
+   "t1": 62.21,
+   "words": [
+    {
+     "i": 159,
+     "w": "The",
+     "t0": 60.32,
+     "t1": 60.58
+    },
+    {
+     "i": 160,
+     "w": "CBS",
+     "t0": 60.58,
+     "t1": 60.89
+    },
+    {
+     "i": 161,
+     "w": "report",
+     "t0": 60.89,
+     "t1": 61.35
+    },
+    {
+     "i": 162,
+     "w": "was",
+     "t0": 61.35,
+     "t1": 61.61
+    },
+    {
+     "i": 163,
+     "w": "wrong.",
+     "t0": 61.61,
+     "t1": 62.21
+    }
+   ]
+  }
+ ],
+ "highlights": [
+  {
+   "w0": 156,
+   "w1": 158,
+   "kind": "downplay",
+   "at": 60.32,
+   "label": null
+  },
+  {
+   "w0": 146,
+   "w1": 150,
+   "kind": "ph",
+   "at": 62.21,
+   "label": null
+  },
+  {
+   "w0": 146,
+   "w1": 146,
+   "kind": "ph",
+   "at": 62.21,
+   "label": null
+  },
+  {
+   "w0": 144,
+   "w1": 150,
+   "kind": "fallacy",
+   "at": 62.21,
+   "label": "Poisoning the well"
+  },
+  {
+   "w0": 151,
+   "w1": 158,
+   "kind": "fallacy",
+   "at": 62.21,
+   "label": "Poisoning the well"
+  },
+  {
+   "w0": 110,
+   "w1": 132,
+   "kind": "request",
+   "at": 50.48,
+   "label": null
+  }
+ ],
+ "modes": [
+  {
+   "mode": "interviewer",
+   "t0": 0.14
+  },
+  {
+   "mode": "guest",
+   "t0": 50.48
+  }
+ ],
+ "holds": [],
+ "preview": null,
+ "timeline": [
+  {
+   "t": 0.0,
+   "src": 0.0,
+   "guest": null,
+   "interviewer": {
+    "ledger": {
+     "challenged": 0,
+     "eligible": 0,
+     "pending": 0
+    },
+    "open": {
+     "text": null
+    }
+   },
+   "question": null,
+   "qtag": null
+  },
+  {
+   "t": 0.14,
+   "src": 0.14,
+   "guest": null,
+   "interviewer": {
+    "ledger": {
+     "challenged": 0,
+     "eligible": 0,
+     "pending": 0
+    },
+    "open": {
+     "text": null
+    },
+    "frame": {
+     "head": "LISTENING",
+     "note": null,
+     "provisional": true
+    },
+    "target": {
+     "label": "PENDING",
+     "null": true
+    },
+    "follow": {
+     "label": "PENDING",
+     "null": true
+    }
+   },
+   "question": null,
+   "qtag": null
+  },
+  {
+   "t": 14.64,
+   "src": 14.64,
+   "guest": null,
+   "interviewer": {
+    "ledger": {
+     "challenged": 0,
+     "eligible": 0,
+     "pending": 0
+    },
+    "open": {
+     "text": null
+    },
+    "frame": {
+     "head": "OWN ASSERTION",
+     "note": null,
+     "provisional": true
+    },
+    "target": {
+     "label": "PENDING",
+     "null": true
+    },
+    "follow": {
+     "label": "PENDING",
+     "null": true
+    }
+   },
+   "question": null,
+   "qtag": null
+  },
+  {
+   "t": 24.73,
+   "src": 24.73,
+   "guest": null,
+   "interviewer": {
+    "ledger": {
+     "challenged": 0,
+     "eligible": 0,
+     "pending": 0
+    },
+    "open": {
+     "text": null
+    },
+    "frame": {
+     "head": "SETTING CONTEXT",
+     "note": null,
+     "provisional": true
+    },
+    "target": {
+     "label": "PENDING",
+     "null": true
+    },
+    "follow": {
+     "label": "PENDING",
+     "null": true
+    }
+   },
+   "question": null,
+   "qtag": null
+  },
+  {
+   "t": 37.97,
+   "src": 37.97,
+   "guest": null,
+   "interviewer": {
+    "ledger": {
+     "challenged": 0,
+     "eligible": 0,
+     "pending": 0
+    },
+    "open": {
+     "text": null
+    },
+    "frame": {
+     "head": "QUOTING A CRITIC",
+     "note": null,
+     "provisional": true
+    },
+    "target": {
+     "label": "PENDING",
+     "null": true
+    },
+    "follow": {
+     "label": "PENDING",
+     "null": true
+    }
+   },
+   "question": null,
+   "qtag": null
+  },
+  {
+   "t": 41.96,
+   "src": 41.96,
+   "guest": null,
+   "interviewer": {
+    "ledger": {
+     "challenged": 0,
+     "eligible": 0,
+     "pending": 0
+    },
+    "open": {
+     "text": null
+    },
+    "frame": {
+     "head": "EMBEDDED ASSUMPTION",
+     "note": "Treats 'refused' as settled in her own voice before asking",
+     "chips": [
+      "DIRECT",
+      "SPECIFIC",
+      "ASKS TO CONFIRM"
+     ]
+    },
+    "target": {
+     "label": "BESSENT'S MEGASPEED CLAIM"
+    },
+    "follow": {
+     "label": "OPENING QUESTION",
+     "null": false
+    }
+   },
+   "question": null,
+   "qtag": null
+  },
+  {
+   "t": 50.48,
+   "src": 50.48,
+   "guest": {
+    "exchange": "E1",
+    "ph": {
+     "pending": true
+    },
+    "emphasis": {
+     "pending": true
+    },
+    "appeal": {
+     "pending": true
+    },
+    "fallacy": {
+     "label": "PENDING",
+     "null": true
+    },
+    "answer": {
+     "label": "PENDING",
+     "final": false,
+     "state": "pending",
+     "at": null
+    },
+    "evidence": {
+     "label": "PENDING",
+     "null": true
+    }
+   },
+   "interviewer": {
+    "ledger": {
+     "challenged": 0,
+     "eligible": 0,
+     "pending": 0
+    },
+    "open": {
+     "text": null
+    },
+    "frame": {
+     "head": "EMBEDDED ASSUMPTION",
+     "note": "Treats 'refused' as settled in her own voice before asking",
+     "chips": [
+      "DIRECT",
+      "SPECIFIC",
+      "ASKS TO CONFIRM"
+     ]
+    },
+    "target": {
+     "label": "BESSENT'S MEGASPEED CLAIM"
+    },
+    "follow": {
+     "label": "OPENING QUESTION",
+     "null": false
+    }
+   },
+   "question": "So yes or no, was Secretary Bessent telling the truth that you refused to put Megaspeed on the export control blacklist for months?",
+   "qtag": [
+    "EMBEDDED ASSUMPTION",
+    "ASKS TO CONFIRM",
+    "BESSENT'S MEGASPEED CLAIM"
+   ]
+  },
+  {
+   "t": 54.16,
+   "src": 54.16,
+   "guest": {
+    "exchange": "E1",
+    "ph": {
+     "display": 2.8,
+     "band": "Grounded",
+     "unit": "E1.a1",
+     "stale": true
+    },
+    "emphasis": {
+     "pos": 0.0,
+     "direction": "not_applicable",
+     "target": "none",
+     "basis": "none",
+     "stale": true
+    },
+    "appeal": {
+     "label": "NONE IDENTIFIED",
+     "lit": []
+    },
+    "fallacy": {
+     "label": "NO ARGUMENT YET",
+     "status": "no_argument",
+     "null": true
+    },
+    "answer": {
+     "label": "ANSWERED",
+     "final": false,
+     "state": "answered",
+     "in_cut": false
+    },
+    "evidence": {
+     "label": "NONE OFFERED",
+     "class": "unsupported_assertion",
+     "claim": "E1.c1"
+    }
+   },
+   "interviewer": {
+    "ledger": {
+     "challenged": 0,
+     "eligible": 0,
+     "pending": 1
+    },
+    "open": {
+     "text": null
+    }
+   },
+   "question": "So yes or no, was Secretary Bessent telling the truth that you refused to put Megaspeed on the export control blacklist for months?",
+   "qtag": [
+    "EMBEDDED ASSUMPTION",
+    "ASKS TO CONFIRM",
+    "BESSENT'S MEGASPEED CLAIM"
+   ]
+  },
+  {
+   "t": 57.019,
+   "src": 57.019,
+   "guest": {
+    "exchange": "E1",
+    "ph": {
+     "display": 2.8,
+     "band": "Grounded",
+     "unit": "E1.a1",
+     "stale": true
+    },
+    "emphasis": {
+     "pos": 0.0,
+     "direction": "not_applicable",
+     "target": "none",
+     "basis": "none",
+     "stale": true
+    },
+    "appeal": {
+     "label": "NONE IDENTIFIED",
+     "lit": []
+    },
+    "fallacy": {
+     "label": "NO ARGUMENT YET",
+     "status": "no_argument",
+     "null": true
+    },
+    "answer": {
+     "label": "ANSWERED",
+     "final": false,
+     "state": "answered",
+     "in_cut": false
+    },
+    "evidence": {
+     "label": "NONE OFFERED",
+     "class": "unsupported_assertion",
+     "claim": "E1.c1"
+    }
+   },
+   "interviewer": {
+    "ledger": {
+     "challenged": 0,
+     "eligible": 0,
+     "pending": 2
+    },
+    "open": {
+     "text": null
+    }
+   },
+   "question": "So yes or no, was Secretary Bessent telling the truth that you refused to put Megaspeed on the export control blacklist for months?",
+   "qtag": [
+    "EMBEDDED ASSUMPTION",
+    "ASKS TO CONFIRM",
+    "BESSENT'S MEGASPEED CLAIM"
+   ]
+  },
+  {
+   "t": 60.32,
+   "src": 60.32,
+   "guest": {
+    "exchange": "E1",
+    "ph": {
+     "display": 2.8,
+     "band": "Grounded",
+     "unit": "E1.a1",
+     "stale": true
+    },
+    "emphasis": {
+     "pos": -0.62,
+     "direction": "downplay",
+     "target": "Warren's sourcing",
+     "basis": "observable_language"
+    },
+    "appeal": {
+     "label": "NONE IDENTIFIED",
+     "lit": []
+    },
+    "fallacy": {
+     "label": "NO ARGUMENT YET",
+     "status": "no_argument",
+     "null": true
+    },
+    "answer": {
+     "label": "ANSWERED",
+     "final": false,
+     "state": "answered",
+     "in_cut": false
+    },
+    "evidence": {
+     "label": "NONE OFFERED",
+     "class": "unsupported_assertion",
+     "claim": "E1.c1"
+    }
+   },
+   "interviewer": {
+    "ledger": {
+     "challenged": 0,
+     "eligible": 0,
+     "pending": 2
+    },
+    "open": {
+     "text": null
+    }
+   },
+   "question": "So yes or no, was Secretary Bessent telling the truth that you refused to put Megaspeed on the export control blacklist for months?",
+   "qtag": [
+    "EMBEDDED ASSUMPTION",
+    "ASKS TO CONFIRM",
+    "BESSENT'S MEGASPEED CLAIM"
+   ]
+  },
+  {
+   "t": 62.21,
+   "src": 62.21,
+   "guest": {
+    "exchange": "E1",
+    "ph": {
+     "display": 7.0,
+     "band": "Mixed Signals",
+     "unit": "E1.a2"
+    },
+    "emphasis": {
+     "pos": -0.62,
+     "direction": "downplay",
+     "target": "Warren's sourcing",
+     "basis": "observable_language"
+    },
+    "appeal": {
+     "label": "EMOTION",
+     "descriptor": "Irritation at accusation",
+     "lit": [
+      "emotion"
+     ]
+    },
+    "fallacy": {
+     "label": "POSSIBLE POISONING THE WELL",
+     "status": "possible",
+     "null": false
+    },
+    "answer": {
+     "label": "ANSWERED",
+     "final": true,
+     "state": "answered",
+     "in_cut": false
+    },
+    "evidence": {
+     "label": "CBS REPORT MENTIONED",
+     "class": "unsupported_assertion",
+     "claim": "E1.c3"
+    }
+   },
+   "interviewer": {
+    "ledger": {
+     "challenged": 0,
+     "eligible": 0,
+     "pending": 0
+    },
+    "open": {
+     "text": "Did Commerce delay listing Megaspeed, and why was it listed three weeks ago?",
+     "exchange": "E1"
+    }
+   },
+   "question": "So yes or no, was Secretary Bessent telling the truth that you refused to put Megaspeed on the export control blacklist for months?",
+   "qtag": [
+    "EMBEDDED ASSUMPTION",
+    "ASKS TO CONFIRM",
+    "BESSENT'S MEGASPEED CLAIM"
+   ]
+  }
+ ],
+ "scorecard": {
+  "scope": "full source segment",
+  "items": [
+   {
+    "key": "questions_asked",
+    "n": 1,
+    "of": null,
+    "population": "substantive interviewer questions that got an answer in the source",
+    "rule": "exchange has a parsed question and an answer"
+   },
+   {
+    "key": "answered",
+    "n": 1,
+    "of": 1,
+    "population": "substantive questions",
+    "rule": "final responsiveness = answered"
+   },
+   {
+    "key": "partially",
+    "n": 0,
+    "of": 1,
+    "population": "substantive questions",
+    "rule": "final = partially or indirectly answered"
+   },
+   {
+    "key": "not_answered",
+    "n": 0,
+    "of": 1,
+    "population": "substantive questions",
+    "rule": "final = pivoted, deflected, evaded or refused"
+   },
+   {
+    "key": "checkable_claims",
+    "n": 3,
+    "of": 3,
+    "population": "claims the guest made (all types)",
+    "rule": "claim.checkable"
+   },
+   {
+    "key": "supported_in_exchange",
+    "n": 0,
+    "of": 3,
+    "population": "checkable guest claims",
+    "rule": "evidence class documented, identifiable source or data supplied"
+   },
+   {
+    "key": "eligible_for_scrutiny",
+    "n": 3,
+    "of": 3,
+    "population": "claims the guest made",
+    "rule": "invites scrutiny AND (checkable OR materiality medium/high)"
+   },
+   {
+    "key": "challenged",
+    "n": 0,
+    "of": 0,
+    "population": "eligible claims the interviewer had a chance to answer",
+    "rule": "a later interviewer turn challenged, sought evidence, clarified or returned"
+   },
+   {
+    "key": "left_standing",
+    "n": 0,
+    "of": 0,
+    "population": "eligible claims the interviewer had a chance to answer",
+    "rule": "next turn(s) acknowledged, accepted or moved on"
+   },
+   {
+    "key": "unanswered_at_close",
+    "n": 0,
+    "of": 3,
+    "population": "eligible claims",
+    "rule": "made in the last answer; the interviewer's next turn closed the segment"
+   },
+   {
+    "key": "missed_follow_ups",
+    "n": 0,
+    "of": null,
+    "population": "LITMUS editorial findings",
+    "rule": "all four conditions in interviewer.md 8.9"
+   },
+   {
+    "key": "fallacies_identified",
+    "n": 0,
+    "of": 1,
+    "population": "guest units that present an argument",
+    "rule": "status identified after verification"
+   },
+   {
+    "key": "fallacies_possible",
+    "n": 1,
+    "of": 1,
+    "population": "guest units that present an argument",
+    "rule": "status possible"
+   }
+  ]
+ },
+ "strongest": null,
+ "top_open": {
+  "text": "Did Commerce delay listing Megaspeed, and why was it listed three weeks ago?",
+  "priority": 1,
+  "refers_to": [
+   "c1"
+  ],
+  "kind": "unsupported_claim",
+  "display_at": 62.21,
+  "editorial": true,
+  "exchange": "E1"
+ },
+ "ph_scale": {
+  "low": "PRACTICAL",
+  "high": "HYPERBOLIC",
+  "max": 14,
+  "mid": 7
+ },
+ "tally": [
+  {
+   "t": 0.0,
+   "down": 0,
+   "up": 0,
+   "straight": 0,
+   "ducked": 0
+  },
+  {
+   "t": 56.9,
+   "down": 0,
+   "up": 0,
+   "straight": 1,
+   "ducked": 0
+  },
+  {
+   "t": 60.25,
+   "down": 0,
+   "up": 0,
+   "straight": 2,
+   "ducked": 0
+  },
+  {
+   "t": 62.0,
+   "down": 0,
+   "up": 0,
+   "straight": 3,
+   "ducked": 0
+  }
+ ],
+ "env": {
+  "fps": 15,
+  "v": [
+   0,
+   0,
+   8,
+   8,
+   1,
+   0,
+   6,
+   9,
+   6,
+   3,
+   4,
+   3,
+   3,
+   2,
+   2,
+   3,
+   3,
+   1,
+   0,
+   0,
+   0,
+   0,
+   2,
+   8,
+   2,
+   4,
+   8,
+   6,
+   5,
+   2,
+   2,
+   6,
+   5,
+   3,
+   3,
+   3,
+   3,
+   5,
+   5,
+   6,
+   3,
+   2,
+   2,
+   0,
+   4,
+   6,
+   4,
+   5,
+   2,
+   3,
+   1,
+   0,
+   2,
+   4,
+   2,
+   2,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   3,
+   9,
+   8,
+   4,
+   0,
+   3,
+   4,
+   3,
+   2,
+   1,
+   2,
+   5,
+   4,
+   5,
+   3,
+   4,
+   3,
+   4,
+   5,
+   7,
+   8,
+   3,
+   3,
+   2,
+   1,
+   2,
+   4,
+   4,
+   4,
+   1,
+   1,
+   1,
+   0,
+   2,
+   2,
+   6,
+   0,
+   1,
+   1,
+   2,
+   1,
+   2,
+   3,
+   5,
+   3,
+   2,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   3,
+   4,
+   7,
+   5,
+   3,
+   7,
+   3,
+   1,
+   5,
+   1,
+   0,
+   3,
+   5,
+   5,
+   2,
+   7,
+   3,
+   6,
+   9,
+   6,
+   5,
+   2,
+   1,
+   5,
+   6,
+   7,
+   6,
+   4,
+   3,
+   2,
+   7,
+   6,
+   3,
+   0,
+   3,
+   5,
+   1,
+   1,
+   0,
+   0,
+   4,
+   2,
+   2,
+   3,
+   0,
+   0,
+   2,
+   3,
+   2,
+   2,
+   0,
+   1,
+   2,
+   2,
+   2,
+   0,
+   0,
+   2,
+   3,
+   1,
+   2,
+   1,
+   7,
+   9,
+   7,
+   3,
+   2,
+   3,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   9,
+   4,
+   6,
+   5,
+   0,
+   0,
+   0,
+   0,
+   8,
+   9,
+   8,
+   5,
+   3,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   7,
+   8,
+   6,
+   5,
+   3,
+   9,
+   9,
+   5,
+   7,
+   4,
+   1,
+   4,
+   4,
+   1,
+   0,
+   2,
+   4,
+   5,
+   4,
+   2,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   4,
+   6,
+   0,
+   2,
+   1,
+   1,
+   7,
+   9,
+   7,
+   5,
+   3,
+   1,
+   0,
+   1,
+   2,
+   6,
+   5,
+   2,
+   2,
+   3,
+   2,
+   3,
+   8,
+   4,
+   1,
+   3,
+   3,
+   0,
+   1,
+   1,
+   4,
+   8,
+   3,
+   5,
+   9,
+   8,
+   9,
+   5,
+   4,
+   4,
+   1,
+   2,
+   3,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   7,
+   1,
+   5,
+   2,
+   0,
+   0,
+   9,
+   6,
+   2,
+   2,
+   0,
+   0,
+   1,
+   1,
+   9,
+   9,
+   3,
+   2,
+   4,
+   8,
+   2,
+   3,
+   2,
+   0,
+   0,
+   5,
+   3,
+   4,
+   3,
+   0,
+   0,
+   0,
+   0,
+   4,
+   8,
+   6,
+   3,
+   2,
+   0,
+   3,
+   1,
+   2,
+   0,
+   5,
+   6,
+   3,
+   4,
+   1,
+   1,
+   2,
+   1,
+   6,
+   9,
+   4,
+   1,
+   1,
+   0,
+   4,
+   4,
+   3,
+   2,
+   2,
+   5,
+   9,
+   5,
+   2,
+   1,
+   1,
+   4,
+   6,
+   3,
+   1,
+   6,
+   3,
+   1,
+   3,
+   2,
+   5,
+   5,
+   5,
+   3,
+   2,
+   2,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   8,
+   9,
+   9,
+   6,
+   1,
+   1,
+   2,
+   6,
+   7,
+   8,
+   8,
+   1,
+   1,
+   3,
+   3,
+   2,
+   0,
+   0,
+   2,
+   9,
+   6,
+   0,
+   0,
+   0,
+   0,
+   6,
+   8,
+   5,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   3,
+   3,
+   1,
+   0,
+   0,
+   5,
+   6,
+   5,
+   3,
+   5,
+   5,
+   3,
+   0,
+   4,
+   2,
+   0,
+   0,
+   0,
+   9,
+   4,
+   4,
+   5,
+   3,
+   5,
+   8,
+   3,
+   5,
+   2,
+   1,
+   1,
+   0,
+   4,
+   4,
+   2,
+   1,
+   3,
+   6,
+   5,
+   5,
+   1,
+   0,
+   4,
+   3,
+   2,
+   1,
+   2,
+   2,
+   1,
+   6,
+   9,
+   3,
+   2,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   5,
+   8,
+   9,
+   4,
+   4,
+   3,
+   3,
+   4,
+   7,
+   9,
+   5,
+   1,
+   0,
+   1,
+   2,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   9,
+   3,
+   0,
+   0,
+   0,
+   0,
+   1,
+   4,
+   6,
+   6,
+   3,
+   2,
+   2,
+   1,
+   0,
+   0,
+   1,
+   3,
+   5,
+   3,
+   2,
+   1,
+   3,
+   1,
+   0,
+   3,
+   4,
+   2,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   7,
+   2,
+   2,
+   4,
+   4,
+   2,
+   0,
+   3,
+   1,
+   4,
+   3,
+   3,
+   1,
+   3,
+   2,
+   1,
+   2,
+   2,
+   1,
+   2,
+   2,
+   2,
+   8,
+   7,
+   6,
+   4,
+   1,
+   1,
+   5,
+   6,
+   4,
+   3,
+   0,
+   8,
+   5,
+   6,
+   2,
+   2,
+   2,
+   6,
+   7,
+   3,
+   3,
+   3,
+   3,
+   2,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   4,
+   6,
+   6,
+   2,
+   6,
+   4,
+   3,
+   3,
+   0,
+   0,
+   2,
+   4,
+   2,
+   1,
+   0,
+   2,
+   1,
+   4,
+   7,
+   6,
+   2,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   4,
+   9,
+   8,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   3,
+   9,
+   3,
+   2,
+   3,
+   7,
+   6,
+   2,
+   0,
+   0,
+   5,
+   2,
+   2,
+   9,
+   3,
+   2,
+   1,
+   3,
+   9,
+   4,
+   2,
+   7,
+   9,
+   2,
+   2,
+   2,
+   1,
+   1,
+   2,
+   9,
+   6,
+   3,
+   3,
+   3,
+   1,
+   0,
+   4,
+   7,
+   5,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   6,
+   1,
+   3,
+   4,
+   4,
+   2,
+   1,
+   1,
+   2,
+   4,
+   2,
+   2,
+   1,
+   1,
+   0,
+   4,
+   4,
+   0,
+   3,
+   3,
+   4,
+   4,
+   4,
+   3,
+   1,
+   2,
+   1,
+   2,
+   2,
+   2,
+   1,
+   2,
+   0,
+   3,
+   6,
+   5,
+   3,
+   2,
+   4,
+   3,
+   1,
+   1,
+   1,
+   3,
+   1,
+   0,
+   1,
+   1,
+   0,
+   1,
+   4,
+   3,
+   0,
+   1,
+   3,
+   3,
+   2,
+   0,
+   2,
+   3,
+   1,
+   1,
+   1,
+   0,
+   2,
+   2,
+   3,
+   3,
+   2,
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   3,
+   5,
+   6,
+   9,
+   9,
+   8,
+   4,
+   1,
+   1,
+   8,
+   9,
+   9,
+   9,
+   8,
+   4,
+   3,
+   2,
+   3,
+   4,
+   2,
+   2,
+   2,
+   3,
+   7,
+   4,
+   2,
+   7,
+   7,
+   4,
+   0,
+   0,
+   4,
+   6,
+   6,
+   5,
+   2,
+   0,
+   2,
+   7,
+   6,
+   5,
+   2,
+   3,
+   2,
+   3,
+   2,
+   2,
+   0,
+   3,
+   6,
+   6,
+   3,
+   2,
+   6,
+   3,
+   1,
+   1,
+   1,
+   9,
+   8,
+   6,
+   8,
+   5,
+   0,
+   6,
+   9,
+   9,
+   4,
+   4,
+   3,
+   9,
+   7,
+   2,
+   4,
+   1,
+   0,
+   9,
+   8,
+   1,
+   0,
+   5,
+   6,
+   5,
+   5,
+   2,
+   1,
+   0,
+   1,
+   1,
+   0,
+   1,
+   4,
+   6,
+   1,
+   2,
+   3,
+   2,
+   3,
+   8,
+   7,
+   7,
+   8,
+   9,
+   2,
+   1,
+   4,
+   2,
+   4,
+   5,
+   7,
+   3,
+   3,
+   4,
+   4,
+   2,
+   2,
+   5,
+   0,
+   9,
+   9,
+   2,
+   0,
+   4,
+   7,
+   4,
+   2,
+   0,
+   6,
+   6,
+   4,
+   5,
+   4,
+   5,
+   9,
+   9,
+   9,
+   8,
+   5,
+   1,
+   0,
+   2,
+   9,
+   9,
+   4,
+   6,
+   4,
+   9,
+   9,
+   2,
+   4,
+   3,
+   0,
+   8,
+   9,
+   4,
+   1,
+   3,
+   1,
+   2,
+   9,
+   9,
+   9,
+   9,
+   6,
+   3,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ }
+}

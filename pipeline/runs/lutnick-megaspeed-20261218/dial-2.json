@@ -1,0 +1,72 @@
+{
+ "scored_at": "2026-12-18T10:41:17.213Z",
+ "cost_usd": 0,
+ "lines": {
+  "megaspeed-3": {
+   "status": "scored",
+   "score": 2,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Waves off the report as \"wrong\" instead of answering Warren's question about whether Commerce refused for months to blacklist Megaspeed.",
+   "reason": "A short, flat denial that names the CBS report and calls it wrong, with no epithet and no support offered.",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "The CBS report was wrong"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "The CBS report was wrong."
+  },
+  "megaspeed-2": {
+   "status": "scored",
+   "score": 3.4,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Calling the Bessent quote \"fake news, unsourced\" waves away the charge that Commerce held off on blacklisting Megaspeed for months, which strips it of authority.",
+   "reason": "The speaker uses the label \"fake news\" and the weary \"I'm tired of\" to brush off the senator's sourced quote rather than answer it.",
+   "devices": [
+    "Name-calling",
+    "Poisoning the well"
+   ],
+   "device_detail": [
+    {
+     "label": "Name-calling",
+     "kind": "move",
+     "words": "listening to fake news, unsourced"
+    },
+    {
+     "label": "Poisoning the well",
+     "kind": "fallacy",
+     "words": "I'm tired of listening to fake news"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "I'm tired of listening to fake news, unsourced."
+  },
+  "megaspeed-1": {
+   "status": "scored",
+   "score": 3.2,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Calling the senator's sources \"fake news\" and Bessent \"wrong\" waves away the charge that Commerce refused for months to blacklist Megaspeed, without addressing the delay itself.",
+   "reason": "The plain denial \"he was wrong\" turns into a sweeping put-down of the questioner's sources as \"all sorts of fake news\", which characterizes the sources instead of addressing them.",
+   "devices": [
+    "Poisoning the well"
+   ],
+   "device_detail": [
+    {
+     "label": "Poisoning the well",
+     "kind": "fallacy",
+     "words": "you quoted all sorts of fake news"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "No, he was wrong when he said that on television, and you quoted all sorts of fake news."
+  }
+ }
+}

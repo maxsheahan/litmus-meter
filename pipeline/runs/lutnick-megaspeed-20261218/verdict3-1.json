@@ -1,0 +1,66 @@
+{
+ "verdict": {
+  "score": 3.2,
+  "band": "Mixed Signals",
+  "base": 3.21,
+  "raised": [
+   "2 distinct logical fallacies: Poisoning the well, Red herring"
+  ],
+  "dims": {
+   "framing": 3.4,
+   "language": 3.2,
+   "sourcing": 3.5,
+   "fallacies": 3.2,
+   "structure": 2.6
+  },
+  "fallacies": [
+   {
+    "name": "Poisoning the well",
+    "words": "you quoted all sorts of fake news",
+    "def": "Discredits a source before you hear it."
+   },
+   {
+    "name": "Red herring",
+    "words": "The CBS report was wrong.",
+    "def": "Swaps the question for an easier one to answer."
+   }
+  ]
+ },
+ "style_name": "Denies, then dismisses the source",
+ "summary_text": "The speaker answered no to the question. He said the Treasury Secretary was wrong when he spoke about the matter on television. The speaker said the senator had quoted what he called fake news and said he was tired of hearing unsourced claims. He said a CBS report was wrong. He did not give details on when or why Megaspeed was added to the entity list.",
+ "why": "The answer is a short denial that labels the senator's material as \"all sorts of fake news\" and does not address the substance of the four agencies' reported position.",
+ "line_stats": {
+  "lines": 3,
+  "score": 3,
+  "band": "Mixed Signals",
+  "counts": {
+   "Proportionate": 0,
+   "Grounded": 1,
+   "Mixed Signals": 2,
+   "Running Hot": 0,
+   "Hyperbolic": 0
+  },
+  "hottest": [
+   {
+    "seq": 0,
+    "text": "No, he was wrong when he said that on television, and you quoted all sorts of fake news.",
+    "score": 3.4,
+    "reason": "The blanket label \"all sorts of fake news\" dismisses the questioner's sources instead of answering their specifics."
+   },
+   {
+    "seq": 1,
+    "text": "I'm tired of listening to fake news, unsourced.",
+    "score": 3.4,
+    "reason": "Calling the senator's cited reporting \"fake news\" and saying he is \"tired of\" it sets a dismissive verdict in place of an answer."
+   },
+   {
+    "seq": 2,
+    "text": "The CBS report was wrong.",
+    "score": 2.2,
+    "reason": "A flat verdict, \"was wrong\", given with no specifics, though in plain words."
+   }
+  ],
+  "calmest": []
+ },
+ "cost_usd": 0
+}

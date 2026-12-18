@@ -1,0 +1,78 @@
+{
+ "scored_at": "2026-12-18T10:41:16.566Z",
+ "cost_usd": 0,
+ "lines": {
+  "megaspeed-3": {
+   "status": "scored",
+   "score": 2.2,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "\"The CBS report was wrong\" waves off the report instead of answering whether Commerce delayed listing Megaspeed for months.",
+   "reason": "A flat verdict, \"was wrong\", given with no specifics, though in plain words.",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "The CBS report was wrong"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "The CBS report was wrong."
+  },
+  "megaspeed-1": {
+   "status": "scored",
+   "score": 3.4,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "The line calls the charge that Commerce held off on blacklisting Megaspeed for months \"fake news\" and says Bessent was \"wrong.\" That takes authority away from the charge without addressing the months of delay.",
+   "reason": "The blanket label \"all sorts of fake news\" dismisses the questioner's sources instead of answering their specifics.",
+   "devices": [
+    "Poisoning the well",
+    "Name-calling"
+   ],
+   "device_detail": [
+    {
+     "label": "Poisoning the well",
+     "kind": "fallacy",
+     "words": "you quoted all sorts of fake news"
+    },
+    {
+     "label": "Name-calling",
+     "kind": "move",
+     "words": "fake news"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "No, he was wrong when he said that on television, and you quoted all sorts of fake news."
+  },
+  "megaspeed-2": {
+   "status": "scored",
+   "score": 3.4,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "\"Fake news, unsourced\" brushes aside the charge that Commerce held back the Megaspeed listing for months without addressing it.",
+   "reason": "Calling the senator's cited reporting \"fake news\" and saying he is \"tired of\" it sets a dismissive verdict in place of an answer.",
+   "devices": [
+    "Poisoning the well",
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Poisoning the well",
+     "kind": "fallacy",
+     "words": "listening to fake news, unsourced"
+    },
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "I'm tired of listening to fake news"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "I'm tired of listening to fake news, unsourced."
+  }
+ }
+}

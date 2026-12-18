@@ -1,0 +1,39 @@
+{
+ "lines": [
+  {
+   "seq": 0,
+   "text": "No, he was wrong when he said that on television, and you quoted all sorts of fake news.",
+   "score": 3.4,
+   "reason": "The blanket label \"all sorts of fake news\" dismisses the questioner's sources instead of answering their specifics.",
+   "status": "scored",
+   "devices": [
+    "Poisoning the well",
+    "Name-calling"
+   ],
+   "appeal": "pathos"
+  },
+  {
+   "seq": 1,
+   "text": "I'm tired of listening to fake news, unsourced.",
+   "score": 3.4,
+   "reason": "Calling the senator's cited reporting \"fake news\" and saying he is \"tired of\" it sets a dismissive verdict in place of an answer.",
+   "status": "scored",
+   "devices": [
+    "Poisoning the well",
+    "Selective answer"
+   ],
+   "appeal": "pathos"
+  },
+  {
+   "seq": 2,
+   "text": "The CBS report was wrong.",
+   "score": 2.2,
+   "reason": "A flat verdict, \"was wrong\", given with no specifics, though in plain words.",
+   "status": "scored",
+   "devices": [
+    "Selective answer"
+   ],
+   "appeal": "ethos"
+  }
+ ]
+}

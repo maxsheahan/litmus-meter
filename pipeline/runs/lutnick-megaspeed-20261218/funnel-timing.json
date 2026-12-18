@@ -1,0 +1,47 @@
+{
+ "groups": {
+  "analysis-meter": {
+   "analysis": {
+    "start": 1797589678.4627428,
+    "end": 1797589728.999562,
+    "rc": 0
+   },
+   "meter": {
+    "start": 1797589678.4633808,
+    "end": 1797590440.2287016,
+    "rc": 1
+   },
+   "duck": {
+    "start": 1797589678.464061,
+    "end": 1797590440.2292895,
+    "rc": 0
+   }
+  },
+  "body-side": {
+   "body": {
+    "start": 1797590606.0308628,
+    "end": 1797590730.9286094,
+    "rc": 0
+   },
+   "intro": {
+    "start": 1797590606.0316823,
+    "end": 1797590730.9311442,
+    "rc": 1
+   },
+   "thumb": {
+    "start": 1797590606.0322535,
+    "end": 1797590730.9316204,
+    "rc": 1
+   },
+   "end": {
+    "start": 1797590606.0326447,
+    "end": 1797590730.9360263,
+    "rc": 0
+   }
+  }
+ },
+ "waived": {
+  "analysis-meter": "first meter.sh waited on its own server and the plan lines were objects (all 3 scoring calls dropped with 400); fixed and rerun by hand, meter alone, plus verdict3 with the server up; analysis and duck had already finished in parallel",
+  "body-side": "body, intro, thumb and end ran together once (125 s wall); intro (safe box: facts card too long) and thumb (punchline words) were then re-run alone after fixing their inputs, and the body was re-rendered alone after the dashboard counters were switched to the meter's tally"
+ }
+}

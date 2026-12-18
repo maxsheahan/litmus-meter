@@ -1,0 +1,1716 @@
+{
+ "spec": "/root/run/out/dash-spec.json",
+ "template": "template-dash2.html",
+ "times": [
+  {
+   "t": 0.6,
+   "elements": 11,
+   "issues": []
+  },
+  {
+   "t": 0.74,
+   "elements": 12,
+   "issues": []
+  },
+  {
+   "t": 15.24,
+   "elements": 11,
+   "issues": []
+  },
+  {
+   "t": 25.33,
+   "elements": 11,
+   "issues": []
+  },
+  {
+   "t": 38.57,
+   "elements": 12,
+   "issues": []
+  },
+  {
+   "t": 42.56,
+   "elements": 17,
+   "issues": []
+  },
+  {
+   "t": 51.08,
+   "elements": 26,
+   "issues": []
+  },
+  {
+   "t": 54.76,
+   "elements": 28,
+   "issues": []
+  },
+  {
+   "t": 57.62,
+   "elements": 27,
+   "issues": []
+  },
+  {
+   "t": 60.92,
+   "elements": 29,
+   "issues": []
+  },
+  {
+   "t": 65.4,
+   "elements": 52,
+   "issues": []
+  }
+ ],
+ "failures": [],
+ "warnings": [
+  {
+   "t": 0.6,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "top"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 0.6,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 0.6,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 0.6,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "qt"
+  },
+  {
+   "t": 0.74,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "top"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 0.74,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 0.74,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 0.74,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "qt"
+  },
+  {
+   "t": 15.24,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "top"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 15.24,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 15.24,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 15.24,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "qt"
+  },
+  {
+   "t": 25.33,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "top"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 25.33,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 25.33,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 25.33,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "qt"
+  },
+  {
+   "t": 38.57,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "top"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 38.57,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 38.57,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 38.57,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "qt"
+  },
+  {
+   "t": 42.56,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "top"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 42.56,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 42.56,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 42.56,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "qt"
+  },
+  {
+   "t": 42.56,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "in"
+  },
+  {
+   "t": 42.56,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "in"
+  },
+  {
+   "t": 51.08,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "top"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 51.08,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 51.08,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 51.08,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "qt"
+  },
+  {
+   "t": 51.08,
+   "kind": "truncated",
+   "el": "qt",
+   "text": "“So yes or no, was Secretary Bessent telling the truth that "
+  },
+  {
+   "t": 51.08,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "band"
+  },
+  {
+   "t": 51.08,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "lab"
+  },
+  {
+   "t": 51.08,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "lab"
+  },
+  {
+   "t": 51.08,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "lab"
+  },
+  {
+   "t": 51.08,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "lab"
+  },
+  {
+   "t": 51.08,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tdn"
+  },
+  {
+   "t": 51.08,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tdn"
+  },
+  {
+   "t": 51.08,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 51.08,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 51.08,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tup"
+  },
+  {
+   "t": 51.08,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tup"
+  },
+  {
+   "t": 51.08,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 51.08,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 51.08,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tst"
+  },
+  {
+   "t": 51.08,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tst"
+  },
+  {
+   "t": 51.08,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 51.08,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 51.08,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tdk"
+  },
+  {
+   "t": 51.08,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tdk"
+  },
+  {
+   "t": 51.08,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 51.08,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 54.76,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "top"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 54.76,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 54.76,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 54.76,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "qt"
+  },
+  {
+   "t": 54.76,
+   "kind": "truncated",
+   "el": "qt",
+   "text": "“So yes or no, was Secretary Bessent telling the truth that "
+  },
+  {
+   "t": 54.76,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "band"
+  },
+  {
+   "t": 54.76,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "lab"
+  },
+  {
+   "t": 54.76,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "lab"
+  },
+  {
+   "t": 54.76,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "lab"
+  },
+  {
+   "t": 54.76,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "lab"
+  },
+  {
+   "t": 54.76,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "vevb"
+  },
+  {
+   "t": 54.76,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "vevb"
+  },
+  {
+   "t": 54.76,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tdn"
+  },
+  {
+   "t": 54.76,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tdn"
+  },
+  {
+   "t": 54.76,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 54.76,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 54.76,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tup"
+  },
+  {
+   "t": 54.76,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tup"
+  },
+  {
+   "t": 54.76,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 54.76,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 54.76,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tst"
+  },
+  {
+   "t": 54.76,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tst"
+  },
+  {
+   "t": 54.76,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 54.76,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 54.76,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tdk"
+  },
+  {
+   "t": 54.76,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tdk"
+  },
+  {
+   "t": 54.76,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 54.76,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 57.62,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "top"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 57.62,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 57.62,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 57.62,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "qt"
+  },
+  {
+   "t": 57.62,
+   "kind": "truncated",
+   "el": "qt",
+   "text": "“So yes or no, was Secretary Bessent telling the truth that "
+  },
+  {
+   "t": 57.62,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "band"
+  },
+  {
+   "t": 57.62,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "lab"
+  },
+  {
+   "t": 57.62,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "lab"
+  },
+  {
+   "t": 57.62,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "lab"
+  },
+  {
+   "t": 57.62,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "lab"
+  },
+  {
+   "t": 57.62,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "vevb"
+  },
+  {
+   "t": 57.62,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "vevb"
+  },
+  {
+   "t": 57.62,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tdn"
+  },
+  {
+   "t": 57.62,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tdn"
+  },
+  {
+   "t": 57.62,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 57.62,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 57.62,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tup"
+  },
+  {
+   "t": 57.62,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tup"
+  },
+  {
+   "t": 57.62,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 57.62,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 57.62,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tst"
+  },
+  {
+   "t": 57.62,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tst"
+  },
+  {
+   "t": 57.62,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 57.62,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 57.62,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tdk"
+  },
+  {
+   "t": 57.62,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tdk"
+  },
+  {
+   "t": 57.62,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 57.62,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 60.92,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "top"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 60.92,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 60.92,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 60.92,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "qt"
+  },
+  {
+   "t": 60.92,
+   "kind": "truncated",
+   "el": "qt",
+   "text": "“So yes or no, was Secretary Bessent telling the truth that "
+  },
+  {
+   "t": 60.92,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "band"
+  },
+  {
+   "t": 60.92,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "lab"
+  },
+  {
+   "t": 60.92,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "lab"
+  },
+  {
+   "t": 60.92,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "vcall"
+  },
+  {
+   "t": 60.92,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "vcall"
+  },
+  {
+   "t": 60.92,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "lab"
+  },
+  {
+   "t": 60.92,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "lab"
+  },
+  {
+   "t": 60.92,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "vevb"
+  },
+  {
+   "t": 60.92,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "vevb"
+  },
+  {
+   "t": 60.92,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tdn"
+  },
+  {
+   "t": 60.92,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tdn"
+  },
+  {
+   "t": 60.92,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 60.92,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 60.92,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tup"
+  },
+  {
+   "t": 60.92,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tup"
+  },
+  {
+   "t": 60.92,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 60.92,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 60.92,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tst"
+  },
+  {
+   "t": 60.92,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tst"
+  },
+  {
+   "t": 60.92,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 60.92,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 60.92,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tdk"
+  },
+  {
+   "t": 60.92,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tdk"
+  },
+  {
+   "t": 60.92,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 60.92,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 65.4,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "top"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 65.4,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 65.4,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 65.4,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "qt"
+  },
+  {
+   "t": 65.4,
+   "kind": "truncated",
+   "el": "qt",
+   "text": "“So yes or no, was Secretary Bessent telling the truth that "
+  },
+  {
+   "t": 65.4,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "band"
+  },
+  {
+   "t": 65.4,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "lab"
+  },
+  {
+   "t": 65.4,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "lab"
+  },
+  {
+   "t": 65.4,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "vcall"
+  },
+  {
+   "t": 65.4,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "vcall"
+  },
+  {
+   "t": 65.4,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "lab"
+  },
+  {
+   "t": 65.4,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "lab"
+  },
+  {
+   "t": 65.4,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "vevb"
+  },
+  {
+   "t": 65.4,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "vevb"
+  },
+  {
+   "t": 65.4,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tdn"
+  },
+  {
+   "t": 65.4,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tdn"
+  },
+  {
+   "t": 65.4,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 65.4,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 65.4,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tup"
+  },
+  {
+   "t": 65.4,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tup"
+  },
+  {
+   "t": 65.4,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 65.4,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 65.4,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tst"
+  },
+  {
+   "t": 65.4,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tst"
+  },
+  {
+   "t": 65.4,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 65.4,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 65.4,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tdk"
+  },
+  {
+   "t": 65.4,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tdk"
+  },
+  {
+   "t": 65.4,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 65.4,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 65.4,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "top"
+   ],
+   "el": "H1"
+  },
+  {
+   "t": 65.4,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "H1"
+  },
+  {
+   "t": 65.4,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "sc"
+  },
+  {
+   "t": 65.4,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "TD"
+  },
+  {
+   "t": 65.4,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "SMALL"
+  },
+  {
+   "t": 65.4,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "TD"
+  },
+  {
+   "t": 65.4,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "SMALL"
+  },
+  {
+   "t": 65.4,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "TD"
+  },
+  {
+   "t": 65.4,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "SMALL"
+  },
+  {
+   "t": 65.4,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "TD"
+  },
+  {
+   "t": 65.4,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "SMALL"
+  },
+  {
+   "t": 65.4,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "TD"
+  },
+  {
+   "t": 65.4,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "SMALL"
+  },
+  {
+   "t": 65.4,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "op"
+  },
+  {
+   "t": 65.4,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "tag"
+  },
+  {
+   "t": 65.4,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "ft"
+  }
+ ],
+ "min_font": {
+  "canvas_px": 22,
+  "el": "SPAN",
+  "text": "Context",
+  "phones": {
+   "320": 6.5,
+   "360": 7.3,
+   "390": 7.9,
+   "430": 8.8
+  }
+ }
+}

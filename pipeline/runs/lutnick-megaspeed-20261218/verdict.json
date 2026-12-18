@@ -1,0 +1,69 @@
+{
+ "verdict": {
+  "score": 2.9,
+  "band": "Mixed Signals",
+  "base": 2.93,
+  "raised": [],
+  "dims": {
+   "framing": 3,
+   "language": 3,
+   "sourcing": 3.5,
+   "fallacies": 2.5,
+   "structure": 2.5
+  },
+  "fallacies": [
+   {
+    "name": "Poisoning the well",
+    "words": "you quoted all sorts of fake news",
+    "def": "Discredits a source before you hear it."
+   }
+  ]
+ },
+ "style_name": "Denies, then dismisses the sources",
+ "summary_text": "The speaker answered no to the question of whether he had refused for months to put Megaspeed on the export blacklist. He said that Treasury Secretary Bessent was wrong when he made his statement on television. The speaker said the senator had quoted what he called fake news and said he was tired of hearing unsourced reports. He said the CBS report was wrong. He did not give his own account of the timeline.",
+ "why": "He gives a direct no, then repeats the label \"fake news, unsourced\" for the reports instead of answering their content, and offers no account of his own.",
+ "line_stats": {
+  "lines": 3,
+  "score": 3,
+  "band": "Mixed Signals",
+  "counts": {
+   "Proportionate": 0,
+   "Grounded": 1,
+   "Mixed Signals": 2,
+   "Running Hot": 0,
+   "Hyperbolic": 0
+  },
+  "hottest": [
+   {
+    "seq": 0,
+    "text": "No, he was wrong when he said that on television, and you quoted all sorts of fake news.",
+    "score": 3.4,
+    "reason": "The blanket label \"all sorts of fake news\" dismisses the questioner's sources instead of answering their specifics."
+   },
+   {
+    "seq": 1,
+    "text": "I'm tired of listening to fake news, unsourced.",
+    "score": 3.4,
+    "reason": "Calling the senator's cited reporting \"fake news\" and saying he is \"tired of\" it sets a dismissive verdict in place of an answer."
+   },
+   {
+    "seq": 2,
+    "text": "The CBS report was wrong.",
+    "score": 2.2,
+    "reason": "A flat verdict, \"was wrong\", given with no specifics, though in plain words."
+   }
+  ],
+  "calmest": []
+ },
+ "cost_usd": 0,
+ "verdict_runs": [
+  2.9,
+  2.9,
+  3.2
+ ],
+ "style_runs": [
+  "Denies, then labels the sources",
+  "Denies, then dismisses the sources",
+  "Denies, then dismisses the source"
+ ]
+}

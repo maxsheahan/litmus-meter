@@ -1,0 +1,23 @@
+spec_diff: spec-v1.json against /home/user/litmus-meter/pipeline/reference/spec-reference-v1.json
+  justified  answer_row: added: {"ducked": 0, "answered": []}  -- D1 duck reading (duck-read.mjs): 0 Ducked of 3 lines
+  justified  card.answers_page: added: "how"  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  card.columns: added: [{"speaker": "Howard Lutnick", "name": "Howard Lutnick", "role": "Secretary of C  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  card.header: added: {"label": "Elizabeth Warren", "text": "Was Secretary Bessent telling the truth t  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  card.pages: added: [{"id": "lines", "title": "Line by line", "at": 0.0}, {"id": "used", "title": "W  -- v63+ card pages; at = seconds after close (the card is not in final.mp4: the spotlight end screen replaces it)
+  justified  card.parts: added: false  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  card.receipts: added: {"Howard Lutnick": []}  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  card.verdict: added: {"Howard Lutnick": {"c": "d", "stamp": "Straight", "line": "0 of 3 played it dow  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  clips: added: [{"speaker": "Elizabeth Warren", "at": 0.0, "question": true, "label": "Elizabet  -- v63 clips array: Warren's question and Lutnick's reply, so every caption sits under its own speaker's name; no cut by LITMUS
+  justified  endcard.note: missing (reference has it)  -- litmusreport.com (Max 2026-12-15; producer.md step 5)
+  justified  endcard.url: "litmustimes.com" -> "litmusreport.com"  -- litmusreport.com (Max 2026-12-15; producer.md step 5)
+  justified  hold.secs: 24.0 -> 18.2  -- build_spec.py --hold-still 12 sets the hold from the card pages; the old report card is not in final.mp4
+  justified  template: "template-meter65.html" -> "template-meter66.html"  -- template-meter66.html, the template producer.md names; the reference file still says 65
+  justified  lines[].chips: line key the reference does not carry  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  lines[].id: line key the reference does not carry  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  lines[].short: line key the reference does not carry  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  justified  lines[].who: line key the reference does not carry  -- template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it
+  unused     deviations['endcard'] (nothing differs there; remove it)
+  unused     deviations['focus'] (nothing differs there; remove it)
+  unused     deviations['lines[].marks'] (nothing differs there; remove it)
+  unused     deviations['report.speakers'] (nothing differs there; remove it)
+PASS: 0 unjustified or failing, 17 justified
