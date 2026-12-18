@@ -29,6 +29,12 @@ class T(unittest.TestCase):
         self.assertTrue(any("rubric" in b for b in package_problems(GOOD, video=v, check_rubric=True)))
         self.assertFalse(any("rubric" in b for b in package_problems(GOOD, video=v, check_rubric=False)))
 
+    def test_ad_is_exempt_from_the_shorts_rubric_but_an_unnamed_format_is_not(self):
+        import tempfile, os
+        v = os.path.join(tempfile.mkdtemp(), "ad.mp4"); open(v, "wb").write(b"x")
+        self.assertFalse(any("rubric" in b for b in package_problems(dict(GOOD, rubric="ad"), video=v)))
+        self.assertTrue(any("rubric" in b for b in package_problems(dict(GOOD, rubric="trailer"), video=v)))
+
     # Site step (Max 2026-12-15): a held upload names its story so the same turn puts it on the page.
     def test_held_upload_without_story_refused(self):
         bad = package_problems(GOOD, env={"LITMUS_UPLOAD_HOLD": "1"})
