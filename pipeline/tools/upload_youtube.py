@@ -92,7 +92,7 @@ def site_entry(pkg, vid, published):
 
 
 OWN_RUBRIC = ("headlines", "deep-dive")                # graded by their own rubric (plugins/litmus/skills/<name>/rubric.md)
-NO_RUBRIC_YET = ("countdown", "long-form")             # formats the Shorts rubric does not cover; named, so an exemption is a decision
+NO_RUBRIC_YET = ("countdown", "long-form", "ad")             # formats the Shorts rubric does not cover; named, so an exemption is a decision
 RUBRIC_A_FROM = "shorts-rubric/1"
 
 
@@ -100,7 +100,7 @@ def rubric_problems(pkg, video):
     """Max 2026-12-17: "The deep dive has a rubric and a grade. It has to reach an A to get published. Do we have anything like
     this for these shorts?" A Short uploads only with a rubric.json beside it (pipeline/shorts/shorts_rubric.py) that is an A, has no
     zero and no unmeasured row, and was graded on THESE bytes. A package for a format with its own graded rubric says so:
-    "rubric": "headlines" or "deep-dive"; formats with none yet say "rubric": "countdown" or "long-form". No other override."""
+    "rubric": "headlines" or "deep-dive"; formats with none yet say "rubric": "countdown", "long-form" or "ad" (Max 2026-12-17: the 60 s LITMUS ad is exempt, like the headlines and deep-dive packages). No other override."""
     import hashlib
     declared = str(pkg.get("rubric", "")).strip().lower()
     if declared in OWN_RUBRIC + NO_RUBRIC_YET:
