@@ -121,6 +121,9 @@ the dark facts card). The old story-card path (story_video.mjs, brief.json, line
    `python3 pipeline/tools/portraits.py $R "<each name on the page's spine>" > $R/portraits.json` then
    `python3 pipeline/headlines/autofill.py $R/production.json <page.html> $R/portraits.json` (sets the facts beat `who` and `people`).
    A person with no portrait stops the run at the polish gate: ALERT with the names, never ship without a face.
+   **Cold open (Max 2026-12-18, every Deep Dive video):** production.json carries `"cold_open": {"clip": "<url>", "start": <s>, "secs": 3-5, "label": "<lower third>", "source": "<host>"}`
+   (add `"whole": true` to let one whole spoken announcement run to 15 s): public footage of the key moment from house.gov, senate.gov, whitehouse.gov or DVIDS, never YouTube or C-SPAN.
+   No clean clip: `still` + `quote`. Neither: `{"skip": "<why>"}`. A production.json with no `cold_open` block fails run.py at step 8.5: ALERT, never ship without one.
 
 ## Step B: build, upload (same task, after step A)
 

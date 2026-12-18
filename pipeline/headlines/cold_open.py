@@ -5,7 +5,8 @@ audio begins with the bed at file 0, so prefixing the clip makes the single onse
 
 Sources: public-domain / US-government footage reachable from the cloud (house.gov, senate.gov, whitehouse.gov, DVIDS). Never
 YouTube or C-SPAN. No clean clip: a still with a quote card, and the result says so. No still either: mode "none" with a note.
-Nothing here ever fails the whole video; check() only fails a cold open that is present but wrong.
+A cold open that is present but wrong fails the run, and so does a production.json with no "cold_open" block (Max 2026-12-18:
+every Deep Dive video gets one): write the block, or {"skip": "<why>"} when no clip or still exists.
 
 production.json:  "cold_open": {"clip": "<url|path>", "start": 12.0, "secs": 4.0, "label": "House overrides veto, 415-5",
                   "source": "house.gov", "still": "<url|path>", "quote": "<the line>"}
@@ -121,12 +122,17 @@ def problems(res, onset):
     return out
 
 
+def missing_spec(spec):
+    """The failure text when production.json has no cold_open block (Max 2026-12-18: every Deep Dive video gets one), else None."""
+    if spec: return None
+    return 'cold_open: production.json has no "cold_open" block; add {"clip", "start", "secs", "label", "source"} (or a still + quote), or {"skip": "<why>"}'
+
+
 def main():
     if len(sys.argv) < 3: print(__doc__); sys.exit(2)
     work, prod_p = sys.argv[1:3]
     spec = json.load(open(prod_p)).get("cold_open")
-    if not spec:
-        print("cold_open: none in production.json; skipped (note it there with \"cold_open\": {\"skip\": \"why\"})"); return
+    if not spec: sys.exit(missing_spec(None))
     if spec.get("skip"):
         json.dump({"mode": "none", "note": spec["skip"], "secs": 0.0}, open(os.path.join(work, "cold_open.json"), "w")); return
     res = attach(work, spec)
