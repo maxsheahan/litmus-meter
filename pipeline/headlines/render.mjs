@@ -6,7 +6,9 @@
 // Writes <work-dir>/thumb.jpg (+ .stamp.json), layers/, thumb-frame.png (the stage at the thumbnail moment),
 // stills/*.jpg (one per beat, the payoff and the sign-off), silent.mp4, render.json.
 import { createRequire } from "node:module";
-import { readFileSync, writeFileSync, mkdirSync, mkdtempSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, readdirSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { renderPieces } from "./chunks.mjs";
 import { execFileSync, spawn } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join, resolve, dirname } from "node:path";
@@ -110,18 +112,34 @@ for (const [n, t] of stills) { await p.evaluate((x) => frame(x), t); await p.scr
 if (fails.length) { await browser.close(); console.error("render: FAIL\n  " + fails.join("\n  ")); process.exit(1); }
 
 // ---- video (silent; mix.py adds the bed and the voice)
+// Rendered in CHUNK-second pieces. A piece is keyed by what it shows (the stage DOM at each of its frames + the css, stage
+// and every asset/layer byte), so a re-run after a gate failure re-renders only the pieces whose picture changed
+// (Max 2026-12-18: three full 2.5 min renders for three small fixes). The pieces are joined with a stream copy.
+const CHUNK = 5;
+let reused = 0, drawn = 0;
 if (!NO_VIDEO) {
-  const N = Math.round(tl.total * FPS), out = join(work, "silent.mp4");
-  const ff = spawn("ffmpeg", ["-v", "error", "-y", "-f", "image2pipe", "-framerate", String(FPS), "-c:v", "mjpeg", "-i", "-", "-vf", "scale=in_range=jpeg:out_range=tv,format=yuv420p",
-    "-c:v", "libx264", "-crf", "16", "-r", String(FPS), "-movflags", "+faststart", out], { stdio: ["pipe", "inherit", "inherit"] });
-  for (let f = 0; f < N; f++) {
-    await p.evaluate((x) => frame(x), f / FPS);
-    const buf = await p.screenshot({ type: "jpeg", quality: 92 });
-    if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once("drain", r));
-  }
-  ff.stdin.end(); const code = await new Promise((r) => ff.on("close", r));
-  if (code) { console.error("render: ffmpeg failed"); process.exit(1); }
+  const N = Math.round(tl.total * FPS), out = join(work, "silent.mp4"), CD = join(work, "chunks");
+  const base = createHash("sha1");
+  for (const f of [join(here, "stage.html"), join(here, "video.css")]) { try { base.update(readFileSync(f)); } catch {} }
+  for (const d of [join(work, "assets"), L]) { try { for (const n of readdirSync(d).sort()) base.update(n).update(readFileSync(join(d, n))); } catch {} }
+  const r = await renderPieces({ N, FPS, CHUNK, dir: CD, baseKey: base.digest("hex"),
+    frameKey: async (f) => { await p.evaluate((x) => frame(x), f / FPS); return p.evaluate(() => document.body.innerHTML); },
+    draw: async (c0, c1, tmp) => {
+      const ff = spawn("ffmpeg", ["-v", "error", "-y", "-f", "image2pipe", "-framerate", String(FPS), "-c:v", "mjpeg", "-i", "-", "-vf", "scale=in_range=jpeg:out_range=tv,format=yuv420p",
+        "-c:v", "libx264", "-crf", "16", "-r", String(FPS), "-f", "mp4", tmp], { stdio: ["pipe", "inherit", "inherit"] });
+      for (let f = c0; f < c1; f++) {
+        await p.evaluate((x) => frame(x), f / FPS);
+        const buf = await p.screenshot({ type: "jpeg", quality: 92 });
+        if (!ff.stdin.write(buf)) await new Promise((res) => ff.stdin.once("drain", res));
+      }
+      ff.stdin.end(); const code = await new Promise((res) => ff.on("close", res));
+      if (code) { console.error("render: ffmpeg failed"); process.exit(1); }
+    } });
+  drawn = r.drawn.length; reused = r.reused.length;
+  const list = join(CD, "list.txt"); writeFileSync(list, r.files.map((f) => `file '${f}'`).join("\n"));
+  execFileSync("ffmpeg", ["-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", list, "-c", "copy", "-movflags", "+faststart", out]);
+  console.error(`render: pieces drawn at ${r.drawn.join(", ") || "none"} s; ${reused} reused`);
 }
 await browser.close();
 writeFileSync(join(work, "render.json"), JSON.stringify({ total: tl.total, checked_moments: T.length, stills: stills.map((s) => s[0]) }, null, 1));
-console.log(JSON.stringify({ render: "PASS", total: tl.total, checked: T.length, video: !NO_VIDEO }));
+console.log(JSON.stringify({ render: "PASS", total: tl.total, checked: T.length, video: !NO_VIDEO, pieces_drawn: drawn, pieces_reused: reused }));
