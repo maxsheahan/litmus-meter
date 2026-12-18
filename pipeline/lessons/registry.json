@@ -1683,6 +1683,33 @@
     "videos",
     "threads"
    ]
+  },
+  {
+   "id": "2026-12-18-every-tiktok-cover-looks-different-from-the-last-14-days",
+   "title": "Every TikTok cover looks different from every cover of the last 14 days: layout look, colours and a perceptual hash are measured, and stage and verify refuse a near match",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/cover_gate.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/videos_page.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_cover_gate.py",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "shorts",
+    "videos",
+    "threads"
+   ]
   }
  ]
 }
