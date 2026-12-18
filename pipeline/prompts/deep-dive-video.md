@@ -7,7 +7,7 @@ reads it": the LITMUS anchor voice narrates THIS format only. Every other format
 The video is built from the paper's own cards page, so it needs no footage and no clip download. **One scheduled task
 builds it ("LITMUS Deep Dive video", LITMUS Shorts environment, which holds the YouTube upload token and the voice key;
 Max 2026-12-18: "the only things I want automated are the deep dive on the paper and the deep dive video").** It starts at
-07:30 Pacific, after the paper run has merged the cards page, builds, voices, and uploads UNLISTED with the hold tag. It
+06:30 Pacific (Max 2026-12-18: run earlier), waits in Step A 0 until the paper run has merged the cards page, then builds, voices, and uploads UNLISTED with the hold tag. It
 never makes anything public, never adds the site entry and never cross-posts: Max's OK does that. A failure is an ALERT
 that names the step. Retired 2026-12-18 (dead paths, removed): the paper task's Part A hand-off to the vault
 (`Resources/litmus-deep-dive/<date>.json`), the 02:13 Short task's step 3b, `find_shorts --slot deep-dive`, and the
