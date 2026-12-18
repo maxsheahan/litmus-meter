@@ -17,7 +17,7 @@ Items (each PASS / FAIL with what was measured):
  S6 loudness -14 to -15 LUFS, true peak at or under -1.5 dBTP
  S7 music under the end card to the end (end_tail.py none) unless narration was used (then end_tail.py with the vo dir)
  S8 Just the facts (Max 2026-12-17): the intro data carries valid sourced justFacts (pipeline/tools/facts_block.py), the render's hold is the rule's
-    (words/5 + 0.7 s after a 0.2 s fade, in whole beats), and in the finished file the card is drawn: paper-coloured frame with ink text
+    (words/5 + 0.7 s after a 0.2 s fade, in whole beats), and in the finished file the card is drawn: paper-coloured frame with ink text, or (Max 2026-12-18, the default) a near-black frame with light text,
     for the whole dwell, matching the intro's own render. N/A only for the pieces made before the rule (facts_block.EXEMPT_SHORT_PATTERNS)
 Exit 0 all PASS, 1 any FAIL, 2 usage or missing input."""
 import json, os, re, subprocess, sys
@@ -88,13 +88,14 @@ def facts_item(final, intro_path, info, idata, names):
         if f is None:
             continue
         paper = float((f > 225).mean()); ink = float((f < 90).mean())
-        if paper >= 0.80 and ink >= 0.004:
+        night = float((f < 30).mean()); light = float((f > 200).mean())   # the dark card (Max 2026-12-18): near-black frame with light type
+        if (paper >= 0.80 and ink >= 0.004) or (night >= 0.80 and light >= 0.004):
             ok_t.append(float(t))
     shown = (max(ok_t) - min(ok_t) + 1.0 / 6) if ok_t else 0.0
     same_ = [frame_b(final, (t0 + t1) / 2), frame_b(intro_path, (t0 + t1) / 2)]
     diff = float(np.abs(same_[0] - same_[1]).mean()) if all(x is not None for x in same_) else 99.0
     ok = len(ok_t) == len(ts) and shown + 0.001 >= need and diff < 12
-    return ok, "card drawn %.2f s of the %.2f s dwell (%d of %d frames paper with ink, window %.2f-%.2f s); mid-window luma diff vs the intro's own render %.1f; hold %.3f s = whole beats" % (shown, need, len(ok_t), len(ts), t0, t1, diff, hold)
+    return ok, "card drawn %.2f s of the %.2f s dwell (%d of %d frames paper-with-ink or dark-with-light, window %.2f-%.2f s); mid-window luma diff vs the intro's own render %.1f; hold %.3f s = whole beats" % (shown, need, len(ok_t), len(ts), t0, t1, diff, hold)
 
 
 

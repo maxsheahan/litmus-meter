@@ -11,11 +11,12 @@ IDATA = {"asked": "Did you say so?", "last": "Lutnick", "justFacts": JF}
 START = 5.3
 
 
-def video(path, card_secs, total=None, with_card=True):
+def video(path, card_secs, total=None, with_card=True, dark=False):
     """dark intro for START s, then a paper frame with ink text for card_secs (what intro_render draws), at 1080x1920 30 fps"""
     hold = fb.short_hold(JF)
     total = total or START + hold
-    flt = "color=c=0x2a2d33:s=1080x1920:r=30:d=%s[a];color=c=0xF1F0ED:s=1080x1920:r=30:d=%s,drawbox=x=60:y=330:w=780:h=200:color=0x1E1F22:t=fill[b];[a][b]concat=n=2:v=1:a=0" % (START, card_secs if with_card else 0.1)
+    bg, fg = ("0x0F1014", "0xFFFFFF") if dark else ("0xF1F0ED", "0x1E1F22")
+    flt = "color=c=0x2a2d33:s=1080x1920:r=30:d=%s[a];color=c=%s:s=1080x1920:r=30:d=%s,drawbox=x=60:y=330:w=780:h=200:color=%s:t=fill[b];[a][b]concat=n=2:v=1:a=0" % (START, bg, card_secs if with_card else 0.1, fg)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "nullsrc=s=16x16", "-filter_complex", flt, "-c:v", "libx264", "-pix_fmt", "yuv420p", "-t", str(total), path], check=True)
 
 
@@ -34,6 +35,12 @@ class S8(unittest.TestCase):
 
     def test_card_drawn_for_its_dwell_passes(self):
         video(self.f, fb.short_hold(JF)); ok, note = self.run_(info()); self.assertTrue(ok, note)
+
+    def test_dark_card_drawn_for_its_dwell_passes(self):
+        video(self.f, fb.short_hold(JF), dark=True); ok, note = self.run_(info()); self.assertTrue(ok, note)
+
+    def test_dark_card_up_too_briefly_fails(self):
+        video(self.f, 1.0, total=START + fb.short_hold(JF), dark=True); ok, note = self.run_(info()); self.assertFalse(ok)
 
     def test_hold_is_whole_beats_with_the_fade(self):
         h = fb.short_hold(JF); self.assertAlmostEqual(h / fb.BEAT, round(h / fb.BEAT), places=1); self.assertGreaterEqual(h, fb.short_dwell(JF) + fb.FADE)
