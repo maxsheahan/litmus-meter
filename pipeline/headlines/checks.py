@@ -79,6 +79,15 @@ def polish_checks(work, tl, bed, J, res):
     return out
 
 
+def beat_at(tl, t):
+    """The beat on screen at t seconds, so a gate failure names what to fix (only that 5 s piece re-renders)."""
+    best = None
+    for b in tl.get("beats", []):
+        ts = [it["tin"] for it in b.get("items", []) if "tin" in it]
+        if ts and min(ts) <= t + 0.05: best = b.get("id")
+    return best or "opening"
+
+
 def main():
     if len(sys.argv) < 2:
         print(__doc__); sys.exit(2)
@@ -104,14 +113,14 @@ def main():
     bg = np.frombuffer(subprocess.check_output(["ffmpeg", "-v", "error", "-i", J("layers", "bg.png"), "-vf", f"scale={W}:{H},format=gray", "-f", "rawvideo", "-"]), np.uint8).reshape(H, W)
     blanks, frozen, frozen_at, thin, thin_at, thin_worst = scan(J("silent.mp4"), bg)
     res.update(sparse_longest=round(thin, 2), sparse_at=thin_at, fill_min=thin_worst)
-    if thin > DENSITY_MAX_SECS: fails.append(f"sparse screen: under {DENSITY_MIN:.0%} of the safe box drawn for {thin:.1f} s from {thin_at} s (limit {DENSITY_MAX_SECS}); add a graphic, a bigger quote or a payoff card")
+    if thin > DENSITY_MAX_SECS: fails.append(f"sparse screen: under {DENSITY_MIN:.0%} of the safe box drawn for {thin:.1f} s from {thin_at} s, beat {beat_at(tl, thin_at)} (limit {DENSITY_MAX_SECS}); add a graphic, a bigger quote or a payoff card")
     # TikTok format: 1080x1920 (9:16) and under the length limit
     pr = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height:format=duration", "-of", "json", J("final.mp4")]))
     res["format"] = f"{pr['streams'][0]['width']}x{pr['streams'][0]['height']}"
     if res["format"] != "1080x1920": fails.append(f"final.mp4 is {res['format']}, TikTok needs 1080x1920 (9:16)")
     if float(pr["format"]["duration"]) > MAX_SECS: fails.append(f"final.mp4 runs {float(pr['format']['duration']):.1f} s, over {MAX_SECS:.0f} s")
     res.update(blank_frames=blanks[:20], blank_count=len(blanks), longest_frozen=round(frozen, 2), frozen_at=frozen_at)
-    if blanks: fails.append(f"{len(blanks)} blank frames (under {BLANK_MIN:.0%} of the safe box drawn), first at {blanks[0]} s")
+    if blanks: fails.append(f"{len(blanks)} blank frames (under {BLANK_MIN:.0%} of the safe box drawn), first at {blanks[0]} s, beat {beat_at(tl, blanks[0])}; fix that beat and re-run with --from 7 (only its 5 s piece re-renders)")
     if frozen > FROZEN_MAX: fails.append(f"nothing moves for {frozen:.2f} s from {frozen_at} s (limit {FROZEN_MAX})")
     elif frozen > FROZEN_TARGET: res["warning"] = f"frozen {frozen:.2f} s from {frozen_at} s (target {FROZEN_TARGET})"
     d = image_diff(J("thumb.jpg"), J("thumb-frame.png"))

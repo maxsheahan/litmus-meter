@@ -10,7 +10,7 @@ Usage: python3 run.py <production.json> --work <dir> --review <dir> [--fonts <fo
   3  capture.mjs           the page's graphics with the video stylesheet
   4  voice.py              the anchor's lines (cached by text: unchanged lines are never re-billed)
   5-6 plan.py              beat grid, cues, fixed closing beat, sign-off
-  7  render.mjs            thumbnail (thumb_card), opening layers, safe-box checks, silent video
+  7  render.mjs            (silent video in cached 5 s pieces: a re-run redraws only pieces whose picture changed, never the whole body) thumbnail (thumb_card), opening layers, safe-box checks, silent video
   8  checks.py             mix + blank / frozen / first word / tail / loudness / sign-off / thumbnail = opening
   8b cold_open.py          3-5 s of public footage (or a still with a quote card) before the hook; the theme starts once after it
   9  review.py             the review page with the exact thumbnail that uploads

@@ -351,3 +351,23 @@ class JustTheFacts(unittest.TestCase):
         self.assertFalse(any("Just the facts" in e for e in cp.check(p)[0]))
         p["id"], p["date"] = "t", "2026-12-16"
         self.assertFalse(any("Just the facts" in e for e in cp.check(p)[0]))
+
+
+class TestPieceCache(unittest.TestCase):
+    """render.mjs draws only the 5 s pieces whose picture changed (chunks.mjs); a full re-render after a gate fix is the bug."""
+    def run_pieces(self, d, changed_at):
+        js = f"""import {{ renderPieces }} from {json.dumps('file://' + os.path.join(HERE, 'chunks.mjs'))};
+import {{ writeFileSync }} from 'node:fs';
+const r = await renderPieces({{ N: 900, FPS: 30, CHUNK: 5, baseKey: 'k', dir: {json.dumps(d)},
+  frameKey: async (f) => (f === {changed_at} ? 'changed' : 'same') + Math.floor(f / 150),
+  draw: async (a, b, tmp) => writeFileSync(tmp, 'x') }});
+console.log(JSON.stringify([r.drawn, r.reused.length]));"""
+        import subprocess
+        return json.loads(subprocess.run(["node", "--input-type=module", "-e", js], capture_output=True, text=True, check=True).stdout)
+
+    def test_second_run_redraws_only_the_changed_piece(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(self.run_pieces(d, -1), [[0, 5, 10, 15, 20, 25], 0])
+            self.assertEqual(self.run_pieces(d, -1), [[], 6])
+            self.assertEqual(self.run_pieces(d, 22 * 30), [[20], 5])  # a fix at 22 s redraws the 20-25 s piece only
