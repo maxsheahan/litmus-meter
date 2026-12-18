@@ -110,7 +110,14 @@ the dark facts card). The old story-card path (story_video.mjs, brief.json, line
    `litmus-client/src/components/deepdive/data/<date>.json` is on main (the paper's step 8 merges it) and
    `git fetch origin claude/daily-build-<date>` shows `daily-builds/<date>.tgz`; until 09:15 Pacific, then ALERT
    `Deep Dive video <date>: no cards page by 09:15` and stop. The cards file must have no `fallback` or plain-template
-   marker; if the paper HELD, say so and stop. The page's `justFacts`, played-down block, headlines and `coverage` are the
+   marker; if the paper HELD, say so and stop. **Alignment gates (Max 2026-12-18: the video must match the paper's Deep Dive, in the right format, with all its sources).** Before
+   any voice or render, in litmus-private on that same main: `node scripts/check-deepdive-cards.mjs <the tgz's built site> <date>` must say ok;
+   `cd litmus-client && npx vitest run src/gates/deepDiveSkill.gate.test.ts` must pass (cards format, `coverage` record with
+   floor, passes and reads, missing outlets named). Any failure: ALERT `Deep Dive video <date>: page failed <gate>` and stop; never
+   build from a page the paper's own gates refuse. Record `sha256sum` of `data/<date>.json`; re-read it right before the upload (later
+   same-day builds re-gather the Deep Dive and add sources): if it changed, rebuild from the new page, never upload a video that
+   no longer matches. Say in the report which outlets the page named missing, so the video and page agree on its sources.
+   The page's `justFacts`, played-down block, headlines and `coverage` are the
    numbers the video says: copy them, never recount. With fewer than 3 scored reports: `deep-dive video: skipped, only <n> reports` (not an ALERT).
 1. **Standalone page.** Build the page the video captures from: `litmus-private scripts/deep-dive-standalone.mjs <date> <snapshot> <out.html>`
    (run.py does this itself when `production.page.html` is absent).
