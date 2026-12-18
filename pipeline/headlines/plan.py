@@ -200,6 +200,20 @@ def build(prod, voice, meta):
     }
 
 
+def _faces(prod, work):
+    """People's portraits for the facts card: each cropped square (top-weighted) to 300 px under <work>/assets/faces."""
+    from PIL import Image
+    out, d = [], os.path.join(work, "assets", "faces")
+    for p in prod.get("people", []):
+        if not os.path.exists(p.get("photo", "")): continue
+        os.makedirs(d, exist_ok=True)
+        im = Image.open(p["photo"]).convert("RGB"); w, h = im.size; s = min(w, h)
+        im = im.crop(((w - s) // 2, 0, (w - s) // 2 + s, s)).resize((300, 300))
+        fn = p["name"].split()[-1].lower() + ".jpg"; im.save(os.path.join(d, fn), quality=90)
+        out.append({"name": p["name"], "src": "faces/" + fn})
+    return out
+
+
 def main():
     if len(sys.argv) != 3:
         print(__doc__); sys.exit(2)
@@ -208,6 +222,7 @@ def main():
     meta = json.load(open(os.path.join(work, "assets", "meta.json")))
     try:
         tl = build(prod, voice, meta)
+        tl["faces"] = _faces(prod, work)
     except PlanError as e:
         sys.exit(f"plan: {e}")
     import rubric

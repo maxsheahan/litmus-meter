@@ -25,11 +25,14 @@ def dwell_need(n_words):
     return round(max(FLOOR, n_words / WPS + PAD), 2)
 
 
+def length_waived(tl, secs):
+    w = tl.get("length_waiver") or {}
+    return bool(w.get("by") == "Max" and str(w.get("words", "")).strip() and float(w.get("max_secs", 0)) >= secs)
+
+
 def length_problems(tl):
     """Over 90 s fails unless Max's own quoted words waive it for this cut, with a ceiling in seconds at or above the length (lesson 2026-12-17)."""
-    w = tl.get("length_waiver") or {}
-    waived = w.get("by") == "Max" and str(w.get("words", "")).strip() and float(w.get("max_secs", 0)) >= tl["total"]
-    return [] if tl["total"] <= MAX_SECS or waived else [f"{tl['total']:.1f} s is over the {MAX_SECS:.0f} s TikTok limit"]
+    return [] if tl["total"] <= MAX_SECS or length_waived(tl, tl["total"]) else [f"{tl['total']:.1f} s is over the {MAX_SECS:.0f} s TikTok limit"]
 
 
 def lint_timeline(tl):

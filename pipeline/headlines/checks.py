@@ -30,6 +30,7 @@ DIFF, BLANK_MIN, PICKUP = 40, 0.004, 0.465 + 0.1  # first downbeat + the title's
 # a sparse screen: less than 18% of the safe box drawn for over 1.0 s (Max 2026-12-17; G20 v4 never drops under 21%, the
 # first veto cut sat at 13-17% for 6 s). The title hold is exempt, it is the thumbnail.
 DENSITY_MIN, DENSITY_MAX_SECS, DENSITY_FROM = 0.18, 1.0, 2.0
+import rubric  # noqa: E402  (length waiver: Max's quoted words for one cut)
 MAX_SECS = 90.0
 MOVED_PX, MOVED_MIN, FROZEN_TARGET, FROZEN_MAX = 16, 30, 2.4, 3.0  # a frame 'moves' when 30+ quarter-size pixels change by 16+ levels
 
@@ -109,7 +110,7 @@ def main():
     pr = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height:format=duration", "-of", "json", J("final.mp4")]))
     res["format"] = f"{pr['streams'][0]['width']}x{pr['streams'][0]['height']}"
     if res["format"] != "1080x1920": fails.append(f"final.mp4 is {res['format']}, TikTok needs 1080x1920 (9:16)")
-    if float(pr["format"]["duration"]) > MAX_SECS: fails.append(f"final.mp4 runs {float(pr['format']['duration']):.1f} s, over {MAX_SECS:.0f} s")
+    if float(pr["format"]["duration"]) > MAX_SECS and not rubric.length_waived(tl, float(pr["format"]["duration"])): fails.append(f"final.mp4 runs {float(pr['format']['duration']):.1f} s, over {MAX_SECS:.0f} s")
     res.update(blank_frames=blanks[:20], blank_count=len(blanks), longest_frozen=round(frozen, 2), frozen_at=frozen_at)
     if blanks: fails.append(f"{len(blanks)} blank frames (under {BLANK_MIN:.0%} of the safe box drawn), first at {blanks[0]} s")
     if frozen > FROZEN_MAX: fails.append(f"nothing moves for {frozen:.2f} s from {frozen_at} s (limit {FROZEN_MAX})")
