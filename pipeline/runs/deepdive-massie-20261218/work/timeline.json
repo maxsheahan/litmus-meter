@@ -1,6 +1,6 @@
 {
- "total": 103.777,
- "beats_total": 157,
+ "total": 93.201,
+ "beats_total": 141,
  "bt": 0.661,
  "b0": 0.465,
  "stack": [
@@ -30,47 +30,47 @@
    "secs": 16.817,
    "beats_at": 8
   },
-  "b1": {
+  "b2": {
    "start": 23.135,
    "vs": 23.435,
-   "end": 46.27,
-   "secs": 21.972,
+   "end": 31.728,
+   "secs": 7.568,
    "beats_at": 35
   },
-  "b2": {
-   "start": 46.27,
-   "vs": 46.57,
-   "end": 58.168,
-   "secs": 10.799,
-   "beats_at": 70
-  },
   "b3": {
-   "start": 58.168,
-   "vs": 58.468,
-   "end": 71.388,
+   "start": 31.728,
+   "vs": 32.028,
+   "end": 44.948,
    "secs": 11.92,
-   "beats_at": 88
+   "beats_at": 48
+  },
+  "b1": {
+   "start": 44.948,
+   "vs": 45.248,
+   "end": 60.812,
+   "secs": 14.406,
+   "beats_at": 68
   },
   "b4": {
-   "start": 71.388,
-   "vs": 71.688,
-   "end": 83.286,
+   "start": 60.812,
+   "vs": 61.112,
+   "end": 72.71,
    "secs": 10.69,
-   "beats_at": 108
+   "beats_at": 92
   },
   "b5": {
-   "start": 83.286,
-   "vs": 83.586,
-   "end": 98.489,
+   "start": 72.71,
+   "vs": 73.01,
+   "end": 87.913,
    "secs": 14.126,
-   "beats_at": 126
+   "beats_at": 110
   },
   "signoff": {
-   "start": 98.489,
-   "vs": 98.789,
-   "end": 103.777,
+   "start": 87.913,
+   "vs": 88.213,
+   "end": 93.201,
    "secs": 3.37,
-   "beats_at": 149
+   "beats_at": 133
   }
  },
  "beats": [
@@ -164,13 +164,69 @@
    "who": 4
   },
   {
-   "id": "b1",
+   "id": "b2",
    "start": 23.135,
-   "end": 46.27,
+   "end": 31.728,
    "items": [
     {
      "tin": 23.135,
-     "tout": 38.483,
+     "tout": 31.728,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "The man Trump got voted out of Congress, Rep. Thomas Massie, led the bill that beat him.",
+     "cite": ""
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "start": 31.728,
+   "end": 44.948,
+   "items": [
+    {
+     "tin": 31.728,
+     "tout": 44.948,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "He led both Epstein bills, and he is leaving Congress next month after losing his primary to a Trump-endorsed challenger.",
+     "cite": ""
+    },
+    {
+     "tin": 32.368,
+     "tout": 44.948,
+     "fx": "up",
+     "center": false,
+     "kind": "strip",
+     "html": "21 of 127 say Massie led it"
+    },
+    {
+     "tin": 33.952,
+     "tout": 44.948,
+     "fx": "up",
+     "center": false,
+     "kind": "strip",
+     "html": "47 of 127 name him at all"
+    },
+    {
+     "tin": 37.96,
+     "tout": 44.948,
+     "fx": "up",
+     "center": false,
+     "kind": "strip",
+     "html": "17 of 127: first override of his second term"
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "start": 44.948,
+   "end": 60.812,
+   "items": [
+    {
+     "tin": 44.948,
+     "tout": 54.532,
      "fx": "up",
      "center": false,
      "kind": "img",
@@ -186,15 +242,15 @@
        "y": 188.1,
        "w": 161.4,
        "h": 44.2,
-       "t": 29.443
+       "t": 50.261
       }
      ],
      "minfont": 33.8,
      "src_w": 1600
     },
     {
-     "tin": 30.617,
-     "tout": 41.657,
+     "tin": 51.413,
+     "tout": 56.962,
      "fx": "up",
      "center": false,
      "kind": "img",
@@ -203,22 +259,13 @@
      "w": 800,
      "h": 268.5,
      "crop": 0.0,
-     "hls": [
-      {
-       "kind": "u",
-       "x": 36.4,
-       "y": 188.1,
-       "w": 426.0,
-       "h": 44.2,
-       "t": 32.544
-      }
-     ],
+     "hls": [],
      "minfont": 33.8,
      "src_w": 1600
     },
     {
-     "tin": 36.285,
-     "tout": 41.657,
+     "tin": 52.448,
+     "tout": 56.962,
      "fx": "up",
      "center": false,
      "kind": "quote",
@@ -226,8 +273,8 @@
      "cite": ""
     },
     {
-     "tin": 38.483,
-     "tout": 46.27,
+     "tin": 54.532,
+     "tout": 60.812,
      "fx": "up",
      "center": false,
      "kind": "img",
@@ -243,15 +290,15 @@
        "y": 150.1,
        "w": 133.9,
        "h": 44.2,
-       "t": 40.44
+       "t": 55.746
       }
      ],
      "minfont": 33.8,
      "src_w": 1600
     },
     {
-     "tin": 41.657,
-     "tout": 46.27,
+     "tin": 56.962,
+     "tout": 60.812,
      "fx": "up",
      "center": false,
      "kind": "img",
@@ -267,7 +314,7 @@
        "y": 128.6,
        "w": 165.5,
        "h": 44.2,
-       "t": 44.804
+       "t": 58.8
       }
      ],
      "minfont": 33.8,
@@ -276,77 +323,21 @@
    ]
   },
   {
-   "id": "b2",
-   "start": 46.27,
-   "end": 58.168,
-   "items": [
-    {
-     "tin": 46.27,
-     "tout": 58.168,
-     "fx": "up",
-     "center": false,
-     "kind": "quote",
-     "html": "The man Trump got voted out of Congress, Rep. Thomas Massie, led the bill that beat him.",
-     "cite": ""
-    }
-   ]
-  },
-  {
-   "id": "b3",
-   "start": 58.168,
-   "end": 71.388,
-   "items": [
-    {
-     "tin": 58.168,
-     "tout": 71.388,
-     "fx": "up",
-     "center": false,
-     "kind": "quote",
-     "html": "The man Trump got voted out of Congress, Rep. Thomas Massie, led the bill that beat him. How many reports told you that?",
-     "cite": ""
-    },
-    {
-     "tin": 58.808,
-     "tout": 71.388,
-     "fx": "up",
-     "center": false,
-     "kind": "strip",
-     "html": "21 of 127 say Massie led it"
-    },
-    {
-     "tin": 60.392,
-     "tout": 71.388,
-     "fx": "up",
-     "center": false,
-     "kind": "strip",
-     "html": "47 of 127 name him at all"
-    },
-    {
-     "tin": 64.4,
-     "tout": 71.388,
-     "fx": "up",
-     "center": false,
-     "kind": "strip",
-     "html": "17 of 127: first override of his second term"
-    }
-   ]
-  },
-  {
    "id": "b4",
-   "start": 71.388,
-   "end": 83.286,
+   "start": 60.812,
+   "end": 72.71,
    "items": [
     {
-     "tin": 71.388,
-     "tout": 83.286,
+     "tin": 60.812,
+     "tout": 72.71,
      "fx": "up",
      "center": false,
      "kind": "strip",
      "html": "15 of 117 played it down"
     },
     {
-     "tin": 71.388,
-     "tout": 83.286,
+     "tin": 60.812,
+     "tout": 72.71,
      "fx": "up",
      "center": false,
      "kind": "img",
@@ -360,8 +351,8 @@
      "src_w": 1600
     },
     {
-     "tin": 77.839,
-     "tout": 83.286,
+     "tin": 67.263,
+     "tout": 72.71,
      "fx": "up",
      "center": false,
      "kind": "strip",
@@ -371,12 +362,12 @@
   },
   {
    "id": "b5",
-   "start": 83.286,
-   "end": 98.489,
+   "start": 72.71,
+   "end": 87.913,
    "items": [
     {
-     "tin": 83.286,
-     "tout": 86.564,
+     "tin": 72.71,
+     "tout": 75.988,
      "fx": "up",
      "center": false,
      "kind": "quote",
@@ -387,8 +378,8 @@
      "kind": "pull",
      "html": "it\u2019s a terrible bill with, I think, bad intent behind it. But that\u2019s the will of the House.",
      "cite": "Speaker Mike Johnson \u00b7 after the vote",
-     "tin": 86.564,
-     "tout": 94.318,
+     "tin": 75.988,
+     "tout": 83.742,
      "fx": "up",
      "center": false
     }
@@ -411,20 +402,20 @@
    "beat Trump."
   ],
   "hot": 3,
-  "tin": 94.368,
-  "tout": 98.589
+  "tin": 83.792,
+  "tout": 88.013
  },
  "echo": {
   "html": "The bill became law.",
   "cite": "NBC News",
-  "tin": 94.368,
-  "tout": 98.489
+  "tin": 83.792,
+  "tout": 87.913
  },
  "signoff": {
-  "start": 98.489,
-  "tag": 98.739,
-  "url": 100.347,
-  "dot": 101.47
+  "start": 87.913,
+  "tag": 88.163,
+  "url": 89.771,
+  "dot": 90.894
  },
  "captions": [
   {
@@ -494,257 +485,222 @@
   },
   {
    "a": 23.435,
-   "b": 24.383,
-   "t": "If you only read"
+   "b": 24.687,
+   "t": "The man Trump helped"
   },
   {
-   "a": 24.383,
-   "b": 25.219,
-   "t": "the headlines"
-  },
-  {
-   "a": 25.219,
-   "b": 26.167,
-   "t": "you got a fight"
-  },
-  {
-   "a": 26.764,
-   "b": 27.483,
-   "t": "Jezebel"
-  },
-  {
-   "a": 27.849,
-   "b": 29.207,
-   "t": "take your Epstein veto"
-  },
-  {
-   "a": 29.207,
-   "b": 30.033,
-   "t": "and shove it"
-  },
-  {
-   "a": 30.494,
-   "b": 31.602,
-   "t": "The Daily Wire"
-  },
-  {
-   "a": 31.602,
-   "b": 32.544,
-   "t": "a column"
-  },
-  {
-   "a": 32.544,
-   "b": 33.741,
-   "t": "worth reading twice"
-  },
-  {
-   "a": 34.108,
-   "b": 34.681,
-   "t": "Inside"
-  },
-  {
-   "a": 34.681,
-   "b": 35.969,
-   "t": "it calls the veto"
-  },
-  {
-   "a": 35.969,
-   "b": 37.472,
-   "t": "political hara-kiri"
-  },
-  {
-   "a": 37.856,
-   "b": 39.296,
-   "t": "The Washington Examiner"
-  },
-  {
-   "a": 39.296,
-   "b": 39.851,
-   "t": "a column"
-  },
-  {
-   "a": 40.213,
-   "b": 41.757,
-   "t": "an absurd bill"
-  },
-  {
-   "a": 41.757,
-   "b": 43.539,
-   "t": "CBS said it plainly"
-  },
-  {
-   "a": 43.539,
-   "b": 44.804,
-   "t": "the House and Senate"
-  },
-  {
-   "a": 44.804,
-   "b": 45.407,
-   "t": "override"
-  },
-  {
-   "a": 46.57,
-   "b": 47.526,
-   "t": "Here is what most"
-  },
-  {
-   "a": 47.526,
-   "b": 48.481,
-   "t": "of them left out"
-  },
-  {
-   "a": 48.982,
-   "b": 49.85,
-   "t": "Thomas Massie"
-  },
-  {
-   "a": 49.85,
-   "b": 51.47,
-   "t": "the Republican Trump helped"
-  },
-  {
-   "a": 51.47,
-   "b": 52.998,
+   "a": 24.687,
+   "b": 25.998,
    "t": "vote out of Congress"
   },
   {
-   "a": 52.998,
-   "b": 54.686,
-   "t": "led both Epstein bills"
+   "a": 25.998,
+   "b": 27.171,
+   "t": "Thomas Massie"
   },
   {
-   "a": 55.151,
-   "b": 56.39,
-   "t": "The bill that beat"
+   "a": 27.171,
+   "b": 28.361,
+   "t": "led the bill that beat"
   },
   {
-   "a": 56.39,
-   "b": 57.369,
-   "t": "Trump was his"
+   "a": 28.361,
+   "b": 28.62,
+   "t": "him"
   },
   {
-   "a": 58.468,
-   "b": 60.492,
+   "a": 29.214,
+   "b": 30.444,
+   "t": "How many reports told"
+  },
+  {
+   "a": 30.444,
+   "b": 31.003,
+   "t": "you that?"
+  },
+  {
+   "a": 32.028,
+   "b": 34.052,
    "t": "Only twenty-one of 127"
   },
   {
-   "a": 60.492,
-   "b": 62.516,
+   "a": 34.052,
+   "b": 36.076,
    "t": "reports say Massie led"
   },
   {
-   "a": 62.516,
-   "b": 64.012,
+   "a": 36.076,
+   "b": 37.572,
    "t": "or sponsored it"
   },
   {
-   "a": 64.5,
-   "b": 66.125,
+   "a": 38.06,
+   "b": 39.685,
    "t": "Seventeen of 127 say"
   },
   {
-   "a": 66.125,
-   "b": 67.688,
+   "a": 39.685,
+   "b": 41.248,
    "t": "it was the first"
   },
   {
-   "a": 67.688,
-   "b": 69.897,
+   "a": 41.248,
+   "b": 43.457,
    "t": "override of Trump's second"
   },
   {
-   "a": 69.897,
-   "b": 70.388,
+   "a": 43.457,
+   "b": 43.948,
    "t": "term"
   },
   {
-   "a": 71.688,
-   "b": 73.929,
+   "a": 45.248,
+   "b": 46.138,
+   "t": "If you only read"
+  },
+  {
+   "a": 46.138,
+   "b": 46.923,
+   "t": "the headlines"
+  },
+  {
+   "a": 46.923,
+   "b": 47.917,
+   "t": "you'd think it was"
+  },
+  {
+   "a": 47.917,
+   "b": 49.196,
+   "t": "a shouting match"
+  },
+  {
+   "a": 49.196,
+   "b": 50.261,
+   "t": "Jezebel"
+  },
+  {
+   "a": 50.261,
+   "b": 50.896,
+   "t": "shove it"
+  },
+  {
+   "a": 51.268,
+   "b": 52.548,
+   "t": "The Daily Wire"
+  },
+  {
+   "a": 52.548,
+   "b": 54.403,
+   "t": "political hara-kiri"
+  },
+  {
+   "a": 54.403,
+   "b": 55.511,
+   "t": "The Examiner"
+  },
+  {
+   "a": 55.511,
+   "b": 57.062,
+   "t": "an absurd bill"
+  },
+  {
+   "a": 57.062,
+   "b": 58.8,
+   "t": "CBS just said it"
+  },
+  {
+   "a": 58.8,
+   "b": 59.654,
+   "t": "override"
+  },
+  {
+   "a": 61.112,
+   "b": 63.353,
    "t": "Fifteen of 117 reports"
   },
   {
-   "a": 73.929,
-   "b": 75.488,
+   "a": 63.353,
+   "b": 64.912,
    "t": "played it down"
   },
   {
-   "a": 75.976,
-   "b": 77.839,
+   "a": 65.4,
+   "b": 67.263,
    "t": "Breitbart's headline and opening"
   },
   {
-   "a": 77.839,
-   "b": 78.967,
+   "a": 67.263,
+   "b": 68.391,
    "t": "leave out the House"
   },
   {
-   "a": 78.967,
-   "b": 79.601,
+   "a": 68.391,
+   "b": 69.025,
    "t": "vote"
   },
   {
-   "a": 79.601,
-   "b": 81.281,
+   "a": 69.025,
+   "b": 70.705,
    "t": "four fifteen to five"
   },
   {
-   "a": 81.281,
-   "b": 82.378,
+   "a": 70.705,
+   "b": 71.802,
    "t": "and the rebuke"
   },
   {
-   "a": 83.586,
-   "b": 85.302,
+   "a": 73.01,
+   "b": 74.726,
    "t": "Speaker Mike Johnson joined"
   },
   {
-   "a": 85.302,
-   "b": 86.16,
+   "a": 74.726,
+   "b": 75.584,
    "t": "the override"
   },
   {
-   "a": 86.664,
-   "b": 87.354,
+   "a": 76.088,
+   "b": 76.778,
    "t": "Afterward"
   },
   {
-   "a": 87.354,
-   "b": 88.858,
+   "a": 76.778,
+   "b": 78.282,
    "t": "he called it a terrible"
   },
   {
-   "a": 88.858,
-   "b": 89.234,
+   "a": 78.282,
+   "b": 78.658,
    "t": "bill"
   },
   {
-   "a": 89.234,
-   "b": 90.676,
+   "a": 78.658,
+   "b": 80.1,
    "t": "with bad intent behind"
   },
   {
-   "a": 90.676,
-   "b": 90.927,
+   "a": 80.1,
+   "b": 80.351,
    "t": "it"
   },
   {
-   "a": 91.347,
-   "b": 91.676,
+   "a": 80.771,
+   "b": 81.1,
    "t": "But"
   },
   {
-   "a": 91.676,
-   "b": 92.502,
+   "a": 81.1,
+   "b": 81.926,
    "t": "he said"
   },
   {
-   "a": 92.502,
-   "b": 93.562,
+   "a": 81.926,
+   "b": 82.986,
    "t": "that's the will of the"
   },
   {
-   "a": 93.562,
-   "b": 93.885,
+   "a": 82.986,
+   "b": 83.309,
    "t": "House"
   }
  ],

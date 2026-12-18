@@ -126,8 +126,52 @@
    ]
   },
   {
+   "id": "b2",
+   "line": "The man Trump helped vote out of Congress, Thomas Massie, led the bill that beat him. How many reports told you that?",
+   "show": [
+    {
+     "quote": "The man Trump got voted out of Congress, Rep. Thomas Massie, led the bill that beat him.",
+     "in": "start",
+     "out": "end",
+     "hl": [
+      {
+       "p": "Rep. Thomas Massie",
+       "on": "thomas",
+       "kind": "u"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "line": "Only twenty-one of 127 reports say Massie led or sponsored it. Seventeen of 127 say it was the first override of Trump's second term.",
+   "show": [
+    {
+     "quote": "He led both Epstein bills, and he is leaving Congress next month after losing his primary to a Trump-endorsed challenger.",
+     "in": "start",
+     "out": "end"
+    },
+    {
+     "strip": "21 of 127 say Massie led it",
+     "in": "twenty-one-0.1",
+     "out": "end"
+    },
+    {
+     "strip": "47 of 127 name him at all",
+     "in": "reports-0.1",
+     "out": "end"
+    },
+    {
+     "strip": "17 of 127: first override of his second term",
+     "in": "seventeen-0.1",
+     "out": "end"
+    }
+   ]
+  },
+  {
    "id": "b1",
-   "line": "If you only read the headlines, you got a fight. Jezebel: take your Epstein veto and shove it. The Daily Wire, a column: worth reading twice. Inside, it calls the veto political hara-kiri. The Washington Examiner, a column: an absurd bill. CBS said it plainly: the House and Senate override.",
+   "line": "If you only read the headlines, you'd think it was a shouting match. Jezebel: shove it. The Daily Wire: political hara-kiri. The Examiner: an absurd bill. CBS just said it: override.",
    "show": [
     {
      "g": "jez",
@@ -144,18 +188,11 @@
     {
      "g": "dw",
      "in": "daily-0.1",
-     "out": "cbs-0.1",
-     "hl": [
-      {
-       "p": "Worth Reading Twice",
-       "on": "worth",
-       "kind": "u"
-      }
-     ]
+     "out": "cbs-0.1"
     },
     {
      "quote": "political hara-kiri",
-     "in": "hara-kiri-0.4",
+     "in": "political-0.1",
      "out": "cbs-0.1"
     },
     {
@@ -181,43 +218,6 @@
        "kind": "box"
       }
      ]
-    }
-   ]
-  },
-  {
-   "id": "b2",
-   "line": "Here is what most of them left out. Thomas Massie, the Republican Trump helped vote out of Congress, led both Epstein bills. The bill that beat Trump was his.",
-   "show": [
-    {
-     "quote": "The man Trump got voted out of Congress, Rep. Thomas Massie, led the bill that beat him.",
-     "in": "start",
-     "out": "end"
-    }
-   ]
-  },
-  {
-   "id": "b3",
-   "line": "Only twenty-one of 127 reports say Massie led or sponsored it. Seventeen of 127 say it was the first override of Trump's second term.",
-   "show": [
-    {
-     "quote": "The man Trump got voted out of Congress, Rep. Thomas Massie, led the bill that beat him. How many reports told you that?",
-     "in": "start",
-     "out": "end"
-    },
-    {
-     "strip": "21 of 127 say Massie led it",
-     "in": "twenty-one-0.1",
-     "out": "end"
-    },
-    {
-     "strip": "47 of 127 name him at all",
-     "in": "reports-0.1",
-     "out": "end"
-    },
-    {
-     "strip": "17 of 127: first override of his second term",
-     "in": "seventeen-0.1",
-     "out": "end"
     }
    ]
   },
