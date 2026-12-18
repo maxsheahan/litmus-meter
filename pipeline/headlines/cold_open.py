@@ -93,7 +93,9 @@ def build_prefix(spec, tmp):
 
 def attach(work, spec):
     body, final = os.path.join(work, "body.mp4"), os.path.join(work, "final.mp4")
-    if not os.path.exists(body): shutil.copy(final, body)
+    # body.mp4 is always the latest step-8 mix: a final.mp4 newer than body.mp4 is a fresh mix (checks.py rewrote it); after
+    # attaching, body is stamped to final's time, so a re-run of 8.5 alone does not wrap the cold open around itself.
+    if not os.path.exists(body) or os.path.getmtime(final) > os.path.getmtime(body): shutil.copy(final, body)
     tmp = os.path.join(work, "cold_open_tmp"); os.makedirs(tmp, exist_ok=True)
     pre, mode, note = build_prefix(spec, tmp)
     res = {"mode": mode, "note": note, "secs": 0.0, "whole": bool(spec.get("whole_announcement"))}
@@ -103,6 +105,7 @@ def attach(work, spec):
                         "[0:v]setsar=1,fps=30[v0];[1:v]setsar=1,fps=30[v1];[0:a]aresample=48000,aformat=channel_layouts=stereo[a0];[1:a]aresample=48000,aformat=channel_layouts=stereo[a1];"
                         "[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][a]", "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-crf", "18", "-c:a", "aac", "-b:a", "192k",
                         "-movflags", "+faststart", final], check=True)
+    st = os.stat(final); os.utime(body, ns=(st.st_atime_ns, st.st_mtime_ns))
     json.dump(res, open(os.path.join(work, "cold_open.json"), "w"), indent=1)
     return res
 
