@@ -56,3 +56,12 @@ class T(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_rubric_exemption_needs_maxs_recorded_words(self):
+        import tempfile, os
+        v = os.path.join(tempfile.mkdtemp(), "final.mp4"); open(v, "wb").write(b"x")
+        ex = {"approved_by": "Max", "quote": "upload them", "said": "2026-12-18", "reason": "posted before the rubric"}
+        self.assertFalse(any("rubric" in b for b in package_problems(dict(GOOD, rubric_exemption=ex), video=v)))
+        for k in ex:
+            self.assertTrue(any("rubric" in b for b in package_problems(dict(GOOD, rubric_exemption={a: b for a, b in ex.items() if a != k}), video=v)), k)
+        self.assertTrue(any("rubric" in b for b in package_problems(dict(GOOD, rubric_exemption=dict(ex, approved_by="Claude")), video=v)))

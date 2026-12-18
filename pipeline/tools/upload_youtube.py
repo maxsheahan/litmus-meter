@@ -96,6 +96,14 @@ NO_RUBRIC_YET = ("countdown", "long-form")             # formats the Shorts rubr
 RUBRIC_A_FROM = "shorts-rubric/1"
 
 
+def rubric_exempt(pkg):
+    """Max 2026-12-18 (tapped "Yes, add the exemption" after "Upload CBS and Axios to YouTube"): a cut Max approved by name, made and
+    posted before the rubric existed, uploads on his recorded words. The package must carry them; nothing else exempts. It also
+    waives the thumbnail stamp (the build box that drew it is gone), never the thumbnail's other checks or the title/description checks."""
+    ex = pkg.get("rubric_exemption")
+    return isinstance(ex, dict) and ex.get("approved_by") == "Max" and all(str(ex.get(k, "")).strip() for k in ("quote", "said", "reason"))
+
+
 def rubric_problems(pkg, video):
     """Max 2026-12-17: "The deep dive has a rubric and a grade. It has to reach an A to get published. Do we have anything like
     this for these shorts?" A Short uploads only with a rubric.json beside it (pipeline/shorts/shorts_rubric.py) that is an A, has no
@@ -103,7 +111,7 @@ def rubric_problems(pkg, video):
     "rubric": "headlines" or "deep-dive"; formats with none yet say "rubric": "countdown" or "long-form". No other override."""
     import hashlib
     declared = str(pkg.get("rubric", "")).strip().lower()
-    if declared in OWN_RUBRIC + NO_RUBRIC_YET:
+    if declared in OWN_RUBRIC + NO_RUBRIC_YET or rubric_exempt(pkg):
         return []
     r = os.path.join(os.path.dirname(os.path.abspath(video)), "rubric.json")
     if not os.path.isfile(r):
@@ -130,7 +138,7 @@ def package_problems(pkg, thumb=None, env=None, video=None, check_rubric=True):
     bad = []
     if thumb:  # Max 2026-12-13: never upload with a wrong thumbnail; checked before any upload starts
         from thumb_gate import check_thumb
-        bad += ["thumbnail refused: " + p for p in check_thumb(thumb)]
+        bad += ["thumbnail refused: " + p for p in check_thumb(thumb) if not (rubric_exempt(pkg) and " has no thumb.jpg.stamp.json" in p)]
     title, desc, tags = pkg.get("title", ""), pkg.get("description", ""), upload_tags(pkg.get("tags", []), env)
     if is_hold(env) and not pkg.get("story") and not pkg.get("watch_only"):
         bad.append('a hand-approved upload names its site story ("story": "<slug>", "seconds": N) or says "watch_only": true,'
