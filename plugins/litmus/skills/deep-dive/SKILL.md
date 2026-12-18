@@ -16,8 +16,8 @@ so a miss stops the build:
 - `scripts/inhouse/deep-dive-layout-check.mjs <url>` (375/768/1440 px, light and dark)
 - litmus-meter `pipeline/headlines/check_production.py` refuses a video of a page with no recorded approval
 
-Every page dated 2026-12-18 or later must pass them. Never weaken a check to get a page out: fix the page, or ship the
-paper in the plain template with the ALERT line (scripts/inhouse/README.md) and say why.
+Every page dated 2026-12-18 or later must pass them. Never weaken a check to get a page out: fix the page, or hold the
+paper with the ALERT line (scripts/inhouse/README.md) and say why. The plain template never ships; there is no override.
 
 ## Never in the same thread
 Never build this skill (or change it) and a Deep Dive in the same thread (Max 2026-12-16: "it's been a disaster"). A Deep
