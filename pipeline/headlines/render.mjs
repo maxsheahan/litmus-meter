@@ -6,9 +6,9 @@
 // Writes <work-dir>/thumb.jpg (+ .stamp.json), layers/, thumb-frame.png (the stage at the thumbnail moment),
 // stills/*.jpg (one per beat, the payoff and the sign-off), silent.mp4, render.json.
 import { createRequire } from "node:module";
-import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, readdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { renderPieces } from "./chunks.mjs";
+import { renderPieces, shownHtml, keyWithFiles, fileHasher } from "./chunks.mjs";
 import { execFileSync, spawn } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join, resolve, dirname } from "node:path";
@@ -37,7 +37,15 @@ const browser = await chromium.launch();
 
 // ---- opening layers, cut from thumb_card's own template + fit, one element at a time on a transparent page
 const L = join(work, "layers"); mkdirSync(L, { recursive: true });
-{
+// The layers are a pure function of thumb.json, the template, thumb_card's fit and the fonts: when none changed since the
+// last run, the files on disk are kept as they are (re-shot PNGs need not be byte-identical, and their bytes key the
+// opening's video pieces).
+const layersIn = createHash("sha1").update(JSON.stringify(thumb)).update(fonts)
+  .update(readFileSync(join(here, "../cards/thumb-template.html"))).update(readFileSync(join(here, "../tools/thumb_card.mjs")))
+  .update(readFileSync(fileURLToPath(import.meta.url))).digest("hex");
+const layersKeyFile = join(L, "inputs.sha1");
+const layersFresh = existsSync(join(L, "layers.json")) && existsSync(layersKeyFile) && readFileSync(layersKeyFile, "utf8").trim() === layersIn;
+if (!layersFresh) {
   const tpl = readFileSync(join(here, "../cards/thumb-template.html"), "utf8").replaceAll("{{FONTS}}", pathToFileURL(fonts).href);
   const tp = join(mkdtempSync(join(tmpdir(), "hvthumb-")), "t.html"); writeFileSync(tp, tpl);
   const pg = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
@@ -68,6 +76,7 @@ const L = join(work, "layers"); mkdirSync(L, { recursive: true });
   }
   if (els.hook) layers.hook = await shoot(els.hook, "hook.png");
   writeFileSync(join(L, "layers.json"), JSON.stringify(layers, null, 1));
+  writeFileSync(layersKeyFile, layersIn + "\n");
   await pg.close();
 }
 const layers = JSON.parse(readFileSync(join(L, "layers.json"), "utf8"));
@@ -112,18 +121,20 @@ for (const [n, t] of stills) { await p.evaluate((x) => frame(x), t); await p.scr
 if (fails.length) { await browser.close(); console.error("render: FAIL\n  " + fails.join("\n  ")); process.exit(1); }
 
 // ---- video (silent; mix.py adds the bed and the voice)
-// Rendered in CHUNK-second pieces. A piece is keyed by what it shows (the stage DOM at each of its frames + the css, stage
-// and every asset/layer byte), so a re-run after a gate failure re-renders only the pieces whose picture changed
-// (Max 2026-12-18: three full 2.5 min renders for three small fixes). The pieces are joined with a stream copy.
+// Rendered in CHUNK-second pieces. A piece is keyed by what it shows: at each of its frames, the stage elements on screen
+// (opacity above 0) and the content hash of every asset/layer file they name; plus the stage page (with the fonts and the
+// background plate it names) and the draw settings. So a re-run after a gate failure re-renders only the pieces whose
+// picture changed (Max 2026-12-18: three full 2.5 min renders for three small fixes), and a text or asset change in one
+// beat re-draws only that beat's pieces. The pieces are joined with a stream copy.
 const CHUNK = 5;
-let reused = 0, drawn = 0;
+let reused = 0, drawn = 0, pieces = [];
 if (!NO_VIDEO) {
   const N = Math.round(tl.total * FPS), out = join(work, "silent.mp4"), CD = join(work, "chunks");
-  const base = createHash("sha1");
-  for (const f of [join(here, "stage.html"), join(here, "video.css")]) { try { base.update(readFileSync(f)); } catch {} }
-  for (const d of [join(work, "assets"), L]) { try { for (const n of readdirSync(d).sort()) base.update(n).update(readFileSync(join(d, n))); } catch {} }
+  const hashOf = fileHasher(), stageSrc = readFileSync(stage, "utf8");
+  const base = createHash("sha1").update("pieces v2 jpeg92 crf16 1080x1920\n").update(keyWithFiles(stageSrc, hashOf));
+  try { base.update(readFileSync(join(here, "video.css"))); } catch {}
   const r = await renderPieces({ N, FPS, CHUNK, dir: CD, baseKey: base.digest("hex"),
-    frameKey: async (f) => { await p.evaluate((x) => frame(x), f / FPS); return p.evaluate(() => document.body.innerHTML); },
+    frameKey: async (f) => { await p.evaluate((x) => frame(x), f / FPS); return keyWithFiles(await p.evaluate(shownHtml, "root"), hashOf); },
     draw: async (c0, c1, tmp) => {
       const ff = spawn("ffmpeg", ["-v", "error", "-y", "-f", "image2pipe", "-framerate", String(FPS), "-c:v", "mjpeg", "-i", "-", "-vf", "scale=in_range=jpeg:out_range=tv,format=yuv420p",
         "-c:v", "libx264", "-crf", "16", "-r", String(FPS), "-f", "mp4", tmp], { stdio: ["pipe", "inherit", "inherit"] });
@@ -136,10 +147,11 @@ if (!NO_VIDEO) {
       if (code) { console.error("render: ffmpeg failed"); process.exit(1); }
     } });
   drawn = r.drawn.length; reused = r.reused.length;
+  pieces = r.pieces.map((q) => ({ start: q.c0 / FPS, c0: q.c0, c1: q.c1, file: q.file, drawn: q.drawn }));
   const list = join(CD, "list.txt"); writeFileSync(list, r.files.map((f) => `file '${f}'`).join("\n"));
   execFileSync("ffmpeg", ["-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", list, "-c", "copy", "-movflags", "+faststart", out]);
   console.error(`render: pieces drawn at ${r.drawn.join(", ") || "none"} s; ${reused} reused`);
 }
 await browser.close();
-writeFileSync(join(work, "render.json"), JSON.stringify({ total: tl.total, checked_moments: T.length, stills: stills.map((s) => s[0]) }, null, 1));
+writeFileSync(join(work, "render.json"), JSON.stringify({ total: tl.total, checked_moments: T.length, stills: stills.map((s) => s[0]), fps: FPS, pieces }, null, 1));
 console.log(JSON.stringify({ render: "PASS", total: tl.total, checked: T.length, video: !NO_VIDEO, pieces_drawn: drawn, pieces_reused: reused }));

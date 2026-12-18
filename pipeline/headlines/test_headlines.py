@@ -385,3 +385,148 @@ console.log(JSON.stringify([r.drawn, r.reused.length]));"""
             self.assertEqual(self.run_pieces(d, -1), [[0, 5, 10, 15, 20, 25], 0])
             self.assertEqual(self.run_pieces(d, -1), [[], 6])
             self.assertEqual(self.run_pieces(d, 22 * 30), [[20], 5])  # a fix at 22 s redraws the 20-25 s piece only
+
+
+class TestPieceKeys(unittest.TestCase):
+    """A piece's key covers only what it shows (2026-12-18: a re-run after a one-beat fix reused 0 of 21 pieces, because
+    every key held the whole stage DOM, hidden beats included, and every byte of assets/ and layers/)."""
+    JS = """import { renderPieces, shownHtml, keyWithFiles, fileHasher } from %s;
+import { writeFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+const [dir, d, btext] = JSON.parse(process.env.ARGS);
+const u = (n) => pathToFileURL(d + '/' + n).href;
+// the stage: every beat's element is always in the DOM; frame() sets opacity 0 on the ones not on screen
+const beats = [[0, 5, `<div class="it img"><img src="${u('a.png')}"></div>`], [5, 10, `<div class="it strip">${btext}</div>`],
+               [10, 15, `<div class="it img" style="background-image: url(&quot;${u('b.png')}&quot;)"></div>`]];
+let t = 0;
+globalThis.document = { getElementById: () => ({ children: beats.map(([a, b, h]) => ({ style: { opacity: t >= a && t < b ? '1' : '0' }, outerHTML: h })) }) };
+const hashOf = fileHasher();
+const r = await renderPieces({ N: 450, FPS: 30, CHUNK: 5, baseKey: 'k', dir,
+  frameKey: async (f) => { t = f / 30; return keyWithFiles(shownHtml('root'), hashOf); },
+  draw: async (a, b, tmp) => writeFileSync(tmp, 'x') });
+console.log(JSON.stringify(r.drawn));"""
+
+    def drawn(self, dir_, d, btext="Two of three played it down"):
+        import subprocess
+        js = self.JS % json.dumps("file://" + os.path.join(HERE, "chunks.mjs"))
+        out = subprocess.run(["node", "--input-type=module", "-e", js], capture_output=True, text=True, check=True,
+                             env={**os.environ, "ARGS": json.dumps([dir_, d, btext])}).stdout
+        return json.loads(out)
+
+    def test_only_the_changed_beats_pieces_redraw(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as root:
+            d, cd = os.path.join(root, "assets"), os.path.join(root, "chunks")
+            os.makedirs(d)
+            for n in ("a.png", "b.png"): open(os.path.join(d, n), "wb").write(n.encode())
+            self.assertEqual(self.drawn(cd, d), [0, 5, 10])
+            self.assertEqual(self.drawn(cd, d), [])                                    # same inputs: every piece reused
+            open(os.path.join(d, "stamp.json"), "w").write("{\"rendered_at\": \"now\"}")
+            open(os.path.join(d, "unused.png"), "wb").write(b"new bytes")
+            self.assertEqual(self.drawn(cd, d), [])                                    # files no frame shows: nothing redraws
+            self.assertEqual(self.drawn(cd, d, "One of three played it down"), [5])   # one beat's text: only its piece
+            open(os.path.join(d, "b.png"), "wb").write(b"recaptured")
+            self.assertEqual(self.drawn(cd, d, "One of three played it down"), [10])  # one beat's graphic: only its piece
+
+    def test_file_refs_from_markup(self):
+        import subprocess
+        js = ("import { fileRefs } from %s;\nconsole.log(JSON.stringify(fileRefs("
+              "'<img src=\"file:///w/assets/x%%20y.png\"><i style=\"background-image: url(&quot;file:///w/assets/f.png&quot;)\"></i>"
+              "<style>@font-face{src:url(file:///f/a.woff2)}</style><img src=\"file:///w/assets/x%%20y.png\">')));") % json.dumps("file://" + os.path.join(HERE, "chunks.mjs"))
+        out = json.loads(subprocess.run(["node", "--input-type=module", "-e", js], capture_output=True, text=True, check=True).stdout)
+        self.assertEqual(out, ["/f/a.woff2", "/w/assets/f.png", "/w/assets/x y.png"])
+
+
+def _one_pass_scan(frames_, bg, fps=30):
+    """checks.scan as it was before per-piece scans (one pass over the whole file): the reference the merge must match."""
+    import numpy as np
+    import checks as C
+    x0, x1, y0, y1 = C.BOX
+    plate = bg[y0:y1, x0:x1].astype(np.int16)
+    blanks, prev, run, longest, at = [], None, 0, 0, 0
+    thin, thin_run, thin_at, thin_worst = 0, 0, 0, 1.0
+    for i, f in enumerate(frames_):
+        frac = float((np.abs(f[y0:y1, x0:x1].astype(np.int16) - plate) > C.DIFF).mean())
+        if frac < C.BLANK_MIN and i / fps >= C.PICKUP: blanks.append(round(i / fps, 2))
+        if i / fps >= C.DENSITY_FROM:
+            thin_run = thin_run + 1 if frac < C.DENSITY_MIN else 0
+            if thin_run > thin: thin, thin_at = thin_run, i
+            if frac < thin_worst: thin_worst = frac
+        if prev is not None:
+            moved = int((np.abs(f.astype(np.int16) - prev) > C.MOVED_PX).sum())
+            run = run + 1 if moved < C.MOVED_MIN else 0
+            if run > longest: longest, at = run, i
+        prev = f.astype(np.int16)
+    return blanks, longest / fps, round((at - longest) / fps, 2), thin / fps, round((thin_at - thin) / fps, 2), round(thin_worst, 3)
+
+
+class TestPieceScans(unittest.TestCase):
+    """checks.py scans only the pieces drawn this run and reuses stored scans for the rest; runs crossing a piece edge count whole."""
+    def clip(self, rng, n):
+        """Frames that are blank (the plate), sparse (a small patch drawn) or full, each held still or moving, in stretches."""
+        import numpy as np
+        import checks as C
+        bg = np.full((C.H, C.W), 40, np.uint8)
+        x0, x1, y0, y1 = C.BOX
+        out, k = [], 0
+        while len(out) < n:
+            kind, hold, still = rng.choice(["blank", "sparse", "full"]), int(rng.integers(5, 90)), bool(rng.integers(0, 2))
+            for j in range(hold):
+                f = bg.copy()
+                if kind != "blank":
+                    w = (x1 - x0) // (8 if kind == "sparse" else 1)
+                    f[y0:y1, x0:x0 + w] = 200
+                if not still: f[0:20, (k * 7) % (C.W - 20):(k * 7) % (C.W - 20) + 20] = 255
+                out.append(f); k += 1
+        return bg, out[:n]
+
+    def test_merged_pieces_match_one_pass(self):
+        import numpy as np
+        import checks as C
+        rng = np.random.default_rng(7)
+        for trial in range(25):
+            bg, fr = self.clip(rng, int(rng.integers(200, 700)))
+            per = int(rng.choice([30, 75, 150]))
+            pieces = [C.scan_piece(iter(fr[a:a + per]), bg, a) for a in range(0, len(fr), per)]
+            self.assertEqual(C.merge_pieces(pieces), _one_pass_scan(fr, bg), f"trial {trial}")
+
+    def test_run_across_piece_edges(self):
+        import numpy as np
+        import checks as C
+        bg = np.full((C.H, C.W), 40, np.uint8)
+        x0, x1, y0, y1 = C.BOX
+        sparse = bg.copy(); sparse[y0:y1, x0:x0 + 5] = 200
+        full = bg.copy(); full[y0:y1, x0:x1] = 200
+        fr = [full.copy() for _ in range(90)] + [sparse.copy() for _ in range(120)] + [full.copy() for _ in range(90)]
+        for i in range(0, 300, 2): fr[i][0:10, 0:30] = 255   # something moves every frame except the still stretch below
+        for i in range(140, 300): fr[i] = fr[139].copy() if i < 260 else fr[i]
+        pieces = [C.scan_piece(iter(fr[a:a + 50]), bg, a) for a in range(0, 300, 50)]
+        got = C.merge_pieces(pieces)
+        self.assertEqual(got, _one_pass_scan(fr, bg))
+        self.assertGreater(got[3], C.DENSITY_MAX_SECS)  # the 4 s sparse stretch spans three 50-frame pieces
+        self.assertGreater(got[1], C.FROZEN_MAX)        # so does the 4 s frozen stretch
+
+    def test_only_drawn_pieces_are_scanned(self):
+        import subprocess, tempfile
+        import numpy as np
+        import checks as C
+        with tempfile.TemporaryDirectory() as d:
+            bg = np.full((C.H, C.W), 40, np.uint8)
+            files = []
+            for k, src in enumerate(["testsrc2=s=270x480:r=30:d=2", "color=c=gray:s=270x480:r=30:d=2", "testsrc=s=270x480:r=30:d=2"]):
+                f = os.path.join(d, f"{k:06d}-{k}.mp4")
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", src, "-pix_fmt", "yuv420p", "-c:v", "libx264", f], check=True)
+                files.append(f)
+            lst = os.path.join(d, "list.txt"); open(lst, "w").write("\n".join(f"file '{f}'" for f in files))
+            whole = os.path.join(d, "silent.mp4")
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", whole], check=True)
+            render = {"pieces": [{"c0": 60 * k, "c1": 60 * k + 60, "file": f, "drawn": True} for k, f in enumerate(files)]}
+            ref = C.scan(whole, bg)
+            got, n = C.scan_by_piece(render, bg)
+            self.assertEqual((got, n), (ref, {"pieces_scanned": 3, "pieces_reused": 0}))
+            for p in render["pieces"]: p["drawn"] = False
+            self.assertEqual(C.scan_by_piece(render, bg), (ref, {"pieces_scanned": 0, "pieces_reused": 3}))
+            render["pieces"][1]["drawn"] = True
+            self.assertEqual(C.scan_by_piece(render, bg), (ref, {"pieces_scanned": 1, "pieces_reused": 2}))
+            render["pieces"][2]["file"] = os.path.join(d, "gone.mp4")
+            self.assertIsNone(C.scan_by_piece(render, bg))   # a missing piece: checks.py scans silent.mp4 whole
