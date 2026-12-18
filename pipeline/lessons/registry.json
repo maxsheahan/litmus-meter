@@ -2052,6 +2052,59 @@
     "site",
     "deep-dive"
    ]
+  },
+  {
+   "id": "2026-12-18-the-paper-never-ships-the-plain-deep-dive",
+   "title": "The paper never ships the plain Deep Dive: a cards-page gate, a clock on the audit rounds, and a block that can say zero",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "scripts/check-deepdive-cards.mjs",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "scripts/check-deepdive-cards-test.mjs",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "litmus-client/src/gates/pageLabels.gate.test.ts",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/paper-clock.mjs",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/paper-clock-test.mjs",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/prompts/paper-task.md",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/paper-task-test.mjs",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "scripts/daily-deploy.sh",
+     "kind": "gate"
+    }
+   ],
+   "applies_to": [
+    "paper",
+    "deep-dive",
+    "site",
+    "watchdog"
+   ]
   }
  ]
 }
