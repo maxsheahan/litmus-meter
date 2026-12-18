@@ -29,6 +29,15 @@ class T(unittest.TestCase):
         self.assertTrue(any("rubric" in b for b in package_problems(GOOD, video=v, check_rubric=True)))
         self.assertFalse(any("rubric" in b for b in package_problems(GOOD, video=v, check_rubric=False)))
 
+    def test_waiver_covers_only_the_bytes_it_names_and_needs_maxs_quote(self):
+        import tempfile, os, hashlib
+        v = os.path.join(tempfile.mkdtemp(), "final.mp4"); open(v, "wb").write(b"x")
+        h = hashlib.sha256(b"x").hexdigest()
+        ok = dict(GOOD, rubric_waiver={"quote": "These feel good enough", "by": "Max", "video_sha256": h})
+        self.assertFalse(any("rubric" in b for b in package_problems(ok, video=v)))
+        self.assertTrue(any("rubric" in b for b in package_problems(dict(ok, rubric_waiver=dict(ok["rubric_waiver"], video_sha256="0" * 64)), video=v)))
+        self.assertTrue(any("rubric" in b for b in package_problems(dict(ok, rubric_waiver=dict(ok["rubric_waiver"], quote="")), video=v)))
+
     def test_ad_is_exempt_from_the_shorts_rubric_but_an_unnamed_format_is_not(self):
         import tempfile, os
         v = os.path.join(tempfile.mkdtemp(), "ad.mp4"); open(v, "wb").write(b"x")
