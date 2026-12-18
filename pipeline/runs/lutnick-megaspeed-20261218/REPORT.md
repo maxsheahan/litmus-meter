@@ -64,3 +64,14 @@ final.mp4 md5 `24af5e5fd644740e1a3e365e84ee73dc` (86.2 s). First judge scored v1
 | Loudness | -14.5 LUFS, -2.2 dBTP |
 | thumb_open | ok (audio padded to 86.2 s first) |
 | Rubric scripted (no judge) | 31/40 with rows 18-20 unmeasured; row 17 waits on the upload preflight line, which only runs once the grade is A: record it after the judge |
+
+## Gates run on final.mp4 md5 24af5e5fd644740e1a3e365e84ee73dc (v2)
+- upload preflight (--before-grade): preflight ok (title, description, tags, thumbnail gate)
+- social_text exit 0
+
+## Upload (2026-12-18, Pacific ~03:15)
+- Rubric A 37/40 on md5 24af5e5fd644740e1a3e365e84ee73dc; uploaded UNLISTED, video id Gdz2DPDoc98, thumbnail "set after processing".
+- ALERT: cross-post keys missing for facebook and x; Gdz2DPDoc98 is recorded (CROSSPOST.json) and will not reach X or Facebook until Max adds them; TikTok is by hand.
+- videos_page stage REFUSED here: no shared folder (/mnt/project-files or LITMUS_RUN_MIRROR), so the cut is not staged on the day's videos page.
+- Not fixed in v2 (judge notes): the cut ends on "The CBS report was wrong."; the p/H meter shows two scales; dash2 analysis still reads Warren's sourcing as downplayed (JSON patched only); page_match not run (the paper page is not built yet at 03:15).
+- Refused hosts: thehill.com (403).
