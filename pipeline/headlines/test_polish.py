@@ -153,6 +153,21 @@ class ColdOpen(unittest.TestCase):
         self.assertEqual(c.problems({"mode": "none", "secs": 0, "note": "no clean clip found"}, None), [])  # never fails the video
         self.assertTrue(c.problems({"mode": "none", "secs": 0, "note": ""}, None))
 
+    def test_body_follows_the_fresh_mix(self):
+        """A re-run's step 8 rewrites final.mp4; attach must take it as the body, not the first run's stale body.mp4."""
+        import cold_open as c, tempfile, time, os
+        with tempfile.TemporaryDirectory() as d:
+            f, b = os.path.join(d, "final.mp4"), os.path.join(d, "body.mp4")
+            orig = c.build_prefix; c.build_prefix = lambda spec, tmp: (None, "none", "test")
+            try:
+                open(f, "w").write("mix1"); c.attach(d, {})
+                self.assertEqual(open(b).read(), "mix1")
+                c.attach(d, {})                                   # 8.5 alone: final unchanged, body kept
+                self.assertEqual(open(b).read(), "mix1")
+                time.sleep(0.05); open(f, "w").write("mix2"); c.attach(d, {})   # new step 8
+                self.assertEqual(open(b).read(), "mix2")
+            finally: c.build_prefix = orig
+
     def test_missing_block_fails(self):
         import cold_open as c
         self.assertTrue(c.missing_spec(None) and c.missing_spec({}))
