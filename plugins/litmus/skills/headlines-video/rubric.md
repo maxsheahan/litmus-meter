@@ -2,8 +2,8 @@
 
 Max, 2026-12-17: "We have pretty high criteria. Build a rubric." Grade every cut against this before Max sees it. Scripts
 enforce the rows marked **[S]** (`pipeline/headlines/rubric.py`, `checks.py`); the rest are graded by the reviewing Claude
-from the stills and the script, each scored 0-2. Total /40. **A = 36+ with no zero, and every [S] row passing.** B = 30-35.
-Anything under 30, or any zero, goes back to production.json, not to Max.
+from the stills and the script, each scored 0-2. Total /54 (27 rows). **A = 49+ with no zero, and every [S] row passing.** B = 41-48.
+Anything under 41, or any zero, goes back to production.json, not to Max.
 
 ## The John Oliver arc (one story in depth, in about a minute)
 1. **Cold open on a question** the viewer wants answered (the Deep Dive's question, in plain words).
@@ -38,6 +38,13 @@ Anything under 30, or any zero, goes back to production.json, not to Max.
 | 18 | Thumbnail | Verbatim cards, hook strip at most 44 characters, shown on the review page exactly as uploaded. |
 | 19 | Humor / punch | The dodge or the contradiction is the joke; a laugh line is not forced onto a serious story. |
 | 20 | Loop | Last frame returns to the title so the Short replays cleanly. |
+| 21 | Sharp captures | Every page capture is at least 2x its output box (1600 px for the 800 px frame), never upscaled; text too small or a flat card is rebuilt as our own stat or quote chip, never shipped soft. **[S]** `polish.crisp_problems`. |
+| 22 | Facts card | The Just the facts screen is the dark styled card (PR 130 look, as the Kennedy Shorts: near-black, orange tab, big who/fact type, source chips), not a plain list. **[S]** `polish.facts_card_problems` on a frame of the finished file. |
+| 23 | No flashing | Every card or quote holds words/4 + 0.7 s, and no more than 2 new elements arrive inside any 1 s. **[S]** `rubric.lint_timeline` + `polish.flash_problems`. |
+| 24 | Beat after the hook | At least 0.5 s of quiet between the spoken hook and the first facts card. **[S]** `polish.hook_gap_problems`. |
+| 25 | Music once | One theme onset at the start of the file: no restart, no doubled copy (audio cross-correlation against the bed). **[S]** `polish.music_problems`. |
+| 26 | Faces and names | Every person named on screen has a photo and a name card (`people` in production.json). **[S]** `polish.people_problems`. |
+| 27 | TikTok cover | `thumb-tiktok-cover.jpg` is 1080x1920 and its 3:4 centre (y 240-1680) is the uploaded thumbnail, so no word or face is cut. **[S]** `polish.cover_problems`. |
 
 ## One-shots (the shipped standard)
 - **G20 v4** (`pipeline/headlines/examples/g20-2026-12-16.json`, 70 s, 106 beats). Open: "What did Trump say about Putin and Zelensky at the end of the G20? Fox: he declares America undisputed leader of the world. The Post: he slams Zelensky. Raw Story: he dodges..." Turn: "Read the Washington Post or the Journal and you'd know what those headlines leave out." Count: "Only eight of twenty-six reports put Trump's line beside Europe's answer." Payoff: "The man / who offered / to quit." Sign-off: "The full story is at litmus report dot com."
@@ -53,6 +60,9 @@ Anything under 30, or any zero, goes back to production.json, not to Max.
 - Beat labels on screen ("I know this"), numbered segments outside countdowns, a list read aloud.
 - No voiced sign-off, or a sign-off that runs into the last second.
 - Spin added to someone's words; another outlet's analysis passed off as the missing fact.
+- Captures that look flat or soft (12-18): a low-scale or upscaled screenshot of the page, small text, a plain list on a plain plate. Make our own chips (stat, quote, name card) so the facts page looks impressive, as in the Kennedy Shorts; never ship the raw capture.
+- Facts shown as a plain list instead of the dark Just the facts card; cards that stack three in a second; no beat between the hook and the facts.
+- The theme starting twice or doubled under itself; a named person with no face or name card; a TikTok cover with words in the top or bottom strip TikTok crops.
 - Uploading before Max's word, or a thumbnail that is not the one the review page shows.
 
 ## How to grade
@@ -61,6 +71,8 @@ review reply: row, score, one line of evidence. State the total and the grade. A
 production.json change that lifts it, then re-run. Send Max the A cut only.
 
 ## Gate row (not scored, always enforced)
+**Polish gates (Max 2026-12-18, rows 21-27).** `pipeline/headlines/polish.py`, bound to productions dated 2026-12-18 or later (`timeline.polish_required`); `plan.py`/`rubric.lint_timeline` run the timeline ones before render, `checks.py` the file ones after mix. Tests: `test_polish.py` (fixtures).
+
 **Hook, then facts (Max 2026-12-18).** Every Deep Dive video opens on the spine hook (`title.lines`, naming the page's person; the fixed "One <noun>. <count> headlines." is retired) and the beat right after it is the Just the facts beat. `check_production.py` `hook_problems` and `facts_beat`; tests in `test_headlines.CheckProduction`.
 
 **Just the facts (Max 2026-12-17).** First beat after the title card is `facts`: the page's who-is lines and 3-5 sourced facts,

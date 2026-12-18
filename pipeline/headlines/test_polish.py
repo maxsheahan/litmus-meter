@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+"""Fixture tests for the polish gates (Max 2026-12-18). Run: python3 -B -m unittest test_polish   (from pipeline/headlines)"""
+import copy, unittest
+
+import numpy as np
+
+import polish, rubric
+from test_headlines import tl, beat
+
+SEGS = {"b0": {"start": 0, "vs": 1.32, "secs": 3.0, "end": 5.3}, "facts": {"start": 5.3, "vs": 5.9, "secs": 5.0, "end": 11.9}}
+
+
+def img(**kw):
+    d = {"kind": "img", "name": "g", "w": 800, "tin": 12.0, "tout": 16.0, "minfont": 40.0, "src_w": 1600}; d.update(kw); return d
+
+
+def pl(beats, **kw):
+    return tl(beats=beats, polish_required=True, segs=SEGS, **kw)
+
+
+class Crisp(unittest.TestCase):
+    def test_2x_passes_upscaled_and_unmeasured_fail(self):
+        self.assertEqual(polish.crisp_problems(pl([{"id": "b1", "items": [img()]}])), [])
+        self.assertTrue(any("1.0x" in f for f in polish.crisp_problems(pl([{"id": "b1", "items": [img(src_w=800)]}]))))
+        self.assertTrue(any("not recorded" in f for f in polish.crisp_problems(pl([{"id": "b1", "items": [img(src_w=None)]}]))))
+
+    def test_wired_into_lint_timeline_only_when_required(self):
+        b = [{"id": "b1", "items": [img(src_w=800)]}]
+        self.assertTrue(any("sharp" in f or "soft" in f for f in rubric.lint_timeline(pl(b))))
+        self.assertEqual(rubric.lint_timeline(tl(beats=b)), [])
+
+
+class Flashing(unittest.TestCase):
+    def test_three_in_a_second_fails(self):
+        b = {"id": "b1", "items": [{"kind": "strip", "html": "a b", "tin": 20.0 + i * 0.4, "tout": 30.0} for i in range(3)]}
+        self.assertTrue(polish.flash_problems(pl([b])))
+        b["items"][2]["tin"] = 21.5
+        self.assertEqual(polish.flash_problems(pl([b])), [])
+
+    def test_facts_cards_count_as_one(self):
+        f = {"id": "facts", "items": [{"kind": "quote", "html": "x", "tin": 5.3, "tout": 12.0} for _ in range(5)]}
+        self.assertEqual(polish.flash_problems(pl([f])), [])
+
+    def test_dwell_still_enforced(self):
+        self.assertTrue(rubric.lint_timeline(pl([beat("quote", "one two three four five six seven eight", 20.0, 20.9)])))
+
+
+class HookBeat(unittest.TestCase):
+    def test_gap_after_hook(self):
+        f = {"id": "facts", "items": [{"kind": "quote", "html": "x", "tin": 5.3, "tout": 12.0}]}
+        self.assertEqual(polish.hook_gap_problems(pl([f])), [])           # hook voiced to 4.32, card at 5.3
+        f["items"][0]["tin"] = 4.6
+        self.assertTrue(polish.hook_gap_problems(pl([f])))
+
+
+def frame(dark=True, tab=True):
+    a = np.full((480, 270, 3), 0xC8 if not dark else 0x10, np.uint8)
+    if tab: a[60:90, 15:120] = (0xF0, 0x7F, 0x2A)
+    return a
+
+
+class FactsCard(unittest.TestCase):
+    def test_dark_card_with_tab_passes(self):
+        self.assertEqual(polish.facts_card_problems(frame()), [])
+
+    def test_plain_list_fails(self):
+        self.assertTrue(any("dark" in f for f in polish.facts_card_problems(frame(dark=False))))
+        self.assertTrue(any("plain list" in f for f in polish.facts_card_problems(frame(tab=False))))
+
+
+def theme(sr, secs=20, loop=None):
+    r = np.random.RandomState(1)
+    x = r.randn(int(secs * sr)).astype(np.float32)
+    if loop:  # a looping electronic bed repeats exactly: the bed's own repeats must not count as a restart
+        L = int(loop * sr); x = np.tile(x[:L], len(x) // L + 1)[:len(x)]
+    return x
+
+
+class Music(unittest.TestCase):
+    sr = 4000
+
+    def mix(self, bed, extra=None):
+        m = bed.copy()
+        if extra is not None: m[extra[0]:] += bed[:len(bed) - extra[0]]
+        return m + 0.3 * np.random.RandomState(2).randn(len(bed)).astype(np.float32)
+
+    def test_once_passes_even_for_a_looping_bed(self):
+        for lp in (None, 4.0):
+            bed = theme(self.sr, loop=lp)
+            self.assertEqual(polish.music_problems(bed, self.mix(bed), self.sr), [], lp)
+
+    def test_restart_and_doubling_fail(self):
+        bed = theme(self.sr)
+        self.assertTrue(any("second theme onset" in f for f in polish.music_problems(bed, self.mix(bed, (int(9.0 * self.sr), 0)), self.sr)))
+        self.assertTrue(any("second theme onset" in f for f in polish.music_problems(bed, self.mix(bed, (int(0.4 * self.sr), 0)), self.sr)))
+
+    def test_late_start_fails(self):
+        bed = theme(self.sr); late = np.concatenate([np.zeros(int(1.5 * self.sr), np.float32), bed])[:len(bed)]
+        self.assertTrue(any("not at the start" in f for f in polish.music_problems(bed, late, self.sr)))
+
+
+PROD = {"date": "2026-12-18", "title": {"lines": ["Massie got", "voted out."]}, "thumbnail": {}, "beats": [{"id": "b1", "show": [{"strip": "Massie lost by 12 points"}]}], "closing": {"payoff": {"lines": ["He lost."]}}}
+DD = {"spine": {"people": ["Thomas Massie", "Donald Trump"]}}
+
+
+class People(unittest.TestCase):
+    def test_named_person_needs_face_and_card(self):
+        self.assertTrue(any("no entry" in f for f in polish.people_problems(PROD, DD)))
+        p = copy.deepcopy(PROD); p["people"] = [{"name": "Thomas Massie", "photo": "massie.jpg", "name_card": True}]
+        self.assertEqual(polish.people_problems(p, DD), [])           # Trump is never named on screen: no card needed
+        p["people"][0]["name_card"] = False; self.assertTrue(any("name card" in f for f in polish.people_problems(p, DD)))
+        p["people"][0].update(name_card=True, photo=""); self.assertTrue(any("face" in f for f in polish.people_problems(p, DD)))
+
+    def test_older_pieces_untouched(self):
+        p = copy.deepcopy(PROD); p["date"] = "2026-12-17"; self.assertEqual(polish.people_problems(p, DD), [])
+
+
+class Cover(unittest.TestCase):
+    def test_centre_must_be_the_thumbnail(self):
+        th = np.random.RandomState(3).randint(0, 255, (1440, 810, 3), dtype=np.uint8)
+        cov = np.zeros((1920, 1080, 3), np.uint8); cov[240:1680, 135:945] = th
+        self.assertEqual(polish.cover_problems(cov, th), [])
+        full = np.random.RandomState(4).randint(0, 255, (1920, 1080, 3), dtype=np.uint8)   # the unshrunk thumbnail used as the cover
+        self.assertTrue(polish.cover_problems(full, th))
+        self.assertTrue(any("1080x1920" in f for f in polish.cover_problems(cov[:1900], th)))
+
+
+if __name__ == "__main__":
+    unittest.main()

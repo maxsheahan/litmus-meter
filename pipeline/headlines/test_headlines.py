@@ -76,6 +76,7 @@ class CheckProduction(unittest.TestCase):
 
     def test_hook_title_replaces_the_fixed_form(self):
         prod, html = self.hooked()
+        prod["people"] = [{"name": "Chuck Grassley", "photo": "grassley.jpg", "name_card": True}]  # polish: a person named on screen has a face and a name card
         self.assertEqual(cp.check(prod, html)[0], [])  # no outlet-count check on a hook title
 
     def test_fixed_title_form_is_retired_from_1218(self):

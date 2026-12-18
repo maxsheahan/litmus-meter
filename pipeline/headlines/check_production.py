@@ -18,6 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "tools"))
 from ruling_lint import load_rulings, GLOBAL, norm as rnorm  # noqa: E402
 import facts_block  # noqa: E402  (Max 2026-12-17: every video leads with "Just the facts")
+import polish  # noqa: E402
 
 WORDS = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
 TENS = {20: "twenty", 30: "thirty", 40: "forty", 50: "fifty", 60: "sixty", 70: "seventy", 80: "eighty", 90: "ninety"}
@@ -266,6 +267,7 @@ def check_page(prod, html, warns):
         errs += [e for e in facts_block.validate(jf)]
         errs += [e for e in facts_beat(prod, jf if isinstance(jf, dict) else None) if e.startswith("facts beat: the cards read")]
     errs += hook_problems(prod, dd)
+    errs += polish.people_problems(prod, dd)  # Max 2026-12-18: every person named on screen has a face and a name card
     names = {x["name"] for x in dd.get("MX", [])} or {outlet(m["outletName"]) for m in members}
     if "count" in prod["title"]:  # legacy title only
         want = num_word(len(names))

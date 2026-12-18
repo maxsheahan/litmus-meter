@@ -26,6 +26,9 @@ story: tell him the spread in one line first, and offer a ridiculous filmed inte
 stopped it; check the spread before spending on either.
 
 
+## Polish gates (Max 2026-12-18, standing)
+Captures crisp (2x+, never upscaled; weak ones become our own chips), the dark Just the facts card, no flashing (words/4 + 0.7 s, at most 2 new elements per second), 0.5 s between hook and facts, the theme starts once, every named person has a face and a name card (`people` in production.json), the TikTok cover inside y 240-1680. Enforced by `pipeline/headlines/polish.py` (rubric rows 21-27); a failure stops the run, fix production.json, not the gate.
+
 ## Safe box (Max 2026-12-16, standing)
 Measured TikTok overlays: every word a viewer must read
   sits inside x 60-860, y 270-1500 (`pipeline/analysis/safe-areas/profiles.json` house_box). TikTok's search bar covers
