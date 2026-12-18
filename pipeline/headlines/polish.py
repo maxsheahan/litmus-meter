@@ -133,3 +133,35 @@ def cover_problems(cover_rgb, thumb_rgb810):
     x0, y0, x1, y1 = COVER_BOX
     d = float(np.abs(cover_rgb[y0:y1, x0:x1].astype(np.int16) - thumb_rgb810.astype(np.int16)).mean())
     return [f"the TikTok cover's 3:4 centre (y {y0}-{y1}) is not the thumbnail (mean difference {d:.1f}, limit {COVER_DIFF:.0f}): words or faces would be cut off"] if d > COVER_DIFF else []
+
+
+def _raw(args):
+    import subprocess
+    return subprocess.check_output(["ffmpeg", "-v", "error", *args, "-"])
+
+
+def file_problems(final, bed, thumb=None, cover=None, facts_at=None):
+    """The checks that read the finished file: dark facts card at facts_at seconds (if given), one theme onset, TikTok cover (if given)."""
+    out, SR = [], 8000
+    if facts_at is not None:
+        fr = np.frombuffer(_raw(["-ss", f"{facts_at:.2f}", "-i", final, "-frames:v", "1", "-vf", "scale=270:480,format=rgb24", "-f", "rawvideo"]), np.uint8).reshape(480, 270, 3)
+        out += facts_card_problems(fr)
+    audio = lambda *a: np.frombuffer(_raw([*a, "-ac", "1", "-ar", str(SR), "-f", "f32le"]), np.float32)
+    mix = audio("-i", final)
+    out += music_problems(audio("-t", f"{len(mix) / SR:.2f}", "-i", bed), mix, SR)
+    if cover is not None:
+        import os
+        if not os.path.exists(cover): out.append("no thumb-tiktok-cover.jpg: thumb_card.mjs writes it next to thumb.jpg (TikTok keeps only the 3:4 centre)")
+        else:
+            im = lambda p, sz: np.frombuffer(_raw(["-i", p, "-vf", f"scale={sz},format=rgb24", "-f", "rawvideo"]), np.uint8)
+            out += cover_problems(im(cover, "1080:1920").reshape(1920, 1080, 3), im(thumb, "810:1440").reshape(1440, 810, 3))
+    return out
+
+
+if __name__ == "__main__":
+    import argparse, sys
+    a = argparse.ArgumentParser(description="Polish gates on a finished video: one theme onset, TikTok cover, optional dark facts card. Exit 1 on any failure.")
+    a.add_argument("final"); a.add_argument("bed"); a.add_argument("--thumb"); a.add_argument("--cover"); a.add_argument("--facts-at", type=float)
+    r = a.parse_args()
+    f = file_problems(r.final, r.bed, r.thumb, r.cover, r.facts_at)
+    print("polish: FAIL\n  " + "\n  ".join(f) if f else "polish: PASS"); sys.exit(1 if f else 0)

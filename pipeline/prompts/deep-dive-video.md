@@ -217,6 +217,8 @@ Everything below must be uploaded by 09:30 Pacific.
    # only when brief.quote has a clip: lay it into the "In his words" card, its own sound, music ducked under it
    python3 $X/story_clip.py $R/final.mp4 $R/video-info.json $R/data.json $R/final-q.mp4 && mv $R/final-q.mp4 $R/final.mp4
    python3 $X/end_tail.py $R/final.mp4 none ""                               # GATE: PASS (music under the end card to the end)
+   python3 pipeline/headlines/polish.py $R/final.mp4 $MUSIC/litmus-reading-take3-straight-bd9a4700.mp3 --thumb $R/thumb.jpg --cover $R/thumb-tiktok-cover.jpg
+                                                                             # GATE: PASS (one theme onset, TikTok cover inside y 240-1680; run after step 4 makes the thumbnails). A headlines-format video gets all seven polish gates from run.py: people need photo + name_card, the facts beat needs `who`
    ```
    LOOK at a contact sheet of final.mp4 (one frame per segment): every word readable, no box over another, faces not covered.
 4. Thumbnails (one face, the name, a few words; Max 2026-12-13 "Deep dive sucks too": the 12-12 card packed in a

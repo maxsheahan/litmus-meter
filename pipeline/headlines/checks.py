@@ -71,27 +71,10 @@ def image_diff(a, b):
     return float(np.abs(load(a).astype(np.int16) - load(b).astype(np.int16)).mean())
 
 
-def raw(args, *post):
-    return subprocess.check_output(["ffmpeg", "-v", "error", *args, *post, "-"])
-
-
 def polish_checks(work, tl, bed, J, res):
     """Max 2026-12-18 polish gates on the finished file (polish.py): dark facts card, one theme onset, TikTok cover inside the 3:4."""
-    out = []
     fs = tl["segs"].get("facts")
-    if fs:
-        t = (fs["vs"] + fs["end"]) / 2
-        fr = np.frombuffer(raw(["-ss", f"{t:.2f}", "-i", J("final.mp4"), "-frames:v", "1", "-vf", "scale=270:480,format=rgb24", "-f", "rawvideo"]), np.uint8).reshape(480, 270, 3)
-        out += polish.facts_card_problems(fr)
-    SR = 8000
-    audio = lambda *a: np.frombuffer(raw([*a, "-ac", "1", "-ar", str(SR), "-f", "f32le"]), np.float32)
-    mix = audio("-i", J("final.mp4"))
-    out += polish.music_problems(audio("-t", f"{len(mix) / SR:.2f}", "-i", bed), mix, SR)
-    cov = J("thumb-tiktok-cover.jpg")
-    if not os.path.exists(cov): out.append("no thumb-tiktok-cover.jpg: thumb_card.mjs writes it next to thumb.jpg (TikTok keeps only the 3:4 centre)")
-    else:
-        im = lambda p, sz: np.frombuffer(raw(["-i", p, "-vf", f"scale={sz},format=rgb24", "-f", "rawvideo"]), np.uint8)
-        out += polish.cover_problems(im(cov, "1080:1920").reshape(1920, 1080, 3), im(J("thumb.jpg"), "810:1440").reshape(1440, 810, 3))
+    out = polish.file_problems(J("final.mp4"), bed, J("thumb.jpg"), J("thumb-tiktok-cover.jpg"), (fs["vs"] + fs["end"]) / 2 if fs else None)
     res["polish"] = out
     return out
 

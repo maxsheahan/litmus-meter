@@ -125,5 +125,15 @@ class Cover(unittest.TestCase):
         self.assertTrue(any("1080x1920" in f for f in polish.cover_problems(cov[:1900], th)))
 
 
+class WhoCount(unittest.TestCase):
+    def test_who_must_match_the_page(self):
+        import check_production as cp
+        from test_headlines import mini, JUST
+        prod, _ = mini(); prod["date"] = "2026-12-18"
+        self.assertEqual(cp.facts_beat(prod, JUST), [])
+        prod["beats"][1]["who"] = 3
+        self.assertTrue(any('"who" is 3' in e for e in cp.facts_beat(prod, JUST)))
+
+
 if __name__ == "__main__":
     unittest.main()
