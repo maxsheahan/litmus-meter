@@ -1710,6 +1710,32 @@
     "videos",
     "threads"
    ]
+  },
+  {
+   "id": "2026-12-18-independent-funnel-steps-run-in-parallel",
+   "title": "Independent funnel steps run at the same time: a Short took 68 minutes, target about 35",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/funnel_par.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/videos_page.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_funnel_par.py",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "shorts",
+    "videos"
+   ]
   }
  ]
 }
