@@ -1,0 +1,135 @@
+{
+ "scored_at": "2026-12-18T12:58:05.759Z",
+ "cost_usd": 0,
+ "lines": {
+  "message-2": {
+   "status": "scored",
+   "score": 2.4,
+   "dial": "downplaying",
+   "move": "both",
+   "dial_reason": "The question was about the message the veto sends. The line moves to \"very productive work\" and gives credit to his own side instead.",
+   "reason": "Calm wording, but the unsupported self-verdict \"very productive work\" stands in for an answer.",
+   "devices": [
+    "Selective answer",
+    "Self-praise"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "The message of this Congress is"
+    },
+    {
+     "label": "Self-praise",
+     "kind": "move",
+     "words": "the very productive work that we've done"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "The message of this Congress is the very productive work that we've done."
+  },
+  "message-1": {
+   "status": "scored",
+   "score": 2.8,
+   "dial": "straight",
+   "move": "selective_answer",
+   "dial_reason": "Asked whether the veto sends the message he wants, he turns to the media's spin, which takes authority away from the question.",
+   "reason": "Calls the coverage spin before it happens, so the press is discredited in advance instead of the question being answered.",
+   "devices": [
+    "Poisoning the well",
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Poisoning the well",
+     "kind": "fallacy",
+     "words": "the media is going to spin"
+    },
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "make whatever message they want out of this"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "I understand the media is going to spin and make whatever message they want out of this."
+  },
+  "message-3": {
+   "status": "scored",
+   "score": 3,
+   "dial": "downplaying",
+   "move": "both",
+   "dial_reason": "The question was about the message of Trump's veto. The line turns to \"historic levels of productivity\" and pride in the record, which shrinks that question.",
+   "reason": "The unsourced \"Historic levels\" and the vague \"huge things\" make this a self-congratulating verdict with no specifics.",
+   "devices": [
+    "Unsupported superlative",
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Unsupported superlative",
+     "kind": "fallacy",
+     "words": "Historic levels of productivity"
+    },
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "we're really proud of that record"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "Historic levels of productivity, huge things for the American people, we're really proud of that record."
+  },
+  "message-4": {
+   "status": "scored",
+   "score": 2.6,
+   "dial": "downplaying",
+   "move": null,
+   "dial_reason": "The line says his side's record \"can go on and on and on\" but names no outside source or specifics, so it enlarges the boast.",
+   "reason": "The repeated \"on and on and on\" makes the record sound endless without naming any item from it.",
+   "devices": [
+    "Self-praise",
+    "Repetition"
+   ],
+   "device_detail": [
+    {
+     "label": "Self-praise",
+     "kind": "move",
+     "words": "it can go on and on"
+    },
+    {
+     "label": "Repetition",
+     "kind": "move",
+     "words": "on and on and on"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "I'm not going to recount it all here for you this morning because it can go on and on and on."
+  },
+  "message-5": {
+   "status": "scored",
+   "score": 1.6,
+   "dial": "straight",
+   "move": "selective_answer",
+   "dial_reason": "The line continues the turn to the productivity record (\"continue doing that\") instead of answering the question about the veto message.",
+   "reason": "A plain statement of intent to keep going, with no loaded words of its own.",
+   "devices": [
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "continue doing that all the way through"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "And we're going to continue doing that all the way through."
+  }
+ },
+ "combined_from": [
+  "dial-1.json",
+  "dial-2.json",
+  "dial-3.json"
+ ]
+}

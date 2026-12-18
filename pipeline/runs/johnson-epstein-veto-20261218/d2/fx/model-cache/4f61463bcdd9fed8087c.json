@@ -1,0 +1,477 @@
+{
+ "answer": {
+  "interviewer": {
+   "utterances": [
+    {
+     "id": "U001",
+     "function": "direct_question"
+    },
+    {
+     "id": "U002",
+     "function": "follow_up"
+    }
+   ],
+   "question": {
+    "request_ids": [
+     "U001",
+     "U002"
+    ],
+    "central_request": "Say whether the Speaker wants the President's veto of the Epstein bill to be the message sent at the end of this Congress.",
+    "subquestions": [
+     "Is the veto the message you want sent?"
+    ],
+    "requests": {
+     "facts": false,
+     "explanation": false,
+     "justification": true,
+     "reaction": true,
+     "commitment": false
+    },
+    "time_frame": "Final days of the 119th Congress",
+    "embedded_assumptions": [
+     "The veto sends a message",
+     "Narrow House opposition, unanimous Senate passage and survivor support make the veto notable"
+    ],
+    "premises": [
+     {
+      "text": "Only four Republicans voted against the bill in the House",
+      "status": "established",
+      "attributed_to": null,
+      "interviewer_adopts": true
+     },
+     {
+      "text": "The bill passed the Senate unanimously",
+      "status": "established",
+      "attributed_to": null,
+      "interviewer_adopts": true
+     },
+     {
+      "text": "Epstein's survivors support the bill",
+      "status": "established",
+      "attributed_to": null,
+      "interviewer_adopts": true
+     },
+     {
+      "text": "The veto sends a message the Speaker may not want to send",
+      "status": "contested",
+      "attributed_to": null,
+      "interviewer_adopts": true
+     }
+    ],
+    "alternative_readings": [
+     "Asks whether the Speaker endorses the veto",
+     "Asks only about the political optics"
+    ],
+    "type": "defense_of_position",
+    "directness": "direct",
+    "framing": {
+     "label": "leading",
+     "secondary": [
+      "adversarial",
+      "embedded_assumption"
+     ],
+     "note": "\"is this really the message you want\" presumes the veto sends a bad message"
+    },
+    "specificity": "moderate",
+    "answerability": "clear_opportunity",
+    "difficulty": "moderate",
+    "target": "Meaning of veto"
+   },
+   "assertions": [
+    {
+     "utterance_ids": [
+      "U001"
+     ],
+     "quote": "a bill that just four Republicans voted against",
+     "ph_raw": 2.2,
+     "emphasis": "downplay",
+     "fallacy": null,
+     "note": "\"just\" minimizes the opposition to stress breadth of support."
+    }
+   ],
+   "relation_to_previous": {
+    "label": "opening_question",
+    "refers_to": [],
+    "note": "First exchange of the segment."
+   }
+  },
+  "answer": {
+   "units": [
+    {
+     "id": "a1",
+     "utterance_ids": [
+      "U003"
+     ],
+     "function": "non_answer",
+     "ph": {
+      "raw": 2.4,
+      "features": [],
+      "contextual_note": "No loaded words, but it frames the question as media spin."
+     },
+     "emphasis": [
+      {
+       "direction": "not_applicable",
+       "basis": "none",
+       "target": "The veto",
+       "words": null,
+       "reference_point": null,
+       "note": "The veto is not addressed in this unit."
+      }
+     ],
+     "appeal": {
+      "primary": "none",
+      "secondary": [],
+      "descriptor": "Dismissal of the press",
+      "quote": "I understand the media is going to spin and make whatever message they want out of this",
+      "function": "Recasts the question as spin so the guest need not engage it.",
+      "note": "No reason or evidence, only a characterization of the questioner.",
+      "confidence": "medium"
+     },
+     "fallacy": {
+      "status": "no_argument",
+      "name": null,
+      "argument": "",
+      "premises": [],
+      "conclusion": "",
+      "relation": "",
+      "defect": "",
+      "strongest_alternative": "A common framing remark, not an inference.",
+      "context_resolves": false,
+      "words": [],
+      "complete_after": null,
+      "note": "A characterization of the press, not an inference."
+     },
+     "devices": [
+      {
+       "name": "Motive attribution",
+       "words": "the media is going to spin and make whatever message they want"
+      },
+      {
+       "name": "Reframing",
+       "words": "I understand the media is going to spin"
+      }
+     ],
+     "claims": [
+      {
+       "id": "c1",
+       "quote": "the media is going to spin and make whatever message they want out of this",
+       "type": "opinion",
+       "checkable": false,
+       "materiality": "low",
+       "invites_scrutiny": false,
+       "evidence": {
+        "class": "opinion",
+        "mentioned": null,
+        "supplied": false,
+        "relevant": "not_applicable",
+        "sufficient": "not_applicable",
+        "note": "A view about press behavior, offered without support."
+       }
+      }
+     ]
+    },
+    {
+     "id": "a2",
+     "utterance_ids": [
+      "U004",
+      "U005"
+     ],
+     "function": "claim",
+     "ph": {
+      "raw": 2.9,
+      "features": [
+       {
+        "quote": "very",
+        "family": "superlative",
+        "functions": true
+       },
+       {
+        "quote": "Historic",
+        "family": "superlative",
+        "functions": true
+       },
+       {
+        "quote": "huge",
+        "family": "superlative",
+        "functions": true
+       }
+      ],
+      "contextual_note": "Stacked amplifiers with no figures; self-praise about a record is ordinary but unsupported here."
+     },
+     "emphasis": [
+      {
+       "direction": "overplay",
+       "basis": "observable_language",
+       "target": "Congress's legislative record",
+       "words": "Historic levels of productivity, huge things for the American people",
+       "reference_point": null,
+       "note": "Amplifying words; no comparison or figure given."
+      }
+     ],
+     "appeal": {
+      "primary": "trust",
+      "secondary": [
+       "emotion"
+      ],
+      "descriptor": "Pride in record",
+      "quote": "we're really proud of that record",
+      "function": "Offers the legislative record as the real message, in place of an answer.",
+      "note": "Relies on the guest's own assessment of his record, not on data.",
+      "confidence": "medium"
+     },
+     "fallacy": {
+      "status": "none",
+      "name": null,
+      "argument": "The message of this Congress is its productivity, not the veto.",
+      "premises": [
+       "Congress has been very productive"
+      ],
+      "conclusion": "The productivity is the message of this Congress",
+      "relation": "Asserted as a replacement frame",
+      "defect": "",
+      "strongest_alternative": "A speaker stating his preferred message, which is a normal framing move.",
+      "context_resolves": false,
+      "words": [],
+      "complete_after": "U005",
+      "note": "Mostly a reframe; the relevance question is a responsiveness matter, not a fallacy."
+     },
+     "devices": [
+      {
+       "name": "Self-praise",
+       "words": "we're really proud of that record"
+      },
+      {
+       "name": "Pivot",
+       "words": "The message of this Congress is the very productive work that we've done"
+      },
+      {
+       "name": "Reframing",
+       "words": "The message of this Congress is the very productive work"
+      }
+     ],
+     "claims": [
+      {
+       "id": "c2",
+       "quote": "The message of this Congress is the very productive work that we've done",
+       "type": "value_judgment",
+       "checkable": false,
+       "materiality": "medium",
+       "invites_scrutiny": false,
+       "evidence": {
+        "class": "opinion",
+        "mentioned": null,
+        "supplied": false,
+        "relevant": "partly",
+        "sufficient": "not_applicable",
+        "note": "A statement of what the message should be; framing, not fact."
+       }
+      },
+      {
+       "id": "c3",
+       "quote": "Historic levels of productivity, huge things for the American people",
+       "type": "factual",
+       "checkable": true,
+       "materiality": "medium",
+       "invites_scrutiny": true,
+       "evidence": {
+        "class": "unsupported_assertion",
+        "mentioned": null,
+        "supplied": false,
+        "relevant": "partly",
+        "sufficient": "no",
+        "note": "No measure, comparison or example given. Could be tested against legislative output."
+       }
+      }
+     ]
+    },
+    {
+     "id": "a3",
+     "utterance_ids": [
+      "U006"
+     ],
+     "function": "transition",
+     "ph": {
+      "raw": 1.9,
+      "features": [
+       {
+        "quote": "all",
+        "family": "absolute",
+        "functions": false
+       },
+       {
+        "quote": "all",
+        "family": "absolute",
+        "functions": false
+       }
+      ],
+      "contextual_note": "The 'all' words mean 'in full' and 'through the end'; they are not sweeping claims."
+     },
+     "emphasis": [
+      {
+       "direction": "not_applicable",
+       "basis": "none",
+       "target": "Specifics of the record",
+       "words": null,
+       "reference_point": null,
+       "note": "Declines to list items; no sizing of a target."
+      }
+     ],
+     "appeal": {
+      "primary": "none",
+      "secondary": [],
+      "descriptor": "Declining to elaborate",
+      "quote": "I'm not going to recount it all here for you this morning",
+      "function": "Closes off detail and signals the topic is done.",
+      "note": "Declines to give specifics; the guest does not offer reasons or evidence.",
+      "confidence": "medium"
+     },
+     "fallacy": {
+      "status": "no_argument",
+      "name": null,
+      "argument": "",
+      "premises": [],
+      "conclusion": "",
+      "relation": "",
+      "defect": "",
+      "strongest_alternative": "Time-saving remark in a hallway interview.",
+      "context_resolves": false,
+      "words": [],
+      "complete_after": null,
+      "note": "No inference present."
+     },
+     "devices": [
+      {
+       "name": "Repetition",
+       "words": "it can go on and on and on"
+      }
+     ],
+     "claims": [
+      {
+       "id": "c4",
+       "quote": "We're going to continue doing that all the way through",
+       "type": "prediction",
+       "checkable": true,
+       "materiality": "low",
+       "invites_scrutiny": false,
+       "evidence": {
+        "class": "opinion",
+        "mentioned": null,
+        "supplied": false,
+        "relevant": "not_applicable",
+        "sufficient": "not_applicable",
+        "note": "A statement of intent for the remaining days of the Congress."
+       }
+      }
+     ]
+    }
+   ],
+   "responsiveness": {
+    "progression": [
+     {
+      "after": "U003",
+      "state": "deflected",
+      "addressed": [],
+      "unresolved": [
+       "Whether the veto is the message he wants"
+      ]
+     },
+     {
+      "after": "U005",
+      "state": "evaded",
+      "addressed": [
+       "Offers a different message for the Congress"
+      ],
+      "unresolved": [
+       "Whether the veto is the message he wants",
+       "Reaction to the veto"
+      ]
+     },
+     {
+      "after": "U006",
+      "state": "evaded",
+      "addressed": [],
+      "unresolved": [
+       "Whether the veto is the message he wants",
+       "Reaction to the veto"
+      ]
+     }
+    ],
+    "final": {
+     "state": "evaded",
+     "addressed": [
+      "Stated what he says the Congress's message is"
+     ],
+     "unresolved": [
+      "Whether the veto is the message he wants to send",
+      "Any reaction to the veto or the override"
+     ],
+     "explanation": "He turned to the Congress's record and never said whether the veto is the message he wants or reacted to it."
+    }
+   }
+  },
+  "follow_through": {
+   "available": "no_next_turn_in_source",
+   "next_turn_utterance_ids": [],
+   "per_claim": [
+    {
+     "claim_id": "c3",
+     "action": "opportunity_unavailable_in_source",
+     "note": "The source ends after the answer; no next interviewer turn."
+    }
+   ],
+   "unanswered_component": {
+    "pursued": null,
+    "note": "Cannot determine; the segment ends with the answer."
+   }
+  },
+  "missed_opportunities": [],
+  "unresolved": [
+   {
+    "text": "Does he want the veto to be the message of this Congress?",
+    "priority": 1,
+    "refers_to": [
+     "previous_answer"
+    ],
+    "kind": "unanswered_component"
+   },
+   {
+    "text": "What is his reaction to the veto and the override vote?",
+    "priority": 1,
+    "refers_to": [
+     "previous_answer"
+    ],
+    "kind": "unanswered_component"
+   },
+   {
+    "text": "What measures show historic productivity?",
+    "priority": 2,
+    "refers_to": [
+     "c3"
+    ],
+    "kind": "unsupported_claim"
+   }
+  ]
+ },
+ "usage": {
+  "model_usage": {
+   "claude-sonnet-5-5": {
+    "inputTokens": 6,
+    "outputTokens": 10096,
+    "cacheReadInputTokens": 38734,
+    "cacheCreationInputTokens": 5184,
+    "webSearchRequests": 0,
+    "costUSD": 0.1255814,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 545,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 5184,
+    "canonicalModel": "claude-sonnet-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "cost_usd": 0.1255814
+ },
+ "user": "INTERVIEW: Johnson on Trump's Epstein veto. CNN Capitol hallway interview, CNN, 2026-12-17.\nSPEAKERS: Manu Raju (interviewer, CNN); Mike Johnson (guest, Speaker of the U.S. House)\nBACKGROUND (from the editor, not from a speaker): President Trump vetoed the Epstein files transparency bill; the House voted 415-5 that day to override the veto\nSOURCE: CNN's own published video of the segment (CNN Capitol hallway interview), 31 s, transcribed word by word with whisper.cpp small.en. The source runs 31 s and is the complete segment as published; nothing before or after it is available. The video excerpt shows source seconds 0.0-31.3.\nEXCHANGE: E1. PREVIOUSLY: This is the first exchange.\nLEDGER OF EARLIER CLAIMS (id: speaker: quote [status so far]):\n  (none)\n\nINTERVIEWER TURN:\nU001 Manu Raju (interviewer): In the final days here in the 119th Congress, is this really the message you want the President to be sending here to veto a bill that just four Republicans voted against that passed unanimously in the Senate that is supported by Epstein's survivors?  [candidates: minimizer: \"just\"]\nU002 Manu Raju (interviewer): Is that the message you want to send?\n\nANSWER:\nU003 Mike Johnson (guest): I understand the media is going to spin and make whatever message they want out of this.\nU004 Mike Johnson (guest): The message of this Congress is the very productive work that we've done.  [candidates: amplifier: \"very\"]\nU005 Mike Johnson (guest): Historic levels of productivity, huge things for the American people, we're really proud of that record.  [candidates: amplifier: \"historic\"; amplifier: \"huge\"]\nU006 Mike Johnson (guest): I'm not going to recount it all here for you this morning because it can go on and on and on And We're going to continue doing that all the way through.  [candidates: absolute: \"all\"; absolute: \"all\"]\n\nNEXT INTERVIEWER TURN (read for follow-through only):\n(the source ends; no next turn)\n\nGive claims local ids c1, c2... Refer to ledger claims by their ledger id."
+}

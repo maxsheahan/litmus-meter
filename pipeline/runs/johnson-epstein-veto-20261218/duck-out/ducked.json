@@ -1,0 +1,57 @@
+[
+ {
+  "id": "message-1",
+  "said": "ducks",
+  "asked": true,
+  "voided": null,
+  "answered_at": null,
+  "answer_problem": null,
+  "how": "attacks the questioner",
+  "label": "Ducked",
+  "carried_from": null
+ },
+ {
+  "id": "message-2",
+  "said": "ducks",
+  "asked": true,
+  "voided": null,
+  "answered_at": null,
+  "answer_problem": null,
+  "how": "changes the subject",
+  "label": "Ducked",
+  "carried_from": null
+ },
+ {
+  "id": "message-3",
+  "said": "aside",
+  "asked": true,
+  "voided": null,
+  "answered_at": null,
+  "answer_problem": null,
+  "how": null,
+  "label": "Ducked",
+  "carried_from": "message-2"
+ },
+ {
+  "id": "message-4",
+  "said": "aside",
+  "asked": true,
+  "voided": null,
+  "answered_at": null,
+  "answer_problem": null,
+  "how": null,
+  "label": "Ducked",
+  "carried_from": "message-2"
+ },
+ {
+  "id": "message-5",
+  "said": "aside",
+  "asked": true,
+  "voided": null,
+  "answered_at": null,
+  "answer_problem": null,
+  "how": null,
+  "label": "Ducked",
+  "carried_from": "message-2"
+ }
+]

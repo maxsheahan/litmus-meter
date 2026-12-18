@@ -1,0 +1,122 @@
+{
+ "scored_at": "2026-12-18T12:58:07.060Z",
+ "cost_usd": 0,
+ "lines": {
+  "message-2": {
+   "status": "scored",
+   "score": 2.4,
+   "dial": "downplaying",
+   "move": "both",
+   "dial_reason": "Asked about the message the veto sends, he moves on to \"very productive work that we've done\", which is self-credit in place of an answer.",
+   "reason": "The unsourced praise \"very productive work\" steers the listener away from the veto question.",
+   "devices": [
+    "Selective answer",
+    "Self-praise"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "The message of this Congress is"
+    },
+    {
+     "label": "Self-praise",
+     "kind": "move",
+     "words": "the very productive work that we've done"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "The message of this Congress is the very productive work that we've done."
+  },
+  "message-1": {
+   "status": "scored",
+   "score": 2.8,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Asked about the message the veto sends, he turns to the media's \"spin\", which waves off the question instead of addressing it.",
+   "reason": "The speaker uses \"spin\" and \"whatever message they want\" to cast the coverage in advance as bad faith rather than answer what the veto's message is.",
+   "devices": [
+    "Poisoning the well",
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Poisoning the well",
+     "kind": "fallacy",
+     "words": "the media is going to spin"
+    },
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "make whatever message they want out of this"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "I understand the media is going to spin and make whatever message they want out of this."
+  },
+  "message-5": {
+   "status": "scored",
+   "score": 1.7,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"Continue doing that all the way through\" states an intent, and a plan stays straight even inside an answer that avoids the veto question.",
+   "reason": "A plain pledge to keep going, with only the mild push of \"all the way through\".",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "ethos",
+   "text": "And we're going to continue doing that all the way through."
+  },
+  "message-4": {
+   "status": "scored",
+   "score": 2.6,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Asked about the veto message, he keeps talking about Congress's record, which \"can go on and on,\" and never addresses the veto.",
+   "reason": "\"go on and on and on\" makes the record sound endless without naming any of it, which inflates its size.",
+   "devices": [
+    "Repetition",
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Repetition",
+     "kind": "move",
+     "words": "go on and on and on"
+    },
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "I'm not going to recount it all"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "I'm not going to recount it all here for you this morning because it can go on and on and on."
+  },
+  "message-3": {
+   "status": "scored",
+   "score": 3.2,
+   "dial": "overplaying",
+   "move": null,
+   "dial_reason": "\"Historic levels\" and \"huge things\" are an unsourced record and a boast about his own side's results, made in reply to a question about the veto.",
+   "reason": "Unsourced \"historic levels\" and \"huge things\" praise his own side's record in place of answering the veto question.",
+   "devices": [
+    "Unsupported superlative",
+    "Self-praise"
+   ],
+   "device_detail": [
+    {
+     "label": "Unsupported superlative",
+     "kind": "fallacy",
+     "words": "Historic levels of productivity"
+    },
+    {
+     "label": "Self-praise",
+     "kind": "move",
+     "words": "we're really proud of that record"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "Historic levels of productivity, huge things for the American people, we're really proud of that record."
+  }
+ }
+}

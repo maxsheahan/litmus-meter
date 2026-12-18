@@ -1,0 +1,1788 @@
+{
+ "spec": "pipeline/runs/johnson-epstein-veto-20261218/d2/out/dash-spec.json",
+ "template": "template-dash2.html",
+ "times": [
+  {
+   "t": 0.6,
+   "elements": 13,
+   "issues": []
+  },
+  {
+   "t": 13.36,
+   "elements": 17,
+   "issues": []
+  },
+  {
+   "t": 14.84,
+   "elements": 27,
+   "issues": []
+  },
+  {
+   "t": 16.86,
+   "elements": 36,
+   "issues": []
+  },
+  {
+   "t": 18.72,
+   "elements": 30,
+   "issues": []
+  },
+  {
+   "t": 25.15,
+   "elements": 29,
+   "issues": []
+  },
+  {
+   "t": 26.96,
+   "elements": 32,
+   "issues": []
+  },
+  {
+   "t": 34.28,
+   "elements": 48,
+   "issues": []
+  }
+ ],
+ "failures": [],
+ "warnings": [
+  {
+   "t": 0.6,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "top"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 0.6,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 0.6,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 0.6,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "qt"
+  },
+  {
+   "t": 13.36,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "top"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 13.36,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 13.36,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 13.36,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "qt"
+  },
+  {
+   "t": 13.36,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "in"
+  },
+  {
+   "t": 13.36,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "in"
+  },
+  {
+   "t": 14.84,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "top"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 14.84,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 14.84,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 14.84,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "qt"
+  },
+  {
+   "t": 14.84,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "band"
+  },
+  {
+   "t": 14.84,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "lab"
+  },
+  {
+   "t": 14.84,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "lab"
+  },
+  {
+   "t": 14.84,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "lab"
+  },
+  {
+   "t": 14.84,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "lab"
+  },
+  {
+   "t": 14.84,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tdn"
+  },
+  {
+   "t": 14.84,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tdn"
+  },
+  {
+   "t": 14.84,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 14.84,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 14.84,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tup"
+  },
+  {
+   "t": 14.84,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tup"
+  },
+  {
+   "t": 14.84,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 14.84,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 14.84,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tst"
+  },
+  {
+   "t": 14.84,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tst"
+  },
+  {
+   "t": 14.84,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 14.84,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 14.84,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tdk"
+  },
+  {
+   "t": 14.84,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tdk"
+  },
+  {
+   "t": 14.84,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 14.84,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 16.86,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "top"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 16.86,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 16.86,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 16.86,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "qt"
+  },
+  {
+   "t": 16.86,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "band"
+  },
+  {
+   "t": 16.86,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "lab"
+  },
+  {
+   "t": 16.86,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "lab"
+  },
+  {
+   "t": 16.86,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "lab"
+  },
+  {
+   "t": 16.86,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "lab"
+  },
+  {
+   "t": 16.86,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tdn"
+  },
+  {
+   "t": 16.86,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tdn"
+  },
+  {
+   "t": 16.86,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 16.86,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 16.86,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tup"
+  },
+  {
+   "t": 16.86,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tup"
+  },
+  {
+   "t": 16.86,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 16.86,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 16.86,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tst"
+  },
+  {
+   "t": 16.86,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tst"
+  },
+  {
+   "t": 16.86,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 16.86,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 16.86,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tdk"
+  },
+  {
+   "t": 16.86,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tdk"
+  },
+  {
+   "t": 16.86,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 16.86,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 18.72,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "top"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 18.72,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 18.72,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 18.72,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "qt"
+  },
+  {
+   "t": 18.72,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "band"
+  },
+  {
+   "t": 18.72,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "lab"
+  },
+  {
+   "t": 18.72,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "lab"
+  },
+  {
+   "t": 18.72,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "vcall"
+  },
+  {
+   "t": 18.72,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "vcall"
+  },
+  {
+   "t": 18.72,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "lab"
+  },
+  {
+   "t": 18.72,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "lab"
+  },
+  {
+   "t": 18.72,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "vevb"
+  },
+  {
+   "t": 18.72,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "vevb"
+  },
+  {
+   "t": 18.72,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tdn"
+  },
+  {
+   "t": 18.72,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tdn"
+  },
+  {
+   "t": 18.72,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 18.72,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 18.72,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tup"
+  },
+  {
+   "t": 18.72,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tup"
+  },
+  {
+   "t": 18.72,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 18.72,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 18.72,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tst"
+  },
+  {
+   "t": 18.72,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tst"
+  },
+  {
+   "t": 18.72,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 18.72,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 18.72,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tdk"
+  },
+  {
+   "t": 18.72,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tdk"
+  },
+  {
+   "t": 18.72,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 18.72,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 25.15,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "top"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 25.15,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 25.15,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 25.15,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "qt"
+  },
+  {
+   "t": 25.15,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "band"
+  },
+  {
+   "t": 25.15,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "lab"
+  },
+  {
+   "t": 25.15,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "lab"
+  },
+  {
+   "t": 25.15,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "vcall"
+  },
+  {
+   "t": 25.15,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "vcall"
+  },
+  {
+   "t": 25.15,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "lab"
+  },
+  {
+   "t": 25.15,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "lab"
+  },
+  {
+   "t": 25.15,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "vevb"
+  },
+  {
+   "t": 25.15,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "vevb"
+  },
+  {
+   "t": 25.15,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tdn"
+  },
+  {
+   "t": 25.15,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tdn"
+  },
+  {
+   "t": 25.15,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 25.15,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 25.15,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tup"
+  },
+  {
+   "t": 25.15,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tup"
+  },
+  {
+   "t": 25.15,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 25.15,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 25.15,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tst"
+  },
+  {
+   "t": 25.15,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tst"
+  },
+  {
+   "t": 25.15,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 25.15,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 25.15,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tdk"
+  },
+  {
+   "t": 25.15,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tdk"
+  },
+  {
+   "t": 25.15,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 25.15,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 26.96,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "top"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 26.96,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 26.96,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 26.96,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "qt"
+  },
+  {
+   "t": 26.96,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "band"
+  },
+  {
+   "t": 26.96,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "lab"
+  },
+  {
+   "t": 26.96,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "lab"
+  },
+  {
+   "t": 26.96,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "vcall"
+  },
+  {
+   "t": 26.96,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "vcall"
+  },
+  {
+   "t": 26.96,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "lab"
+  },
+  {
+   "t": 26.96,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "lab"
+  },
+  {
+   "t": 26.96,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "vevb"
+  },
+  {
+   "t": 26.96,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "vevb"
+  },
+  {
+   "t": 26.96,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tdn"
+  },
+  {
+   "t": 26.96,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tdn"
+  },
+  {
+   "t": 26.96,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 26.96,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 26.96,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tup"
+  },
+  {
+   "t": 26.96,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tup"
+  },
+  {
+   "t": 26.96,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 26.96,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 26.96,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tst"
+  },
+  {
+   "t": 26.96,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tst"
+  },
+  {
+   "t": 26.96,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 26.96,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 26.96,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tdk"
+  },
+  {
+   "t": 26.96,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tdk"
+  },
+  {
+   "t": 26.96,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 26.96,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 34.28,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "top"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 34.28,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 34.28,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "SPAN"
+  },
+  {
+   "t": 34.28,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "qt"
+  },
+  {
+   "t": 34.28,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "band"
+  },
+  {
+   "t": 34.28,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "lab"
+  },
+  {
+   "t": 34.28,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "lab"
+  },
+  {
+   "t": 34.28,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "vcall"
+  },
+  {
+   "t": 34.28,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "vcall"
+  },
+  {
+   "t": 34.28,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "lab"
+  },
+  {
+   "t": 34.28,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "lab"
+  },
+  {
+   "t": 34.28,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "vevb"
+  },
+  {
+   "t": 34.28,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "vevb"
+  },
+  {
+   "t": 34.28,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tdn"
+  },
+  {
+   "t": 34.28,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tdn"
+  },
+  {
+   "t": 34.28,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 34.28,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 34.28,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tup"
+  },
+  {
+   "t": 34.28,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tup"
+  },
+  {
+   "t": 34.28,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 34.28,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 34.28,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tst"
+  },
+  {
+   "t": 34.28,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tst"
+  },
+  {
+   "t": 34.28,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 34.28,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 34.28,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tdk"
+  },
+  {
+   "t": 34.28,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "tdk"
+  },
+  {
+   "t": 34.28,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 34.28,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "bottom"
+   ],
+   "el": "EM"
+  },
+  {
+   "t": 34.28,
+   "kind": "safe-area-advisory",
+   "profile": "youtube-ads",
+   "sides": [
+    "top"
+   ],
+   "el": "H1"
+  },
+  {
+   "t": 34.28,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "H1"
+  },
+  {
+   "t": 34.28,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "sc"
+  },
+  {
+   "t": 34.28,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "TD"
+  },
+  {
+   "t": 34.28,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "SMALL"
+  },
+  {
+   "t": 34.28,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "TD"
+  },
+  {
+   "t": 34.28,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "SMALL"
+  },
+  {
+   "t": 34.28,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "TD"
+  },
+  {
+   "t": 34.28,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "SMALL"
+  },
+  {
+   "t": 34.28,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "TD"
+  },
+  {
+   "t": 34.28,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "SMALL"
+  },
+  {
+   "t": 34.28,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "TD"
+  },
+  {
+   "t": 34.28,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "SMALL"
+  },
+  {
+   "t": 34.28,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "op"
+  },
+  {
+   "t": 34.28,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "tag"
+  },
+  {
+   "t": 34.28,
+   "kind": "safe-area-advisory",
+   "profile": "tiktok-ads",
+   "sides": [
+    "left"
+   ],
+   "el": "ft"
+  }
+ ],
+ "min_font": {
+  "canvas_px": 22,
+  "el": "SPAN",
+  "text": "Context",
+  "phones": {
+   "320": 6.5,
+   "360": 7.3,
+   "390": 7.9,
+   "430": 8.8
+  }
+ }
+}

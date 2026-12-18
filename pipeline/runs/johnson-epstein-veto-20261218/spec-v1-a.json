@@ -1,0 +1,537 @@
+{
+ "template": "template-meter66.html",
+ "speaker": "Mike Johnson",
+ "occasion": "CNN · Capitol hallway · Dec. 17, 2026",
+ "voice": {
+  "file": "clip.mp4",
+  "video": "clip.mp4",
+  "start": 0.0,
+  "end": 31.28,
+  "fade_out": 0.04,
+  "cut_note": "clip.mp4 = CNN's own video 'Johnson says Trump has very valid concerns on Epstein bill' (cnn.com/2026/12/17/politics/video/speaker-mike-johnson-epstein-files-trump-veto-digvid, published Dec. 17, 2026; hls-8203 video plus hls-128 audio, 1920x1080), source seconds 0.0 to 31.28 (clip second t = source t). Sound untouched. The source opens on the first word of Manu Raju's question (no silence before it exists in CNN's cut); footage out 31.28, in the 5 ms RMS dip (-50 dB, 31.25 to 31.31) after Johnson's 'through.' and before the next reporter's 'Mr. Speaker' (onset about 31.33), audio fade-out 0.04 s. No internal cut by LITMUS: one continuous take of the question and the whole first answer. Dropped after: the second reporter's question about a flip-flop and Johnson's reply."
+ },
+ "source_line": "Video and audio: CNN, December 17, 2026. Scored by the LITMUS meter on December 18.",
+ "tagDelay": 0.1,
+ "lines": [
+  {
+   "speaker": "Manu Raju",
+   "text": "In the final days here in the 119th Congress, is this really the message you want the president to be sending here,",
+   "at": 0.0,
+   "until": 5.99,
+   "who": "<b>Manu Raju</b> CNN"
+  },
+  {
+   "speaker": "Manu Raju",
+   "text": "to veto a bill that just four Republicans voted against, that passed unanimously in the Senate, that is supported by Epstein's survivors?",
+   "at": 5.99,
+   "until": 12.88,
+   "who": "<b>Manu Raju</b> CNN"
+  },
+  {
+   "speaker": "Manu Raju",
+   "text": "Is that the message you want to send?",
+   "at": 12.88,
+   "until": 14.28,
+   "who": "<b>Manu Raju</b> CNN"
+  },
+  {
+   "speaker": "Mike Johnson",
+   "text": "I understand the media is going to spin and make whatever message they want out of this.",
+   "at": 14.28,
+   "until": 18.12,
+   "who": "<b>Mike Johnson</b> Speaker of the U.S. House",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "The media will spin it",
+   "id": "message-c1",
+   "claim": true,
+   "heat": 2.8,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": "the media's bias in framing the veto",
+   "tag": {
+    "label": "Poisoning the well",
+    "kind": "fallacy",
+    "words": "the media is going to spin"
+   },
+   "appeal": "pathos",
+   "use": "plain",
+   "marks": [
+    {
+     "words": "going to spin",
+     "at0": 15.3,
+     "at1": 15.9
+    }
+   ]
+  },
+  {
+   "speaker": "Mike Johnson",
+   "text": "The message of this Congress is the very productive work that we've done.",
+   "at": 18.12,
+   "until": 21.68,
+   "who": "<b>Mike Johnson</b> Speaker of the U.S. House",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "The message of this Congress",
+   "id": "message-c2",
+   "claim": true,
+   "heat": 2.4,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "the president's veto of the Epstein files bill",
+   "grew": "his Congress's record of work",
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "The message of this Congress is"
+   },
+   "appeal": "ethos",
+   "use": "narrower",
+   "marks": [
+    {
+     "words": "very productive work",
+     "at0": 19.72,
+     "at1": 20.72
+    }
+   ]
+  },
+  {
+   "speaker": "Mike Johnson",
+   "text": "Historic levels of productivity, huge things for the American people, we're really proud of that record.",
+   "at": 21.68,
+   "until": 26.36,
+   "who": "<b>Mike Johnson</b> Speaker of the U.S. House",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "Historic levels of productivity",
+   "id": "message-c3",
+   "claim": true,
+   "heat": 3,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "the president's veto of the Epstein files bill",
+   "grew": "his Congress's productivity record",
+   "tag": {
+    "label": "Unsupported superlative",
+    "kind": "fallacy",
+    "words": "Historic levels of productivity"
+   },
+   "appeal": "ethos",
+   "use": "narrower",
+   "marks": [
+    {
+     "words": "Historic levels",
+     "at0": 21.68,
+     "at1": 22.33
+    }
+   ]
+  },
+  {
+   "speaker": "Mike Johnson",
+   "text": "I'm not going to recount it all here for you this morning because it can go on and on and on.",
+   "at": 26.36,
+   "until": 30.07,
+   "who": "<b>Mike Johnson</b> Speaker of the U.S. House",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "“It can go on and on and on”",
+   "id": "message-c4",
+   "claim": true,
+   "heat": 2.6,
+   "status": "scored",
+   "call": "downplaying",
+   "shrank": "the president's veto of the Epstein files bill",
+   "grew": "his Congress's record of accomplishments",
+   "tag": {
+    "label": "Self-praise",
+    "kind": "move",
+    "words": "it can go on and on"
+   },
+   "appeal": "ethos",
+   "use": "narrower",
+   "marks": [
+    {
+     "words": "on and on and on",
+     "at0": 28.76,
+     "at1": 29.44
+    }
+   ]
+  },
+  {
+   "speaker": "Mike Johnson",
+   "text": "And we're going to continue doing that all the way through.",
+   "at": 30.07,
+   "until": 31.28,
+   "who": "<b>Mike Johnson</b> Speaker of the U.S. House",
+   "chips": [
+    {
+     "kind": "duck",
+     "label": "Ducked the question",
+     "source": "D1 duck reading"
+    }
+   ],
+   "short": "We'll continue doing that",
+   "id": "message-c5",
+   "claim": true,
+   "heat": 1.6,
+   "status": "scored",
+   "call": "straight",
+   "shrank": null,
+   "grew": null,
+   "tag": {
+    "label": "Selective answer",
+    "kind": "move",
+    "words": "continue doing that all the way through"
+   },
+   "appeal": "ethos",
+   "use": "plain",
+   "marks": [
+    {
+     "words": "all the way through",
+     "at0": 30.94,
+     "at1": 31.28
+    }
+   ]
+  }
+ ],
+ "card": {
+  "pages": [
+   {
+    "id": "lines",
+    "title": "Line by line",
+    "at": 0.0
+   },
+   {
+    "id": "used",
+    "title": "What he used",
+    "at": 10.0
+   },
+   {
+    "id": "how",
+    "title": "How he spoke",
+    "at": 18.0
+   }
+  ],
+  "columns": [
+   {
+    "speaker": "Mike Johnson",
+    "name": "Mike Johnson",
+    "role": "Speaker of the U.S. House",
+    "answers": {
+     "ducked": 5,
+     "asked": 5
+    }
+   }
+  ],
+  "verdict": {
+   "Mike Johnson": {
+    "c": "d",
+    "stamp": "Played it down",
+    "line": "3 of 5 played it down."
+   }
+  },
+  "receipts": {
+   "Mike Johnson": []
+  },
+  "header": {
+   "label": "Manu Raju",
+   "text": "“Is that the message you want to send?”"
+  },
+  "answers_page": "how",
+  "parts": false,
+  "moves": true,
+  "lean": true,
+  "noUse": true,
+  "gap": 28
+ },
+ "target": {
+  "smaller": "the president's veto of the Epstein files bill",
+  "bigger": "his Congress's productivity record",
+  "source": "calls-3run.json: lines 2 to 4 read as made smaller in at least two of three runs, shrinks_what word for word 'the president's veto of the Epstein files bill'; video-readings.json inflates_what for message-3: 'his Congress's productivity record'.",
+  "scope": "line",
+  "from_at": 18.12
+ },
+ "endcard": {
+  "lead": "Read the full story",
+  "url": "litmustimes.com",
+  "note": "Max 2026-12-03: render with litmustimes.com; a long story URL cannot be remembered"
+ },
+ "hold": {
+  "secs": 24.0
+ },
+ "reference_note": "Built from pipeline/reference/spec-reference-v1.json (Producer run johnson-epstein-veto-20261218).",
+ "clips": [
+  {
+   "speaker": "Manu Raju",
+   "at": 0.0,
+   "question": true,
+   "label": "Manu Raju",
+   "who": "<b>Manu Raju</b> CNN",
+   "answerer": "Mike Johnson",
+   "asked": "“Is that the message you want to send?”"
+  },
+  {
+   "speaker": "Mike Johnson",
+   "at": 14.28,
+   "label": "Manu Raju",
+   "who": "<b>Mike Johnson</b> Speaker of the U.S. House",
+   "asked": "“Is that the message you want to send?”"
+  }
+ ],
+ "answer_row": {
+  "ducked": 5,
+  "answered": []
+ },
+ "deviations": {
+  "card.answers_page": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.columns": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.header": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.parts": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.receipts": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.verdict": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].chips": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].short": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].who": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "lines[].id": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "report.speakers": "template-meter63+ structure: required by the v63+ dashboard and report card; the v10c reference predates it",
+  "card.pages": "v63+ card pages; at = seconds after close (the card is not in final.mp4: the spotlight end screen replaces it)",
+  "clips": "v63 clips array: one question clip (Raju's question) and one answer clip; no cut",
+  "answer_row": "D1 duck reading (duck-read.mjs on duck-plan.json): 5 Ducked of 5 lines",
+  "template": "template-meter66.html, the template producer.md names; the reference file still says 65",
+  "lines[].marks": "the underlines, written by add_marks.py from picks.json and whisper word times (producer.md step 5a; the reference predates it)"
+ },
+ "asked": "x",
+ "report": {
+  "style": "Answers a different question",
+  "heat": 3.5,
+  "band": "Running Hot",
+  "dims": [
+   [
+    "framing",
+    "How he framed it",
+    3,
+    true
+   ],
+   [
+    "language",
+    "Loaded words",
+    2.3,
+    false
+   ],
+   [
+    "sourcing",
+    "One-sided",
+    2,
+    false
+   ],
+   [
+    "fallacies",
+    "Faulty reasoning",
+    4,
+    true
+   ],
+   [
+    "structure",
+    "Built for effect",
+    3,
+    true
+   ]
+  ],
+  "fallacies": [
+   {
+    "name": "Poisoning the well",
+    "words": "the media is going to spin and make whatever message they want out of this",
+    "def": "Discredits the source first."
+   },
+   {
+    "name": "Red herring",
+    "words": "The message of this Congress is the very productive work that we've done.",
+    "def": "Swaps in an easier question."
+   },
+   {
+    "name": "Unsupported superlative",
+    "words": "Historic levels of productivity, huge things for the American people",
+    "def": "A 'most ever' left unchecked."
+   }
+  ],
+  "moves": [
+   {
+    "label": "Selective answer",
+    "n": 2,
+    "def": "Answers a narrower question."
+   },
+   {
+    "label": "Self-praise",
+    "n": 1,
+    "def": "Credit for his own side's record."
+   }
+  ],
+  "appeals": {
+   "facts": 0,
+   "trust": 4,
+   "emotion": 1
+  },
+  "hottest": {
+   "score": 3,
+   "text": "Historic levels of productivity, huge things for the American people, we're really proud of that record.",
+   "short": "…Historic levels of productivity, huge things for the American people…"
+  },
+  "use": {
+   "numbers": 0,
+   "narrower": 3,
+   "credit": 0,
+   "bigger": 0,
+   "plain": 2
+  },
+  "run": {
+   "dial": "video-dial.json",
+   "readings": "video-readings.json",
+   "verdict": "verdict.json"
+  },
+  "speakers": {
+   "Mike Johnson": {
+    "style": "Answers a different question",
+    "heat": 3.5,
+    "band": "Running Hot",
+    "dims": [
+     [
+      "framing",
+      "How he framed it",
+      3,
+      true
+     ],
+     [
+      "language",
+      "Loaded words",
+      2.3,
+      false
+     ],
+     [
+      "sourcing",
+      "One-sided",
+      2,
+      false
+     ],
+     [
+      "fallacies",
+      "Faulty reasoning",
+      4,
+      true
+     ],
+     [
+      "structure",
+      "Built for effect",
+      3,
+      true
+     ]
+    ],
+    "fallacies": [
+     {
+      "name": "Poisoning the well",
+      "words": "the media is going to spin and make whatever message they want out of this",
+      "def": "Discredits the source first."
+     },
+     {
+      "name": "Red herring",
+      "words": "The message of this Congress is the very productive work that we've done.",
+      "def": "Swaps in an easier question."
+     },
+     {
+      "name": "Unsupported superlative",
+      "words": "Historic levels of productivity, huge things for the American people",
+      "def": "A 'most ever' left unchecked."
+     }
+    ],
+    "moves": [
+     {
+      "label": "Selective answer",
+      "n": 2,
+      "def": "Answers a narrower question."
+     },
+     {
+      "label": "Self-praise",
+      "n": 1,
+      "def": "Credit for his own side's record."
+     }
+    ],
+    "appeals": {
+     "facts": 0,
+     "trust": 4,
+     "emotion": 1
+    },
+    "hottest": {
+     "score": 3,
+     "text": "Historic levels of productivity, huge things for the American people, we're really proud of that record.",
+     "short": "…Historic levels of productivity, huge things for the American people…"
+    },
+    "use": {
+     "numbers": 0,
+     "narrower": 3,
+     "credit": 0,
+     "bigger": 0,
+     "plain": 2
+    }
+   }
+  }
+ },
+ "justFacts": {
+  "who": [
+   {
+    "name": "Mike Johnson",
+    "line": "Mike Johnson is Speaker of the U.S. House, the chamber that votes on whether to override a veto.",
+    "source": "https://speaker.house.gov/"
+   },
+   {
+    "name": "Manu Raju",
+    "line": "Manu Raju is CNN's Chief Congressional Correspondent.",
+    "source": "https://www.cnn.com/profiles/manu-raju"
+   }
+  ],
+  "facts": [
+   {
+    "text": "A vetoed bill becomes law if two thirds of the House and two thirds of the Senate vote to pass it again (Article I, Section 7).",
+    "source": "https://www.archives.gov/founding-docs/constitution-transcript"
+   }
+  ]
+ },
+ "focus": {
+  "format": "pivot",
+  "lead": "ducked",
+  "also": [
+   "target",
+   "down"
+  ],
+  "calm": null,
+  "why": "ducked 5 of 5",
+  "scores": {
+   "ducked": 0.8,
+   "target": 0.7,
+   "down": 0.54,
+   "appeal": 0.32,
+   "heat": 0.3,
+   "moves": 0.28,
+   "up": 0.0
+  }
+ }
+}

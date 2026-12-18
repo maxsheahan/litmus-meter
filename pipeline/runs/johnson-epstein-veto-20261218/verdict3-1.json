@@ -1,0 +1,86 @@
+{
+ "verdict": {
+  "score": 3.5,
+  "band": "Running Hot",
+  "base": 3.09,
+  "raised": [
+   "alarm before facts",
+   "3 distinct logical fallacies: Poisoning the well, Red herring, Unsupported superlative",
+   "loaded framing together with alarm before facts"
+  ],
+  "dims": {
+   "framing": 3.2,
+   "language": 2.6,
+   "sourcing": 3,
+   "fallacies": 4,
+   "structure": 3
+  },
+  "fallacies": [
+   {
+    "name": "Poisoning the well",
+    "words": "I understand the media is going to spin and make whatever message they want out of this.",
+    "def": "Discredits a source before you hear it."
+   },
+   {
+    "name": "Red herring",
+    "words": "The message of this Congress is the very productive work that we've done.",
+    "def": "Swaps the question for an easier one to answer."
+   },
+   {
+    "name": "Unsupported superlative",
+    "words": "Historic levels of productivity, huge things for the American people",
+    "def": "A 'most ever' with nothing to check it against."
+   }
+  ]
+ },
+ "style_name": "Answers a different question",
+ "summary_text": "The speaker was asked about the president's veto of the Epstein files bill, and he did not address the veto. He said the media would present the event however it chose. He said the message of this Congress is its productive work, and he described it as historic levels of productivity for the American people. He said he would not list that record and said Congress would keep working through the end of the session.",
+ "why": "He did not answer the question about the veto, opened by saying the media is \"going to spin\" it, and moved to \"Historic levels of productivity\" without giving any support for that claim.",
+ "line_stats": {
+  "lines": 5,
+  "score": 2.5,
+  "band": "Mixed Signals",
+  "counts": {
+   "Proportionate": 0,
+   "Grounded": 2,
+   "Mixed Signals": 3,
+   "Running Hot": 0,
+   "Hyperbolic": 0
+  },
+  "hottest": [
+   {
+    "seq": 2,
+    "text": "Historic levels of productivity, huge things for the American people, we're really proud of that record.",
+    "score": 3,
+    "reason": "The unsourced \"Historic levels\" and the vague \"huge things\" make this a self-congratulating verdict with no specifics."
+   },
+   {
+    "seq": 0,
+    "text": "I understand the media is going to spin and make whatever message they want out of this.",
+    "score": 2.8,
+    "reason": "Calls the coverage spin before it happens, so the press is discredited in advance instead of the question being answered."
+   },
+   {
+    "seq": 3,
+    "text": "I'm not going to recount it all here for you this morning because it can go on and on and on.",
+    "score": 2.6,
+    "reason": "The repeated \"on and on and on\" makes the record sound endless without naming any item from it."
+   }
+  ],
+  "calmest": [
+   {
+    "seq": 4,
+    "text": "And we're going to continue doing that all the way through.",
+    "score": 1.6,
+    "reason": "A plain statement of intent to keep going, with no loaded words of its own."
+   },
+   {
+    "seq": 1,
+    "text": "The message of this Congress is the very productive work that we've done.",
+    "score": 2.4,
+    "reason": "Calm wording, but the unsupported self-verdict \"very productive work\" stands in for an answer."
+   }
+  ]
+ },
+ "cost_usd": 0
+}

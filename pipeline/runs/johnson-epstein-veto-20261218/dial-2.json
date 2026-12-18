@@ -1,0 +1,122 @@
+{
+ "scored_at": "2026-12-18T12:58:05.345Z",
+ "cost_usd": 0,
+ "lines": {
+  "message-1": {
+   "status": "scored",
+   "score": 2.8,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "Calling the coverage media spin takes authority away from the question about the veto's message, and the line never says whether that is the message he wants.",
+   "reason": "\"The media is going to spin\" casts the press as acting in bad faith instead of addressing the veto.",
+   "devices": [
+    "Poisoning the well",
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Poisoning the well",
+     "kind": "fallacy",
+     "words": "the media is going to spin"
+    },
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "make whatever message they want out of this"
+    }
+   ],
+   "appeal": "pathos",
+   "text": "I understand the media is going to spin and make whatever message they want out of this."
+  },
+  "message-5": {
+   "status": "scored",
+   "score": 1.6,
+   "dial": "straight",
+   "move": null,
+   "dial_reason": "\"Continue doing that all the way through\" states an intent about future work, which is straight by default.",
+   "reason": "A plain promise to keep going \"all the way through\", with only a mild upbeat tilt.",
+   "devices": [],
+   "device_detail": [],
+   "appeal": "ethos",
+   "text": "And we're going to continue doing that all the way through."
+  },
+  "message-2": {
+   "status": "scored",
+   "score": 2.4,
+   "dial": "downplaying",
+   "move": "both",
+   "dial_reason": "Asked about the message the veto sends, he turns to \"very productive work that we've done\", crediting his side and leaving the veto unanswered.",
+   "reason": "The speaker gives his own verdict, \"very productive work\", on his side's record without any specifics.",
+   "devices": [
+    "Selective answer",
+    "Self-praise"
+   ],
+   "device_detail": [
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "The message of this Congress is"
+    },
+    {
+     "label": "Self-praise",
+     "kind": "move",
+     "words": "the very productive work that we've done"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "The message of this Congress is the very productive work that we've done."
+  },
+  "message-4": {
+   "status": "scored",
+   "score": 2.6,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "The question was about the veto message. He keeps talking up his productivity record (\"go on and on\") instead of answering it.",
+   "reason": "\"Go on and on and on\" makes the record sound endless without naming any of it.",
+   "devices": [
+    "Repetition",
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Repetition",
+     "kind": "move",
+     "words": "go on and on and on"
+    },
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "I'm not going to recount it all"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "I'm not going to recount it all here for you this morning because it can go on and on and on."
+  },
+  "message-3": {
+   "status": "scored",
+   "score": 3,
+   "dial": "downplaying",
+   "move": "selective_answer",
+   "dial_reason": "The question was about the veto message. He answers with praise for the Congress's record (\"historic levels of productivity\") instead of the veto.",
+   "reason": "The speaker uses unsourced superlatives about his own side (\"historic levels\", \"huge things\") as self-praise.",
+   "devices": [
+    "Unsupported superlative",
+    "Selective answer"
+   ],
+   "device_detail": [
+    {
+     "label": "Unsupported superlative",
+     "kind": "fallacy",
+     "words": "Historic levels of productivity"
+    },
+    {
+     "label": "Selective answer",
+     "kind": "move",
+     "words": "we're really proud of that record"
+    }
+   ],
+   "appeal": "ethos",
+   "text": "Historic levels of productivity, huge things for the American people, we're really proud of that record."
+  }
+ }
+}

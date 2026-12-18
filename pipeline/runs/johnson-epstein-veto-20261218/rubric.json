@@ -1,0 +1,204 @@
+{
+ "version": "shorts-rubric/1",
+ "total": 25,
+ "of": 40,
+ "grade": "C",
+ "zeros": [
+  6,
+  9,
+  11,
+  17,
+  18,
+  19,
+  20
+ ],
+ "unmeasured": [
+  18,
+  19,
+  20
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "key": "intro",
+   "title": "Two beats of theme, then the story",
+   "kind": "S",
+   "score": 2,
+   "measured": true,
+   "evidence": "intro 16.70 s on the Straight bed from file 0 (S1, S2, S4 PASS)"
+  },
+  {
+   "n": 2,
+   "key": "open_frame",
+   "title": "Opening frame is the thumbnail design",
+   "kind": "S",
+   "score": 2,
+   "measured": true,
+   "evidence": "frame 0 equals thumb.jpg (mean difference 1.9)"
+  },
+  {
+   "n": 3,
+   "key": "thumb_file",
+   "title": "Thumbnail is the exact file that uploads",
+   "kind": "S",
+   "score": 2,
+   "measured": true,
+   "evidence": "thumb.jpg matches its thumb_card.mjs stamp (sha256) and a current layout"
+  },
+  {
+   "n": 4,
+   "key": "tiktok_cover",
+   "title": "TikTok cover is that thumbnail inside the 3:4 TikTok keeps",
+   "kind": "S",
+   "score": 2,
+   "measured": true,
+   "evidence": "cover centre 810x1440 equals the uploaded thumbnail (difference 1.1): face, name and words sit inside the 3:4 TikTok keeps"
+  },
+  {
+   "n": 5,
+   "key": "safe_box",
+   "title": "Everything read sits inside the TikTok box",
+   "kind": "S",
+   "score": 2,
+   "measured": true,
+   "evidence": "30 body frames scanned once a second: nothing drawn outside the TikTok box (intro and end are gated by their renderers)"
+  },
+  {
+   "n": 6,
+   "key": "captions",
+   "title": "Captions fill two lines, then page; none clipped",
+   "kind": "S",
+   "score": 0,
+   "measured": true,
+   "evidence": "1 caption punctuation problem(s), first: host turn at 0.0 s: 40+ words in a row with no sentence end (no periods or question marks in the captions)"
+  },
+  {
+   "n": 7,
+   "key": "blank_band",
+   "title": "No blank band under the captions",
+   "kind": "S",
+   "score": 2,
+   "measured": true,
+   "evidence": "no blank band under host or guest captions"
+  },
+  {
+   "n": 8,
+   "key": "underlines",
+   "title": "Underlines are solid and land on the played words",
+   "kind": "S",
+   "score": 2,
+   "measured": true,
+   "evidence": "6 of 6 sampled underlines are solid"
+  },
+  {
+   "n": 9,
+   "key": "speaker_turns",
+   "title": "Speaker turns match the audio",
+   "kind": "S",
+   "score": 0,
+   "measured": true,
+   "evidence": "2 caption page(s) contradict the footage: 2.4-5.0 s is labelled interviewer but the host is on screen in 0% of its frames ('is this really the message you want the President')"
+  },
+  {
+   "n": 10,
+   "key": "question",
+   "title": "The whole question is shown, with its context",
+   "kind": "S",
+   "score": 2,
+   "measured": true,
+   "evidence": "the whole 52-word question plays from 0.0 s under the host, its closing line is on the intro, and the background is carried"
+  },
+  {
+   "n": 11,
+   "key": "labels",
+   "title": "Cover, body, end and caption give the same count",
+   "kind": "S",
+   "score": 0,
+   "measured": true,
+   "evidence": "the same Short states different counts: underline vs call: 26.36 s: underline is overplay (orange) but the meter called \"Historic levels of productivity, huge things for t\" downplaying (counter goes down); body tally says 1 up where the meter read 0; body tally says 0 down where the meter read 3"
+  },
+  {
+   "n": 12,
+   "key": "facts",
+   "title": "Just the facts card leads (who is who, sourced)",
+   "kind": "S",
+   "score": 2,
+   "measured": true,
+   "evidence": "the Just the facts card is drawn for its whole dwell and equals the spec's block (S8 PASS)"
+  },
+  {
+   "n": 13,
+   "key": "caption_txt",
+   "title": "caption.txt: litmusreport link, at most 5 hashtags, clean words, a punchline first line",
+   "kind": "S",
+   "score": 2,
+   "measured": true,
+   "evidence": "5 TikTok hashtags (max 5), litmusreport.com present, no dashes or banned words"
+  },
+  {
+   "n": 14,
+   "key": "title",
+   "title": "Title names the people (and the outlet on a friendly) and carries their own line",
+   "kind": "S",
+   "score": 1,
+   "measured": true,
+   "evidence": "title names Mike Johnson but does not name the asker Manu Raju"
+  },
+  {
+   "n": 15,
+   "key": "audio_length",
+   "title": "Loudness, music tail, length",
+   "kind": "S",
+   "score": 2,
+   "measured": true,
+   "evidence": "-14.7 LUFS, true peak -2.3 dBTP; music runs under the end card to the end; 65.7 s long"
+  },
+  {
+   "n": 16,
+   "key": "end_screen",
+   "title": "End screen readable, on the beat, litmusreport.com",
+   "kind": "S",
+   "score": 2,
+   "measured": true,
+   "evidence": "end screen on the beat (S5), card says litmusreport.com"
+  },
+  {
+   "n": 17,
+   "key": "gates",
+   "title": "Every gate ran and is recorded",
+   "kind": "S",
+   "score": 0,
+   "measured": true,
+   "evidence": "REPORT.md does not record: upload preflight, social_text, thumb gate, dash-qa or stills gate"
+  },
+  {
+   "n": 18,
+   "key": "cut_end",
+   "title": "The cut ends on a whole sentence that lands the point",
+   "kind": "J",
+   "score": 0,
+   "measured": false,
+   "evidence": "NOT MEASURED: judged.json is missing: the blind judge has not scored row 18"
+  },
+  {
+   "n": 19,
+   "key": "accuracy",
+   "title": "Names, quotes and framing are accurate and fair",
+   "kind": "J",
+   "score": 0,
+   "measured": false,
+   "evidence": "NOT MEASURED: judged.json is missing: the blind judge has not scored row 19"
+  },
+  {
+   "n": 20,
+   "key": "hook",
+   "title": "A cold viewer gets it: question, dodge, payoff",
+   "kind": "J",
+   "score": 0,
+   "measured": false,
+   "evidence": "NOT MEASURED: judged.json is missing: the blind judge has not scored row 20"
+  }
+ ],
+ "judge_packet": "/home/user/litmus-meter/pipeline/runs/johnson-epstein-veto-20261218/judge-packet.md",
+ "video_sha256": "eae07b1eb426966e157b566897b9d5a01948a482f7778d954de5df788af4d781"
+}

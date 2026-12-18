@@ -1,0 +1,102 @@
+{
+ "spec": "/home/user/litmus-meter/pipeline/runs/johnson-epstein-veto-20261218/dash-spec.json",
+ "template": "template-dash2.html",
+ "pages": 13,
+ "fails": [],
+ "measured": [
+  {
+   "i": 0,
+   "t": 4.17,
+   "role": "interviewer",
+   "lines": 2,
+   "band": 52
+  },
+  {
+   "i": 1,
+   "t": 7.34,
+   "role": "interviewer",
+   "lines": 2,
+   "band": 52
+  },
+  {
+   "i": 2,
+   "t": 10.7,
+   "role": "interviewer",
+   "lines": 2,
+   "band": 52
+  },
+  {
+   "i": 3,
+   "t": 12.73,
+   "role": "interviewer",
+   "lines": 2,
+   "band": 52
+  },
+  {
+   "i": 4,
+   "t": 14.21,
+   "role": "interviewer",
+   "lines": 1,
+   "band": 52
+  },
+  {
+   "i": 5,
+   "t": 17.39,
+   "role": "guest",
+   "lines": 2,
+   "band": 124
+  },
+  {
+   "i": 6,
+   "t": 18.09,
+   "role": "guest",
+   "lines": 1,
+   "band": 124
+  },
+  {
+   "i": 7,
+   "t": 21.65,
+   "role": "guest",
+   "lines": 2,
+   "band": 82
+  },
+  {
+   "i": 8,
+   "t": 24.75,
+   "role": "guest",
+   "lines": 2,
+   "band": 82
+  },
+  {
+   "i": 9,
+   "t": 26.33,
+   "role": "guest",
+   "lines": 1,
+   "band": 82
+  },
+  {
+   "i": 10,
+   "t": 28.81,
+   "role": "guest",
+   "lines": 2,
+   "band": 82
+  },
+  {
+   "i": 11,
+   "t": 31.06,
+   "role": "guest",
+   "lines": 2,
+   "band": 82
+  },
+  {
+   "i": 12,
+   "t": 31.25,
+   "role": "guest",
+   "lines": 1,
+   "band": 82
+  }
+ ],
+ "underlines": 6,
+ "solid": 6,
+ "verdict": "PASS"
+}

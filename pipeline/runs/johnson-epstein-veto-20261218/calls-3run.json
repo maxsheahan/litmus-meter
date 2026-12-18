@@ -1,0 +1,75 @@
+{
+ "message": {
+  "lines": [
+   {
+    "index": 0,
+    "text": "I understand the media is going to spin and make whatever message they want out of this.",
+    "score": 2.8,
+    "dial": "downplaying",
+    "shrinks": false,
+    "inflates": true,
+    "call_or": "smaller",
+    "call": "straight",
+    "runs_agree": 0,
+    "shrinks_what": "",
+    "move": "selective_answer"
+   },
+   {
+    "index": 1,
+    "text": "The message of this Congress is the very productive work that we've done.",
+    "score": 2.4,
+    "dial": "downplaying",
+    "shrinks": true,
+    "inflates": true,
+    "call_or": "smaller",
+    "call": "smaller",
+    "runs_agree": 3,
+    "shrinks_what": "the president's veto of the Epstein files bill",
+    "move": "both"
+   },
+   {
+    "index": 2,
+    "text": "Historic levels of productivity, huge things for the American people, we're really proud of that record.",
+    "score": 3,
+    "dial": "downplaying",
+    "shrinks": true,
+    "inflates": true,
+    "call_or": "smaller",
+    "call": "smaller",
+    "runs_agree": 2,
+    "shrinks_what": "the president's veto of the Epstein files bill",
+    "move": "both"
+   },
+   {
+    "index": 3,
+    "text": "I'm not going to recount it all here for you this morning because it can go on and on and on.",
+    "score": 2.6,
+    "dial": "downplaying",
+    "shrinks": true,
+    "inflates": true,
+    "call_or": "smaller",
+    "call": "smaller",
+    "runs_agree": 2,
+    "shrinks_what": "the president's veto of the Epstein files bill",
+    "move": "selective_answer"
+   },
+   {
+    "index": 4,
+    "text": "And we're going to continue doing that all the way through.",
+    "score": 1.6,
+    "dial": "straight",
+    "shrinks": true,
+    "inflates": false,
+    "call_or": "smaller",
+    "call": "straight",
+    "runs_agree": 1,
+    "shrinks_what": "the president's veto he was asked about",
+    "move": "selective_answer"
+   }
+  ],
+  "claims": 5,
+  "made_smaller": 3,
+  "made_bigger": 0,
+  "unanimous_smaller": 1
+ }
+}
