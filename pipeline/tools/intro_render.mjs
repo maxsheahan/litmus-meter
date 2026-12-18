@@ -31,7 +31,7 @@ if (errs.length || !(total > 0)) { console.error("intro_render: page error", err
 // (0.661 s), so every later hit stays on the beat grid. Same numbers as facts_block.py short_dwell / short_hold; check_spotlight S8
 // measures the card in the finished file. The intro's own frames are untouched.
 let facts = null;
-const STYLE = process.env.JF_STYLE || "paper";
+const STYLE = process.env.JF_STYLE || "dark"   // dark = Max 2026-12-18 (matches the footage frame); paper = the 12-17 card, S8 accepts both;
 if (d.justFacts) {
   const J = d.justFacts, lines = [...J.who.map((w) => w.line), ...J.facts.map((f) => f.text)];
   const nw = lines.reduce((a, l) => a + (l.match(/[A-Za-z0-9']+/g) || []).length, 0);
