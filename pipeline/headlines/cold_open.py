@@ -15,7 +15,7 @@ Writes <work>/cold_open.json and replaces final.mp4 (the body is kept as body.mp
 import json, os, shutil, subprocess, sys, glob
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-MIN_SECS, MAX_SECS = 3.0, 5.0
+MIN_SECS, MAX_SECS, WHOLE_MAX_SECS = 3.0, 5.0, 15.0
 OK_HOSTS = ("house.gov", "senate.gov", "whitehouse.gov", "dvidshub.net", "defense.gov")
 BAD_HOSTS = ("youtube.com", "youtu.be", "c-span.org")
 SAFE = (60, 270, 860, 1500)  # x0, y0, x1, y1 house box (analysis/safe-areas/profiles.json)
@@ -95,7 +95,7 @@ def attach(work, spec):
     if not os.path.exists(body): shutil.copy(final, body)
     tmp = os.path.join(work, "cold_open_tmp"); os.makedirs(tmp, exist_ok=True)
     pre, mode, note = build_prefix(spec, tmp)
-    res = {"mode": mode, "note": note, "secs": 0.0}
+    res = {"mode": mode, "note": note, "secs": 0.0, "whole": bool(spec.get("whole_announcement"))}
     if pre:
         res["secs"] = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", pre]).decode())
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", pre, "-i", body, "-filter_complex",
@@ -115,7 +115,8 @@ def problems(res, onset):
     if mode == "none":
         return [] if res.get("note") else ["cold open: skipped with no reason noted"]
     if mode == "still" and not res.get("note"): out.append("cold open: still used but the fallback is not noted")
-    if not MIN_SECS - 0.05 <= res.get("secs", 0) <= MAX_SECS + 0.05: out.append(f"cold open runs {res.get('secs', 0):.2f} s, needs {MIN_SECS:.0f} to {MAX_SECS:.0f}")
+    top = WHOLE_MAX_SECS if res.get("whole") else MAX_SECS  # Max 12-18: "the whole clip": a whole spoken announcement may run to 15 s
+    if not MIN_SECS - 0.05 <= res.get("secs", 0) <= top + 0.05: out.append(f"cold open runs {res.get('secs', 0):.2f} s, needs {MIN_SECS:.0f} to {top:.0f}")
     if onset is not None and abs(onset - res.get("secs", 0)) > 0.1: out.append(f"theme onset at {onset:.2f} s, not right after the cold open ({res.get('secs', 0):.2f} s)")
     return out
 
