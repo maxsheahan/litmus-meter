@@ -71,7 +71,7 @@ def main():
     step(5, "beat grid and closing beat", [py, os.path.join(HERE, "plan.py"), prod_p, work], start)
     step(7, "render", [node, os.path.join(HERE, "render.mjs"), prod_p, work, fonts], start)
     step(8, "mix and checks", [py, os.path.join(HERE, "checks.py"), work], start)
-    step(8.5, "cold open (clip or still, then the theme once; never fails the whole video)", [py, os.path.join(HERE, "cold_open.py"), work, prod_p, "--bed", BED], start)
+    step(8.5, "cold open (clip or still, then the theme once; fails when production.json has no cold_open block)", [py, os.path.join(HERE, "cold_open.py"), work, prod_p, "--bed", BED], start)
     step(9, "review page", [py, os.path.join(HERE, "review.py"), prod_p, work, review], start)
     print(json.dumps({"review": os.path.join(review, "index.html"), "upload_video": os.path.join(work, "final.mp4"),
                       "upload_thumbnail": os.path.join(work, "thumb.jpg")}))

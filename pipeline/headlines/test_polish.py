@@ -153,6 +153,12 @@ class ColdOpen(unittest.TestCase):
         self.assertEqual(c.problems({"mode": "none", "secs": 0, "note": "no clean clip found"}, None), [])  # never fails the video
         self.assertTrue(c.problems({"mode": "none", "secs": 0, "note": ""}, None))
 
+    def test_missing_block_fails(self):
+        import cold_open as c
+        self.assertTrue(c.missing_spec(None) and c.missing_spec({}))
+        self.assertIsNone(c.missing_spec({"skip": "no clean clip found"}))
+        self.assertIsNone(c.missing_spec({"clip": "https://clerk.house.gov/a.mp4"}))
+
     def test_sources(self):
         import cold_open as c
         self.assertTrue(c.host_ok("https://clerk.house.gov/a.mp4") and c.host_ok("https://www.dvidshub.net/x"))
