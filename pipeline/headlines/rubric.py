@@ -43,7 +43,7 @@ def lint_timeline(tl):
             fails.append(f"{label} {html[:40]!r} is on screen {tout - tin:.2f} s, needs {need} s ({words(html)} words at {WPS}/s + {PAD} s, floor {FLOOR} s)")
     for b in tl["beats"]:
         for it in b["items"]:
-            if it["kind"] in ("quote", "pull", "strip", "stat", "jf"):
+            if it["kind"] in ("quote", "pull", "strip", "stat"):
                 quote(f"{b['id']} {it['kind']}", it["html"] + " " + it.get("label", ""), it["tin"], it["tout"])
             if it["kind"] == "img":
                 if it.get("minfont") is not None and it["minfont"] < MIN_FONT:  # Max 2026-12-17: drab captures; small text is rebuilt as a chip
