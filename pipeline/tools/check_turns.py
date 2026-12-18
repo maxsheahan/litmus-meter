@@ -12,7 +12,7 @@ teal blazer) in at least one frame, and a page labelled guest must not show the 
 single frame unreliable, so only a whole page without (host) or with (guest) the host on screen fails.
 Pitch alone is advisory (a loud guest raises his pitch): boundaries without a jump are listed under "review" and the
 builder listens to them. A FAIL is a footage contradiction. Usage: check_turns.py <dash-spec.json> <clip.wav> <clip.mp4>
-[--min-jump 30]. Exit 1 on a footage contradiction. numpy + Pillow + ffmpeg.
+[--min-jump 30] [--host-frame host.jpg --guest-frame guest.jpg] (frames of each person on camera: for a host who does not wear Warren's teal blazer). Exit 1 on a footage contradiction. numpy + Pillow + ffmpeg.
 """
 import json, subprocess, sys, tempfile, wave, glob, os
 import numpy as np
@@ -57,27 +57,44 @@ def check(spec, x, sr, min_jump=30.0, win=0.8):
     return bad, unsure
 
 
-def host_on_screen(video, t0, t1):
-    """fraction of frames in [t0,t1] where the teal blazer covers more than 3% of the frame"""
+def _hist(img):
+    """16-bin-per-channel colour histogram of a 160x90 RGB frame, as shares (a look for the person on camera)."""
+    a = np.array(img.convert("RGB").resize((160, 90))).reshape(-1, 3)
+    return np.concatenate([np.bincount(a[:, c] // 16, minlength=16) for c in range(3)]) / len(a)
+
+
+def host_on_screen(video, t0, t1, refs=None):
+    """fraction of frames in [t0,t1] showing the host. Default: the teal blazer covers more than 3% of the frame (Warren).
+    With refs = {"host": host.jpg, "guest": guest.jpg} (frames of each person on camera, any host: Kennedy), a frame is the host's
+    when its colour histogram is nearer the host reference than the guest reference (Max 12-17, Kennedy/Lutnick: no blazer rule)."""
     from PIL import Image
+    if refs:
+        hh, gh = _hist(Image.open(refs["host"])), _hist(Image.open(refs["guest"]))
+    else:
+        hh = gh = None
     d = tempfile.mkdtemp()
     subprocess.run(["ffmpeg", "-v", "error", "-ss", str(t0), "-t", str(max(t1 - t0, 0.3)), "-i", video, "-vf", "fps=4,scale=160:90",
                     os.path.join(d, "f%03d.png")], check=True)
     hits = []
     for f in sorted(glob.glob(os.path.join(d, "f*.png"))):
         a = np.array(Image.open(f).convert("RGB")).astype(int)
-        hits.append(((a[..., 2] > a[..., 0] + 40) & (a[..., 1] > a[..., 0] + 10)).mean() > 0.03)
+        if hh is not None:
+            h = _hist(Image.fromarray(a.astype(np.uint8)))
+            hits.append(np.abs(h - hh).sum() < np.abs(h - gh).sum())
+        else:
+            hits.append(((a[..., 2] > a[..., 0] + 40) & (a[..., 1] > a[..., 0] + 10)).mean() > 0.03)
         os.remove(f)
     os.rmdir(d)
     return sum(hits) / len(hits) if hits else None
 
 
-def check_footage(spec, video):
+def check_footage(spec, video, refs=None):
+    refs = refs or spec.get("footage_refs")
     bad = []
     for p in spec["pages"]:
         if p.get("ack") or p["t1"] - p["t0"] < 2.5:
             continue
-        frac = host_on_screen(video, p["t0"], p["t1"])
+        frac = host_on_screen(video, p["t0"], p["t1"], refs)
         if frac is None:
             continue
         host = p["role"] in ("host", "interviewer")
@@ -92,13 +109,17 @@ def main(argv):
     mj = float(argv[argv.index("--min-jump") + 1]) if "--min-jump" in argv else 30.0
     if "--min-jump" in argv:
         a = [s for s in a if s != argv[argv.index("--min-jump") + 1]]
+    for fl in ("--host-frame", "--guest-frame"):
+        if fl in argv:
+            a = [s for s in a if s != argv[argv.index(fl) + 1]]
     spec = json.load(open(a[0]))
     w = wave.open(a[1])
     x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16)
     if w.getnchannels() > 1:
         x = x[:: w.getnchannels()]
     review, unsure = check(spec, x, w.getframerate(), mj)
-    bad = check_footage(spec, a[2]) if len(a) > 2 else []
+    refs = {"host": argv[argv.index("--host-frame") + 1], "guest": argv[argv.index("--guest-frame") + 1]} if "--host-frame" in argv else None
+    bad = check_footage(spec, a[2], refs) if len(a) > 2 else []
     print(json.dumps({"turn_check": "fail" if bad else "ok", "footage_contradictions": bad, "pitch_review": review, "unsure": unsure}, indent=1))
     return 1 if bad else 0
 

@@ -97,6 +97,29 @@ def facts_item(final, intro_path, info, idata, names):
     return ok, "card drawn %.2f s of the %.2f s dwell (%d of %d frames paper with ink, window %.2f-%.2f s); mid-window luma diff vs the intro's own render %.1f; hold %.3f s = whole beats" % (shown, need, len(ok_t), len(ts), t0, t1, diff, hold)
 
 
+
+def intro_question(fmt, idata, run):
+    """S3, the intro half: (ok, message). did-they-answer shows a question ending in "?"; pivot names what was asked and the turn;
+    friendly shows the host's own words verbatim. `no_question` (Max 12-17, Kennedy/Lutnick: the senator made statements and asked
+    nothing, and the analysis read the turn that way): the intro shows the asker's own words under its own label, and they must sit
+    word for word in the spec's host lines, so no "?" is ever put in a speaker's mouth."""
+    nm = lambda x: re.sub(r"\s+", " ", re.sub(r"[^a-z0-9%' ]", " ", (x or "").lower().replace("\u2019", "'"))).strip()
+    def host_text():
+        sp = json.load(open(os.path.join(run, "spec-v1.json"))) if os.path.exists(os.path.join(run, "spec-v1.json")) else {}
+        return " ".join(l["text"] for l in sp.get("lines", []) if not l.get("id"))
+    if fmt == "pivot":
+        okq = bool((idata.get("about") or "").strip()) and bool((idata.get("turn") or "").strip())
+        return okq, "pivot intro: asked about %r, talked about %r" % (idata.get("about"), idata.get("turn"))
+    if fmt == "friendly" or (fmt == "did-they-answer" and idata.get("no_question")):
+        q = (idata.get("asked") or "").strip(); host = host_text()
+        okq = len(q.split()) >= 4 and bool(host) and nm(q) in nm(host)
+        if fmt == "did-they-answer":
+            okq = okq and bool((idata.get("said") or "").strip())
+            return okq, "statement intro (no question was asked): %r %s in the spec's host lines, label %r" % (q, "found" if nm(q) in nm(host) else "NOT found", idata.get("said"))
+        return okq, "friendly intro: host's words %r %s in the spec's host lines" % (q, "found" if okq else "NOT found")
+    q = (idata.get("asked") or "").strip()
+    return q.endswith("?") and len(q.split()) >= 4, "intro question: %r" % q
+
 def main(argv):
     if len(argv) < 2:
         print(__doc__); return 2
@@ -129,19 +152,7 @@ def main(argv):
     add("S2", all(v is not None and v < 12 for _, v in d), "mean luma diff vs each part's render: " + ", ".join("%s %s" % (k, "n/a" if v is None else "%.1f" % v) for k, v in d))
 
     fmt = info.get("format", "")
-    if fmt == "pivot":
-        okq = bool((idata.get("about") or "").strip()) and bool((idata.get("turn") or "").strip())
-        qmsg = "pivot intro: asked about %r, talked about %r" % (idata.get("about"), idata.get("turn"))
-    elif fmt == "friendly":   # the host's words, verbatim, need not end in "?" ("Explain the difference..."); 2026-12-13
-        nm = lambda x: re.sub(r"\s+", " ", re.sub(r"[^a-z0-9%' ]", " ", (x or "").lower().replace("\u2019", "'"))).strip()
-        q = (idata.get("asked") or "").strip()
-        sp = json.load(open(os.path.join(run, "spec-v1.json"))) if os.path.exists(os.path.join(run, "spec-v1.json")) else {}
-        host = " ".join(l["text"] for l in sp.get("lines", []) if not l.get("id"))
-        okq = len(q.split()) >= 4 and bool(host) and nm(q) in nm(host)
-        qmsg = "friendly intro: host's words %r %s in the spec's host lines" % (q, "found" if okq else "NOT found")
-    else:
-        q = (idata.get("asked") or "").strip(); okq = q.endswith("?") and len(q.split()) >= 4
-        qmsg = "intro question: %r" % q
+    okq, qmsg = intro_question(fmt, idata, run)
     plays_b = "B" in end.get("order", [])
     eq = (edata.get("asked") or "").strip()
     if plays_b:

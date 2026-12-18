@@ -52,8 +52,8 @@ function words(t,id,t0,gap){[...$(id).children].forEach((w,i)=>{const k=(t-t0-i*
 function kick(t,t0){const ks=t-t0,sh=ks>0&&ks<0.3?Math.sin(ks*70)*10*(1-ks/0.3):0;document.body.style.transform=`translate(${sh.toFixed(1)}px,${(sh*0.4).toFixed(1)}px)`;$("flash").style.opacity=ks>0&&ks<0.12?(0.18*(1-ks/0.12)).toFixed(3):0;}
 window.setBg=function(u){if(!u)return;const b=$("bg");b.innerHTML="";b.style.background=`center/cover no-repeat url("${u}")`;b.style.filter="blur(30px) brightness(.8)";};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
-// d = {asked: the question as asked (shown word for word), last: the speaker's last name, bg}. Max 2026-12-11: "what's the question?"
-window.setData=function(d){setBg(d.bg);document.querySelectorAll(".q").forEach(e=>e.innerHTML=d.asked.split(/\s+/).map(w=>`<span class=w>${esc(w)}</span>`).join(""));
+// d = {asked: the question as asked (shown word for word), last: the speaker's last name, bg, said?: label over the words when the asker made statements and asked nothing, e.g. "Kennedy said:"}. Max 2026-12-11: "what's the question?"
+window.setData=function(d){setBg(d.bg);$("t1").textContent=d.said||"They asked:";document.querySelectorAll(".q").forEach(e=>e.innerHTML=d.asked.split(/\s+/).map(w=>`<span class=w>${esc(w)}</span>`).join(""));
  $("b1").textContent="Did "+(d.last||"they");const n=d.asked.split(/\s+/).length;$("qq").style.fontSize=n>22?"44px":n>15?"50px":"";return 5.3;};
 </script><script>
 {const G0=0.465,E=0.3305,sn=x=>x<0.4?x:G0+Math.round((x-G0)/E)*E-0.03;
