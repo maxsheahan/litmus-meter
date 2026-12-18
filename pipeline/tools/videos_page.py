@@ -205,6 +205,19 @@ def mirror_problems(run_dir, day, id, root):
     return bad[:6] + ([f"... {len(bad) - 6} more"] if len(bad) > 6 else [])
 
 
+def funnel_problems(run_dir, waiver=None):
+    """A dash2 run (dash-spec.json in the run folder) must have run its independent steps in parallel (funnel_par.py verify)."""
+    import funnel_par
+    if not run_dir or not any(os.path.isfile(os.path.join(run_dir, p, "dash-spec.json")) for p in ("", "out")):
+        return []
+    bad = funnel_par.problems(run_dir)
+    if bad and waiver and waiver.strip():
+        for g in funnel_par.GROUPS:
+            if any(p.startswith(g + ":") for p in bad): funnel_par.main(["waive", g, "--dir", run_dir, "--reason", waiver])
+        return []
+    return [f"funnel not parallel ({p}); run the steps with funnel_par.py or pass --funnel-waiver \"<why>\"" for p in bad]
+
+
 def stage(led, entry):
     """Add or replace one ready cut. Returns the refusals (empty = staged)."""
     entry = dict(entry, status="staged")
@@ -358,7 +371,7 @@ def main(argv=None):
         s.add_argument("--" + a, required=True)
     s.add_argument("--caption-file", required=True)
     s.add_argument("--run-dir", required=True)
-    for a in ("series", "key", "spec", "render-flags", "layout-approval", "supersedes", "day"):
+    for a in ("series", "key", "spec", "render-flags", "layout-approval", "supersedes", "day", "funnel-waiver"):
         s.add_argument("--" + a)
     b = sub.add_parser("build"); b.add_argument("--day", default=today_pt()); b.add_argument("--out", required=True)
     v = sub.add_parser("verify"); v.add_argument("--day", default=today_pt()); v.add_argument("--out", required=True); v.add_argument("--id")
@@ -375,6 +388,9 @@ def main(argv=None):
                  "caption_text": open(a.caption_file).read().strip(), "layout": layout_fingerprint(spec, a.render_flags or ""),
                  "layout_approval": a.layout_approval, "supersedes": a.supersedes}
         entry["cover_fp"] = cover_gate.fingerprint(a.cover); entry["cover_sha"] = sha256(a.cover)
+        fb = funnel_problems(a.run_dir, a.funnel_waiver)
+        if fb:
+            print("REFUSED: " + "; ".join(fb)); return 1
         root = mirror_root()
         if root and os.path.isdir(a.run_dir) and run_files(a.run_dir):
             mirror_run(a.run_dir, entry["day"], a.id, root)
