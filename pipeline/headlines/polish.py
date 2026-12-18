@@ -84,15 +84,18 @@ def _xcorr(tpl, sig):
     return c
 
 
-def music_problems(bed, mix, sr, tpl_secs=6.0):
+def music_problems(bed, mix, sr, tpl_secs=6.0, offset=0.0):
     """bed: the theme file, mix: the finished file's audio, both mono float at rate sr, bed trimmed to the mix's length. The theme's first
     tpl_secs are slid along the mix (normalised cross-correlation) and along the bed itself; a peak in the mix that the bed's own
     repetition does not explain is a second onset (a restart or a doubled copy)."""
+    k = int(offset * sr); bed = np.concatenate([np.zeros(k, bed.dtype), bed]) if k else bed  # bed starts at the offset in the mix
     n = min(len(bed), len(mix)); bed, mix = bed[:n], mix[:n]
-    tpl = bed[:int(tpl_secs * sr)]
+    tpl_src = bed[k:] if k else bed
+    tpl = tpl_src[:int(tpl_secs * sr)]
     rm, rb = _xcorr(tpl, mix), _xcorr(tpl, bed)
     top = int(np.argmax(rm >= 0.9 * rm.max())); out = []  # first strong peak: a looping bed repeats, the first copy is the onset
-    if top / sr > ONSET_MAX: out.append(f"the theme's first onset is at {top / sr:.2f} s, not at the start of the file (limit {ONSET_MAX} s)")
+    # offset: a cold open (cold_open.py) puts the one onset right after the clip, so the bed is compared from there
+    if abs(top / sr - offset) > ONSET_MAX: out.append(f"the theme's first onset is at {top / sr:.2f} s, not at {'the start of the file' if not offset else f'{offset:.2f} s, right after the cold open'} (limit {ONSET_MAX} s)")
     guard = int(0.03 * sr)
     extra = [i for i in np.where(rm >= EXTRA_PEAK)[0] if abs(i - top) > guard and rb[min(i, len(rb) - 1)] < EXTRA_PEAK]
     if extra:

@@ -125,6 +125,40 @@ class Cover(unittest.TestCase):
         self.assertTrue(any("1080x1920" in f for f in polish.cover_problems(cov[:1900], th)))
 
 
+class ColdOpen(unittest.TestCase):
+    """Max 2026-12-18: cold open footage before the hook; the theme starts once, right after the clip (cold_open.py)."""
+    sr = 4000
+
+    def pre(self, bed, secs):
+        k = int(secs * self.sr); m = np.concatenate([np.zeros(k, np.float32), bed])
+        return m + 0.3 * np.random.RandomState(3).randn(len(m)).astype(np.float32)
+
+    def test_theme_after_the_clip_passes_and_at_zero_fails(self):
+        bed = theme(self.sr)
+        self.assertEqual(polish.music_problems(bed, self.pre(bed, 4.0), self.sr, offset=4.0), [])
+        self.assertTrue(polish.music_problems(bed, self.pre(bed, 0.0)[:len(bed)], self.sr, offset=4.0))
+
+    def test_second_onset_after_cold_open_fails(self):
+        bed = theme(self.sr); m = self.pre(bed, 4.0); e = int(10 * self.sr); m[e:] += bed[:len(m) - e]
+        self.assertTrue(any("second theme onset" in f for f in polish.music_problems(bed, m, self.sr, offset=4.0)))
+
+    def test_result_rules(self):
+        import cold_open as c
+        self.assertEqual(c.problems({"mode": "clip", "secs": 4.0, "note": ""}, 4.0), [])
+        self.assertEqual(c.problems({"mode": "still", "secs": 3.5, "note": "no clean clip: still with quote card"}, 3.5), [])
+        self.assertTrue(c.problems({"mode": "still", "secs": 3.5, "note": ""}, None))        # fallback must be noted
+        self.assertTrue(c.problems({"mode": "clip", "secs": 7.0, "note": ""}, None))         # too long
+        self.assertTrue(c.problems({"mode": "clip", "secs": 2.0, "note": ""}, None))         # too short
+        self.assertTrue(c.problems({"mode": "clip", "secs": 4.0, "note": ""}, 0.0))          # theme at 0 under the clip
+        self.assertEqual(c.problems({"mode": "none", "secs": 0, "note": "no clean clip found"}, None), [])  # never fails the video
+        self.assertTrue(c.problems({"mode": "none", "secs": 0, "note": ""}, None))
+
+    def test_sources(self):
+        import cold_open as c
+        self.assertTrue(c.host_ok("https://clerk.house.gov/a.mp4") and c.host_ok("https://www.dvidshub.net/x"))
+        self.assertFalse(c.host_ok("https://www.youtube.com/watch?v=1") or c.host_ok("https://www.c-span.org/v"))
+        self.assertFalse(c.host_ok("https://example.com/a.mp4"))
+
 class WhoCount(unittest.TestCase):
     def test_who_must_match_the_page(self):
         import check_production as cp
