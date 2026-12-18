@@ -40,6 +40,8 @@ def main():
     if not text.strip():
         sys.exit("social_text: package.json has no social_text (Max 2026-12-05: never post a video without words)")
     problems = check(text)
+    import punch_text  # Max 2026-12-18: line 1 is a punchline (the speaker's own words or a flagged hook), never a summary
+    problems += punch_text.problems(sys.argv[1], ["social_text"])
     if problems:
         sys.exit("social_text: " + "; ".join(problems))
     print(text.strip())

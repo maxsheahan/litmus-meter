@@ -1768,6 +1768,48 @@
     "videos",
     "threads"
    ]
+  },
+  {
+   "id": "2026-12-18-titles-captions-and-descriptions-carry-the-speaker-s",
+   "title": "Titles, captions and descriptions carry the speaker's own punchline, never a summary; the uploader refuses a line that is not quoted from the transcript or a flagged hook",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/punchline_gate.mjs",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/punch_text.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/upload_youtube.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/shorts/caption_txt.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/shorts/shorts_rubric.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_punch_text.py",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "shorts",
+    "videos",
+    "threads"
+   ]
   }
  ]
 }

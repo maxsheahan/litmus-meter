@@ -136,7 +136,7 @@ yours the way the good one is written. Max 2026-12-13 kept: the narrator (the an
    - Optional `two_marks` `{"A": ["<words in the hotter news headline that carry the heat>"]}`, copied exactly; optional
      `played_think` (words quoted from the played-down report's own line, shorter) and `played_know` (a shorter wording of
      the paper's "you'd also know" line, the same facts); optional `played_person` (the name the played-down fact is about).
-   - `title`: `"Daily Deep Dive: <story_words>"`, optionally followed by " | <the 1 to 3 central last names>"; at most 90
+   - `title`: (Max 2026-12-18: the words are punchlines, `$X/punchline_gate.mjs --package`; the story words are a speaker's own quoted line from the story, e.g. `Daily Deep Dive: "Biden ate your homework"`, or a flagged hook; `package.json` `transcript` = the quotes file you recorded while reading) `"Daily Deep Dive: <story_words>"`, optionally followed by " | <the 1 to 3 central last names>"; at most 90
      characters. Plain, never abstract (Max 2026-12-12: "Needs to be daily deep dive: Shutdown [stopgap]"). Example:
      "Daily Deep Dive: Shutdown stopgap | Thune, Johnson, Scott".
    - `summary`: two plain sentences for the description.
@@ -226,7 +226,7 @@ paper by 05:15` and stop. Everything below must be uploaded by 05:40.
    anyone, do not fall back to a video frame: write `status: failed no portrait for <names>` in SHORT.txt and ALERT.
    For the paper's page the card image is the same design: `ffmpeg -i $R/thumb.jpg -vf scale=540:960 $R/thumb-540.jpg`
    (never a frame of the video: on 12-13 that put three empty face boxes on the front page).
-5. Upload: `package.json` = `{"title": <brief title>, "description": "https://litmusreport.com/\n\n<summary> LITMUS scored how
+5. Upload (title, `social_text` line 1 and description line 2 pass `python3 $X/punch_text.py package.json`; add `"transcript"` and, for a hook, `"punch"`): `package.json` = `{"title": <brief title>, "description": "https://litmusreport.com/\n\n<summary> LITMUS scored how
    <N> outlets told it.\n\nLITMUS scores the language, whatever the side.\nNarrated by the LITMUS anchor (synthetic voice).",
    "tags": ["LITMUS", "news", <the people's names>], "category_id": "25", "story": <the lead's slug>, "seconds": <whole seconds of final.mp4>, "social_text": "<title>\n<n> of <N> reports played it down (the video's count).
    Heat <calmest> to <hottest>.\nhttps://litmusreport.com/"} (line 2 must carry "n of N": social_text.py checks it)` (`python3 $X/social_text.py package.json` must exit 0).

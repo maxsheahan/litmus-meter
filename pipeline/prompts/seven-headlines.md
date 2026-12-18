@@ -190,3 +190,5 @@ after it is cut for TikTok first; the same 1080x1920 file then goes to Shorts. W
 - Every heat matches the story page on litmustimes.com (open the page; a merge or a branch is not the page).
 - The title card's noun matches the event; the event line's numbers match the story.
 - Anchor voice over the Straight bed (Deep Dive episodes only; otherwise music only, `none` for the narration dir), -14 to -15 LUFS, true peak at most -1.5 dBTP (story_mix.py checks); the voice ends 1 to 2.5 s before the file ends, and the end card shows for at most 1 s of that.
+
+- **Title, caption and description are punchlines (Max 2026-12-18).** The YouTube title, `social_text` line 1 and description line 2 carry a quoted line word for word from a report (`package.json` `transcript` = the quoted report lines) or a flagged hook (`punch`), never a summary; `python3 $X/punch_text.py package.json` and `upload_youtube.py` refuse otherwise (`punchline_gate.mjs`).

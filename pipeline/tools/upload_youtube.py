@@ -130,7 +130,7 @@ def rubric_problems(pkg, video):
     return bad
 
 
-def package_problems(pkg, thumb=None, env=None, video=None, check_rubric=True):
+def package_problems(pkg, thumb=None, env=None, video=None, check_rubric=True, pkg_dir=None):
     """Every refusal the uploader would make before sending a byte, as a list (empty = it would accept).
     --preflight runs only this, so a new format's thumbnail and description are checked when the cut is shown,
     not after Max's yes (2026-12-15: the first Seven Headlines upload was refused for its thumbnail layout and its
@@ -158,6 +158,11 @@ def package_problems(pkg, thumb=None, env=None, video=None, check_rubric=True):
         # day's LITMUS videos page, in its series' layout, before it uploads (videos_page.py).
         from videos_page import upload_problems
         bad += upload_problems(pkg, video, is_hold(env))
+        # Max 2026-12-18: the title and the first line of the description are the speaker's own punchline, never a summary
+        # ("Biden ate your homework"). punchline_gate.mjs, the same check as the thumbnail; ads are exempt like their rubric.
+        if pkg.get("rubric") != "ad":
+            import punch_text
+            bad += punch_text.package_problems(pkg, pkg_dir or os.path.dirname(os.path.abspath(video)), ["title", "description"])
     first = desc.splitlines()[0].strip() if desc.strip() else ""
     if not first.startswith(("https://litmusreport.com", "https://litmustimes.com")):  # litmustimes.com 301s to litmusreport.com (2026-12-15); packages built before the switch still pass
         bad.append("line 1 of the description must be the litmusreport.com homepage link (Max, 2026-12-03)")
@@ -176,7 +181,7 @@ def main():
     before = "--before-grade" in sys.argv
     if before and "--preflight" not in sys.argv:
         die("--before-grade only works with --preflight")
-    bad = package_problems(pkg, thumb, video=video, check_rubric=not before)
+    bad = package_problems(pkg, thumb, video=video, check_rubric=not before, pkg_dir=os.path.dirname(os.path.abspath(pkg_f)))
     if bad:
         die("; ".join(bad))
     if before:

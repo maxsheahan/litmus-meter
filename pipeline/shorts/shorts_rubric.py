@@ -46,8 +46,8 @@ ROWS = [
     (10, "question", "The whole question is shown, with its context", "S"),
     (11, "labels", "Cover, body, end and caption give the same count", "S"),
     (12, "facts", "Just the facts card leads (who is who, sourced)", "S"),
-    (13, "caption_txt", "caption.txt: litmusreport link, at most 5 hashtags, clean words", "S"),
-    (14, "title", "Title names the people (and the outlet on a friendly)", "S"),
+    (13, "caption_txt", "caption.txt: litmusreport link, at most 5 hashtags, clean words, a punchline first line", "S"),
+    (14, "title", "Title names the people (and the outlet on a friendly) and carries their own line", "S"),
     (15, "audio_length", "Loudness, music tail, length", "S"),
     (16, "end_screen", "End screen readable, on the beat, litmusreport.com", "S"),
     (17, "gates", "Every gate ran and is recorded", "S"),
@@ -476,20 +476,34 @@ def caption_problems(cap):
     return bad
 
 
+def punch_problems(c, fields):
+    """Max 2026-12-18: punchline_gate.mjs on package.json (the same check as the thumbnail); no package = not measured."""
+    import tempfile, punch_text
+    pkg = c.json("package.json", required=False)
+    if not pkg:
+        raise Missing("no package.json to check the punchline in")
+    d = tempfile.mkdtemp()
+    if pkg.get("transcript"):
+        name = os.path.basename(pkg["transcript"])
+        t = c.text(name, required=False)
+        if t is not None:
+            open(os.path.join(d, name), "w").write(t)
+            pkg = dict(pkg, transcript=name)
+    return punch_text.package_problems(pkg, d, fields)
+
+
 def r13_caption(c):
     cap = c.text("caption.txt")
-    bad = caption_problems(cap)
+    bad = caption_problems(cap) + punch_problems(c, ["social_text", "description"])
     if bad:
         return 0, "; ".join(bad)
     return 2, f"{len(hashtags(cap.split('--- YouTube')[0]))} TikTok hashtags (max {MAX_HASHTAGS}), litmusreport.com present, no dashes or banned words"
 
 
 def title_of(c):
-    p = c.path("package.json")
-    if p:
-        t = json.load(open(p)).get("title")
-        if t:
-            return t
+    t = (c.json("package.json", required=False) or {}).get("title")
+    if t:
+        return t
     cap = c.text("caption.txt", required=False)
     if cap:
         return cap.splitlines()[0].strip()
@@ -518,9 +532,12 @@ def r14_title(c):
         out.append(f"a friendly title names the network ({net})")
     if any(x in t for x in DASHES):
         out.append("a dash")
+    pb = punch_problems(c, ["title"])
+    if pb:
+        return 0, "; ".join(pb)[:300]
     if out:
         return 1, "title names " + sp["guest"]["name"] + " but " + "; ".join(out)
-    return 2, f"title names {sp['host']['name']} and {sp['guest']['name']} ({len(t)} characters)"
+    return 2, f"title names {sp['host']['name']} and {sp['guest']['name']} ({len(t)} characters) and carries the speaker's own line"
 
 
 def r15_audio(c):
