@@ -3,6 +3,7 @@ import numpy as np
 import check_turns as ct
 
 SR = 16000
+_check_footage = ct.check_footage   # test_rubric swaps the module's function out; keep the real one
 
 
 def tone(f, secs):
@@ -30,6 +31,23 @@ class Turns(unittest.TestCase):
         bad, _ = ct.check(spec(4.0), x, SR)
         self.assertEqual(len(bad), 1)
         self.assertEqual(bad[0]["to"], "interviewer")
+
+
+class Footage(unittest.TestCase):
+    def test_reference_frames_tell_a_non_warren_host_from_the_guest(self):
+        import os, subprocess, tempfile
+        from PIL import Image
+        d = tempfile.mkdtemp()
+        host, guest = os.path.join(d, "h.jpg"), os.path.join(d, "g.jpg")
+        Image.new("RGB", (320, 180), (40, 40, 60)).save(host)      # dark suit
+        Image.new("RGB", (320, 180), (200, 190, 170)).save(guest)  # light backdrop
+        vid = os.path.join(d, "v.mp4")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=c=0x28283c:s=320x180:d=4", "-pix_fmt", "yuv420p", vid], check=True)
+        self.assertEqual(ct.host_on_screen(vid, 0, 3, {"host": host, "guest": guest}), 1.0)
+        self.assertEqual(ct.host_on_screen(vid, 0, 3, {"host": guest, "guest": host}), 0.0)
+        spec = {"pages": [{"role": "interviewer", "ack": False, "t0": 0.0, "t1": 3.5, "words": [{"w": "x"}]}]}
+        self.assertEqual(_check_footage(spec, vid, {"host": host, "guest": guest}), [])
+        self.assertEqual(len(_check_footage(spec, vid)), 1)   # the teal-blazer default sees no host
 
 
 if __name__ == "__main__":
