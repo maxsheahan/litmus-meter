@@ -32,7 +32,7 @@ Copy `pipeline/headlines/examples/g20-2026-12-16.json` (the shipped G20 v4 episo
   `select` (+`index`), `card` (a headline card: outlet, heat = the report's score, headline verbatim with `*phrase*`
   marked), `clip` (`from`/`to` selectors; `chips` for a chip list), `factrow` (`label`, `rows` = fact labels that must
   ALL be true), or `of` + `rows` (a crop of another graphic by its child rows). `width`: 340 (big type) or 420.
-- `beats`: `b0` is the hook: its line is the `title.lines` joined with spaces and nothing else; it shows the thumbnail design. The beat right after it is `facts` (section 0).
+- `beats`: `b0` is the hook: its line is the `title.lines` joined with spaces and nothing else; it shows the thumbnail design. The beat right after it is `facts` (section 0); from 12-18 it carries `who` (how many of its lines are who-is lines, = the page's justFacts.who) and stage.html draws the whole block as one dark Just the facts card. `people`: `[{name, photo, name_card: true}]` for every person named on screen.
   Each later beat has a `line` (what the anchor reads) and a `show` list. Items stack from the top of the safe box,
   in order, and re-flow when one enters or leaves (`center: true` centres a lone item):
   - `{"g": name, "in": cue, "out": cue, "hl": [{"p": phrase | "chip": text, "on": cue, "kind": "u"|"box"|"ring"}]}`

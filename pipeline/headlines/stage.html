@@ -12,6 +12,15 @@
 [hidden]{display:none!important}
 body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#23252a;color:var(--paper)}
 #bg{position:absolute;inset:0;background:url(LAYERS/bg.png)}
+.jf{left:0;top:0;width:1080px;height:1920px;background:#0F1014;overflow:hidden}
+.jf .in{position:absolute;left:60px;top:300px;width:780px;color:#fff}
+.jf .mk{display:flex;align-items:center;gap:12px;font-family:A;font-weight:900;font-size:30px;letter-spacing:.2em;height:34px;margin-bottom:34px}
+.jf .lab{display:inline-block;background:#F07F2A;color:#0F1014;font-family:A;font-weight:900;font-stretch:76%;font-size:64px;letter-spacing:.05em;text-transform:uppercase;line-height:1;padding:12px 26px 14px;margin-bottom:44px}
+.jf .tag{font-family:A;font-weight:900;font-stretch:80%;font-size:26px;letter-spacing:.22em;color:#F07F2A;text-transform:uppercase;margin:0 0 8px}
+.jf .w{font-family:A;font-weight:900;font-stretch:76%;font-size:82px;line-height:.98;text-transform:uppercase;margin:0 0 14px}
+.jf .f{font-family:N;font-weight:500;font-size:50px;line-height:1.14;margin:0 0 12px}
+.jf .row{border-top:8px solid #fff;padding-top:22px;margin-top:34px}
+.jf .bar{position:absolute;left:60px;top:1290px;width:780px;height:10px;background:#F07F2A}
 .it{position:absolute;opacity:0;will-change:transform,opacity;transform-origin:0 0}
 .lay{position:absolute;opacity:0}
 .img{position:absolute;left:60px;width:800px;overflow:hidden;transform-origin:0 0;box-shadow:0 10px 28px rgba(0,0,0,.30)}
@@ -62,6 +71,15 @@ function setData(tl,layers){
   if(layers.hook){const th=bt(2.5+0.5*(layers.cards.length-1)+0.4)-0.02,o=L(layers.hook,th,oe);AN.push({el:o.e,t:th,kind:"slide",dir:-1,dur:0.32})}
   // ---- content beats: stacked items
   for(const b of tl.beats){
+    if(b.id==="facts"&&tl.polish_required&&b.items.length){  // Max 2026-12-18: the dark Just the facts card (PR 130 / intro_render.mjs look), one card for the whole block
+      const k=b.who||1, ln=b.items.map(x=>x.html), tin=Math.min(...b.items.map(x=>x.tin)), tout=Math.max(...b.items.map(x=>x.tout));
+      const ramp='<span style="display:flex;gap:4px;align-items:flex-end">'+["#C0C9CE","#B7AE8E","#C1893C","#C05A16","#AD3118"].map((c,i)=>`<i style="width:9px;height:${14+i*4}px;border-radius:2px;background:${c}"></i>`).join("")+'</span>';
+      const html='<div class=in><div class=mk>'+ramp+'<span>LITMUS</span></div><div class=lab>Just the facts</div>'+
+        ln.slice(0,k).map(t=>`<div class=tag>Who</div><div class=w>${esc(t)}</div>`).join("")+
+        ln.slice(k).map((t,i)=>`<div class=row><div class=tag>Fact ${ln.length-k>1?i+1:""}</div><div class=f>${esc(t)}</div></div>`).join("")+'</div><div class=bar></div>';
+      const e=el(html,"it jf","");const inn=e.querySelector(".in");let g=0;  // shrink until the block ends above the captions (y 1300)
+      while(inn.getBoundingClientRect().bottom>1280&&g++<12)inn.querySelectorAll(".w,.f,.lab,.tag").forEach(q=>{q.style.fontSize=parseFloat(getComputedStyle(q).fontSize)*0.94+"px"});
+      item(e,tin,tout,"none");continue}
     const its=b.items.map(x=>{let e;
       if(x.kind==="img"){e=el(`<img src="ASSETS/${x.src}" style="margin-top:${-x.crop}px">`,"it img",`height:${x.h}px`);
         for(const h of x.hls){const d=document.createElement("div");d.className="hl "+h.kind;

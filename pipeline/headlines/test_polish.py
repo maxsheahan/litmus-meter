@@ -159,6 +159,17 @@ class ColdOpen(unittest.TestCase):
         self.assertFalse(c.host_ok("https://www.youtube.com/watch?v=1") or c.host_ok("https://www.c-span.org/v"))
         self.assertFalse(c.host_ok("https://example.com/a.mp4"))
 
+class WhoCount(unittest.TestCase):
+    def test_who_must_match_the_page(self):
+        import check_production as cp
+        from test_headlines import mini, JUST
+        prod, _ = mini(); prod["date"] = "2026-12-18"
+        self.assertEqual(cp.facts_beat(prod, JUST), [])
+        prod["beats"][1]["who"] = 3
+        self.assertTrue(any('"who" is 3' in e for e in cp.facts_beat(prod, JUST)))
+
+
+
 
 if __name__ == "__main__":
     unittest.main()

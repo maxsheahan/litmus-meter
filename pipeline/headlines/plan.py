@@ -169,7 +169,7 @@ def build(prod, voice, meta):
             pq = closing["pull_quote"]
             items.append({"kind": "pull", "html": pq["text"], "cite": pq.get("cite", ""), "tin": resolve(pq["in"], sid, segs),
                           "tout": payoff_t - 0.05, "fx": "up", "center": False})
-        beats.append({"id": sid, "start": S["start"], "end": S["end"], "items": items})
+        beats.append({"id": sid, "start": S["start"], "end": S["end"], "items": items, **({"who": int(b.get("who", 1))} if sid == "facts" else {})})
     so = segs["signoff"]
     pay = {"lines": closing["payoff"]["lines"], "hot": closing["payoff"].get("hot", len(closing["payoff"]["lines"]) - 1), "tin": payoff_t, "tout": round(so["start"] + 0.1, 3)}  # held into the sign-off's first frames: no empty frame
     echo = None

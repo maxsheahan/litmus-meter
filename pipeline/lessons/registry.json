@@ -2105,6 +2105,43 @@
     "site",
     "watchdog"
    ]
+  },
+  {
+   "id": "2026-12-18-video-polish-gates",
+   "title": "Video polish: crisp captures, dark facts card, no flashing, hook beat, one theme onset, faces and names, TikTok cover",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/polish.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/test_polish.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/stage.html",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/prompts/deep-dive-video.md",
+     "kind": "prose"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "plugins/litmus/skills/headlines-video/rubric.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "deep-dive-video",
+    "headlines"
+   ],
+   "note": "Max 2026-12-18. Productions dated 12-18+ (timeline.polish_required); stage.html draws the dark facts card; polish.py CLI runs the file gates on the scheduled task's story path."
   }
  ]
 }
