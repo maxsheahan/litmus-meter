@@ -14,7 +14,7 @@ export const outside = (x0, y0, x1, y1, tol = 1) => x0 < SAFE.x0 - tol || x1 > S
 // ones outside the house box. Text inside an element marked data-deco (texture, e.g. the torn-headline collage behind a
 // title, never meant to be read) is skipped. Visible = no ancestor display:none / visibility:hidden and the product of ancestor
 // opacities >= 0.5 (a fading entrance or exit does not count). Text with no ink (width or height < 2) is skipped.
-// Used by every vertical renderer's layout gate (intro_render, focus_end_render, story_video, seven_video, open_card,
+// Used by every vertical renderer's layout gate (intro_render, focus_end_render, seven_video, open_card,
 // dash-qa, headlines skill) so a gate cannot miss text by selector.
 export async function textOutside(page, S = SAFE, tol = 1) {
   return page.evaluate(([S, tol]) => {
