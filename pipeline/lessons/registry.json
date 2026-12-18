@@ -1465,8 +1465,8 @@
    "note": "Rows 18-20 are judged by a blind subagent; the grader refuses them unblind or without evidence"
   },
   {
-   "id": "2026-12-17-captions-and-voiced-lines-carry-real-punctuation",
-   "title": "Captions and voiced lines carry periods and question marks; a turn with none, or a question ending in a period, fails the cut",
+   "id": "2026-12-17-captions-and-voiced-lines-carry-real-punctuation-checked",
+   "title": "Captions and voiced lines carry real punctuation, checked by a script",
    "strength": "gate",
    "enforcers": [
     {
@@ -1503,7 +1503,7 @@
    "note": "Future videos only (Max 2026-12-17). Deep Dive video narration is gated by script_lint.py before voicing."
   },
   {
-   "id": "2026-12-17-a-video-is-delivered-only-when-it-is-on",
+   "id": "2026-12-17-a-video-is-delivered-only-when-it-is",
    "title": "A video is delivered only when it is on the day's single LITMUS videos page with player, download, cover and caption",
    "strength": "gate",
    "enforcers": [
@@ -1550,8 +1550,8 @@
    ]
   },
   {
-   "id": "2026-12-17-a-cut-in-a-series-renders-like-the-cuts",
-   "title": "A cut in a series renders with the same template and layout flags as the cuts already posted, unless Max approved the difference",
+   "id": "2026-12-17-a-cut-in-a-series-renders-like-the",
+   "title": "A cut in a series renders like the cuts already posted in that series",
    "strength": "gate",
    "enforcers": [
     {
@@ -1571,8 +1571,8 @@
    ]
   },
   {
-   "id": "2026-12-17-a-change-to-one-thing-redoes-only-that-thing",
-   "title": "A change to one thing redoes only that thing: scores are reused unless the plan or scorer changed, renders unless spec, template or flags changed",
+   "id": "2026-12-17-a-change-to-one-thing-redoes-only-that",
+   "title": "A change to one thing redoes only that thing; a rescore is refused when nothing it reads changed",
    "strength": "gate",
    "enforcers": [
     {
@@ -1592,8 +1592,8 @@
    ]
   },
   {
-   "id": "2026-12-17-a-finished-render-is-shown-to-max-the-same",
-   "title": "A finished render is shown to Max the same minute: ready cuts not yet shown are listed by a check",
+   "id": "2026-12-17-a-finished-render-is-shown-to-max-the",
+   "title": "A finished render is shown to Max the same minute; an unseen ready cut is listed",
    "strength": "gate",
    "enforcers": [
     {
@@ -1663,8 +1663,8 @@
    ]
   },
   {
-   "id": "2026-12-17-a-videos-run-folder-is-mirrored-to-the-shared",
-   "title": "A video's run folder (analysis, queues, scores) is mirrored to the shared folder before the cut counts as staged or delivered",
+   "id": "2026-12-17-a-video-s-run-folder-is-mirrored-to",
+   "title": "A video's run folder is mirrored to the shared folder before the cut is staged",
    "strength": "gate",
    "enforcers": [
     {
@@ -1685,8 +1685,8 @@
    ]
   },
   {
-   "id": "2026-12-18-every-tiktok-cover-looks-different-from-the-last-14-days",
-   "title": "Every TikTok cover looks different from every cover of the last 14 days: layout look, colours and a perceptual hash are measured, and stage and verify refuse a near match",
+   "id": "2026-12-18-every-tiktok-cover-looks-different-from-every-cover",
+   "title": "Every TikTok cover looks different from every cover of the last 14 days",
    "strength": "gate",
    "enforcers": [
     {
@@ -1712,8 +1712,8 @@
    ]
   },
   {
-   "id": "2026-12-18-independent-funnel-steps-run-in-parallel",
-   "title": "Independent funnel steps run at the same time: a Short took 68 minutes, target about 35",
+   "id": "2026-12-18-independent-funnel-steps-run-in-parallel-and-a",
+   "title": "Independent funnel steps run in parallel, and a serial run is refused",
    "strength": "gate",
    "enforcers": [
     {
@@ -1809,6 +1809,248 @@
     "shorts",
     "videos",
     "threads"
+   ]
+  },
+  {
+   "id": "2026-12-17-a-host-who-makes-statements-is-stacked-like",
+   "title": "A host who makes statements is stacked like a host who asks a question; no question mark is put in a speaker's mouth",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/stack_statements.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/check_spotlight.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/check_turns.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_stack_statements.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_intro_question.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_check_turns.py",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "shorts"
+   ]
+  },
+  {
+   "id": "2026-12-17-blaming-a-predecessor-instead-of-answering-for-your",
+   "title": "Blaming a predecessor instead of answering for your own side is a duck, and the tally counts it only as ducked",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/blame_gate.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_blame_gate.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/shorts/shorts_rubric.py",
+     "kind": "gate"
+    }
+   ],
+   "applies_to": [
+    "shorts",
+    "scoring"
+   ]
+  },
+  {
+   "id": "2026-12-17-every-fact-in-the-just-the-facts-block",
+   "title": "Every fact in the Just the facts block counts, and any fact that tests a stated claim belongs in it",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/facts_block.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_facts_block.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "litmus-client/src/components/deepdive/deepDiveSkill.ts",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "litmus-client/src/gates/deepDiveSkill.gate.test.ts",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "deep-dive",
+    "videos"
+   ]
+  },
+  {
+   "id": "2026-12-17-the-shorts-just-the-facts-card-matches-the",
+   "title": "The Shorts Just the facts card matches the video's look, not the paper",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/check_spotlight.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_facts_card.py",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "shorts"
+   ]
+  },
+  {
+   "id": "2026-12-17-a-rubric-exemption-or-waiver-exists-only-with",
+   "title": "A rubric exemption or waiver exists only with Max's own quoted words, for one exact cut",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/upload_youtube.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_upload_preflight.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/shorts/shorts_rubric.py",
+     "kind": "gate"
+    }
+   ],
+   "applies_to": [
+    "shorts",
+    "uploads"
+   ]
+  },
+  {
+   "id": "2026-12-17-a-deploy-never-drops-deep-dive-work-that",
+   "title": "A deploy never drops Deep Dive work that is merged on main",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "scripts/check-deepdive-kept.mjs",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "scripts/check-deepdive-kept-test.mjs",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "site",
+    "deep-dive"
+   ]
+  },
+  {
+   "id": "2026-12-17-a-local-test-run-covers-only-what-changed",
+   "title": "A local test run covers only what changed; the full suite runs in CI",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "scripts/scoped-test.mjs",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "scripts/scoped-test-test.mjs",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "site",
+    "threads"
+   ]
+  },
+  {
+   "id": "2026-12-17-green-prs-merge-themselves-and-every-pr-body",
+   "title": "Green PRs merge themselves and every PR body carries the vault receipt",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "scripts/pr_sweep.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "scripts/vault_receipt.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "scripts/test_pr_sweep.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "scripts/test_vault_receipt.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": ".github/workflows/pr-sweep.yml",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": ".github/workflows/vault-receipt.yml",
+     "kind": "gate"
+    }
+   ],
+   "applies_to": [
+    "prs",
+    "threads"
+   ]
+  },
+  {
+   "id": "2026-12-17-on-wide-desktop-the-deep-dive-fills-the",
+   "title": "On wide desktop the Deep Dive fills the page shell instead of a phone-width column",
+   "strength": "prose",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "litmus-client/src/components/deepdive/deepDive.css",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "site",
+    "deep-dive"
    ]
   }
  ]
