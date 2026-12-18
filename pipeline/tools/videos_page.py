@@ -10,6 +10,9 @@ its series (2026-12-17: Cantor shipped without the stacked question layout the A
   videos_page.py stage  --id ID --title T --video V --cover C --caption-file F --run-dir RUN [--series S] [--key K]
                         [--spec dash-spec.json] [--render-flags "--flag ..."] [--layout-approval "<Max's words>"]
                         [--supersedes YT_ID]            records the cut as ready; refuses on the gates below
+                        --cover is the TikTok cover (thumb-tiktok-cover.jpg / thumb-tiktok.jpg): cover_gate.py refuses it when it
+                        looks like any cover staged or posted in the last 14 days (Max 2026-12-17: every TikTok video needs a
+                        different-looking cover); verify re-checks every cover on the page
   videos_page.py build  --day YYYY-MM-DD --out DIR      copies files and writes DIR/index.html + manifest.json
   videos_page.py verify --day YYYY-MM-DD --out DIR [--id ID]   the delivery gate: exit 0 prints DELIVERED <path>
   videos_page.py check  --video V --package P.json      what upload_youtube.py asks before sending a byte
@@ -25,6 +28,8 @@ cuts is a difference. It cannot see a difference that neither the spec nor the f
 import argparse, datetime, hashlib, html, json, os, re, shutil, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import cover_gate
 DEFAULT_LEDGER = os.path.join(HERE, "..", "ledger", "videos.json")
 PARTS = ("video", "cover", "caption")
 
@@ -122,6 +127,27 @@ def part_problems(entry):
     return bad
 
 
+def prior_covers(led, before=None, own_id=None):
+    """Every cover on record: seeds posted outside the ledger (led["covers"]) and each staged or uploaded entry's cover_fp.
+    `before` (a ready_at) keeps only entries staged earlier, so two covers on one page are not each reported against the other."""
+    seen = {}
+    for c in led.get("covers", []):
+        seen[c["id"]] = c
+    for e in led["entries"]:
+        if e.get("cover_fp") and e.get("status") in ("staged", "uploaded") and e["id"] != own_id:
+            if before and (e.get("ready_at") or "") >= before:
+                seen.pop(e["id"], None); continue
+            seen[e["id"]] = dict(e["cover_fp"], id=e["id"], day=e.get("day"))
+    return list(seen.values())
+
+
+def cover_problems(entry, led, before=None):
+    """Max 2026-12-17: the Axios, CBS and Cantor covers were one design in one palette. Refuse a cover too close to any from the last 14 days."""
+    if not entry.get("cover_fp"):
+        return ["cover not fingerprinted: stage with videos_page.py (it reads the cover image and its thumb.jpg.stamp.json) so cover_gate.py can compare it"]
+    return cover_gate.problems(entry["cover_fp"], prior_covers(led, before, entry["id"]), entry.get("day") or today_pt(), entry["id"])
+
+
 MIRROR_EXT = (".json", ".jsonl", ".txt", ".md", ".csv", ".tsv", ".srt", ".vtt", ".html", ".mjs", ".py", ".sh")
 MIRROR_MAX_BYTES = 5 * 1024 * 1024
 MIRROR_SKIP = ("node_modules", ".git")
@@ -182,7 +208,7 @@ def mirror_problems(run_dir, day, id, root):
 def stage(led, entry):
     """Add or replace one ready cut. Returns the refusals (empty = staged)."""
     entry = dict(entry, status="staged")
-    bad = part_problems(entry) + series_problems(entry, led)
+    bad = part_problems(entry) + series_problems(entry, led) + cover_problems(entry, led)
     if not entry.get("mirror"):
         bad.append("run folder not mirrored to the shared folder: run videos_page.py stage with --run-dir")
     bad += duplicate_problems(entry.get("key"), entry.get("sha256"), led, entry.get("supersedes"), entry["id"])
@@ -296,6 +322,10 @@ def verify(led, day, out, only=None):
         ent = next((e for e in led["entries"] if e["id"] == i), {})
         if not ent.get("mirror"):
             bad.append(f"{i}: run folder not mirrored to the shared folder")
+        cf = m["files"].get("cover")
+        if ent.get("cover_sha") and cf and os.path.isfile(os.path.join(out, cf)) and sha256(os.path.join(out, cf)) != ent["cover_sha"]:
+            bad.append(f"{i}: the cover on the page is not the cover that passed the variety gate")
+        bad += [f"{i}: {b}" for b in cover_problems(ent, led, before=ent.get("ready_at"))]
     return bad
 
 
@@ -344,6 +374,7 @@ def main(argv=None):
                  "sha256": sha256(a.video), "files": {"video": os.path.abspath(a.video), "cover": os.path.abspath(a.cover)},
                  "caption_text": open(a.caption_file).read().strip(), "layout": layout_fingerprint(spec, a.render_flags or ""),
                  "layout_approval": a.layout_approval, "supersedes": a.supersedes}
+        entry["cover_fp"] = cover_gate.fingerprint(a.cover); entry["cover_sha"] = sha256(a.cover)
         root = mirror_root()
         if root and os.path.isdir(a.run_dir) and run_files(a.run_dir):
             mirror_run(a.run_dir, entry["day"], a.id, root)
