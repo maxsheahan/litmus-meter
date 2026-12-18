@@ -27,7 +27,7 @@ const tl = JSON.parse(readFileSync(join(work, "timeline.json"), "utf8"));
 const fails = [];
 
 // ---- thumbnail: the reviewed design, rendered and stamped by thumb_card (the uploader accepts only its stamp)
-const thumb = { layout: "headlines", noun: prod.title.noun, count: prod.title.count, cards: prod.thumbnail.cards, ...(prod.thumbnail.hook ? { hook: prod.thumbnail.hook } : {}), ...(prod.thumbnail.punch ? { punch: prod.thumbnail.punch } : {}), ...(prod.thumbnail.transcript ? { transcript: prod.thumbnail.transcript } : {}) };
+const thumb = { layout: "headlines", ...(prod.title.lines ? { lines: prod.title.lines } : { noun: prod.title.noun, count: prod.title.count }), cards: prod.thumbnail.cards, ...(prod.thumbnail.hook ? { hook: prod.thumbnail.hook } : {}), ...(prod.thumbnail.punch ? { punch: prod.thumbnail.punch } : {}), ...(prod.thumbnail.transcript ? { transcript: prod.thumbnail.transcript } : {}) };
 writeFileSync(join(work, "thumb.json"), JSON.stringify(thumb, null, 1));
 execFileSync("node", [join(here, "../tools/thumb_card.mjs"), join(work, "thumb.json"), fonts, join(work, "thumb.jpg")], { stdio: "inherit" });
 

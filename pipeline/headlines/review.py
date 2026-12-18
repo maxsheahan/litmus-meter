@@ -34,7 +34,7 @@ def main():
     open(os.path.join(out, "caption.txt"), "w").write(caption + "\n")
     tl = json.load(open(J("timeline.json"))); ck = json.load(open(J("checks.json")))
     voice = json.load(open(J("vo", "voice.json")))
-    title = f'One {prod["title"]["noun"]}. {prod["title"]["count"]} headlines.'
+    title = " ".join(prod["title"]["lines"]) if prod["title"].get("lines") else f'One {prod["title"]["noun"]}. {prod["title"]["count"]} headlines.'
     e = html.escape
     rows = "".join(f'<tr><td>{e(s["seg"])}</td><td>{tl["segs"][s["seg"]]["vs"]:.2f} s</td><td>{e(s["text"])}</td></tr>' for s in voice["segs"])
     mix = ck.get("mix", {})

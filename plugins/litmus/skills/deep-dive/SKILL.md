@@ -24,6 +24,8 @@ Never build this skill (or change it) and a Deep Dive in the same thread (Max 20
 Dive thread uses the skill; it does not edit it.
 
 ## 0. Angle (Max 2026-12-18: "We're always telling stories")
+**The video opens on the spine (Max 2026-12-18).** The Deep Dive video's title is the spine hook naming the person (`title.lines` in the headlines-video production file), with Just the facts right after it; the fixed "One <noun>. <count> headlines." title is retired. `check_production.py` enforces hook-then-facts.
+
 Before writing, list the buried facts and choose the headline question by rubric rows 21-24: the question is the most story-like
 one, a person with an arc, not a record or a statistic. Write it as `spine` {arc, people} in the data file; every person named gets a
 who-is line; the record and the other angles become cards in the same arc. Plain words only; tokens in {{double}} braces.

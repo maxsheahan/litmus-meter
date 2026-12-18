@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The headlines video (ONE <NOUN>. <COUNT> HEADLINES.) in one command. Claude writes production.json and looks at the
+"""The headlines video (spine hook then Just the facts; legacy ONE <NOUN>. <COUNT> HEADLINES.) in one command. Claude writes production.json and looks at the
 stills; every step here is a script, and each one stops the run when it fails (Max approved this outline 2026-12-16).
 
 Usage: python3 run.py <production.json> --work <dir> --review <dir> [--fonts <fontsource-dir>] [--private <litmus-private>] [--from N]

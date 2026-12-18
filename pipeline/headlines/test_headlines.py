@@ -68,6 +68,36 @@ class CheckProduction(unittest.TestCase):
         prod["title"]["count"] = "Seven"; prod["beats"][0]["line"] = "One vote. Seven headlines."
         self.assertTrue(any("2 outlets" in e for e in cp.check(prod, html)[0]))
 
+    def hooked(self):
+        prod, html = mini()
+        prod["date"] = "2026-12-18"; prod["title"] = {"lines": ["Grassley held.", "The bill", "passed anyway."]}
+        prod["beats"][0]["line"] = "Grassley held. The bill passed anyway."
+        return prod, html
+
+    def test_hook_title_replaces_the_fixed_form(self):
+        prod, html = self.hooked()
+        self.assertEqual(cp.check(prod, html)[0], [])  # no outlet-count check on a hook title
+
+    def test_fixed_title_form_is_retired_from_1218(self):
+        prod, html = mini()
+        prod["date"] = "2026-12-18"
+        self.assertTrue(any("title.lines" in e for e in cp.check(prod, html)[0]))
+
+    def test_hook_must_name_a_person_of_the_page(self):
+        prod, html = self.hooked()
+        prod["title"]["lines"] = ["One vote.", "Two reports."]; prod["beats"][0]["line"] = "One vote. Two reports."
+        self.assertTrue(any("names none of the page" in e for e in cp.check(prod, html)[0]))
+
+    def test_hook_then_facts(self):
+        prod, html = self.hooked()
+        prod["beats"][1], prod["beats"][2] = prod["beats"][2], prod["beats"][1]
+        self.assertTrue(any("Just the facts" in e for e in cp.check(prod, html)[0]))
+
+    def test_hook_lines_too_long_fail(self):
+        prod, html = self.hooked()
+        prod["title"]["lines"] = ["Grassley held the bill.", "It passed."]; prod["beats"][0]["line"] = "Grassley held the bill. It passed."
+        self.assertTrue(any("title.lines" in e for e in cp.check(prod, html)[0]))
+
     def test_first_beat_is_the_title(self):
         prod, _ = mini()
         prod["beats"][0]["line"] = "One vote. Many headlines."

@@ -159,7 +159,9 @@ const L = {
     const mk = (s) => esc(s).replace(/\*([^*]+)\*/g, "<mark>$1</mark>");
     let h = `<div class="hx"><div class="bgx"></div><div class="tex"></div>`;
     h += `<div class="lg"><span class="ramp">${[1, 2, 3, 4, 5].map((k) => `<i style="height:${10 + k * 7}px;background:${heatC(k)}"></i>`).join("")}</span><span>LITMUS</span></div>`;
-    h += `<div class="ttl"><div data-text>One ${esc(d.noun)}.</div><div class="o" data-text>${esc(d.count)}</div><div data-text>Headlines.</div></div>`;
+    h += d.lines
+      ? `<div class="ttl">${d.lines.map((x, i) => `<div${i === d.lines.length - 1 ? ' class="o"' : ""} data-text>${esc(String(x).trim())}</div>`).join("")}</div>`
+      : `<div class="ttl"><div data-text>One ${esc(d.noun)}.</div><div class="o" data-text>${esc(d.count)}</div><div data-text>Headlines.</div></div>`;
     h += `<div class="cards">`;
     d.cards.forEach((c, i) => { h += `<div class="card" data-text><div class="who"><span class="on">${esc(c.outlet)}</span><span class="chip" style="background:${heatC(c.heat)}">${Number(c.heat).toFixed(1)}</span></div><div class="h">${mk(c.headline)}</div></div>`; });
     h += `</div>`;
