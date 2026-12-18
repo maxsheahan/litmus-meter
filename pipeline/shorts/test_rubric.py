@@ -38,9 +38,13 @@ FILES = {
                      "endcard": {"url": "https://litmusreport.com/"}, "focus": {"format": "did-they-answer"}},
     "end-data.json": {"end": {"url": "https://litmusreport.com/"}},
     "thumb.json": {"words": "*2 of 3* played up"},
+    "package.json": {"title": "Warren to Lutnick: \"did you ignore the President\"? Axios is wrong", "transcript": "transcript.txt",
+                     "social_text": "Lutnick on Warren: \"I never ignored the President\"\n2 of 3 claims played up.\nhttps://litmusreport.com/",
+                     "description": "https://litmusreport.com/\nLutnick: \"I never ignored the President\" and Warren pushes back.\n#LITMUS"},
     "judged.json": {"blind": True, "rows": {str(n): {"score": 2, "evidence": "The last line is a whole sentence and the funniest in the cut."} for n in (18, 19, 20)}},
 }
 TEXTS = {"caption.txt": "Warren asks Lutnick if he ignored Trump: Axios is wrong\n2 of 3 claims played up.\nhttps://litmusreport.com/\n\n#LITMUS #Warren #Lutnick\n\n--- YouTube description ---\nhttps://litmusreport.com/\nx #LITMUS #Warren #Lutnick #Nvidia #Senate #Chips\n",
+         "transcript.txt": "Warren: Did you ignore the President? Lutnick: I never ignored the President and I never will. Axios is wrong.",
          "REPORT.md": REPORT}
 
 
@@ -351,12 +355,24 @@ class Rows(unittest.TestCase):
         self.assertEqual(self.row(13, texts=t)[0], 0)
 
     # ---- row 14
+    def title(self, title):
+        f = copy.deepcopy(FILES); f["package.json"]["title"] = title
+        return self.row(14, files=f)
+
     def test_title_names_the_people(self):
         self.assertEqual(self.row(14)[0], 2)
-        t = dict(TEXTS, **{"caption.txt": "Commerce Secretary asked about chips\nhttps://litmusreport.com/"})
-        self.assertEqual(self.row(14, texts=t)[0], 0)  # a job, not a name
-        t = dict(TEXTS, **{"caption.txt": "Lutnick: fake news\nhttps://litmusreport.com/"})
-        self.assertEqual(self.row(14, texts=t)[0], 1)
+        self.assertEqual(self.title("Commerce Secretary asked about chips")[0], 0)  # a job, not a name (and a summary)
+        self.assertEqual(self.title("Lutnick: \"I never ignored the President\"")[0], 1)  # a quote, but the asker is not named
+
+    # Max 2026-12-18: the title carries the speaker's own line, never a summary
+    def test_title_must_carry_the_speakers_own_line(self):
+        sc, why = self.title("Warren and Lutnick clash over the Axios report")
+        self.assertEqual(sc, 0); self.assertIn("carries no quoted line", why)
+        sc, why = self.title("Warren to Lutnick: \"you made the President look good\"")
+        self.assertEqual(sc, 0); self.assertIn("not word for word", why)
+        f = copy.deepcopy(FILES); f["package.json"]["title"] = "Warren, Lutnick: making the President look bad"
+        f["package.json"]["punch"] = {"title": {"kind": "hook", "why": "a sharp line of ours about the dodge"}}
+        self.assertEqual(self.row(14, files=f)[0], 0)  # a flagged hook still may not read as a summary
 
     def test_friendly_title_names_the_outlet(self):
         f = copy.deepcopy(FILES); f["spec-v1.json"]["focus"]["format"] = "friendly"; f["dash-spec.json"]["interview"]["network"] = "Fox News"

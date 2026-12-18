@@ -87,3 +87,6 @@ The headlines video refuses to build without it. When outlets are added after hi
 
 ## Punctuation in the video (Max 2026-12-17)
 For future Deep Dive videos every narrated line carries accurate punctuation (periods, question marks). `script_lint.py` (litmus-meter `pipeline/tools`, the gate that must PASS before voicing) fails a line that does not end in . ? or !, or that opens like a question and ends in a period, via `punct.line_problems`.
+
+
+**Title, caption line 1 and description line 2 are punchlines too (Max 2026-12-18: "titles, thumbnails and descriptions should use the speaker's actual punchy language").** Same gate as the thumbnail (`pipeline/tools/punchline_gate.mjs --package`, via `punch_text.py`): a quoted span of 3+ words word for word from `package.json` `transcript`, or a flagged hook (`punch.<field>`), never a summary. `upload_youtube.py`, `caption_txt.py`, `social_text.py` and rubric rows 13 and 14 refuse without it. Tests: `pipeline/tools/test_punch_text.py`.

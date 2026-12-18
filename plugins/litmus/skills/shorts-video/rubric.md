@@ -18,8 +18,8 @@ Grader: `python3 pipeline/shorts/shorts_rubric.py <run-dir> --fonts $F [--judged
 | 10 | Whole question | S | Cut opens on the question at 0 s, no hole, starts at a sentence start, closing line on the intro (S3), background carried. |
 | 11 | Same count everywhere | S | Meter (spec-v1), body tally (dash-spec), caption.txt and cover words give the same up/down counts. |
 | 12 | Just the facts | S | S8 PASS (exempt only by name, for pieces made before 12-17). |
-| 13 | caption.txt | S | litmusreport.com, TikTok caption <= 5 hashtags, no dashes, no accurate/calibrated/unproven. `pipeline/shorts/caption_txt.py` writes it. |
-| 14 | Title | S | Names the guest and the asker; a friendly names the outlet; <= 100 chars, no dash. |
+| 13 | caption.txt | S | litmusreport.com, TikTok caption <= 5 hashtags, no dashes, no accurate/calibrated/unproven; caption line 1 and description line 2 are the speaker's quoted line or a flagged hook, never a summary (`punch_text.py`, Max 2026-12-18). `pipeline/shorts/caption_txt.py` writes it. |
+| 14 | Title | S | Names the guest and the asker; a friendly names the outlet; <= 100 chars, no dash; carries a quoted line word for word from the transcript or a flagged hook, never a summary (Max 2026-12-18). |
 | 15 | Audio and length | S | S6/S7 PASS (-14..-15 LUFS, music tail); <= 105 s is 2, <= 120 s is 1, over is 0 (`LEN_A`, `LEN_B`: my ceiling, not Max's; change the constant if he rules). |
 | 16 | End screen | S | Hits on the music (S5), litmusreport.com, friendly beats held x2. |
 | 17 | Gates recorded | S | S1-S7 PASS and REPORT.md records preflight, social_text, thumbnail and layout gates and the `dash2:` line. |

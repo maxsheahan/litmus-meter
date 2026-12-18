@@ -87,3 +87,71 @@ export function punchErrors(d, base = ".") {
   else if (!inTranscript(text, transcript)) errs.push(`punchline: ${shown} is not word for word in the transcript. A summary is not a punchline: quote the line (use … for a cut), or flag it a hook with punch.why`);
   return errs;
 }
+
+// ---- Words around the video: YouTube title, TikTok/X/Facebook caption line 1, YouTube description line 2 ----
+// (Max 2026-12-18: "using the actual language in the titles of the videos ... it's the words and they're written to be engaging";
+// "Biden ate your homework", "Trump didn't father this child... but he's got to raise it". Descriptions as well.)
+// Same two proofs as the card, same code (norm / pieces / inTranscript / summaryReasons), applied to a line that also names people:
+//   QUOTE (default)  the line carries at least one span in double quotes, at least 3 words, word for word in the transcript (… for a cut);
+//                    EVERY quoted span must be verbatim (a quote is verbatim or it is not a quote).
+//   HOOK             package.json punch.<field> = {"kind": "hook", "why": "<10+ chars>"}: a sharp line of our own, and it still may not
+//                    read as a summary. A leading "Name:" is allowed and is checked without it, and the whole line is checked too.
+// package.json: "transcript": file of what the people SAID (relative to the package); "punch": {"title": {...}, "social_text": {...},
+// "description": {...}} per-field hook flags; "punch_waiver": {"quote": "<Max's words>", "by": "Max"} for one package he waives.
+export const TEXT_FIELDS = ["title", "social_text", "description"];
+export const quotedSpans = (text) => [...String(text ?? "").matchAll(/[“"]([^”"]{1,200})[”"]/g)].map((m) => m[1]);
+
+// the line the gate judges: title; first line of social_text; the first line of description after the homepage link
+export function lineOf(pkg, field) {
+  if (field === "title") return String(pkg.title ?? "").trim();
+  const lines = String(pkg[field] ?? "").split("\n").map((l) => l.trim()).filter(Boolean);
+  if (field === "social_text") return lines[0] ?? "";
+  return lines.find((l, i) => !(i === 0 && /^https?:\/\//.test(l)) && !/^https?:\/\/\S+$/.test(l)) ?? "";
+}
+
+export function lineErrors(text, field, { transcript, punch }) {
+  const t = String(text ?? "").trim(), errs = [], shown = `${field} "${t.slice(0, 90)}"`;
+  if (!t) return [`punchline: ${field} has no line to check (a description needs a line of copy after the homepage link)`];
+  const kind = punch?.kind || "quote";
+  if (kind !== "quote" && kind !== "hook") return [`punchline: punch.${field}.kind must be "quote" or "hook"`];
+  if (kind === "hook") {
+    if (String(punch?.why || "").trim().length < 10) errs.push(`punchline: ${shown} is a hook and needs punch.${field}.why (10+ characters: what makes it a sharp line, not a description)`);
+    const rest = t.replace(/^[^:]{1,40}:\s*/, "");
+    const why = new Set([...summaryReasons(t), ...summaryReasons(rest)]);
+    for (const w of why) errs.push(`punchline: ${shown} reads as a summary: ${w}. Use the speaker's own memorable line in quotes, or a sharper hook`);
+    return errs;
+  }
+  const spans = quotedSpans(t);
+  if (!spans.length) return [`punchline: ${shown} carries no quoted line. Put the speaker's own words in "double quotes" (… for a cut), word for word from the transcript, or flag a hook: punch.${field} = {"kind":"hook","why":"..."}`];
+  if (!transcript) return [`punchline: ${shown} quotes the speaker, and package.json has no "transcript" to prove it`];
+  let good = 0;
+  for (const s of spans) {
+    const words = pieces(s).join(" ").split(" ").filter(Boolean).length;
+    if (!inTranscript(s, transcript)) errs.push(`punchline: ${field} quotes "${s.slice(0, 70)}" which is not word for word in the transcript. A summary in quote marks is not a quote`);
+    else if (words >= MIN_QUOTE_WORDS) good++;
+  }
+  if (!errs.length && !good) errs.push(`punchline: ${shown} quotes fewer than ${MIN_QUOTE_WORDS} words; a quoted punchline is at least ${MIN_QUOTE_WORDS}`);
+  return errs;
+}
+
+// pkg = package.json contents, base = its folder. Returns every refusal (empty = punchlines).
+export function packageErrors(pkg, base = ".", fields = TEXT_FIELDS) {
+  const w = pkg.punch_waiver;
+  if (w && String(w.quote || "").trim() && /max/i.test(String(w.by || ""))) return [];
+  let transcript = null;
+  if (pkg.transcript !== undefined) {
+    const p = resolve(base, pkg.transcript);
+    if (!existsSync(p)) return [`punchline: transcript ${pkg.transcript} not found`];
+    transcript = loadTranscript(p);
+  }
+  return fields.flatMap((f) => lineErrors(lineOf(pkg, f), f, { transcript, punch: (pkg.punch || {})[f] }));
+}
+
+import { fileURLToPath } from "node:url";
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const [flag, file, only] = process.argv.slice(2);
+  if (flag !== "--package" || !file) { console.error("usage: node punchline_gate.mjs --package package.json [title,social_text,description]"); process.exit(2); }
+  const errors = packageErrors(JSON.parse(readFileSync(file, "utf8")), resolve(file, ".."), only ? only.split(",") : TEXT_FIELDS);
+  console.log(JSON.stringify({ errors }));
+  process.exit(errors.length ? 1 : 0);
+}

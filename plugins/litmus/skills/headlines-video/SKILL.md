@@ -83,3 +83,6 @@ thumb_card, safe-box check at every settled moment), 8 mix + checks, 9 review pa
 
 ## Punctuation (Max 2026-12-17)
 "For future videos, we need accurate punctuation. Periods, question marks, all that stuff." `rubric.lint_production` (run by plan.py before any render) fails a beat line or the sign-off that does not end in . ? or !, or that opens like a question and ends in a period (`pipeline/tools/punct.py`).
+
+
+**Title, caption line 1 and description line 2 are punchlines too (Max 2026-12-18: "titles, thumbnails and descriptions should use the speaker's actual punchy language").** Same gate as the thumbnail (`pipeline/tools/punchline_gate.mjs --package`, via `punch_text.py`): a quoted span of 3+ words word for word from `package.json` `transcript`, or a flagged hook (`punch.<field>`), never a summary. `upload_youtube.py`, `caption_txt.py`, `social_text.py` and rubric rows 13 and 14 refuse without it. Tests: `pipeline/tools/test_punch_text.py`.
