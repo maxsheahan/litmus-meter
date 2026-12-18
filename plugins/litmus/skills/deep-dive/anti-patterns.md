@@ -25,3 +25,18 @@ Each has a check that now fails the build, named in brackets.
 11. **Counting reports from before the fact existed (12-15).** [cutoff from the primary source; checkDeepDive]
 12. **A typed-in count (12-15: "26 of 28 told one half" when 2 told neither).** [every count a token]
 13. **A skill and a Deep Dive in one thread (12-16).** Never.
+14. **A record for a question (12-18).** The override page asked "first override in his second term". True and significant, but a
+    statistic, not a story (Max: "We're telling stories here"). Lead with the person: Massie, the man Trump got voted out of
+    Congress, led the bill that beat him (2 of 127). The record becomes a card. [rubric row 21; `angleProblems` refuses a record or
+    "first" headline and arc]
+15. **A named person with no who-is line (12-18).** The question named Massie and Just the facts never said who he is. [row 22;
+    `angleProblems`: every name in the headline or `spine.people` needs a who-is line]
+16. **A rival headline (12-18).** A supporting angle written as a second headline pulls the page two ways. It is a card in the
+    same arc. [row 23, graded]
+17. **Our jargon on the page (12-18).** "Kept texts" means nothing to a reader. [row 24; the jargon list in `angleProblems`]
+18. **Single-brace tokens (12-18).** `{N}` prints raw and fails the build; tokens are `{{N}}`. [row 24; `angleProblems`, and
+    fillTokens refuses it]
+19. **Copying one page as the template.** One shot is an anti-pattern (Max 2026-12-18: "You need rubrics for that, and one shot's an
+    anti-pattern."): a one-shot teaches the shape, a rubric row grades the choice. Every lesson from a one-shot gets a rubric row
+    and, where it can be measured, a check, before it counts as wired.
+
