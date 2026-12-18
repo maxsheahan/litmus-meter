@@ -273,8 +273,9 @@ def meter_tally(spec_v1: dict, offset: float = 0.0) -> list[dict]:
         ducked = any(ch.get("kind") == "duck" for ch in l.get("chips") or [])
         if not call and not ducked:
             continue
-        if call:
-            c[{"downplaying": "down", "overplaying": "up", "straight": "straight"}.get(call, "straight")] += 1
+        key = {"downplaying": "down", "overplaying": "up", "straight": "straight"}.get(call, "straight")
+        if call and not (ducked and key == "straight"):   # a ducked line is not also straight (Max 2026-12-18: the Biden-blame lines are ducks, not straight)
+            c[key] += 1
         if ducked:
             c["ducked"] += 1
         out.append({"t": round(float(l["until"]) + offset, 2), **c})

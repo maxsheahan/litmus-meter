@@ -315,6 +315,18 @@ class Rows(unittest.TestCase):
         self.assertEqual(s, 0)
         self.assertIn("body tally", ev)
 
+    def test_blame_instead_of_an_answer_called_straight_fails_row_11(self):
+        # Max 2026-12-18: Lutnick blamed the Biden administration when asked about his own department; the meter had called those lines Straight
+        f = copy.deepcopy(FILES)
+        f["spec-v1.json"]["asked"] = "If your department has done such a swell job, how did China get this many chips?"
+        f["spec-v1.json"]["lines"] = [{"id": "g1", "speaker": "G", "claim": True, "call": "straight", "text": "The Biden administration approved it."},
+                                      {"id": "g2", "speaker": "G", "claim": True, "call": "straight", "text": "Others sold them."},
+                                      {"id": "g3", "speaker": "G", "claim": True, "call": "downplaying", "text": "And that is that."},
+                                      {"id": "g4", "speaker": "G", "claim": True, "call": None, "text": "x"}]
+        s, ev = self.row(11, files=f)
+        self.assertEqual(s, 0)
+        self.assertIn("blame is a duck", ev)
+
     # ---- row 12
     def test_facts_card_must_pass_and_exemption_is_by_name_only(self):
         f = copy.deepcopy(FILES); f["check-spotlight.json"]["items"][-1]["verdict"] = "FAIL"

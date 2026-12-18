@@ -210,3 +210,10 @@ never by changing the reading to get past the check.
 
 ## Ruled since the trial began
 - Opinion is in (Max, 2026-12-06: "we can put opinion back in"). Opinion and commentary are read and given a number
+
+Blame is a duck (Max, 2026-12-18; enforced by `pipeline/tools/blame_gate.py`, not by this reading). Asked about the speaker's own
+department, record or conduct ("if your department has done such a swell job ... how did China get the chips?"), a line that
+answers by pointing at a predecessor or another party ("the Biden administration approved an H-800 chip") turns away from the
+question: `ducks`, `answers a different question`. Describing what the other party did is not an account of what the speaker's own
+office did. The blame run ends at the first line that speaks for the speaker's own office. A line the size reading calls played
+down or played up keeps that call as well.

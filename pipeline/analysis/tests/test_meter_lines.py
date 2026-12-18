@@ -40,6 +40,16 @@ class MeterLines(unittest.TestCase):
         self.assertEqual(g["answer"]["label"], "DEFLECTED")
         self.assertEqual(out["tally"][-1]["ducked"], 1)
 
+    def test_a_ducked_straight_line_counts_as_ducked_only(self):
+        out = dashboard.apply_meter_lines(dash(), meter(call="straight", chips=[{"kind": "duck", "label": "Ducked the question"}]))
+        last = out["tally"][-1]
+        self.assertEqual((last["ducked"], last["straight"], last["down"]), (1, 0, 0))
+
+    def test_a_ducked_played_down_line_counts_in_both(self):
+        out = dashboard.apply_meter_lines(dash(), meter(chips=[{"kind": "duck", "label": "Ducked the question"}]))
+        last = out["tally"][-1]
+        self.assertEqual((last["ducked"], last["down"], last["straight"]), (1, 1, 0))
+
     def test_no_reading_before_the_first_line_closes(self):
         out = dashboard.apply_meter_lines(dash(), meter())
         early = [e for e in out["timeline"] if e["t"] < 3.0 and e["guest"]]
