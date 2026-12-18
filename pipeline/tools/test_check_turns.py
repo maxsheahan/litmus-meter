@@ -3,6 +3,7 @@ import numpy as np
 import check_turns as ct
 
 SR = 16000
+_check_footage = ct.check_footage   # test_rubric swaps the module's function out; keep the real one
 
 
 def tone(f, secs):
@@ -45,8 +46,8 @@ class Footage(unittest.TestCase):
         self.assertEqual(ct.host_on_screen(vid, 0, 3, {"host": host, "guest": guest}), 1.0)
         self.assertEqual(ct.host_on_screen(vid, 0, 3, {"host": guest, "guest": host}), 0.0)
         spec = {"pages": [{"role": "interviewer", "ack": False, "t0": 0.0, "t1": 3.5, "words": [{"w": "x"}]}]}
-        self.assertEqual(ct.check_footage(spec, vid, {"host": host, "guest": guest}), [])
-        self.assertEqual(len(ct.check_footage(spec, vid)), 1)   # the teal-blazer default sees no host
+        self.assertEqual(_check_footage(spec, vid, {"host": host, "guest": guest}), [])
+        self.assertEqual(len(_check_footage(spec, vid)), 1)   # the teal-blazer default sees no host
 
 
 if __name__ == "__main__":

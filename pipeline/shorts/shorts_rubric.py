@@ -329,7 +329,8 @@ def r9_turns(c):
         p["t1"] += off
     hr, gr = os.path.join(c.dir, "host-ref.jpg"), os.path.join(c.dir, "guest-ref.jpg")
     refs = {"host": hr, "guest": gr} if os.path.exists(hr) and os.path.exists(gr) else None   # a host who is not Warren: frames of each person
-    bad = ct.check_footage(spec, _video_pane(c.need("final.mp4")), refs)
+    vid = _video_pane(c.need("final.mp4"))
+    bad = ct.check_footage(spec, vid, refs) if refs else ct.check_footage(spec, vid)
     if bad:
         b = bad[0]
         return 0, (f"{len(bad)} caption page(s) contradict the footage: {b['t0'] - off:.1f}-{b['t1'] - off:.1f} s is labelled {b['label']} "
