@@ -62,6 +62,8 @@ def lint_timeline(tl):
         fails.append(f"outro card is {outro:.2f} s (needs >= {OUTRO_MIN}) so the sign-off cannot land")
     if tl["total"] > MAX_SECS:
         fails.append(f"{tl['total']:.1f} s is over the {MAX_SECS:.0f} s TikTok limit")
+    import polish  # Max 2026-12-18: polish gates (crisp captures, no flashing, hook beat); bound to productions from 12-18
+    fails += polish.timeline_problems(tl)
     return fails
 
 

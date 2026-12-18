@@ -62,7 +62,7 @@ fact counts said), 3 capture graphics (video.css), 4 voice (cached by text: unch
 thumb_card, safe-box check at every settled moment), 8 mix + checks, 9 review page. Re-run from a step with `--from N`.
 
 ## 3. Grade against the rubric, review, then wait
-- Grade the cut with `rubric.md` (20 rows, A = 36+/40, no zero) and put the table in the review reply. Fix below-A rows in
+- Grade the cut with `rubric.md` (27 rows, A = 49+/54, no zero) and put the table in the review reply. Fix below-A rows in
   production.json and re-run before anything goes to Max.
 - Look at every still in `<work>/stills/` (title, each graphic, payoff, sign-off, loop). Fix problems in
   production.json, never in the scripts' output.
@@ -79,6 +79,7 @@ thumb_card, safe-box check at every settled moment), 8 mix + checks, 9 review pa
 - Quotes, pull quotes, echoes and strips stay up words/4 + 0.7 s (floor 1.6 s); intro hold >= 1.3 s, payoff of 2+ lines,
   outro card >= 3 s; >= 3 headline cards with a heat spread of 1.5+; 90 s at most (plan.py, `rubric.py`).
 - No screen under 18% of the safe box for over 1 s; the file is 1080x1920 (checks.py).
+- Polish (productions from 2026-12-18, `polish.py`): captures at 2x+ their box, the dark Just the facts card, no more than 2 new elements per second, 0.5 s between hook and facts, one theme onset, every named person with a face and name card (`people` in production.json: name, photo, name_card), TikTok cover inside y 240-1680. Weak captures become our own chips.
 - No blank frame, nothing frozen over 3 s (target 2.4), -14..-15 LUFS, opening frame = thumbnail.
 
 ## Punctuation (Max 2026-12-17)

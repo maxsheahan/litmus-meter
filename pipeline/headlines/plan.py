@@ -139,7 +139,7 @@ def build(prod, voice, meta):
             if it.get("g"):
                 G = graphic(it["g"], prod, meta)
                 o.update(kind="img", name=it["g"], src=G["base"] + ".png", w=FRAME_W, h=round((G["y1"] - G["y0"]) * G["sc"], 1),
-                         crop=round(G["y0"] * G["sc"], 1), hls=[], minfont=G["m"].get("minfont"))
+                         crop=round(G["y0"] * G["sc"], 1), hls=[], minfont=G["m"].get("minfont"), src_w=G["m"].get("w"))
                 for h in it.get("hl", []):
                     t = resolve(h["on"], sid, segs)
                     if h.get("chip"):
@@ -195,7 +195,7 @@ def build(prod, voice, meta):
         "total": total, "beats_total": total_beats, "bt": BT, "b0": B0, "stack": STACK, "x0": X0, "w": FRAME_W,
         "opening": {"end": segs[first]["start"], "thumb_t": round(segs[first]["start"] - 0.3, 3), **hook_info(prod)},
         "segs": {k: {x: v[x] for x in ("start", "vs", "end", "secs", "beats_at")} for k, v in segs.items()},
-        "beats": beats, "facts_required": bool(str(prod.get("date", "")) >= facts_block.FACTS_FROM and not facts_block.exempt_short(prod.get("id", ""))), "payoff": pay, "echo": echo, "signoff": sign, "captions": caps,
+        "beats": beats, "facts_required": bool(str(prod.get("date", "")) >= facts_block.FACTS_FROM and not facts_block.exempt_short(prod.get("id", ""))), "polish_required": bool(str(prod.get("date", "")) >= "2026-12-18"), "payoff": pay, "echo": echo, "signoff": sign, "captions": caps,
         "captions_from": segs[first]["start"],
     }
 

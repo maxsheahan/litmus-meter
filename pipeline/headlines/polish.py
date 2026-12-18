@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+"""Polish gates for the Deep Dive / headlines video (Max 2026-12-18: "captures have to look sharp... the facts page has to be
+visually impressive... look at our Kennedy shorts"). Seven deterministic checks; each one fails the run. Pure functions, so
+every one has a fixture test (test_polish.py). Bound to productions dated POLISH_FROM or later (plan.py sets
+timeline["polish_required"]); older pieces are untouched.
+  1 captures crisp        crisp_problems     capture PNG at least 2x the output box, never upscaled
+  2 facts card dark       facts_card_problems the facts beat on screen is the dark styled card (PR 130), not a plain list
+  3 no flashing           flash_problems     cards hold words/4 + 0.7 s (rubric.dwell_need); at most 2 new elements in any 1 s
+  4 beat after the hook   hook_gap_problems  >= 0.5 s of quiet between the spoken hook and the first facts item
+  5 music starts once     music_problems     audio cross-correlation finds ONE theme onset at 0: no restart, no doubling
+  6 people have faces     people_problems    every person named on screen has a photo and a name card (production "people")
+  7 TikTok cover fits     cover_problems     cover is 1080x1920 and its centre 810x1440 (y 240-1680) is the thumbnail
+"""
+import re
+
+import numpy as np
+
+POLISH_FROM = "2026-12-18"
+CRISP_MIN = 2.0                      # source pixels per output pixel
+MAX_NEW, NEW_WINDOW = 2, 1.0         # at most 2 new elements inside any 1 s
+HOOK_GAP = 0.5
+DARK_BG, DARK_MIN = 0x30, 0.85       # dark card: 85% of the frame under 0x30 on every channel
+TAB_MIN = 0.002                      # and the orange "Just the facts" tab (F07F2A) on at least 0.2% of it
+COVER_BOX, COVER_DIFF = (135, 240, 945, 1680), 14.0   # tiktok_cover_box: the thumbnail shrunk to 810x1440, centred
+ONSET_MAX, EXTRA_PEAK = 0.1, 0.5     # theme starts within 0.1 s of file 0; any peak the bed itself does not explain, over 0.5, fails
+
+
+def crisp_problems(tl):
+    out = []
+    for b in tl["beats"]:
+        for it in b["items"]:
+            if it.get("kind") != "img": continue
+            sw = it.get("src_w")
+            if sw is None: out.append(f"{b['id']} graphic {it['name']}: capture width not recorded, cannot prove it is sharp (re-run capture.mjs)")
+            elif sw < CRISP_MIN * it["w"]: out.append(f"{b['id']} graphic {it['name']} is a {sw:.0f} px capture drawn {it['w']:.0f} px wide ({sw / it['w']:.1f}x, needs {CRISP_MIN:.0f}x): it would look soft; capture at a higher scale or rebuild it as our own chip")
+    return out
+
+
+def flash_problems(tl):
+    """Dwell is rubric.lint_timeline; this is the pile-up half: no more than 2 elements arriving in any 1 s (the facts card is one element)."""
+    t = []
+    for b in tl["beats"]:
+        ins = [i["tin"] for i in b["items"]]
+        t += [min(ins)] if b["id"] == "facts" and ins else ins
+    if (tl.get("echo") or {}).get("tin") is not None: t.append(tl["echo"]["tin"])
+    if (tl.get("payoff") or {}).get("tin") is not None: t.append(tl["payoff"]["tin"])
+    t.sort()
+    for i, a in enumerate(t):
+        n = sum(1 for x in t[i:] if x < a + NEW_WINDOW - 1e-9)
+        if n > MAX_NEW: return [f"{n} new elements arrive within 1 s from {a:.2f} s (limit {MAX_NEW}): stagger them or drop one, that reads as flashing"]
+    return []
+
+
+def hook_gap_problems(tl):
+    segs = tl.get("segs") or {}
+    fb = next((b for b in tl["beats"] if b["id"] == "facts" and b["items"]), None)
+    if not segs or not fb: return []
+    title = min(segs.values(), key=lambda s: s["start"])
+    gap = min(i["tin"] for i in fb["items"]) - (title["vs"] + title["secs"])
+    return [f"only {gap:.2f} s between the spoken hook and the first facts card (needs {HOOK_GAP} s): give the hook a beat to land"] if gap < HOOK_GAP - 1e-6 else []
+
+
+def timeline_problems(tl):
+    if not tl.get("polish_required"): return []
+    return crisp_problems(tl) + flash_problems(tl) + hook_gap_problems(tl)
+
+
+def facts_card_problems(rgb):
+    """rgb: HxWx3 uint8 frame from the middle of the facts beat. The Shorts card (intro_render.mjs dark): #0F1014 full frame, orange tab."""
+    a = rgb.astype(np.int16)
+    dark = float((a.max(axis=2) < DARK_BG).mean())
+    tab = float(((np.abs(a[..., 0] - 0xF0) < 24) & (np.abs(a[..., 1] - 0x7F) < 24) & (np.abs(a[..., 2] - 0x2A) < 28)).mean())
+    out = []
+    if dark < DARK_MIN: out.append(f"the facts screen is {dark:.0%} dark (needs {DARK_MIN:.0%}): it is not the dark Just the facts card (PR 130)")
+    if tab < TAB_MIN: out.append(f"no orange Just the facts tab on the facts screen ({tab:.2%} orange, needs {TAB_MIN:.1%}): it is a plain list, not the styled card")
+    return out
+
+
+def _xcorr(tpl, sig):
+    n = 1 << int(np.ceil(np.log2(len(sig) + len(tpl))))
+    c = np.fft.irfft(np.fft.rfft(sig, n) * np.conj(np.fft.rfft(tpl, n)), n)[:len(sig)]
+    e = np.sqrt(np.convolve(sig.astype(np.float64) ** 2, np.ones(len(tpl)), "full")[len(tpl) - 1:len(sig)] + 1e-9)
+    c = c[:len(e)] / (e * np.sqrt(float((tpl.astype(np.float64) ** 2).sum()) + 1e-9))
+    return c
+
+
+def music_problems(bed, mix, sr, tpl_secs=6.0):
+    """bed: the theme file, mix: the finished file's audio, both mono float at rate sr, bed trimmed to the mix's length. The theme's first
+    tpl_secs are slid along the mix (normalised cross-correlation) and along the bed itself; a peak in the mix that the bed's own
+    repetition does not explain is a second onset (a restart or a doubled copy)."""
+    n = min(len(bed), len(mix)); bed, mix = bed[:n], mix[:n]
+    tpl = bed[:int(tpl_secs * sr)]
+    rm, rb = _xcorr(tpl, mix), _xcorr(tpl, bed)
+    top = int(np.argmax(rm >= 0.9 * rm.max())); out = []  # first strong peak: a looping bed repeats, the first copy is the onset
+    if top / sr > ONSET_MAX: out.append(f"the theme's first onset is at {top / sr:.2f} s, not at the start of the file (limit {ONSET_MAX} s)")
+    guard = int(0.03 * sr)
+    extra = [i for i in np.where(rm >= EXTRA_PEAK)[0] if abs(i - top) > guard and rb[min(i, len(rb) - 1)] < EXTRA_PEAK]
+    if extra:
+        out.append(f"a second theme onset at {extra[0] / sr:.2f} s (correlation {rm[extra[0]]:.2f}): the music restarted or doubled; it must start once, from file 0")
+    return out
+
+
+def _last(name):
+    return name.split()[-1].lower()
+
+
+def people_problems(prod, dd):
+    """Every person the page names (spine.people, else justFacts.who) who appears on screen needs a face and a name card:
+    prod["people"] = [{"name", "photo" (a file or url), "name_card": true}]. On-screen text = title, hook, strips, quotes, cites, payoff."""
+    if str(prod.get("date", "")) < POLISH_FROM: return []
+    names = [str(x) for x in ((dd.get("spine") or {}).get("people") or [])] or [str(w.get("name", "")) for w in ((dd.get("justFacts") or {}).get("who") or [])]
+    shown = [prod.get("title", {}).get("lines") and " ".join(prod["title"]["lines"]) or "", prod.get("thumbnail", {}).get("hook", "")]
+    for b in prod.get("beats", []):
+        for it in b.get("show", []):
+            shown += [str(it.get(k, "")) for k in ("strip", "quote", "cite", "stat", "label")]
+    cl = prod.get("closing", {})
+    shown += list((cl.get("payoff") or {}).get("lines", [])) + [str((cl.get(k) or {}).get(f, "")) for k in ("pull_quote", "echo") for f in ("text", "cite")]
+    text = " ".join(shown).lower()
+    have = {_last(p.get("name", "")): p for p in prod.get("people", []) if p.get("name")}
+    out = []
+    for n in names:
+        if not n.strip() or not re.search(r"\b" + re.escape(_last(n)) + r"\b", text): continue
+        p = have.get(_last(n))
+        if not p: out.append(f'{n} is named on screen but has no entry in "people" (face + name card)')
+        elif not str(p.get("photo", "")).strip(): out.append(f"{n} is named on screen with no face photo")
+        elif p.get("name_card") is not True: out.append(f"{n} is named on screen with no name card")
+    return out
+
+
+def cover_problems(cover_rgb, thumb_rgb810):
+    """cover_rgb: the TikTok cover as 1920x1080x3 array; thumb_rgb810: the uploaded thumbnail resized to 1440x810x3."""
+    if cover_rgb.shape[:2] != (1920, 1080): return [f"TikTok cover is {cover_rgb.shape[1]}x{cover_rgb.shape[0]}, not 1080x1920"]
+    x0, y0, x1, y1 = COVER_BOX
+    d = float(np.abs(cover_rgb[y0:y1, x0:x1].astype(np.int16) - thumb_rgb810.astype(np.int16)).mean())
+    return [f"the TikTok cover's 3:4 centre (y {y0}-{y1}) is not the thumbnail (mean difference {d:.1f}, limit {COVER_DIFF:.0f}): words or faces would be cut off"] if d > COVER_DIFF else []
