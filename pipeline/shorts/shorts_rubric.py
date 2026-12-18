@@ -424,6 +424,8 @@ def r11_labels(c):
     if d:
         import check_marks
         diffs += [f"underline vs call: {m}" for m in check_marks.problems(d, sp)]
+    import blame_gate   # Max 2026-12-18: blaming another party instead of answering for his own side is a duck, never Straight
+    diffs += [f"blame is a duck: {m}" for m in blame_gate.problems(sp)]
     for k, v in got.items():
         for side in ("up", "down"):
             if v[side] is not None and v[side] != ref[side]:
