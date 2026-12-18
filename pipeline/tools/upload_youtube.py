@@ -100,10 +100,18 @@ def rubric_problems(pkg, video):
     """Max 2026-12-17: "The deep dive has a rubric and a grade. It has to reach an A to get published. Do we have anything like
     this for these shorts?" A Short uploads only with a rubric.json beside it (pipeline/shorts/shorts_rubric.py) that is an A, has no
     zero and no unmeasured row, and was graded on THESE bytes. A package for a format with its own graded rubric says so:
-    "rubric": "headlines" or "deep-dive"; formats with none yet say "rubric": "countdown", "long-form" or "ad" (Max 2026-12-17: the 60 s LITMUS ad is exempt, like the headlines and deep-dive packages). No other override."""
+    "rubric": "headlines" or "deep-dive"; formats with none yet say "rubric": "countdown", "long-form" or "ad" (Max 2026-12-17: the 60 s LITMUS ad is exempt, like the headlines and deep-dive packages). No other override except Max's recorded waiver of one set of bytes (package "rubric_waiver": {quote, by: "Max", video_sha256})."""
     import hashlib
     declared = str(pkg.get("rubric", "")).strip().lower()
     if declared in OWN_RUBRIC + NO_RUBRIC_YET:
+        return []
+    w = pkg.get("rubric_waiver")  # Max's own words waiving the grade for THESE bytes (2026-12-18: "These feel good enough"); never a default
+    if w:
+        import hashlib as _h
+        if not (isinstance(w, dict) and str(w.get("quote", "")).strip() and w.get("by") == "Max" and w.get("video_sha256")):
+            return ["rubric_waiver needs Max's quote, by: Max, and the video_sha256 it covers"]
+        if w["video_sha256"] != _h.sha256(open(video, "rb").read()).hexdigest():
+            return ["rubric_waiver covers a different file than this video: a waiver is for one set of bytes"]
         return []
     r = os.path.join(os.path.dirname(os.path.abspath(video)), "rubric.json")
     if not os.path.isfile(r):
