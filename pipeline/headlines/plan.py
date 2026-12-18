@@ -195,9 +195,23 @@ def build(prod, voice, meta):
         "total": total, "beats_total": total_beats, "bt": BT, "b0": B0, "stack": STACK, "x0": X0, "w": FRAME_W,
         "opening": {"end": segs[first]["start"], "thumb_t": round(segs[first]["start"] - 0.3, 3), **hook_info(prod)},
         "segs": {k: {x: v[x] for x in ("start", "vs", "end", "secs", "beats_at")} for k, v in segs.items()},
-        "beats": beats, "facts_required": bool(str(prod.get("date", "")) >= facts_block.FACTS_FROM and not facts_block.exempt_short(prod.get("id", ""))), "polish_required": bool(str(prod.get("date", "")) >= "2026-12-18"), "payoff": pay, "echo": echo, "signoff": sign, "captions": caps,
+        "beats": beats, "facts_required": bool(str(prod.get("date", "")) >= facts_block.FACTS_FROM and not facts_block.exempt_short(prod.get("id", ""))), "length_waiver": prod.get("length_waiver"), "polish_required": bool(str(prod.get("date", "")) >= "2026-12-18"), "payoff": pay, "echo": echo, "signoff": sign, "captions": caps,
         "captions_from": segs[first]["start"],
     }
+
+
+def _faces(prod, work):
+    """People's portraits for the facts card: each cropped square (top-weighted) to 300 px under <work>/assets/faces."""
+    from PIL import Image
+    out, d = [], os.path.join(work, "assets", "faces")
+    for p in prod.get("people", []):
+        if not os.path.exists(p.get("photo", "")): continue
+        os.makedirs(d, exist_ok=True)
+        im = Image.open(p["photo"]).convert("RGB"); w, h = im.size; s = min(w, h)
+        im = im.crop(((w - s) // 2, 0, (w - s) // 2 + s, s)).resize((300, 300))
+        fn = p["name"].split()[-1].lower() + ".jpg"; im.save(os.path.join(d, fn), quality=90)
+        out.append({"name": p["name"], "src": "faces/" + fn})
+    return out
 
 
 def main():
@@ -208,6 +222,7 @@ def main():
     meta = json.load(open(os.path.join(work, "assets", "meta.json")))
     try:
         tl = build(prod, voice, meta)
+        tl["faces"] = _faces(prod, work)
     except PlanError as e:
         sys.exit(f"plan: {e}")
     import rubric
