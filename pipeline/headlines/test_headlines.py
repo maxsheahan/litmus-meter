@@ -193,6 +193,21 @@ class Plan(unittest.TestCase):
             plan.resolve("europe", "b1", segs)
 
 
+    def test_captions_are_whole_lines_with_word_times(self):
+        """Max 12-19: the better subtitles: each voiced line is one run with every word timed (the stage pages it into
+        two filling lines and shows a word when it is spoken), punctuation kept, nothing after the payoff's cut."""
+        segs = {"b0": {"vs": 0, "iv": [[0, 1, "Title."]]},
+                "b1": {"vs": 2.0, "iv": [[0, 3, "First, who is who and what happened."]]},
+                "b2": {"vs": 6.0, "iv": [[0, 2, "Only one of ten."], [2, 4, "After the cut."]]},
+                "signoff": {"vs": 12.0, "iv": [[0, 1, "litmusreport.com"]]}}
+        caps = plan.captions(segs, ["b0", "b1", "b2", "signoff"], payoff_t=8.05)
+        self.assertEqual([c["t"] for c in caps], ["First, who is who and what happened.", "Only one of ten."])
+        w = caps[0]["w"]
+        self.assertEqual([x[0] for x in w][-1], "happened.")
+        self.assertTrue(all(a[1] < b[1] for a, b in zip(w, w[1:])))
+        self.assertAlmostEqual(w[0][1], 2.0); self.assertAlmostEqual(caps[0]["b"], 5.0)
+
+
 def tl(**kw):
     base = {"x0": 60, "total": 70.0, "opening": {"end": 1.32}, "payoff": {"lines": ["a", "b"]}, "signoff": {"start": 64.8},
             "echo": {"html": "If the price is me, I'm ready yesterday.", "tin": 50.0, "tout": 54.0}, "beats": []}

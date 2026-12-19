@@ -120,6 +120,21 @@ def hook_info(prod):
     return {"hook_in": round(B0 + k * BT - 0.02, 3), "hook_text": th["hook"]}
 
 
+def captions(segs, order, payoff_t):
+    """One run per voiced line, every word with its spoken time, until the payoff's hard cut. stage.html pages each run
+    into two-line pages measured in the real box (line 1 fills, then line 2, the page turns only when the next word would
+    not fit) and shows each word when it is spoken: the dash2 caption rule (Max 12-17, "just have 2 lines... when it fills
+    up, you go to the next line"), applied to the Deep Dive narrator 12-19 ("I thought we had better subtitles earlier").
+    Punctuation stays (the 12-17 punctuation rule); the old 4-word all-caps chunks stripped it."""
+    caps = []
+    for sid in order[1:-1]:
+        ws = [x for x in words(segs[sid]) if x["t"] < payoff_t - 0.1]
+        if ws:
+            caps.append({"a": round(ws[0]["t"], 3), "b": round(ws[-1]["e"], 3), "t": " ".join(x["w"] for x in ws),
+                         "w": [[x["w"], round(x["t"], 3), round(x["e"], 3)] for x in ws]})
+    return caps
+
+
 def build(prod, voice, meta):
     segs, order, total, total_beats = grid(voice)
     beats = []
@@ -183,18 +198,7 @@ def build(prod, voice, meta):
         echo = {"html": e["text"], "cite": e.get("cite", ""), "tin": resolve(e["in"], closing["beat"], segs), "tout": so["start"]}
     sign = {"start": so["start"], "tag": resolve("the-0.05", "signoff", segs), "url": resolve("litmus-0.05", "signoff", segs),
             "dot": resolve("dot", "signoff", segs)}
-    # captions: up to 4 words by spoken interval, every content beat, until the payoff's hard cut
-    caps = []
-    for sid in order[1:-1]:
-        ws = words(segs[sid]); g = []
-        for i, x in enumerate(ws):
-            g.append(x)
-            fw = re.fullmatch(r"(a|an|the|of|to|with|and|that|he|if|is)", x["w"], re.I)
-            if (len(g) >= 4 and not fw) or len(g) >= 5 or re.search(r"[.?!:,]$", x["w"]) or i == len(ws) - 1:
-                caps.append({"a": round(g[0]["t"], 3), "b": round(g[-1]["e"], 3), "t": re.sub(r"[.,:]$", "", " ".join(y["w"] for y in g))}); g = []
-    for i in range(len(caps) - 1):
-        if caps[i + 1]["a"] - caps[i]["b"] < 0.35: caps[i]["b"] = caps[i + 1]["a"]
-    caps = [c for c in caps if c["a"] < payoff_t - 0.1]
+    caps = captions(segs, order, payoff_t)
     first = order[1]
     return {
         "total": total, "beats_total": total_beats, "bt": BT, "b0": B0, "stack": STACK, "x0": X0, "w": FRAME_W,
