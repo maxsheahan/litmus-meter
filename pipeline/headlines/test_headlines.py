@@ -235,6 +235,21 @@ class SignoffCues(unittest.TestCase):
         self.assertNotIn("facts", c)
 
 
+class Acronyms(unittest.TestCase):
+    def test_voiced_acronym_fails_with_the_name(self):
+        """Max 12-19: "the robot pronounced AP oddly. So can we just say Associated Press?" Confusing acronyms are said as names."""
+        prod = {"date": "2026-12-19", "beats": [{"id": "b4", "line": "AP's opening never says survivors had sued."}], "signoff": {"line": "x"}}
+        p = cp.acronym_problems(prod)
+        self.assertEqual(len(p), 1)
+        self.assertIn("Associated Press", p[0])
+
+    def test_names_and_known_acronyms_pass(self):
+        prod = {"date": "2026-12-19", "beats": [{"id": "b1", "line": "CBS and the BBC: Blanche's DOJ. The Associated Press's opening."}],
+                "signoff": {"line": "Follow Litmus for the facts."}}
+        self.assertEqual(cp.acronym_problems(prod), [])
+        self.assertEqual(cp.acronym_problems({**prod, "date": "2026-12-18", "beats": [{"id": "b", "line": "AP"}]}), [])
+
+
 class PlayedDown(unittest.TestCase):
     def test_required(self):
         p, _ = mini(); del p["played_down"]; self.assertTrue(any("played_down" in e for e in cp.check(p)[0]))

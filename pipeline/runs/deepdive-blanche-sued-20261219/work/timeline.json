@@ -1,6 +1,6 @@
 {
- "total": 83.947,
- "beats_total": 127,
+ "total": 84.608,
+ "beats_total": 128,
  "bt": 0.661,
  "b0": 0.465,
  "stack": [
@@ -54,23 +54,23 @@
   "b4": {
    "start": 59.49,
    "vs": 59.79,
-   "end": 67.422,
-   "secs": 7.056,
+   "end": 68.083,
+   "secs": 7.458,
    "beats_at": 90
   },
   "b5": {
-   "start": 67.422,
-   "vs": 67.722,
-   "end": 76.015,
+   "start": 68.083,
+   "vs": 68.383,
+   "end": 76.676,
    "secs": 7.466,
-   "beats_at": 102
+   "beats_at": 103
   },
   "signoff": {
-   "start": 76.015,
-   "vs": 76.315,
-   "end": 83.947,
+   "start": 76.676,
+   "vs": 76.976,
+   "end": 84.608,
    "secs": 5.572,
-   "beats_at": 115
+   "beats_at": 116
   }
  },
  "beats": [
@@ -301,11 +301,11 @@
   {
    "id": "b4",
    "start": 59.49,
-   "end": 67.422,
+   "end": 68.083,
    "items": [
     {
      "tin": 59.49,
-     "tout": 67.422,
+     "tout": 68.083,
      "fx": "up",
      "center": false,
      "kind": "strip",
@@ -313,7 +313,7 @@
     },
     {
      "tin": 59.49,
-     "tout": 67.422,
+     "tout": 68.083,
      "fx": "up",
      "center": false,
      "kind": "img",
@@ -327,8 +327,8 @@
      "src_w": 1600
     },
     {
-     "tin": 64.174,
-     "tout": 67.422,
+     "tin": 64.715,
+     "tout": 68.083,
      "fx": "up",
      "center": false,
      "kind": "strip",
@@ -338,15 +338,15 @@
   },
   {
    "id": "b5",
-   "start": 67.422,
-   "end": 76.015,
+   "start": 68.083,
+   "end": 76.676,
    "items": [
     {
      "kind": "pull",
      "html": "I don't know what we're going to challenge because nobody's sued us yet.",
      "cite": "Todd Blanche \u00b7 Thursday, as quoted by CBS News",
-     "tin": 67.422,
-     "tout": 71.764,
+     "tin": 68.083,
+     "tout": 72.425,
      "fx": "up",
      "center": false
     }
@@ -364,22 +364,22 @@
    "survivors did."
   ],
   "hot": 3,
-  "tin": 71.814,
-  "tout": 76.115
+  "tin": 72.475,
+  "tout": 76.776
  },
  "echo": {
   "html": "Three other survivors file a class action in New York.",
   "cite": "CBS News",
-  "tin": 72.361,
-  "tout": 76.015
+  "tin": 73.022,
+  "tout": 76.676
  },
  "signoff": {
-  "start": 76.015,
-  "tag": 76.265,
-  "url": 77.733,
-  "dot": 78.761,
-  "follow": 79.806,
-  "facts": 81.397
+  "start": 76.676,
+  "tag": 76.926,
+  "url": 78.394,
+  "dot": 79.422,
+  "follow": 80.467,
+  "facts": 82.058
  },
  "captions": [
   {
@@ -972,145 +972,150 @@
   },
   {
    "a": 59.79,
-   "b": 66.846,
-   "t": "Four of thirty-five reports played something down. AP's opening never says survivors had already sued.",
+   "b": 67.248,
+   "t": "Four of thirty-five played something down. The Associated Press's opening never says survivors had already sued.",
    "w": [
     [
      "Four",
      59.79,
-     60.1
+     60.099
     ],
     [
      "of",
-     60.1,
-     60.287
+     60.099,
+     60.284
     ],
     [
      "thirty-five",
-     60.287,
-     61.032
-    ],
-    [
-     "reports",
-     61.032,
-     61.528
+     60.284,
+     61.025
     ],
     [
      "played",
-     61.528,
-     61.963
+     61.025,
+     61.457
     ],
     [
      "something",
-     61.963,
-     62.584
+     61.457,
+     62.075
     ],
     [
      "down.",
-     62.584,
-     62.956
+     62.075,
+     62.445
     ],
     [
-     "AP's",
-     63.416,
-     63.746
+     "The",
+     62.881,
+     63.131
+    ],
+    [
+     "Associated",
+     63.131,
+     63.817
+    ],
+    [
+     "Press's",
+     63.817,
+     64.316
     ],
     [
      "opening",
-     63.746,
-     64.273
+     64.316,
+     64.815
     ],
     [
      "never",
-     64.273,
-     64.669
+     64.815,
+     65.189
     ],
     [
      "says",
-     64.669,
-     64.999
+     65.189,
+     65.501
     ],
     [
      "survivors",
-     64.999,
-     65.659
+     65.501,
+     66.125
     ],
     [
      "had",
-     65.659,
-     65.923
+     66.125,
+     66.375
     ],
     [
      "already",
-     65.923,
-     66.45
+     66.375,
+     66.874
     ],
     [
      "sued.",
-     66.45,
-     66.846
+     66.874,
+     67.248
     ]
    ]
   },
   {
-   "a": 67.722,
-   "b": 71.581,
+   "a": 68.383,
+   "b": 72.242,
    "t": "Blanche told reporters on Thursday he didn't know what he'd challenge.",
    "w": [
     [
      "Blanche",
-     67.722,
-     68.157
+     68.383,
+     68.818
     ],
     [
      "told",
-     68.157,
-     68.429
+     68.818,
+     69.09
     ],
     [
      "reporters",
-     68.429,
-     68.972
+     69.09,
+     69.633
     ],
     [
      "on",
-     68.972,
-     69.135
+     69.633,
+     69.796
     ],
     [
      "Thursday",
-     69.135,
-     69.624
+     69.796,
+     70.285
     ],
     [
      "he",
-     69.624,
-     69.787
+     70.285,
+     70.448
     ],
     [
      "didn't",
-     69.787,
-     70.168
+     70.448,
+     70.829
     ],
     [
      "know",
-     70.168,
-     70.44
+     70.829,
+     71.101
     ],
     [
      "what",
-     70.44,
-     70.711
+     71.101,
+     71.372
     ],
     [
      "he'd",
-     70.711,
-     70.983
+     71.372,
+     71.644
     ],
     [
      "challenge.",
-     70.983,
-     71.581
+     71.644,
+     72.242
     ]
    ]
   }

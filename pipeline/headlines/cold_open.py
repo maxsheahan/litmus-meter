@@ -187,6 +187,11 @@ def main():
         mix = aud("-i", os.path.join(work, "final.mp4"))
         errs = polish.music_problems(aud("-t", f"{len(mix)/SR:.2f}", "-i", bed), mix, SR, offset=res["secs"])
         errs += problems(res, None)
+        # the 90 s limit counts the cold open too (12-19: checks.py passed an 85.3 s body that ran 90.3 s with its clip)
+        import checks, rubric
+        tot = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", os.path.join(work, "final.mp4")]).decode())
+        if tot > checks.MAX_SECS + 0.05 and not rubric.length_waived(json.load(open(os.path.join(work, "timeline.json"))), tot):
+            errs.append(f"final.mp4 runs {tot:.1f} s with the cold open, over {checks.MAX_SECS:.0f} s: shorten a line or the clip")
         if errs: sys.exit("cold_open: " + "; ".join(errs))
 
 

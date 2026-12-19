@@ -205,6 +205,28 @@ def facts_beat(prod, expected=None):
     return errs
 
 
+ACRONYM_FROM = "2026-12-19"
+# Max 2026-12-19: "the robot pronounced AP oddly. So can we just say Associated Press? And generally, if it's kind of
+# confusing acronym, just say the name." Only these may be voiced as letters; any other all-caps word in a voiced line fails.
+SPOKEN_ACRONYMS = {"BBC", "CBS", "CNN", "NBC", "ABC", "FBI", "DOJ", "US", "TV"}
+SAY_THE_NAME = {"AP": "the Associated Press", "MSNBC": "MS NOW", "WSJ": "The Wall Street Journal", "NYT": "The New York Times",
+                "NPR": "National Public Radio", "AG": "attorney general", "GOP": "Republicans", "SCOTUS": "the Supreme Court",
+                "DHS": "Homeland Security", "ICE": "Immigration and Customs Enforcement", "OMB": "the budget office"}
+
+
+def acronym_problems(prod):
+    """[errors] Every voiced line (title, beats, sign-off) says a name, not an acronym, unless the acronym is one
+    everyone hears as a name (SPOKEN_ACRONYMS). Possessives count: "AP's" is "AP"."""
+    if str(prod.get("date", "")) < ACRONYM_FROM: return []
+    lines = [(f"beat {b.get('id')}", b.get("line", "")) for b in prod.get("beats", [])] + [("signoff", prod.get("signoff", {}).get("line", ""))]
+    out = []
+    for where, text in lines:
+        for a in re.findall(r"\b([A-Z]{2,6})(?:'s|\u2019s)?\b", text):
+            if a in SPOKEN_ACRONYMS or a == "LITMUS": continue
+            out.append(f'{where} voices the acronym "{a}": say the name' + (f' ("{SAY_THE_NAME[a]}")' if a in SAY_THE_NAME else "") + " (Max 12-19)")
+    return out
+
+
 def check(prod, page_html=None, base=".", private=None):
     errs, warns = [], []
     E = errs.append
@@ -233,6 +255,7 @@ def check(prod, page_html=None, base=".", private=None):
     so = prod["signoff"]
     if not str(so.get("line", "")).strip(): E("signoff.line is required: the narrator always ends on a voiced sign-off (Max 2026-12-16)")
     elif "litmus report dot com" not in norm(so["line"]): E('signoff.line must say the site the way the anchor reads it: "litmus report dot com"')
+    errs += acronym_problems(prod)
     chars = sum(len(b.get("line", "")) for b in beats) + len(so.get("line", ""))
     if chars > MAX_CHARS: E(f"voice lines total {chars} characters, over the {MAX_CHARS} budget")
     G = prod["graphics"]
