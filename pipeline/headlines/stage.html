@@ -44,7 +44,8 @@ body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#23
 .oq{color:var(--up)}
 .ttl{font-family:A;font-weight:900;font-stretch:66%;text-transform:uppercase;line-height:.88;color:var(--cream);left:60px;width:800px;white-space:nowrap}
 .ttl .o{color:var(--up)}
-#cap{left:60px;width:800px;top:1330px;height:160px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:A;font-weight:800;font-stretch:84%;font-size:60px;line-height:1.05;color:var(--cream);background:rgba(27,28,32,.82);padding:10px 18px;text-transform:uppercase;opacity:0;overflow:hidden}
+#cap{left:60px;width:800px;top:1330px;height:160px;padding:16px 24px;text-align:left;font-family:N;font-weight:500;font-size:54px;line-height:64px;color:var(--cream);background:rgba(27,28,32,.86);border-left:10px solid var(--up);opacity:0;overflow:hidden}
+#cap .w{visibility:hidden}#cap .w.on{visibility:visible} /* no phantom words: a word appears when it is spoken (dash2) */
 .ramp{display:flex;gap:5px;align-items:flex-end}.ramp i{width:9px;height:56px;border-radius:2px}
 </style></head><body><div id=bg></div><div id=root></div>
 <script>
@@ -146,9 +147,23 @@ function setData(tl,layers){
   layers.title.forEach((l,i)=>{const o=L(l,end,1e9);o.e.style.transformOrigin="0% 60%";AN.push({el:o.e,t:end+i*0.1,kind:"slam",from:1.4,dur:0.2})});
   L(layers.lg,end,1e9);
   // ---- captions
-  CAP=tl.captions;const cp=el("","it","");cp.id="cap";window.__cap=cp;
-  return {total:T,errors:ERR};
+  CAP=capPages(tl.captions);const cp=el("","it","");cp.id="cap";window.__cap=cp;
+  return {total:T,errors:ERR,captions:CAP};
 }
+/* Captions (the dash2 rule, Max 12-17: "just have 2 lines... when it fills up, you go to the next line"; on the narrator 12-19):
+   each voiced line is paged in the real #cap box with the same font, line 1 fills, then line 2, and the page turns only when
+   the next word would not fit. Pages that follow within 0.35 s hold until the next one, so the box does not blink. */
+function capPages(runs){
+  const m=document.createElement("div");m.id="cap";m.className="it";m.style.cssText="opacity:0;height:auto;visibility:hidden";document.body.appendChild(m);
+  const lh=parseFloat(getComputedStyle(m).lineHeight),out=[];
+  for(const r of runs||[]){const W=r.w||[[r.t,r.a,r.b]];let cur=[];
+    const push=()=>{if(cur.length)out.push({a:cur[0][1],b:cur[cur.length-1][2],t:cur.map(x=>x[0]).join(" "),w:cur})};
+    for(const w of W){cur.push(w);m.innerHTML=cur.map(x=>`<span>${esc(x[0])}</span>`).join(" ");
+      if(m.scrollHeight>lh*2+36&&cur.length>1){cur.pop();push();cur=[w]}}
+    push()}
+  m.remove();
+  for(let i=0;i<out.length-1;i++)if(out[i+1].a-out[i].b<0.35)out[i].b=out[i+1].a;
+  return out}
 function yAt(o,t){if(!o.ys||!o.ys.length)return 0;let y=o.ys[0][1];for(let i=1;i<o.ys.length;i++){const [tt,yy]=o.ys[i];if(t>=tt){const k=ease((t-tt)/0.45);y=y+(yy-y)*k}}return y}
 function frame(t){
   for(const o of IT){const e=o.e;let a=0,tr="";const d=t-o.tin;
@@ -170,7 +185,9 @@ function frame(t){
     else if(a.kind==="slide"){el.style.transform=k<0?"translateX(-2000px)":`translateX(${a.dir*760*(1-back(k,1.4))}px)`}
     else if(a.kind==="fade"){el.style.opacity=k<0?0:Math.min(1,k)*base}
     else if(a.kind==="grow"){el.style.transform=`scaleY(${k<0?0:back(k,1.8)})`}}
-  const c=CAP.find(x=>t>=x.a-0.05&&t<x.b+0.1);const cp=window.__cap;
-  if(c&&t>=TL.captions_from){cp.style.opacity=1;if(cp.dataset.t!==c.t){cp.dataset.t=c.t;cp.textContent=c.t;cp.style.fontSize="60px";let fs=60;while((cp.scrollWidth>800||cp.scrollHeight>160)&&fs>36){fs-=2;cp.style.fontSize=fs+"px"}}}else cp.style.opacity=0;
+  let c=null;for(const x of CAP){if(t>=x.a-0.05)c=x;else break}if(c&&t>=c.b+0.1)c=null;const cp=window.__cap;
+  if(c&&t>=TL.captions_from){cp.style.opacity=1;const k=c.a+"|"+c.t;
+    if(cp.dataset.k!==k){cp.dataset.k=k;cp.innerHTML=c.w.map(x=>`<span class=w>${esc(x[0])}</span>`).join(" ");cp.__w=[...cp.children]}
+    c.w.forEach((x,i)=>cp.__w[i].classList.toggle("on",x[1]<=t+0.02))}else cp.style.opacity=0;
 }
 </script></body></html>

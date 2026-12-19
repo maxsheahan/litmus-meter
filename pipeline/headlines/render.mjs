@@ -99,7 +99,7 @@ fails.push(...res.errors);
 // ---- safe-box check at every settled moment
 const T = [];
 for (const b of tl.beats) for (const it of b.items) T.push([`${b.id} ${it.name || it.kind}`, Math.min(it.tin + 0.6, it.tout - 0.05)]);
-for (const c of tl.captions) T.push([`caption "${c.t}"`, (c.a + c.b) / 2]);
+for (const c of res.captions || tl.captions) T.push([`caption "${c.t}"`, (c.a + c.b) / 2]);
 T.push(["payoff", tl.payoff.tin + 1.2]); if (tl.echo) T.push(["echo", Math.min(tl.echo.tin + 0.6, tl.echo.tout - 0.05)]);
 T.push(["sign-off", tl.signoff.url + 0.6]); T.push(["thumbnail moment", tl.opening.thumb_t]);
 for (const [what, t] of T) {

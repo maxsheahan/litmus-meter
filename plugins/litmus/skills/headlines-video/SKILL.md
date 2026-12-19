@@ -78,6 +78,9 @@ thumb_card, safe-box check at every settled moment), 8 mix + checks, 9 review pa
   after the last word, on a beat.
 - Everything inside the LITMUS safe box x 60-860, y 270-1500 (measured TikTok overlays); graphics 800 wide; captions
   y 1330-1490; the stack ends by y 1310 (a beat that needs more is drawn up to 10% smaller, else it fails).
+- Captions (Max 2026-12-19, "better subtitles"): the dash2 style for the narrator. Two lines in sentence case that fill
+  (the page turns only when the next word will not fit), each word shows when the anchor says it, punctuation kept.
+  `plan.captions` times every word; `stage.html` `capPages` pages them in the real box. Never the old 4-word all-caps chunks.
 - Quotes, pull quotes, echoes and strips stay up words/4 + 0.7 s (floor 1.6 s); intro hold >= 1.3 s, payoff of 2+ lines,
   outro card >= 3 s; >= 3 headline cards with a heat spread of 1.5+; 90 s at most (plan.py, `rubric.py`).
 - No screen under 18% of the safe box for over 1 s; the file is 1080x1920 (checks.py).
