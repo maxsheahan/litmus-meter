@@ -1,66 +1,66 @@
 {
  "mix": {
   "out": "/home/user/litmus-meter/pipeline/runs/deepdive-blanche-sued-20261219/work/final.mp4",
-  "secs": 84.6,
-  "lufs": -14.4,
-  "true_peak": -1.9,
+  "secs": 87.27,
+  "lufs": -14.6,
+  "true_peak": -2.0,
   "vo": [
    {
     "seg": "b0",
     "at": 1.322,
-    "secs": 3.06
+    "secs": 3.84
    },
    {
     "seg": "facts",
-    "at": 5.588,
+    "at": 6.249,
     "secs": 19.72
    },
    {
     "seg": "b2",
-    "at": 26.74,
-    "secs": 5.16
+    "at": 27.401,
+    "secs": 7.21
    },
    {
     "seg": "b3",
-    "at": 33.35,
-    "secs": 8.81
+    "at": 35.994,
+    "secs": 8.84
    },
    {
     "seg": "b1",
-    "at": 43.265,
+    "at": 45.909,
     "secs": 15.83
    },
    {
     "seg": "b4",
-    "at": 60.451,
+    "at": 63.095,
     "secs": 7.09
    },
    {
     "seg": "b5",
-    "at": 68.383,
-    "secs": 10.21
+    "at": 71.027,
+    "secs": 9.9
    },
    {
     "seg": "signoff",
-    "at": 79.62,
+    "at": 82.264,
     "secs": 3.14
    }
   ]
  },
  "frame_scan": {
-  "pieces_scanned": 3,
-  "pieces_reused": 14
+  "pieces_scanned": 1,
+  "pieces_reused": 17
  },
  "sparse_longest": 0.67,
- "sparse_at": 75.4,
- "fill_min": 0.051,
+ "sparse_at": 78.4,
+ "fill_min": 0.045,
  "format": "1080x1920",
  "blank_frames": [],
  "blank_count": 0,
- "longest_frozen": 2.63,
- "frozen_at": 76.63,
- "warning": "frozen 2.63 s from 76.63 s (target 2.4)",
- "thumb_vs_opening": 1.7,
+ "longest_frozen": 2.87,
+ "frozen_at": 3.03,
+ "warning": "frozen 2.87 s from 3.03 s (target 2.4)",
+ "thumb_vs_opening": 1.71,
  "polish": [],
  "fails": []
 }

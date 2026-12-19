@@ -7,9 +7,9 @@
  },
  "title": {
   "lines": [
-   "Blanche vowed",
-   "to fight it.",
-   "He got sued."
+   "Blanche: nobody",
+   "sued us yet.",
+   "Then they did."
   ]
  },
  "event": {
@@ -21,7 +21,7 @@
   "why": "The law lets survivors and states sue the Justice Department"
  },
  "page": {
-  "html": "/tmp/dd/dd.html"
+  "html": "/tmp/dd/dd2.html"
  },
  "rulings": "rulings.json",
  "graphics": {
@@ -65,7 +65,7 @@
  "beats": [
   {
    "id": "b0",
-   "line": "Blanche vowed to fight it. He got sued."
+   "line": "Blanche: nobody sued us yet. Then they did."
   },
   {
    "id": "facts",
@@ -121,21 +121,28 @@
   },
   {
    "id": "b2",
-   "line": "The man who vowed to fight it is the one being sued. How many reports told you that?",
+   "line": "Blanche said the department will fight it, and that nobody had sued yet. How many reports told you survivors already had?",
    "show": [
     {
-     "quote": "Todd Blanche is the U.S. attorney general and heads the Justice Department.",
+     "quote": "He said he did not know what he would challenge, because nobody had sued yet.",
      "in": "start",
-     "out": "end"
+     "out": "end",
+     "hl": [
+      {
+       "p": "nobody had sued yet",
+       "on": "nobody",
+       "kind": "u"
+      }
+     ]
     }
    ]
   },
   {
    "id": "b3",
-   "line": "Twenty-five of thirty-five reports carry the vow. Thirteen say the suits name him. Only eight of thirty-five carry both.",
+   "line": "Twenty-five of thirty-five reports carry the vow. Twenty say survivors sued. Only fifteen of thirty-five carry both.",
    "show": [
     {
-     "quote": "He is named as a defendant in the suits filed under the new law.",
+     "quote": "Survivors sue the Justice Department",
      "in": "start",
      "out": "end"
     },
@@ -145,12 +152,12 @@
      "out": "end"
     },
     {
-     "strip": "13 of 35 say the suits name Blanche",
-     "in": "thirteen-0.1",
+     "strip": "20 of 35 say survivors sued",
+     "in": "twenty#1-0.1",
      "out": "end"
     },
     {
-     "strip": "8 of 35 carry both",
+     "strip": "15 of 35 carry both",
      "in": "only-0.1",
      "out": "end"
     }
@@ -226,7 +233,7 @@
   },
   {
    "id": "b5",
-   "line": "Blanche said he didn't know what he'd challenge, because nobody had sued yet. Hours later, survivors sued. So the man who vowed to fight is now the defendant.",
+   "line": "Blanche said he didn't know what he'd challenge, because nobody had sued yet. That afternoon, survivors sued. Nobody had sued yet. Then they did.",
    "show": []
   }
  ],
@@ -239,25 +246,25 @@
   },
   "payoff": {
    "lines": [
-    "He vowed",
-    "to fight.",
-    "Now he's the",
-    "defendant."
+    "Nobody had",
+    "sued yet.",
+    "Then they",
+    "did."
    ],
    "hot": 3,
-   "in": "so-0.05"
+   "in": "nobody#1-0.05"
   },
   "echo": {
-   "text": "He will be the defendant.",
-   "cite": "Rep. Thomas Massie · NewsNation",
-   "in": "so-0.05"
+   "text": "By Friday it was not.",
+   "cite": "CBS News",
+   "in": "had#1+0.1"
   }
  },
  "signoff": {
   "line": "The full story is at litmus report dot com."
  },
  "tiktok_caption": {
-  "text": "Blanche vowed to fight the new Epstein files law in court. Hours later, survivors sued, and the suits name him as the defendant. Only 13 of 35 reports told you that. Full story: litmusreport.com",
+  "text": "Blanche said the Justice Department will fight the new Epstein files law in court, and that nobody had sued yet. That afternoon, survivors sued. Only 15 of 35 reports told you both. Full story: litmusreport.com",
   "hashtags": [
    "#Epstein",
    "#EpsteinFiles",
@@ -285,11 +292,14 @@
   }
  },
  "cold_open": {
-  "still": "/home/user/litmus-meter/pipeline/runs/deepdive-blanche-sued-20261219/Todd-Blanche.jpg",
-  "quote": "I don't know what\nwe're going to\nchallenge because\nnobody's sued us yet.",
-  "secs": 4.5,
-  "label": "Todd Blanche, Thursday",
-  "source": "quoted by CBS News"
+  "clip": "/home/user/litmus-meter/pipeline/runs/deepdive-blanche-sued-20261219/footage/house-floor-20261217-6654s.mp4",
+  "start": 21.9,
+  "secs": 8.2,
+  "whole": true,
+  "whole_announcement": true,
+  "label": "House overrides veto, 415-5",
+  "source": "house.gov",
+  "source_url": "https://live.house.gov/?date=2026-12-17 (House Clerk floor video, public domain, 01:46:52 in its captions)"
  },
  "people": [
   {
