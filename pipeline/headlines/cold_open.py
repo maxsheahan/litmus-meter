@@ -13,7 +13,7 @@ production.json:  "cold_open": {"clip": "<url|path>", "start": 12.0, "secs": 4.0
 Usage: python3 cold_open.py <work-dir> <production.json> [--bed theme.mp3]   (after checks.py passes: body.mp4 <- final.mp4)
 Writes <work>/cold_open.json and replaces final.mp4 (the body is kept as body.mp4).
 """
-import json, os, shutil, subprocess, sys, glob
+import json, os, shutil, subprocess, sys, glob, textwrap
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 MIN_SECS, MAX_SECS, WHOLE_MAX_SECS = 3.0, 5.0, 15.0
@@ -38,6 +38,25 @@ def _font():
 
 def _txt(s):
     return s.replace("\\", "\\\\").replace(":", "\\:").replace("'", "\u2019").replace("%", "\\%")
+
+
+QUOTE_CHARS, QUOTE_LINES = 20, 5  # 54 px type in the 800 px house box: ~20 characters a line, 5 lines fill the 420 px card
+
+
+def wrap_quote(q):
+    """The still's quote card text, wrapped to QUOTE_CHARS a line (12-19: an unwrapped quote ran off the card and every run
+    hand-typed the line breaks). Breaks the writer already put in are kept."""
+    return "\n".join(l for part in str(q).split("\n") for l in (textwrap.wrap(part.strip(), QUOTE_CHARS) or [""]))
+
+
+def quote_problems(spec):
+    """[errors] a still's quote that cannot fit the card even wrapped."""
+    q = (spec or {}).get("quote")
+    if not q or not (spec or {}).get("still"): return []
+    lines = wrap_quote(q).split("\n")
+    if len(lines) > QUOTE_LINES: return [f"cold_open.quote wraps to {len(lines)} lines, the card holds {QUOTE_LINES}: cut it to the spoken line (about {QUOTE_CHARS * QUOTE_LINES} characters)"]
+    if max(len(l) for l in lines) > QUOTE_CHARS + 4: return [f"cold_open.quote has a word too long for the card: \"{max(lines, key=len)}\""]
+    return []
 
 
 def _get(src, dest):
@@ -80,7 +99,7 @@ def build_prefix(spec, tmp):
     if still and host_ok(still):
         try:
             img = os.path.join(tmp, "still.src"); _get(still, img)
-            q = spec.get("quote", "")
+            q = wrap_quote(spec.get("quote", "")) if spec.get("quote") else ""
             f = _font(); ff = f":fontfile={f}" if f else ""
             qcard = f",drawbox=x={SAFE[0]}:y=560:w={SAFE[2]-SAFE[0]}:h=420:color=black@0.7:t=fill,drawtext=text='\u201c{_txt(q)}\u201d'{ff}:fontcolor=white:fontsize=54:x={SAFE[0]+30}:y=640:line_spacing=12" if q else ""
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-t", f"{secs:.2f}", "-i", img, "-f", "lavfi", "-t", f"{secs:.2f}", "-i", "anullsrc=r=48000:cl=stereo",
@@ -136,6 +155,8 @@ def main():
     work, prod_p = sys.argv[1:3]
     spec = json.load(open(prod_p)).get("cold_open")
     if not spec: sys.exit(missing_spec(None))
+    bad = quote_problems(spec)
+    if bad: sys.exit("cold_open: " + "; ".join(bad))
     if spec.get("skip"):
         json.dump({"mode": "none", "note": spec["skip"], "secs": 0.0}, open(os.path.join(work, "cold_open.json"), "w")); return
     res = attach(work, spec)

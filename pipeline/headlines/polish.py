@@ -14,7 +14,7 @@ timeline["polish_required"]); older pieces are untouched.
                                              video (cold open included) and before the headline cards; the headline-card
                                              beat is voiced in 16 s or less (Max 2026-12-18 on the Massie video)
 """
-import re
+import os, re
 
 import numpy as np
 
@@ -150,7 +150,7 @@ def _last(name):
 
 def people_problems(prod, dd):
     """Every person the page names (spine.people, else justFacts.who) who appears on screen needs a face and a name card:
-    prod["people"] = [{"name", "photo" (a file or url), "name_card": true}]. On-screen text = title, hook, strips, quotes, cites, payoff."""
+    prod["people"] = [{"name", "photo" (an existing file; autofill.py makes it absolute), "name_card": true}]. On-screen text = title, hook, strips, quotes, cites, payoff."""
     if str(prod.get("date", "")) < POLISH_FROM: return []
     names = [str(x) for x in ((dd.get("spine") or {}).get("people") or [])] or [str(w.get("name", "")) for w in ((dd.get("justFacts") or {}).get("who") or [])]
     shown = [prod.get("title", {}).get("lines") and " ".join(prod["title"]["lines"]) or "", prod.get("thumbnail", {}).get("hook", "")]
@@ -167,6 +167,7 @@ def people_problems(prod, dd):
         p = have.get(_last(n))
         if not p: out.append(f'{n} is named on screen but has no entry in "people" (face + name card)')
         elif not str(p.get("photo", "")).strip(): out.append(f"{n} is named on screen with no face photo")
+        elif not os.path.isfile(str(p["photo"])): out.append(f'{n}\'s face photo "{p["photo"]}" is not a file here (plan.py drops it silently): run autofill.py with portraits.json so photos are absolute paths')
         elif p.get("name_card") is not True: out.append(f"{n} is named on screen with no name card")
     return out
 
