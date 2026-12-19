@@ -214,16 +214,40 @@ SAY_THE_NAME = {"AP": "the Associated Press", "MSNBC": "MS NOW", "WSJ": "The Wal
                 "DHS": "Homeland Security", "ICE": "Immigration and Customs Enforcement", "OMB": "the budget office"}
 
 
-def acronym_problems(prod):
+GLOSSARY_REL = os.path.join("glossary", "washington.json")
+# A voiced acronym: 2 to 6 capitals standing alone; a plural "s", a possessive or a number may follow ("CRs", "AP's", "FY2027").
+ACRONYM = re.compile(r"(?<![A-Za-z0-9])([A-Z]{2,6})(?=s?(?![A-Za-z]))")
+
+
+def load_glossary_names(private=None):
+    """{acronym: spoken name} from litmus-private glossary/washington.json (Max 12-19: Washington jargon such as "CR" is said
+    as its name, "continuing resolution"). Same search as load_leans; {} when no clone is found (the acronym still fails, the
+    message just cannot name it)."""
+    cands = [private, os.environ.get("LITMUS_PRIVATE"), os.path.expanduser("~/litmus-private"),
+             os.path.join(HERE, "..", "..", "..", "litmus-private"), "/home/user/litmus-private", "/tmp/lp"]
+    for c in cands:
+        f = c and os.path.join(c, GLOSSARY_REL)
+        if f and os.path.exists(f):
+            out = {}
+            for t in json.load(open(f)).get("terms", []):
+                for a in t.get("acronyms", []):
+                    out[a] = t.get("spoken") or t.get("term")
+            return out
+    return {}
+
+
+def acronym_problems(prod, private=None):
     """[errors] Every voiced line (title, beats, sign-off) says a name, not an acronym, unless the acronym is one
-    everyone hears as a name (SPOKEN_ACRONYMS). Possessives count: "AP's" is "AP"."""
+    everyone hears as a name (SPOKEN_ACRONYMS). Possessives, plurals and numbers count: "AP's", "CRs", "FY2027".
+    Names come from SAY_THE_NAME and the Washington glossary in litmus-private."""
     if str(prod.get("date", "")) < ACRONYM_FROM: return []
+    names = {**load_glossary_names(private), **SAY_THE_NAME}
     lines = [(f"beat {b.get('id')}", b.get("line", "")) for b in prod.get("beats", [])] + [("signoff", prod.get("signoff", {}).get("line", ""))]
     out = []
     for where, text in lines:
-        for a in re.findall(r"\b([A-Z]{2,6})(?:'s|\u2019s)?\b", text):
+        for a in ACRONYM.findall(text):
             if a in SPOKEN_ACRONYMS or a == "LITMUS": continue
-            out.append(f'{where} voices the acronym "{a}": say the name' + (f' ("{SAY_THE_NAME[a]}")' if a in SAY_THE_NAME else "") + " (Max 12-19)")
+            out.append(f'{where} voices the acronym "{a}": say the name' + (f' ("{names[a]}")' if a in names else "") + " (Max 12-19)")
     return out
 
 
@@ -255,7 +279,7 @@ def check(prod, page_html=None, base=".", private=None):
     so = prod["signoff"]
     if not str(so.get("line", "")).strip(): E("signoff.line is required: the narrator always ends on a voiced sign-off (Max 2026-12-16)")
     elif "litmus report dot com" not in norm(so["line"]): E('signoff.line must say the site the way the anchor reads it: "litmus report dot com"')
-    errs += acronym_problems(prod)
+    errs += acronym_problems(prod, private)
     chars = sum(len(b.get("line", "")) for b in beats) + len(so.get("line", ""))
     if chars > MAX_CHARS: E(f"voice lines total {chars} characters, over the {MAX_CHARS} budget")
     G = prod["graphics"]

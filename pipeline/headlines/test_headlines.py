@@ -249,6 +249,23 @@ class Acronyms(unittest.TestCase):
         self.assertEqual(cp.acronym_problems(prod), [])
         self.assertEqual(cp.acronym_problems({**prod, "date": "2026-12-18", "beats": [{"id": "b", "line": "AP"}]}), [])
 
+    def test_glossary_jargon_fails_with_its_spoken_name(self):
+        """Max 12-19: Washington jargon ("CR") is said as its name; plurals and fiscal-year numbers are caught too."""
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, "glossary"))
+            json.dump({"version": "1.0.0", "terms": [
+                {"id": "continuing-resolution", "term": "continuing resolution", "acronyms": ["CR", "CRs"], "spoken": "continuing resolution"},
+                {"id": "fiscal-year", "term": "fiscal year", "acronyms": ["FY"], "spoken": "fiscal year"}]},
+                open(os.path.join(d, "glossary", "washington.json"), "w"))
+            prod = {"date": "2026-12-19", "beats": [{"id": "b2", "line": "Congress passed two CRs for FY2027."}], "signoff": {"line": "x"}}
+            p = cp.acronym_problems(prod, d)
+            self.assertEqual(len(p), 2)
+            self.assertIn('"CR": say the name ("continuing resolution")', p[0])
+            self.assertIn('"FY": say the name ("fiscal year")', p[1])
+            ok = {**prod, "beats": [{"id": "b2", "line": "Congress passed a continuing resolution for fiscal year twenty twenty-seven."}]}
+            self.assertEqual(cp.acronym_problems(ok, d), [])
+
 
 class PlayedDown(unittest.TestCase):
     def test_required(self):
