@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Step 1 of the headlines video: check production.json before anything is voiced or rendered. No model calls.
 
-Usage: python3 check_production.py <production.json> [--page <page.html>]
+Usage: python3 check_production.py <production.json> [--page <page.html>] [--private <litmus-private>]
   Without --page only the file's own rules run (shape, title words, sign-off, rulings, cue syntax); with it, every
   word that must come from the page is checked against the page's own data (window.__DD / window.__STORY):
   the title count against the outlets in the package, each card's headline and heat against the report, each
@@ -106,6 +106,83 @@ def plain_event_problems(prod):
     return out
 
 
+BALANCE_FROM = "2026-12-19"
+HOT = 3.5   # a headline card at or above this heat is a "hot" card
+LEFT, RIGHT = {"left", "center-left"}, {"right", "center-right"}
+OUTLETS_REL = os.path.join("scripts", "inhouse", "curated", "outlets.json")
+
+
+def _okey(n):
+    n = str(n).split(" — ")[0].strip().lower()
+    return re.sub(r"[^a-z0-9]+", "", re.sub(r"^the\s+", "", n))
+
+
+def load_leans(private=None):
+    """{outlet key: lean} from litmus-private's curated outlets.json (each outlet's AllSides lean). Looks in --private,
+    $LITMUS_PRIVATE, ~/litmus-private and the clones beside this repo; None when none is found (the check then fails)."""
+    cands = [private, os.environ.get("LITMUS_PRIVATE"), os.path.expanduser("~/litmus-private"),
+             os.path.join(HERE, "..", "..", "..", "litmus-private"), "/home/user/litmus-private", "/tmp/lp"]
+    for c in cands:
+        f = c and os.path.join(c, OUTLETS_REL)
+        if f and os.path.exists(f): break
+    else:
+        return None
+    out = {}
+    def walk(v):
+        if isinstance(v, dict):
+            if v.get("lean"):
+                for n in [v.get("name"), v.get("key")] + [x.get("name") for x in v.get("feeds", []) if isinstance(x, dict)]:
+                    if n: out[_okey(n)] = v["lean"]
+            for x in v.values(): walk(x)
+        elif isinstance(v, list):
+            for x in v: walk(x)
+    walk(json.load(open(f)))
+    return out
+
+
+def balance_problems(prod, story, leans):
+    """[errors] Max 2026-12-18 (all three hot Massie cards leaned left until PR 262): when the video shows two or more hot
+    headline cards (heat >= HOT), they include one from each side (left / center-left and right / center-right), unless the
+    page has no hot report from the missing side. The same holds for the thumbnail's cards. Leans come from outlets.json."""
+    if str(prod.get("date", "")) < BALANCE_FROM: return []
+    if leans is None: return [f"cannot check left/right balance: no litmus-private {OUTLETS_REL} found (pass --private <litmus-private>)"]
+    side = lambda o: "L" if leans.get(_okey(o)) in LEFT else "R" if leans.get(_okey(o)) in RIGHT else None
+    hot_on_page = {"L": [], "R": []}
+    for m in story.get("members", []):
+        s = side(outlet(m.get("outletName", "")))
+        if s and m.get("composite") is not None and float(m["composite"]) >= HOT and outlet(m["outletName"]) not in hot_on_page[s]:
+            hot_on_page[s].append(outlet(m["outletName"]))
+    G = prod.get("graphics", {})
+    shown = {it.get("g") for b in prod.get("beats", [])[1:] for it in b.get("show", [])}
+    sets = [("headline cards", [G[k]["card"] for k in G if k in shown and G[k].get("card")]),
+            ("thumbnail cards", prod.get("thumbnail", {}).get("cards", []))]
+    out = []
+    for label, cards in sets:
+        hot = [c for c in cards if float(c.get("heat", 0)) >= HOT]
+        if len(hot) < 2: continue
+        sides = {side(c["outlet"]) for c in hot}
+        for s, name in (("L", "left"), ("R", "right")):
+            if s not in sides and hot_on_page[s]:
+                out.append(f'{label}: the hot cards ({", ".join(c["outlet"] for c in hot)}) have no {name}-leaning outlet, but the page has hot {name}-leaning reports ({", ".join(hot_on_page[s][:4])}): swap one in')
+    return out
+
+
+THUMB_HOOK = re.compile(r"^One story\. (\d+) reports\.$")
+
+
+def thumb_franchise_problems(prod, dd=None, story=None):
+    """[errors] Max 2026-12-18 1:29 PM ("this is a franchise, our one headline, many reads"): the thumbnail is the spine hook on
+    top (title.lines) with the franchise strip "One story. N reports." under the cards, N = the reports on the page."""
+    if str(prod.get("date", "")) < BALANCE_FROM: return []
+    hk = str(prod.get("thumbnail", {}).get("hook", "")).strip()
+    m = THUMB_HOOK.match(hk)
+    if not m: return [f'thumbnail.hook must be the franchise strip "One story. N reports." (got "{hk}")']
+    if dd is not None and story is not None:
+        ok = {len(dd.get("MX", [])), len(story.get("members", []))} - {0}
+        if ok and int(m.group(1)) not in ok: return [f'thumbnail.hook says {m.group(1)} reports but the page has {" or ".join(str(x) for x in sorted(ok))}']
+    return []
+
+
 def facts_beat(prod, expected=None):
     """[errors] the "Just the facts" beat (Max 2026-12-17: "any video from here on out gets it"): the first beat after the title is
     id "facts", it shows the block as quote cards that stay up (an out cue each), and, with the page, the lines are the page's
@@ -128,7 +205,7 @@ def facts_beat(prod, expected=None):
     return errs
 
 
-def check(prod, page_html=None, base="."):
+def check(prod, page_html=None, base=".", private=None):
     errs, warns = [], []
     E = errs.append
     for k in ("id", "date", "title", "graphics", "beats", "closing", "signoff", "thumbnail", "tiktok_caption"):
@@ -193,6 +270,7 @@ def check(prod, page_html=None, base="."):
     errs += facts_beat(prod)
     errs += hook_problems(prod)
     errs += plain_event_problems(prod)
+    errs += thumb_franchise_problems(prod)
     cl = prod["closing"]
     if cl.get("beat") not in ids[1:]: E("closing.beat must name a content beat")
     elif cl["beat"] != ids[-1]: E("closing.beat must be the last beat before the sign-off")
@@ -222,7 +300,7 @@ def check(prod, page_html=None, base="."):
         for r in banned:
             if rnorm(r["phrase"]) in rnorm(s): E(f'ruling: {path} says "{r["phrase"]}" ({r.get("why", "")})')
     if page_html is not None:
-        errs += check_page(prod, page_html, warns)
+        errs += check_page(prod, page_html, warns, private)
     return errs, warns
 
 
@@ -283,7 +361,34 @@ def page_approval(dd):
     return []
 
 
-def check_page(prod, html, warns):
+COUNT_FROM = "2026-12-19"
+_NUM = {num_word(i): i for i in range(100)}
+_COUNT = re.compile(r"\b(\d+|[a-z]+(?:-[a-z]+)?) of (\d+|[a-z]+(?:-[a-z]+)?)\b")
+
+
+def _as_int(w):
+    return int(w) if w.isdigit() else _NUM.get(w)
+
+
+def count_problems(prod, page_text):
+    """[errors] Max 2026-12-18 ("what we say on the screen matches what's on the screen"): every "N of M" count the video
+    shows in a strip or says in a voice line (M 10 or more) is a count the page itself prints, as "N of M" in its rendered
+    text. A count the page does not carry is a recount: copy the page's number or fix the page first."""
+    if str(prod.get("date", "")) < COUNT_FROM: return []
+    have = {(int(a), int(b)) for a, b in re.findall(r"\b(\d+) of (\d+)\b", norm(page_text))}
+    out = []
+    said = [(f"beat {b.get('id')} strip", it["strip"]) for b in prod.get("beats", [])[1:] for it in b.get("show", []) if it.get("strip")]
+    said += [(f"beat {b.get('id')} line", b.get("line", "")) for b in prod.get("beats", [])[1:]]
+    for where, text in said:
+        for a, b in _COUNT.findall(norm(text)):
+            n, m = _as_int(a), _as_int(b)
+            if n is None or m is None or m < 10 or n > m: continue
+            if (n, m) not in have:
+                out.append(f'{where} says "{n} of {m}" but the page never prints "{n} of {m}": copy the page\'s count, never recount')
+    return out
+
+
+def check_page(prod, html, warns, private=None):
     errs = []
     E = errs.append
     dd, story = page_data(html)
@@ -299,6 +404,10 @@ def check_page(prod, html, warns):
         errs += [e for e in facts_block.validate(jf)]
         errs += [e for e in facts_beat(prod, jf if isinstance(jf, dict) else None) if e.startswith(("facts beat: the cards read", "facts beat: \"who\""))]
     errs += hook_problems(prod, dd)
+    errs += [e for e in thumb_franchise_problems(prod, dd, story) if "reports but the page has" in e]
+    errs += balance_problems(prod, story, load_leans(private))
+    if str(prod.get("date", "")) >= COUNT_FROM:
+        errs += count_problems(prod, rendered_text(html) or re.sub(r"<[^>]+>", " ", html))
     errs += polish.people_problems(prod, dd)  # Max 2026-12-18: every person named on screen has a face and a name card
     names = {x["name"] for x in dd.get("MX", [])} or {outlet(m["outletName"]) for m in members}
     if "count" in prod["title"]:  # legacy title only
@@ -354,7 +463,8 @@ def main():
     html = None
     if "--page" in sys.argv:
         html = open(sys.argv[sys.argv.index("--page") + 1], encoding="utf-8").read()
-    errs, warns = check(prod, html, os.path.dirname(os.path.abspath(p)))
+    priv = sys.argv[sys.argv.index("--private") + 1] if "--private" in sys.argv else None
+    errs, warns = check(prod, html, os.path.dirname(os.path.abspath(p)), priv)
     for w in warns: print("warning:", w)
     if errs:
         print("check_production: FAIL\n  " + "\n  ".join(errs)); sys.exit(1)

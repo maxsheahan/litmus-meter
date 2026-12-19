@@ -204,3 +204,38 @@ class Autofill(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SpineEarly(unittest.TestCase):
+    """Max 2026-12-18 on the Massie video: question by ~40 s (cold open counted), before the headline cards, cards short."""
+    def prod(self, order=("facts", "q", "cards")):
+        lines = {"facts": "First, who is who.", "q": "How many reports told you that?", "cards": "Jezebel: shove it."}
+        show = {"cards": [{"g": "a", "in": "start"}, {"g": "b", "in": "start"}]}
+        return {"date": "2026-12-19", "cold_open": {"secs": 14.6},
+                "graphics": {"a": {"card": {"outlet": "A", "heat": 5}}, "b": {"card": {"outlet": "B", "heat": 4}}},
+                "beats": [{"id": "b0", "line": "Hook."}] + [{"id": i, "line": lines[i], "show": show.get(i, [])} for i in order]}
+
+    def test_massie_v2_passes(self):
+        self.assertEqual(polish.spine_problems(self.prod(), {"segs": {"q": {"vs": 23.4, "secs": 6}, "cards": {"vs": 45.2, "secs": 15}}}), [])
+
+    def test_late_question_fails(self):
+        p = polish.spine_problems(self.prod(), {"segs": {"q": {"vs": 30, "secs": 6}, "cards": {"vs": 45, "secs": 12}}})
+        self.assertTrue(any("after 40 s" in x for x in p), p)
+
+    def test_cards_before_question_and_long_cards_fail(self):
+        p = polish.spine_problems(self.prod(("facts", "cards", "q")), {"segs": {"q": {"vs": 20, "secs": 6}, "cards": {"vs": 10, "secs": 25}}})
+        self.assertTrue(any("come before the spine question" in x for x in p), p)
+        self.assertTrue(any("limit 16 s" in x for x in p), p)
+
+    def test_no_question_fails_and_old_dates_pass(self):
+        pr = self.prod(); pr["beats"][2]["line"] = "No question here."
+        self.assertTrue(polish.spine_problems(pr, {"segs": {}}))
+        pr["date"] = "2026-12-18"
+        self.assertEqual(polish.spine_problems(pr, {"segs": {}}), [])
+
+
+class TallGraphic(unittest.TestCase):
+    """Massie 12-18: a fact-row capture drew 2000+ px tall; plan.py now fails it before any render."""
+    def test_tall_capture_fails_at_plan(self):
+        t = tl(beats=[{"id": "b3", "items": [{"kind": "img", "name": "f", "w": 800, "h": 2100, "tin": 1, "tout": 9}]}])
+        self.assertTrue(any("taller than the safe box" in f for f in rubric.lint_timeline(t)))

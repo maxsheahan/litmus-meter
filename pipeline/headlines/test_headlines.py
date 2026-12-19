@@ -565,3 +565,76 @@ class TestPieceScans(unittest.TestCase):
             self.assertEqual(C.scan_by_piece(render, bg), (ref, {"pieces_scanned": 1, "pieces_reused": 2}))
             render["pieces"][2]["file"] = os.path.join(d, "gone.mp4")
             self.assertIsNone(C.scan_by_piece(render, bg))   # a missing piece: checks.py scans silent.mp4 whole
+
+
+class BalanceAndThumb(unittest.TestCase):
+    """Max 2026-12-18: hot cards balanced left/right (PR 262); thumbnail strip "One story. N reports." under the spine hook."""
+    LEANS = {"jezebel": "left", "huffpost": "left", "dailywire": "right", "washingtonexaminer": "right", "cbsnews": "center-left"}
+    STORY = {"members": [{"outletName": "Jezebel", "composite": 5.0}, {"outletName": "HuffPost", "composite": 4.0},
+                         {"outletName": "The Daily Wire", "composite": 4.8}, {"outletName": "CBS News", "composite": 1.2}]}
+
+    def prod(self, outlets):
+        G = {f"c{i}": {"section": "belief", "card": {"outlet": o, "heat": h, "headline": "x"}} for i, (o, h) in enumerate(outlets)}
+        return {"date": "2026-12-19", "graphics": G, "beats": [{"id": "b0"}, {"id": "b1", "show": [{"g": k} for k in G]}],
+                "thumbnail": {"cards": [], "hook": "One story. 4 reports."}}
+
+    def test_one_sided_hot_cards_fail(self):
+        p = cp.balance_problems(self.prod([("Jezebel", 5.0), ("HuffPost", 4.0), ("CBS News", 1.2)]), self.STORY, self.LEANS)
+        self.assertTrue(p and "no right-leaning" in p[0] and "The Daily Wire" in p[0], p)
+
+    def test_balanced_passes_and_no_other_side_passes(self):
+        self.assertEqual(cp.balance_problems(self.prod([("Jezebel", 5.0), ("The Daily Wire", 4.8)]), self.STORY, self.LEANS), [])
+        story = {"members": [m for m in self.STORY["members"] if m["outletName"] != "The Daily Wire"]}
+        self.assertEqual(cp.balance_problems(self.prod([("Jezebel", 5.0), ("HuffPost", 4.0)]), story, self.LEANS), [])
+
+    def test_missing_leans_fail_closed(self):
+        self.assertTrue(cp.balance_problems(self.prod([("Jezebel", 5.0)]), self.STORY, None))
+
+    def test_thumbnail_strip(self):
+        p = self.prod([])
+        self.assertEqual(cp.thumb_franchise_problems(p, {"MX": [1, 2, 3, 4]}, self.STORY), [])
+        self.assertTrue(cp.thumb_franchise_problems(p, {"MX": [1] * 9}, {"members": [1] * 8}))
+        p["thumbnail"]["hook"] = "Massie lost."
+        self.assertTrue(cp.thumb_franchise_problems(p))
+        p["date"] = "2026-12-18"
+        self.assertEqual(cp.thumb_franchise_problems(p), [])
+
+
+class PayoffCue(unittest.TestCase):
+    """Massie 12-18: a closing-beat cue that names a word after the payoff word now fails with a plain reason."""
+    def build(self, item_in):
+        prod = {"date": "2026-12-19", "graphics": {}, "thumbnail": {},
+                "beats": [{"id": "b0", "line": "Hook."}, {"id": "b1", "line": "He lost his seat. His bill won anyway.",
+                                                          "show": [{"quote": "He lost his seat.", "in": item_in}]}],
+                "closing": {"beat": "b1", "payoff": {"lines": ["His bill", "won."], "in": "his#1"}}}
+        v = {"segs": [{"seg": "b0", "secs": 2.0, "iv": [[0, 2.0, "Hook."]]},
+                      {"seg": "b1", "secs": 6.0, "iv": [[0, 0.5, "He"], [0.6, 1.0, "lost"], [1.1, 1.5, "his"], [1.6, 2.0, "seat."],
+                                                        [2.5, 3.0, "His"], [3.1, 3.6, "bill"], [3.7, 4.2, "won"], [4.3, 5.5, "anyway."]]},
+                      {"seg": "signoff", "secs": 3.0, "iv": [[0, 0.5, "The"], [0.6, 1.2, "full"], [1.3, 2.0, "litmus"], [2.1, 2.5, "dot"], [2.6, 3.0, "com."]]}]}
+        return plan.build(prod, v, {})
+
+    def test_cue_after_payoff_fails_plainly(self):
+        with self.assertRaises(plan.PlanError) as e:
+            self.build("won")
+        self.assertIn("before the payoff word", str(e.exception))
+
+    def test_cue_before_payoff_passes(self):
+        self.build("lost")
+
+
+class Counts(unittest.TestCase):
+    """Max 2026-12-18: what the video says and shows matches the page; a count the page never prints is a recount."""
+    PROD = {"date": "2026-12-19", "beats": [{"id": "b0", "line": "Hook."},
+            {"id": "b3", "line": "Only twenty-one of 127 reports say he led it.", "show": [{"strip": "21 of 127 say he led it"}]}]}
+
+    def test_page_count_passes(self):
+        self.assertEqual(cp.count_problems(self.PROD, "Only 21 of 127 reports say he led or sponsored it."), [])
+
+    def test_recount_fails_in_strip_and_line(self):
+        p = cp.count_problems(self.PROD, "Only 20 of 127 reports say he led it.")
+        self.assertEqual(len(p), 2, p)
+
+    def test_small_phrases_and_old_dates_ignored(self):
+        q = {"date": "2026-12-19", "beats": [{"id": "b0"}, {"id": "b1", "line": "One of the two chambers voted.", "show": []}]}
+        self.assertEqual(cp.count_problems(q, ""), [])
+        self.assertEqual(cp.count_problems({**self.PROD, "date": "2026-12-18"}, ""), [])

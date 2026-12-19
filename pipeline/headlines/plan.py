@@ -133,6 +133,8 @@ def build(prod, voice, meta):
             tout = resolve(it.get("out", "end"), sid, segs)
             if sid == closing["beat"]:
                 tout = min(tout, payoff_t - 0.05)
+                if tin >= payoff_t - 0.05:  # Massie 12-18: a cue naming a word after the payoff word
+                    raise PlanError(f"beat {sid}: item {it} enters at {tin} s, after the payoff cut at {payoff_t} s: in the closing beat every cue must name a word spoken before the payoff word ({closing['payoff']['in']})")
             if tout <= tin:
                 raise PlanError(f"beat {sid}: item {it} leaves before it enters ({tin} >= {tout})")
             o = {"tin": tin, "tout": tout, "fx": it.get("fx", "up"), "center": bool(it.get("center"))}
@@ -167,7 +169,10 @@ def build(prod, voice, meta):
             items.append(o)
         if sid == closing["beat"] and closing.get("pull_quote"):
             pq = closing["pull_quote"]
-            items.append({"kind": "pull", "html": pq["text"], "cite": pq.get("cite", ""), "tin": resolve(pq["in"], sid, segs),
+            pq_t = resolve(pq["in"], sid, segs)
+            if pq_t >= payoff_t - 0.05:
+                raise PlanError(f"closing.pull_quote.in {pq['in']!r} lands at {pq_t} s, after the payoff cut at {payoff_t} s: name a word spoken before the payoff word")
+            items.append({"kind": "pull", "html": pq["text"], "cite": pq.get("cite", ""), "tin": pq_t,
                           "tout": payoff_t - 0.05, "fx": "up", "center": False})
         beats.append({"id": sid, "start": S["start"], "end": S["end"], "items": items, **({"who": int(b.get("who", 1))} if sid == "facts" else {})})
     so = segs["signoff"]
@@ -227,7 +232,8 @@ def main():
         sys.exit(f"plan: {e}")
     import rubric
     pf, warns = rubric.lint_production(prod)
-    fails = pf + rubric.lint_timeline(tl)
+    import polish
+    fails = pf + rubric.lint_timeline(tl) + polish.spine_problems(prod, tl)
     for w in warns: print("plan: warning: " + w)
     if fails:
         sys.exit("plan: rubric checks failed (rubric.md):\n  " + "\n  ".join(fails))

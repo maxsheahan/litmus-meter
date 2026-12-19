@@ -83,6 +83,14 @@ thumb_card, safe-box check at every settled moment), 8 mix + checks, 9 review pa
 - No screen under 18% of the safe box for over 1 s; the file is 1080x1920 (checks.py).
 - Polish (productions from 2026-12-18, `polish.py`): captures at 2x+ their box, the dark Just the facts card, no more than 2 new elements per second, 0.5 s between hook and facts, one theme onset, every named person with a face and name card (`people` in production.json: name, photo, name_card), TikTok cover inside y 240-1680. Weak captures become our own chips.
 - No blank frame, nothing frozen over 3 s (target 2.4), -14..-15 LUFS, opening frame = thumbnail.
+- Massie lessons (Max 2026-12-18, productions from 2026-12-19; each fails the run, never edit the gate):
+  - **Question early:** the first beat after the facts that ends in "?" is the spine question. Its first word lands by 40 s of the finished video (the cold open counts), before the headline cards, and the card beat is voiced in 16 s or less. Checked at plan.py, before render (`polish.spine_problems`).
+  - **Balanced hot cards:** when 2+ hot cards (heat 3.5+) show, in the video or on the thumbnail, at least one is left or center-left and one is right or center-right. The only exception is a page with no hot report from that side. Leans come from litmus-private `curated/outlets.json`. Checked at run.py step 2 (`check_production.balance_problems`).
+  - **Franchise thumbnail:** the spine hook on top (title.lines), with `thumbnail.hook` exactly "One story. N reports.", where N is the page's report count (`thumb_franchise_problems`).
+  - **Tall captures:** a graphic taller than the safe box (1230 px) fails at plan.py. Show a count as strips plus one page quote, not a long fact-row capture.
+  - **Counts match the page:** every "N of M" (M 10+) in a strip or a voice line is printed as "N of M" on the rendered page; anything else is a recount and fails step 2 (`count_problems`).
+  - **Closing cues:** in the closing beat, every `in` cue (items and pull quote) names a word spoken before the payoff word (plan.py).
+  - Already gated: quotes, highlights, stats, pull quotes and echoes word for word from the page (step 2); name the event plainly, "the bill" at most twice (`event`, PR 161); re-renders redraw only changed pieces (PR 159); the cold open always goes on the fresh cut (PR 160).
 
 ## Punctuation (Max 2026-12-17)
 "For future videos, we need accurate punctuation. Periods, question marks, all that stuff." `rubric.lint_production` (run by plan.py before any render) fails a beat line or the sign-off that does not end in . ? or !, or that opens like a question and ends in a period (`pipeline/tools/punct.py`).
