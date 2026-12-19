@@ -669,3 +669,8 @@ class CoverAndPeakFix(unittest.TestCase):
     def test_mix_limits_true_peak(self):
         src = open(os.path.join(os.path.dirname(__file__), "..", "tools", "story_mix.py")).read()
         self.assertIn("alimiter", src.split("loudnorm")[1])
+
+    def test_auto_theme_prefers_dark_and_mix_steps_limiter_down(self):
+        here = os.path.dirname(__file__)
+        self.assertIn('"blue", "teal"', open(os.path.join(here, "render.mjs")).read())
+        self.assertIn("limit *=", open(os.path.join(here, "..", "tools", "story_mix.py")).read())
