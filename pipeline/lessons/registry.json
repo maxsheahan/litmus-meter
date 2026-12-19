@@ -2142,6 +2142,193 @@
     "headlines"
    ],
    "note": "Max 2026-12-18. Productions dated 12-18+ (timeline.polish_required); stage.html draws the dark facts card; polish.py CLI runs the file gates on the scheduled task's story path."
+  },
+  {
+   "id": "2026-12-18-a-deep-dive-question-box-names-what-happened",
+   "title": "A Deep Dive question box names what happened in plain words, and a video hook does the same; both are gated",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "litmus-client/src/gates/deepDiveSkill.gate.test.ts",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/check_production.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/test_headlines.py",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "deep-dive",
+    "headlines-videos"
+   ]
+  },
+  {
+   "id": "2026-12-18-a-played-down-line-never-denies-what-the",
+   "title": "A played-down line never denies what the report's own headline states",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/carried-screen.mjs",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/checkread.mjs",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/checkread-test.mjs",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "scoring",
+    "deep-dive"
+   ]
+  },
+  {
+   "id": "2026-12-18-quick-patch-is-the-only-fix-path-to",
+   "title": "Quick patch is the only fix path to the live site; dead one-off workflows are deleted",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "scripts/quick-patch.sh",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/video_patch.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_video_patch.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/lessons/prompt_lint.py",
+     "kind": "gate"
+    }
+   ],
+   "applies_to": [
+    "site",
+    "videos"
+   ]
+  },
+  {
+   "id": "2026-12-18-a-played-down-read-of-a-big-story",
+   "title": "A played-down read of a big story is sharded and floored: 30+ reports are read in shards of 30 or fewer, and under 10% played down is refused",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/checkread.mjs",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/checkread-test.mjs",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/pd-shards.mjs",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/pd-shards-test.mjs",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "scoring",
+    "deep-dive"
+   ]
+  },
+  {
+   "id": "2026-12-18-the-deep-dive-video-is-built-only-from",
+   "title": "The Deep Dive video is built only from the paper's accepted cards page and re-checks it before upload",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/cold_open.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/lessons/prompt_lint.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/prompts/deep-dive-video.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "deep-dive",
+    "videos"
+   ]
+  },
+  {
+   "id": "2026-12-18-a-miss-on-a-video-becomes-a-run",
+   "title": "A miss on a video becomes a run gate in the step that runs the next one",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/run.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/plan.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/test_headlines.py",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "deep-dive",
+    "headlines-videos"
+   ]
+  },
+  {
+   "id": "2026-12-18-nyt-wapo-and-wsj-are-story-outlets-read",
+   "title": "NYT, WaPo and WSJ are story outlets read from the Mac first and the crawler second",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "ops/mac-drop/mac-drop.mjs",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/paper-task-test.mjs",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "paper",
+    "scoring"
+   ]
   }
  ]
 }
