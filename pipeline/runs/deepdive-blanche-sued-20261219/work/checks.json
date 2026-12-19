@@ -1,9 +1,9 @@
 {
  "mix": {
   "out": "/home/user/litmus-meter/pipeline/runs/deepdive-blanche-sued-20261219/work/final.mp4",
-  "secs": 83.93,
+  "secs": 84.6,
   "lufs": -14.7,
-  "true_peak": -2.0,
+  "true_peak": -2.5,
   "vo": [
    {
     "seg": "b0",
@@ -33,34 +33,34 @@
    {
     "seg": "b4",
     "at": 59.79,
-    "secs": 7.06
+    "secs": 7.46
    },
    {
     "seg": "b5",
-    "at": 67.722,
+    "at": 68.383,
     "secs": 7.47
    },
    {
     "seg": "signoff",
-    "at": 76.315,
+    "at": 76.976,
     "secs": 5.57
    }
   ]
  },
  "frame_scan": {
-  "pieces_scanned": 17,
-  "pieces_reused": 0
+  "pieces_scanned": 6,
+  "pieces_reused": 11
  },
  "sparse_longest": 0.8,
- "sparse_at": 71.83,
+ "sparse_at": 72.5,
  "fill_min": 0.04,
  "format": "1080x1920",
  "blank_frames": [],
  "blank_count": 0,
  "longest_frozen": 2.9,
- "frozen_at": 73.07,
- "warning": "frozen 2.90 s from 73.07 s (target 2.4)",
- "thumb_vs_opening": 1.63,
+ "frozen_at": 73.7,
+ "warning": "frozen 2.90 s from 73.7 s (target 2.4)",
+ "thumb_vs_opening": 1.65,
  "polish": [],
  "fails": []
 }
