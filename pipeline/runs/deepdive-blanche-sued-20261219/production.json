@@ -1,0 +1,316 @@
+{
+ "id": "deepdive-blanche-sued-2026-12-19",
+ "date": "2026-12-19",
+ "played_down": {
+  "n": 4,
+  "of": 35
+ },
+ "title": {
+  "lines": [
+   "Blanche vowed",
+   "to fight it.",
+   "He got sued."
+  ]
+ },
+ "event": {
+  "terms": [
+   "Epstein files",
+   "veto override",
+   "sued"
+  ],
+  "why": "The law lets survivors and states sue the Justice Department"
+ },
+ "page": {
+  "html": "/tmp/dd/dd.html"
+ },
+ "rulings": "rulings.json",
+ "graphics": {
+  "tnr": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "The New Republic",
+    "heat": 3.5,
+    "headline": "Justice Department *Declares* New Epstein Files Act Is *Unconstitutional*"
+   }
+  },
+  "beast": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "The Daily Beast",
+    "heat": 2.7,
+    "headline": "Red State AG Demands Epstein File *Naming Trump*"
+   }
+  },
+  "cbs": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "CBS News",
+    "heat": 1.2,
+    "headline": "Blanche says DOJ *will challenge* new Epstein files law in court"
+   }
+  },
+  "ap": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "AP",
+    "heat": 2.1,
+    "headline": "Trump administration says it will challenge Epstein bill as unconstitutional"
+   }
+  }
+ },
+ "beats": [
+  {
+   "id": "b0",
+   "line": "Blanche vowed to fight it. He got sued."
+  },
+  {
+   "id": "facts",
+   "who": 4,
+   "line": "After a veto override, the Epstein files bill became law. Attorney General Todd Blanche said parts of it are unconstitutional, and he'll fight them in court. The law lets survivors and states sue the Justice Department. That afternoon, survivors sued. On Friday, Oklahoma sued too.",
+   "show": [
+    {
+     "quote": "Todd Blanche is the U.S. attorney general and heads the Justice Department. He is named as a defendant in the suits filed under the new law.",
+     "in": "start",
+     "out": "lets-0.1"
+    },
+    {
+     "quote": "Gentner Drummond is Oklahoma's Republican attorney general. He sued the Justice Department on Friday over withheld Epstein records.",
+     "in": "start",
+     "out": "lets-0.1"
+    },
+    {
+     "quote": "Donald Trump is the president. He vetoed the bill late Wednesday and called it unconstitutional, and Congress overrode him on Thursday.",
+     "in": "start",
+     "out": "lets-0.1"
+    },
+    {
+     "quote": "Lara Blume McGee is an Epstein survivor from Arkansas. She sued the Justice Department in Washington on Thursday to force release of records it withheld.",
+     "in": "start",
+     "out": "lets-0.1"
+    },
+    {
+     "quote": "Congress overrode Trump's veto on Dec. 17. The House voted 415 to 5 and the Senate voted 98 to 1, and the bill became law.",
+     "in": "lets-0.1",
+     "out": "end"
+    },
+    {
+     "quote": "Attorney General Todd Blanche said Thursday that parts of the law are unconstitutional and that the Justice Department will have to fight them in court.",
+     "in": "lets-0.1",
+     "out": "end"
+    },
+    {
+     "quote": "Survivor Lara Blume McGee sued the Justice Department in Washington on Thursday and three other survivors filed a class action in New York, after Blanche said nobody had sued yet.",
+     "in": "lets-0.1",
+     "out": "end"
+    },
+    {
+     "quote": "Oklahoma Attorney General Gentner Drummond sued the Justice Department on Friday to force release of the remaining Epstein records. He also asked it for unredacted Oklahoma records by Dec. 31.",
+     "in": "lets-0.1",
+     "out": "end"
+    },
+    {
+     "quote": "The department identified more than 6 million Epstein pages and released more than 3.5 million. The new law bars it from withholding a file on attorney-client or work-product privilege.",
+     "in": "lets-0.1",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "line": "The man who vowed to fight it is the one being sued. How many reports told you that?",
+   "show": [
+    {
+     "quote": "Todd Blanche is the U.S. attorney general and heads the Justice Department.",
+     "in": "start",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "line": "Twenty-five of thirty-five reports carry the vow. Thirteen say the suits name him. Only eight of thirty-five carry both.",
+   "show": [
+    {
+     "quote": "He is named as a defendant in the suits filed under the new law.",
+     "in": "start",
+     "out": "end"
+    },
+    {
+     "strip": "25 of 35 carry the vow",
+     "in": "start",
+     "out": "end"
+    },
+    {
+     "strip": "13 of 35 say the suits name Blanche",
+     "in": "thirteen-0.1",
+     "out": "end"
+    },
+    {
+     "strip": "8 of 35 carry both",
+     "in": "only-0.1",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "line": "If you only read the headlines, you'd think the fight was already decided. The New Republic ran hot: the department declares it unconstitutional. The Daily Beast: a file naming Trump. CBS stayed calm: Blanche will challenge it.",
+   "show": [
+    {
+     "g": "tnr",
+     "in": "start",
+     "out": "end",
+     "hl": [
+      {
+       "p": "Declares",
+       "on": "declares",
+       "kind": "u"
+      },
+      {
+       "p": "Unconstitutional",
+       "on": "unconstitutional",
+       "kind": "u"
+      }
+     ]
+    },
+    {
+     "g": "beast",
+     "in": "daily-0.1",
+     "out": "end",
+     "hl": [
+      {
+       "p": "Naming Trump",
+       "on": "naming",
+       "kind": "u"
+      }
+     ]
+    },
+    {
+     "g": "cbs",
+     "in": "cbs-0.1",
+     "out": "end",
+     "hl": [
+      {
+       "p": "will challenge",
+       "on": "challenge",
+       "kind": "box"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "line": "Four of thirty-five reports played something down. AP's opening never says survivors had already sued.",
+   "show": [
+    {
+     "strip": "4 of 35 played something down",
+     "in": "start",
+     "out": "end"
+    },
+    {
+     "g": "ap",
+     "in": "start",
+     "out": "end"
+    },
+    {
+     "strip": "Leaves out: survivors had already sued",
+     "in": "never-0.1",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "b5",
+   "line": "Blanche said he didn't know what he'd challenge, because nobody had sued yet. Hours later, survivors sued. So the man who vowed to fight is now the defendant.",
+   "show": []
+  }
+ ],
+ "closing": {
+  "beat": "b5",
+  "pull_quote": {
+   "text": "I don't know what we're going to challenge because nobody's sued us yet.",
+   "cite": "Todd Blanche · Thursday, as quoted by CBS News",
+   "in": "start"
+  },
+  "payoff": {
+   "lines": [
+    "He vowed",
+    "to fight.",
+    "Now he's the",
+    "defendant."
+   ],
+   "hot": 3,
+   "in": "so-0.05"
+  },
+  "echo": {
+   "text": "He will be the defendant.",
+   "cite": "Rep. Thomas Massie · NewsNation",
+   "in": "so-0.05"
+  }
+ },
+ "signoff": {
+  "line": "The full story is at litmus report dot com."
+ },
+ "tiktok_caption": {
+  "text": "Blanche vowed to fight the new Epstein files law in court. Hours later, survivors sued, and the suits name him as the defendant. Only 13 of 35 reports told you that. Full story: litmusreport.com",
+  "hashtags": [
+   "#Epstein",
+   "#EpsteinFiles",
+   "#Blanche",
+   "#DOJ"
+  ]
+ },
+ "thumbnail": {
+  "cards": [
+   {
+    "outlet": "The New Republic",
+    "heat": 3.5,
+    "headline": "Justice Department *Declares* New Epstein Files Act Is *Unconstitutional*"
+   },
+   {
+    "outlet": "CBS News",
+    "heat": 1.2,
+    "headline": "Blanche says DOJ *will challenge* new Epstein files law in court"
+   }
+  ],
+  "hook": "One story. 35 reports.",
+  "punch": {
+   "kind": "hook",
+   "why": "the franchise line Max asked for (12-18 1:29 PM): one story, many reports; 35 reports on the page"
+  }
+ },
+ "cold_open": {
+  "still": "/home/user/litmus-meter/pipeline/runs/deepdive-blanche-sued-20261219/Todd-Blanche.jpg",
+  "quote": "I don't know what\nwe're going to\nchallenge because\nnobody's sued us yet.",
+  "secs": 4.5,
+  "label": "Todd Blanche, Thursday",
+  "source": "quoted by CBS News"
+ },
+ "people": [
+  {
+   "name": "Todd Blanche",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-blanche-sued-20261219/Todd-Blanche.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Gentner Drummond",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-blanche-sued-20261219/Gentner-Drummond.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Donald Trump",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-blanche-sued-20261219/donald-trump.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Thomas Massie",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-blanche-sued-20261219/M001184.jpg",
+   "name_card": true
+  }
+ ]
+}
