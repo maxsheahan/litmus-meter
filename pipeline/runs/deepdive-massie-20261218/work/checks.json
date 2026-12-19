@@ -1,0 +1,66 @@
+{
+ "mix": {
+  "out": "/home/user/litmus-meter/pipeline/runs/deepdive-massie-20261218/work/final.mp4",
+  "secs": 93.2,
+  "lufs": -14.7,
+  "true_peak": -1.9,
+  "vo": [
+   {
+    "seg": "b0",
+    "at": 1.322,
+    "secs": 3.02
+   },
+   {
+    "seg": "facts",
+    "at": 5.588,
+    "secs": 16.82
+   },
+   {
+    "seg": "b2",
+    "at": 23.435,
+    "secs": 7.57
+   },
+   {
+    "seg": "b3",
+    "at": 32.028,
+    "secs": 11.92
+   },
+   {
+    "seg": "b1",
+    "at": 45.248,
+    "secs": 14.41
+   },
+   {
+    "seg": "b4",
+    "at": 61.112,
+    "secs": 10.69
+   },
+   {
+    "seg": "b5",
+    "at": 73.01,
+    "secs": 14.13
+   },
+   {
+    "seg": "signoff",
+    "at": 88.213,
+    "secs": 3.37
+   }
+  ]
+ },
+ "frame_scan": {
+  "pieces_scanned": 2,
+  "pieces_reused": 17
+ },
+ "sparse_longest": 0.67,
+ "sparse_at": 83.8,
+ "fill_min": 0.056,
+ "format": "1080x1920",
+ "blank_frames": [],
+ "blank_count": 0,
+ "longest_frozen": 2.83,
+ "frozen_at": 85.03,
+ "warning": "frozen 2.83 s from 85.03 s (target 2.4)",
+ "thumb_vs_opening": 1.67,
+ "polish": [],
+ "fails": []
+}

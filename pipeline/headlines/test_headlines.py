@@ -316,6 +316,41 @@ class Rubric(unittest.TestCase):
         self.assertTrue(any("cards" in f for f in rubric.lint_production(p)[0]))
 
 
+class PlainEvent(unittest.TestCase):
+    """Max 2026-12-18 (Massie video): name what happened plainly; no "his bill" over and over."""
+    def prod(self, **kw):
+        p = {"date": "2026-12-19", "event": {"terms": ["veto override", "Epstein files"], "why": "takes two thirds of both the House and the Senate"},
+             "beats": [{"id": "b0", "line": "Massie lost. His Epstein files bill won the veto override."},
+                       {"id": "facts", "line": "Trump vetoed the Epstein files bill. A veto override takes two thirds of both the House and the Senate."},
+                       {"id": "b1", "line": "Only twenty-one of 127 reports say Massie led it."}],
+             "signoff": {"line": "The full story is at litmus report dot com."}}
+        p.update(kw); return p
+
+    def test_plain_passes(self):
+        self.assertEqual(cp.plain_event_problems(self.prod()), [])
+
+    def test_missing_block_fails(self):
+        p = self.prod(); p.pop("event")
+        self.assertTrue(any('no "event" block' in e for e in cp.plain_event_problems(p)))
+
+    def test_term_not_said_early_fails(self):
+        p = self.prod(); p["beats"][0]["line"] = "Massie lost. His bill beat Trump."; p["beats"][1]["line"] = "The House voted. It takes two thirds of both the House and the Senate."
+        errs = cp.plain_event_problems(p)
+        self.assertTrue(any('"veto override"' in e for e in errs) and any('"Epstein files"' in e for e in errs))
+
+    def test_why_not_said_fails(self):
+        p = self.prod(); p["beats"][1]["line"] = "Trump vetoed the Epstein files bill. The veto override passed."
+        self.assertTrue(any("why it matters" in e for e in cp.plain_event_problems(p)))
+
+    def test_vague_bill_repetition_fails(self):
+        p = self.prod(); p["beats"][2]["line"] = "The bill passed. His bill won. The bill is law."
+        self.assertTrue(any("3 times" in e for e in cp.plain_event_problems(p)))
+
+    def test_older_pieces_exempt(self):
+        p = self.prod(date="2026-12-18"); p.pop("event")
+        self.assertEqual(cp.plain_event_problems(p), [])
+
+
 if __name__ == "__main__":
     unittest.main()
 

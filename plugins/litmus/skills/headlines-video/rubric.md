@@ -73,6 +73,8 @@ production.json change that lifts it, then re-run. Send Max the A cut only.
 ## Gate row (not scored, always enforced)
 **Polish gates (Max 2026-12-18, rows 21-27).** `pipeline/headlines/polish.py`, bound to productions dated 2026-12-18 or later (`timeline.polish_required`); `plan.py`/`rubric.lint_timeline` run the timeline ones before render, `checks.py` the file ones after mix. Tests: `test_polish.py` (fixtures).
 
+**Say what happened, plainly (Max 2026-12-18, Massie video: "too opaque").** From 2026-12-19 the hook or facts beat names the event in plain words (`event.terms`, e.g. "veto override", "Epstein files"), the facts beat says why it matters (`event.why`), and the voice says "the bill"/"his bill" at most twice. `check_production.plain_event_problems`; tests `test_headlines.PlainEvent`.
+
 **Hook, then facts (Max 2026-12-18).** Every Deep Dive video opens on the spine hook (`title.lines`, naming the page's person; the fixed "One <noun>. <count> headlines." is retired) and the beat right after it is the Just the facts beat. `check_production.py` `hook_problems` and `facts_beat`; tests in `test_headlines.CheckProduction`.
 
 **Just the facts (Max 2026-12-17).** First beat after the title card is `facts`: the page's who-is lines and 3-5 sourced facts,

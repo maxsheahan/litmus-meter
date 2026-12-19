@@ -1,0 +1,349 @@
+{
+ "id": "deepdive-massie-2026-12-18",
+ "date": "2026-12-18",
+ "played_down": {
+  "n": 15,
+  "of": 117
+ },
+ "title": {
+  "lines": [
+   "Massie lost.",
+   "His bill",
+   "beat Trump."
+  ]
+ },
+ "page": {
+  "html": "/tmp/massie/dd.html"
+ },
+ "rulings": "rulings.json",
+ "graphics": {
+  "jez": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "Jezebel",
+    "heat": 5.0,
+    "headline": "Congress to Trump: Take Your Epstein Veto and *Shove It*"
+   }
+  },
+  "dw": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "The Daily Wire",
+    "heat": 4.8,
+    "headline": "The Line In Trump’s Epstein Veto *Worth Reading Twice*"
+   }
+  },
+  "we": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "Washington Examiner",
+    "heat": 4.4,
+    "headline": "Trump should fight the *absurd* Epstein transparency bill"
+   }
+  },
+  "cbs": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "CBS News",
+    "heat": 1.2,
+    "headline": "House and Senate *override* Trump's veto of bill to release more Epstein files"
+   }
+  },
+  "bb": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "Breitbart",
+    "heat": 2.5,
+    "headline": "Senate Joins House in 'Epstein Transparency' Veto Override"
+   }
+  },
+  "q": {
+   "section": "what",
+   "select": ".question",
+   "width": 420
+  }
+ },
+ "beats": [
+  {
+   "id": "b0",
+   "line": "Massie lost. His bill beat Trump."
+  },
+  {
+   "id": "facts",
+   "who": 4,
+   "line": "First, who is who and what happened. The House voted four fifteen to five to override. The Senate, ninety-eight to one. The bill became law. Victims can now sue the Justice Department, and the attorney general says he will fight the law in court.",
+   "show": [
+    {
+     "quote": "Donald Trump is the president. He vetoed the bill and called it unconstitutional.",
+     "in": "start",
+     "out": "end"
+    },
+    {
+     "quote": "Todd Blanche is the attorney general. He said the Justice Department would lead efforts to fight the law in court.",
+     "in": "start",
+     "out": "end"
+    },
+    {
+     "quote": "Mike Johnson is the Republican House Speaker. After the vote he said: “it’s a terrible bill with, I think, bad intent behind it. But that’s the will of the House.”",
+     "in": "start",
+     "out": "end"
+    },
+    {
+     "quote": "Thomas Massie is a Republican congressman from Kentucky. He led both Epstein bills, and he is leaving Congress next month after losing his primary to a Trump-endorsed challenger.",
+     "in": "start",
+     "out": "end"
+    },
+    {
+     "quote": "The House voted 415 to 5 to override the veto and the Senate voted 98 to 1. The bill became law.",
+     "in": "start",
+     "out": "end"
+    },
+    {
+     "quote": "It was the first time Congress has overridden a veto in Trump's second term. The six lawmakers who voted against the override were all Republicans.",
+     "in": "start",
+     "out": "end"
+    },
+    {
+     "quote": "The law lets victims, state prosecutors and members of Congress sue the Justice Department in federal court if it does not comply.",
+     "in": "start",
+     "out": "end"
+    },
+    {
+     "quote": "Attorney General Todd Blanche said the Justice Department would fight the law in court.",
+     "in": "start",
+     "out": "end"
+    },
+    {
+     "quote": "The Justice Department has said about half of the roughly 6 million pages it found were withheld as duplicates, privileged or not relevant.",
+     "in": "start",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "line": "The man Trump helped vote out of Congress, Thomas Massie, led the bill that beat him. How many reports told you that?",
+   "show": [
+    {
+     "quote": "The man Trump got voted out of Congress, Rep. Thomas Massie, led the bill that beat him.",
+     "in": "start",
+     "out": "end",
+     "hl": [
+      {
+       "p": "Rep. Thomas Massie",
+       "on": "thomas",
+       "kind": "u"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "line": "Only twenty-one of 127 reports say Massie led or sponsored it. Seventeen of 127 say it was the first override of Trump's second term.",
+   "show": [
+    {
+     "quote": "He led both Epstein bills, and he is leaving Congress next month after losing his primary to a Trump-endorsed challenger.",
+     "in": "start",
+     "out": "end"
+    },
+    {
+     "strip": "21 of 127 say Massie led it",
+     "in": "twenty-one-0.1",
+     "out": "end"
+    },
+    {
+     "strip": "47 of 127 name him at all",
+     "in": "reports-0.1",
+     "out": "end"
+    },
+    {
+     "strip": "17 of 127: first override of his second term",
+     "in": "seventeen-0.1",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "line": "If you only read the headlines, you'd think it was a shouting match. Jezebel: shove it. The Daily Wire: political hara-kiri. The Examiner: an absurd bill. CBS just said it: override.",
+   "show": [
+    {
+     "g": "jez",
+     "in": "start",
+     "out": "examiner-0.1",
+     "hl": [
+      {
+       "p": "Shove It",
+       "on": "shove",
+       "kind": "u"
+      }
+     ]
+    },
+    {
+     "g": "dw",
+     "in": "daily-0.1",
+     "out": "cbs-0.1"
+    },
+    {
+     "quote": "political hara-kiri",
+     "in": "political-0.1",
+     "out": "cbs-0.1"
+    },
+    {
+     "g": "we",
+     "in": "examiner-0.1",
+     "out": "end",
+     "hl": [
+      {
+       "p": "absurd",
+       "on": "absurd",
+       "kind": "u"
+      }
+     ]
+    },
+    {
+     "g": "cbs",
+     "in": "cbs-0.1",
+     "out": "end",
+     "hl": [
+      {
+       "p": "override",
+       "on": "override",
+       "kind": "box"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "line": "Fifteen of 117 reports played it down. Breitbart's headline and opening leave out the House vote, four fifteen to five, and the rebuke.",
+   "show": [
+    {
+     "strip": "15 of 117 played it down",
+     "in": "start",
+     "out": "end"
+    },
+    {
+     "g": "bb",
+     "in": "start",
+     "out": "end"
+    },
+    {
+     "strip": "Leaves out: the House's 415 to 5",
+     "in": "leave",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "b5",
+   "line": "Speaker Mike Johnson joined the override. Afterward, he called it a terrible bill, with bad intent behind it. But, he said, that's the will of the House. Massie lost his seat. His bill beat Trump.",
+   "show": [
+    {
+     "quote": "Mike Johnson is the Republican House Speaker.",
+     "in": "start",
+     "out": "afterward-0.1"
+    }
+   ]
+  }
+ ],
+ "closing": {
+  "beat": "b5",
+  "pull_quote": {
+   "text": "it’s a terrible bill with, I think, bad intent behind it. But that’s the will of the House.",
+   "cite": "Speaker Mike Johnson · after the vote",
+   "in": "afterward-0.1"
+  },
+  "payoff": {
+   "lines": [
+    "Massie lost",
+    "his seat.",
+    "His bill",
+    "beat Trump."
+   ],
+   "hot": 3,
+   "in": "massie-0.05"
+  },
+  "echo": {
+   "text": "The bill became law.",
+   "cite": "NBC News",
+   "in": "massie-0.05"
+  }
+ },
+ "signoff": {
+  "line": "The full story is at litmus report dot com."
+ },
+ "tiktok_caption": {
+  "text": "Trump helped vote Massie out. Massie's Epstein bill beat Trump's veto anyway, 415 to 5 and 98 to 1. Only 21 of 127 reports told you Massie led it. Full story: litmusreport.com",
+  "hashtags": [
+   "#Massie",
+   "#Epstein",
+   "#Trump",
+   "#Congress"
+  ]
+ },
+ "thumbnail": {
+  "cards": [
+   {
+    "outlet": "Jezebel",
+    "heat": 5.0,
+    "headline": "Congress to Trump: Take Your Epstein Veto and *Shove It*"
+   },
+   {
+    "outlet": "Washington Examiner",
+    "heat": 4.4,
+    "headline": "Trump should fight the *absurd* Epstein transparency bill"
+   }
+  ],
+  "hook": "One story. 127 reports.",
+  "punch": {
+   "kind": "hook",
+   "why": "the franchise line Max asked for (12-18 1:29 PM): one story, so many outlets; 127 reports on the page"
+  }
+ },
+ "cold_open": {
+  "clip": "/home/user/litmus-meter/pipeline/runs/deepdive-massie-20261218/footage/house-floor-20261217-6630s.mp4",
+  "start": 39.6,
+  "secs": 14.6,
+  "whole_announcement": true,
+  "whole": true,
+  "label": "House overrides veto, 415-5",
+  "source": "house.gov",
+  "source_url": "https://live.house.gov/?date=2026-12-17 (House Clerk floor video, public domain, 01:46:43 in its captions)"
+ },
+ "people": [
+  {
+   "name": "Donald Trump",
+   "photo": "donald-trump.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Todd Blanche",
+   "photo": "Todd-Blanche.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Mike Johnson",
+   "photo": "J000299.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Thomas Massie",
+   "photo": "M001184.jpg",
+   "name_card": true
+  }
+ ],
+ "length_waiver": {
+  "by": "Max",
+  "words": "Waive to 120 s for this cut",
+  "at": "2026-12-18T12:35:12-08:00",
+  "max_secs": 120
+ }
+}
