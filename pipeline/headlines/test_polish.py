@@ -135,6 +135,17 @@ class ColdOpen(unittest.TestCase):
     """Max 2026-12-18: cold open footage before the hook; the theme starts once, right after the clip (cold_open.py)."""
     sr = 4000
 
+    def test_caption_draws_the_speakers_words_in_lines(self):
+        """Max 12-19 ("caption her words only"): the clip carries the speaker's own words, wrapped, above the lower third;
+        no caption text draws nothing."""
+        import cold_open as c
+        f = c._caption("There are some very powerful people that they're protecting.")
+        self.assertEqual(f.count("drawtext="), 3)
+        self.assertIn("There are some very", f)
+        self.assertIn("protecting.", f)
+        self.assertTrue(f.endswith(","))
+        self.assertEqual(c._caption(""), "")
+
     def pre(self, bed, secs):
         k = int(secs * self.sr); m = np.concatenate([np.zeros(k, np.float32), bed])
         return m + 0.3 * np.random.RandomState(3).randn(len(m)).astype(np.float32)

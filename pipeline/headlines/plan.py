@@ -120,6 +120,20 @@ def hook_info(prod):
     return {"hook_in": round(B0 + k * BT - 0.02, 3), "hook_text": th["hook"]}
 
 
+def signoff_cues(segs):
+    """The sign-off card's cues: start, "The full story" tag, the URL slam, the "dot com" underline, and, when the sign-off
+    voices the follow ask (Max 12-19: "always ask viewers to follow"), "follow" (the line slams in) and "facts" (the word
+    slams and underlines), so the outro keeps moving to the loop (the 12-19 survivor cut sat still 4.4 s without them)."""
+    so = segs["signoff"]
+    sign = {"start": so["start"], "tag": resolve("the-0.05", "signoff", segs), "url": resolve("litmus-0.05", "signoff", segs),
+            "dot": resolve("dot", "signoff", segs)}
+    ws = [wnorm(x["w"]) for x in words(so)]
+    if "follow" in ws:
+        sign["follow"] = resolve("follow-0.05", "signoff", segs)
+        if any(w.startswith("facts") for w in ws): sign["facts"] = resolve("facts", "signoff", segs)
+    return sign
+
+
 def captions(segs, order, payoff_t):
     """One run per voiced line, every word with its spoken time, until the payoff's hard cut. stage.html pages each run
     into two-line pages measured in the real box (line 1 fills, then line 2, the page turns only when the next word would
@@ -196,8 +210,7 @@ def build(prod, voice, meta):
     if closing.get("echo"):
         e = closing["echo"]
         echo = {"html": e["text"], "cite": e.get("cite", ""), "tin": resolve(e["in"], closing["beat"], segs), "tout": so["start"]}
-    sign = {"start": so["start"], "tag": resolve("the-0.05", "signoff", segs), "url": resolve("litmus-0.05", "signoff", segs),
-            "dot": resolve("dot", "signoff", segs)}
+    sign = signoff_cues(segs)
     caps = captions(segs, order, payoff_t)
     first = order[1]
     return {

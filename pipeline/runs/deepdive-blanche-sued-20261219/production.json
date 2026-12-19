@@ -1,0 +1,315 @@
+{
+ "id": "deepdive-blanche-sued-2026-12-19",
+ "date": "2026-12-19",
+ "played_down": {
+  "n": 4,
+  "of": 35
+ },
+ "title": {
+  "lines": [
+   "Survivors sued",
+   "Blanche's DOJ."
+  ]
+ },
+ "event": {
+  "terms": [
+   "Epstein files",
+   "veto override",
+   "sued"
+  ],
+  "why": "The Act lets survivors sue the Justice Department"
+ },
+ "page": {
+  "html": "work/page.html"
+ },
+ "rulings": "rulings.json",
+ "graphics": {
+  "tnr": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "The New Republic",
+    "heat": 3.5,
+    "headline": "Justice Department *Declares* New Epstein Files Act Is *Unconstitutional*"
+   }
+  },
+  "cbs": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "CBS News",
+    "heat": 1.2,
+    "headline": "Blanche says DOJ *will challenge* new Epstein files law in court"
+   }
+  },
+  "ap": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "AP",
+    "heat": 2.1,
+    "headline": "Trump administration says it will challenge Epstein bill as unconstitutional"
+   }
+  },
+  "tnr2": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "The New Republic",
+    "heat": 4.4,
+    "headline": "Survivor Sues DOJ Under New Epstein Files Law"
+   }
+  }
+ },
+ "beats": [
+  {
+   "id": "b0",
+   "line": "Survivors sued Blanche's DOJ."
+  },
+  {
+   "id": "facts",
+   "who": 4,
+   "line": "That was Lara Blume McGee, an Epstein survivor from Arkansas. Congress passed the Epstein Files Transparency Act Two in a veto override of President Trump. The Act lets survivors sue the Justice Department. Hours later, McGee sued. Three more survivors sued in New York. Attorney General Todd Blanche says the Justice Department will fight parts of the Act in court.",
+   "show": [
+    {
+     "quote": "Todd Blanche is the U.S. attorney general and heads the Justice Department. He is named as a defendant in the suits filed under the new law.",
+     "in": "start",
+     "out": "lets-0.1"
+    },
+    {
+     "quote": "Gentner Drummond is Oklahoma's Republican attorney general. He sued the Justice Department on Friday over withheld Epstein records.",
+     "in": "start",
+     "out": "lets-0.1"
+    },
+    {
+     "quote": "Donald Trump is the president. He vetoed the bill late Wednesday and called it unconstitutional, and Congress overrode him on Thursday.",
+     "in": "start",
+     "out": "lets-0.1"
+    },
+    {
+     "quote": "Lara Blume McGee is an Epstein survivor from Arkansas. She sued the Justice Department in Washington on Thursday to force release of records it withheld.",
+     "in": "start",
+     "out": "lets-0.1"
+    },
+    {
+     "quote": "Congress overrode Trump's veto on Dec. 17. The House voted 415 to 5 and the Senate voted 98 to 1, and the bill became law.",
+     "in": "lets-0.1",
+     "out": "end"
+    },
+    {
+     "quote": "Attorney General Todd Blanche said Thursday that parts of the law are unconstitutional and that the Justice Department will have to fight them in court.",
+     "in": "lets-0.1",
+     "out": "end"
+    },
+    {
+     "quote": "Survivor Lara Blume McGee sued the Justice Department in Washington on Thursday and three other survivors filed a class action in New York, after Blanche said nobody had sued yet.",
+     "in": "lets-0.1",
+     "out": "end"
+    },
+    {
+     "quote": "Oklahoma Attorney General Gentner Drummond sued the Justice Department on Friday to force release of the remaining Epstein records. He also asked it for unredacted Oklahoma records by Dec. 31.",
+     "in": "lets-0.1",
+     "out": "end"
+    },
+    {
+     "quote": "The department identified more than 6 million Epstein pages and released more than 3.5 million. The new law bars it from withholding a file on attorney-client or work-product privilege.",
+     "in": "lets-0.1",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "line": "Blanche said nobody had sued yet. How many reports told you survivors already had?",
+   "show": [
+    {
+     "quote": "He said he did not know what he would challenge, because nobody had sued yet.",
+     "in": "start",
+     "out": "end",
+     "hl": [
+      {
+       "p": "nobody had sued yet",
+       "on": "nobody",
+       "kind": "u"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "line": "Twenty of thirty-five. And only six of thirty-five headlines put the survivors first.",
+   "show": [
+    {
+     "quote": "Survivors sue the Justice Department",
+     "in": "start",
+     "out": "end"
+    },
+    {
+     "strip": "20 of 35 say survivors sued",
+     "in": "start",
+     "out": "end"
+    },
+    {
+     "strip": "6 of 35 headlines put the survivors first",
+     "in": "six-0.1",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "line": "The New Republic: the Justice Department declares the Act unconstitutional. CBS: Blanche will challenge the law. Hours later, The New Republic again: Survivor sues DOJ.",
+   "show": [
+    {
+     "g": "tnr",
+     "in": "start",
+     "out": "end",
+     "hl": [
+      {
+       "p": "Declares",
+       "on": "declares",
+       "kind": "u"
+      },
+      {
+       "p": "Unconstitutional",
+       "on": "unconstitutional",
+       "kind": "u"
+      }
+     ]
+    },
+    {
+     "g": "cbs",
+     "in": "cbs-0.1",
+     "out": "end",
+     "hl": [
+      {
+       "p": "will challenge",
+       "on": "challenge",
+       "kind": "box"
+      }
+     ]
+    },
+    {
+     "g": "tnr2",
+     "in": "hours-0.1",
+     "out": "end",
+     "hl": [
+      {
+       "p": "Survivor Sues DOJ",
+       "on": "survivor",
+       "kind": "u"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "line": "Four of thirty-five reports played something down. AP's opening never says survivors had already sued.",
+   "show": [
+    {
+     "strip": "4 of 35 played something down",
+     "in": "start",
+     "out": "end"
+    },
+    {
+     "g": "ap",
+     "in": "start",
+     "out": "end"
+    },
+    {
+     "strip": "Leaves out: survivors had already sued",
+     "in": "never-0.1",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "b5",
+   "line": "Blanche told reporters on Thursday he didn't know what he'd challenge. Nobody had sued yet. Then survivors did.",
+   "show": []
+  }
+ ],
+ "closing": {
+  "beat": "b5",
+  "pull_quote": {
+   "text": "I don't know what we're going to challenge because nobody's sued us yet.",
+   "cite": "Todd Blanche · Thursday, as quoted by CBS News",
+   "in": "start"
+  },
+  "payoff": {
+   "lines": [
+    "Nobody had",
+    "sued yet.",
+    "Then",
+    "survivors did."
+   ],
+   "hot": 3,
+   "in": "nobody#0-0.05"
+  },
+  "echo": {
+   "text": "Three other survivors file a class action in New York.",
+   "cite": "CBS News",
+   "in": "had#0+0.1"
+  }
+ },
+ "signoff": {
+  "line": "The full story is at litmus report dot com. Follow Litmus for the facts."
+ },
+ "tiktok_caption": {
+  "text": "Epstein survivors sued Attorney General Todd Blanche's Justice Department hours after Congress overrode President Trump's veto of the Epstein Files Transparency Act II. Blanche had said nobody had sued yet. 20 of 35 reports told you survivors already had. Only 6 of 35 headlines put the survivors first. Follow LITMUS for the facts: litmusreport.com",
+  "hashtags": [
+   "#Epstein",
+   "#EpsteinFiles",
+   "#EpsteinSurvivors",
+   "#Blanche",
+   "#DOJ"
+  ]
+ },
+ "thumbnail": {
+  "cards": [
+   {
+    "outlet": "The New Republic",
+    "heat": 3.5,
+    "headline": "Justice Department *Declares* New Epstein Files Act Is *Unconstitutional*"
+   },
+   {
+    "outlet": "CBS News",
+    "heat": 1.2,
+    "headline": "Blanche says DOJ *will challenge* new Epstein files law in court"
+   }
+  ],
+  "hook": "One story. 35 reports.",
+  "punch": {
+   "kind": "hook",
+   "why": "the franchise line Max asked for (12-18 1:29 PM): one story, many reports; 35 reports on the page"
+  }
+ },
+ "cold_open": {
+  "clip": "/mnt/project-files/deep-dive-2026-12-19/mcgee/mcgee-fox16-1080.mp4",
+  "start": 88.0,
+  "secs": 5.0,
+  "label": "Lara Blume McGee, Epstein survivor",
+  "source": "KLRT FOX16",
+  "source_url": "https://www.fox16.com/video/arkansan-jeffrey-epstein-survivor-lara-blume-mcgee-speaks-on-filing-suit-against-doj-after-epstein-files-transparency-act-ii-becomes-law/12479507/ (1:28-1:33)",
+  "caption": "There are some very powerful people that they're protecting."
+ },
+ "people": [
+  {
+   "name": "Todd Blanche",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-blanche-sued-20261219/Todd-Blanche.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Gentner Drummond",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-blanche-sued-20261219/Gentner-Drummond.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Donald Trump",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-blanche-sued-20261219/donald-trump.jpg",
+   "name_card": true
+  }
+ ]
+}
