@@ -35,7 +35,9 @@ let theme = prod.thumbnail.theme;
 if (!theme) {
   try {
     const free = execFileSync("python3", [join(here, "../tools/cover_gate.py"), "suggest", "--layout", "headlines", "--day", prod.date || new Date().toISOString().slice(0, 10)], { encoding: "utf8" }).split("\n").map((l) => l.trim().split("|")).filter((a) => a[0] === "headlines");
-    theme = free.length ? free[0][1] : undefined;
+    // dark grounds first: the video body takes the theme's ground, and orange fails the sparse-screen check on a quote card (2026-12-19)
+    const rank = (t) => { const i = ["blue", "teal", "ink", "orange", "cream"].indexOf(t); return i < 0 ? 9 : i; };
+    theme = free.length ? free.map((a) => a[1]).sort((a, b) => rank(a) - rank(b))[0] : undefined;
   } catch { /* no registry or no Pillow: keep the default look; videos_page stage still gates it */ }
 }
 const thumb = { layout: "headlines", ...(theme && theme !== "ink" ? { theme } : {}), ...(prod.title.lines ? { lines: prod.title.lines } : { noun: prod.title.noun, count: prod.title.count }), cards: prod.thumbnail.cards, ...(prod.thumbnail.hook ? { hook: prod.thumbnail.hook } : {}), ...(prod.thumbnail.punch ? { punch: prod.thumbnail.punch } : {}), ...(prod.thumbnail.transcript ? { transcript: prod.thumbnail.transcript } : {}) };
