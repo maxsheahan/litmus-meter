@@ -55,7 +55,7 @@ def main():
         fc.append("[bedd][vo2]amix=inputs=2:normalize=0:weights='1 1.6'[m]")
     else:
         fc.append("[bed0]anull[m]")
-    fc.append(f"[m]afade=t=out:st={D-0.8:.3f}:d=0.8,loudnorm=I=-14.6:TP=-2:LRA=11,aresample=48000[a]")
+    fc.append(f"[m]afade=t=out:st={D-0.8:.3f}:d=0.8,loudnorm=I=-14.6:TP=-2:LRA=11,aresample=48000,alimiter=limit=0.75:attack=3:release=50:level=disabled[a]")
     subprocess.run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(fc), "-map", "0:v", "-map", "[a]",
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-t", f"{D:.3f}", out], check=True)
     r = subprocess.run(["ffmpeg", "-hide_banner", "-i", out, "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr

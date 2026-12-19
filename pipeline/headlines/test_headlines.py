@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Tests for the headlines video's scripted steps (check_production, voice timing, plan). No network, no browser.
 Run: python3 -B -m unittest test_headlines   (from pipeline/headlines)"""
-import copy, json, os, unittest
+import copy, json, os, sys, unittest
 
 import check_production as cp
 import plan
@@ -653,3 +653,19 @@ class Counts(unittest.TestCase):
         q = {"date": "2026-12-19", "beats": [{"id": "b0"}, {"id": "b1", "line": "One of the two chambers voted.", "show": []}]}
         self.assertEqual(cp.count_problems(q, ""), [])
         self.assertEqual(cp.count_problems({**self.PROD, "date": "2026-12-18"}, ""), [])
+
+
+class CoverAndPeakFix(unittest.TestCase):
+    """2026-12-19 Deep Dive run: the ink cover was refused (too close to 12-16) and the mix failed true peak. Both now fix themselves."""
+    def test_render_picks_a_free_cover_theme(self):
+        src = open(os.path.join(os.path.dirname(__file__), "render.mjs")).read()
+        self.assertIn("cover_gate.py", src); self.assertIn("thumbnail.theme", src)
+
+    def test_free_look_skips_a_used_ink(self):
+        sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "tools")); import cover_gate
+        free = cover_gate.free_looks("headlines", [{"day": "2026-12-16", "look": "headlines|ink|plain"}], "2026-12-19")
+        self.assertNotIn("headlines|ink|plain", free); self.assertTrue(free)
+
+    def test_mix_limits_true_peak(self):
+        src = open(os.path.join(os.path.dirname(__file__), "..", "tools", "story_mix.py")).read()
+        self.assertIn("alimiter", src.split("loudnorm")[1])

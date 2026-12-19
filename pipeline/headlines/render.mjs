@@ -29,7 +29,16 @@ const tl = JSON.parse(readFileSync(join(work, "timeline.json"), "utf8"));
 const fails = [];
 
 // ---- thumbnail: the reviewed design, rendered and stamped by thumb_card (the uploader accepts only its stamp)
-const thumb = { layout: "headlines", ...(prod.title.lines ? { lines: prod.title.lines } : { noun: prod.title.noun, count: prod.title.count }), cards: prod.thumbnail.cards, ...(prod.thumbnail.hook ? { hook: prod.thumbnail.hook } : {}), ...(prod.thumbnail.punch ? { punch: prod.thumbnail.punch } : {}), ...(prod.thumbnail.transcript ? { transcript: prod.thumbnail.transcript } : {}) };
+// Cover variety (Max 2026-12-17/18, 2026-12-19 run refused the ink cover as too close to 12-16): production.json may name thumbnail.theme;
+// otherwise take the first look cover_gate.py says is unused in the last 14 days, so the cover varies without a hand edit.
+let theme = prod.thumbnail.theme;
+if (!theme) {
+  try {
+    const free = execFileSync("python3", [join(here, "../tools/cover_gate.py"), "suggest", "--layout", "headlines", "--day", prod.date || new Date().toISOString().slice(0, 10)], { encoding: "utf8" }).split("\n").map((l) => l.trim().split("|")).filter((a) => a[0] === "headlines");
+    theme = free.length ? free[0][1] : undefined;
+  } catch { /* no registry or no Pillow: keep the default look; videos_page stage still gates it */ }
+}
+const thumb = { layout: "headlines", ...(theme && theme !== "ink" ? { theme } : {}), ...(prod.title.lines ? { lines: prod.title.lines } : { noun: prod.title.noun, count: prod.title.count }), cards: prod.thumbnail.cards, ...(prod.thumbnail.hook ? { hook: prod.thumbnail.hook } : {}), ...(prod.thumbnail.punch ? { punch: prod.thumbnail.punch } : {}), ...(prod.thumbnail.transcript ? { transcript: prod.thumbnail.transcript } : {}) };
 writeFileSync(join(work, "thumb.json"), JSON.stringify(thumb, null, 1));
 execFileSync("node", [join(here, "../tools/thumb_card.mjs"), join(work, "thumb.json"), fonts, join(work, "thumb.jpg")], { stdio: "inherit" });
 
