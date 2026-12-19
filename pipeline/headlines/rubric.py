@@ -51,6 +51,8 @@ def lint_timeline(tl):
             if it["kind"] == "img":
                 if it.get("minfont") is not None and it["minfont"] < MIN_FONT:  # Max 2026-12-17: drab captures; small text is rebuilt as a chip
                     fails.append(f"{b['id']} graphic {it['name']} has text {it['minfont']:.0f} px tall in the frame (minimum {MIN_FONT} px): rebuild it as a stat or quote chip")
+                if it.get("h") is not None and it["h"] > SAFE[3] - SAFE[2]:  # Massie 12-18: a fact-row capture drew 2000+ px tall
+                    fails.append(f"{b['id']} graphic {it['name']} is {it['h']:.0f} px tall, taller than the safe box ({SAFE[3] - SAFE[2]} px): show the count as strips plus one page quote, or capture fewer rows (rows [first, end])")
                 x0 = tl["x0"]
                 if x0 < SAFE[0] or x0 + it["w"] > SAFE[1]:
                     fails.append(f"{b['id']} graphic {it['name']} spans x {x0}-{x0 + it['w']}, outside the TikTok safe box {SAFE[0]}-{SAFE[1]}")

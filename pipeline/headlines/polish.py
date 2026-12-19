@@ -10,6 +10,9 @@ timeline["polish_required"]); older pieces are untouched.
   5 music starts once     music_problems     audio cross-correlation finds ONE theme onset at 0: no restart, no doubling
   6 people have faces     people_problems    every person named on screen has a photo and a name card (production "people")
   7 TikTok cover fits     cover_problems     cover is 1080x1920 and its centre 810x1440 (y 240-1680) is the thumbnail
+  8 question early        spine_problems     (from 2026-12-19, plan.py) the spine question is asked by 40 s of the finished
+                                             video (cold open included) and before the headline cards; the headline-card
+                                             beat is voiced in 16 s or less (Max 2026-12-18 on the Massie video)
 """
 import re
 
@@ -58,6 +61,44 @@ def hook_gap_problems(tl):
     title = min(segs.values(), key=lambda s: s["start"])
     gap = min(i["tin"] for i in fb["items"]) - (title["vs"] + title["secs"])
     return [f"only {gap:.2f} s between the spoken hook and the first facts card (needs {HOOK_GAP} s): give the hook a beat to land"] if gap < HOOK_GAP - 1e-6 else []
+
+
+SPINE_FROM = "2026-12-19"
+QUESTION_BY, HEADLINES_MAX = 40.0, 16.0   # Max 2026-12-18: too many headlines before the hook is a failure; question by ~40 s. The approved Massie v2 voiced its card beat in ~15 s (framing line plus four cards), so 16 s is the ceiling
+
+
+def _card_beat(prod):
+    G = prod.get("graphics", {})
+    for b in prod.get("beats", [])[1:]:
+        if sum(1 for it in b.get("show", []) if G.get(it.get("g"), {}).get("card")) >= 2: return b
+    return None
+
+
+def spine_problems(prod, tl):
+    """[errors] Max 2026-12-18 (Massie v1 put the question at 61 s behind a wall of headlines; v2 at 38 s with ~12 s of
+    headlines was the fix): the first beat after the facts whose line asks a question ("?") is the spine question. Its first
+    spoken word lands by QUESTION_BY seconds of the finished video (the cold open's seconds count), it comes before the
+    beat that shows the headline cards, and that beat is voiced in HEADLINES_MAX seconds or less."""
+    if str(prod.get("date", "")) < SPINE_FROM: return []
+    beats = prod.get("beats", [])
+    segs = tl.get("segs") or {}
+    q = next((b for b in beats[2:] if "?" in str(b.get("line", ""))), None)
+    if q is None: return ['no spine question: a beat after "facts" must ask the Deep Dive\'s question in plain words (ending in "?")']
+    out = []
+    co = prod.get("cold_open") or {}
+    lead = float(co.get("secs", 0) or 0) if not co.get("skip") else 0.0
+    if q["id"] in segs:
+        at = segs[q["id"]]["vs"] + lead
+        if at > QUESTION_BY + 1e-6:
+            out.append(f'the spine question (beat {q["id"]}) starts at {at:.1f} s of the finished video ({lead:.1f} s cold open + {segs[q["id"]]["vs"]:.1f} s), after {QUESTION_BY:.0f} s: cut or move what comes before it')
+    cb = _card_beat(prod)
+    if cb is not None:
+        ids = [b.get("id") for b in beats]
+        if ids.index(cb["id"]) < ids.index(q["id"]):
+            out.append(f'the headline cards (beat {cb["id"]}) come before the spine question (beat {q["id"]}): ask the question first')
+        if cb["id"] in segs and segs[cb["id"]]["secs"] > HEADLINES_MAX + 1e-6:
+            out.append(f'the headline-card beat {cb["id"]} is voiced for {segs[cb["id"]]["secs"]:.1f} s (limit {HEADLINES_MAX:.0f} s): fewer cards or a shorter line')
+    return out
 
 
 def timeline_problems(tl):

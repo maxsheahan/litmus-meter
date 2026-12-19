@@ -54,18 +54,18 @@ def main():
     py, node = sys.executable, "node"
     page = os.path.join(work, "page.html")
     step(1, "check the production file", [py, os.path.join(HERE, "check_production.py"), prod_p], start)
+    pg = prod.get("page", {})
+    priv = os.path.abspath(arg("--private", pg.get("private", os.path.expanduser("~/litmus-private"))))
     if start <= 2:
-        pg = prod.get("page", {})
         if pg.get("html"):
             src = pg["html"] if os.path.isabs(pg["html"]) else os.path.join(os.path.dirname(prod_p), pg["html"])
             shutil.copyfile(src, page)
             print(f"== 2 page: {src}")
         else:
-            priv = os.path.abspath(arg("--private", pg.get("private", os.path.expanduser("~/litmus-private"))))
             snap = os.path.join(work, "live.json")
             step(2, "snapshot the live edition", [node, os.path.join(priv, "scripts", "live-snapshot.mjs"), snap, "--full"], 2)
             step(2, "build the Deep Dive page", [node, os.path.join(priv, "scripts", "deep-dive-standalone.mjs"), pg["date"], snap, page], 2)
-        step(2, "check against the page", [py, os.path.join(HERE, "check_production.py"), prod_p, "--page", page], 2)
+        step(2, "check against the page", [py, os.path.join(HERE, "check_production.py"), prod_p, "--page", page] + (["--private", priv] if os.path.isdir(priv) else []), 2)
     step(3, "capture the page graphics", [node, os.path.join(HERE, "capture.mjs"), prod_p, page, os.path.join(work, "assets")], start)
     step(4, "voice", [py, os.path.join(HERE, "voice.py"), prod_p, work], start)
     step(5, "beat grid and closing beat", [py, os.path.join(HERE, "plan.py"), prod_p, work], start)
