@@ -77,6 +77,35 @@ def hook_problems(prod, dd=None):
     return []
 
 
+PLAIN_FROM = "2026-12-19"  # Max 2026-12-18 on the Massie video: "too opaque ... I kept on saying the bill ... I don't think we mentioned Epstein files or overrode veto. It just said his bill."
+VAGUE = re.compile(r"\b(?:the|his|her|their|this|that)\s+(?:bill|law|measure|legislation)\b", re.I)
+VAGUE_MAX = 2
+
+
+def plain_event_problems(prod):
+    """[errors] say what happened, plainly (Max 2026-12-18): production.json carries "event": {"terms": [the plain names of what
+    happened, e.g. "veto override", "Epstein files"], "why": "<why it matters, e.g. overriding a veto takes two thirds of both
+    chambers>"}. Every term is spoken in the hook or the facts beat, the why is spoken in the facts beat, and the voice lines say
+    "the bill" / "his bill" (or law, measure) at most twice in all: name the thing instead."""
+    if str(prod.get("date", "")) < PLAIN_FROM: return []
+    ev = prod.get("event") or {}
+    terms = [str(t).strip() for t in (ev.get("terms") or []) if str(t).strip()]
+    why = str(ev.get("why", "")).strip()
+    if not terms or not why:
+        return ['no "event" block: add {"terms": [the plain names of what happened, e.g. "veto override", "Epstein files"], "why": "<why it matters>"} and say them in the hook and the facts beat']
+    beats = {b.get("id"): b for b in prod.get("beats", [])}
+    def norm(x): return re.sub(r"[^a-z0-9 ]+", " ", str(x).lower().replace("’", "'"))
+    early = norm(beats.get("b0", {}).get("line", "") + " " + beats.get("facts", {}).get("line", ""))
+    out = [f'the hook and the facts beat never say "{t}": name what happened in plain words before any headline' for t in terms if norm(t).strip() not in early]
+    if norm(why).strip() not in norm(beats.get("facts", {}).get("line", "")):
+        out.append(f'the facts beat never says why it matters ("{why}"): say it in the facts line, word for word')
+    lines = [b.get("line", "") for b in prod.get("beats", [])] + [str((prod.get("signoff") or {}).get("line", ""))]
+    n = sum(len(VAGUE.findall(l)) for l in lines)
+    if n > VAGUE_MAX:
+        out.append(f'the voice says "the bill" / "his bill" {n} times (at most {VAGUE_MAX}): name it ("the Epstein files bill", "the veto override")')
+    return out
+
+
 def facts_beat(prod, expected=None):
     """[errors] the "Just the facts" beat (Max 2026-12-17: "any video from here on out gets it"): the first beat after the title is
     id "facts", it shows the block as quote cards that stay up (an out cue each), and, with the page, the lines are the page's
@@ -163,6 +192,7 @@ def check(prod, page_html=None, base="."):
         if name not in used and not any(G[o].get("of") == name for o in G if o in used): warns.append(f"graphic {name} is captured but never shown")
     errs += facts_beat(prod)
     errs += hook_problems(prod)
+    errs += plain_event_problems(prod)
     cl = prod["closing"]
     if cl.get("beat") not in ids[1:]: E("closing.beat must name a content beat")
     elif cl["beat"] != ids[-1]: E("closing.beat must be the last beat before the sign-off")
