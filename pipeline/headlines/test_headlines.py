@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Tests for the headlines video's scripted steps (check_production, voice timing, plan). No network, no browser.
 Run: python3 -B -m unittest test_headlines   (from pipeline/headlines)"""
-import copy, json, os, sys, unittest
+import copy, json, os, sys, tempfile, unittest
 
 import check_production as cp
 import plan
@@ -76,7 +76,8 @@ class CheckProduction(unittest.TestCase):
 
     def test_hook_title_replaces_the_fixed_form(self):
         prod, html = self.hooked()
-        prod["people"] = [{"name": "Chuck Grassley", "photo": "grassley.jpg", "name_card": True}]  # polish: a person named on screen has a face and a name card
+        face = os.path.join(tempfile.mkdtemp(), "grassley.jpg"); open(face, "wb").write(b"jpg")
+        prod["people"] = [{"name": "Chuck Grassley", "photo": face, "name_card": True}]  # polish: a person named on screen has a face and a name card
         self.assertEqual(cp.check(prod, html)[0], [])  # no outlet-count check on a hook title
 
     def test_fixed_title_form_is_retired_from_1218(self):

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Fixture tests for the polish gates (Max 2026-12-18). Run: python3 -B -m unittest test_polish   (from pipeline/headlines)"""
-import copy, unittest
+import copy, os, tempfile, unittest
 
 import numpy as np
 
@@ -101,15 +101,21 @@ class Music(unittest.TestCase):
 
 PROD = {"date": "2026-12-18", "title": {"lines": ["Massie got", "voted out."]}, "thumbnail": {}, "beats": [{"id": "b1", "show": [{"strip": "Massie lost by 12 points"}]}], "closing": {"payoff": {"lines": ["He lost."]}}}
 DD = {"spine": {"people": ["Thomas Massie", "Donald Trump"]}}
+FACE = os.path.join(tempfile.mkdtemp(), "massie.jpg"); open(FACE, "wb").write(b"jpg")
 
 
 class People(unittest.TestCase):
     def test_named_person_needs_face_and_card(self):
         self.assertTrue(any("no entry" in f for f in polish.people_problems(PROD, DD)))
-        p = copy.deepcopy(PROD); p["people"] = [{"name": "Thomas Massie", "photo": "massie.jpg", "name_card": True}]
+        p = copy.deepcopy(PROD); p["people"] = [{"name": "Thomas Massie", "photo": FACE, "name_card": True}]
         self.assertEqual(polish.people_problems(p, DD), [])           # Trump is never named on screen: no card needed
         p["people"][0]["name_card"] = False; self.assertTrue(any("name card" in f for f in polish.people_problems(p, DD)))
         p["people"][0].update(name_card=True, photo=""); self.assertTrue(any("face" in f for f in polish.people_problems(p, DD)))
+
+    def test_photo_that_is_not_a_file_fails(self):
+        # 12-19: portraits.py printed bare file names, autofill copied them, and plan.py silently drew no faces
+        p = copy.deepcopy(PROD); p["people"] = [{"name": "Thomas Massie", "photo": "massie.jpg", "name_card": True}]
+        self.assertTrue(any("not a file here" in f for f in polish.people_problems(p, DD)))
 
     def test_older_pieces_untouched(self):
         p = copy.deepcopy(PROD); p["date"] = "2026-12-17"; self.assertEqual(polish.people_problems(p, DD), [])
@@ -190,6 +196,18 @@ class WhoCount(unittest.TestCase):
         self.assertTrue(any('"who" is 3' in e for e in cp.facts_beat(prod, JUST)))
 
 
+class ColdOpenQuote(unittest.TestCase):
+    def test_quote_is_wrapped_for_the_card(self):
+        import cold_open as c
+        w = c.wrap_quote("Nobody has sued us yet, and we will fight this law in court")
+        self.assertTrue(all(len(l) <= c.QUOTE_CHARS for l in w.split("\n")), w)
+        self.assertEqual(c.quote_problems({"still": "x.jpg", "quote": "Nobody has sued us yet."}), [])
+
+    def test_quote_too_long_fails(self):
+        import cold_open as c
+        self.assertTrue(c.quote_problems({"still": "x.jpg", "quote": "word " * 40}))
+
+
 class Autofill(unittest.TestCase):
     def test_who_and_people_come_from_the_page(self):
         import autofill
@@ -198,6 +216,8 @@ class Autofill(unittest.TestCase):
         out = autofill.fill(prod, dd, [{"name": "Thomas Massie", "photo": "massie.jpg"}])
         self.assertEqual(out["beats"][1]["who"], 2)
         self.assertEqual(out["people"], [{"name": "Thomas Massie", "photo": "massie.jpg", "name_card": True}])
+        out = autofill.fill(prod, dd, [{"name": "Thomas Massie", "photo": "massie.jpg"}], base="/runs/r1")   # portraits.py's bare name
+        self.assertEqual(out["people"][0]["photo"], "/runs/r1/massie.jpg")
         out = autofill.fill(prod, dd)   # no portrait found: the gate refuses it later
         self.assertEqual(out["people"][0]["photo"], "")
 
