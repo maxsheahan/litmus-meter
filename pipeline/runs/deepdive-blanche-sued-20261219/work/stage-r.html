@@ -125,24 +125,31 @@ function setData(tl,layers){
   if(tl.echo){const E=tl.echo;const top=Math.round(300+pay.offsetHeight+70);
     const e=el(`<span class=oq>“</span>${esc(E.html)}<span class=oq>”</span>`+(E.cite?`<div class=cite>${esc(E.cite)}</div>`:""),"it quote",`top:${top}px;font-size:132px`);item(e,E.tin,E.tout,"up")}
   // ---- sign-off: LITMUS mark, "The full story", litmusreport.com slams on the word (the anchor reads it), centred in the box
-  const G=tl.signoff, cx=460, end=T-0.6;
+  const G=tl.signoff, cx=460, end=T-0.6, dy=G.follow?-120:0;  // with the follow ask the card sits 120 px higher to make room
   const ramp='<span class=ramp>'+[1,2,3,4,5,6,7,8,9].map(k=>`<i style="background:${heatC(1+(k-1)*0.45)}"></i>`).join("")+'</span>';
-  const om=el(ramp+'<span style="display:inline-block">LITMUS</span>',"it",`top:860px;left:60px;width:800px;display:flex;justify-content:center;align-items:center;gap:26px;font-family:A;font-weight:900;font-size:52px;letter-spacing:.3em;color:#EFE6D4`);
+  const om=el(ramp+'<span style="display:inline-block">LITMUS</span>',"it",`top:860px;left:60px;width:800px;display:flex;justify-content:center;align-items:center;gap:26px;font-family:A;font-weight:900;font-size:52px;letter-spacing:.3em;color:#EFE6D4`);om.style.top=(860+dy)+'px';
   item(om,G.start,end,"none");
   om.querySelectorAll(".ramp i").forEach((b,i)=>{b.style.transformOrigin="50% 100%";AN.push({el:b,t:G.start+i*0.045,kind:"grow",dur:0.28})});
   AN.push({el:om.querySelector(":scope > span:last-child"),t:G.start,kind:"slam",from:1.6,dur:0.24});  // lands at once: no empty frame after the payoff
-  const tag=el('<span style="display:inline-block;width:14px;height:44px;background:#E4581E;margin-right:14px;vertical-align:-6px"></span>The full story',"it",`top:760px;left:60px;width:800px;text-align:center;font-family:A;font-weight:900;font-stretch:80%;font-size:40px;letter-spacing:.1em;text-transform:uppercase;color:#F1F0ED`);
+  const tag=el('<span style="display:inline-block;width:14px;height:44px;background:#E4581E;margin-right:14px;vertical-align:-6px"></span>The full story',"it",`top:${760+dy}px;left:60px;width:800px;text-align:center;font-family:A;font-weight:900;font-stretch:80%;font-size:40px;letter-spacing:.1em;text-transform:uppercase;color:#F1F0ED`);
   item(tag,Math.min(G.tag,G.start+0.1),end,"up");
-  const url=el('litmusreport.com',"it",`top:970px;left:60px;width:800px;text-align:center;font-family:A;font-weight:900;font-stretch:80%;font-size:124px;color:#EFE6D4;white-space:nowrap`);
+  const url=el('litmusreport.com',"it",`top:${970+dy}px;left:60px;width:800px;text-align:center;font-family:A;font-weight:900;font-stretch:80%;font-size:124px;color:#EFE6D4;white-space:nowrap`);
   fit(url,800,60);item(url,G.url,end,"none");AN.push({el:url,t:G.url,kind:"slam",from:1.5,dur:0.26,origin:"50% 50%"});
   // heat strip: nine big blocks, the meter's ramp at poster size, so the outro card is never sparse (rubric row 10)
-  const strip=el([1,2,3,4,5,6,7,8,9].map(k=>`<i style="background:${heatC(1+(k-1)*0.45)}"></i>`).join(""),"it","top:1190px;left:60px;width:800px;height:260px;display:flex;gap:8px");
+  const strip=el([1,2,3,4,5,6,7,8,9].map(k=>`<i style="background:${heatC(1+(k-1)*0.45)}"></i>`).join(""),"it",`top:${1190+dy}px;left:60px;width:800px;height:260px;display:flex;gap:8px`);
   strip.querySelectorAll("i").forEach(b=>{b.style.cssText+="flex:1;display:block;height:100%"});
   item(strip,G.start,end,"none");
   strip.querySelectorAll("i").forEach((b,i)=>{b.style.transformOrigin="50% 100%";AN.push({el:b,t:G.start+i*0.02,kind:"grow",dur:0.15})});
   // "dot com": the URL underlines on the word, so the frame keeps moving to the loop
-  const ul=el("","it",`left:${cx-200}px;width:400px;top:${970+url.offsetHeight+6}px;height:10px;background:#E4581E;border-radius:4px`);item(ul,G.dot,end,"none");
+  const ul=el("","it",`left:${cx-200}px;width:400px;top:${970+dy+url.offsetHeight+6}px;height:10px;background:#E4581E;border-radius:4px`);item(ul,G.dot,end,"none");
   HL.push({d:ul,t:G.dot,kind:"u",dur:0.5});
+  // the follow ask, shown as it is voiced (Max 12-19), with "facts" underlined on its word so the outro never sits still
+  if(G.follow){const fl=el('<span style="display:inline-block">Follow LITMUS for the <span class=fw style="display:inline-block">facts</span></span>',"it",`top:1360px;left:60px;width:800px;text-align:center;font-family:A;font-weight:900;font-stretch:80%;font-size:72px;color:#F1F0ED;white-space:nowrap`);
+    fit(fl,800,40);item(fl,G.follow,end,"none");AN.push({el:fl,t:G.follow,kind:"slam",from:1.4,dur:0.24,origin:"50% 50%"});
+    if(G.facts){const fw=fl.querySelector(".fw").getBoundingClientRect(),fb=fl.getBoundingClientRect(),fr=fl.offsetHeight;
+      const fu=el("","it",`left:${Math.round(60+(fw.left-fb.left))}px;width:${Math.round(fw.width)}px;top:${1360+fr+4}px;height:10px;background:#E4581E;border-radius:4px`);
+      item(fu,G.facts,end,"none");HL.push({d:fu,t:G.facts,kind:"u",dur:0.45});
+      AN.push({el:fl.querySelector(".fw"),t:G.facts,kind:"slam",from:1.6,dur:0.3,origin:"50% 60%"})}}
   // ---- loop: snap back to the title for the last 0.6 s
   layers.title.forEach((l,i)=>{const o=L(l,end,1e9);o.e.style.transformOrigin="0% 60%";AN.push({el:o.e,t:end+i*0.1,kind:"slam",from:1.4,dur:0.2})});
   L(layers.lg,end,1e9);

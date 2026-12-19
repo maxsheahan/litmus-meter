@@ -218,6 +218,22 @@ def beat(kind, html, tin, tout):
     return {"id": "b9", "items": [{"kind": kind, "html": html, "tin": tin, "tout": tout}]}
 
 
+class SignoffCues(unittest.TestCase):
+    def test_follow_ask_gets_its_own_cues(self):
+        """Max 12-19: the sign-off asks viewers to follow; the card shows the ask as it is voiced and slams "facts", so the
+        outro is never still past 3 s (the survivor cut sat still 4.4 s on a card that only moved on "dot com")."""
+        segs = {"signoff": {"vs": 10.0, "start": 10.0, "iv": [[0, 6, "The full story is at litmus report dot com. Follow Litmus for the facts."]]}}
+        c = plan.signoff_cues(segs)
+        self.assertLess(c["dot"], c["follow"])
+        self.assertLess(c["follow"], c["facts"])
+
+    def test_plain_signoff_has_no_follow_cue(self):
+        segs = {"signoff": {"vs": 10.0, "start": 10.0, "iv": [[0, 3, "The full story is at litmus report dot com."]]}}
+        c = plan.signoff_cues(segs)
+        self.assertNotIn("follow", c)
+        self.assertNotIn("facts", c)
+
+
 class PlayedDown(unittest.TestCase):
     def test_required(self):
         p, _ = mini(); del p["played_down"]; self.assertTrue(any("played_down" in e for e in cp.check(p)[0]))

@@ -1,68 +1,66 @@
 {
  "mix": {
   "out": "/home/user/litmus-meter/pipeline/runs/deepdive-blanche-sued-20261219/work/final.mp4",
-  "secs": 89.9,
-  "lufs": -14.5,
+  "secs": 83.93,
+  "lufs": -14.7,
   "true_peak": -2.0,
   "vo": [
    {
     "seg": "b0",
     "at": 1.322,
-    "secs": 3.42
+    "secs": 2.63
    },
    {
     "seg": "facts",
-    "at": 5.588,
-    "secs": 21.28
+    "at": 4.927,
+    "secs": 25.04
    },
    {
     "seg": "b2",
-    "at": 28.062,
-    "secs": 6.47
+    "at": 31.367,
+    "secs": 5.74
    },
    {
     "seg": "b3",
-    "at": 35.994,
-    "secs": 9.33
+    "at": 37.977,
+    "secs": 6.07
    },
    {
     "seg": "b1",
-    "at": 46.57,
-    "secs": 12.53
+    "at": 45.248,
+    "secs": 13.59
    },
    {
     "seg": "b4",
-    "at": 60.451,
-    "secs": 7.94
+    "at": 59.79,
+    "secs": 7.06
    },
    {
     "seg": "b5",
-    "at": 69.705,
-    "secs": 7.54
+    "at": 67.722,
+    "secs": 7.47
    },
    {
     "seg": "signoff",
-    "at": 78.298,
-    "secs": 10.08
+    "at": 76.315,
+    "secs": 5.57
    }
   ]
  },
  "frame_scan": {
-  "pieces_scanned": 18,
+  "pieces_scanned": 17,
   "pieces_reused": 0
  },
- "sparse_longest": 4.17,
- "sparse_at": 73.83,
+ "sparse_longest": 0.8,
+ "sparse_at": 71.83,
  "fill_min": 0.04,
  "format": "1080x1920",
  "blank_frames": [],
  "blank_count": 0,
- "longest_frozen": 3.8,
- "frozen_at": 85.43,
- "thumb_vs_opening": 1.68,
+ "longest_frozen": 2.9,
+ "frozen_at": 73.07,
+ "warning": "frozen 2.90 s from 73.07 s (target 2.4)",
+ "thumb_vs_opening": 1.63,
  "polish": [],
- "fails": [
-  "sparse screen: under 18% of the safe box drawn for 4.2 s from 73.83 s, beat b5 (limit 1.0); add a graphic, a bigger quote or a payoff card",
-  "nothing moves for 3.80 s from 85.43 s (limit 3.0)"
- ]
+ "fails": []
 }

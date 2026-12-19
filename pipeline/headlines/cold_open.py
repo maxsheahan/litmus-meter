@@ -9,7 +9,8 @@ A cold open that is present but wrong fails the run, and so does a production.js
 every Deep Dive video gets one): write the block, or {"skip": "<why>"} when no clip or still exists.
 
 production.json:  "cold_open": {"clip": "<url|path>", "start": 12.0, "secs": 4.0, "label": "House overrides veto, 415-5",
-                  "source": "house.gov", "still": "<url|path>", "quote": "<the line>"}
+                  "source": "house.gov", "caption": "<the speaker's words, optional>",
+                  "still": "<url|path>", "quote": "<the line>"}
 Usage: python3 cold_open.py <work-dir> <production.json> [--bed theme.mp3]   (after checks.py passes: body.mp4 <- final.mp4)
 Writes <work>/cold_open.json and replaces final.mp4 (the body is kept as body.mp4).
 """
@@ -54,6 +55,23 @@ def _lower_third(label, source):
             f"drawtext=text='{_txt(source)}'{ff}:fontcolor=0xF07F2A:fontsize=34:x={SAFE[0]+24}:y=1376")
 
 
+def _caption(text, width=26):
+    """The speaker's own words on the clip (Max 12-19: "caption her words only"), in lines of about 26 characters, in a dark
+    box above the lower third. Empty text draws nothing. Returns a filter prefix ending in a comma, or ""."""
+    if not text: return ""
+    lines, cur = [], ""
+    for w in text.split():
+        if cur and len(cur) + 1 + len(w) > width: lines.append(cur); cur = w
+        else: cur = f"{cur} {w}".strip()
+    if cur: lines.append(cur)
+    f = _font(); ff = f":fontfile={f}" if f else ""
+    lh, top = 66, 1260 - 30 - 66 * len(lines) - 20
+    out = f"drawbox=x={SAFE[0]}:y={top}:w={SAFE[2]-SAFE[0]}:h={66 * len(lines) + 40}:color=black@0.72:t=fill,"
+    for i, l in enumerate(lines):
+        out += f"drawtext=text='{_txt(l)}'{ff}:fontcolor=white:fontsize=52:x={SAFE[0]+24}:y={top + 22 + i * lh},"
+    return out
+
+
 FIT = ("[0:v]split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30[bg];"
        "[b]scale=1080:-2:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2")
 
@@ -62,7 +80,7 @@ def build_prefix(spec, tmp):
     """Returns (path, mode, note). Tries the clip, then the still + quote card; mode 'none' when neither works."""
     secs = float(spec.get("secs") or 4.0)
     label, source = spec.get("label", ""), spec.get("source", "")
-    tail = f",{_lower_third(label, source)},fade=t=out:st={secs-0.15:.2f}:d=0.15,fps=30,format=yuv420p[v]"
+    tail = f",{_caption(spec.get('caption', ''))}{_lower_third(label, source)},fade=t=out:st={secs-0.15:.2f}:d=0.15,fps=30,format=yuv420p[v]"
     out = os.path.join(tmp, "prefix.mp4")
     note = ""
     clip = spec.get("clip")
