@@ -30,6 +30,10 @@ Before writing, list the buried facts and choose the headline question by rubric
 one, a person with an arc, not a record or a statistic. Write it as `spine` {arc, people} in the data file; every person named gets a
 who-is line; the record and the other angles become cards in the same arc. Plain words only; tokens in {{double}} braces.
 Checked by `angleProblems` (deepDiveSkill.ts).
+**Name what happened, in plain words (Max 2026-12-18, "Big miss").** The question box says what happened before the person's arc,
+in the words a reader would use ("Congress overrode Trump's veto of the Epstein files bill"), never just "the bill" or "his bill".
+List those words as `spine.event` (["veto", "Epstein files"]); `angleProblems` fails a question that leaves any out. A played-down
+line never denies what the report's own headline states (litmus-private `checkread.mjs`, headlineContradictions).
 
 ## 1. Pick (before 2 AM in the paper run)
 What leads Drudge and the fronts of the NYT, WaPo and WSJ; known people; a real heat range (an all-calm story gets no
