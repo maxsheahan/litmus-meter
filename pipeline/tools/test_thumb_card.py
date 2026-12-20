@@ -61,6 +61,16 @@ class Check(unittest.TestCase):
     def test_headlines_hook_strip_passes(self):
         r = check(dict(HEADLINES, hook="Not one of them mentions survivors", punch=HOOK)); self.assertEqual(r.returncode, 0, r.stderr)
 
+    def test_headlines_faces_pass(self):
+        """Max 2026-12-20, "get a picture on there": one or two round faces with names under the hook."""
+        r = check(dict(HEADLINES, faces=[{"photo": "a.jpg", "name": "Thomas Massie"}, {"photo": "b.jpg", "name": "Melania Trump"}]))
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+    def test_headlines_faces_refused_when_wrong(self):
+        r = check(dict(HEADLINES, faces=[{"photo": "missing.jpg", "name": "Thomas Massie"}])); self.assertEqual(r.returncode, 1); self.assertIn("not found", r.stderr)
+        r = check(dict(HEADLINES, faces=[{"photo": "a.jpg", "name": ""}])); self.assertEqual(r.returncode, 1); self.assertIn("name", r.stderr)
+        r = check(dict(HEADLINES, faces=[{"photo": "a.jpg", "name": "A"}] * 3)); self.assertEqual(r.returncode, 1); self.assertIn("1 or 2", r.stderr)
+
     def test_headlines_hook_too_long_fails(self):
         r = check(dict(HEADLINES, hook="x" * 45, punch=HOOK)); self.assertEqual(r.returncode, 1); self.assertIn("hook", r.stderr)
 

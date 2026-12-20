@@ -71,6 +71,7 @@ function setData(tl,layers){
   layers.cards.forEach((l,i)=>{const ck=2.5+0.5*i,o=L(l,bt(ck)-0.02,oe);AN.push({el:o.e,t:bt(ck)-0.02,kind:"slide",dir:i%2?1:-1,dur:0.32});
     if(l.ink){const k=L(l.ink,bt(ck)+0.3,oe);AN.push({el:k.e,t:bt(ck)+0.3,kind:"fade",dur:0.3})}});
   if(layers.hook){const th=bt(2.5+0.5*(layers.cards.length-1)+0.4)-0.02,o=L(layers.hook,th,oe);AN.push({el:o.e,t:th,kind:"slide",dir:-1,dur:0.32})}
+  if(layers.faces){const tf=bt(2.5+0.5*(layers.cards.length-1)+(layers.hook?0.9:0.4))-0.02,o=L(layers.faces,tf,oe);AN.push({el:o.e,t:tf,kind:"slide",dir:1,dur:0.32})}
   // ---- content beats: stacked items
   for(const b of tl.beats){
     if(b.id==="facts"&&tl.polish_required&&b.items.length){  // Max 2026-12-18: the dark Just the facts card (PR 130 / intro_render.mjs look); two screens when the nine lines do not fit one: who is who (with faces), then what happened
@@ -127,6 +128,9 @@ function setData(tl,layers){
   // ---- sign-off: LITMUS mark, "The full story", litmusreport.com slams on the word (the anchor reads it), centred in the box
   const G=tl.signoff, cx=460, end=T-0.6, dy=G.follow?-120:0;  // with the follow ask the card sits 120 px higher to make room
   const ramp='<span class=ramp>'+[1,2,3,4,5,6,7,8,9].map(k=>`<i style="background:${heatC(1+(k-1)*0.45)}"></i>`).join("")+'</span>';
+  // 12-20: on a mid-tone ground (teal, orange, cream) the teal end of the heat ramp vanishes and the outro reads as sparse:
+  // the outro sits on the dark card the Just the facts screen uses
+  if(["teal","orange","cream"].includes(layers.theme)){const pl=el("","it",`left:60px;width:800px;top:${700+dy}px;height:${860}px;background:#16181c;border-radius:10px`);item(pl,G.start,end,"none")}
   const om=el(ramp+'<span style="display:inline-block">LITMUS</span>',"it",`top:860px;left:60px;width:800px;display:flex;justify-content:center;align-items:center;gap:26px;font-family:A;font-weight:900;font-size:52px;letter-spacing:.3em;color:#EFE6D4`);om.style.top=(860+dy)+'px';
   item(om,G.start,end,"none");
   om.querySelectorAll(".ramp i").forEach((b,i)=>{b.style.transformOrigin="50% 100%";AN.push({el:b,t:G.start+i*0.045,kind:"grow",dur:0.28})});
@@ -138,6 +142,7 @@ function setData(tl,layers){
   // heat strip: nine big blocks, the meter's ramp at poster size, so the outro card is never sparse (rubric row 10)
   const strip=el([1,2,3,4,5,6,7,8,9].map(k=>`<i style="background:${heatC(1+(k-1)*0.45)}"></i>`).join(""),"it",`top:${1190+dy}px;left:60px;width:800px;height:260px;display:flex;gap:8px`);
   strip.querySelectorAll("i").forEach(b=>{b.style.cssText+="flex:1;display:block;height:100%"});
+
   item(strip,G.start,end,"none");
   strip.querySelectorAll("i").forEach((b,i)=>{b.style.transformOrigin="50% 100%";AN.push({el:b,t:G.start+i*0.02,kind:"grow",dur:0.15})});
   // "dot com": the URL underlines on the word, so the frame keeps moving to the loop
