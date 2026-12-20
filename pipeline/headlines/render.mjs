@@ -40,7 +40,7 @@ if (!theme) {
     theme = free.length ? free.map((a) => a[1]).sort((a, b) => rank(a) - rank(b))[0] : undefined;
   } catch { /* no registry or no Pillow: keep the default look; videos_page stage still gates it */ }
 }
-const thumb = { layout: "headlines", ...(theme && theme !== "ink" ? { theme } : {}), ...(prod.title.lines ? { lines: prod.title.lines } : { noun: prod.title.noun, count: prod.title.count }), cards: prod.thumbnail.cards, ...(prod.thumbnail.hook ? { hook: prod.thumbnail.hook } : {}), ...(prod.thumbnail.punch ? { punch: prod.thumbnail.punch } : {}), ...(prod.thumbnail.transcript ? { transcript: prod.thumbnail.transcript } : {}) };
+const thumb = { layout: "headlines", ...(theme && theme !== "ink" ? { theme } : {}), ...(prod.title.lines ? { lines: prod.title.lines } : { noun: prod.title.noun, count: prod.title.count }), cards: prod.thumbnail.cards, ...(prod.thumbnail.hook ? { hook: prod.thumbnail.hook } : {}), ...(prod.thumbnail.faces ? { faces: prod.thumbnail.faces } : {}), ...(prod.thumbnail.punch ? { punch: prod.thumbnail.punch } : {}), ...(prod.thumbnail.transcript ? { transcript: prod.thumbnail.transcript } : {}) };
 writeFileSync(join(work, "thumb.json"), JSON.stringify(thumb, null, 1));
 execFileSync("node", [join(here, "../tools/thumb_card.mjs"), join(work, "thumb.json"), fonts, join(work, "thumb.jpg")], { stdio: "inherit" });
 
@@ -62,12 +62,13 @@ if (!layersFresh) {
   const pg = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
   await pg.goto(pathToFileURL(tp).href); await pg.evaluate(() => document.fonts.ready);
   await pg.evaluate((x) => window.draw(x), thumb); await fitHeadlines(pg);
-  await pg.screenshot({ path: join(L, "bg.png"), clip: { x: 0, y: 0, width: 1080, height: 1920 } , omitBackground: false, style: ".hx .lg,.hx .ttl,.hx .cards,.hx .hook{visibility:hidden!important}" });
+  await pg.screenshot({ path: join(L, "bg.png"), clip: { x: 0, y: 0, width: 1080, height: 1920 } , omitBackground: false, style: ".hx .lg,.hx .ttl,.hx .cards,.hx .hook,.hx .faces{visibility:hidden!important}" });
   const els = await pg.evaluate(() => {
     const R = (e) => { const r = e.getBoundingClientRect(); return { x: Math.floor(r.left) - 8, y: Math.floor(r.top) - 8, w: Math.ceil(r.width) + 16, h: Math.ceil(r.height) + 16 }; };
     const tag = (e, id) => { e.setAttribute("data-layer", id); return id; };
     const out = { lg: { id: tag(document.querySelector(".hx .lg"), "lg"), ...R(document.querySelector(".hx .lg")) }, title: [], cards: [] };
     const hk = document.querySelector(".hx .hook"); if (hk) out.hook = { id: tag(hk, "hook"), ...R(hk) };
+    const fc = document.querySelector(".hx .faces"); if (fc) out.faces = { id: tag(fc, "faces"), ...R(fc) };
     [...document.querySelectorAll(".hx .ttl > div")].forEach((e, i) => out.title.push({ id: tag(e, "t" + i), ...R(e) }));
     [...document.querySelectorAll(".hx .card")].forEach((e, i) => out.cards.push({ id: tag(e, "c" + i), ...R(e) }));
     return out;
@@ -86,6 +87,7 @@ if (!layersFresh) {
     layers.cards.push(c);
   }
   if (els.hook) layers.hook = await shoot(els.hook, "hook.png");
+  if (els.faces) layers.faces = await shoot(els.faces, "faces.png");
   writeFileSync(join(L, "layers.json"), JSON.stringify(layers, null, 1));
   writeFileSync(layersKeyFile, layersIn + "\n");
   await pg.close();
@@ -101,6 +103,7 @@ const perr = []; p.on("pageerror", (e) => perr.push(String(e)));
 await p.goto(pathToFileURL(stage).href);
 // load every face before setData measures and fits text (fonts.ready alone resolves before an unused face loads)
 await p.evaluate(() => Promise.all(["900 124px A", "800 60px A", "500 72px N", "600 40px I"].map((f) => document.fonts.load(f))).then(() => document.fonts.ready));
+layers.theme = theme || "ink";  // stage: the outro strip gets a dark plate on mid-tone grounds (teal, orange, cream)
 const res = await p.evaluate(([t, l]) => setData(t, l), [tl, layers]);
 await p.evaluate(() => Promise.all([...document.images].map((i) => i.decode().catch(() => null))));
 await p.waitForTimeout(200);

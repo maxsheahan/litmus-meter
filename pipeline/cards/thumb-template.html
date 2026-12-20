@@ -57,6 +57,9 @@ body{width:1080px;height:1920px;overflow:hidden;background:var(--ink);font-famil
 .hx .chip{font-family:A;font-weight:900;font-size:40px;letter-spacing:.05em;color:#fff;padding:6px 14px 4px;border-radius:5px}
 .hx .h{font-family:NR;font-weight:500;font-size:42px;line-height:1.12}
 .hx .hook{position:absolute;left:60px;max-width:800px;background:#E4581E;color:#fff;font-family:A;font-weight:900;font-stretch:76%;font-size:50px;text-transform:uppercase;padding:12px 22px 8px;line-height:1;white-space:nowrap}
+.hx .faces{position:absolute;left:60px;width:800px;display:flex;gap:28px;align-items:center}
+.hx .face{display:flex;align-items:center;gap:16px}.hx .face img{width:132px;height:132px;border-radius:50%;object-fit:cover;object-position:50% 22%;border:5px solid #F1F0ED;background:#F1F0ED}
+.hx .face span{font-family:A;font-weight:900;font-stretch:78%;font-size:44px;line-height:.95;text-transform:uppercase;color:#F1F0ED}
 .hx mark{background:none;color:inherit;box-shadow:inset 0 -.42em 0 rgba(228,88,30,.55)}
 /* headlines themes: the dark card stays, the ground and the title colour change */
 :root[data-theme=orange] .hx{background:#CF4C16}:root[data-theme=orange] .hx .bgx{background:radial-gradient(ellipse at 30% 30%,#E8652B 0,#CF4C16 50%,#A83A0E 100%)}:root[data-theme=orange] .hx .ttl .o{color:#141518}:root[data-theme=orange] .hx .hook{background:#141518}
@@ -166,6 +169,8 @@ const L = {
     d.cards.forEach((c, i) => { h += `<div class="card" data-text><div class="who"><span class="on">${esc(c.outlet)}</span><span class="chip" style="background:${heatC(c.heat)}">${Number(c.heat).toFixed(1)}</span></div><div class="h">${mk(c.headline)}</div></div>`; });
     h += `</div>`;
     if (d.hook) h += `<div class="hook" data-text>${esc(d.hook)}</div>`;
+    // faces (Max 2026-12-20, "get a picture on there"): 1 or 2 of the story's people, round portrait + name, under the hook
+    if (d.faces && d.faces.length) h += `<div class="faces" data-text>${d.faces.map((f) => `<div class="face"><img src="${f.photo}"><span>${esc(f.name).replace(" ", "<br>")}</span></div>`).join("")}</div>`;
     return h + `</div>`;
   },
   seven(d) {
