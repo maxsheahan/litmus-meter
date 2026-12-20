@@ -1,6 +1,6 @@
 {
  "layout": "headlines",
- "theme": "blue",
+ "theme": "teal",
  "lines": [
   "Massie said",
   "maybe.",
@@ -15,10 +15,20 @@
   {
    "outlet": "Fox News",
    "heat": 1,
-   "headline": "Melania *demands apology* after Massie suggests 'there's something really embarrassing' to her in Epstein files"
+   "headline": "Melania demands apology after Massie *suggests 'there's something really embarrassing'* to her in Epstein files"
   }
  ],
  "hook": "One story. 25 reports.",
+ "faces": [
+  {
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-massie-maybe-20261220/M001184.jpg",
+   "name": "Thomas Massie"
+  },
+  {
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-massie-maybe-20261220/Melania-Trump.jpg",
+   "name": "Melania Trump"
+  }
+ ],
  "punch": {
   "kind": "hook",
   "why": "the franchise line Max asked for (12-18): one story, many reports; 25 reports on the page"

@@ -48,7 +48,7 @@
    "card": {
     "outlet": "Fox News",
     "heat": 1.0,
-    "headline": "Melania *demands apology* after Massie suggests 'there's something really embarrassing' to her in Epstein files"
+    "headline": "Melania demands apology after Massie *suggests 'there's something really embarrassing'* to her in Epstein files"
    }
   }
  },
@@ -127,7 +127,7 @@
   },
   {
    "id": "b1",
-   "line": "If you only read the headlines, you'd think it was a claim. The Daily Beast ran hot: stunning claim. Townhall: blasts. Fox News stayed calm: demands apology.",
+   "line": "If you only read the headlines, you'd think it was a claim. The Daily Beast ran hot: stunning claim. Townhall: blasts. Fox News stayed calm: Massie suggests something embarrassing.",
    "show": [
     {
      "quote": "No headline we read carries his word \"maybe.\"",
@@ -164,8 +164,8 @@
      "out": "end",
      "hl": [
       {
-       "p": "demands apology",
-       "on": "demands",
+       "p": "suggests 'there's something really embarrassing'",
+       "on": "suggests",
        "kind": "box"
       }
      ]
@@ -174,7 +174,7 @@
   },
   {
    "id": "b3",
-   "line": "Read the others. Fifteen of twenty-five quote his maybe. Fifteen say he offered no evidence. Only eight carry both.",
+   "line": "Read the others. Fifteen of twenty-five quote his maybe. Only eight also say he offered no evidence.",
    "show": [
     {
      "quote": "A guess on a podcast became a stated claim in some headlines, and a demand in others.",
@@ -183,11 +183,11 @@
     },
     {
      "strip": "15 of 25 quote his maybe",
-     "in": "fifteen#0-0.1",
+     "in": "fifteen-0.1",
      "out": "end"
     },
     {
-     "strip": "Only 8 of 25 carry both",
+     "strip": "Only 8 of 25 also say no evidence",
      "in": "only-0.1",
      "out": "end"
     }
@@ -259,19 +259,30 @@
    {
     "outlet": "Fox News",
     "heat": 1.0,
-    "headline": "Melania *demands apology* after Massie suggests 'there's something really embarrassing' to her in Epstein files"
+    "headline": "Melania demands apology after Massie *suggests 'there's something really embarrassing'* to her in Epstein files"
    }
   ],
   "hook": "One story. 25 reports.",
   "punch": {
    "kind": "hook",
    "why": "the franchise line Max asked for (12-18): one story, many reports; 25 reports on the page"
-  }
+  },
+  "theme": "teal",
+  "faces": [
+   {
+    "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-massie-maybe-20261220/M001184.jpg",
+    "name": "Thomas Massie"
+   },
+   {
+    "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-massie-maybe-20261220/Melania-Trump.jpg",
+    "name": "Melania Trump"
+   }
+  ]
  },
  "cold_open": {
   "clip": "/home/user/litmus-meter/pipeline/runs/deepdive-massie-maybe-20261220/cold-open-src.mp4",
   "start": 0.2,
-  "secs": 5.6,
+  "secs": 5.89,
   "whole_announcement": true,
   "caption": "Like, maybe she worked for some of these people.",
   "label": "Thomas Massie, Dec. 18",
