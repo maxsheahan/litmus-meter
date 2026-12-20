@@ -3,6 +3,10 @@
 
 Usage: friendly_end.py <spec.json> <standing.json> <host-dial-1.json> [<host-dial-2.json> ...] --music <variant.mp3> --out <end-data.json>
                        [--host-quote "<the host's line, word for word>"] [--hot "<word(s) in it>"] [--next "<what the host did next>"] [--bg <last.jpg>]
+                       [--host-pronoun she|he] [--standing-sub "<line under the count>"]
+
+The card says "How she asked" / "Her question" unless --host-pronoun he (2026-12-19: Theo Von, a male host, was labelled "she").
+--standing-sub replaces "<host> moved on without checking" when the host did not move on (the guest kept talking).
 
 Max 2026-12-13: friendly interviews, "where the host agrees with the interviewer" (cable shows), join the combative
 clips. Nobody pushes back, so the end screen spotlights (1) the claims the host LEFT STANDING (F1 reading, standing.py) and
@@ -40,7 +44,7 @@ def host_call(runs, quote):
     return (c if n * 2 > len(runs) else None), n, round(sum(heats) / len(heats), 1)
 
 
-def build(spec, standing, runs, quote, hot, nxt, grid, bg=None):
+def build(spec, standing, runs, quote, hot, nxt, grid, bg=None, pronoun="she", standing_sub=""):
     g = standing[0]
     if not g["left_standing"]:
         raise SystemExit("friendly_end: no claim left standing; this Short is not the friendly format")
@@ -51,6 +55,8 @@ def build(spec, standing, runs, quote, hot, nxt, grid, bg=None):
         raise SystemExit("friendly_end: host quote not found in the host's lines")
     if hot and norm(hot) not in norm(quote):
         raise SystemExit("friendly_end: hot words not in the host quote")
+    if pronoun not in ("she", "he"):
+        raise SystemExit("friendly_end: --host-pronoun is she or he")
     c, n, heat = host_call(runs, quote)
     if not c:
         raise SystemExit("friendly_end: no majority call on the host's line")
@@ -68,7 +74,8 @@ def build(spec, standing, runs, quote, hot, nxt, grid, bg=None):
                 next=nxt, foot="LITMUS reads the words on screen, not whether the numbers are true.",
                 host_quote=quote, host_hot=hot, host_call=CALL[c], host_runs="%d of %d runs" % (n, len(runs)), host_heat=heat,
                 guest_line=gl, end=dict(lead=end.get("lead", "Read the full story"), url=end.get("url", "litmusreport.com")),
-                source=spec.get("source_line", ""), order=["L", "Q"], beat={"t0": grid[0], "h": grid[1]}, bg=bg)
+                source=spec.get("source_line", ""), order=["L", "Q"], beat={"t0": grid[0], "h": grid[1]}, bg=bg,
+                host_pronoun=pronoun, standing_sub=standing_sub or "%s moved on without checking" % host)
 
 
 def main(argv):
@@ -80,7 +87,8 @@ def main(argv):
     bg = opt(argv, "--bg")
     if bg:
         bg = "data:image/jpeg;base64," + base64.b64encode(open(bg, "rb").read()).decode()
-    d = build(spec, standing, runs, opt(argv, "--host-quote", ""), opt(argv, "--hot", ""), opt(argv, "--next", ""), music_grid(opt(argv, "--music")), bg)
+    d = build(spec, standing, runs, opt(argv, "--host-quote", ""), opt(argv, "--hot", ""), opt(argv, "--next", ""), music_grid(opt(argv, "--music")), bg,
+              opt(argv, "--host-pronoun", "she"), opt(argv, "--standing-sub", ""))
     json.dump(d, open(opt(argv, "--out"), "w"), indent=1, ensure_ascii=False)
     print("friendly_end: %d of %d left standing; host %s (%s); beat t0 %.3f h %.4f" % (d["standing"], d["claims"], d["host_call"], d["host_runs"], d["beat"]["t0"], d["beat"]["h"]))
     return 0
