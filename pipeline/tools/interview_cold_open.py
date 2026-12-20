@@ -6,6 +6,7 @@ of the exchange, the host's question by default. Same idea as the Deep Dive's co
 
 Usage: interview_cold_open.py check <cold-open.json> <dash-spec.json|spec-v1.json> [--secs-file cold.mp4]
 cold-open.json = {"start": <seconds into the cut>, "secs": 3..5, "label": "<the line, word for word>"}.
+  interview_cold_open.py join-check <joined.mp4> <gated-final.mp4> <cold secs>   after the join and thumb_open: body frames match the gated final
   interview_cold_open.py cut <clip.mp4> <cold.mp4> --turn <t0> <t1>   word-time estimates in, measured-gap cut out (writes cold.json beside it)
 Lesson 28 (Max 12-19 5:39 PM): the cold open is plain source footage ("we just need the film": blur-fill 9:16, no dashboard, no meter), cut in the
 measured silences around the turn (under -40 dB), on whole frames, in one filter graph; the whole Short stays at or under 105 s. After the join re-run
@@ -123,7 +124,41 @@ def item(fmt, run, final, cold, total, same):
     return (not bad), ("cold open %.1f s: %r" % (float(cold["secs"]), cold.get("label")) if not bad else "; ".join(bad))
 
 
+def _gray(path, t, w=108, h=192):
+    import subprocess
+    r = subprocess.run(["ffmpeg", "-v", "error", "-ss", "%.3f" % max(0, t), "-i", path, "-frames:v", "1", "-vf", "scale=%d:%d,format=gray" % (w, h), "-f", "rawvideo", "-"], capture_output=True).stdout
+    return r
+
+
+def _dur(path):
+    import subprocess
+    return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path], capture_output=True, text=True).stdout.strip())
+
+
+def join_problems(joined, gated, secs, fps=30, tol=12.0):
+    """Massie lesson 28: after the cold open is joined (and thumb_open re-run), every frame of `joined` after the cold open must be the gated
+    final's frame `secs` earlier, and the length must be the gated length + secs (within 2 frames). Sampled at 1 s, a quarter, the middle, three
+    quarters and 1 s before the end. A cold open that shifted, clipped or re-encoded the body fails here, not in Max's review."""
+    bad = []
+    dj, dg = _dur(joined), _dur(gated)
+    if abs(dj - (dg + secs)) > 2.0 / fps:
+        bad.append("length %.3f s is not the gated %.3f s + cold open %.3f s" % (dj, dg, secs))
+    for t in (1.0, dg * 0.25, dg * 0.5, dg * 0.75, dg - 1.0):
+        a, b = _gray(joined, t + secs), _gray(gated, t)
+        if not a or not b or len(a) != len(b):
+            bad.append("no comparable frame at %.2f s" % t); continue
+        d = sum(abs(x - y) for x, y in zip(a, b)) / len(a)
+        if d > tol:
+            bad.append("frame at gated %.2f s differs after the join (luma diff %.1f > %.0f)" % (t, d, tol))
+    return bad
+
+
 def main(argv):
+    if len(argv) == 4 and argv[0] == "join-check":      # join-check <joined.mp4> <gated-final.mp4> <cold secs>
+        bad = join_problems(argv[1], argv[2], float(argv[3]))
+        for b in bad:
+            print("cold_open: " + b)
+        print("cold_open join: %s" % ("FAIL" if bad else "PASS")); return 1 if bad else 0
     if len(argv) >= 6 and argv[0] == "cut":      # cut <clip> <out> --turn <t0> <t1>
         import subprocess, numpy as np
         i = argv.index("--turn")
