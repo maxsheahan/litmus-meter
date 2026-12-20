@@ -25,6 +25,7 @@ WIRED = {   # lesson: (phrase in producer.md, enforcing file relative to pipelin
     21: ("Start the dash2 analysis in the background", "tools/funnel_par.py"),
     22: ("/mnt/project-files/<short>/", "prompts/producer.md"),
     23: ("review_status.py", "tools/review_status.py"),
+    28: ("interview_cold_open.py cut", "tools/interview_cold_open.py"),
     27: ("interview_cold_open.py check", "tools/interview_cold_open.py"),
 }
 
