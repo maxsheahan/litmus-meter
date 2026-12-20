@@ -67,6 +67,13 @@ export function validate(d, base = ".") {
     const C = Array.isArray(d.cards) ? d.cards : [];
     if (C.length < 1 || C.length > 3) errs.push("headlines takes 1 to 3 cards");
     if (d.hook !== undefined && !/^[^*_]{3,44}$/.test(String(d.hook))) errs.push("headlines hook: one short line, 3 to 44 characters (the orange strip under the cards)");
+    if (d.faces !== undefined) {  // Max 2026-12-20: "get a picture on there"
+      if (!Array.isArray(d.faces) || d.faces.length < 1 || d.faces.length > 2) errs.push("headlines faces: 1 or 2 of {photo, name}");
+      else d.faces.forEach((f, i) => {
+        if (!String(f.name || "").trim() || String(f.name).length > 24) errs.push(`face ${i}: name missing or over 24 characters`);
+        if (!f.photo) errs.push(`face ${i}: photo missing`); else if (!existsSync(resolve(base, f.photo))) errs.push(`face ${i}: photo ${f.photo} not found`);
+      });
+    }
     C.forEach((c, i) => {
       if (!String(c.outlet || "").trim()) errs.push(`card ${i}: outlet missing`);
       if (!String(c.headline || "").trim()) errs.push(`card ${i}: headline missing (the report's own, verbatim)`);
@@ -109,10 +116,12 @@ export function fitHeadlines(pg) {
     let fs = parseFloat(getComputedStyle(t).fontSize);
     while ([...t.children].some((c) => c.scrollWidth > 800) && fs > 110) { fs -= 4; t.style.fontSize = fs + "px"; }
     const hk = document.querySelector(".hx .hook"); if (hk) { let hs = parseFloat(getComputedStyle(hk).fontSize); while (hk.scrollWidth > 800 && hs > 30) { hs -= 2; hk.style.fontSize = hs + "px"; } }
-    const cs = document.querySelector(".hx .cards");
+    const cs = document.querySelector(".hx .cards"), fc = document.querySelector(".hx .faces");
+    await Promise.all([...document.querySelectorAll(".hx .faces img")].map((i) => i.decode().catch(() => null)));
     const place = () => { if (cs) cs.style.top = Math.round(t.getBoundingClientRect().bottom + 44) + "px";
-      if (cs && hk) hk.style.top = Math.round(cs.getBoundingClientRect().bottom + 18) + "px"; };
-    const bottom = () => (hk || cs).getBoundingClientRect().bottom;
+      if (cs && hk) hk.style.top = Math.round(cs.getBoundingClientRect().bottom + 18) + "px";
+      if (fc) fc.style.top = Math.round((hk || cs).getBoundingClientRect().bottom + 26) + "px"; };
+    const bottom = () => (fc || hk || cs).getBoundingClientRect().bottom;
     place(); while (cs && bottom() > 1500 && fs > 110) { fs -= 4; t.style.fontSize = fs + "px"; place(); } });
 }
 
@@ -151,6 +160,7 @@ async function main() {
   const errs = validate(d, base);
   if (errs.length) { console.error(errs.join("\n")); process.exit(1); }
   d.panels = (d.panels || []).map((p) => ({ ...p, photo: pathToFileURL(resolve(base, p.photo)).href }));
+  if (d.faces) d.faces = d.faces.map((f) => ({ ...f, photo: pathToFileURL(resolve(base, f.photo)).href }));
   if (d.strips) d.strips = d.strips.map((x) => pathToFileURL(resolve(base, x)).href);
   const tpl = readFileSync(new URL("../cards/thumb-template.html", import.meta.url), "utf8").replaceAll("{{FONTS}}", pathToFileURL(resolve(fonts)).href);
   const page = join(mkdtempSync(join(tmpdir(), "thumb-")), "thumb.html"); writeFileSync(page, tpl);
