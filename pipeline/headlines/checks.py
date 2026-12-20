@@ -225,6 +225,16 @@ def main():
     else:
         blanks, frozen, frozen_at, thin, thin_at, thin_worst = scan(J("silent.mp4"), bg)
         res["frame_scan"] = "whole file"
+    so_at = (tl.get("signoff") or {}).get("start")
+    if thin > DENSITY_MAX_SECS and so_at is not None and thin_at >= so_at - 0.05:
+        # Max 12-20: the end screen is the fixed LITMUS card with no box behind it on any ground (teal reads under 18%);
+        # it is exempt, and everything before it is scanned again on its own so no other sparse run hides behind it
+        import tempfile
+        with tempfile.TemporaryDirectory() as td:
+            cut = os.path.join(td, "pre.mp4")
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", J("silent.mp4"), "-t", f"{so_at:.3f}", "-an", cut], check=True)
+            _, _, _, thin, thin_at, _ = scan(cut, bg)
+        res["sparse_signoff_exempt"] = True
     res.update(sparse_longest=round(thin, 2), sparse_at=thin_at, fill_min=thin_worst)
     if thin > DENSITY_MAX_SECS: fails.append(f"sparse screen: under {DENSITY_MIN:.0%} of the safe box drawn for {thin:.1f} s from {thin_at} s, beat {beat_at(tl, thin_at)} (limit {DENSITY_MAX_SECS}); add a graphic, a bigger quote or a payoff card")
     # TikTok format: 1080x1920 (9:16) and under the length limit

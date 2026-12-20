@@ -131,7 +131,7 @@ function setData(tl,layers){
   const ramp='<span class=ramp>'+[1,2,3,4,5,6,7,8,9].map(k=>`<i style="background:${heatC(1+(k-1)*0.45)}"></i>`).join("")+'</span>';
   // 12-20: on a mid-tone ground (teal, orange, cream) the teal end of the heat ramp vanishes and the outro reads as sparse:
   // the outro sits on the dark card the Just the facts screen uses
-  if(["teal","orange","cream"].includes(layers.theme)){const pl=el("","it",`left:60px;width:800px;top:${700+dy}px;height:${860}px;background:#16181c;border-radius:10px`);item(pl,G.start,end,"none")}
+  // Max 12-20: no dark box behind the end screen on any ground; it matches the earlier Deep Dives
   const om=el(ramp+'<span style="display:inline-block">LITMUS</span>',"it",`top:860px;left:60px;width:800px;display:flex;justify-content:center;align-items:center;gap:26px;font-family:A;font-weight:900;font-size:52px;letter-spacing:.3em;color:#EFE6D4`);om.style.top=(860+dy)+'px';
   item(om,G.start,end,"none");
   om.querySelectorAll(".ramp i").forEach((b,i)=>{b.style.transformOrigin="50% 100%";AN.push({el:b,t:G.start+i*0.045,kind:"grow",dur:0.28})});

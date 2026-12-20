@@ -47,3 +47,5 @@ status: built, held, not uploaded (this account has no YouTube client secret; Ma
 - Order: facts, dare + question, what the files hold, the count, heat cards, close ("Her dare: every report. The files: five.").
 - Labels: strips "What the files hold", "How hot it ran". Payoff no longer on a dark plate; echo is a cream quote card on mid-tone grounds.
 - 89.78 s incl. 4.5 s cold open; checks PASS.
+
+## v7 (Max 9:49 AM PT): end screen without the dark box. checks.py exempts the sign-off from the fill floor and rescans everything before it (longest sparse 0.13 s). 89.78 s.
