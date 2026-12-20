@@ -57,6 +57,40 @@ export function summaryReasons(text) {
   return SUMMARY_PATTERNS.filter(([re]) => re.test(n)).map(([, why]) => why);
 }
 
+// Speaker attribution (Massie Short lesson 15, 2026-12-19: Theo Von's words were set under MASSIE). A transcript with "Name: words" labels lets the
+// gate prove WHO said a line. A cover line on a single-panel layout, and every panel "quote", must be said by the speaker the panel names, unless
+// the card's "series" line names the person who did say it. A transcript without labels is not judged here.
+const LABEL = /(?:^|\n)\s*([A-Z][A-Za-z.'\- ]{0,30}):\s*/g;
+export function labelledSegments(raw) {
+  const out = []; const marks = [...raw.matchAll(LABEL)];
+  marks.forEach((m, i) => out.push({ who: m[1].trim().toLowerCase(), text: norm(raw.slice(m.index + m[0].length, i + 1 < marks.length ? marks[i + 1].index : raw.length)) }));
+  return out;
+}
+export function speakerErrors(d, base = ".") {
+  const errs = [];
+  if (d.transcript === undefined) return errs;
+  const p = resolve(base, d.transcript);
+  if (!existsSync(p)) return errs;
+  const raw = readFileSync(p, "utf8");
+  try { JSON.parse(raw); return errs; } catch { /* plain text */ }
+  const segs = labelledSegments(raw);
+  if (segs.length < 2) return errs;
+  const series = norm(d.series || "");
+  const check = (what, text, name) => {
+    if (!text || !name) return;
+    const who = segs.filter((s) => pieces(text).every((pc) => ` ${s.text} `.includes(` ${pc} `)));
+    if (!who.length) return;                                   // not found in one segment: the quote gate handles it
+    const n = String(name).toLowerCase().replace(/[^a-z' ]/g, "").trim();
+    if (who.some((s) => s.who.includes(n) || n.includes(s.who.split(" ").pop()))) return;
+    if (who.some((s) => series.includes(s.who.split(" ").pop()))) return;
+    errs.push(`speaker: ${what} "${String(text).replace(/[*_]/g, "").slice(0, 60)}" was said by ${who[0].who}, but the panel names ${name}. Cover words are attributed to the speaker who said them (name them in "series" if the card is about both)`);
+  };
+  (d.panels || []).forEach((pn, i) => pn.quote && check(`panel ${i} quote`, pn.quote, pn.name));
+  const field = PUNCH_FIELD[d.layout];
+  if (field && (d.panels || []).length === 1 && (d.punch?.kind || "quote") === "quote") check(field, d[field], d.panels[0].name);
+  return errs;
+}
+
 // d = thumb.json, base = its folder. Returns the refusals (empty = a punchline).
 export function punchErrors(d, base = ".") {
   const errs = [], field = PUNCH_FIELD[d.layout];
@@ -72,6 +106,7 @@ export function punchErrors(d, base = ".") {
   if (transcript) (d.panels || []).forEach((p, i) => {
     if (p.quote && !inTranscript(p.quote, transcript)) errs.push(`panel ${i}: the quote is not word for word in the transcript: "${String(p.quote).slice(0, 60)}"`);
   });
+  errs.push(...speakerErrors(d, base));
   if (!hasText) return errs; // required-ness of the field belongs to each layout's own check
   const kind = d.punch?.kind || "quote";
   if (kind !== "quote" && kind !== "hook") { errs.push('punch.kind must be "quote" or "hook"'); return errs; }

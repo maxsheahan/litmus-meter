@@ -19,6 +19,7 @@ import argparse, json, os, subprocess, sys, time
 
 GROUPS = ("analysis-meter", "body-side", "audit-rubric")
 MIN_JOBS = 2
+START_SKEW = 120.0
 
 
 def _path(d): return os.path.join(d, "funnel-timing.json")
@@ -77,6 +78,15 @@ def problems(d, groups=GROUPS):
         done = {n: j for n, j in jobs.items() if "start" in j and "end" in j}
         if len(done) < MIN_JOBS: out.append(f"{g}: only {len(done)} finished job(s), need {MIN_JOBS}"); continue
         if overlap(done) <= 0: out.append(f"{g}: the jobs ran one after another (no overlap)")
+        elif g == "analysis-meter":
+            # Massie lesson 21: analysis was started only after the meter had finished and a 1-second overlap passed the gate. The analysis
+            # needs only the transcript, so it starts with the meter: starts within START_SKEW s, overlap at least half of the shorter job.
+            starts = sorted(j["start"] for j in done.values())
+            shorter = min(j["end"] - j["start"] for j in done.values())
+            if starts[1] - starts[0] > START_SKEW:
+                out.append(f"{g}: the second job started {starts[1] - starts[0]:.0f} s after the first (limit {START_SKEW:.0f} s): start analysis in the background at step 4, beside the meter")
+            elif shorter > 0 and overlap(done) < 0.5 * shorter:
+                out.append(f"{g}: the jobs overlapped {overlap(done):.0f} s of the shorter job's {shorter:.0f} s (need half)")
         bad = [n for n, j in done.items() if j.get("rc") not in (None, 0)]
         if bad: out.append(f"{g}: failed job(s) {', '.join(bad)}")
     return out

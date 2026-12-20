@@ -187,6 +187,17 @@ class Rows(unittest.TestCase):
         f = copy.deepcopy(FILES); f["check-spotlight.json"]["items"][3]["verdict"] = "FAIL"
         self.assertEqual(self.row(1, files=f)[0], 0)
 
+    def test_interview_short_without_a_cold_open_scores_zero_on_row_1(self):
+        f = copy.deepcopy(FILES)
+        f["check-spotlight.json"]["items"].append({"item": "S10", "verdict": "FAIL", "note": "no cold open: an interview Short opens on 3-5 s"})
+        s, ev = self.row(1, files=f)
+        self.assertEqual(s, 0); self.assertIn("cold open", ev)
+        f["check-spotlight.json"]["items"][-1] = {"item": "S10", "verdict": "PASS", "note": "cold open 4.0 s"}
+        f["check-spotlight.json"]["items"][0]["note"] = "x; cold open 4.000 + intro 5.300 + body close 80"
+        c = Fake(f)
+        self.assertEqual(c.cold_secs(), 4.0); self.assertEqual(c.lead_secs(), 9.3)
+        self.assertEqual(R.r1_intro(c)[0], 2)
+
     # ---- rows 2-4
     def test_opening_frame_must_be_the_thumbnail(self):
         self.assertEqual(self.row(2)[0], 2)
@@ -270,6 +281,32 @@ class Rows(unittest.TestCase):
         j["blind"] = False
         self.assertEqual(self.r9(f0={"host": 200, "guest": 215}, judged=j)[0], 1)
 
+    def test_listener_cutaway_confirmed_by_the_blind_judge_is_not_a_contradiction(self):
+        # Massie 12-19 (lesson 25): podcast footage cuts to the listener; the footage check flags the page, the blind judge clears it
+        bad = [{"t0": 20.0, "t1": 25.0, "label": "guest", "host_on_screen": 0.9, "text": "The part that is clear"}]
+        ev = "Labels match every turn in the transcript; the camera cut to the host while the guest spoke at 20 s."
+        j = {"blind": True, "rows": {"9": {"score": 2, "evidence": ev, "cutaway": True}}}
+        s, out = self.r9(footage=bad, judged=j)
+        self.assertEqual(s, 2); self.assertIn("listener cutaway", out)
+        j["rows"]["9"]["cutaway"] = False                              # a judge who did not see a cutaway does not clear it
+        self.assertEqual(self.r9(footage=bad, judged=j)[0], 0)
+        j["blind"] = False                                             # an unblind judge never clears it
+        j["rows"]["9"]["cutaway"] = True
+        self.assertEqual(self.r9(footage=bad, judged=j)[0], 0)
+
+    def test_check_inputs_lists_missing_files_up_front(self):
+        self.assertEqual(R.missing_inputs(Fake()), [])
+        f = copy.deepcopy(FILES); f.pop("thumb.json")
+        self.assertEqual(R.missing_inputs(Fake(f, **{"have_thumb-tiktok.jpg": False})), ["thumb-tiktok.jpg", "thumb.json"])
+        t = {k: v for k, v in TEXTS.items() if k != "REPORT.md"}
+        self.assertIn("REPORT.md", R.missing_inputs(Fake(texts=t)))
+        f = copy.deepcopy(FILES); f["dash-spec.json"]["speakers"]["host"]["name"] = "Theo Von"
+        self.assertEqual(R.missing_inputs(Fake(f)), ["host-ref.jpg", "guest-ref.jpg"])   # a host who is not Warren needs both refs
+
+    def test_packet_has_row_9_and_the_cover_paths(self):
+        p = R.packet(Fake())
+        self.assertIn("Row 9", p); self.assertIn("thumb-tiktok.jpg", p); self.assertIn("cutaway", p)
+
     def test_thumbnail_sha_mismatch_on_the_project_files_mount_is_not_measured(self):
         import thumb_gate
         thumb_gate.check_thumb = lambda p: ["sha256 differs from its stamp"]
@@ -330,6 +367,15 @@ class Rows(unittest.TestCase):
         s, ev = self.row(11, files=f)
         self.assertEqual(s, 0)
         self.assertIn("blame is a duck", ev)
+
+    def test_quote_cover_without_a_count_scores_two(self):
+        # Massie 12-19 (lesson 24): rule 12 puts the speaker's own words on the cover, so the cover cannot carry a count
+        f = copy.deepcopy(FILES); f["thumb.json"]["words"] = "*I never ignored* the President"
+        self.assertEqual(self.row(11, files=f)[0], 2)
+        f["thumb.json"]["words"] = "*3 of 3* played up"            # a cover that DOES carry a count must still agree
+        self.assertEqual(self.row(11, files=f)[0], 0)
+        f.pop("thumb.json")                                         # no thumb.json at all: not compared, still 1
+        self.assertEqual(self.row(11, files=f)[0], 1)
 
     # ---- row 12
     def test_facts_card_must_pass_and_exemption_is_by_name_only(self):
@@ -440,6 +486,9 @@ class Gate(unittest.TestCase):
         self.d = tempfile.mkdtemp()
         self.v = os.path.join(self.d, "final.mp4")
         open(self.v, "wb").write(b"video-bytes")
+        for n in ("calls-3run.json", "dash-spec.json", "intro.mp4", "end.mp4"):      # a Producer run folder (format_gate.py, Max 2026-12-19)
+            open(os.path.join(self.d, n), "w").write("{}")
+        json.dump({"verdict": "PASS"}, open(os.path.join(self.d, "check-spotlight.json"), "w"))
         self.sha = hashlib.sha256(b"video-bytes").hexdigest()
         import upload_youtube as U
         self.U = U

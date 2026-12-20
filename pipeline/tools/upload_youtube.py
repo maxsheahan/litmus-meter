@@ -122,6 +122,10 @@ def rubric_problems(pkg, video):
         if w["video_sha256"] != _h.sha256(open(video, "rb").read()).hexdigest():
             return ["rubric_waiver covers a different file than this video: a waiver is for one set of bytes"]
         return []
+    import format_gate   # Max 2026-12-19: an interview Short is only what producer.md builds; refuse a final.mp4 from any other path
+    fg = format_gate.problems(os.path.dirname(os.path.abspath(video)))
+    if fg:
+        return ["rubric refused, not a Producer run (format_gate): " + x for x in fg]
     r = os.path.join(os.path.dirname(os.path.abspath(video)), "rubric.json")
     if not os.path.isfile(r):
         return ["no rubric.json beside the video: grade it with pipeline/shorts/shorts_rubric.py first; only an A uploads (Max 2026-12-17)"]

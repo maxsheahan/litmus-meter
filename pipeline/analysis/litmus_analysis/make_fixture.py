@@ -89,6 +89,10 @@ def main(argv: list[str]) -> None:
             i += 1
     pos = [x for j, x in enumerate(argv) if not x.startswith("--") and (j == 0 or not argv[j - 1].startswith("--"))]
     wp, out = pos[0], pos[1]
+    if not json.load(open(wp)).get("aligned") and "raw-words" not in opts:
+        # Massie lessons 6-7: raw whisper.cpp -ml 1 times drift and misheard words fail the --q phrases. The only input is the file
+        # tools/align_words.py wrote from the checked text. --raw-words is for old fixtures and is logged by the caller.
+        raise SystemExit("fixture: words file is not aligned (run pipeline/tools/align_words.py align <checked.txt> <fw-words.json> <clip-words.json>); --raw-words 1 to override")
     a = {"id": opts["id"], "title": opts["title"], "program": opts["program"], "network": opts["network"], "date": opts["date"],
          "url": opts["url"], "duration": float(opts["duration"]), "q": q,
          "background": opts.get("background", ""), "description": opts.get("description", ""),

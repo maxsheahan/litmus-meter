@@ -357,10 +357,41 @@ class TestMakeFixtureRequest(unittest.TestCase):
             r = subprocess.run([sys.executable, "-m", "litmus_analysis", "fixture", wp, os.path.join(t, "fx"),
                                 "--duration", "60", "--id", "x", "--title", "T", "--program", "P", "--network", "CNN",
                                 "--date", "2026-12-16", "--url", "https://example.test/", "--host", "A B|CNN|AB",
-                                "--guest", "C D|Gov|CD", "--q", end, "--background", "BG"],
+                                "--guest", "C D|Gov|CD", "--q", end, "--background", "BG", "--raw-words", "1"],
                                cwd=os.path.join(HERE, ".."), capture_output=True, text=True)
             if r.returncode != 0:  # the phrase search is not what this test is about
                 self.skipTest(r.stderr[-200:])
             meta = json.load(open(os.path.join(t, "fx", "meta.json")))
             self.assertIn("CNN", meta["source"]["description"])
             self.assertEqual(meta["interview"]["background"], "BG")
+
+
+class StrayWordTurn(unittest.TestCase):
+    """Massie lesson 8: a one-word cross-turn inside another speaker's turn is dropped and logged."""
+    def test_stray_think_is_folded_into_the_host_turn(self):
+        from litmus_analysis import conversation as C
+        ws = [{"i": i, "w": w, "t0": t, "t1": t + 0.3} for i, (w, t) in enumerate(
+            [("What", 0.0), ("do", 0.4), ("you", 0.8), ("think", 1.2), ("about", 1.6), ("this?", 2.0), ("Well", 4.0), ("fine.", 4.4)])]
+        turns = [{"at": 0.0, "speaker": "host"}, {"at": 1.2, "speaker": "guest"}, {"at": 1.6, "speaker": "host"}, {"at": 4.0, "speaker": "guest"}]
+        out, dropped = C.drop_stray_turns(ws, turns)
+        self.assertEqual([t["speaker"] for t in out], ["host", "guest"])
+        self.assertEqual(dropped[0]["word"], "think")
+        # a real answer of one word after a long gap is kept
+        turns2 = [{"at": 0.0, "speaker": "host"}, {"at": 3.0, "speaker": "guest"}, {"at": 5.0, "speaker": "host"}]
+        ws2 = [{"i": 0, "w": "Why?", "t0": 0.0, "t1": 0.4}, {"i": 1, "w": "Yes.", "t0": 3.0, "t1": 3.4}, {"i": 2, "w": "Ok.", "t0": 5.0, "t1": 5.3}]
+        self.assertEqual(C.drop_stray_turns(ws2, turns2)[1], [])
+
+
+class FixtureNeedsAlignedWords(unittest.TestCase):
+    """Massie lessons 6-7: the fixture builder refuses raw whisper.cpp words; only align_words.py output is accepted."""
+    def test_unaligned_words_refused(self):
+        import tempfile
+        from litmus_analysis import make_fixture
+        d = tempfile.mkdtemp()
+        p = os.path.join(d, "w.json")
+        json.dump({"transcription": []}, open(p, "w"))
+        args = ["x", p, d + "/o", "--id", "a", "--title", "t", "--program", "p", "--network", "n", "--date", "d", "--url", "u",
+                "--duration", "1", "--host", "H|A|L", "--guest", "G|B|M", "--q", "hello"]
+        with self.assertRaises(SystemExit) as e:
+            make_fixture.main(args[1:])
+        self.assertIn("not aligned", str(e.exception))

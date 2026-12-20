@@ -56,6 +56,9 @@ def main(argv: list[str]) -> int:
         spec = dashboard.build_spec(an, fx["meta"], video, fx["meter"], hold="--hold" in argv)
         if "--meter-spec" in argv:  # the body's counters follow the meter's own per-line calls (spec-v1), so body, end screen and cover agree
             spec["tally"] = dashboard.meter_tally(json.load(open(argv[argv.index("--meter-spec") + 1])))
+            # Massie lesson 3: with a meter spec the analysis' own overplay/downplay/ph highlights are dropped; underlines come only from
+            # `meter-lines` (the meter's marks). A hand-picked or analysis underline is not a score.
+            spec["highlights"] = [h for h in spec.get("highlights", []) if h.get("kind") not in ("overplay", "downplay", "ph")]
         if "--env-from" in argv:  # speech envelope of the clip's audio (drives the meters' reading bounce, as in meter66)
             spec["env"] = dashboard.speech_envelope(argv[argv.index("--env-from") + 1])
         json.dump(spec, open(argv[3], "w"), indent=1)

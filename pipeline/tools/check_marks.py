@@ -23,8 +23,52 @@ DIR = {"downplay": "down", "overplay": "up"}
 CALL = {"downplaying": "down", "overplaying": "up"}
 
 
-def problems(dash, meter, slack=0.25):
+MARK_KINDS = ("downplay", "overplay", "ph")
+
+
+def mark_range_problems(dash, slack=0.2):
+    """Massie lesson 3 (v2 hand-picked underlines; v3 and Lutnick highlights not following the meter): every downplay / overplay / ph
+    highlight's word range must lie inside a meter mark (dash-spec `meter_marks`, written by `meter-lines`). Skipped when the spec carries
+    no `meter_marks` (a spec the meter never touched)."""
+    marks = dash.get("meter_marks")
+    if marks is None:
+        return []
+    words = {w["i"]: w for p in dash.get("pages", []) for w in p["words"]}
     out = []
+    for h in dash.get("highlights", []):
+        if h.get("kind") not in MARK_KINDS:
+            continue
+        ws = [words[i] for i in range(h["w0"], h["w1"] + 1) if i in words]
+        if not ws:
+            continue
+        a, b = ws[0]["t0"], ws[-1]["t1"]
+        if not any(m["at0"] - slack <= a and b <= m["at1"] + slack for m in marks):
+            out.append(f"{a:.2f}-{b:.2f} s: highlight '{' '.join(w['w'] for w in ws)}' ({h['kind']}) is not inside any meter mark: every underline is a meter mark")
+    return out
+
+
+def badge_problems(dash, lead=0.1):
+    """Massie lesson 18 (check_spotlight S9 reads this): a PLAYED UP / DOWN badge (a non-neutral, non-stale guest reading of unit M<k>) may not
+    appear more than `lead` s before the first mark word of line k. Needs `meter_marks` with `line`."""
+    first = {}
+    for m in dash.get("meter_marks") or []:
+        if m.get("line") is not None:
+            first[m["line"]] = min(first.get(m["line"], 1e9), m["at0"])
+    out = []
+    for e in dash.get("timeline", []):
+        g = e.get("guest") or {}
+        u = (g.get("ph") or {}).get("unit") or ""
+        em = g.get("emphasis") or {}
+        if not u.startswith("M") or em.get("direction") not in ("downplay", "overplay") or em.get("stale"):
+            continue
+        k = int(u[1:]) if u[1:].isdigit() else None
+        if k in first and e["t"] < first[k] - lead - 1e-6:
+            out.append(f"{e['t']:.2f} s: badge for line {k} ({em['direction']}) appears {first[k] - e['t']:.2f} s before its first mark word at {first[k]:.2f} s")
+    return out
+
+
+def problems(dash, meter, slack=0.25):
+    out = mark_range_problems(dash) + badge_problems(dash)
     lines = [l for l in meter.get("lines", []) if l.get("call") in CALL and l.get("at") is not None and l.get("until") is not None]
     for h in dash.get("highlights", []):
         want = DIR.get(h.get("kind"))

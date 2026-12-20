@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Music and narration mix for a Short with the on-beat intro and the spotlight end screen (Max 2026-12-11).
 
-Usage: mix_spotlight.py <in.mp4> <out.mp4> <close_s> <vo-dir|none> "<starts>" [--nar -17] [--var -19.5] [--tail 5] [--gain 0.5] [--lim 0.76] [--stems <dir>]
+Usage: mix_spotlight.py <in.mp4> <out.mp4> <close_s> <vo-dir|none> "<starts>" [--nar -17] [--var -19.5] [--tail 5] [--gain 0.5] [--lim 0.76] [--stems <dir>] [--lead <s>]
+--lead <s> (Max 2026-12-19, interview cold open, producer.md step 7b0): the Short opens on <s> seconds of source footage before the theme; the Straight
+bed then starts at <s>, not at file 0, so the intro's hits still land on its grid. <close_s> is still the close in the FINISHED file.
 
 From mix2.py (trump-huang-limits-20261211, rebuild 1), which passed check_short items 31 and 37 where mix-throughout.sh's
 card section failed them (the variant, ducked 10:1, swelled 11 to 20 LU between lines). Here:
@@ -40,7 +42,7 @@ def main():
     M = os.environ.get("MUSIC", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "music"))
     straight = os.path.join(M, "litmus-reading-take3-straight-bd9a4700.mp3")
     variant = opt("--variant", os.path.join(M, "litmus-reading-downplaying-ff94f64e.mp3"))
-    T = dur(IN); XF = 1.2
+    T = dur(IN); XF = 1.2; LEAD = float(opt("--lead", 0))
     ins, F, mix, last_end = [], "", "", 0
     for i, st in enumerate(starts, 1):
         w = os.path.join(VO, "%02d.wav" % i); g = NAR - lufs(w); last_end = st + dur(w)
@@ -50,7 +52,7 @@ def main():
     NARG = (f"{F}{mix}amix=inputs={len(starts)}:normalize=0:duration=longest," if starts else f"anullsrc=r=48000:cl=mono,") + f"apad=whole_dur={T},atrim=0:{T},aformat=channel_layouts=stereo[nar];"
     G = NARG + f"""
 [0:a]aresample=48000,aformat=channel_layouts=stereo,asplit=2[voice][vkey];
-[1:a]atrim=0:{BED_END},asetpts=N/SR/TB,loudnorm=I=-31.0:TP=-9:LRA=7,aresample=48000,aformat=channel_layouts=stereo,afade=t=in:d=0.05,afade=t=out:st={BED_FADE}:d={XF},apad=whole_dur={T}[bed0];
+[1:a]atrim=0:{BED_END - LEAD:.3f},asetpts=N/SR/TB,loudnorm=I=-31.0:TP=-9:LRA=7,aresample=48000,aformat=channel_layouts=stereo,afade=t=in:d=0.05,afade=t=out:st={BED_FADE - LEAD:.3f}:d={XF},adelay={int(LEAD * 1000)}:all=1,apad=whole_dur={T}[bed0];
 [bed0][vkey]sidechaincompress=threshold=0.1:ratio=2:attack=30:release=500:makeup=1[bed];
 [2:a]atrim=0:{VLEN},asetpts=N/SR/TB,loudnorm=I=-17:TP=-2:LRA=7,aresample=48000,volume={VAR}dB,asplit=2[va][vb];
 [vb]volume={10 ** (TAIL / 20) - 1:.4f},afade=t=in:st={up:.3f}:d=0.25[vb2];

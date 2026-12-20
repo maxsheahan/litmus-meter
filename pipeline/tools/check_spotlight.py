@@ -16,6 +16,11 @@ Items (each PASS / FAIL with what was measured):
  S5 end on the beat: the end screen's hits (end.json) sit within one frame of a music onset, at least 70 percent of them
  S6 loudness -14 to -15 LUFS, true peak at or under -1.5 dBTP
  S7 music under the end card to the end (end_tail.py none) unless narration was used (then end_tail.py with the vo dir)
+ S9 badge onset (Massie 12-19): in a dash2 body with meter marks, no PLAYED UP / PLAYED DOWN badge appears more than 0.1 s before its first mark word (check_marks.badge_problems)
+ S10 cold open (Max 12-19 5:31 PM, "It needs a cold open, though."): an interview Short (did-they-answer, friendly, pivot) opens on 3 to 5 s of the
+    source footage, the hottest whole line, BEFORE the theme: run dir holds cold-open.json {start, secs, label} and cold.mp4 (spec field cold_open, pipeline/tools/interview_cold_open.py checks
+    it); S1 counts it in the length, S2/S4 measure everything after it shifted by its length, and the finished file's first frames are cold.mp4's. FAIL when an interview
+    format has none. Other formats: N/A.
  S8 Just the facts (Max 2026-12-17): the intro data carries valid sourced justFacts (pipeline/tools/facts_block.py), the render's hold is the rule's
     (words/5 + 0.7 s after a 0.2 s fade, in whole beats), and in the finished file the card is drawn: paper-coloured frame with ink text, or (Max 2026-12-18, the default) a near-black frame with light text,
     for the whole dwell, matching the intro's own render. N/A only for the pieces made before the rule (facts_block.EXEMPT_SHORT_PATTERNS)
@@ -23,6 +28,7 @@ Exit 0 all PASS, 1 any FAIL, 2 usage or missing input."""
 import json, os, re, subprocess, sys
 import numpy as np
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 FPS = 30
 G0, HB = 0.465, 0.3305       # take B grid of the Straight bed (shorts-intro v3-onbeat cards)
 
@@ -139,16 +145,22 @@ def main(argv):
 
     W, H, fps, T = probe(final)
     IL = info["secs"]; EL = probe(os.path.join(run, "end.mp4"))[3]
-    want = IL + (body_close or 0) + EL
+    fmt0 = info.get("format", "")
+    cold = None
+    cf = os.path.join(run, "cold-open.json")
+    if os.path.exists(cf):
+        cold = json.load(open(cf))
+    CO = float(cold["secs"]) if cold else 0.0
+    want = CO + IL + (body_close or 0) + EL
     add("S1", W == 1080 and H == 1920 and abs(fps - FPS) < 0.01 and T < 180 and body_close is not None and abs(T - want) <= 2.5 / FPS + 0.02,
-        "%dx%d %.2f fps, %.3f s; intro %.3f + body close %s + end %.3f = %.3f" % (W, H, fps, T, IL, body_close, EL, want))
+        "%dx%d %.2f fps, %.3f s; cold open %.3f + intro %.3f + body close %s + end %.3f = %.3f" % (W, H, fps, T, CO, IL, body_close, EL, want))
     C = T - EL   # the close in the final file
 
     def same(a, ta, b, tb):
         fa, fb = frame_b(a, ta), frame_b(b, tb)
         return None if fa is None or fb is None or fa.shape != fb.shape else float(np.abs(fa - fb).mean())
-    d = [("intro", same(final, IL * 0.6, os.path.join(run, "intro.mp4"), IL * 0.6)), ("intro end", same(final, IL - 0.1, os.path.join(run, "intro.mp4"), IL - 0.1)),
-         ("body", same(final, IL + 2.0, os.path.join(run, "body.mp4"), 2.0)), ("body mid", same(final, IL + (C - IL) / 2, os.path.join(run, "body.mp4"), (C - IL) / 2)),
+    d = [("intro", same(final, CO + IL * 0.6, os.path.join(run, "intro.mp4"), IL * 0.6)), ("intro end", same(final, CO + IL - 0.1, os.path.join(run, "intro.mp4"), IL - 0.1)),
+         ("body", same(final, CO + IL + 2.0, os.path.join(run, "body.mp4"), 2.0)), ("body mid", same(final, CO + IL + (C - CO - IL) / 2, os.path.join(run, "body.mp4"), (C - CO - IL) / 2)),
          ("end", same(final, C + EL / 2, os.path.join(run, "end.mp4"), EL / 2)), ("end last", same(final, T - 0.2, os.path.join(run, "end.mp4"), EL - 0.2))]
     add("S2", all(v is not None and v < 12 for _, v in d), "mean luma diff vs each part's render: " + ", ".join("%s %s" % (k, "n/a" if v is None else "%.1f" % v) for k, v in d))
 
@@ -165,7 +177,7 @@ def main(argv):
     # under the intro is that bed, unshifted: cross-correlate onset envelopes of the final and the bed file (lag within a frame)
     M = os.environ.get("MUSIC", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "music"))
     bed = os.path.join(M, "litmus-reading-take3-straight-bd9a4700.mp3")
-    ta, fa = onsets(final, 0, IL); tb, fb = onsets(bed, 0, IL)
+    ta, fa = onsets(final, CO, IL); tb, fb = onsets(bed, 0, IL)   # the bed starts where the intro starts, after any cold open
     n = min(len(fa), len(fb))
     if n > 20:
         a, b = fa[:n] - fa[:n].mean(), fb[:n] - fb[:n].mean()
@@ -204,6 +216,21 @@ def main(argv):
     if ok8 and sp.get("justFacts") and sp["justFacts"] != idata.get("justFacts"):
         ok8, note8 = False, "the intro's justFacts is not the spec's (spec-v1.json): the card on screen must be the block the spec carries"
     add("S8", ok8, note8)
+
+    # S9 (Massie lesson 18): no PLAYED UP / DOWN badge more than 0.1 s before its mark word (dash2 bodies; N/A without meter marks)
+    ds = os.path.join(run, "dash-spec.json")
+    if not os.path.exists(ds) and os.path.exists(os.path.join(run, "out", "dash-spec.json")):
+        ds = os.path.join(run, "out", "dash-spec.json")
+    if os.path.exists(ds):
+        import check_marks
+        dash = json.load(open(ds))
+        if dash.get("meter_marks") is not None:
+            bad9 = check_marks.badge_problems(dash)
+            add("S9", not bad9, "; ".join(bad9[:3]) if bad9 else "every call badge starts within 0.1 s of its first mark word")
+    import interview_cold_open as cold_open
+    ok10, note10 = cold_open.item(fmt0, run, final, cold, T, same)
+    if ok10 is not None:
+        add("S10", ok10, note10)
 
     fails = [x for x in R if x["verdict"] == "FAIL"]
     res = {"verdict": "FAIL" if fails else "PASS", "close": round(C, 3), "items": R}

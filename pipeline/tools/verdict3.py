@@ -15,6 +15,10 @@ base = sys.argv[4] if len(sys.argv) > 4 else "http://127.0.0.1:8797"
 repo = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 brief = json.load(open(plan))[0]["brief"]
 os.makedirs(outdir, exist_ok=True)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import meter_up
+if not meter_up.is_up(base):   # Massie lesson 10: check the meter is up BEFORE the three runs, not after they fail
+    sys.exit("verdict3: meter not answering at %s; start it first (producer step 4)" % base)
 
 
 def run(n):

@@ -111,3 +111,24 @@ class Docs(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Speaker(unittest.TestCase):
+    """Massie lesson 15: cover words belong to the speaker who said them."""
+    LAB = "Von: Did you take the money or did you not?\nMassie: I never took one dollar, and nobody can show otherwise.\nVon: Fair enough, sir."
+
+    def test_host_words_under_the_guest_panel_are_refused(self):
+        d = dict(dd("*Did you take the money*"), panels=[{"photo": "a.jpg", "name": "Massie"}])
+        rc, err = check(d, transcript=self.LAB); self.assertEqual(rc, 1); self.assertIn("speaker:", err); self.assertIn("von", err)
+
+    def test_guest_words_under_the_guest_panel_pass(self):
+        d = dict(dd("*I never took one dollar*"), panels=[{"photo": "a.jpg", "name": "Massie"}])
+        rc, err = check(d, transcript=self.LAB); self.assertEqual(rc, 0, err)
+
+    def test_series_naming_the_speaker_is_allowed(self):
+        d = dict(dd("*Did you take the money*", series="Von asks Massie"), panels=[{"photo": "a.jpg", "name": "Massie"}])
+        rc, err = check(d, transcript=self.LAB); self.assertEqual(rc, 0, err)
+
+    def test_panel_quote_checked_too(self):
+        d = {"layout": "stack", "band": "Money question", "punch": HOOK, "panels": [{"photo": "a.jpg", "name": "Massie", "quote": "Did you take the money or did you not"}, {"photo": "a.jpg", "name": "Von"}]}
+        rc, err = check(d, transcript=self.LAB); self.assertEqual(rc, 1); self.assertIn("panel 0 quote", err)
