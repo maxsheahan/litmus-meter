@@ -26,6 +26,7 @@ WIRED = {   # lesson: (phrase in producer.md, enforcing file relative to pipelin
     22: ("/mnt/project-files/<short>/", "prompts/producer.md"),
     23: ("review_status.py", "tools/review_status.py"),
     28: ("interview_cold_open.py cut", "tools/interview_cold_open.py"),
+    "28b": ("interview_cold_open.py join-check", "tools/interview_cold_open.py"),
     27: ("interview_cold_open.py check", "tools/interview_cold_open.py"),
 }
 

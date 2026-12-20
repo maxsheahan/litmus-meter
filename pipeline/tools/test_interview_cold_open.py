@@ -52,3 +52,24 @@ def test_cut_points_land_on_whole_frames():
 
 def test_plain_footage_and_105_s_cap():
     assert any("plain source footage" in p for p in C.problems(dict(OK, plain=False), SPEC))
+
+
+def _vid(path, color, d, extra=()):
+    import subprocess
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"color=c={color}:s=216x384:r=30:d={d}", "-f", "lavfi", "-i", f"sine=f=300:d={d}",
+                    *extra, "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", path], check=True)
+
+
+def test_join_check_passes_a_clean_join_and_fails_a_shifted_body(tmp_path):
+    import subprocess
+    gated = str(tmp_path / "g.mp4"); cold = str(tmp_path / "c.mp4"); good = str(tmp_path / "j.mp4"); bad = str(tmp_path / "b.mp4")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc=s=216x384:r=30:d=10", "-f", "lavfi", "-i", "sine=f=300:d=10", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", gated], check=True)
+    _vid(cold, "red", 3)
+    cat = lambda out, body: subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", cold, "-i", body, "-filter_complex", "[0:v][0:a][1:v][1:a]concat=n=2:v=1:a=1[v][a]", "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", out], check=True)
+    cat(good, gated)
+    assert C.join_problems(good, gated, 3.0) == []
+    shifted = str(tmp_path / "s.mp4")       # body started 1.5 s late (the cold open ate its head)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "1.5", "-i", gated, "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", shifted], check=True)
+    cat(bad, shifted)
+    p = C.join_problems(bad, gated, 3.0)
+    assert p and any("length" in x or "differs" in x for x in p)
