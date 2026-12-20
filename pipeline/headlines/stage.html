@@ -120,11 +120,16 @@ function setData(tl,layers){
   }
   // ---- closing: the payoff in title type (hard cut), the echo under it
   const P=tl.payoff;
+  // 12-20: on a mid-tone ground the payoff and echo sit on the same dark card as the outro (teal payoff read 17% fill)
+  const mid=["teal","orange","cream"].includes(layers.theme);
+  const ppl=mid?el("","it","left:24px;width:872px;top:250px;height:10px;background:#16181c;border-radius:10px"):null;
   const pay=el(P.lines.map((l,i)=>`<div${i===P.hot?" class=o":""}>${esc(l)}</div>`).join(""),"it ttl","top:300px;font-size:235px");
   fit(pay,800,120);item(pay,P.tin,P.tout,"none");
   [...pay.children].forEach((c,i)=>{c.style.transformOrigin="0% 60%";AN.push({el:c,t:P.tin+i*0.33,kind:"slam",from:i===P.hot?1.8:1.5,dur:0.24})});
+  let bot=300+pay.offsetHeight;
   if(tl.echo){const E=tl.echo;const top=Math.round(300+pay.offsetHeight+70);
-    const e=el(`<span class=oq>“</span>${esc(E.html)}<span class=oq>”</span>`+(E.cite?`<div class=cite>${esc(E.cite)}</div>`:""),"it quote",`top:${top}px;font-size:132px`);item(e,E.tin,E.tout,"up")}
+    const e=el(`<span class=oq>“</span>${esc(E.html)}<span class=oq>”</span>`+(E.cite?`<div class=cite>${esc(E.cite)}</div>`:""),"it quote",`top:${top}px;font-size:132px`);item(e,E.tin,E.tout,"up");bot=top+e.offsetHeight}
+  if(ppl){ppl.style.height=(bot-250+50)+"px";item(ppl,P.tin,P.tout,"none")}
   // ---- sign-off: LITMUS mark, "The full story", litmusreport.com slams on the word (the anchor reads it), centred in the box
   const G=tl.signoff, cx=460, end=T-0.6, dy=G.follow?-120:0;  // with the follow ask the card sits 120 px higher to make room
   const ramp='<span class=ramp>'+[1,2,3,4,5,6,7,8,9].map(k=>`<i style="background:${heatC(1+(k-1)*0.45)}"></i>`).join("")+'</span>';
