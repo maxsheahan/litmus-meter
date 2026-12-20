@@ -358,7 +358,8 @@ def check_played_down(prod, beats):
     if not isinstance(pd, dict): return ["played_down is required: {\"n\": 14, \"of\": 31} (or {\"waived\": reason} for a page that has none; a waiver fails against a live page)"]
     if pd.get("waived"): return []
     n, m = pd.get("n"), pd.get("of")
-    if not (isinstance(n, int) and isinstance(m, int) and 0 < n <= m): return ["played_down needs integers n and of, 0 < n <= of"]
+    # 0 is a real count (12-20 Massie/Melania page: "0 of 25 reports played something down"); check_page still holds it to the page
+    if not (isinstance(n, int) and isinstance(m, int) and 0 <= n <= m and m > 0): return ["played_down needs integers n and of, 0 <= n <= of, of > 0"]
     errs = []
     said = [b for b in beats[1:] if re.search(rf"\b({num_word(n)}|{n})\b", norm(b.get("line", ""))) and re.search(rf"\b({num_word(m)}|{m})\b", norm(b.get("line", ""))) and re.search(r"played (it |something )?down", norm(b.get("line", "")))]
     if not said: errs.append(f'no beat voices the played-down count: a line must say "{num_word(n)} of {num_word(m)}" and "played it down" or "played something down"')
@@ -442,7 +443,8 @@ def check_page(prod, html, warns, private=None):
     errs = []
     E = errs.append
     dd, story = page_data(html)
-    blob = norm(json.dumps([dd, story], ensure_ascii=False))
+    # unescape \" so a page line that carries a quotation (12-20 justFacts: Massie said: "maybe ...") can match word for word
+    blob = norm(json.dumps([dd, story], ensure_ascii=False).replace('\\"', '"'))
     members = story.get("members", [])
     pp, pd = page_played_down(dd, html, story), prod.get("played_down", {})
     if pp is None: E("the page carries no played-down count (dd.playedDown {n, of} or 'N of M ... played it down' in the body): fix the Deep Dive page, never the video; the run stops here")

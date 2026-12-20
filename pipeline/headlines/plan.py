@@ -125,13 +125,36 @@ def signoff_cues(segs):
     voices the follow ask (Max 12-19: "always ask viewers to follow"), "follow" (the line slams in) and "facts" (the word
     slams and underlines), so the outro keeps moving to the loop (the 12-19 survivor cut sat still 4.4 s without them)."""
     so = segs["signoff"]
-    sign = {"start": so["start"], "tag": resolve("the-0.05", "signoff", segs), "url": resolve("litmus-0.05", "signoff", segs),
-            "dot": resolve("dot", "signoff", segs)}
-    ws = [wnorm(x["w"]) for x in words(so)]
-    if "follow" in ws:
-        sign["follow"] = resolve("follow-0.05", "signoff", segs)
-        if any(w.startswith("facts") for w in ws): sign["facts"] = resolve("facts", "signoff", segs)
+    W = words(so)
+    ws = [wnorm(x["w"]) for x in W]
+    # 12-20: a sign-off with a tagline before the URL ("Some headlines are facts ... Litmus shows you which is which.
+    # litmus report dot com. Follow Litmus for the facts.") slammed the URL on the tagline's "Litmus" and underlined the
+    # tagline's "facts" before the follow line existed. The URL lands on the "litmus" that is followed by "report"; "facts"
+    # is the one after "follow". Lines without a tagline resolve exactly as before.
+    def nth(word, after=-1):
+        hits = [i for i, w in enumerate(ws) if w.startswith(word) and i > after]
+        return hits[0] if hits else None
+    ui = next((i for i, w in enumerate(ws) if w.startswith("litmus") and (w.startswith("litmusreport") or (i + 1 < len(ws) and ws[i + 1].startswith("report")))), None)
+    url = round(W[ui]["t"] - 0.05, 3) if ui is not None else resolve("litmus-0.05", "signoff", segs)
+    sign = {"start": so["start"], "tag": resolve("the-0.05", "signoff", segs), "url": url, "dot": resolve("dot", "signoff", segs)}
+    if ui and any(x["w"].endswith((".", "?", "!")) for x in W[:ui]):  # a whole tagline before the URL: captioned (captions_signoff_lead)
+        sign["lead_end"] = round(W[ui - 1]["e"], 3)
+    fi = nth("follow")
+    if fi is not None:
+        sign["follow"] = round(W[fi]["t"] - 0.05, 3)
+        ki = nth("facts", fi)
+        if ki is not None: sign["facts"] = round(W[ki]["t"], 3)
     return sign
+
+
+def captions_signoff_lead(segs, sign):
+    """The sign-off's words before the URL, captioned like every other voiced line, so a tagline is read on screen and the
+    outro card is not a still frame while it is voiced (12-20: 4.8 s frozen, 11.8 s sparse). [] when the URL comes first."""
+    end = sign.get("lead_end")
+    if not end: return []
+    ws = [x for x in words(segs["signoff"]) if x["t"] < end]
+    return [{"a": round(ws[0]["t"], 3), "b": round(ws[-1]["e"], 3), "t": " ".join(x["w"] for x in ws),
+             "w": [[x["w"], round(x["t"], 3), round(x["e"], 3)] for x in ws]}] if ws else []
 
 
 def captions(segs, order, payoff_t):
@@ -211,7 +234,7 @@ def build(prod, voice, meta):
         e = closing["echo"]
         echo = {"html": e["text"], "cite": e.get("cite", ""), "tin": resolve(e["in"], closing["beat"], segs), "tout": so["start"]}
     sign = signoff_cues(segs)
-    caps = captions(segs, order, payoff_t)
+    caps = captions(segs, order, payoff_t) + captions_signoff_lead(segs, sign)
     first = order[1]
     return {
         "total": total, "beats_total": total_beats, "bt": BT, "b0": B0, "stack": STACK, "x0": X0, "w": FRAME_W,

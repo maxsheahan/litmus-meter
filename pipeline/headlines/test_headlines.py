@@ -228,6 +228,28 @@ class SignoffCues(unittest.TestCase):
         self.assertLess(c["dot"], c["follow"])
         self.assertLess(c["follow"], c["facts"])
 
+    def test_tagline_before_the_url(self):
+        """12-20 (the sign-off Max approved): "Some headlines are facts ... Litmus shows you which is which. litmus report dot
+        com. Follow Litmus for the facts." The URL slams on "litmus report", not the tagline's "Litmus"; "facts" is the one
+        after "follow"; the tagline is captioned until the URL."""
+        line = "Some headlines are facts. Some are opinions. Litmus shows you which is which. litmus report dot com. Follow Litmus for the facts."
+        segs = {"signoff": {"vs": 10.0, "start": 10.0, "iv": [[0, 10, line]]}}
+        c = plan.signoff_cues(segs)
+        W = plan.words(segs["signoff"])
+        at = lambda i: W[i]["t"]
+        self.assertAlmostEqual(c["url"], round(at(13) - 0.05, 3))   # "litmus" of "litmus report"
+        self.assertLess(c["url"], c["dot"]); self.assertLess(c["dot"], c["follow"]); self.assertLess(c["follow"], c["facts"])
+        self.assertAlmostEqual(c["facts"], round(at(21), 3))
+        cap = plan.captions_signoff_lead(segs, c)
+        self.assertEqual(cap[0]["t"], "Some headlines are facts. Some are opinions. Litmus shows you which is which.")
+        self.assertLessEqual(cap[0]["b"], c["url"] + 0.06)
+
+    def test_plain_signoff_is_not_captioned(self):
+        segs = {"signoff": {"vs": 10.0, "start": 10.0, "iv": [[0, 3, "The full story is at litmus report dot com."]]}}
+        c = plan.signoff_cues(segs)
+        self.assertEqual(plan.captions_signoff_lead(segs, c), [])
+        self.assertAlmostEqual(c["url"], plan.resolve("litmus-0.05", "signoff", segs))
+
     def test_plain_signoff_has_no_follow_cue(self):
         segs = {"signoff": {"vs": 10.0, "start": 10.0, "iv": [[0, 3, "The full story is at litmus report dot com."]]}}
         c = plan.signoff_cues(segs)
@@ -267,6 +289,18 @@ class Acronyms(unittest.TestCase):
             self.assertEqual(cp.acronym_problems(ok, d), [])
 
 
+class QuotedQuote(unittest.TestCase):
+    def test_quote_with_inner_quotes_matches(self):
+        # 12-20: a justFacts line carrying Massie's words in quotation marks never matched the JSON-escaped page
+        p, html = mini()
+        line = 'Massie said: "maybe she worked for some of these people."'
+        html = html.replace('"title": "Senate passes the bill"', '"title": "Senate passes the bill", "note": ' + json.dumps(line))
+        p["beats"][2]["show"].append({"quote": line, "in": "start", "out": "end"})
+        self.assertFalse(any("maybe she worked" in e for e in cp.check(p, html)[0]))
+        p["beats"][2]["show"][-1]["quote"] = 'Massie said: "she worked for some of these people."'
+        self.assertTrue(any("not on the page word for word" in e for e in cp.check(p, html)[0]))
+
+
 class PlayedDown(unittest.TestCase):
     def test_required(self):
         p, _ = mini(); del p["played_down"]; self.assertTrue(any("played_down" in e for e in cp.check(p)[0]))
@@ -283,6 +317,19 @@ class PlayedDown(unittest.TestCase):
         self.assertTrue(any("no played-down count" in e for e in cp.check(p, bare)[0]))
         p["played_down"] = {"n": 2, "of": 2}
         self.assertTrue(any("but the page says 1 of 2" in e for e in cp.check(p, html)[0]))
+
+    def test_zero_is_a_count(self):
+        p, html = mini()
+        p["played_down"] = {"n": 0, "of": 2}
+        p["beats"][2]["line"] = p["beats"][2]["line"].replace("One of two played it down.", "Zero of two played it down.")
+        for it in p["beats"][2]["show"]:
+            for k in ("strip", "quote"):
+                if k in it: it[k] = it[k].replace("1 of 2", "0 of 2")
+        self.assertEqual([e for e in cp.check(p)[0] if "played" in e], [])
+        self.assertTrue(any("but the page says 1 of 2" in e for e in cp.check(p, html)[0]))
+        self.assertEqual(cp.page_played_down({"bodyHtml": "<p>0 of 25 reports played something down</p>"}), (0, 25))
+        p["played_down"] = {"n": 0, "of": 0}
+        self.assertTrue(any("of > 0" in e for e in cp.check(p)[0]))
 
     def test_body_fallback_and_waiver(self):
         self.assertEqual(cp.page_played_down({"bodyHtml": "<p>14 of 31 reports played it down</p>"}), (14, 31))
