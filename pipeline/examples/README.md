@@ -16,6 +16,8 @@ Built 2026-12-03 for Max's ruling on the always-on pipeline: the Scout picks on 
 
 **interview-good.md** and **interview-bad.md** (2026-12-19, Max: "we need to add one-shots and anti-patterns to this skill"). Five live interview Shorts and what each teaches (footage, whole question, meter dashboard, punchline title), then five anti-patterns from the Massie vs Melania thread: quote cards for an interview, a bespoke renderer with hand-picked underlines, rendering before the frame was agreed, a hand-written verdict, the insinuation as the hook. Read by producer.md before step 0.
 
+**top5-good.md** and **top5-bad.md** (2026-12-20, Max: "this is a new format... add lessons and one-shots and anti-patterns"). The weekly top 5 Short: cold open, anchor names each story, verbatim clip, the read's marks on both hot headlines, the played-down line; then eleven anti-patterns from that day's four cuts, each tied to its check (`tools/top5_check.py`, `tools/av_sync.py`). Read by `prompts/top5-weekly.md`.
+
 ## Gaps: where the record is too thin, so ask Max for more
 
 1. **Scout good examples rest on two stories and one hearing.** Five published examples, but four come from the Huang hearing on one day, and all are hostile questioning of one witness. There is no published example of a TV interview other than Hassett, none of a Democrat answering, none of a press briefing, and none where the meter read mostly straight. The Scout has no example of balance across sides. Ask Max for 3 to 5 exchanges he would have wanted, ideally from a different party and format.

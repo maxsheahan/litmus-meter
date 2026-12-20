@@ -1,0 +1,467 @@
+{
+ "date": "2026-12-20",
+ "total_s": 178.493,
+ "cold_open": {
+  "end": 9.97
+ },
+ "open": {
+  "text": "This week's top five stories, ranked by how many outlets covered them.",
+  "at": 10.1,
+  "end": 14.41
+ },
+ "close": {
+  "text": "Every story had a calm telling and a hot one. Litmus shows you which is which, at litmus report dot com. Follow Litmus for next week's top five.",
+  "at": 167.4,
+  "end": 177.49
+ },
+ "slots": [
+  {
+   "n": 5,
+   "name": {
+    "text": "Number five: JD Vance, booed at AmericaFest.",
+    "at": 14.85,
+    "end": 18.96
+   },
+   "clip": {
+    "at": 19.26,
+    "dur": 5.967,
+    "last_word": 5.64,
+    "captions": [
+     [
+      0,
+      2.85,
+      "And I see a few of them out there chanting right now."
+     ],
+     [
+      2.85,
+      5.95,
+      "Why don't you get your a-- on up here and speak for yourself?"
+     ]
+    ],
+    "source": "vance-cut.mov",
+    "ss": 0,
+    "who": "Vice President JD Vance"
+   },
+   "voice": {
+    "text": "From the left, The Daily Beast: Vance's MAGA Meltdown Sparks Grim Predictions. From the right, Breitbart: Chaos in Arizona. Four reports left out that hecklers booed him and chanted, Never Vance.",
+    "at": 25.43,
+    "end": 40.23
+   },
+   "cards_list": [
+    {
+     "outlet": "BBC",
+     "lean": "center",
+     "heat": 1,
+     "title": "Vance calls out hecklers as he's booed at conservative conference",
+     "read_quotes": [],
+     "marks": []
+    },
+    {
+     "outlet": "The Daily Beast",
+     "lean": "left",
+     "heat": 4.3,
+     "title": "Vance’s MAGA Meltdown Sparks Grim Predictions for His Future",
+     "read_quotes": [
+      "MAGA Meltdown Sparks Grim Predictions",
+      "NO CHANCE VANCE",
+      "standing awkwardly onstage",
+      "in a quivering voice"
+     ],
+     "marks": [
+      {
+       "p": "MAGA Meltdown Sparks Grim Predictions",
+       "k": "hot"
+      }
+     ]
+    },
+    {
+     "outlet": "Breitbart",
+     "lean": "right",
+     "heat": 2.9,
+     "title": "Chaos in Arizona at Turning Point Event as JD Vance Mixes It Up with Heckler: ‘Get Your Ass on up Here’",
+     "read_quotes": [
+      "Chaos in Arizona",
+      "cowering at the offer",
+      "a passionate Vance"
+     ],
+     "marks": [
+      {
+       "p": "Chaos in Arizona",
+       "k": "hot"
+      }
+     ]
+    }
+   ],
+   "outlets": 16,
+   "played_down": [
+    4,
+    20
+   ],
+   "left_out": "That hecklers booed him and chanted “Never Vance.”"
+  },
+  {
+   "n": 4,
+   "name": {
+    "text": "Number four: Thomas Massie on Melania Trump and the Epstein files.",
+    "at": 40.68,
+    "end": 45.59
+   },
+   "clip": {
+    "at": 45.89,
+    "dur": 7.667,
+    "last_word": 7.38,
+    "captions": [
+     [
+      0,
+      3.6,
+      "I think there's something really embarrassing"
+     ],
+     [
+      3.6,
+      7.65,
+      "to Melania in there, and Trump doesn't want that out."
+     ]
+    ],
+    "source": "massie.mp4",
+    "ss": 26.3,
+    "who": "Rep. Thomas Massie (R-Ky.)"
+   },
+   "voice": {
+    "text": "From the left, The Daily Beast: Trump Posts Arch AI Slop. From the right, Townhall: Melania Trump Blasts Massie. Fifteen reports left out that the files already released hold an email she sent Jih-lane Maxwell.",
+    "at": 53.75,
+    "end": 69.77
+   },
+   "cards_list": [
+    {
+     "outlet": "BBC",
+     "lean": "center",
+     "heat": 1,
+     "title": "First Lady Melania Trump calls Republican's Epstein allegations 'lies'",
+     "read_quotes": [],
+     "marks": [
+      {
+       "p": "lies",
+       "k": "cool"
+      }
+     ]
+    },
+    {
+     "outlet": "The Daily Beast",
+     "lean": "left",
+     "heat": 4.4,
+     "title": "Trump Posts Arch AI Slop as Melania Battles Epstein Claims",
+     "read_quotes": [
+      "Arch AI Slop",
+      "daydreaming about one of his court-blocked D.C. vanity projects",
+      "MONUMENTAL DISTRACTION",
+      "bizarre Epstein-related briefing"
+     ],
+     "marks": [
+      {
+       "p": "Arch AI Slop",
+       "k": "hot"
+      }
+     ]
+    },
+    {
+     "outlet": "Townhall",
+     "lean": "right",
+     "heat": 3.0,
+     "title": "Melania Trump Blasts Massie Over Epstein Files Claim: 'Learn to Tell the Truth'",
+     "read_quotes": [
+      "torched",
+      "Blasts"
+     ],
+     "marks": [
+      {
+       "p": "Blasts",
+       "k": "hot"
+      }
+     ]
+    }
+   ],
+   "outlets": 23,
+   "played_down": [
+    16,
+    25
+   ],
+   "left_out": "That the released files hold an email she sent Ghislaine Maxwell."
+  },
+  {
+   "n": 3,
+   "name": {
+    "text": "Number three: President Trump, to the G20.",
+    "at": 70.22,
+    "end": 73.68
+   },
+   "clip": {
+    "at": 73.98,
+    "dur": 12.062,
+    "last_word": 11.86,
+    "captions": [
+     [
+      0,
+      2.8,
+      "But they're generally great, a few of them I do not like,"
+     ],
+     [
+      2.8,
+      4.6,
+      "I must be honest with you."
+     ],
+     [
+      4.6,
+      7.6,
+      "There are a few I don't respect, even in the slightest,"
+     ],
+     [
+      7.6,
+      12.55,
+      "but I will say most of them are unbelievable people."
+     ]
+    ],
+    "source": "6409734420112.mp4",
+    "ss": 15.65,
+    "who": "President Trump"
+   },
+   "voice": {
+    "text": "From the left, The Daily Beast: This Is the Kremlin Monster Trump's Goons Shamelessly Sucked Up To. From the right, the New York Post: Russia gloats as JD Vance, Marco Rubio yuk it up with Sergey Lavrov. Six reports kept Trump's line out of the headline and the opening.",
+    "at": 86.25,
+    "end": 105.01
+   },
+   "cards_list": [
+    {
+     "outlet": "The Hill",
+     "lean": "center",
+     "heat": 1,
+     "title": "Trump tells G20 leaders he doesn’t respect some of them ‘even in the slightest’",
+     "read_quotes": [],
+     "marks": [
+      {
+       "p": "even in the slightest",
+       "k": "cool"
+      }
+     ]
+    },
+    {
+     "outlet": "The Daily Beast",
+     "lean": "left",
+     "heat": 4.8,
+     "title": "This Is the Kremlin Monster Trump’s Goons Shamelessly Sucked Up To",
+     "read_quotes": [
+      "This Is the Kremlin Monster Trump’s Goons Shamelessly Sucked Up To",
+      "his Mar-a-Lago merrymaking with Trump’s top goons",
+      "the Kremlinesque move"
+     ],
+     "marks": [
+      {
+       "p": "This Is the Kremlin Monster Trump’s Goons Shamelessly Sucked Up To",
+       "k": "hot"
+      }
+     ]
+    },
+    {
+     "outlet": "New York Post",
+     "lean": "right",
+     "heat": 2.4,
+     "title": "Russia gloats as JD Vance, Marco Rubio yuk it up with Sergey Lavrov at G20 summit",
+     "read_quotes": [
+      "Russia gloats as JD Vance, Marco Rubio yuk it up with Sergey Lavrov",
+      "Putin bizarrely tried to claim",
+      "he whined"
+     ],
+     "marks": [
+      {
+       "p": "Russia gloats as JD Vance, Marco Rubio yuk it up with Sergey Lavrov",
+       "k": "hot"
+      }
+     ]
+    }
+   ],
+   "outlets": 23,
+   "played_down": [
+    9,
+    28
+   ],
+   "left_out": "His remark that he did not respect some leaders, from the headline and opening."
+  },
+  {
+   "n": 2,
+   "name": {
+    "text": "Number two: Commerce Secretary Howard Lutnick, and Senator John Kennedy.",
+    "at": 105.47,
+    "end": 110.42
+   },
+   "clip": {
+    "at": 110.72,
+    "dur": 14.267,
+    "last_word": 13.92,
+    "captions": [
+     [
+      0,
+      3.4,
+      "Kennedy: So, so it's President Biden's fault?"
+     ],
+     [
+      3.4,
+      8.15,
+      "Lutnick: Well, I don't know why they were so starstruck by Jensen Huang."
+     ],
+     [
+      8.15,
+      11.2,
+      "Lutnick: This department was not."
+     ],
+     [
+      11.2,
+      14.25,
+      "Kennedy: So, so President Biden ate your homework."
+     ]
+    ],
+    "source": "ken.mp4",
+    "ss": 25.1,
+    "who": "Sen. John Kennedy and Howard Lutnick"
+   },
+   "voice": {
+    "text": "From the left, HuffPost: Lutnick Tries Every Excuse Under The Sun. From the right, RedState: Apparently Nobody Told the Attorney General. Two reports left out that Senator Andy Kim called on him to resign.",
+    "at": 125.18,
+    "end": 140.43
+   },
+   "cards_list": [
+    {
+     "outlet": "The Daily Signal",
+     "lean": "center-right",
+     "heat": 1,
+     "title": "Lutnick Says Alleged Chinese Spy Indictment Coming",
+     "read_quotes": [],
+     "marks": []
+    },
+    {
+     "outlet": "HuffPost",
+     "lean": "left",
+     "heat": 4.4,
+     "title": "Lutnick Tries Every Excuse Under The Sun During Combative Senate Hearing",
+     "read_quotes": [
+      "Lutnick Tries Every Excuse Under The Sun",
+      "the ever-combative Lutnick deflected blame, lashed out and and crashed out",
+      "Lutnick whined"
+     ],
+     "marks": [
+      {
+       "p": "Lutnick Tries Every Excuse Under The Sun",
+       "k": "hot"
+      }
+     ]
+    },
+    {
+     "outlet": "RedState",
+     "lean": "right",
+     "heat": 4.1,
+     "title": "Lutnick Says the Indictments Are Coming, but Apparently Nobody Told the Attorney General",
+     "read_quotes": [
+      "Apparently Nobody Told the Attorney General",
+      "the guy in charge of that sort of thing",
+      "Left hand, meet right hand.",
+      "Curiouser and curiouser."
+     ],
+     "marks": [
+      {
+       "p": "Apparently Nobody Told the Attorney General",
+       "k": "hot"
+      }
+     ]
+    }
+   ],
+   "outlets": 26,
+   "played_down": [
+    4,
+    33
+   ],
+   "left_out": "That Senator Andy Kim called on Lutnick to resign."
+  },
+  {
+   "n": 1,
+   "name": {
+    "text": "And number one: Congress overrides President Trump's veto of the Epstein files law.",
+    "at": 140.88,
+    "end": 146.59
+   },
+   "clip": {
+    "at": 146.89,
+    "dur": 3.5,
+    "last_word": 3.1,
+    "captions": [
+     [
+      0,
+      3.5,
+      "The objection of the President to the contrary notwithstanding."
+     ]
+    ],
+    "source": "house-override-20261217.mp4",
+    "ss": 31.8,
+    "who": "U.S. House · Dec. 17"
+   },
+   "voice": {
+    "text": "From the left, Jezebel: Congress to Trump: Take Your Epstein Veto and Shove It. From the right, RedState: Trump Eviscerates Massie. Thirteen reports left out the vote counts, 415 to 5 and 98 to 1.",
+    "at": 150.59,
+    "end": 166.9
+   },
+   "cards_list": [
+    {
+     "outlet": "Fox News",
+     "lean": "right",
+     "heat": 1,
+     "title": "Trump vetoes Epstein files bill, calls legislation 'unconstitutional'",
+     "read_quotes": [],
+     "marks": [
+      {
+       "p": "unconstitutional",
+       "k": "cool"
+      }
+     ]
+    },
+    {
+     "outlet": "Jezebel",
+     "lean": "left",
+     "heat": 5,
+     "title": "Congress to Trump: Take Your Epstein Veto and Shove It",
+     "read_quotes": [
+      "Congress to Trump: Take Your Epstein Veto and Shove It",
+      "an army of rabid Trump supporters",
+      "mission to lick Trump’s boots",
+      "like a petulant child"
+     ],
+     "marks": [
+      {
+       "p": "Congress to Trump: Take Your Epstein Veto and Shove It",
+       "k": "hot"
+      }
+     ]
+    },
+    {
+     "outlet": "RedState",
+     "lean": "right",
+     "heat": 3.0,
+     "title": "'Like a Dog': Trump Eviscerates Massie in First Comments After Epstein Veto Defeat",
+     "read_quotes": [
+      "Trump Eviscerates Massie",
+      "Well, that certainly didn't take long.",
+      "provisions tucked into the legislation"
+     ],
+     "marks": [
+      {
+       "p": "Trump Eviscerates Massie",
+       "k": "hot"
+      }
+     ]
+    }
+   ],
+   "outlets": 45,
+   "played_down": [
+    15,
+    117
+   ],
+   "left_out": "The House and Senate vote counts: 415‑5 and 98‑1."
+  }
+ ]
+}
