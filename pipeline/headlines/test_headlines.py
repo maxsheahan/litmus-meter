@@ -331,6 +331,14 @@ class PlayedDown(unittest.TestCase):
         p["played_down"] = {"n": 0, "of": 0}
         self.assertTrue(any("of > 0" in e for e in cp.check(p)[0]))
 
+    def test_rendered_count_is_page_text(self):
+        # 12-20 spine A: "5 of 25 say what the files ..." is printed by the page's script ({{count:files}} of {{N}}),
+        # so it is in the rendered text only; a stat chip quoting it must still match the page word for word
+        dd = {"bodyHtml": "<p><b>{{count:files}} of {{N}}</b> say what the files already released hold about her</p>"}
+        self.assertNotIn(cp.norm("5 of 25 say what"), cp.page_blob(dd, {}))
+        self.assertIn(cp.norm("5 of 25 say what"), cp.page_blob(dd, {}, "5 of 25 say what the files already released hold about her"))
+        self.assertIn(cp.norm('Massie said: "maybe'), cp.page_blob({"x": 'Massie said: "maybe she"'}, {}))
+
     def test_body_fallback_and_waiver(self):
         self.assertEqual(cp.page_played_down({"bodyHtml": "<p>14 of 31 reports played it down</p>"}), (14, 31))
         p, html = mini(); p["played_down"] = {"waived": "old"}

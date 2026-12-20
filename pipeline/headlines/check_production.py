@@ -439,15 +439,20 @@ def count_problems(prod, page_text):
     return out
 
 
+def page_blob(dd, story, shown=""):
+    """The page's words for the word-for-word checks: its data (\\" unescaped, so a line that carries a quotation such as
+    the 12-20 justFacts 'Massie said: "maybe ..."' matches) plus its rendered text, because the page's own script fills
+    {{count:x}} tokens and "5 of 25 say what the files already released hold" exists only there (12-20 spine A)."""
+    return norm(json.dumps([dd, story], ensure_ascii=False).replace('\\"', '"')) + " " + norm(shown or "")
+
+
 def check_page(prod, html, warns, private=None):
     errs = []
     E = errs.append
     dd, story = page_data(html)
     # unescape \" so a page line that carries a quotation (12-20 justFacts: Massie said: "maybe ...") can match word for word
-    blob = norm(json.dumps([dd, story], ensure_ascii=False).replace('\\"', '"'))
-    # the page's own script fills {{count:x}} tokens, so "5 of 25 say ..." exists only in the rendered text (12-20 spine A)
     shown = rendered_text(html)
-    blob += " " + norm(shown)
+    blob = page_blob(dd, story, shown)
     members = story.get("members", [])
     pp, pd = page_played_down(dd, html, story), prod.get("played_down", {})
     if pp is None: E("the page carries no played-down count (dd.playedDown {n, of} or 'N of M ... played it down' in the body): fix the Deep Dive page, never the video; the run stops here")
