@@ -2,7 +2,8 @@
  "id": "deepdive-massie-maybe-2026-12-20",
  "date": "2026-12-20",
  "played_down": {
-  "waived": "Spine A (Max 8:42 AM PT): the page's 0 of 25 contradicts the files count (20 reports left out what the files hold). Left out of the video by the recommended default; exemption in REPORT.md."
+  "n": 16,
+  "of": 25
  },
  "title": {
   "lines": [
@@ -18,7 +19,7 @@
   "why": "dared him to quote a single passage"
  },
  "page": {
-  "html": "/tmp/dd/dd.html"
+  "html": "/tmp/dd2/dd.html"
  },
  "rulings": "rulings.json",
  "graphics": {
@@ -96,12 +97,12 @@
      "out": "end"
     },
     {
-     "quote": "Congress overrode Trump's veto of the Epstein Files Transparency Act II on Dec. 17. The House voted 415 to 5 and the Senate voted 98 to 1.",
+     "quote": "Congress overrode Trump's veto of the Epstein Files Transparency Act II on Dec. 17. The law lets survivors, lawmakers and state attorneys general sue the Justice Department.",
      "in": "worked+0.2",
      "out": "end"
     },
     {
-     "quote": "No report we read quotes a passage from the Epstein files that backs Massie's remark. BBC and Breitbart say he offered no evidence.",
+     "quote": "No report we read quotes a passage from the Epstein files that backs Massie's remark. Reports say he suggested or speculated; BBC and Breitbart say he offered no evidence.",
      "in": "worked+0.2",
      "out": "end"
     }
@@ -109,7 +110,7 @@
   },
   {
    "id": "b2",
-   "line": "Every report carried her dare. Twenty-five of twenty-five. So what do the files say?",
+   "line": "Every report carried her dare. So what do the files say?",
    "show": [
     {
      "quote": "Quote a single passage that proves your point about me.",
@@ -119,7 +120,46 @@
     },
     {
      "strip": "25 of 25 carried her dare",
-     "in": "twenty-0.1",
+     "in": "so-0.1",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "line": "The Hill and ZeroHedge tell you what the files already hold. She is mentioned. Her email to Ghislaine Maxwell turned up in the Justice Department's release. She called it casual correspondence. She has not been accused of wrongdoing.",
+   "show": [
+    {
+     "strip": "What the files hold",
+     "in": "start",
+     "out": "end"
+    },
+    {
+     "quote": "The Hill reports she is mentioned in the released Epstein files and has not been accused of wrongdoing.",
+     "in": "start",
+     "out": "her-0.1"
+    },
+    {
+     "quote": "She called her emailed reply to Maxwell, which turned up in the Justice Department's Epstein release, \"casual correspondence",
+     "cite": "ZeroHedge",
+     "in": "her-0.1",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "line": "Five of twenty-five told you that. Sixteen of twenty-five played something down.",
+   "show": [
+    {
+     "stat": "5 of 25",
+     "label": "say what the files already released hold",
+     "in": "start",
+     "out": "end"
+    },
+    {
+     "strip": "16 of 25 reports played something down",
+     "in": "sixteen-0.1",
      "out": "end"
     }
    ]
@@ -128,6 +168,11 @@
    "id": "b1",
    "line": "RedState ran hot: nasty implications. The Daily Beast: a stunning claim she worked for Epstein. The BBC stayed calm. Read only the Beast, and you'd think it was fact. He said maybe.",
    "show": [
+    {
+     "strip": "How hot it ran",
+     "in": "start",
+     "out": "end"
+    },
     {
      "g": "redstate",
      "in": "start",
@@ -160,33 +205,9 @@
    ]
   },
   {
-   "id": "b3",
-   "line": "The Hill and ZeroHedge tell you what the files already hold. She is mentioned. Her email to Ghislaine Maxwell turned up in the Justice Department's release. She called it casual correspondence. She has not been accused of wrongdoing.",
-   "show": [
-    {
-     "quote": "The Hill reports she is mentioned in the released Epstein files and has not been accused of wrongdoing.",
-     "in": "start",
-     "out": "her-0.1"
-    },
-    {
-     "quote": "She called her emailed reply to Maxwell, which turned up in the Justice Department's Epstein release, \"casual correspondence",
-     "cite": "ZeroHedge",
-     "in": "her-0.1",
-     "out": "end"
-    }
-   ]
-  },
-  {
    "id": "b5",
-   "line": "Five of twenty-five reports told you that. So every report told you her dare. Five told you what the files say.",
-   "show": [
-    {
-     "stat": "5 of 25",
-     "label": "say what the files already released hold",
-     "in": "start",
-     "out": "dare-0.1"
-    }
-   ]
+   "line": "Her dare: every report. The files: five.",
+   "show": []
   }
  ],
  "closing": {
@@ -195,15 +216,16 @@
    "lines": [
     "Her dare:",
     "every report.",
-    "The files: five."
+    "The files:",
+    "five."
    ],
-   "hot": 2,
-   "in": "dare-0.05"
+   "hot": 3,
+   "in": "every-0.05"
   },
   "echo": {
    "text": "Quote a single passage that proves your point about me.",
    "cite": "Melania Trump · on X, Dec. 19",
-   "in": "dare-0.05"
+   "in": "start"
   }
  },
  "signoff": {
@@ -268,5 +290,8 @@
    "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-massie-maybe-20261220/Melania-Trump.jpg",
    "name_card": true
   }
- ]
+ ],
+ "say": {
+  "Ghislaine": "Jih-lane"
+ }
 }

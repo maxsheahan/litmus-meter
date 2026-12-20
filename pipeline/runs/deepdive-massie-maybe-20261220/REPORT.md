@@ -40,3 +40,10 @@ status: built, held, not uploaded (this account has no YouTube client secret; Ma
 - Departures from the script, each forced by a gate: title lines "What do the / files say about / Melania Trump?" (3 lines max, must name her) and b0 voice matches; facts adds "Reports say he offered no evidence." and "...passage from the files." (the who/facts screens need 17.4 s of hold) and shows all 5 page fact lines (gate: word for word); b2 (dare) moved before the cards and ends "So what do the files say?" (gate: a spine question after facts, before cards); b3 opener "The Hill and ZeroHedge tell you what the files already hold." and b1 "Read only the Beast, and you'd think it was fact." (90 s cap); b4 merged into b5 with a "5 of 25 say what the files already released hold" stat chip; payoff 3 lines "Her dare: / every report. / The files: five." on a dark card with the full dare as echo (fill was 17%).
 - No underline on "release" in the ZeroHedge quote (quote items carry no highlight); The Hill quote is the page's who-line, not the "...but has not been accused" snip (hold time).
 - Code: check_production matches page quotes/stats against the rendered page too ({{count:x}} tokens); stage.html puts the payoff on the dark card on teal/orange/cream.
+
+## v6 (Max 9:28 AM PT notes)
+- Page updated (litmus-private PR 294): 16 of 25 played something down. Played-down voiced + shown in b4; no exemption, check_production PASS against /tmp/dd2/dd.html (live build).
+- "Ghislaine" voiced "Jih-lane" via production.json `say` (voice.py; captions keep the spelling).
+- Order: facts, dare + question, what the files hold, the count, heat cards, close ("Her dare: every report. The files: five.").
+- Labels: strips "What the files hold", "How hot it ran". Payoff no longer on a dark plate; echo is a cream quote card on mid-tone grounds.
+- 89.78 s incl. 4.5 s cold open; checks PASS.

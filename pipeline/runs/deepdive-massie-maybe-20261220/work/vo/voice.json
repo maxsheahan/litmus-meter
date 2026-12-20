@@ -53,31 +53,82 @@
   },
   {
    "seg": "b2",
-   "text": "Every report carried her dare. Twenty-five of twenty-five. So what do the files say?",
+   "text": "Every report carried her dare. So what do the files say?",
    "cached": true,
-   "secs": 6.807,
+   "secs": 4.59,
    "iv": [
     [
      0.0,
-     2.1,
+     2.145,
      "Every report carried her dare."
     ],
     [
-     2.458,
-     4.438,
-     "Twenty-five of twenty-five."
+     2.595,
+     4.59,
+     "So what do the files say?"
+    ]
+   ]
+  },
+  {
+   "seg": "b3",
+   "text": "The Hill and ZeroHedge tell you what the files already hold. She is mentioned. Her email to Ghislaine Maxwell turned up in the Justice Department's release. She called it casual correspondence. She has not been accused of wrongdoing.",
+   "cached": true,
+   "secs": 15.04,
+   "iv": [
+    [
+     0.0,
+     3.765,
+     "The Hill and ZeroHedge tell you what the files already hold."
     ],
     [
-     4.976,
-     6.807,
-     "So what do the files say?"
+     4.122,
+     5.172,
+     "She is mentioned."
+    ],
+    [
+     5.642,
+     9.741,
+     "Her email to Ghislaine Maxwell turned up in the Justice Department's release."
+    ],
+    [
+     10.114,
+     10.699,
+     "She called it casual correspondence."
+    ],
+    [
+     10.912,
+     12.404,
+     "She"
+    ],
+    [
+     12.774,
+     15.04,
+     "has not been accused of wrongdoing."
+    ]
+   ]
+  },
+  {
+   "seg": "b4",
+   "text": "Five of twenty-five told you that. Sixteen of twenty-five played something down.",
+   "cached": false,
+   "secs": 5.274,
+   "iv": [
+    [
+     0.0,
+     2.049,
+     "Five of twenty-five told you that."
+    ],
+    [
+     2.478,
+     5.274,
+     "Sixteen of twenty-five played something down."
     ]
    ]
   },
   {
    "seg": "b1",
    "text": "RedState ran hot: nasty implications. The Daily Beast: a stunning claim she worked for Epstein. The BBC stayed calm. Read only the Beast, and you'd think it was fact. He said maybe.",
-   "cached": false,
+   "cached": true,
    "secs": 14.395,
    "iv": [
     [
@@ -118,58 +169,30 @@
    ]
   },
   {
-   "seg": "b3",
-   "text": "The Hill and ZeroHedge tell you what the files already hold. She is mentioned. Her email to Ghislaine Maxwell turned up in the Justice Department's release. She called it casual correspondence. She has not been accused of wrongdoing.",
-   "cached": false,
-   "secs": 15.012,
-   "iv": [
-    [
-     0.0,
-     3.624,
-     "The Hill and ZeroHedge tell you what the files already hold."
-    ],
-    [
-     4.058,
-     5.128,
-     "She is mentioned."
-    ],
-    [
-     5.587,
-     9.661,
-     "Her email to Ghislaine Maxwell turned up in the Justice Department's release."
-    ],
-    [
-     10.099,
-     12.372,
-     "She called it casual correspondence."
-    ],
-    [
-     12.754,
-     15.012,
-     "She has not been accused of wrongdoing."
-    ]
-   ]
-  },
-  {
    "seg": "b5",
-   "text": "Five of twenty-five reports told you that. So every report told you her dare. Five told you what the files say.",
+   "text": "Her dare: every report. The files: five.",
    "cached": true,
-   "secs": 7.689,
+   "secs": 4.185,
    "iv": [
     [
      0.0,
-     2.433,
-     "Five of twenty-five reports told you that."
+     0.691,
+     "Her dare:"
     ],
     [
-     2.87,
-     5.205,
-     "So every report told you her dare."
+     1.091,
+     2.073,
+     "every report."
     ],
     [
-     5.595,
-     7.689,
-     "Five told you what the files say."
+     2.412,
+     3.164,
+     "The files:"
+    ],
+    [
+     3.515,
+     4.185,
+     "five."
     ]
    ]
   },
@@ -207,5 +230,5 @@
    ]
   }
  ],
- "billed": 183
+ "billed": 35
 }
