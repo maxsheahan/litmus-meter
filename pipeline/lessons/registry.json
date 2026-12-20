@@ -2510,6 +2510,60 @@
     "deep-dive",
     "videos"
    ]
+  },
+  {
+   "id": "2026-12-20-the-weekly-top-5-short-names-each-story",
+   "title": "The weekly top 5 Short names each story in the anchor voice and marks every hot headline from the read",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/top5_check.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_top5_check.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/prompts/top5-weekly.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "shorts",
+    "top5-weekly"
+   ],
+   "note": "top5_check.py on production.json (make_production.py) fails late narrator, unnamed story, clip cut off, unmarked hot card, hand-picked mark, cards over music, over 3:00"
+  },
+  {
+   "id": "2026-12-20-a-clip-cut-from-separate-video-and-audio",
+   "title": "A clip cut from separate video and audio streams is checked against the whole source for sync",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/av_sync.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_av_sync.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/prompts/top5-weekly.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "shorts",
+    "top5-weekly"
+   ],
+   "note": "av_sync.py finds the clip's sound and picture in the whole source; fails past 0.1 s apart (Kennedy 12-20 was 10.1 s)"
   }
  ]
 }

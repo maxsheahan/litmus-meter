@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<!-- top5 Short v3 (narrator names each story, reads the left and right hot headlines with page-read marks; Max 12-20 10:38 AM). From v2 card screens (clip + anchor voice, Max 12-20 10:19 AM). Derived from top5-stories: the weekly top 5 stories countdown (Max 2026-12-20: ranked by how many outlets covered each story).
+     Per slot: number, the event in plain words, outlet count, faces and names, three verbatim headline cards with heat
+     (calmest, hottest left, hottest right; outlet's own Opinion/Roundup label shown), the page's played-down count.
+     Hits on the Straight bed's beat grid (page t=0 sits at bed 4.4 s, after the countdown intro). Music only, no narrator.
+     setData(d) -> seconds, frame(t). -->
+<html><head><meta charset=utf-8>
+<style>
+@font-face{font-family:A;src:url(FONTS/archivo/files/archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:N;font-weight:500;src:url(FONTS/newsreader/files/newsreader-latin-500-normal.woff2)}
+@font-face{font-family:I;font-weight:600;src:url(FONTS/instrument-sans/files/instrument-sans-latin-600-normal.woff2)}
+:root{--ink:#1E1F22;--paper:#F1F0ED;--down:#2F7F86;--up:#C05A16;--mute:#63646A}
+[hidden]{display:none!important}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#23252a;color:var(--paper)}
+#bg{position:absolute;inset:-80px;background:radial-gradient(ellipse at 30% 30%,#4a4c52 0,#2c2e33 50%,#1b1c20 100%)}
+#tint{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse at 50% 35%,var(--tc,#C05A16) 0,transparent 70%)}
+.seg{position:absolute;inset:0;opacity:0}
+.mk{display:flex;align-items:center;gap:12px;font-family:A;font-weight:900;font-size:30px;letter-spacing:.2em}
+.ramp{display:flex;gap:5px;align-items:flex-end}.ramp i{width:10px;height:28px;border-radius:2px;transform-origin:50% 100%}
+#hd{position:absolute;left:60px;top:270px;width:800px;display:flex;align-items:flex-end;justify-content:space-between}
+#no{font-family:A;font-weight:900;font-stretch:72%;font-size:150px;line-height:.8;color:var(--up);text-transform:uppercase;transform-origin:0 100%}
+#oc{font-family:A;font-weight:900;font-stretch:80%;font-size:44px;background:var(--paper);color:var(--ink);padding:10px 18px 8px;text-transform:uppercase;letter-spacing:.03em;transform-origin:100% 100%;text-align:right;line-height:1}
+#oc small{display:block;font-size:24px;letter-spacing:.12em;color:var(--mute);margin-top:6px}
+#tt{position:absolute;left:60px;width:800px;top:420px;font-family:N;font-weight:500;font-size:56px;line-height:1.1}
+#ppl{position:absolute;left:60px;width:800px;display:flex;gap:26px}
+.pp{display:flex;align-items:center;gap:14px}
+.pp .f{width:96px;height:96px;border-radius:50%;background:center 20%/cover no-repeat #555;border:4px solid var(--paper)}
+.pp .n{font-family:A;font-weight:900;font-stretch:80%;font-size:32px;text-transform:uppercase;line-height:1}
+.pp .r{font-family:I;font-weight:600;font-size:24px;color:#cfcfcb;margin-top:4px}
+.mini{position:absolute;left:60px;width:800px;background:var(--paper);color:var(--ink);border-left:14px solid var(--ink);padding:12px 20px 14px}
+.mini .on{font-family:A;font-weight:900;font-stretch:78%;font-size:32px;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mini .on span small{font-family:I;font-weight:600;font-size:22px;color:var(--mute);text-transform:none;margin-left:10px;letter-spacing:0}
+.mini .on b{font-size:30px;color:#fff;padding:3px 12px;border-radius:4px;white-space:nowrap}
+.tg{display:inline-block;font-family:A;font-weight:900;font-size:20px;letter-spacing:.12em;background:var(--ink);color:var(--paper);padding:3px 8px;margin-left:10px;vertical-align:middle}
+.mini .h{font-family:N;font-weight:500;font-size:42px;line-height:1.1;margin-top:6px}
+.mini .bw{font-family:A;font-weight:900;font-size:20px;letter-spacing:.14em;color:var(--up);margin-top:8px}
+#pd{position:absolute;left:60px;width:800px;font-family:A;font-weight:900;font-stretch:80%;font-size:46px;text-transform:uppercase;color:var(--paper);border-left:14px solid var(--down);padding:4px 0 4px 18px}
+#lo{position:absolute;left:60px;width:800px;background:rgba(47,127,134,.22);border-left:14px solid var(--down);padding:10px 18px 12px}
+#lo .k{font-family:A;font-weight:900;font-size:22px;letter-spacing:.14em;color:#7fc4ca}
+#lo .t{font-family:N;font-weight:500;font-size:38px;line-height:1.12;margin-top:4px}
+#pd em{font-style:normal;color:#7fc4ca}
+.big{position:absolute;left:60px;width:800px;font-family:A;font-weight:900;font-stretch:72%;text-transform:uppercase;line-height:.95;font-size:96px}
+.hm{padding:0 2px;margin:0 -2px;border-radius:3px;background-repeat:no-repeat}
+.hm.hot{background-image:linear-gradient(#F3A06E,#F3A06E);background-position:0 70%;background-size:var(--w,0%) 62%}
+.hm.cool{background-image:linear-gradient(#2F7F86,#2F7F86);background-position:0 100%;background-size:var(--w,0%) 6px}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+</style></head><body>
+<div id=bg></div><div id=tint></div>
+<div class=seg id=srank hidden><div class=big id=rk style="top:620px"></div></div>
+<div class=seg id=sslot>
+  <div id=hd><div id=no></div><div id=oc></div></div>
+  <div id=tt></div><div id=ppl></div><div id=cards></div><div id=pd></div><div id=lo><div class=k id=lok></div><div class=t id=lot></div></div>
+</div>
+<div class=seg id=sclose><div class=big id=cl1 style="top:560px"></div><div class=big id=cl2 style="top:900px;color:var(--up)"></div></div>
+<div class=seg id=send>
+  <div style="position:absolute;left:60px;top:560px;width:800px;background:var(--paper);border-top:10px solid var(--ink);color:var(--ink);padding:18px 26px 24px">
+    <div class=mk style="color:var(--ink)"><span class=ramp id=ramp2></span><span>LITMUS</span></div>
+    <div id=endline style="margin-top:14px;font-family:A;font-weight:900;font-stretch:76%;text-transform:uppercase;line-height:.95;font-size:84px;transform-origin:0 50%">Follow for next week's top 5</div></div>
+  <div style="position:absolute;left:60px;top:1010px;font-family:A;font-weight:900;font-stretch:76%;font-size:104px;transform-origin:0 70%" id=endurl>litmusreport.com</div>
+</div>
+<div id=flash></div>
+<script>
+const RAMP=["#C0C9CE","#B7AE8E","#C1893C","#C05A16","#AD3118"];const $=id=>document.getElementById(id);
+$("ramp2").innerHTML=RAMP.map(c=>`<i style="background:${c}"></i>`).join("");
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const back=(x,s=2.2)=>{x=clamp(x)-1;return 1+x*x*((s+1)*x+s)};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const heatColor=h=>RAMP[Math.max(0,Math.min(4,Math.round(h)-1))];
+const BT=0.661,G0=0.031,B=k=>G0+k*BT-0.03;
+const LEAN={"left":"Left","center-left":"Center-left","center":"Center","center-right":"Center-right","right":"Right"};
+const WORD=n=>["zero","one","two","three","four","five"][n];
+const nw=s=>(String(s).match(/[A-Za-z0-9’']+/g)||[]).length;
+let D=null,T=[],TOTAL=0,laid=null;
+function fit(el,maxH,minPx){let fs=parseFloat(getComputedStyle(el).fontSize);while(el.getBoundingClientRect().height>maxH&&fs>minPx){fs-=2;el.style.fontSize=fs+"px";}}
+function markup(c){let s=esc(c.title);(c.marks||[]).forEach((m,j)=>{const p=esc(m.p);const i=s.indexOf(p);if(i<0)throw new Error("mark not in title: "+m.p);s=s.slice(0,i)+`<span class="hm ${m.k}" data-j=${j}>`+p+"</span>"+s.slice(i+p.length);});return s;}
+function miniHtml(c,i){const fg=c.heat<2.5?"#1E1F22":"#fff";return `<div class=mini id=m${i}><div class=on><span>${esc(c.outlet)}<small>${esc(LEAN[c.lean]||"")}</small>${c.tag?`<span class=tg>${esc(c.tag.toUpperCase())}</span>`:""}</span><b style="background:${heatColor(c.heat)};color:${fg}">Heat ${c.heat.toFixed(1)}</b></div><div class=h>${markup(c)}</div>${c.below?`<div class=bw>BELOW THE HEADLINE</div><div class=h style="font-size:38px">“${esc(c.below)}”</div>`:""}</div>`;}
+let LIM=1250;function lay(s){$("no").textContent="No. "+s.n;$("oc").innerHTML=`${s.outlets} outlets<small>${s.days?`over ${s.days} days`:"covered it"}</small>`;
+ $("tt").textContent=s.title;$("tt").style.fontSize="56px";fit($("tt"),200,44);let y=$("tt").getBoundingClientRect().bottom+26;
+ $("ppl").innerHTML=s.people.map(p=>`<div class=pp><div class=f style="background-image:url('${p[2]}')"></div><div><div class=n>${esc(p[0])}</div><div class=r>${esc(p[1])}</div></div></div>`).join("");$("ppl").style.top=y+"px";y+=96+30;
+ const box=$("cards"),y0=y;for(let fs=46;fs>=30;fs-=2){box.innerHTML="";let yy=y0;s.cards.forEach((c,i)=>{box.insertAdjacentHTML("beforeend",miniHtml(c,i));const e=box.lastElementChild;e.querySelectorAll(".h").forEach(h=>h.style.fontSize=(h.style.fontSize&&fs<38?fs:fs)+"px");e.style.top=yy+"px";yy+=e.getBoundingClientRect().height+18;});if(yy<=LIM){y=yy;break;}y=yy;}
+ $("pd").innerHTML=`<em>${s.pd[0]} of ${s.pd[1]}</em> reports played it down`;$("pd").style.top=(y+8)+"px";
+ $("lok").textContent=s.lok;$("lot").textContent=s.left;$("lot").style.fontSize="38px";fit($("lot"),130,30);$("lo").style.top=(y+8+$("pd").getBoundingClientRect().height+14)+"px";}
+window.setData=function(d){D=d;T=[];let t=0;const seg=(id,dur,x)=>{T.push({id,t0:t,t1:t+dur,x});t+=dur;};
+ $("rk").innerHTML=`Ranked by how many <span style="color:var(--up)">outlets</span> covered them`;
+ for(const g of d.order){if(g.id==="sslot"||g.id==="sname")seg(g.id,g.dur,d.slots.find(s=>s.n===g.n));else seg(g.id,g.dur,g);}
+ $("cl1").textContent=d.close[0];$("cl2").textContent=d.close[1];TOTAL=t;return TOTAL;};
+function inSeg(t,s){return t>=s.t0&&t<s.t1;}
+function slideIn(el,t,t0,dx,dy,dur=0.32){const k=back((t-t0)/dur,1.4);el.style.opacity=t>=t0?1:0;el.style.transform=`translate(${(dx*(1-k)).toFixed(1)}px,${(dy*(1-k)).toFixed(1)}px)`;}
+function pop(el,t,t0,from=1.4,dur=0.22){const k=(t-t0)/dur;if(k<0){el.style.opacity=0;return}el.style.opacity=clamp(k*3);el.style.transform=`scale(${(from+(1-from)*back(k,1.6)).toFixed(4)})`;}
+function kickAt(t,t0){const ks=t-t0,sh=ks>0&&ks<0.3?Math.sin(ks*70)*9*(1-ks/0.3):0;document.body.style.transform=`translate(${sh.toFixed(1)}px,${(sh*0.4).toFixed(1)}px)`;$("flash").style.opacity=ks>0&&ks<0.12?(0.14*(1-ks/0.12)).toFixed(3):0;}
+window.frame=function(t){if(!D)return;document.body.style.transform="";$("flash").style.opacity=0;$("tint").style.opacity=0;
+ document.querySelectorAll(".seg").forEach(e=>e.style.opacity=0);
+ for(const s of T){if(!inSeg(t,s))continue;const t0=s.t0;
+  if(s.id==="srank"){$("srank").style.opacity=1;slideIn($("rk"),t,t0+0.05,-900,0);}
+  else if(s.id==="sname"||s.id==="sslot"){$("sslot").style.opacity=1;if(laid!==s.x){lay(s.x);laid=s.x;}
+   const nm=s.id==="sname";
+   if(nm){pop($("no"),t,t0,1.8,0.26);kickAt(t,t0);slideIn($("oc"),t,t0+0.25,600,0);slideIn($("tt"),t,t0+0.25,0,80);slideIn($("ppl"),t,t0+0.5,-900,0);}
+   else{["no","oc","tt","ppl"].forEach(i=>{$(i).style.opacity=1;$(i).style.transform="";});}
+   const ch=[...$("cards").children];const arr=[0.05,s.x.arrL,s.x.arrR];
+   ch.forEach((e,j)=>{if(nm){e.style.opacity=0;return;}slideIn(e,t,t0+arr[j],j%2?900:-900,0);const c=e.querySelector("b");pop(c,t,t0+arr[j]+0.25,1.6,0.22);c.style.transformOrigin="100% 50%";
+     e.querySelectorAll(".hm").forEach(m=>{const mm=s.x.cards[j].marks[+m.dataset.j];const k=clamp((t-t0-mm.at)/mm.dur);m.style.setProperty("--w",(k*100).toFixed(1)+"%");});});
+   const hot=Math.max(...s.x.cards.map(c=>c.heat));
+   if(!nm&&t>t0+s.x.arrL){$("tint").style.setProperty("--tc",heatColor(hot));$("tint").style.opacity=(0.10+0.05*hot).toFixed(3);}
+   if(nm){$("pd").style.opacity=0;$("lo").style.opacity=0;}else{slideIn($("pd"),t,t0+s.x.pdAt,0,80);slideIn($("lo"),t,t0+s.x.loAt,0,80);}}
+  else if(s.id==="sclose"){$("sclose").style.opacity=1;slideIn($("cl1"),t,t0+0.2,-900,0);pop($("cl2"),t,t0+s.x.cl2At,1.4,0.24);$("cl2").style.transformOrigin="0 50%";kickAt(t,t0+s.x.cl2At);}
+  else if(s.id==="send"){$("send").style.opacity=1;[...$("ramp2").children].forEach((b,i)=>{const kk=back((t-t0-0.08-i*0.05)/0.18,2.6);b.style.transform=`scaleY(${Math.max(0,kk).toFixed(3)})`;});
+   pop($("endline"),t,t0+0.15,1.3,0.22);pop($("endurl"),t,t0+0.6,1.5,0.24);kickAt(t,t0+0.6);}
+ }};
+window.plan=()=>T.map(s=>({id:s.id,n:s.x&&s.x.n,start:+s.t0.toFixed(3),end:+s.t1.toFixed(3)}));
+</script></body></html>
