@@ -22,6 +22,15 @@ def probe(path):
     return s["width"], s["height"], float(n) / float(d), float(j["format"]["duration"])
 
 
+def audio_secs(path):
+    out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a:0", "-show_entries", "stream=duration", "-of", "csv=p=0", path],
+                         capture_output=True, text=True).stdout.strip()
+    try:
+        return float(out)
+    except ValueError:
+        return None
+
+
 def frame(path, t, w, h, size=(54, 96)):
     """A small grey frame at time t (raw bytes), for comparing pictures without numpy."""
     raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.3f}", "-i", path, "-frames:v", "1", "-vf",
@@ -51,8 +60,13 @@ def main():
         sys.exit("thumb_open: --hold must be over 0 and at most 1 s (the intro must still land on its beat)")
     vf = (f"[1:v]scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},setsar=1[t];"
           f"[0:v][t]overlay=0:0:enable='lt(t,{a.hold})'[v]")
+    # Massie lesson 19 ("duration changed", recurring): audio shorter than the video makes -shortest cut the video. Pad it with silence to the
+    # video's length (apad, then -t) instead of copying a short stream.
+    asec = audio_secs(a.video)
+    short_audio = asec is not None and asec < dur - 1.0 / fps
+    acodec = ["-af", "apad", "-c:a", "aac", "-b:a", "192k", "-t", f"{dur:.3f}"] if short_audio else ["-c:a", "copy"]
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a.video, "-loop", "1", "-framerate", f"{fps:g}", "-i", a.thumb,
-                    "-filter_complex", vf, "-map", "[v]", "-map", "0:a?", "-c:a", "copy", "-c:v", "libx264", "-crf", "18",
+                    "-filter_complex", vf, "-map", "[v]", "-map", "0:a?", *acodec, "-c:v", "libx264", "-crf", "18",
                     "-preset", "medium", "-pix_fmt", "yuv420p", "-r", f"{fps:g}", "-shortest", "-movflags", "+faststart",
                     a.out], check=True)
     _, _, _, dur2 = probe(a.out)

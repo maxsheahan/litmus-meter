@@ -500,6 +500,9 @@ def build_spec(an: dict, meta: dict, video: str | None, meter: dict | None = Non
             "ph_scale": {"low": ph.LOW_END, "high": ph.HIGH_END, "max": 14, "mid": 7}}
 
 
+BADGE_LEAD = 0.1   # seconds a call badge may precede its first mark word
+
+
 CALL_DIR = {"downplaying": "downplay", "overplaying": "overplay", "straight": "neutral"}
 
 
@@ -520,12 +523,16 @@ def apply_meter_lines(spec: dict, spec_v1: dict, offset: float = 0.0) -> dict:
     closes = [round(float(l["until"]) + offset, 2) for l in lines]
     last_t = closes[-1] if closes else None
 
+    # Massie lesson 18: the PLAYED UP / DOWN badge showed ~0.5 s before the marked word. A line's call may show only once its first mark word
+    # has started (minus 0.1 s of lead), so a state is skipped while t is earlier than that.
+    mark_start = [min((float(m["at0"]) + offset for m in (l.get("marks") or []) if m.get("at0") is not None), default=None) if l["call"] != "straight" else None for l in lines]
+
     pending = next((copy.deepcopy(e["guest"]) for e in spec["timeline"] if (e.get("guest") or {}).get("ph", {}).get("pending")), None)
     starts = [m["t0"] for m in spec.get("modes", []) if m.get("mode") == "guest"]
 
     def state(t, base):
         t0 = max((x for x in starts if x <= t + 1e-6), default=0.0)   # this guest turn: a reading from the previous answer is not shown
-        k = max((j for j, c in enumerate(closes) if t0 - 1e-6 <= c <= t + 1e-6), default=None)
+        k = max((j for j, c in enumerate(closes) if t0 - 1e-6 <= c <= t + 1e-6 and (mark_start[j] is None or mark_start[j] - BADGE_LEAD <= t + 1e-6)), default=None)
         g = copy.deepcopy(base)
         if k is None:
             return copy.deepcopy(pending) if pending else g
@@ -578,4 +585,7 @@ def apply_meter_lines(spec: dict, spec_v1: dict, offset: float = 0.0) -> dict:
                 hl.append({"w0": ws[0]["i"], "w1": ws[-1]["i"], "kind": CALL_DIR[l["call"]], "at": c, "label": None})
     spec["highlights"] = hl
     spec["tally"] = meter_tally(spec_v1, offset)
+    # Massie lesson 3: every underline is a meter mark. The mark ranges (dash clock) travel with the spec so dash-qa.mjs and check_marks.py can prove it.
+    spec["meter_marks"] = [{"at0": round(float(m["at0"]) + offset, 3), "at1": round(float(m["at1"]) + offset, 3), "line": k + 1}
+                           for k, l in enumerate(lines) if l["call"] != "straight" for m in (l.get("marks") or []) if m.get("at0") is not None and m.get("at1") is not None]
     return spec

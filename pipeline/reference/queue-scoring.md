@@ -21,7 +21,7 @@ environment (`pipeline/prompts/producer-on-demand.md`). Use the queue only when 
 4. Validate the answer against `schema` (`python3 -c` with a json-schema check, or by hand for required keys and
    enums), then write it to `~/q/done/<same id>.json` (write to a temp name, then rename). The caller prints it as the
    `structured_output` of a `claude -p` envelope.
-5. Three meter runs means three separate subagents per call. Never reuse one run's answer for another.
+5. **Batch per run, not per call (Massie Short 2026-12-19: about 75k tokens per subagent, 97+ calls).** `python3 pipeline/tools/claude-queue.py --batch bundle ~/q bundle.json` moves every pending request into one bundle; ONE subagent (briefed with only that file) returns `answers.json` = `{"<id>": {...}}`; `claude-queue.py --batch answer ~/q answers.json` checks each answer's required keys and writes `done/<id>.json`. Three meter runs means three subagents (one per run), never one per call and never one run's answer reused for another. Better still, ask Max once about a signed-in `claude -p` for cloud runs.
 
 ## What the report says
 

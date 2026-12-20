@@ -8,11 +8,13 @@ that gets judge-packet.md (transcript, cover, caption, title; never REPORT.md or
 A row whose evidence is missing is NOT MEASURED and scores 0: the grader never gives credit for a file it could not read.
 
 Usage:
-  shorts_rubric.py <run-dir> [--fonts DIR] [--judged FILE] [--out DIR] [--packet]
+  shorts_rubric.py <run-dir> [--fonts DIR] [--judged FILE] [--out DIR] [--packet] [--check-inputs]
     <run-dir> holds final.mp4, REPORT.md, caption.txt, thumb.jpg, thumb-tiktok.jpg (+ .stamp.json), package.json and either
     a run/ folder or the files themselves: dash-spec.json, spec-v1.json, check-spotlight.json, end-data.json, thumb.json.
     --fonts   fontsource dir ($F from pipeline/setup.sh); runs scripts/shorts/caption-qa.mjs for rows 6-8
-    --packet  write judge-packet.md for the blind judge and stop
+    --packet  write judge-packet.md for the blind judge and stop (rows 9, 18, 19, 20 plus the cover and body still paths: one judge pass)
+    --check-inputs  list every input file the grade reads that is missing, up front, and stop (exit 1 if any; Massie Short 2026-12-19:
+              rows failed late for thumb-tiktok.jpg, REPORT.md and host-ref.jpg / guest-ref.jpg of a host who is not Warren)
   writes rubric.json + RUBRIC.md in --out (default: the run dir). Exit 0 only for an A.
 Plugin doc: plugins/litmus/skills/shorts/rubric.md (rows, one-shots, anti-patterns).
 """
@@ -115,6 +117,15 @@ class Ctx:
             raise Missing("check-spotlight S1 does not state the intro length")
         return float(m.group(1))
 
+    def cold_secs(self):
+        """Seconds of cold open before the intro (Max 12-19: interview Shorts open on the source footage); 0.0 when S1 states none."""
+        m = re.search(r"cold open ([\d.]+)", self.spot()["S1"]["note"])
+        return float(m.group(1)) if m else 0.0
+
+    def lead_secs(self):
+        """Where the body starts in final.mp4: cold open + intro."""
+        return self.cold_secs() + self.intro_secs()
+
     def body_close(self):
         m = re.search(r"body close ([\d.]+)", self.spot()["S1"]["note"])
         if not m:
@@ -197,7 +208,11 @@ def r1_intro(c):
         return 0, f"the intro is {secs:.2f} s, under the {INTRO_MIN} s of theme before any voice"
     if bad:
         return 0, f"check_spotlight {', '.join(bad)} not PASS (bed under the intro not the Straight bed from file 0, or parts out of order)"
-    return 2, f"intro {secs:.2f} s on the Straight bed from file 0 (S1, S2, S4 PASS)"
+    s10 = s.get("S10")
+    if s10 and s10.get("verdict") != "PASS":     # Max 12-19: an interview Short opens on a 3-5 s cold open (check_spotlight S10)
+        return 0, "no valid cold open: " + s10.get("note", "check_spotlight S10 FAIL")
+    cold = f" after a {c.cold_secs():.1f} s cold open" if s10 else ""
+    return 2, f"intro {secs:.2f} s on the Straight bed{cold} (S1, S2, S4 PASS)"
 
 
 def r2_open_frame(c):
@@ -244,7 +259,7 @@ def r4_cover(c):
 
 def r5_safe_box(c):
     import numpy as np
-    t0, t1 = c.intro_secs(), c.intro_secs() + c.body_close()
+    t0, t1 = c.lead_secs(), c.lead_secs() + c.body_close()
     x0, x1, y0, y1 = (v // 4 for v in SAFE)
     worst, bad = 0, []
     frames = c.body_frames(t0 + 0.5, t1 - 0.5, 1.0)
@@ -316,13 +331,21 @@ def _video_pane(path):
     return out if r.returncode == 0 and os.path.exists(out) else path
 
 
+def _judge9(c):
+    j = c.judged()
+    r = j and (j.get("rows") or {}).get("9")
+    if r and j.get("blind") is True and r.get("score") == 2 and len((r.get("evidence") or "").strip()) >= 40:
+        return r
+    return None
+
+
 def r9_turns(c):
     """Speaker turns, judged by word times plus footage (check_turns.py), never by pitch alone: a guest's emphatic speech lifts his
     pitch (Bessent 76.8-79.2 s is Lutnick), so a pitch match is advisory. A page whose footage contradicts its label is 0 (the
     camera follows the speaker); a boundary with no pitch jump and no footage proof is 1 until a blind judge confirms it."""
     import check_turns as ct, copy
     d = c.json("dash-spec.json")
-    off = c.intro_secs()
+    off = c.lead_secs()
     spec = copy.deepcopy(d)
     for p in spec["pages"]:
         p["t0"] += off
@@ -331,6 +354,11 @@ def r9_turns(c):
     refs = {"host": hr, "guest": gr} if os.path.exists(hr) and os.path.exists(gr) else None   # a host who is not Warren: frames of each person
     vid = _video_pane(c.need("final.mp4"))
     bad = ct.check_footage(spec, vid, refs) if refs else ct.check_footage(spec, vid)
+    j9 = _judge9(c)
+    if bad and j9 and j9.get("cutaway") is True:
+        # Massie 12-19 (lesson 25): podcast cameras cut to the listener. The blind judge confirmed the labels match the transcript turns
+        # and that the footage shows a listener cutaway, so the footage check is not a contradiction.
+        return 2, "blind judge confirms labels match the transcript turns; %d footage page(s) are listener cutaways, not contradictions: %s" % (len(bad), j9["evidence"].strip())
     if bad:
         b = bad[0]
         return 0, (f"{len(bad)} caption page(s) contradict the footage: {b['t0'] - off:.1f}-{b['t1'] - off:.1f} s is labelled {b['label']} "
@@ -338,8 +366,8 @@ def r9_turns(c):
     review, unsure = ct.check(spec, c.audio_wav(), 16000)
     if not review:
         return 2, f"every speaker change has a pitch jump of 30+ Hz and no page contradicts the footage ({len(unsure)} boundaries too quiet to read)"
-    r = c.judged() and (c.judged().get("rows") or {}).get("9")
-    if r and c.judged().get("blind") is True and r.get("score") == 2 and len((r.get("evidence") or "").strip()) >= 40:
+    r = _judge9(c)
+    if r:
         return 2, "blind judge confirms the turns: " + r["evidence"].strip()
     t = ", ".join(f"{x['t'] - off:.1f} s" for x in review[:4])
     return 1, f"footage contradicts nothing, but no pitch jump at the speaker change(s) at {t}: unproven until a blind judge confirms them (row 9 in judged.json)"
@@ -432,6 +460,9 @@ def r11_labels(c):
                 diffs.append(f"{k} says {v[side]} {side} where the meter read {ref[side]}")
     if diffs:
         return 0, "the same Short states different counts: " + "; ".join(diffs)
+    if "cover" not in got and th is not None:
+        # lesson 24: rule 12 says a quote cover carries the speaker's own words, so it has no count; meter, body and caption agreeing is the proof
+        return 2, f"meter, body tally and caption say {ref['up']} up, {ref['down']} down; the cover is a quote cover and carries no count (rule 12)"
     if "cover" not in got:
         return 1, f"meter, body and caption agree ({ref['up']} up, {ref['down']} down); the cover's words were not in the folder (thumb.json) so it was not compared"
     return 2, f"meter, body tally, caption and cover all say {ref['up']} up, {ref['down']} down"
@@ -602,6 +633,22 @@ def r17_gates(c):
     return 2, "spotlight S1-S7 PASS and the preflight, social_text, thumbnail and layout gates are recorded in REPORT.md"
 
 
+# ---- inputs ------------------------------------------------------------------------------------------------------------
+REQUIRED_INPUTS = ("final.mp4", "REPORT.md", "caption.txt", "thumb.jpg", "thumb-tiktok.jpg", "package.json", "dash-spec.json",
+                   "spec-v1.json", "check-spotlight.json", "end-data.json", "thumb.json")
+DEFAULT_HOST = "elizabeth warren"   # host-ref.jpg / guest-ref.jpg are needed for every other host (row 9 footage check)
+
+
+def missing_inputs(c):
+    """Every file the 20 rows read, listed before grading so a Short is not found incomplete row by row (lesson 20)."""
+    miss = [n for n in REQUIRED_INPUTS if not c.path(n, run=n.endswith(".json"))]
+    d = c.json("dash-spec.json", required=False) or {}
+    host = ((d.get("speakers") or {}).get("host") or {}).get("name", "").lower()
+    if host and host != DEFAULT_HOST:
+        miss += [n for n in ("host-ref.jpg", "guest-ref.jpg") if not c.path(n)]
+    return miss
+
+
 # ---- judged rows -------------------------------------------------------------------------------------------------------
 JUDGE_FORBIDDEN = ("REPORT.md", "builder", "my notes")
 
@@ -674,7 +721,7 @@ def md(res, name=""):
         out.append(f"| {r['n']} | {r['title']} | {r['kind']} | {r['score']} | {r['evidence'].replace('|', '/')} |")
     if res["unmeasured"]:
         out += ["", f"Not measured (scored 0): rows {', '.join(map(str, res['unmeasured']))}."]
-    if res.get("judge_packet") and {18, 19, 20} & set(res["unmeasured"]):
+    if res.get("judge_packet") and {9, 18, 19, 20} & set(res["unmeasured"]):
         out += ["", f"Judge packet written: {res['judge_packet']}. Give ONLY it (plus thumb.jpg and the stills sheet) to a subagent that did not build the Short; it writes judged.json; re-run with --judged."]
     if res["grade"] != "A":
         out += ["", "What lifts it:"] + [f"- {x}" for x in lifts(res)]
@@ -684,13 +731,15 @@ def md(res, name=""):
 def packet(c):
     d = c.json("dash-spec.json")
     sp = d["speakers"]
-    lines = ["# Judge packet (blind): grade rows 18, 19 and 20 of the LITMUS Shorts rubric", "",
+    lines = ["# Judge packet (blind): grade rows 9, 18, 19 and 20 of the LITMUS Shorts rubric", "",
              "You did not build this Short. You see the transcript, the title, the caption and the cover only. Do not read REPORT.md or any builder note.",
              "Score each row 0, 1 or 2 with an evidence line of at least 40 characters that quotes the transcript. Write judged.json:",
-             '`{"blind": true, "judge": "<model>", "rows": {"18": {"score": 2, "evidence": "..."}, "19": {...}, "20": {...}}}`', "",
+             '`{"blind": true, "judge": "<model>", "rows": {"9": {"score": 2, "evidence": "...", "cutaway": false}, "18": {"score": 2, "evidence": "..."}, "19": {...}, "20": {...}}}`', "",
+             "- Row 9, speaker turns match the audio: every caption label (host or guest) matches who speaks in the transcript turns below; read the stills for the footage. Camera cutaways to the listener while the other person speaks are normal on podcast footage and are NOT a contradiction: add \"cutaway\": true to the row if you saw one. 0 = a label names the wrong speaker; 1 = cannot tell; 2 = every label matches.",
              "- Row 18, the cut ends on a whole sentence that lands the point: the last sentence is complete, it is the funniest or most damning line (humor-guide: the humor is in the dodges), nothing trails. 0 = stops mid-thought or on a throwaway; 1 = whole sentence but the point sits earlier; 2 = lands it.",
              "- Row 19, names, quotes and framing are accurate and fair: every name, title and party label is right as printed; quotes are word for word; the title and caption do not say more than the exchange shows; the framing judges the writer's words, never quoted speakers; no spin added. 0 = a wrong or invented fact; 1 = a loose phrase; 2 = clean.",
              "- Row 20, a cold viewer gets it: someone who follows no politics can say who asked what, what the answer dodged or claimed, and why it matters, from the title, the question and the answer alone. 0 = needs outside knowledge; 1 = gets it after a re-read; 2 = immediate.", "",
+             "## Files to open (judge-visible only)", *[f"- {n}: {c.path(n) or 'MISSING'}" for n in ("thumb.jpg", "thumb-tiktok.jpg", "stills-contact-sheet.jpg")], "",
              f"## Title\n{title_of(c)}", "", "## Caption", (c.text("caption.txt", required=False) or "").strip(), "",
              f"## Speakers\nhost {sp['host']['name']} ({sp['host'].get('affiliation', '')}); guest {sp['guest']['name']} ({sp['guest'].get('affiliation', '')})",
              f"## Background\n{(d.get('interview') or {}).get('background', '')}", "", "## Transcript (machine, Whisper small.en)"]
@@ -709,6 +758,10 @@ def main(argv):
     c = Ctx(d, fonts=opt("--fonts"), judged=judged)
     out = opt("--out") or d
     os.makedirs(out, exist_ok=True)
+    if "--check-inputs" in argv:
+        miss = missing_inputs(c)
+        print(json.dumps({"missing": miss}))
+        return 1 if miss else 0
     if "--packet" in argv:
         open(os.path.join(out, "judge-packet.md"), "w").write(packet(c))
         print(os.path.join(out, "judge-packet.md"))

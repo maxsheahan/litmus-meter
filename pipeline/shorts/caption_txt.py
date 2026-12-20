@@ -10,10 +10,15 @@ import json, os, re, sys
 MAX_HASHTAGS = 5
 
 
+def fix_digit_tags(t):
+    """'#702' would post as a hashtag: 'episode 702' (Massie Short 2026-12-19)."""
+    return re.sub(r"(?<!\w)#(\d+)", r"episode \1", t or "")
+
+
 def build(pkg):
-    desc = pkg.get("description", "")
+    desc = fix_digit_tags(pkg.get("description", ""))
     tags = list(dict.fromkeys(re.findall(r"(?<!\w)#\w+", desc)))[:MAX_HASHTAGS]
-    tk = pkg.get("social_text", "").strip()
+    tk = fix_digit_tags(pkg.get("social_text", "")).strip()
     tk = re.sub(r"(?<!\w)#\w+", "", tk).strip()
     out = tk + ("\n\n" + " ".join(tags) if tags else "")
     yt = desc.strip() + ("\n\nTags: " + ", ".join(pkg.get("tags", [])) if pkg.get("tags") else "")

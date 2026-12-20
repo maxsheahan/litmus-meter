@@ -83,12 +83,41 @@ def is_acknowledgment(text: str) -> bool:
     return 0 < len(toks) <= 4 and all(x in ACK_WORDS for x in toks)
 
 
+STRAY_GAP = 0.6   # seconds
+
+
+def drop_stray_turns(words: list[dict], turns: list[dict]) -> tuple[list[dict], list[dict]]:
+    """A one-word turn of speaker B sitting inside speaker A's turn with under STRAY_GAP s either side is a stray cross-turn word
+    (Massie Short 2026-12-19: a listener's "think" split a host question and broke the punctuation). It is folded into A's turn and
+    logged; returns (turns, dropped)."""
+    turns = sorted(turns, key=lambda t: t["at"])
+    dropped = []
+    changed = True
+    while changed:
+        changed = False
+        for k in range(1, len(turns) - 1):
+            a, b, c = turns[k - 1], turns[k], turns[k + 1]
+            if a["speaker"] != c["speaker"] or b["speaker"] == a["speaker"]:
+                continue
+            ws = [w for w in words if b["at"] - 0.02 <= w["t0"] < c["at"] - 0.02]
+            before = [w for w in words if a["at"] - 0.02 <= w["t0"] < b["at"] - 0.02]
+            after = [w for w in words if w["t0"] >= c["at"] - 0.02]
+            if len(ws) == 1 and before and after and ws[0]["t0"] - before[-1]["t1"] < STRAY_GAP and after[0]["t0"] - ws[0]["t1"] < STRAY_GAP:
+                dropped.append({"word": ws[0]["w"], "at": ws[0]["t0"], "speaker": b["speaker"]})
+                turns = turns[:k] + turns[k + 2:]   # b and the same-speaker turn c after it fold into a
+                changed = True
+                break
+    return turns, dropped
+
+
 def build(meta: dict, words: list[dict], turns: list[dict], edits: list[list[float]] | None) -> dict:
     speakers = {s["id"]: s for s in meta["speakers"]}
     for t in turns:
         if t["speaker"] not in speakers:
             raise ValueError(f"turn at {t['at']} names unknown speaker {t['speaker']}")
-    turns = sorted(turns, key=lambda t: t["at"])
+    turns, stray = drop_stray_turns(words, turns)
+    for d in stray:
+        print(f"conversation: dropped stray one-word turn {d['word']!r} at {d['at']:.2f} s ({d['speaker']}) inside another speaker's turn")
     edits = edits or [[words[0]["t0"], words[-1]["t1"]]]
     out_turns, utts = [], []
     for k, t in enumerate(turns):
@@ -112,7 +141,7 @@ def build(meta: dict, words: list[dict], turns: list[dict], edits: list[list[flo
                           "substantive": not all(u["ack"] for u in utts if u["id"] in uids)})
     return {"schema": "litmus.conversation/1", "interview": meta["interview"], "source": meta["source"],
             "speakers": meta["speakers"], "edits": edits, "words": words, "turns": out_turns, "utterances": utts,
-            "asr_fixes_applied": [w["i"] for w in words if "asr_fix" in w]}
+            "asr_fixes_applied": [w["i"] for w in words if "asr_fix" in w], **({"stray_dropped": stray} if stray else {})}
 
 
 def utterance_index(conv: dict) -> dict[str, dict]:

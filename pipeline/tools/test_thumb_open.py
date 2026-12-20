@@ -25,6 +25,16 @@ class T(unittest.TestCase):
                            capture_output=True, text=True)
         return r, out
 
+    def test_audio_shorter_than_video_is_padded_not_cut(self):
+        """Massie lesson 19: a 1.5 s audio under a 2 s video used to shorten the output ('duration changed')."""
+        short = os.path.join(self.d, "short-audio.mp4")
+        ff("-f", "lavfi", "-i", "color=c=0x141518:s=216x384:r=30:d=2", "-f", "lavfi", "-i", "sine=f=440:d=1.5",
+           "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", short)
+        out = os.path.join(self.d, "out2.mp4")
+        r = subprocess.run([sys.executable, os.path.join(HERE, "thumb_open.py"), short, self.thumb, out], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr + r.stdout)
+        self.assertTrue(json.loads(r.stdout.strip().splitlines()[-1])["ok"])
+
     def test_first_frame_is_thumbnail_and_length_kept(self):
         r, out = self.run_tool()
         self.assertEqual(r.returncode, 0, r.stderr + r.stdout)

@@ -42,6 +42,17 @@ function zoneHits(b, p) {
 }
 
 const report = { spec: specPath, template: spec.template, times: [], failures: [], warnings: [], min_font: null };
+// Massie lesson 3: with meter marks in the spec, every overplay/downplay/ph highlight must lie inside one (every underline is a meter mark).
+if (Array.isArray(spec.meter_marks)) {
+  const words = new Map(spec.pages.flatMap((p) => p.words.map((w) => [w.i, w])));
+  for (const h of spec.highlights || []) {
+    if (!["downplay", "overplay", "ph"].includes(h.kind)) continue;
+    const ws = []; for (let i = h.w0; i <= h.w1; i++) if (words.has(i)) ws.push(words.get(i));
+    if (!ws.length) continue;
+    const a = ws[0].t0, b = ws[ws.length - 1].t1;
+    if (!spec.meter_marks.some((m) => m.at0 - 0.2 <= a && b <= m.at1 + 0.2)) report.failures.push({ kind: "not-a-meter-mark", t: a, text: ws.map((w) => w.w).join(" "), highlight: h.kind });
+  }
+}
 let minFont = { px: 1e9 };
 for (const t of times) {
   await page.evaluate((x) => frame(x), t);
