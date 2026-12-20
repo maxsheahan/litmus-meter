@@ -27,3 +27,8 @@ status: built, held, not uploaded (this account has no YouTube client secret; Ma
 ## v3 (Max 8:22-8:24 AM PT)
 - Opening garble: the clip started 0.1 s into "Or like" (speech begins at feed 159.5 s). Clip now starts at 159.45 s in silence, 6.05 s long. No thumbnail flash at the start (thumb_open not run, Max: "we don't need the thumbnail").
 - Length 90.0 s; checks pass.
+
+## v4 (Max 8:29 AM PT: don't repeat yesterday's interview Short)
+- Cold open is now real episode footage (YouTube sRqkUKovHFA, clip 26.5-31.5 s): Massie, "I think there's something really embarrassing to Melania in there." (Max picked it on the card.)
+- The show's edit sits on Theo Von for the first 0.45 s of the line, so Massie's first frame is held over it (audio unchanged).
+- Final 88.95 s, checks PASS. Opening audio starts at -41 dB and falls to silence before "I".
