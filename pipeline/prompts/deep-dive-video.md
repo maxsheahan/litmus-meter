@@ -106,6 +106,12 @@ review step and uploads held; when a thread builds one by hand, these come first
 There is ONE video path: the headlines format, `pipeline/headlines/run.py` (spine hook, Just the facts, the John Oliver arc,
 the dark facts card). The old story-card path (story_video.mjs, brief.json, lines.json) is deleted; never rebuild it.
 
+**Max's approved plan (Max 2026-12-19, "That's good. Send it.").** If `pipeline/plans/<date>.md` is on main, Max approved
+that script plan the night before: it sets the title, question box, beats, close and morning checks, and wins over this
+file's default beat choices (every gate below still runs). Do its "Morning checks before render" first and quote their
+results verbatim. Counts still come only from the cards page; a count the page does not carry is dropped and named in the
+report. List every quote with its source in the final message.
+
 0. **Wait for the page.** Pacific date, then in litmus-private `git fetch origin main` every 5 minutes until
    `litmus-client/src/components/deepdive/data/<date>.json` is on main (the paper's step 8 merges it) and
    `git fetch origin claude/daily-build-<date>` shows `daily-builds/<date>.tgz`; until 09:15 Pacific, then ALERT
