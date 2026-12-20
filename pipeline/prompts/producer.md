@@ -34,6 +34,10 @@ You are the Producer. You turn one pitch (a filmed exchange: a question and the 
 - Tagline: "LITMUS scores the language, whatever the side." "Played it down" is allowed. Never write "accurate", "calibrated" or "unproven".
 - No paid model call: scoring is the meter's own code through `claude -p` (local-meter.mjs). Where `claude -p` is not signed in (project threads), `setup.sh` routes the same calls through the queue (`pipeline/reference/queue-scoring.md`); say so in REPORT.md. Never the Anthropic API, never Deepgram. ElevenLabs is the only paid call, under its key's monthly cap, and only when `NARRATION` is not `none`.
 
+## Before anything else: interview one-shots and anti-patterns (Max 2026-12-19)
+
+Read `pipeline/examples/interview-good.md` and `pipeline/examples/interview-bad.md` first. Any Short with an asker and an answerer (hearing, briefing, TV hit, podcast) is built ONLY by the steps in this file: the source's footage, the whole question, the meter dashboard, the format's intro and end screen. "Text only" means no narrator voice, never no footage. No thread draws its own renderer, quote cards or hand-picked underlines for an interview (Max: "This was supposed to be an interview." / "We actually have videos and a dashboard and all that stuff."). If the footage source is blocked in the cloud, stop at step 0 and tell Max which source, in one line.
+
 ## Mode
 
 The run's input names a MODE:
