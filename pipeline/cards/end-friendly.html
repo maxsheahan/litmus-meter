@@ -89,13 +89,14 @@ function tag(el,t,t0){const k=(t-t0)/0.2;el.style.opacity=k<0?0:1;el.style.trans
 window.setData=function(d){D=d;HB=(d.beat||{}).h||0.33;T0=Math.max(0,(d.beat||{}).t0||0);
  if(d.bg){$("bg").style.background=`center/cover no-repeat url("${d.bg}")`;$("bg").style.filter="blur(30px) brightness(.7)";}
  // L
- $("l-count").textContent=`${d.standing} of ${d.claims} claims`;$("l-sub").textContent=`${d.host} moved on without checking`;
+ $("l-count").textContent=`${d.standing} of ${d.claims} claims`;$("l-sub").textContent=d.standing_sub||`${d.host} moved on without checking`;
+ const he=d.host_pronoun==="he";$("q-top").querySelector(".lit").dataset.txt=he?"HOW HE ASKED":"HOW SHE ASKED";
  $("rows").innerHTML=d.rows.map(r=>`<div class=row><div class=qt>“${esc(r.words)}”</div><span class=st>${esc(r.stamp)}</span></div>`).join("");
  $("next-t").textContent=d.next;$("foot").textContent=d.foot;
  // Q
  $("q-name").textContent=d.host;
  const hw=d.host_hot||"";$("q-qt").innerHTML="“"+esc(d.host_quote).replace(esc(hw),`<em>${esc(hw)}</em>`)+"”";
- $("q-stamp").innerHTML=`<small>Her question</small>${esc(d.host_call)}`;$("q-sub").innerHTML=d.guest_line;
+ $("q-stamp").innerHTML=`<small>${he?"His":"Her"} question</small>${esc(d.host_call)}`;$("q-sub").innerHTML=d.guest_line;
  // E
  $("e-lead").innerHTML=d.end.lead.split(/\s+/).map(w=>`<span class=w>${esc(w)}</span>`).join(" ");
  $("e-url").innerHTML=`<u>${esc(d.end.url)}</u>`;$("e-src").textContent=d.source||"";

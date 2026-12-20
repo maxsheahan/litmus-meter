@@ -34,3 +34,12 @@ def test_quote_and_hot_word_checked():
 def test_nothing_left_standing_is_not_this_format():
     with pytest.raises(SystemExit):
         build(SPEC, [{"claims": 2, "left_standing": 0, "lines": []}], [RUN] * 3, Q, "", "", (0.0, 0.33))
+
+
+def test_host_pronoun_and_sub():
+    d = build(SPEC, ST, [RUN] * 3, Q, "", "", (0.0, 0.33))
+    assert d["host_pronoun"] == "she" and d["standing_sub"] == "Hal Host moved on without checking"
+    d = build(SPEC, ST, [RUN] * 3, Q, "", "", (0.0, 0.33), pronoun="he", standing_sub="Hal Host did not follow up")
+    assert d["host_pronoun"] == "he" and d["standing_sub"] == "Hal Host did not follow up"
+    with pytest.raises(SystemExit):
+        build(SPEC, ST, [RUN] * 3, Q, "", "", (0.0, 0.33), pronoun="they")
