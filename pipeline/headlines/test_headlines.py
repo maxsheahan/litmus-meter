@@ -298,6 +298,10 @@ class Approval(unittest.TestCase):
         ok = dated.replace('"date": "2026-12-18"', '"date": "2026-12-18", "approval": {"by": "Max", "at": "2026-12-18T15:10:00Z", "words": "publish it"}')
         self.assertFalse(any("approval" in e for e in cp.check(p, ok)[0]))
         self.assertEqual(cp.page_approval({"date": "2026-12-17"}), [])
+        os.environ["LITMUS_SCHEDULED_HELD"] = "1"
+        try: self.assertEqual(cp.page_approval({"date": "2026-12-20"}), [])   # the held scheduled build (Max 12-19)
+        finally: del os.environ["LITMUS_SCHEDULED_HELD"]
+        self.assertTrue(cp.page_approval({"date": "2026-12-20"}))
 
 
 class Caption(unittest.TestCase):

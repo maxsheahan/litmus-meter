@@ -81,6 +81,15 @@ def is_hold(env=None):
     return (env.get("LITMUS_UPLOAD_HOLD") or "").strip().lower() in ("1", "true", "yes")
 
 
+def scheduled_problem(env=None):
+    """Max 2026-12-19 (card: "Yes, build early, held"): the 6:30 AM Deep Dive task builds before Max approves the page, under
+    LITMUS_SCHEDULED_HELD=1. Such a build may only go up held (LITMUS_UPLOAD_HOLD=1); returns the refusal text, else None."""
+    env = os.environ if env is None else env
+    if (env.get("LITMUS_SCHEDULED_HELD") or "").strip() != "1": return None
+    if not is_hold(env): return "LITMUS_SCHEDULED_HELD=1 (built before Max approved the page) needs LITMUS_UPLOAD_HOLD=1: a pre-approval build only goes up held"
+    return None
+
+
 def site_entry(pkg, vid, published):
     """The VIDEOS line for litmus-private's videos.ts, or None for a watch-only upload or one with no story named."""
     if pkg.get("watch_only") or not pkg.get("story"):
@@ -190,6 +199,8 @@ def main():
     if "--preflight" in sys.argv:
         print(json.dumps(dict(preflight="ok", video=video, thumbnail=thumb)))
         return
+    bad = scheduled_problem()
+    if bad: die(bad)
     privacy_wanted = upload_privacy()
     title, desc = pkg.get("title", ""), pkg.get("description", "")
     # Marker for the cross-post watcher (Max 2026-12-04: cross-post only after he makes the Short Public). Tags are
