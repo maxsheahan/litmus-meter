@@ -10,8 +10,8 @@
  "x0": 60,
  "w": 800,
  "opening": {
-  "end": 5.949,
-  "thumb_t": 5.649,
+  "end": 4.627,
+  "thumb_t": 4.327,
   "hook_in": 2.692,
   "hook_text": "One story. 25 reports."
  },
@@ -19,51 +19,44 @@
   "b0": {
    "start": 0.0,
    "vs": 1.322,
-   "end": 5.949,
-   "secs": 3.789,
+   "end": 4.627,
+   "secs": 2.591,
    "beats_at": 0
   },
   "facts": {
-   "start": 5.949,
-   "vs": 6.249,
-   "end": 27.101,
-   "secs": 20.105,
-   "beats_at": 9
+   "start": 4.627,
+   "vs": 4.927,
+   "end": 23.796,
+   "secs": 17.816,
+   "beats_at": 7
   },
   "b2": {
-   "start": 27.101,
-   "vs": 27.401,
-   "end": 33.711,
-   "secs": 5.441,
-   "beats_at": 41
+   "start": 23.796,
+   "vs": 24.096,
+   "end": 31.728,
+   "secs": 6.807,
+   "beats_at": 36
   },
   "b1": {
-   "start": 33.711,
-   "vs": 34.011,
-   "end": 48.253,
-   "secs": 13.327,
-   "beats_at": 51
+   "start": 31.728,
+   "vs": 32.028,
+   "end": 46.931,
+   "secs": 14.395,
+   "beats_at": 48
   },
   "b3": {
-   "start": 48.253,
-   "vs": 48.553,
-   "end": 57.507,
-   "secs": 8.08,
-   "beats_at": 73
-  },
-  "b4": {
-   "start": 57.507,
-   "vs": 57.807,
-   "end": 64.778,
-   "secs": 6.0,
-   "beats_at": 87
+   "start": 46.931,
+   "vs": 47.231,
+   "end": 62.795,
+   "secs": 15.012,
+   "beats_at": 71
   },
   "b5": {
-   "start": 64.778,
-   "vs": 65.078,
+   "start": 62.795,
+   "vs": 63.095,
    "end": 71.388,
-   "secs": 5.733,
-   "beats_at": 98
+   "secs": 7.689,
+   "beats_at": 95
   },
   "signoff": {
    "start": 71.388,
@@ -76,12 +69,12 @@
  "beats": [
   {
    "id": "facts",
-   "start": 5.949,
-   "end": 27.101,
+   "start": 4.627,
+   "end": 23.796,
    "items": [
     {
-     "tin": 5.949,
-     "tout": 15.219,
+     "tin": 4.627,
+     "tout": 13.097,
      "fx": "up",
      "center": false,
      "kind": "quote",
@@ -89,8 +82,8 @@
      "cite": ""
     },
     {
-     "tin": 5.949,
-     "tout": 15.219,
+     "tin": 4.627,
+     "tout": 13.097,
      "fx": "up",
      "center": false,
      "kind": "quote",
@@ -98,8 +91,8 @@
      "cite": ""
     },
     {
-     "tin": 5.949,
-     "tout": 15.219,
+     "tin": 4.627,
+     "tout": 13.097,
      "fx": "up",
      "center": false,
      "kind": "quote",
@@ -107,8 +100,8 @@
      "cite": ""
     },
     {
-     "tin": 5.949,
-     "tout": 15.219,
+     "tin": 4.627,
+     "tout": 13.097,
      "fx": "up",
      "center": false,
      "kind": "quote",
@@ -116,8 +109,8 @@
      "cite": ""
     },
     {
-     "tin": 15.219,
-     "tout": 27.101,
+     "tin": 13.097,
+     "tout": 23.796,
      "fx": "up",
      "center": false,
      "kind": "quote",
@@ -125,8 +118,8 @@
      "cite": ""
     },
     {
-     "tin": 15.219,
-     "tout": 27.101,
+     "tin": 13.097,
+     "tout": 23.796,
      "fx": "up",
      "center": false,
      "kind": "quote",
@@ -134,8 +127,8 @@
      "cite": ""
     },
     {
-     "tin": 15.219,
-     "tout": 27.101,
+     "tin": 13.097,
+     "tout": 23.796,
      "fx": "up",
      "center": false,
      "kind": "quote",
@@ -143,8 +136,8 @@
      "cite": ""
     },
     {
-     "tin": 15.219,
-     "tout": 27.101,
+     "tin": 13.097,
+     "tout": 23.796,
      "fx": "up",
      "center": false,
      "kind": "quote",
@@ -152,8 +145,8 @@
      "cite": ""
     },
     {
-     "tin": 15.219,
-     "tout": 27.101,
+     "tin": 13.097,
+     "tout": 23.796,
      "fx": "up",
      "center": false,
      "kind": "quote",
@@ -165,46 +158,68 @@
   },
   {
    "id": "b2",
-   "start": 27.101,
-   "end": 33.711,
+   "start": 23.796,
+   "end": 31.728,
    "items": [
     {
-     "tin": 27.101,
-     "tout": 33.711,
+     "tin": 23.796,
+     "tout": 31.728,
      "fx": "up",
      "center": false,
      "kind": "quote",
-     "html": "Your accusations and innuendo are lies, Massie.",
-     "cite": ""
+     "html": "Quote a single passage that proves your point about me.",
+     "cite": "Melania Trump \u00b7 on X, Dec. 19"
     },
     {
-     "tin": 30.476,
-     "tout": 33.711,
+     "tin": 26.454,
+     "tout": 31.728,
      "fx": "up",
      "center": false,
-     "kind": "quote",
-     "html": "How many reports kept his \"maybe\"?",
-     "cite": ""
+     "kind": "strip",
+     "html": "25 of 25 carried her dare"
     }
    ]
   },
   {
    "id": "b1",
-   "start": 33.711,
-   "end": 48.253,
+   "start": 31.728,
+   "end": 46.931,
    "items": [
     {
-     "tin": 33.711,
-     "tout": 40.79,
+     "tin": 31.728,
+     "tout": 46.931,
      "fx": "up",
      "center": false,
-     "kind": "quote",
-     "html": "No headline we read carries his word \"maybe.\"",
-     "cite": ""
+     "kind": "img",
+     "name": "redstate",
+     "src": "redstate.png",
+     "w": 800,
+     "h": 328.0,
+     "crop": 0.0,
+     "hls": [
+      {
+       "kind": "u",
+       "x": 478.7,
+       "y": 188.1,
+       "w": 114.5,
+       "h": 44.2,
+       "t": 33.764
+      },
+      {
+       "kind": "u",
+       "x": 31.2,
+       "y": 247.7,
+       "w": 247.5,
+       "h": 44.2,
+       "t": 33.944
+      }
+     ],
+     "minfont": 33.8,
+     "src_w": 1600
     },
     {
-     "tin": 33.711,
-     "tout": 48.253,
+     "tin": 35.841,
+     "tout": 46.931,
      "fx": "up",
      "center": false,
      "kind": "img",
@@ -216,69 +231,28 @@
      "hls": [
       {
        "kind": "u",
-       "x": 392.2,
+       "x": 396.2,
        "y": 128.6,
-       "w": 309.1,
+       "w": 311.2,
        "h": 44.2,
-       "t": 39.366
+       "t": 37.049
       }
      ],
      "minfont": 33.8,
      "src_w": 1600
     },
     {
-     "tin": 40.79,
-     "tout": 48.253,
+     "tin": 40.18,
+     "tout": 46.931,
      "fx": "up",
      "center": false,
      "kind": "img",
-     "name": "townhall",
-     "src": "townhall.png",
+     "name": "bbc",
+     "src": "bbc.png",
      "w": 800,
-     "h": 328.0,
+     "h": 268.5,
      "crop": 0.0,
-     "hls": [
-      {
-       "kind": "u",
-       "x": 353.2,
-       "y": 128.6,
-       "w": 116.9,
-       "h": 44.2,
-       "t": 41.845
-      }
-     ],
-     "minfont": 33.8,
-     "src_w": 1600
-    },
-    {
-     "tin": 42.909,
-     "tout": 48.253,
-     "fx": "up",
-     "center": false,
-     "kind": "img",
-     "name": "fox",
-     "src": "fox.png",
-     "w": 800,
-     "h": 387.5,
-     "crop": 0.0,
-     "hls": [
-      {
-       "kind": "box",
-       "x": 181.8,
-       "y": 188.1,
-       "w": 524.7,
-       "h": 44.2,
-       "t": 45.343
-      },
-      {
-       "kind": "box",
-       "x": 31.2,
-       "y": 247.7,
-       "w": 392.2,
-       "h": 44.2,
-       "t": 45.523
-      }
-     ],
+     "hls": [],
      "minfont": 33.8,
      "src_w": 1600
     }
@@ -286,73 +260,42 @@
   },
   {
    "id": "b3",
-   "start": 48.253,
-   "end": 57.507,
+   "start": 46.931,
+   "end": 62.795,
    "items": [
     {
-     "tin": 48.253,
-     "tout": 57.507,
+     "tin": 46.931,
+     "tout": 52.718,
      "fx": "up",
      "center": false,
      "kind": "quote",
-     "html": "A guess on a podcast became a stated claim in some headlines, and a demand in others.",
+     "html": "The Hill reports she is mentioned in the released Epstein files and has not been accused of wrongdoing.",
      "cite": ""
     },
     {
-     "tin": 49.752,
-     "tout": 57.507,
-     "fx": "up",
-     "center": false,
-     "kind": "strip",
-     "html": "15 of 25 quote his maybe"
-    },
-    {
-     "tin": 53.081,
-     "tout": 57.507,
-     "fx": "up",
-     "center": false,
-     "kind": "strip",
-     "html": "Only 8 of 25 also say no evidence"
-    }
-   ]
-  },
-  {
-   "id": "b4",
-   "start": 57.507,
-   "end": 64.778,
-   "items": [
-    {
-     "tin": 57.507,
-     "tout": 64.778,
-     "fx": "up",
-     "center": false,
-     "kind": "strip",
-     "html": "0 of 25 reports played something down"
-    },
-    {
-     "tin": 57.507,
-     "tout": 64.778,
+     "tin": 52.718,
+     "tout": 62.795,
      "fx": "up",
      "center": false,
      "kind": "quote",
-     "html": "No report calls his words lies in its own voice.",
-     "cite": ""
+     "html": "She called her emailed reply to Maxwell, which turned up in the Justice Department's Epstein release, \"casual correspondence",
+     "cite": "ZeroHedge"
     }
    ]
   },
   {
    "id": "b5",
-   "start": 64.778,
+   "start": 62.795,
    "end": 71.388,
    "items": [
     {
-     "kind": "pull",
-     "html": "Quote a single passage that proves your point about me.",
-     "cite": "Melania Trump \u00b7 on X, Dec. 19",
-     "tin": 64.778,
-     "tout": 68.278,
+     "tin": 62.795,
+     "tout": 67.8,
      "fx": "up",
-     "center": false
+     "center": false,
+     "kind": "stat",
+     "html": "5 of 25",
+     "label": "say what the files already released hold"
     }
    ]
   }
@@ -362,18 +305,18 @@
  "polish_required": true,
  "payoff": {
   "lines": [
-   "A maybe",
-   "became",
-   "a claim."
+   "Her dare:",
+   "every report.",
+   "The files: five."
   ],
   "hot": 2,
-  "tin": 68.328,
+  "tin": 67.85,
   "tout": 71.488
  },
  "echo": {
-  "html": "We don't know.",
-  "cite": "Theo Von \u00b7 as quoted by Breitbart",
-  "tin": 68.328,
+  "html": "Quote a single passage that proves your point about me.",
+  "cite": "Melania Trump \u00b7 on X, Dec. 19",
+  "tin": 67.85,
   "tout": 71.388
  },
  "signoff": {
@@ -387,719 +330,762 @@
  },
  "captions": [
   {
-   "a": 6.249,
-   "b": 26.354,
-   "t": "On Theo Von's podcast, Thomas Massie said the Epstein files hold something really embarrassing to Melania Trump. Asked what he meant: maybe she worked for some of these people. She called it lies, and told him to quote a passage and apologize. Congress had just passed a veto override on the Epstein files law.",
+   "a": 4.927,
+   "b": 22.743,
+   "t": "Thomas Massie told Theo Von he thinks the Epstein files hold something really embarrassing to her. Maybe, he said, she worked for some of these people. Reports say he offered no evidence. Melania Trump called it lies, and dared him to quote a single passage from the files.",
    "w": [
     [
-     "On",
-     6.249,
-     6.467
-    ],
-    [
-     "Theo",
-     6.467,
-     6.831
-    ],
-    [
-     "Von's",
-     6.831,
-     7.267
-    ],
-    [
-     "podcast,",
-     7.267,
-     7.922
-    ],
-    [
      "Thomas",
-     8.202,
-     8.602
+     4.927,
+     5.379
     ],
     [
      "Massie",
-     8.602,
-     9.003
-    ],
-    [
-     "said",
-     9.003,
-     9.289
-    ],
-    [
-     "the",
-     9.289,
-     9.517
-    ],
-    [
-     "Epstein",
-     9.517,
-     9.975
-    ],
-    [
-     "files",
-     9.975,
-     10.318
-    ],
-    [
-     "hold",
-     10.318,
-     10.604
-    ],
-    [
-     "something",
-     10.604,
-     11.176
-    ],
-    [
-     "really",
-     11.176,
-     11.576
-    ],
-    [
-     "embarrassing",
-     11.576,
-     12.32
-    ],
-    [
-     "to",
-     12.32,
-     12.491
-    ],
-    [
-     "Melania",
-     12.491,
-     12.949
-    ],
-    [
-     "Trump.",
-     12.949,
-     13.349
-    ],
-    [
-     "Asked",
-     13.953,
-     14.198
-    ],
-    [
-     "what",
-     14.198,
-     14.402
-    ],
-    [
-     "he",
-     14.402,
-     14.525
-    ],
-    [
-     "meant:",
-     14.525,
-     14.811
-    ],
-    [
-     "maybe",
-     15.319,
-     15.581
-    ],
-    [
-     "she",
-     15.581,
-     15.756
-    ],
-    [
-     "worked",
-     15.756,
-     16.062
-    ],
-    [
-     "for",
-     16.062,
-     16.237
-    ],
-    [
-     "some",
-     16.237,
-     16.456
-    ],
-    [
-     "of",
-     16.456,
-     16.587
-    ],
-    [
-     "these",
-     16.587,
-     16.849
-    ],
-    [
-     "people.",
-     16.849,
-     17.199
-    ],
-    [
-     "She",
-     17.668,
-     17.906
-    ],
-    [
-     "called",
-     17.906,
-     18.322
-    ],
-    [
-     "it",
-     18.322,
-     18.5
-    ],
-    [
-     "lies,",
-     18.5,
-     18.857
-    ],
-    [
-     "and",
-     18.857,
-     19.095
+     5.379,
+     5.831
     ],
     [
      "told",
-     19.095,
-     19.392
+     5.831,
+     6.154
     ],
     [
-     "him",
-     19.392,
-     19.63
+     "Theo",
+     6.154,
+     6.477
     ],
     [
-     "to",
-     19.63,
-     19.809
-    ],
-    [
-     "quote",
-     19.809,
-     20.165
-    ],
-    [
-     "a",
-     20.165,
-     20.284
-    ],
-    [
-     "passage",
-     20.284,
-     20.76
-    ],
-    [
-     "and",
-     20.76,
-     20.998
-    ],
-    [
-     "apologize.",
-     20.998,
-     21.652
-    ],
-    [
-     "Congress",
-     22.239,
-     22.792
-    ],
-    [
-     "had",
-     22.792,
-     23.037
-    ],
-    [
-     "just",
-     23.037,
-     23.345
-    ],
-    [
-     "passed",
-     23.345,
-     23.774
-    ],
-    [
-     "a",
-     23.774,
-     23.897
-    ],
-    [
-     "veto",
-     23.897,
-     24.204
-    ],
-    [
-     "override",
-     24.204,
-     24.757
-    ],
-    [
-     "on",
-     24.757,
-     24.941
-    ],
-    [
-     "the",
-     24.941,
-     25.187
-    ],
-    [
-     "Epstein",
-     25.187,
-     25.678
-    ],
-    [
-     "files",
-     25.678,
-     26.047
-    ],
-    [
-     "law.",
-     26.047,
-     26.354
-    ]
-   ]
-  },
-  {
-   "a": 27.401,
-   "b": 32.842,
-   "t": "He said maybe. She said lies. So how many reports kept his maybe?",
-   "w": [
-    [
-     "He",
-     27.401,
-     27.619
-    ],
-    [
-     "said",
-     27.619,
-     27.983
-    ],
-    [
-     "maybe.",
-     27.983,
-     28.492
-    ],
-    [
-     "She",
-     28.877,
-     29.21
-    ],
-    [
-     "said",
-     29.21,
-     29.626
-    ],
-    [
-     "lies.",
-     29.626,
-     30.125
-    ],
-    [
-     "So",
-     30.576,
-     30.765
-    ],
-    [
-     "how",
-     30.765,
-     31.017
-    ],
-    [
-     "many",
-     31.017,
-     31.331
-    ],
-    [
-     "reports",
-     31.331,
-     31.835
-    ],
-    [
-     "kept",
-     31.835,
-     32.15
-    ],
-    [
-     "his",
-     32.15,
-     32.401
-    ],
-    [
-     "maybe?",
-     32.401,
-     32.842
-    ]
-   ]
-  },
-  {
-   "a": 34.011,
-   "b": 47.338,
-   "t": "If you only read the headlines, you'd think it was a claim. The Daily Beast ran hot: stunning claim. Townhall: blasts. Fox News stayed calm: Massie suggests something embarrassing.",
-   "w": [
-    [
-     "If",
-     34.011,
-     34.168
-    ],
-    [
-     "you",
-     34.168,
-     34.377
-    ],
-    [
-     "only",
-     34.377,
-     34.638
-    ],
-    [
-     "read",
-     34.638,
-     34.899
-    ],
-    [
-     "the",
-     34.899,
-     35.108
-    ],
-    [
-     "headlines,",
-     35.108,
-     35.682
-    ],
-    [
-     "you'd",
-     35.682,
-     35.995
-    ],
-    [
-     "think",
-     35.995,
-     36.309
-    ],
-    [
-     "it",
-     36.309,
-     36.465
-    ],
-    [
-     "was",
-     36.465,
-     36.674
-    ],
-    [
-     "a",
-     36.674,
-     36.778
-    ],
-    [
-     "claim.",
-     36.778,
-     37.144
-    ],
-    [
-     "The",
-     37.594,
-     37.836
-    ],
-    [
-     "Daily",
-     37.836,
-     38.198
-    ],
-    [
-     "Beast",
-     38.198,
-     38.56
-    ],
-    [
-     "ran",
-     38.56,
-     38.802
-    ],
-    [
-     "hot:",
-     38.802,
-     39.104
-    ],
-    [
-     "stunning",
-     39.366,
-     40.042
-    ],
-    [
-     "claim.",
-     40.042,
-     40.567
-    ],
-    [
-     "Townhall:",
-     40.89,
-     41.845
-    ],
-    [
-     "blasts.",
-     41.845,
-     42.609
-    ],
-    [
-     "Fox",
-     43.009,
-     43.301
-    ],
-    [
-     "News",
-     43.301,
-     43.667
-    ],
-    [
-     "stayed",
-     43.667,
-     44.178
-    ],
-    [
-     "calm:",
-     44.178,
-     44.617
-    ],
-    [
-     "Massie",
-     44.92,
-     45.343
-    ],
-    [
-     "suggests",
-     45.343,
-     45.887
-    ],
-    [
-     "something",
-     45.887,
-     46.492
-    ],
-    [
-     "embarrassing.",
-     46.492,
-     47.338
-    ]
-   ]
-  },
-  {
-   "a": 48.553,
-   "b": 56.633,
-   "t": "Read the others. Fifteen of twenty-five quote his maybe. Only eight also say he offered no evidence.",
-   "w": [
-    [
-     "Read",
-     48.553,
-     48.826
-    ],
-    [
-     "the",
-     48.826,
-     49.044
-    ],
-    [
-     "others.",
-     49.044,
-     49.481
-    ],
-    [
-     "Fifteen",
-     49.852,
-     50.427
-    ],
-    [
-     "of",
-     50.427,
-     50.643
-    ],
-    [
-     "twenty-five",
-     50.643,
-     51.505
-    ],
-    [
-     "quote",
-     51.505,
-     51.936
-    ],
-    [
-     "his",
-     51.936,
-     52.224
-    ],
-    [
-     "maybe.",
-     52.224,
-     52.727
-    ],
-    [
-     "Only",
-     53.181,
-     53.61
-    ],
-    [
-     "eight",
-     53.61,
-     54.125
-    ],
-    [
-     "also",
-     54.125,
-     54.554
-    ],
-    [
-     "say",
-     54.554,
-     54.897
+     "Von",
+     6.477,
+     6.735
     ],
     [
      "he",
-     54.897,
-     55.154
+     6.735,
+     6.929
     ],
     [
-     "offered",
-     55.154,
-     55.841
+     "thinks",
+     7.15,
+     7.553
     ],
     [
-     "no",
-     55.841,
-     56.098
+     "the",
+     7.553,
+     7.783
     ],
     [
-     "evidence.",
-     56.494,
-     56.633
-    ]
-   ]
-  },
-  {
-   "a": 57.807,
-   "b": 63.807,
-   "t": "Zero of twenty-five played something down. Every report credits lies to her.",
-   "w": [
-    [
-     "Zero",
-     57.807,
-     58.124
+     "Epstein",
+     7.783,
+     8.244
     ],
     [
-     "of",
-     58.124,
-     58.314
+     "files",
+     8.244,
+     8.59
     ],
     [
-     "twenty-five",
-     58.314,
-     59.074
-    ],
-    [
-     "played",
-     59.074,
-     59.517
+     "hold",
+     8.59,
+     8.878
     ],
     [
      "something",
-     59.517,
-     60.151
+     8.878,
+     9.454
     ],
     [
-     "down.",
-     60.151,
-     60.531
+     "really",
+     9.454,
+     9.857
     ],
     [
-     "Every",
-     61.026,
-     61.501
-    ],
-    [
-     "report",
-     61.501,
-     62.054
-    ],
-    [
-     "credits",
-     62.054,
-     62.687
-    ],
-    [
-     "lies",
-     62.687,
-     63.083
+     "embarrassing",
+     9.857,
+     10.605
     ],
     [
      "to",
-     63.083,
-     63.32
+     10.605,
+     10.778
     ],
     [
      "her.",
-     63.72,
-     63.807
+     10.778,
+     11.066
+    ],
+    [
+     "Maybe,",
+     11.546,
+     11.962
+    ],
+    [
+     "he",
+     11.962,
+     12.14
+    ],
+    [
+     "said,",
+     12.14,
+     12.496
+    ],
+    [
+     "she",
+     12.722,
+     12.897
+    ],
+    [
+     "worked",
+     12.897,
+     13.204
+    ],
+    [
+     "for",
+     13.204,
+     13.38
+    ],
+    [
+     "some",
+     13.38,
+     13.599
+    ],
+    [
+     "of",
+     13.599,
+     13.73
+    ],
+    [
+     "these",
+     13.73,
+     13.993
+    ],
+    [
+     "people.",
+     13.993,
+     14.344
+    ],
+    [
+     "Reports",
+     14.893,
+     15.378
+    ],
+    [
+     "say",
+     15.378,
+     15.621
+    ],
+    [
+     "he",
+     15.621,
+     15.803
+    ],
+    [
+     "offered",
+     15.803,
+     16.288
+    ],
+    [
+     "no",
+     16.288,
+     16.47
+    ],
+    [
+     "evidence.",
+     16.47,
+     17.076
+    ],
+    [
+     "Melania",
+     17.496,
+     17.984
+    ],
+    [
+     "Trump",
+     17.984,
+     18.35
+    ],
+    [
+     "called",
+     18.35,
+     18.777
+    ],
+    [
+     "it",
+     18.777,
+     18.96
+    ],
+    [
+     "lies,",
+     18.96,
+     19.326
+    ],
+    [
+     "and",
+     19.326,
+     19.57
+    ],
+    [
+     "dared",
+     19.57,
+     19.936
+    ],
+    [
+     "him",
+     19.936,
+     20.181
+    ],
+    [
+     "to",
+     20.181,
+     20.364
+    ],
+    [
+     "quote",
+     20.364,
+     20.73
+    ],
+    [
+     "a",
+     20.73,
+     20.852
+    ],
+    [
+     "single",
+     20.852,
+     21.279
+    ],
+    [
+     "passage",
+     21.279,
+     21.767
+    ],
+    [
+     "from",
+     21.767,
+     22.072
+    ],
+    [
+     "the",
+     22.072,
+     22.316
+    ],
+    [
+     "files.",
+     22.316,
+     22.743
     ]
    ]
   },
   {
-   "a": 65.078,
-   "b": 67.984,
-   "t": "No report we read quotes a page that backs it.",
+   "a": 24.096,
+   "b": 30.903,
+   "t": "Every report carried her dare. Twenty-five of twenty-five. So what do the files say?",
    "w": [
     [
-     "No",
-     65.078,
-     65.263
+     "Every",
+     24.096,
+     24.502
     ],
     [
      "report",
-     65.263,
-     65.696
+     24.502,
+     24.977
     ],
     [
-     "we",
-     65.696,
-     65.882
+     "carried",
+     24.977,
+     25.519
     ],
     [
-     "read",
-     65.882,
-     66.191
+     "her",
+     25.519,
+     25.79
     ],
     [
-     "quotes",
-     66.191,
-     66.624
+     "dare.",
+     25.79,
+     26.196
+    ],
+    [
+     "Twenty-five",
+     26.554,
+     27.403
+    ],
+    [
+     "of",
+     27.403,
+     27.615
+    ],
+    [
+     "twenty-five.",
+     27.615,
+     28.534
+    ],
+    [
+     "So",
+     29.072,
+     29.283
+    ],
+    [
+     "what",
+     29.283,
+     29.635
+    ],
+    [
+     "do",
+     29.635,
+     29.847
+    ],
+    [
+     "the",
+     29.847,
+     30.128
+    ],
+    [
+     "files",
+     30.128,
+     30.551
+    ],
+    [
+     "say?",
+     30.551,
+     30.903
+    ]
+   ]
+  },
+  {
+   "a": 32.028,
+   "b": 46.423,
+   "t": "RedState ran hot: nasty implications. The Daily Beast: a stunning claim she worked for Epstein. The BBC stayed calm. Read only the Beast, and you'd think it was fact. He said maybe.",
+   "w": [
+    [
+     "RedState",
+     32.028,
+     32.743
+    ],
+    [
+     "ran",
+     32.743,
+     33.061
+    ],
+    [
+     "hot:",
+     33.061,
+     33.459
+    ],
+    [
+     "nasty",
+     33.764,
+     34.219
+    ],
+    [
+     "implications.",
+     34.219,
+     35.28
+    ],
+    [
+     "The",
+     35.735,
+     35.941
+    ],
+    [
+     "Daily",
+     35.941,
+     36.251
+    ],
+    [
+     "Beast:",
+     36.251,
+     36.612
     ],
     [
      "a",
-     66.624,
-     66.747
+     36.927,
+     37.049
     ],
     [
-     "page",
-     66.747,
-     67.057
+     "stunning",
+     37.049,
+     37.596
     ],
     [
-     "that",
-     67.057,
+     "claim",
+     37.596,
+     37.962
+    ],
+    [
+     "she",
+     37.962,
+     38.205
+    ],
+    [
+     "worked",
+     38.205,
+     38.631
+    ],
+    [
+     "for",
+     38.631,
+     38.874
+    ],
+    [
+     "Epstein.",
+     38.874,
+     39.422
+    ],
+    [
+     "The",
+     39.932,
+     40.28
+    ],
+    [
+     "BBC",
+     40.28,
+     40.628
+    ],
+    [
+     "stayed",
+     40.628,
+     41.238
+    ],
+    [
+     "calm.",
+     41.238,
+     41.76
+    ],
+    [
+     "Read",
+     42.205,
+     42.469
+    ],
+    [
+     "only",
+     42.469,
+     42.733
+    ],
+    [
+     "the",
+     42.733,
+     42.944
+    ],
+    [
+     "Beast,",
+     42.944,
+     43.314
+    ],
+    [
+     "and",
+     43.314,
+     43.525
+    ],
+    [
+     "you'd",
+     43.525,
+     43.842
+    ],
+    [
+     "think",
+     43.842,
+     44.159
+    ],
+    [
+     "it",
+     44.159,
+     44.317
+    ],
+    [
+     "was",
+     44.317,
+     44.528
+    ],
+    [
+     "fact.",
+     44.528,
+     44.845
+    ],
+    [
+     "He",
+     45.19,
+     45.437
+    ],
+    [
+     "said",
+     45.437,
+     45.848
+    ],
+    [
+     "maybe.",
+     45.848,
+     46.423
+    ]
+   ]
+  },
+  {
+   "a": 47.231,
+   "b": 62.243,
+   "t": "The Hill and ZeroHedge tell you what the files already hold. She is mentioned. Her email to Ghislaine Maxwell turned up in the Justice Department's release. She called it casual correspondence. She has not been accused of wrongdoing.",
+   "w": [
+    [
+     "The",
+     47.231,
+     47.469
+    ],
+    [
+     "Hill",
+     47.469,
+     47.766
+    ],
+    [
+     "and",
+     47.766,
+     48.003
+    ],
+    [
+     "ZeroHedge",
+     48.003,
+     48.597
+    ],
+    [
+     "tell",
+     48.597,
+     48.894
+    ],
+    [
+     "you",
+     48.894,
+     49.132
+    ],
+    [
+     "what",
+     49.132,
+     49.429
+    ],
+    [
+     "the",
+     49.429,
+     49.667
+    ],
+    [
+     "files",
+     49.667,
+     50.023
+    ],
+    [
+     "already",
+     50.023,
+     50.499
+    ],
+    [
+     "hold.",
+     50.499,
+     50.855
+    ],
+    [
+     "She",
+     51.289,
+     51.527
+    ],
+    [
+     "is",
+     51.527,
+     51.705
+    ],
+    [
+     "mentioned.",
+     51.705,
+     52.359
+    ],
+    [
+     "Her",
+     52.818,
+     53.027
+    ],
+    [
+     "email",
+     53.027,
+     53.34
+    ],
+    [
+     "to",
+     53.34,
+     53.497
+    ],
+    [
+     "Ghislaine",
+     53.497,
+     54.019
+    ],
+    [
+     "Maxwell",
+     54.019,
+     54.437
+    ],
+    [
+     "turned",
+     54.437,
+     54.803
+    ],
+    [
+     "up",
+     54.803,
+     54.959
+    ],
+    [
+     "in",
+     54.959,
+     55.116
+    ],
+    [
+     "the",
+     55.116,
+     55.325
+    ],
+    [
+     "Justice",
+     55.325,
+     55.743
+    ],
+    [
+     "Department's",
+     55.743,
+     56.422
+    ],
+    [
+     "release.",
+     56.422,
+     56.892
+    ],
+    [
+     "She",
+     57.33,
+     57.576
+    ],
+    [
+     "called",
+     57.576,
+     58.006
+    ],
+    [
+     "it",
+     58.006,
+     58.19
+    ],
+    [
+     "casual",
+     58.19,
+     58.62
+    ],
+    [
+     "correspondence.",
+     58.62,
+     59.603
+    ],
+    [
+     "She",
+     59.985,
+     60.211
+    ],
+    [
+     "has",
+     60.211,
+     60.437
+    ],
+    [
+     "not",
+     60.437,
+     60.662
+    ],
+    [
+     "been",
+     60.662,
+     60.945
+    ],
+    [
+     "accused",
+     60.945,
+     61.396
+    ],
+    [
+     "of",
+     61.396,
+     61.566
+    ],
+    [
+     "wrongdoing.",
+     61.566,
+     62.243
+    ]
+   ]
+  },
+  {
+   "a": 63.095,
+   "b": 67.9,
+   "t": "Five of twenty-five reports told you that. So every report told you her",
+   "w": [
+    [
+     "Five",
+     63.095,
+     63.378
+    ],
+    [
+     "of",
+     63.378,
+     63.548
+    ],
+    [
+     "twenty-five",
+     63.548,
+     64.227
+    ],
+    [
+     "reports",
+     64.227,
+     64.679
+    ],
+    [
+     "told",
+     64.679,
+     64.962
+    ],
+    [
+     "you",
+     64.962,
+     65.189
+    ],
+    [
+     "that.",
+     65.189,
+     65.528
+    ],
+    [
+     "So",
+     65.965,
+     66.165
+    ],
+    [
+     "every",
+     66.165,
+     66.565
+    ],
+    [
+     "report",
+     66.565,
+     67.032
+    ],
+    [
+     "told",
+     67.032,
      67.366
     ],
     [
-     "backs",
+     "you",
      67.366,
-     67.737
+     67.633
     ],
     [
-     "it.",
-     67.737,
-     67.984
+     "her",
+     67.633,
+     67.9
     ]
    ]
   },
@@ -1176,7 +1162,7 @@
    ]
   }
  ],
- "captions_from": 5.949,
+ "captions_from": 4.627,
  "faces": [
   {
    "name": "Thomas Massie",
