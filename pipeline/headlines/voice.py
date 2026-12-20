@@ -29,6 +29,14 @@ def key(text):
     return hashlib.sha256(f"{VOICE}|{MODEL}|{text.strip()}".encode()).hexdigest()[:24]
 
 
+def spoken(text, say):
+    """The words sent to the voice: production.json "say" maps a written name to how the anchor says it (Max 12-20:
+    "Ghislaine" -> "Jih-lane"). Captions, cues and the cache key's display text keep the written words."""
+    for w, p in (say or {}).items():
+        text = re.sub(rf"\b{re.escape(w)}\b", p, text)
+    return text
+
+
 def segments(prod):
     segs = [{"seg": b["id"], "text": b["line"]} for b in prod["beats"]]
     segs.append({"seg": "signoff", "text": prod["signoff"]["line"]})
@@ -120,17 +128,18 @@ def main():
     prod = json.load(open(a[0])); out = os.path.join(a[1], "vo")
     os.makedirs(out, exist_ok=True); os.makedirs(cache, exist_ok=True)
     segs = segments(prod)
-    texts = [s["text"] for s in segs]
-    todo = [s["seg"] for s in segs if not os.path.exists(os.path.join(cache, key(s["text"]) + ".wav"))]
+    say = prod.get("say") or {}
+    texts = [spoken(s["text"], say) for s in segs]
+    todo = [s["seg"] for i, s in enumerate(segs) if not os.path.exists(os.path.join(cache, key(texts[i]) + ".wav"))]
     if "--dry" in a:
         print(json.dumps({"to_bill": todo, "chars": sum(len(s["text"]) for s in segs if s["seg"] in todo)})); return
     billed = 0
     for i, s in enumerate(segs):
-        c = os.path.join(cache, key(s["text"]) + ".wav")
+        c = os.path.join(cache, key(texts[i]) + ".wav")
         s["cached"] = os.path.exists(c)
         if not s["cached"]:
             mp3 = c[:-4] + ".mp3"
-            billed += tts(s["text"], " ".join(texts[:i]), texts[i + 1] if i + 1 < len(texts) else "", mp3)
+            billed += tts(texts[i], " ".join(texts[:i]), texts[i + 1] if i + 1 < len(texts) else "", mp3)
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp3, "-af", TRIM, "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", c], check=True)
         w = os.path.join(out, s["seg"] + ".wav")
         shutil.copyfile(c, w)
