@@ -402,6 +402,9 @@ def page_approval(dd):
     """[error] when the page has no recorded yes from Max (Max 2026-12-16: Deep Dive first, his approval second, video
     third). The Deep Dive skill writes dd.approval {by, at, words} when he says yes; pages before the skill predate it."""
     if str(dd.get("date", "")) < APPROVAL_FROM: return []
+    # Max 2026-12-19 (card: "Yes, build early, held"): the scheduled 6:30 AM build runs before his yes, under
+    # LITMUS_SCHEDULED_HELD=1; upload_youtube.py then refuses anything but a held upload, so nothing goes public unapproved.
+    if os.environ.get("LITMUS_SCHEDULED_HELD") == "1": return []
     a = dd.get("approval")
     if not isinstance(a, dict) or a.get("by") != "Max" or not str(a.get("words", "")).strip() or not a.get("at"):
         return ["the Deep Dive has no recorded approval from Max (dd.approval {by: \"Max\", at, words}): no video builds before his yes"]

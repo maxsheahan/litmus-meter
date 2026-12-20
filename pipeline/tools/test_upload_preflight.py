@@ -69,5 +69,14 @@ class T(unittest.TestCase):
         self.assertIsNone(site_entry(dict(GOOD, watch_only=True), "x", "2026-12-15"))
 
 
+class ScheduledHeld(unittest.TestCase):
+    """Max 2026-12-19: a build made before his page OK (LITMUS_SCHEDULED_HELD=1) only uploads held."""
+    def test_scheduled_build_must_be_held(self):
+        from upload_youtube import scheduled_problem
+        self.assertIsNone(scheduled_problem({}))
+        self.assertTrue(scheduled_problem({"LITMUS_SCHEDULED_HELD": "1"}))
+        self.assertIsNone(scheduled_problem({"LITMUS_SCHEDULED_HELD": "1", "LITMUS_UPLOAD_HOLD": "1"}))
+
+
 if __name__ == "__main__":
     unittest.main()

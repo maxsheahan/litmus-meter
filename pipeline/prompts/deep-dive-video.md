@@ -136,7 +136,7 @@ the dark facts card). The old story-card path (story_video.mjs, brief.json, line
 
 Everything below must be uploaded by 09:30 Pacific.
 
-0. Setup (`bash pipeline/setup.sh && source ~/shorts-env/env.sh`): `X=$PWD/pipeline/tools; MUSIC=$PWD/pipeline/music; R=pipeline/runs/deepdive-<slug short>-<yyyymmdd>; mkdir -p $R`; `F` from env.sh.
+0. Setup (`bash pipeline/setup.sh && source ~/shorts-env/env.sh && export LITMUS_SCHEDULED_HELD=1`; Max 2026-12-19, "Yes, build early, held": this task builds before he approves the page, so check_production skips its page-approval line and upload_youtube.py refuses any upload that is not held; a thread building by hand never sets it): `X=$PWD/pipeline/tools; MUSIC=$PWD/pipeline/music; R=pipeline/runs/deepdive-<slug short>-<yyyymmdd>; mkdir -p $R`; `F` from env.sh.
 1. Build: `python3 pipeline/headlines/run.py $R/production.json --work $R/work --review $R/review --fonts $F` (ElevenLabs is a network secret here: leave ELEVENLABS_API_KEY unset).
    It checks the file and the page, captures, voices, plans, renders and mixes; every gate stops it, including all seven polish gates
    (`pipeline/headlines/polish.py`). On a failure fix production.json, never the tools, and re-run from that step with `--from N`, at most twice,
