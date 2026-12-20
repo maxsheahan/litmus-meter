@@ -2329,6 +2329,187 @@
     "paper",
     "scoring"
    ]
+  },
+  {
+   "id": "2026-12-19-interview-shorts-are-built-after-reading-one-shots",
+   "title": "Interview Shorts are built after reading one-shots and anti-patterns, before producer step 0",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_interview_examples.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/prompts/producer.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "shorts",
+    "interview"
+   ]
+  },
+  {
+   "id": "2026-12-19-a-miss-on-an-interview-short-becomes-a",
+   "title": "A miss on an interview Short becomes a gate in the producer step that runs it",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_producer_lessons.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/format_gate.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_interview_cold_open.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/prompts/producer.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "shorts",
+    "interview"
+   ]
+  },
+  {
+   "id": "2026-12-19-the-scheduled-deep-dive-video-builds-early-and",
+   "title": "The scheduled Deep Dive video builds early and held; nothing goes public before Max's page OK",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_upload_preflight.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/check_production.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/prompts/deep-dive-video.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "deep-dive",
+    "videos"
+   ]
+  },
+  {
+   "id": "2026-12-19-the-paper-run-never-exits-early-on-a",
+   "title": "The paper run never exits early on a hand-off: the session holding a clean preview at 9:00 writes .go",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/paper-task-test.mjs",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/handoff-check.sh",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/prompts/paper-task.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "paper"
+   ]
+  },
+  {
+   "id": "2026-12-19-a-scoring-run-skips-the-carried-story-gate",
+   "title": "A scoring run skips the carried-story gate; the paper and hand builds stay gated",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/carried-gate-test.mjs",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/build-daily-site.sh",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/prompts/scoring-run-task.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "scoring",
+    "paper"
+   ]
+  },
+  {
+   "id": "2026-12-19-washington-budget-jargon-is-spelled-out-on-the",
+   "title": "Washington budget jargon is spelled out on the page and in the voice, and gated",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "litmus-client/src/gates/glossary.gate.test.ts",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "glossary/washington.json",
+     "kind": "prose"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/test_headlines.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/check_production.py",
+     "kind": "gate"
+    }
+   ],
+   "applies_to": [
+    "deep-dive",
+    "videos"
+   ]
+  },
+  {
+   "id": "2026-12-19-a-deep-dive-plan-max-approved-wins-over",
+   "title": "A Deep Dive plan Max approved wins over the default beats, and its counts come from the cards page only",
+   "strength": "prose",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/prompts/deep-dive-video.md",
+     "kind": "prose"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/plans/2026-12-20.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "deep-dive",
+    "videos"
+   ]
   }
  ]
 }
