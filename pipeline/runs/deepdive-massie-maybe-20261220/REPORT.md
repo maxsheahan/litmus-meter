@@ -23,3 +23,7 @@ status: built, held, not uploaded (this account has no YouTube client secret; Ma
 - Thumbnail: teal theme, Massie and Melania Trump faces with names under the hook (new thumb_card option, also the video's opening). Outro on teal sits on the dark card (sparse gate).
 - b3 tightened to fit 90 s: "Only eight also say he offered no evidence." (page count 8 of 25).
 - Length 89.8 s. All gates pass, preflight ok. Rubric 51/54, A (same three rows at 1).
+
+## v3 (Max 8:22-8:24 AM PT)
+- Opening garble: the clip started 0.1 s into "Or like" (speech begins at feed 159.5 s). Clip now starts at 159.45 s in silence, 6.05 s long. No thumbnail flash at the start (thumb_open not run, Max: "we don't need the thumbnail").
+- Length 90.0 s; checks pass.
