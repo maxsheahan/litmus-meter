@@ -1,0 +1,292 @@
+{
+ "id": "deepdive-massie-maybe-2026-12-20",
+ "date": "2026-12-20",
+ "played_down": {
+  "n": 0,
+  "of": 25
+ },
+ "title": {
+  "lines": [
+   "Massie said",
+   "maybe.",
+   "Melania: lies."
+  ]
+ },
+ "event": {
+  "terms": [
+   "Epstein files",
+   "veto override"
+  ],
+  "why": "Congress had just passed a veto override on the Epstein files law"
+ },
+ "page": {
+  "html": "/tmp/dd/dd.html"
+ },
+ "rulings": "rulings.json",
+ "graphics": {
+  "beast": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "The Daily Beast",
+    "heat": 4.1,
+    "headline": "Melania Reacts to *Stunning Claim* She Worked for Epstein"
+   }
+  },
+  "townhall": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "Townhall",
+    "heat": 3.0,
+    "headline": "Melania Trump *Blasts* Massie Over Epstein Files Claim: 'Learn to Tell the Truth'"
+   }
+  },
+  "fox": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "Fox News",
+    "heat": 1.0,
+    "headline": "Melania *demands apology* after Massie suggests 'there's something really embarrassing' to her in Epstein files"
+   }
+  }
+ },
+ "beats": [
+  {
+   "id": "b0",
+   "line": "Massie said maybe. Melania: lies."
+  },
+  {
+   "id": "facts",
+   "who": 4,
+   "line": "On Theo Von's podcast, Thomas Massie said the Epstein files hold something really embarrassing to Melania Trump. Asked what he meant: maybe she worked for some of these people. She called it lies, and told him to quote a passage and apologize. Congress had just passed a veto override on the Epstein files law.",
+   "show": [
+    {
+     "quote": "Rep. Thomas Massie is a Kentucky Republican in the U.S. House. He sponsored the Epstein Files Transparency Act II, lost his primary to a Trump-backed challenger and leaves Congress in January.",
+     "in": "start",
+     "out": "maybe-0.1"
+    },
+    {
+     "quote": "Melania Trump is the first lady. The Hill reports she is mentioned in the released Epstein files and has not been accused of wrongdoing.",
+     "in": "start",
+     "out": "maybe-0.1"
+    },
+    {
+     "quote": "Theo Von is a comedian and podcaster. He hosts This Past Weekend, where Massie's interview was released on Dec. 18.",
+     "in": "start",
+     "out": "maybe-0.1"
+    },
+    {
+     "quote": "Donald Trump is the president. He vetoed the Epstein Files Transparency Act II on Dec. 16, and Congress overrode the veto the next day.",
+     "in": "start",
+     "out": "maybe-0.1"
+    },
+    {
+     "quote": "On Theo Von's podcast Massie said: \"I think there's something really embarrassing to Melania in there, and Trump doesn't want that out.\" He then said: \"maybe she worked for some of these people.\"",
+     "in": "maybe-0.1",
+     "out": "end"
+    },
+    {
+     "quote": "On X on Dec. 19, Melania Trump denied it. She wrote that her statement \"has been public for months\" and told Massie: \"Quote a single passage that proves your point about me\".",
+     "in": "maybe-0.1",
+     "out": "end"
+    },
+    {
+     "quote": "In her April 9 White House statement Melania Trump said: \"I have never been friends with Epstein.\" She also said: \"Epstein did not introduce me to Donald Trump.\"",
+     "in": "maybe-0.1",
+     "out": "end"
+    },
+    {
+     "quote": "Congress overrode Trump's veto of the Epstein Files Transparency Act II on Dec. 17. The House voted 415 to 5 and the Senate voted 98 to 1.",
+     "in": "maybe-0.1",
+     "out": "end"
+    },
+    {
+     "quote": "No report we read quotes a passage from the Epstein files that backs Massie's remark. BBC and Breitbart say he offered no evidence.",
+     "in": "maybe-0.1",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "line": "He said maybe. She said lies. So how many reports kept his maybe?",
+   "show": [
+    {
+     "quote": "Your accusations and innuendo are lies, Massie.",
+     "in": "start",
+     "out": "end"
+    },
+    {
+     "quote": "How many reports kept his \"maybe\"?",
+     "in": "so-0.1",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "line": "If you only read the headlines, you'd think it was a claim. The Daily Beast ran hot: stunning claim. Townhall: blasts. Fox News stayed calm: demands apology.",
+   "show": [
+    {
+     "quote": "No headline we read carries his word \"maybe.\"",
+     "in": "start",
+     "out": "townhall-0.1"
+    },
+    {
+     "g": "beast",
+     "in": "start",
+     "out": "end",
+     "hl": [
+      {
+       "p": "Stunning Claim",
+       "on": "stunning",
+       "kind": "u"
+      }
+     ]
+    },
+    {
+     "g": "townhall",
+     "in": "townhall-0.1",
+     "out": "end",
+     "hl": [
+      {
+       "p": "Blasts",
+       "on": "blasts",
+       "kind": "u"
+      }
+     ]
+    },
+    {
+     "g": "fox",
+     "in": "fox-0.1",
+     "out": "end",
+     "hl": [
+      {
+       "p": "demands apology",
+       "on": "demands",
+       "kind": "box"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "line": "Read the others. Fifteen of twenty-five quote his maybe. Fifteen say he offered no evidence. Only eight carry both.",
+   "show": [
+    {
+     "quote": "A guess on a podcast became a stated claim in some headlines, and a demand in others.",
+     "in": "start",
+     "out": "end"
+    },
+    {
+     "strip": "15 of 25 quote his maybe",
+     "in": "fifteen#0-0.1",
+     "out": "end"
+    },
+    {
+     "strip": "Only 8 of 25 carry both",
+     "in": "only-0.1",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "line": "Zero of twenty-five played something down. Every report credits lies to her.",
+   "show": [
+    {
+     "strip": "0 of 25 reports played something down",
+     "in": "start",
+     "out": "end"
+    },
+    {
+     "quote": "No report calls his words lies in its own voice.",
+     "in": "start",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "b5",
+   "line": "No report we read quotes a page that backs it. So a maybe became a claim.",
+   "show": []
+  }
+ ],
+ "closing": {
+  "beat": "b5",
+  "pull_quote": {
+   "text": "Quote a single passage that proves your point about me.",
+   "cite": "Melania Trump · on X, Dec. 19",
+   "in": "start"
+  },
+  "payoff": {
+   "lines": [
+    "A maybe",
+    "became",
+    "a claim."
+   ],
+   "hot": 2,
+   "in": "so-0.05"
+  },
+  "echo": {
+   "text": "We don't know.",
+   "cite": "Theo Von · as quoted by Breitbart",
+   "in": "so-0.05"
+  }
+ },
+ "signoff": {
+  "line": "Some headlines are facts. Some are opinions. Litmus shows you which is which. litmus report dot com. Follow Litmus for the facts."
+ },
+ "tiktok_caption": {
+  "text": "Massie said \"maybe she worked for some of these people.\" Melania Trump called it lies. Only 15 of 25 reports kept his \"maybe.\" Full story: litmusreport.com",
+  "hashtags": [
+   "#Massie",
+   "#Melania",
+   "#EpsteinFiles",
+   "#Epstein"
+  ]
+ },
+ "thumbnail": {
+  "cards": [
+   {
+    "outlet": "The Daily Beast",
+    "heat": 4.1,
+    "headline": "Melania Reacts to *Stunning Claim* She Worked for Epstein"
+   },
+   {
+    "outlet": "Fox News",
+    "heat": 1.0,
+    "headline": "Melania *demands apology* after Massie suggests 'there's something really embarrassing' to her in Epstein files"
+   }
+  ],
+  "hook": "One story. 25 reports.",
+  "punch": {
+   "kind": "hook",
+   "why": "the franchise line Max asked for (12-18): one story, many reports; 25 reports on the page"
+  }
+ },
+ "cold_open": {
+  "clip": "/home/user/litmus-meter/pipeline/runs/deepdive-massie-maybe-20261220/cold-open-src.mp4",
+  "start": 0.2,
+  "secs": 5.6,
+  "whole_announcement": true,
+  "caption": "Like, maybe she worked for some of these people.",
+  "label": "Thomas Massie, Dec. 18",
+  "source": "This Past Weekend #702 (podcast audio)"
+ },
+ "people": [
+  {
+   "name": "Thomas Massie",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-massie-maybe-20261220/M001184.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Melania Trump",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-massie-maybe-20261220/Melania-Trump.jpg",
+   "name_card": true
+  }
+ ]
+}
