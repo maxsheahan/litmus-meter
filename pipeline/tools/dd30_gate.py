@@ -13,6 +13,11 @@ The plan lives at <run>/cut30/plan.json (shape: pipeline/prompts/deep-dive-30s.m
 
 Exit 0  PASS: A+ on paper (and, with --rendered, the files match the plan).
 Exit 1  FAIL: missing or wrong. Fix the plan or the cut; never the gate.
+--rendered also grades the RENDER (Max 12-21, first "A+" cut spliced narrator lines from the full video that
+"just jump in"): narration voiced fresh for the cut, music crossfade >= 0.25 s at every cut point, no level step
+over 15 dB in 50 ms at any cut point, and a render_grade (A+, >= 4 stills looked at, a transcript that carries the
+hot quote, no abrupt starts). Paper A+ alone is never A+.
+
 Exit 2  ALERT: a key clip cannot be downloaded (plan `blocked`), or the plan is the flagged trim fallback.
         Say so to Max up front, before rendering, in the first line of the final message. Never swap in a
         weaker version silently.
@@ -39,6 +44,60 @@ RUBRIC = {
 OWN_RENDER = re.compile(r'(^|/)(final|final-open|cut-1080|cut-720)\.mp4$|/work/|deep-dive-\d{4}-\d{2}-\d{2}/cut', re.I)
 
 
+MIN_XFADE_S = 0.25   # music crossfade at every cut point (Max 12-21: "It just jumps in there")
+JUMP_DB = 15.0       # a level step this big across one 50 ms window at a cut point is an abrupt start
+WIN_S = 0.05
+
+
+def narration_problems(i, s):
+    """Narration in the cut is voiced FRESH for the cut, never spliced from the full video (Max 12-21)."""
+    p = []
+    vo = str(s.get('vo', ''))
+    if s.get('voiced_for_cut') is not True or not vo or not s.get('text'):
+        p.append(f'segment {i}: narration must be voiced fresh for the cut (text, vo file, "voiced_for_cut": true)')
+    if vo and ('cut30/' not in vo or OWN_RENDER.search(vo)):
+        p.append(f'segment {i}: narration {vo} comes from the full video; voice the line fresh into cut30/')
+    if not isinstance(s.get('secs'), (int, float)) or s['secs'] <= 0:
+        p.append(f'segment {i}: narration needs secs > 0')
+    return p
+
+
+def seg_secs(s):
+    if s.get('kind', 'footage') in ('narration', 'card'):
+        return float(s.get('secs') or 0)
+    return float(s['end']) - float(s['start'])
+
+
+def cut_points(plan):
+    t, out = 0.0, []
+    for s in (plan.get('segments') or [])[:-1]:
+        t += seg_secs(s)
+        out.append(round(t, 3))
+    return out
+
+
+def levels_db(path, sr=16000):
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-ac', '1', '-ar', str(sr), '-f', 's16le', '-'],
+                         capture_output=True).stdout
+    import numpy as np
+    x = np.frombuffer(raw, np.int16).astype(np.float32)
+    w = int(sr * WIN_S)
+    n = len(x) // w
+    return 20 * np.log10(np.sqrt((x[:n * w].reshape(n, w) ** 2).mean(1)) + 1.0)
+
+
+def abrupt_at_cuts(db, cuts):
+    """Cut points where the sound steps up or down by JUMP_DB within one window: a hard splice, not a crossfade."""
+    bad = []
+    for t in cuts:
+        k = int(round(t / WIN_S))
+        lo, hi = max(k - 2, 1), min(k + 3, len(db))
+        step = max((abs(float(db[j]) - float(db[j - 1])) for j in range(lo, hi)), default=0.0)
+        if step > JUMP_DB:
+            bad.append((t, round(step, 1)))
+    return bad
+
+
 def page_text(path):
     with open(path, encoding='utf-8') as f:
         return f.read()
@@ -60,6 +119,14 @@ def check_plan(plan, page=None):
     if not segs:
         p.append('no segments: the cut is built from real footage segments')
     for i, s in enumerate(segs):
+        kind = s.get('kind', 'footage')
+        if kind == 'narration':
+            p += narration_problems(i, s)
+            continue
+        if kind == 'card':
+            if not isinstance(s.get('secs'), (int, float)) or s['secs'] <= 0:
+                p.append(f'segment {i}: card needs secs > 0')
+            continue
         src = str(s.get('source', ''))
         if not src or not s.get('url'):
             p.append(f'segment {i}: needs source (whole downloaded file) and url (where the footage came from)')
@@ -103,7 +170,11 @@ def duration(path):
     return float(out)
 
 
-def check_render(run, plan, dur=duration):
+def norm(t):
+    return ' '.join(re.findall(r"[a-z0-9']+", t.lower()))
+
+
+def check_render(run, plan, dur=duration, levels=levels_db):
     p = []
     d = os.path.join(run, 'cut30')
     mp4 = os.path.join(d, 'cut-1080.mp4')
@@ -115,11 +186,38 @@ def check_render(run, plan, dur=duration):
     if isinstance(plan.get('seconds'), (int, float)) and abs(secs - plan['seconds']) > RENDER_TOL_S:
         p.append(f"cut runs {secs:.1f} s but the A+ plan said {plan['seconds']} s: re-grade the change")
     for i, s in enumerate(plan.get('segments') or []):
+        if s.get('kind', 'footage') != 'footage':
+            continue
         if s.get('av_sync') != 'PASS':
             p.append(f'segment {i}: av_sync must be "PASS" (run av_sync.py on it)')
     for f in ('caption.txt', 'thumb-tiktok-cover.jpg'):
         if not os.path.isfile(os.path.join(d, f)):
             p.append(f'cut30/{f} missing')
+    # Music crossfades at every cut point, and the render has no abrupt jumps there (Max 12-21 on the first
+    # "A+" cut: "This is terrible. It just jumps in there. The narrator." / "how did this get to be an A+?").
+    m = plan.get('music') or {}
+    if m.get('bed', True) and not (isinstance(m.get('crossfade_s'), (int, float)) and m['crossfade_s'] >= MIN_XFADE_S):
+        p.append(f'music.crossfade_s must be >= {MIN_XFADE_S} at every cut point (or "bed": false for source audio only)')
+    for t, step in abrupt_at_cuts(levels(mp4), cut_points(plan)):
+        p.append(f'abrupt jump at {t:.2f} s ({step} dB in 50 ms): crossfade or re-cut on silence')
+    # The RENDER is graded, not just the paper plan.
+    rg = plan.get('render_grade') or {}
+    if rg.get('letter') != 'A+':
+        p.append("render_grade.letter must be 'A+' after watching the render (paper A+ is not enough)")
+    stills = [x for x in rg.get('stills') or [] if os.path.isfile(os.path.join(run, x)) or os.path.isfile(x)]
+    if len(stills) < 4:
+        p.append('render_grade.stills: look at >= 4 stills of the render (0 s, each cut point, end) and list them')
+    tr = rg.get('transcript') or ''
+    tpath = tr if os.path.isfile(tr) else os.path.join(run, tr)
+    if not tr or not os.path.isfile(tpath):
+        p.append('render_grade.transcript: transcribe the render (whisper) and save it')
+    else:
+        heard = norm(open(tpath, encoding='utf-8').read())
+        quote = norm((plan.get('hot_quote') or {}).get('text', ''))
+        if quote and quote[:40] not in heard:
+            p.append('the hot quote is not heard in the render transcript')
+    if rg.get('abrupt_starts'):
+        p.append(f"render_grade.abrupt_starts not empty: {rg['abrupt_starts']}")
     cap = os.path.join(d, 'caption.txt')
     if os.path.isfile(cap):
         text = open(cap, encoding='utf-8').read()

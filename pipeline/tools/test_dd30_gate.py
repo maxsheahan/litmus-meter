@@ -15,6 +15,9 @@ GOOD = {
     'question': 'War, or a deal?',
     'seconds': 29.0,
     'caption': 'x',
+    'music': {'crossfade_s': 0.3},
+    'render_grade': {'letter': 'A+', 'stills': ['s0.jpg', 's1.jpg', 's2.jpg', 's3.jpg'], 'transcript': 'tr.txt',
+                     'abrupt_starts': []},
     'grade': {'letter': 'A+', 'items': {k: True for k in g.RUBRIC}},
 }
 
@@ -70,18 +73,82 @@ def test_missing_plan_fails(tmp_path):
     assert g.main([str(tmp_path), '--page', str(page)]) == 1
 
 
-def test_rendered_checks(tmp_path):
+FLAT = lambda _: [40.0] * 700  # 35 s of steady level, 50 ms windows
+
+
+def rendered_dir(tmp_path):
     d = tmp_path / 'cut30'
-    d.mkdir()
-    assert any('not rendered' in x for x in g.check_render(str(tmp_path), GOOD, dur=lambda _: 29.0))
+    d.mkdir(exist_ok=True)
     (d / 'cut-1080.mp4').write_bytes(b'x')
     (d / 'thumb-tiktok-cover.jpg').write_bytes(b'x')
     (d / 'caption.txt').write_text('Only 3 of 30 reports told you. War, or a deal? litmusreport.com')
-    assert g.check_render(str(tmp_path), GOOD, dur=lambda _: 29.2) == []
-    assert any('plan said' in x for x in g.check_render(str(tmp_path), GOOD, dur=lambda _: 33.0))
+    for n in range(4):
+        (tmp_path / f's{n}.jpg').write_bytes(b'x')
+    (tmp_path / 'tr.txt').write_text('Some regimes are going to topple. Only three of thirty...')
+    return d
+
+
+def test_rendered_checks(tmp_path):
+    (tmp_path / 'cut30').mkdir()
+    assert any('not rendered' in x for x in g.check_render(str(tmp_path), GOOD, dur=lambda _: 29.0, levels=FLAT))
+    rendered_dir(tmp_path)
+    assert g.check_render(str(tmp_path), GOOD, dur=lambda _: 29.2, levels=FLAT) == []
+    assert any('plan said' in x for x in g.check_render(str(tmp_path), GOOD, dur=lambda _: 33.0, levels=FLAT))
     p = copy.deepcopy(GOOD)
     p['segments'][1]['av_sync'] = 'FAIL'
-    assert any('av_sync' in x for x in g.check_render(str(tmp_path), p, dur=lambda _: 29.0))
+    assert any('av_sync' in x for x in g.check_render(str(tmp_path), p, dur=lambda _: 29.0, levels=FLAT))
+
+
+def test_paper_a_plus_is_not_enough(tmp_path):
+    rendered_dir(tmp_path)
+    p = copy.deepcopy(GOOD)
+    p.pop('render_grade')
+    probs = g.check_render(str(tmp_path), p, dur=lambda _: 29.0, levels=FLAT)
+    assert any('paper A+ is not enough' in x for x in probs)
+    assert any('stills' in x for x in probs) and any('transcript' in x for x in probs)
+    p = copy.deepcopy(GOOD)
+    (tmp_path / 'tr.txt').write_text('something else entirely')
+    assert any('not heard' in x for x in g.check_render(str(tmp_path), p, dur=lambda _: 29.0, levels=FLAT))
+
+
+def test_music_needs_crossfade_and_no_jump_at_cut(tmp_path):
+    rendered_dir(tmp_path)
+    p = copy.deepcopy(GOOD)
+    p['music'] = {'crossfade_s': 0.0}
+    assert any('crossfade' in x for x in g.check_render(str(tmp_path), p, dur=lambda _: 29.0, levels=FLAT))
+    # the 12-21 failure: the narrator "just jumps in" at the cut (3.0 s here), a 20 dB step in one window
+    jump = lambda _: [40.0] * 60 + [62.0] * 640
+    probs = g.check_render(str(tmp_path), GOOD, dur=lambda _: 29.0, levels=jump)
+    assert any('abrupt jump at 3.00' in x for x in probs)
+    # the same step away from any cut point (a speaker's onset inside a clip) is fine
+    inside = lambda _: [40.0] * 200 + [62.0] * 500
+    assert g.check_render(str(tmp_path), GOOD, dur=lambda _: 29.0, levels=inside) == []
+    p = copy.deepcopy(GOOD)
+    p['music'] = {'bed': False}
+    assert g.check_render(str(tmp_path), p, dur=lambda _: 29.0, levels=FLAT) == []
+
+
+def test_narration_voiced_fresh(tmp_path):
+    p = copy.deepcopy(GOOD)
+    p['segments'].insert(1, {'kind': 'narration', 'text': 'The same week, Cuba freed 709 prisoners.',
+                             'vo': 'cut30/vo-1.mp3', 'secs': 3.5, 'voiced_for_cut': True})
+    assert g.check_plan(p, PAGE) == (0, [])
+    p['segments'][1]['vo'] = 'pipeline/runs/deepdive-cuba-20261221/work/final.mp4'
+    assert any('full video' in x for x in g.check_plan(p, PAGE)[1])
+    p['segments'][1].update(vo='cut30/vo-1.mp3', voiced_for_cut=False)
+    assert any('voiced fresh' in x for x in g.check_plan(p, PAGE)[1])
+    assert g.cut_points(dict(GOOD, segments=[{'kind': 'card', 'secs': 2}, *GOOD['segments']])) == [2.0, 5.0]
+
+
+def test_levels_db_real_file(tmp_path):
+    import shutil, subprocess
+    if not shutil.which('ffmpeg'):
+        return
+    f = tmp_path / 'a.wav'
+    subprocess.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'anullsrc=r=16000:cl=mono', '-f', 'lavfi',
+                    '-i', 'sine=f=440:r=16000', '-filter_complex', '[0]atrim=0:1[a];[1]atrim=0:1[b];[a][b]concat=n=2:v=0:a=1',
+                    str(f)], check=True)
+    assert g.abrupt_at_cuts(g.levels_db(str(f)), [1.0]) and not g.abrupt_at_cuts(g.levels_db(str(f)), [0.5])
 
 
 def test_main_end_to_end(tmp_path):
