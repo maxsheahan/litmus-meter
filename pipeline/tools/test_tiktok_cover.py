@@ -1,0 +1,111 @@
+"""The one TikTok cover (Max 2026-12-21: "wildly inconsistently sized"; TikTok's cover editor is 3:4)."""
+import json, os, sys
+
+import pytest
+from PIL import Image, ImageDraw
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import tiktok_cover as tc  # noqa: E402
+
+HAS_FONTS = any(os.path.isfile(os.path.join(d, "Inter-ExtraBold.otf")) for d in tc.FONT_DIRS)
+needs_fonts = pytest.mark.skipif(not HAS_FONTS, reason="Inter fonts not installed (apt fonts-inter)")
+
+
+def fake_cover(path, **over):
+    """An on-spec 1080x1440 cover and its stamp, without fonts (for gates that only need a valid cover)."""
+    path = str(path)
+    im = Image.new("RGB", (tc.W, tc.H), tc.INK)
+    d = ImageDraw.Draw(im)
+    d.ellipse([400, 120, 680, 520], fill=(200, 160, 130))
+    d.rectangle([70, 950, 600, 990], fill=tc.ORANGE)
+    im.save(path, quality=92)
+    st = {"spec": tc.SPEC, "size": [tc.W, tc.H], "face": {"h": tc.FACE_H, "top": tc.FACE_TOP, "cx": tc.FACE_CX, "scale": 0.4},
+          "name_px": tc.NAME_PX, "quote_px": 96, "quote_lines": 1, "question_px": tc.QUESTION_PX, "question_lines": 1,
+          "boxes": {"name": [70, 955, 600, 990], "quote": [70, 1015, 600, 1119], "question": [70, 1147, 800, 1197]},
+          "dhash": tc.dhash(Image.open(path).convert("RGB"))}
+    st.update(over)
+    json.dump(st, open(path + ".stamp.json", "w"))
+    return path
+
+
+def portrait(path, w=1200, h=1500):
+    im = Image.new("RGB", (w, h), (40, 60, 90))
+    ImageDraw.Draw(im).ellipse([w // 2 - 200, 150, w // 2 + 200, 650], fill=(210, 170, 140))
+    im.save(path)
+
+
+def cfg(tmp_path, **over):
+    portrait(tmp_path / "face.jpg")
+    d = {"photo": "face.jpg", "face": {"cx": 600, "top": 150, "chin": 650}, "name": "Pete Hegseth", "source": "On X",
+         "quote": "Wake up.", "question": "Who dropped Easter in Minnesota?"}
+    d.update(over)
+    p = tmp_path / "cover.json"
+    p.write_text(json.dumps(d))
+    return str(p)
+
+
+def test_on_spec_fake_passes(tmp_path):
+    assert tc.check(fake_cover(tmp_path / "c.jpg")) == []
+
+
+def test_nine_by_sixteen_cover_fails(tmp_path):
+    # anti-pattern: Easter cover-face.jpg, Cuba, Melania (1080x1920, letterboxed by TikTok's cover editor)
+    p = str(tmp_path / "c.jpg")
+    Image.new("RGB", (1080, 1920)).save(p)
+    e = tc.check(p)
+    assert any("1080x1440" in x and "9:16" in x for x in e)
+
+
+def test_hand_made_cover_without_stamp_fails(tmp_path):
+    # anti-pattern: the graveyard headline card was drawn by hand (cover.html), no face
+    p = str(tmp_path / "c.jpg")
+    Image.new("RGB", (1080, 1440)).save(p)
+    assert any("no stamp" in x for x in tc.check(p))
+
+
+def test_edited_after_render_fails(tmp_path):
+    p = fake_cover(tmp_path / "c.jpg")
+    im = Image.open(p)
+    ImageDraw.Draw(im).rectangle([0, 0, 1080, 700], fill=(255, 255, 255))
+    im.save(p)
+    assert any("don't match the stamp" in x for x in tc.check(p))
+
+
+def test_face_size_or_text_size_off_spec_fails(tmp_path):
+    assert any("face" in x for x in tc.check(fake_cover(tmp_path / "a.jpg", face={"h": 700, "top": 40, "cx": 540})))
+    assert any("name line" in x for x in tc.check(fake_cover(tmp_path / "b.jpg", name_px=60)))
+    assert any("quote must be" in x for x in tc.check(fake_cover(tmp_path / "c.jpg", quote_px=130)))
+    assert any("box" in x for x in tc.check(fake_cover(tmp_path / "d.jpg", boxes={"name": [70, 955, 1070, 990], "quote": [70, 1015, 600, 1119], "question": [70, 1147, 800, 1197]})))
+
+
+def test_input_errors():
+    assert "face missing" in tc.errors_in({"photo": "x", "name": "a", "source": "b", "quote": "q", "question": "q?"})
+    assert any("quote marks" in x for x in tc.errors_in({"photo": "x", "face": {"cx": 1, "top": 1, "chin": 100}, "name": "a", "source": "b", "quote": '"Wake up."', "question": "q?"}))
+    assert any("end with ?" in x for x in tc.errors_in({"photo": "x", "face": {"cx": 1, "top": 1, "chin": 100}, "name": "a", "source": "b", "quote": "q", "question": "q"}))
+
+
+@needs_fonts
+def test_render_is_on_spec_and_fixed(tmp_path):
+    out = str(tmp_path / "tiktok-cover.jpg")
+    assert tc.render(cfg(tmp_path), out) == []
+    assert Image.open(out).size == (1080, 1440)
+    assert tc.check(out) == []
+    st = json.load(open(out + ".stamp.json"))
+    assert st["face"]["h"] == tc.FACE_H and st["name_px"] == tc.NAME_PX and st["question_px"] == tc.QUESTION_PX
+
+
+@needs_fonts
+def test_long_quote_shrinks_within_limits_and_too_long_fails(tmp_path):
+    out = str(tmp_path / "c.jpg")
+    assert tc.render(cfg(tmp_path, quote="...in THE TRUMP GRAVEYARD, and will stay there for all of ETERNITY!"), out) == []
+    assert tc.QUOTE_MIN <= json.load(open(out + ".stamp.json"))["quote_px"] < tc.QUOTE_MAX
+    e = tc.render(cfg(tmp_path, quote="word " * 60), str(tmp_path / "d.jpg"))
+    assert any("doesn't fit" in x for x in e)
+
+
+@needs_fonts
+def test_narrow_photo_fails(tmp_path):
+    portrait(tmp_path / "narrow.jpg", w=300, h=1500)
+    e = tc.render(cfg(tmp_path, photo="narrow.jpg", face={"cx": 150, "top": 150, "chin": 650}), str(tmp_path / "c.jpg"))
+    # portrait() above rewrote face.jpg only; narrow.jpg is 300 wide: at face 400 px it is 240 px of 1080
+    assert any("wider frame" in x for x in e)

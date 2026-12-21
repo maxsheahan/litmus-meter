@@ -22,8 +22,8 @@ jobs:
       - uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38 # v5.4.0
         with:
           python-version: "3.12"
-      - name: ffmpeg (audio tests build fixtures with it)
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: ffmpeg (audio tests build fixtures with it) and Inter (tiktok_cover.py renders with it)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter
       - run: python -m pip install pytest numpy pillow scipy
       - name: pipeline tests
         run: PYTHONPATH=pipeline/analysis python -m pytest -q pipeline/tools pipeline/headlines pipeline/lessons pipeline/analysis pipeline/shorts scripts/test_pr_sweep.py scripts/test_vault_receipt.py

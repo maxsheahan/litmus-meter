@@ -89,3 +89,11 @@ Files for each are kept in `/mnt/project-files/deep-dive-2026-12-21/` (same fold
 - Max 9:59 AM: "You gotta name these people too. Pete Hegseth, Robert Barron."
 - Rule: every quoted person's full name is in the anchor's voice ("Pete Hegseth: ...", "Bishop Robert Barron: ...").
   `cold_open.speakers` lists them; the gate fails a name that no narration line says.
+
+## D13. A TikTok cover in its own size and layout (12-21: Easter, graveyard, Cuba covers)
+- What happened: each cut's cover was hand-made: Easter's face filled the frame, the graveyard cover was a headline card
+  with no face, the Cuba cover was a card shrunk into 9:16, and TikTok's 3:4 cover editor letterboxed and cut them.
+- Max 11:54 AM: "Do we have a rule or workflow for TikTok cover images? Because they're coming out wildly
+  inconsistently sized."
+- Rule: `cut30/tiktok-cover.jpg` from `pipeline/tools/tiktok_cover.py render` only (1080x1440, face 400 px at the same
+  spot, fixed name/quote/question sizes); `dd30_gate.py --rendered` runs its check. Details: `tiktok-cover.md`.

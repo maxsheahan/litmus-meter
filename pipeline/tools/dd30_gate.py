@@ -27,6 +27,9 @@ Exit 2  ALERT: a key clip cannot be downloaded (plan `blocked`), or the plan is 
 """
 import argparse, json, os, re, subprocess, sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import tiktok_cover  # noqa: E402
+
 MIN_S, MAX_S = 20.0, 30.0          # a hard 30-second cap (Max 12-21 9:57 AM PT: "We gotta keep the 30-second cap too")
 RENDER_TOL_S = 1.5
 COUNT = re.compile(r'\b(\d+) of (\d+)\b')
@@ -339,9 +342,12 @@ def check_render(run, plan, dur=duration, levels=levels_db):
             continue
         if s.get('av_sync') != 'PASS':
             p.append(f'segment {i}: av_sync must be "PASS" (run av_sync.py on it)')
-    for f in ('caption.txt', 'thumb-tiktok-cover.jpg'):
-        if not os.path.isfile(os.path.join(d, f)):
-            p.append(f'cut30/{f} missing')
+    if not os.path.isfile(os.path.join(d, 'caption.txt')):
+        p.append('cut30/caption.txt missing')
+    # One TikTok cover for every cut (Max 12-21: "wildly inconsistently sized"): 1080x1440, the fixed face/name/quote/
+    # question layout, drawn by tiktok_cover.py. A 9:16 cover is letterboxed and cut by TikTok's cover editor.
+    for e in tiktok_cover.check(os.path.join(d, 'tiktok-cover.jpg')):
+        p.append(f'cut30/tiktok-cover.jpg: {e}')
     # Music crossfades at every cut point, and the render has no abrupt jumps there (Max 12-21 on the first
     # "A+" cut: "This is terrible. It just jumps in there. The narrator." / "how did this get to be an A+?").
     m = plan.get('music') or {}

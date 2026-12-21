@@ -48,6 +48,8 @@ with no candidate ends in under a minute.
    close).
 6. **Only when MODE is "build" (not yet):** build the 30-second cut with `pipeline/prompts/deep-dive-30s.md`, one-shot
    `pipeline/examples/dd30-good.md`, anti-patterns `dd30-bad.md`, gated by `dd30_gate.py`; held, nothing posts.
+   The cut's TikTok cover is the house cover (`pipeline/tools/tiktok_cover.py`, `pipeline/examples/tiktok-cover.md`): the poster's
+   face (official portrait when no footage exists, never a headline card), their words, the question; 1080x1440.
 7. Record the pick as ONE issue (the dedupe record):
    `gh api repos/maxsheahan/litmus-meter/issues -f title="trend pick: <topic> (<YYYY-MM-DD HH:MM> PT)" -F body=@/tmp/scout/pick.md -f 'labels[]=trend-pick'`
    (pick.md = the message below plus pick.json in a fenced block).

@@ -73,7 +73,10 @@ Forbidden); Spanish needs whisper `ggml-base.bin` (small.en is English only). Tr
 7. `av_sync.py` PASS on every segment against the whole source (lesson 2026-12-20).
 8. Fair: the other side is heard or named.
 9. Safe box (x 60-860, y 270-1500), captions in the dash2 style, source credit on screen, source audio only, no
-   music edits. TikTok cover `thumb-tiktok-cover.jpg`: speaker's face, name line, the quote.
+   music edits. TikTok cover `cut30/tiktok-cover.jpg`: 1080x1440 (3:4), drawn ONLY by
+   `python3 pipeline/tools/tiktok_cover.py render cut30/cover.json cut30/tiktok-cover.jpg` (face at the fixed size,
+   NAME · SOURCE line, the speaker's words, the question). One-shot and anti-patterns: `pipeline/examples/tiktok-cover.md`.
+   `dd30_gate.py --rendered` runs `tiktok_cover.py check` and fails a 9:16, hand-made or off-spec cover.
 
 ## Steps (in the same scheduled run, after Step B; built HELD like the full video, nothing posts)
 1. **Find the footage first.** From the cards page's people and the story, find the on-camera moment (official
@@ -116,7 +119,7 @@ Forbidden); Spanish needs whisper `ggml-base.bin` (small.en is English only). Tr
    **Render once**: cut each segment from the whole file (picture and sound at the same `-ss`), `av_sync.py` on
    each (write `"av_sync": "PASS"` into its segment), vertical layout, captions, end text (count, then question,
    then litmusreport.com), one encode. Save `$R/cut30/cut-1080.mp4`, `cut-720.mp4` (faststart),
-   `thumb-tiktok-cover.jpg`, `caption.txt` (carries the count and the question). Look at stills at 0, 3, mid, end.
+   `tiktok-cover.jpg` (from `cut30/cover.json` via `tiktok_cover.py render`, see rule 9), `caption.txt` (carries the count and the question). Look at stills at 0, 3, mid, end.
 5. **Grade the render, not the plan.** Watch it: stills at 0 s, at every cut point and at the end; transcribe the
    render (whisper) to `cut30/transcript.txt`; listen at every cut point for a voice or bed that jumps in. Write
    `"render_grade": {"letter": "A+", "stills": [...], "transcript": "cut30/transcript.txt", "abrupt_starts": []}`.

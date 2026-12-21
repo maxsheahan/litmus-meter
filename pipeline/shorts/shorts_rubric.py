@@ -9,12 +9,12 @@ A row whose evidence is missing is NOT MEASURED and scores 0: the grader never g
 
 Usage:
   shorts_rubric.py <run-dir> [--fonts DIR] [--judged FILE] [--out DIR] [--packet] [--check-inputs]
-    <run-dir> holds final.mp4, REPORT.md, caption.txt, thumb.jpg, thumb-tiktok.jpg (+ .stamp.json), package.json and either
+    <run-dir> holds final.mp4, REPORT.md, caption.txt, thumb.jpg, tiktok-cover.jpg (+ .stamp.json, from tiktok_cover.py), package.json and either
     a run/ folder or the files themselves: dash-spec.json, spec-v1.json, check-spotlight.json, end-data.json, thumb.json.
     --fonts   fontsource dir ($F from pipeline/setup.sh); runs scripts/shorts/caption-qa.mjs for rows 6-8
     --packet  write judge-packet.md for the blind judge and stop (rows 9, 18, 19, 20 plus the cover and body still paths: one judge pass)
     --check-inputs  list every input file the grade reads that is missing, up front, and stop (exit 1 if any; Massie Short 2026-12-19:
-              rows failed late for thumb-tiktok.jpg, REPORT.md and host-ref.jpg / guest-ref.jpg of a host who is not Warren)
+              rows failed late for tiktok-cover.jpg, REPORT.md and host-ref.jpg / guest-ref.jpg of a host who is not Warren)
   writes rubric.json + RUBRIC.md in --out (default: the run dir). Exit 0 only for an A.
 Plugin doc: plugins/litmus/skills/shorts/rubric.md (rows, one-shots, anti-patterns).
 """
@@ -39,7 +39,7 @@ ROWS = [
     (1, "intro", "Two beats of theme, then the story", "S"),
     (2, "open_frame", "Opening frame is the thumbnail design", "S"),
     (3, "thumb_file", "Thumbnail is the exact file that uploads", "S"),
-    (4, "tiktok_cover", "TikTok cover is that thumbnail inside the 3:4 TikTok keeps", "S"),
+    (4, "tiktok_cover", "TikTok cover is the 1080x1440 house cover from tiktok_cover.py", "S"),
     (5, "safe_box", "Everything read sits inside the TikTok box", "S"),
     (6, "captions", "Captions fill two lines, then page; none clipped", "S"),
     (7, "blank_band", "No blank band under the captions", "S"),
@@ -242,19 +242,13 @@ def r3_thumb_file(c):
 
 
 def r4_cover(c):
-    import numpy as np
-    cov = c.image("thumb-tiktok.jpg")
-    if cov.size != (1080, 1920):
-        return 0, f"thumb-tiktok.jpg is {cov.size[0]}x{cov.size[1]}, not 1080x1920"
-    th = c.image("thumb.jpg", (810, 1440))
-    inner = np.asarray(cov.crop((135, 240, 945, 1680))).astype(int)
-    d = float(np.abs(inner - np.asarray(th).astype(int)).mean())
-    st = c.path("thumb-tiktok.jpg.stamp.json") or c.path("thumb.jpg.stamp.json")
-    if d > 14:
-        return 0, f"the cover's centre is not the thumbnail that uploads (mean difference {d:.1f}): TikTok would show a different card"
-    if not st:
-        return 1, f"cover centre equals the thumbnail shrunk into the 3:4 box (difference {d:.1f}); no stamp to prove thumb_card drew it"
-    return 2, f"cover centre 810x1440 equals the uploaded thumbnail (difference {d:.1f}): face, name and words sit inside the 3:4 TikTok keeps"
+    """Max 2026-12-21: covers came out "wildly inconsistently sized" and TikTok's cover editor letterboxed the 9:16 ones.
+    The TikTok cover is tiktok-cover.jpg, 1080x1440, drawn by tiktok_cover.py in the one fixed layout."""
+    import tiktok_cover
+    errs = tiktok_cover.check(c.need("tiktok-cover.jpg"))
+    if errs:
+        return 0, "tiktok-cover.jpg is off-spec: " + "; ".join(errs)
+    return 2, "tiktok-cover.jpg is the 1080x1440 house cover (face, name line, quote, question at the fixed sizes)"
 
 
 def r5_safe_box(c):
@@ -634,7 +628,7 @@ def r17_gates(c):
 
 
 # ---- inputs ------------------------------------------------------------------------------------------------------------
-REQUIRED_INPUTS = ("final.mp4", "REPORT.md", "caption.txt", "thumb.jpg", "thumb-tiktok.jpg", "package.json", "dash-spec.json",
+REQUIRED_INPUTS = ("final.mp4", "REPORT.md", "caption.txt", "thumb.jpg", "tiktok-cover.jpg", "package.json", "dash-spec.json",
                    "spec-v1.json", "check-spotlight.json", "end-data.json", "thumb.json")
 DEFAULT_HOST = "elizabeth warren"   # host-ref.jpg / guest-ref.jpg are needed for every other host (row 9 footage check)
 
@@ -739,7 +733,7 @@ def packet(c):
              "- Row 18, the cut ends on a whole sentence that lands the point: the last sentence is complete, it is the funniest or most damning line (humor-guide: the humor is in the dodges), nothing trails. 0 = stops mid-thought or on a throwaway; 1 = whole sentence but the point sits earlier; 2 = lands it.",
              "- Row 19, names, quotes and framing are accurate and fair: every name, title and party label is right as printed; quotes are word for word; the title and caption do not say more than the exchange shows; the framing judges the writer's words, never quoted speakers; no spin added. 0 = a wrong or invented fact; 1 = a loose phrase; 2 = clean.",
              "- Row 20, a cold viewer gets it: someone who follows no politics can say who asked what, what the answer dodged or claimed, and why it matters, from the title, the question and the answer alone. 0 = needs outside knowledge; 1 = gets it after a re-read; 2 = immediate.", "",
-             "## Files to open (judge-visible only)", *[f"- {n}: {c.path(n) or 'MISSING'}" for n in ("thumb.jpg", "thumb-tiktok.jpg", "stills-contact-sheet.jpg")], "",
+             "## Files to open (judge-visible only)", *[f"- {n}: {c.path(n) or 'MISSING'}" for n in ("thumb.jpg", "tiktok-cover.jpg", "stills-contact-sheet.jpg")], "",
              f"## Title\n{title_of(c)}", "", "## Caption", (c.text("caption.txt", required=False) or "").strip(), "",
              f"## Speakers\nhost {sp['host']['name']} ({sp['host'].get('affiliation', '')}); guest {sp['guest']['name']} ({sp['guest'].get('affiliation', '')})",
              f"## Background\n{(d.get('interview') or {}).get('background', '')}", "", "## Transcript (machine, Whisper small.en)"]

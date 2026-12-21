@@ -8,6 +8,10 @@ sys.path.insert(0, os.path.join(HERE, "..", "tools"))
 import numpy as np
 import shorts_rubric as R
 import caption_txt
+import tiktok_cover as _tc
+
+_real_cover_check = _tc.check
+_tc.check = lambda p, *a: [] if str(p).startswith("/fake/") else _real_cover_check(p, *a)  # Fake's cover is on spec
 
 
 def words(text, t0, per=0.3):
@@ -74,7 +78,7 @@ class Fake(R.Ctx):
     def path(self, name, run=False):
         if name in self.F or name in self.T:
             return "/fake/" + name
-        if name in ("final.mp4", "thumb.jpg", "thumb.jpg.stamp.json", "thumb-tiktok.jpg"):
+        if name in ("final.mp4", "thumb.jpg", "thumb.jpg.stamp.json", "tiktok-cover.jpg"):
             return "/fake/" + name if self.kw.get("have_" + name, True) else None
         return None
 
@@ -211,9 +215,17 @@ class Rows(unittest.TestCase):
         thumb_gate.check_thumb = lambda p: ["layout 'stack' is retired"]
         self.assertEqual(self.row(3)[0], 0)
 
-    def test_cover_must_be_the_uploaded_thumbnail_in_the_3x4(self):
-        self.assertIn(self.row(4)[0], (1, 2))
-        self.assertEqual(self.row(4, cover_diff=90)[0], 0)  # Cantor: the cover showed a different card than thumb.jpg
+    def test_cover_must_be_the_house_3x4_cover(self):
+        import tiktok_cover
+        real = tiktok_cover.check
+        try:
+            self.assertEqual(self.row(4)[0], 2)
+            tiktok_cover.check = lambda p: []
+            self.assertEqual(self.row(4)[0], 2)
+            tiktok_cover.check = lambda p: ["cover must be 1080x1440 (3:4); this one is 9:16"]
+            self.assertEqual(self.row(4)[0], 0)   # Max 12-21: a 9:16 cover is letterboxed by TikTok's cover editor
+        finally:
+            tiktok_cover.check = real
 
     # ---- row 5
     def test_ink_in_the_margin_fails_the_safe_box(self):
@@ -297,7 +309,7 @@ class Rows(unittest.TestCase):
     def test_check_inputs_lists_missing_files_up_front(self):
         self.assertEqual(R.missing_inputs(Fake()), [])
         f = copy.deepcopy(FILES); f.pop("thumb.json")
-        self.assertEqual(R.missing_inputs(Fake(f, **{"have_thumb-tiktok.jpg": False})), ["thumb-tiktok.jpg", "thumb.json"])
+        self.assertEqual(R.missing_inputs(Fake(f, **{"have_tiktok-cover.jpg": False})), ["tiktok-cover.jpg", "thumb.json"])
         t = {k: v for k, v in TEXTS.items() if k != "REPORT.md"}
         self.assertIn("REPORT.md", R.missing_inputs(Fake(texts=t)))
         f = copy.deepcopy(FILES); f["dash-spec.json"]["speakers"]["host"]["name"] = "Theo Von"
@@ -305,7 +317,7 @@ class Rows(unittest.TestCase):
 
     def test_packet_has_row_9_and_the_cover_paths(self):
         p = R.packet(Fake())
-        self.assertIn("Row 9", p); self.assertIn("thumb-tiktok.jpg", p); self.assertIn("cutaway", p)
+        self.assertIn("Row 9", p); self.assertIn("tiktok-cover.jpg", p); self.assertIn("cutaway", p)
 
     def test_thumbnail_sha_mismatch_on_the_project_files_mount_is_not_measured(self):
         import thumb_gate
