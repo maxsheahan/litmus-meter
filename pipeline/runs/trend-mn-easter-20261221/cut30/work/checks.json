@@ -1,8 +1,8 @@
 {
  "mix": {
   "out": "/home/user/litmus-meter/pipeline/runs/trend-mn-easter-20261221/cut30/work/final.mp4",
-  "secs": 31.07,
-  "lufs": -15.0,
+  "secs": 17.83,
+  "lufs": -14.8,
   "true_peak": -2.5,
   "vo": [
    {
@@ -13,38 +13,28 @@
    {
     "seg": "b1",
     "at": 4.927,
-    "secs": 6.02
-   },
-   {
-    "seg": "b2",
-    "at": 12.198,
-    "secs": 5.51
-   },
-   {
-    "seg": "b4",
-    "at": 18.808,
-    "secs": 4.34
+    "secs": 8.42
    },
    {
     "seg": "signoff",
-    "at": 24.096,
-    "secs": 4.9
+    "at": 14.181,
+    "secs": 2.14
    }
   ]
  },
  "frame_scan": {
   "pieces_scanned": 2,
-  "pieces_reused": 5
+  "pieces_reused": 2
  },
  "sparse_signoff_exempt": true,
- "sparse_longest": 0.63,
- "sparse_at": 21.2,
- "fill_min": 0.045,
+ "sparse_longest": 0.67,
+ "sparse_at": 10.73,
+ "fill_min": 0.011,
  "format": "1080x1920",
  "blank_frames": [],
  "blank_count": 0,
- "longest_frozen": 1.97,
- "frozen_at": 28.43,
+ "longest_frozen": 1.87,
+ "frozen_at": 2.7,
  "thumb_vs_opening": 1.71,
  "polish": [],
  "fails": []

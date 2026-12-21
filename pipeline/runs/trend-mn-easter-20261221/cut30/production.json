@@ -58,80 +58,17 @@
   },
   {
    "id": "b1",
-   "line": "Litmus read 25 reports. Breitbart ran hot. Star Tribune: calm.",
+   "line": "Litmus read 25 reports. Most blame Democrats. But Republican Harry Niska signed it too. Six say so.",
    "show": [
     {
      "strip": "25 reports read: 2 Calm, 13 Grounded, 10 Mixed",
      "in": "start",
-     "out": "end"
-    },
-    {
-     "stat": "25",
-     "label": "reports read",
-     "in": "start",
-     "out": "breitbart-0.1"
+     "out": "niska-0.1"
     },
     {
      "g": "bb",
-     "in": "breitbart-0.1",
-     "out": "end",
-     "hl": [
-      {
-       "p": "Cancels Easter",
-       "on": "breitbart+0.3",
-       "kind": "u"
-      }
-     ]
-    },
-    {
-     "g": "dm",
-     "in": "hot-0.1",
-     "out": "end",
-     "hl": [
-      {
-       "p": "shamed",
-       "on": "hot+0.4",
-       "kind": "u"
-      }
-     ]
-    },
-    {
-     "g": "st",
-     "in": "star-0.1",
-     "out": "end"
-    }
-   ]
-  },
-  {
-   "id": "b2",
-   "line": "GOP leader Harry Niska signed it too. Only six of 25 say so.",
-   "show": [
-    {
-     "strip": "What the coverage left out",
-     "in": "start",
-     "out": "only-0.1"
-    },
-    {
-     "quote": "Republican leader Harry Niska signed the Dec. 15 letter too.",
-     "in": "start",
-     "out": "only-0.1"
-    },
-    {
-     "stat": "6 of 25",
-     "label": "reports say Republicans signed the letter",
-     "in": "only-0.1",
-     "out": "end"
-    }
-   ]
-  },
-  {
-   "id": "b4",
-   "line": "Most reports: Democrats. Newsweek: both sides.",
-   "show": [
-    {
-     "g": "bb",
-     "in": "start",
-     "out": "newsweek-0.1",
+     "in": "litmus+0.2",
+     "out": "niska-0.1",
      "hl": [
       {
        "p": "Cancels Easter",
@@ -139,37 +76,54 @@
        "kind": "u"
       }
      ]
+    },
+    {
+     "g": "dm",
+     "in": "most-0.1",
+     "out": "niska-0.1",
+     "hl": [
+      {
+       "p": "shamed",
+       "on": "democrats",
+       "kind": "u"
+      }
+     ]
+    },
+    {
+     "g": "st",
+     "in": "democrats+0.1",
+     "out": "niska-0.1"
     }
    ]
   }
  ],
  "closing": {
-  "beat": "b4",
+  "beat": "b1",
   "payoff": {
    "lines": [
     "Most reports:",
     "Democrats.",
-    "Newsweek:",
-    "both sides."
+    "6 of 25:",
+    "Niska too."
    ],
    "hot": 3,
-   "in": "newsweek-0.05"
+   "in": "niska-0.05"
   },
   "echo": {
-   "text": "My team raised this.",
-   "cite": "Harry Niska · on X, Dec. 18",
-   "in": "newsweek+0.4"
+   "text": "This was a deliberate omission.",
+   "cite": "Harry Niska on the DFL leaders · X, Dec. 18",
+   "in": "niska+0.3"
   }
  },
  "signoff": {
-  "line": "Democrats, or both? The facts: litmus report dot com."
+  "line": "Democrats, or Niska too?"
  },
  "cold_open": {
-  "clip": "/home/user/litmus-meter/pipeline/runs/trend-mn-easter-20261221/cut30/cold-open.mp4",
+  "clip": "/home/user/litmus-meter/pipeline/runs/trend-mn-easter-20261221/cut30/v2/cold-open.mp4",
   "start": 0.0,
-  "secs": 4.8,
+  "secs": 12.0,
   "whole_announcement": true,
-  "label": "Posts on X, Dec. 18",
+  "label": "Minnesota, Dec. 15-18",
   "source": "Pete Hegseth · Bishop Robert Barron"
  },
  "tiktok_caption": {
@@ -183,7 +137,6 @@
   ]
  },
  "thumbnail": {
-  "hook": "One story. 25 reports.",
   "cards": [
    {
     "outlet": "Breitbart",
@@ -191,6 +144,7 @@
     "headline": "Minnesota Legislature *Cancels Easter*, Keeps Muslim and Jewish Holidays"
    }
   ],
+  "hook": "One story. 25 reports.",
   "punch": {
    "kind": "hook",
    "why": "dd30 framing hook (house template PR 190): the count Litmus read, not a speaker line"

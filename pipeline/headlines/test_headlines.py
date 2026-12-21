@@ -63,6 +63,22 @@ class CheckProduction(unittest.TestCase):
         prod["signoff"]["line"] = "See litmusreport.com"
         self.assertTrue(any("litmus report dot com" in e for e in cp.check(prod)[0]))
 
+    def test_title_read_with_a_comma_is_the_title(self):
+        prod, _ = mini()
+        prod["beats"][0]["line"] = "One vote. Two, headlines."
+        self.assertFalse(any("says the title" in e for e in cp.check(prod)[0]))
+        prod["beats"][0]["line"] += " Extra words."
+        self.assertTrue(any("says the title" in e for e in cp.check(prod)[0]))
+
+    def test_dd30_signoff_may_end_on_the_question(self):
+        """12-21 hard 30 s cap: the 30-second cut voices only its question; the card still prints the site. Full videos
+        still have to say "litmus report dot com"."""
+        prod, _ = mini()
+        prod["signoff"]["line"] = "Democrats, or Niska too?"
+        self.assertTrue(any("litmus report dot com" in e for e in cp.check(prod)[0]))
+        prod["format"] = "dd30"
+        self.assertFalse(any("litmus report dot com" in e for e in cp.check(prod)[0]))
+
     def test_title_count_is_outlets(self):
         prod, html = mini()
         prod["title"]["count"] = "Seven"; prod["beats"][0]["line"] = "One vote. Seven headlines."
@@ -193,6 +209,13 @@ class Plan(unittest.TestCase):
         with self.assertRaises(plan.PlanError):
             plan.resolve("europe", "b1", segs)
 
+
+    def test_signoff_question_only_cues_after_last_word(self):
+        segs = {"signoff": {"start": 10.0, "vs": 10.3, "iv": [[0, 2.0, "Democrats, or Niska too?"]]}}
+        s = plan.signoff_cues(segs)
+        self.assertEqual(s["tag"], 10.3)
+        self.assertGreater(s["url"], s["lead_end"]); self.assertGreater(s["dot"], s["url"])
+        self.assertEqual(len(plan.captions_signoff_lead(segs, s)[0]["w"]), 4)
 
     def test_captions_are_whole_lines_with_word_times(self):
         """Max 12-19: the better subtitles: each voiced line is one run with every word timed (the stage pages it into
