@@ -18,7 +18,7 @@ GOOD = {
     'music': {'crossfade_s': 0.3},
     'production': {'music_beds': 1, 'captions': True, 'lower_half': 'filled', 'renderer': 'pipeline/headlines/run.py'},
     'beats': [
-        {'id': 'cold_open', 'footage': True},
+        {'id': 'cold_open', 'footage': True, 'speakers': ['Trump']},
         {'id': 'title', 'text': 'Trump and Cuba: war, or a deal?', 'voiced': True},
         {'id': 'framing', 'line': 'Litmus scored the language of 30 reports.'},
         {'id': 'heat_cards', 'cards': [
@@ -224,8 +224,10 @@ def test_template_example_passes():
     plan = json.load(open(ex, encoding='utf-8'))
     plan['anti_patterns'] = {i: 'avoided' for i in g.anti_pattern_ids()}
     code, probs = g.check_plan(plan, 'Only 3 of 30 mention the release of the prisoners')
-    # its shape passes; at 34.7 s it is over the 30-second cap Max set later that morning (dd30-bad D11)
-    assert probs == ['seconds 34.7 outside 20-30']
+    # its shape passes; built before two later rulings that morning: over the 30-second cap (D11) and
+    # Díaz-Canel never named aloud (D12)
+    assert sorted(probs) == sorted(['seconds 34.7 outside 20-30',
+                                    'the anchor never says Díaz-Canel: name every quoted person aloud ("Pete Hegseth: ...")'])
 
 
 def test_own_renderer_required(tmp_path):
@@ -305,3 +307,17 @@ def test_hard_30_second_cap(tmp_path):
     assert any('outside 20-30' in x for x in g.check_plan(dict(GOOD, seconds=30.5), PAGE)[1])
     rendered_dir(tmp_path)
     assert any('runs 31.0 s' in x for x in g.check_render(str(tmp_path), GOOD, dur=lambda _: 31.0, levels=FLAT))
+
+
+def test_every_quoted_person_named_aloud():
+    # Max 12-21 9:59 AM: "You gotta name these people too. Pete Hegseth, Robert Barron."
+    p = copy.deepcopy(GOOD)
+    p['segments'].insert(1, {'kind': 'narration', 'text': 'President Trump:', 'vo': 'cut30/vo-n.mp3', 'secs': 1.0,
+                             'voiced_for_cut': True})
+    p['segments'][0]['hot_quote'] = True
+    assert not any('anchor never says' in x for x in g.check_plan(p, PAGE)[1])
+    beat(p, 'cold_open')['speakers'] = ['President Trump', 'Pete Hegseth']
+    assert not any('President Trump' in x and 'never says' in x for x in g.check_plan(p, PAGE)[1])
+    assert any('anchor never says Pete Hegseth' in x for x in g.check_plan(p, PAGE)[1])
+    beat(p, 'cold_open')['speakers'] = []
+    assert any('cold_open.speakers' in x for x in g.check_plan(p, PAGE)[1])

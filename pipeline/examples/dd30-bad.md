@@ -83,3 +83,9 @@ Files for each are kept in `/mnt/project-files/deep-dive-2026-12-21/` (same fold
 - Max 9:57 AM: "We gotta keep the 30-second cap too."
 - Rule: 30.0 s is a hard cap (gated, plan and render). Tighten the cold open to the quote words, the framing line and
   the close's tail first; never drop the framing line, the key detail, the voiced title or the setup.
+
+## D12. Quotes with no names said aloud (Minnesota Easter trend cut, 12-21)
+- What happened: the posts played with their names only in small type, and the anchor never said who wrote them.
+- Max 9:59 AM: "You gotta name these people too. Pete Hegseth, Robert Barron."
+- Rule: every quoted person's full name is in the anchor's voice ("Pete Hegseth: ...", "Bishop Robert Barron: ...").
+  `cold_open.speakers` lists them; the gate fails a name that no narration line says.
