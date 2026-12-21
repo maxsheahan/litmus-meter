@@ -37,7 +37,7 @@ def portrait(path, w=1200, h=1500):
 def cfg(tmp_path, **over):
     portrait(tmp_path / "face.jpg")
     d = {"photo": "face.jpg", "face": {"cx": 600, "top": 150, "chin": 650}, "name": "Pete Hegseth", "source": "On X",
-         "quote": "Wake up.", "question": "Who dropped Easter in Minnesota?"}
+         "quote": "Wake up.", "said": "Wake up.", "question": "Who dropped Easter in Minnesota?"}
     d.update(over)
     p = tmp_path / "cover.json"
     p.write_text(json.dumps(d))
@@ -80,10 +80,11 @@ def test_face_size_or_text_size_off_spec_fails(tmp_path):
 
 def test_input_errors():
     assert "photo missing" in tc.errors_in({"name": "a", "source": "b", "quote": "q", "question": "q?"})
-    assert tc.errors_in({"photo": "x", "name": "a", "source": "b", "quote": "q", "question": "q?"}) == []  # face is optional (detector)
+    assert tc.errors_in({"photo": "x", "name": "a", "source": "b", "quote": "q", "said": "q", "question": "q?"}) == []  # face is optional (detector)
     assert any("quote marks" in x for x in tc.errors_in({"photo": "x", "face": {"cx": 1, "top": 1, "chin": 100}, "name": "a", "source": "b", "quote": '"Wake up."', "question": "q?"}))
     assert any("end with ?" in x for x in tc.errors_in({"photo": "x", "face": {"cx": 1, "top": 1, "chin": 100}, "name": "a", "source": "b", "quote": "q", "question": "q"}))
     assert tc.errors_in({"photo": "x", "name": "a", "source": "b", "quote": "", "question": ""}) == ["quote missing", "question missing"]
+    assert any("said" in x for x in tc.errors_in({"photo": "x", "name": "a", "source": "b", "quote": "q", "question": "q?"}))
 
 
 @needs_fonts
@@ -99,9 +100,10 @@ def test_render_is_on_spec_and_fixed(tmp_path):
 @needs_fonts
 def test_long_quote_shrinks_within_limits_and_too_long_fails(tmp_path):
     out = str(tmp_path / "c.jpg")
-    assert tc.render(cfg(tmp_path, quote="...in THE TRUMP GRAVEYARD, and will stay there for all of ETERNITY!"), out) == []
+    q = "...in THE TRUMP GRAVEYARD, and will stay there for all of ETERNITY!"
+    assert tc.render(cfg(tmp_path, quote=q, said="and are now in THE TRUMP GRAVEYARD, and will stay there for all of ETERNITY!"), out) == []
     assert tc.QUOTE_MIN <= json.load(open(out + ".stamp.json"))["quote_px"] < tc.QUOTE_MAX
-    e = tc.render(cfg(tmp_path, quote="word " * 60), str(tmp_path / "d.jpg"))
+    e = tc.render(cfg(tmp_path, quote="word " * 60, said="word " * 60), str(tmp_path / "d.jpg"))
     assert any("doesn't fit" in x for x in e)
 
 
@@ -141,7 +143,7 @@ def test_deep_dive_tag(tmp_path):
     prod = {"title": {"lines": ["War, or a deal?"]}, "cold_open": {"still": "p.jpg", "quote": "q", "label": "A B, Dec. 18", "source": "Fox"}}
     (tmp_path / "production.json").write_text(json.dumps(prod))
     assert tc.from_production(str(tmp_path / "production.json"))["tag"] == "Daily Deep Dive"   # Max 12-21 picked option A
-    assert any("tag must be" in x for x in tc.errors_in({"photo": "x", "name": "a", "source": "b", "quote": "q", "question": "q?", "tag": "Breaking"}))
+    assert any("tag must be" in x for x in tc.errors_in({"photo": "x", "name": "a", "source": "b", "quote": "q", "said": "q", "question": "q?", "tag": "Breaking"}))
     assert any("tag" in x for x in tc.check(fake_cover(tmp_path / "c.jpg", tag="Daily Deep Dive", boxes={"tag": [70, 200, 400, 258], "name": [70, 955, 600, 990], "quote": [70, 1015, 600, 1119], "question": [70, 1147, 800, 1197]})))
 
 
@@ -150,3 +152,58 @@ def test_render_with_tag_is_on_spec(tmp_path):
     out = str(tmp_path / "t.jpg")
     assert tc.render(cfg(tmp_path, tag="Daily Deep Dive"), out) == []
     assert tc.check(out) == [] and json.load(open(out + ".stamp.json"))["tag"] == "Daily Deep Dive"
+
+
+def test_verbatim_quotes():
+    # 12-21 split mock-up printed "some are going to topple"; Trump said "there are some that are going to topple"
+    said = "there are some that are going to topple."
+    assert tc.verbatim_errors("some are going to topple", said)
+    assert tc.verbatim_errors("\u2026going to topple", said) == []
+    assert tc.verbatim_errors("there are some\u2026going to topple", said) == []
+    assert tc.verbatim_errors("Wake up.", "Wake up.") == []
+
+
+def test_alt_layout_inputs():
+    assert any("two of" in x for x in tc.errors_in({"layout": "split", "sides": [], "question": "War?"}))
+    side = {"photo": "a.jpg", "name": "Trump", "quote": "some are going to topple", "said": "there are some that are going to topple."}
+    assert any("word for word" in x for x in tc.errors_in({"layout": "split", "sides": [side, side], "question": "War, or a deal?"}))
+    n = {"layout": "number", "count": {"n": 3, "of": 30}, "count_text": "Only 4 of 30 reports", "line": "x", "faces": [{"photo": "a", "name": "A"}]}
+    assert any("count_text" in x for x in tc.errors_in(n))
+    assert any("layout must be" in x for x in tc.errors_in({"layout": "collage"}))
+
+
+FACE = {"cx": 600, "top": 150, "chin": 650}
+
+
+@needs_fonts
+def test_three_layouts_render_on_spec_and_do_not_repeat(tmp_path):
+    portrait(tmp_path / "a.jpg", w=1600, h=2000)
+    portrait(tmp_path / "b.jpg", w=1600, h=2000)
+    F_ = {"cx": 800, "top": 150, "chin": 650}
+    covers = {
+        "split": {"layout": "split", "question": "War, or a deal?", "sides": [
+            {"photo": "a.jpg", "face": F_, "name": "Trump", "quote": "\u2026going to topple", "said": "there are some that are going to topple."},
+            {"photo": "b.jpg", "face": F_, "name": "D\u00edaz-Canel", "quote": "hell on earth for any invader", "said": "hell on earth for any invader."}]},
+        "quote": {"layout": "quote", "photo": "b.jpg", "face": F_, "name": "Miguel D\u00edaz-Canel", "role": "Cuba's president, Dec. 19",
+                  "quote": "hell on earth for any invader", "said": "hell on earth for any invader."},
+        "number": {"layout": "number", "count": {"n": 3, "of": 30}, "count_text": "Only 3 of 30 reports mention the release of the prisoners",
+                   "line": "reports mention that Cuba pardoned 709 prisoners.", "faces": [{"photo": "a.jpg", "face": F_, "name": "Trump"}]},
+    }
+    outs = {}
+    for k, d in covers.items():
+        p = tmp_path / f"{k}.json"
+        p.write_text(json.dumps(d))
+        outs[k] = str(tmp_path / f"{k}.jpg")
+        assert tc.render(str(p), outs[k]) == [], k
+        assert Image.open(outs[k]).size == (1080, 1440) and tc.check(outs[k]) == [], k
+    assert tc.check(outs["split"], recent=[outs["quote"], outs["number"]]) == []
+    assert any("repeats" in x for x in tc.check(outs["split"], recent=[outs["quote"], outs["split"]]))
+    assert any("last two" in x for x in tc.check(outs["quote"], recent_layouts=["number", "quote", "house"]))
+
+
+def test_ledger_records_newest_first(tmp_path):
+    led = str(tmp_path / "l.json")
+    a, b = fake_cover(tmp_path / "a.jpg"), fake_cover(tmp_path / "b.jpg", layout="split")
+    tc.record(a, "a", "2026-12-21T10:00", led)
+    tc.record(b, "b", "2026-12-21T12:00", led)
+    assert tc.ledger_layouts(led) == ["split", "house"]

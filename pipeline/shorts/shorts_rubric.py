@@ -245,7 +245,7 @@ def r4_cover(c):
     """Max 2026-12-21: covers came out "wildly inconsistently sized" and TikTok's cover editor letterboxed the 9:16 ones.
     The TikTok cover is tiktok-cover.jpg, 1080x1440, drawn by tiktok_cover.py in the one fixed layout."""
     import tiktok_cover
-    errs = tiktok_cover.check(c.need("tiktok-cover.jpg"))
+    errs = tiktok_cover.check_for_cut(c.need("tiktok-cover.jpg"))
     if errs:
         return 0, "tiktok-cover.jpg is off-spec: " + "; ".join(errs)
     return 2, "tiktok-cover.jpg is the 1080x1440 house cover (face, name line, quote, question at the fixed sizes)"
