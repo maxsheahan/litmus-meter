@@ -19,6 +19,14 @@ def dur(p):
     return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]).decode())
 
 
+def next_gain(lufs, gain):
+    """One-pass loudness normalising lands a short clip outside -14..-15 LUFS (12-21 graveyard cut: -15.1); nudge the gain toward
+    -14.5 and re-measure. Inside the window the gain stands."""
+    if -15.0 <= lufs <= -14.0:
+        return gain
+    return round(gain + (-14.5 - lufs), 2)
+
+
 def main():
     if len(sys.argv) != 6:
         print(__doc__); sys.exit(2)
@@ -57,17 +65,19 @@ def main():
         fc.append("[bed0]anull[m]")
     # AAC re-encoding overshoots a limited peak by up to ~3 dB at a sharp transient (2026-12-19: -2.5 dBFS in, +0.7 dBTP out),
     # so the limiter ceiling steps down until the ENCODED file's true peak is under the bar.
-    limit = 0.75
-    for _ in range(4):
-        fcl = fc + [f"[m]afade=t=out:st={D-0.8:.3f}:d=0.8,loudnorm=I=-14.6:TP=-2:LRA=11,aresample=48000,alimiter=limit={limit:.3f}:attack=3:release=50:level=disabled[a]"]
+    limit, gain = 0.75, 0.0
+    for _ in range(5):
+        fcl = fc + [f"[m]afade=t=out:st={D-0.8:.3f}:d=0.8,loudnorm=I=-14.6:TP=-2:LRA=11,volume={gain:.2f}dB,aresample=48000,alimiter=limit={limit:.3f}:attack=3:release=50:level=disabled[a]"]
         subprocess.run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(fcl), "-map", "0:v", "-map", "[a]",
                         "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-t", f"{D:.3f}", out], check=True)
         r = subprocess.run(["ffmpeg", "-hide_banner", "-i", out, "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
         summ = r[r.rfind("Summary:"):]
         lufs = float(summ.split("I:")[1].split("LUFS")[0]); peak = float(summ.split("Peak:")[1].split("dBFS")[0])
-        if peak <= -1.5:
+        if peak <= -1.5 and -15.0 <= lufs <= -14.0:
             break
-        limit *= 10 ** (-(peak + 2.0) / 20)
+        if peak > -1.5:
+            limit *= 10 ** (-(peak + 2.0) / 20)
+        gain = next_gain(lufs, gain)
     res = {"out": out, "secs": round(D, 2), "lufs": lufs, "true_peak": peak, "vo": [{"seg": s, "at": a, "secs": round(d, 2)} for s, _, a, d in lines]}
     print(json.dumps(res))
     if not (-15.0 <= lufs <= -14.0 and peak <= -1.5):

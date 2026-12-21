@@ -1,0 +1,209 @@
+{
+ "_note": "Trend-scout pick 2026-12-21 (litmus-meter issue 198), Max 'Build it' 10:13 AM PT. No page on litmusreport.com: count and heat from read/page.md (24 reports read in this thread).",
+ "hot_quote": {
+  "text": "They did not put America First, or support MAGA, and are now in THE TRUMP GRAVEYARD, and will stay there for all of ETERNITY!",
+  "speaker": "Donald Trump",
+  "note": "Truth Social post, Dec. 20; the anchor reads 'They will stay there for all of eternity!'"
+ },
+ "segments": [
+  {
+   "kind": "narration",
+   "text": "Sunday on Truth Social, Donald Trump posted tombstones for Republicans who voted to impeach him.",
+   "secs": 6.61,
+   "voiced_for_cut": true,
+   "vo": "cut30/vo/co-setup.wav",
+   "setup": true
+  },
+  {
+   "kind": "footage",
+   "source": "src/ts-graveyard-page.png",
+   "url": "https://truthsocial.com/@realDonaldTrump/posts/117821924544264925",
+   "start": 0.0,
+   "end": 3.0,
+   "hot_quote": true,
+   "note": "the real image post, captured from Truth Social (Firecrawl screenshot); no on-camera clip exists"
+  },
+  {
+   "kind": "footage",
+   "source": "src/ts-post-page.png",
+   "url": "https://truthsocial.com/@realDonaldTrump/posts/117820717798806306",
+   "start": 0.0,
+   "end": 3.8,
+   "vo_text": "Donald Trump: They will stay there for all of eternity!"
+  },
+  {
+   "kind": "narration",
+   "text": "Donald Trump: They will stay there for all of eternity!",
+   "secs": 3.76,
+   "voiced_for_cut": true,
+   "vo": "cut30/vo/co-trump.wav"
+  },
+  {
+   "kind": "narration",
+   "text": "Who's in Trump's graveyard?",
+   "secs": 1.95,
+   "voiced_for_cut": true,
+   "vo": "cut30/vo/b0.wav"
+  },
+  {
+   "kind": "narration",
+   "text": "Litmus read 24 reports. Front row: Ben Sasse. He has terminal cancer. Only eight say so.",
+   "secs": 7.91,
+   "voiced_for_cut": true,
+   "vo": "cut30/vo/b1.wav"
+  },
+  {
+   "kind": "narration",
+   "text": "Victory lap, or cruelty to Ben Sasse?",
+   "secs": 3.16,
+   "voiced_for_cut": true,
+   "vo": "cut30/vo/signoff.wav"
+  }
+ ],
+ "beats": [
+  {
+   "id": "setup",
+   "who": "Donald Trump",
+   "what": "posted an image of tombstones for 16 Republicans who voted to impeach or convict him, plus Thomas Massie",
+   "when": "Sunday, Dec. 20, 2026",
+   "where": "Truth Social",
+   "why": "he says they 'did not put America First, or support MAGA' and are now out of office",
+   "line": "Sunday on Truth Social, Donald Trump posted tombstones for Republicans who voted to impeach him.",
+   "voiced": true
+  },
+  {
+   "id": "cold_open",
+   "footage": true,
+   "kind": "posts",
+   "speakers": [
+    "Donald Trump"
+   ],
+   "quotes": [
+    "Donald Trump (Truth Social, Dec. 20): They did not put America First, or support MAGA, and are now in THE TRUMP GRAVEYARD, and will stay there for all of ETERNITY!"
+   ],
+   "context": "Truth Social, Dec. 20: text post naming the 17, then the image post THE TRUMP GRAVEYARD with Ben Sasse's stone in the front row."
+  },
+  {
+   "id": "title",
+   "text": "WHO'S IN TRUMP'S GRAVEYARD?",
+   "voiced": true
+  },
+  {
+   "id": "framing",
+   "line": "Litmus read 24 reports."
+  },
+  {
+   "id": "heat_cards",
+   "cards": [
+    {
+     "outlet": "HuffPost",
+     "lean": "left",
+     "heat": 3.4,
+     "headline": "Trump's Gloating Sunday Screed About A 'TRUMP GRAVEYARD' Comes Back To Haunt Him"
+    },
+    {
+     "outlet": "New York Post",
+     "lean": "right",
+     "heat": 3.1,
+     "headline": "Trump gloats over 'graveyard' of GOPers — including terminally ill Ben Sasse — who defied him, but 'the worst' remains in office"
+    },
+    {
+     "outlet": "Newsmax",
+     "lean": "right",
+     "heat": 1.4,
+     "headline": "Trump Celebrates Defeats of His GOP Critics"
+    }
+   ],
+   "note": "cards land on 'Litmus read 24 reports.' and stay to 'Front row:'"
+  },
+  {
+   "id": "left_out",
+   "text": "Front row: Ben Sasse. He has terminal cancer.",
+   "source": "Washington Post, New York Post, AL.com (Sasse announced stage 4 pancreatic cancer in Dec. 2025)"
+  },
+  {
+   "id": "reveal",
+   "text": "8 of 24"
+  },
+  {
+   "id": "payoff",
+   "text": "MOST REPORTS: IMPEACHMENT. 8 OF 24: CANCER.",
+   "style": "title",
+   "key_detail": "CANCER",
+   "echo": "Ben Sasse on his diagnosis, Dec. 2025: '...and am gonna die.' (Geraghty quote did not fit the safe box)"
+  },
+  {
+   "id": "close",
+   "text": "Victory lap, or cruelty to Ben Sasse? litmusreport.com (on the card; voiced: the question)"
+  }
+ ],
+ "anti_patterns": {
+  "D1": "Built for 30 seconds from the real posts and fresh narration; nothing trimmed.",
+  "D2": "Every line voiced fresh for this cut (cut30/vo); one bed, crossfaded; the render is graded.",
+  "D3": "Rendered through pipeline/headlines/run.py (stage.html, house fonts, capPages captions).",
+  "D4": "The payoff carries the key detail, terminal cancer, attributed (8 of 24, the Post and others).",
+  "D5": "One N: 24 in the framing and 'of 24' in the reveal.",
+  "D6": "'Litmus read 24 reports' comes before any heat card.",
+  "D7": "The anchor reads the title aloud.",
+  "D8": "Both real posts captured once from Truth Social; Trump said it in posts, not on camera, so no footage hunt.",
+  "D9": "Easter v3 shape and the eight beats in order; Max's edits go on this sheet only.",
+  "D10": "A voiced who/what/when/where/why setup line before the posts.",
+  "D11": "Voiced lines total 23.1 s; target 28-30 s rendered, hard cap 30.0.",
+  "D12": "The anchor says 'Donald Trump:' before his line; Ben Sasse named aloud."
+ },
+ "production": {
+  "music_beds": 1,
+  "captions": true,
+  "lower_half": "filled",
+  "renderer": "pipeline/headlines/run.py"
+ },
+ "count": {
+  "text": "8 of 24 reports say Ben Sasse has terminal cancer"
+ },
+ "question": "Victory lap, or cruelty to Ben Sasse?",
+ "seconds": 29.6,
+ "music": {
+  "crossfade_s": 0.3
+ },
+ "caption": "Donald Trump on Truth Social: \"They did not put America First, or support MAGA, and are now in THE TRUMP GRAVEYARD, and will stay there for all of ETERNITY!\" Front row of his tombstone image: Ben Sasse, who has terminal cancer. Only 8 of 24 reports mention it. Victory lap, or cruelty to Ben Sasse? litmusreport.com",
+ "grade": {
+  "letter": "A",
+  "items": {
+   "hot_quote_at_0": false,
+   "real_footage": false,
+   "length": true,
+   "one_clash": true,
+   "whole_lines": true,
+   "count_from_page": true,
+   "question_end": true,
+   "names": true,
+   "concrete": true,
+   "av_sync": true,
+   "fair": true
+  },
+  "waiver_asked": "hot_quote_at_0 and real_footage: Trump said it only in Truth Social posts; asked Max (card 12-21) to OK the real posts on screen, as he did for Easter."
+ },
+ "render_grade": {
+  "letter": "A+",
+  "stills": [
+   "cut30/stills/s0.3.jpg",
+   "cut30/stills/s11.3.jpg",
+   "cut30/stills/s12.5.jpg",
+   "cut30/stills/s14.5.jpg",
+   "cut30/stills/s16.0.jpg",
+   "cut30/stills/s17.5.jpg",
+   "cut30/stills/s19.5.jpg",
+   "cut30/stills/s21.5.jpg",
+   "cut30/stills/s23.5.jpg",
+   "cut30/stills/s25.5.jpg",
+   "cut30/stills/s27.5.jpg",
+   "cut30/stills/s29.3.jpg",
+   "cut30/stills/s3.0.jpg",
+   "cut30/stills/s5.0.jpg",
+   "cut30/stills/s8.5.jpg"
+  ],
+  "transcript": "cut30/transcript.txt",
+  "abrupt_starts": [],
+  "notes": "29.6 s, 1080x1920, run.py checks PASS (render, mix -14.5 LUFS / -2.5 dBTP, blank/frozen/sparse, cold open). Whisper base.en hears every line. Cold open: setup over the context card, then the real graveyard image post, then Trump's text post with his line. Paper grade stays A: posts, not on camera (waiver asked on the card)."
+ }
+}

@@ -1,0 +1,12 @@
+@font-face{font-family:Archivo;src:url(/home/user/litmus-meter/pipeline/longform/ref-2026-12-07/build/fonts/archivo/files/archivo-latin-wght-normal.woff2);font-weight:100 900}
+@font-face{font-family:News;src:url(/home/user/litmus-meter/pipeline/longform/ref-2026-12-07/build/fonts/newsreader/files/newsreader-latin-500-normal.woff2)}
+@font-face{font-family:Inst;src:url(/home/user/litmus-meter/pipeline/longform/ref-2026-12-07/build/fonts/instrument-sans/files/instrument-sans-latin-400-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;background:#232328;overflow:hidden}
+.kick{position:absolute;left:60px;font:800 64px Archivo;letter-spacing:2px;color:#e8571f;text-transform:uppercase}
+.box{position:absolute;left:60px;width:800px;background:#f1eadb;border-left:14px solid #e8571f;border-radius:6px;box-shadow:0 12px 30px rgba(0,0,0,.45);box-sizing:border-box;padding:34px 40px 38px}
+.lab{font:800 36px Archivo;letter-spacing:1px;color:#4a4a4e;text-transform:uppercase;margin-bottom:10px}
+.big{font:500 64px/1.12 News;color:#1d1d20}
+.red{color:#c8401f}
+.foot{position:absolute;left:60px;width:860px;font:800 46px/1.15 Archivo;color:#f1eadb;text-transform:uppercase;letter-spacing:1px}
+.shot{position:absolute;left:60px;width:800px;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.quote{position:absolute;left:60px;width:800px;background:#f1eadb;border-left:14px solid #e8571f;box-sizing:border-box;padding:26px 40px 30px;font:500 70px/1.08 News;color:#1d1d20;box-shadow:0 12px 30px rgba(0,0,0,.45)}
