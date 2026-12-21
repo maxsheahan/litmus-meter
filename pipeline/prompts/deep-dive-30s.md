@@ -75,7 +75,7 @@ Forbidden); Spanish needs whisper `ggml-base.bin` (small.en is English only). Tr
 9. Safe box (x 60-860, y 270-1500), captions in the dash2 style, source credit on screen, source audio only, no
    music edits. TikTok cover `cut30/tiktok-cover.jpg`: 1080x1440 (3:4), drawn ONLY by
    `python3 pipeline/tools/tiktok_cover.py render cut30/cover.json cut30/tiktok-cover.jpg` (face at the fixed size,
-   NAME · SOURCE line, the speaker's words, the question). One-shot and anti-patterns: `pipeline/examples/tiktok-cover.md`.
+   NAME · SOURCE line, the speaker's words, the question; a Deep Dive cut adds `"tag": "Daily Deep Dive"`, Max 12-21). One-shot and anti-patterns: `pipeline/examples/tiktok-cover.md`.
    `dd30_gate.py --rendered` runs `tiktok_cover.py check` and fails a 9:16, hand-made or off-spec cover.
 
 ## Steps (in the same scheduled run, after Step B; built HELD like the full video, nothing posts)

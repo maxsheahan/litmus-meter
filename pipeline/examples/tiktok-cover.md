@@ -27,6 +27,12 @@ y, chin y; leave it out and OpenCV finds the face, give it when the detector pic
 the people). If the renderer says the photo is too narrow, pick a wider frame (more shoulders and background); never
 crop tighter or drop the face.
 
+## Deep Dive covers
+Every Deep Dive cover, the full video's and the 30-second cut's, is the house cover plus `"tag": "Daily Deep Dive"`
+(an orange pill at x 70, y 48). Face and words come from the cold open: the person who says the opening line, in their
+own words (Max 12-21 12:16 PM PT picked option A: "All right, sounds good. Approved."). `tiktok_cover.py production`
+sets the tag by itself; a 30-second cut's `cut30/cover.json` carries it by hand.
+
 ## One-shot
 `tiktok-cover/one-shot-kennedy-homework-style.jpg` (12-20, Kennedy "Biden ate your homework"): a real face on top at a
 modest size, the orange name line, the speaker's own words big in white. The 3:4 house cover keeps exactly that and

@@ -134,3 +134,19 @@ def test_production_derives_from_cold_open(tmp_path):
 def test_auto_face_finds_none_on_a_blank_frame():
     pytest.importorskip("cv2")
     assert tc.auto_face(Image.new("RGB", (800, 1000), (40, 40, 40))) is None
+
+
+def test_deep_dive_tag(tmp_path):
+    (tmp_path / "p.jpg").write_bytes(b"x")
+    prod = {"title": {"lines": ["War, or a deal?"]}, "cold_open": {"still": "p.jpg", "quote": "q", "label": "A B, Dec. 18", "source": "Fox"}}
+    (tmp_path / "production.json").write_text(json.dumps(prod))
+    assert tc.from_production(str(tmp_path / "production.json"))["tag"] == "Daily Deep Dive"   # Max 12-21 picked option A
+    assert any("tag must be" in x for x in tc.errors_in({"photo": "x", "name": "a", "source": "b", "quote": "q", "question": "q?", "tag": "Breaking"}))
+    assert any("tag" in x for x in tc.check(fake_cover(tmp_path / "c.jpg", tag="Daily Deep Dive", boxes={"tag": [70, 200, 400, 258], "name": [70, 955, 600, 990], "quote": [70, 1015, 600, 1119], "question": [70, 1147, 800, 1197]})))
+
+
+@needs_fonts
+def test_render_with_tag_is_on_spec(tmp_path):
+    out = str(tmp_path / "t.jpg")
+    assert tc.render(cfg(tmp_path, tag="Daily Deep Dive"), out) == []
+    assert tc.check(out) == [] and json.load(open(out + ".stamp.json"))["tag"] == "Daily Deep Dive"
