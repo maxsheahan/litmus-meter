@@ -2564,6 +2564,39 @@
     "top5-weekly"
    ],
    "note": "av_sync.py finds the clip's sound and picture in the whole source; fails past 0.1 s apart (Kennedy 12-20 was 10.1 s)"
+  },
+  {
+   "id": "2026-12-21-every-deep-dive-ships-a-30-second-cut",
+   "title": "Every Deep Dive ships a 30-second cut of real footage, graded A+ and gated in the task",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/dd30_gate.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_dd30_gate.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/prompts/deep-dive-30s.md",
+     "kind": "prose"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/prompts/deep-dive-video.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "deep-dive",
+    "shorts",
+    "tiktok"
+   ],
+   "note": "dd30_gate.py fails a run with no cut30/plan.json, a trim of our own video, no hot quote at 0:00, a count not on the page, no closing question, not A+; exits 2 (ALERT) on a blocked clip or the labeled trim fallback. The 6:30 AM task loader names Step C."
   }
  ]
 }

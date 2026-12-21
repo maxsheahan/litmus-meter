@@ -1,0 +1,61 @@
+# The Deep Dive's 30-second cut (Step C of deep-dive-video.md; required, every Deep Dive)
+
+Every Deep Dive ships TWO videos: the full one (Steps A-B) and this 30-second TikTok/Shorts cut. Max 2026-12-20
+9:45 PM PT: every Deep Dive gets "the full one plus a 30-second cut": hot quote at 0:00, one played-down count,
+ends on a question, graded A+ on paper before render. Max 2026-12-21 7:44 AM PT, after the 6:30 AM task built only
+the full video (the rule was a memory note, not a step) and after an ffmpeg trim of the card video: "Fuck then make
+the A+. This is the tenth time you've flaked on something like this." Then: "two deep dives. The full one and a 30
+second A++++ one."
+
+The gate is `pipeline/tools/dd30_gate.py`. The run is not finished, and the final message may not say "ready",
+until it exits 0 twice: on paper before render, and with `--rendered` after.
+
+## What A+ means (every row, `dd30_gate.RUBRIC`)
+1. **Hot quote at 0:00, on camera.** The hottest line a named person said on camera about the story, a whole sentence,
+   cut on silence, first frame of the video. Real footage of that person saying it, never our narrator, never a still
+   with a quote, never a trim of our own card video (Max 12-20 on the first trim: "short but not interesting").
+2. **Real footage** carries the cut: one clash or moment on camera (senator vs. secretary, heckler, press gaggle).
+   Whole question and whole answer, punchline last, hard cut.
+3. **About 30 seconds** (gate: 20-36 s).
+4. **One played-down count**, copied from the cards page word for word as the page counts it ("3 of 30 reports
+   told you about the 709 prisoners"), never recounted. The gate checks the "n of N" is printed on the page.
+5. **Ends on a question** that names the people and splits the room both ways ("Biden's fault, or Lutnick's?").
+6. Searchable names on screen and in the caption; concrete words (no "it", "his bill"); no insider acronyms
+   (Max 12-19, washington-glossary).
+7. `av_sync.py` PASS on every segment against the whole source (lesson 2026-12-20).
+8. Fair: the other side is heard or named.
+9. Safe box (x 60-860, y 270-1500), captions in the dash2 style, source credit on screen, source audio only, no
+   music edits. TikTok cover `thumb-tiktok-cover.jpg`: speaker's face, name line, the quote.
+
+## Steps (in the same scheduled run, after Step B; built HELD like the full video, nothing posts)
+1. **Find the footage first.** From the cards page's people and the story, find the on-camera moment (official
+   sites first: house.gov, senate.gov, whitehouse.gov, DVIDS; then the outlets' own players). Download the WHOLE
+   source (picture and sound from 0), never `--download-sections`.
+2. **If a key clip cannot be downloaded, stop and say so before rendering.** Write `"blocked": {"clip", "why"}` in
+   the plan; the gate exits 2 and the final message's first line is
+   `ALERT Deep Dive 30-second cut <date>: <clip> could not be downloaded (<why>)`. Never swap in a weaker version
+   silently. A trim of the full video is allowed ONLY as a labeled fallback (`"fallback": "trim"`, gate exits 2) and
+   only when the message says up front: `FALLBACK, not A+: 30-second cut is a trim of the full video because <why>`.
+3. **Write `$R/cut30/plan.json`** and grade it A+ on paper:
+   ```json
+   {"hot_quote": {"text": "<verbatim>", "speaker": "<full name>"},
+    "segments": [{"source": "<whole downloaded file>", "url": "<page it came from>", "start": 12.0, "end": 15.0,
+                  "hot_quote": true}, {"source": "...", "url": "...", "start": 40.0, "end": 62.0}],
+    "count": {"text": "<the page's n of N line, verbatim>"},
+    "question": "<the closing question>?",
+    "seconds": 29.0,
+    "caption": "<quote>. <who, what>. <count>. <question> litmusreport.com #Names",
+    "grade": {"letter": "A+", "items": {"hot_quote_at_0": true, "real_footage": true, "length": true,
+              "one_clash": true, "whole_lines": true, "count_from_page": true, "question_end": true,
+              "names": true, "concrete": true, "av_sync": true, "fair": true}}}
+   ```
+   `python3 pipeline/tools/dd30_gate.py $R --page <litmus-private>/litmus-client/src/components/deepdive/data/<date>.json`
+   must exit 0 before any render. A row you cannot honestly mark true is a FAIL: fix the plan, never the gate.
+4. **Render once**: cut each segment from the whole file (picture and sound at the same `-ss`), `av_sync.py` on
+   each (write `"av_sync": "PASS"` into its segment), vertical layout, captions, end text (count, then question,
+   then litmusreport.com), one encode. Save `$R/cut30/cut-1080.mp4`, `cut-720.mp4` (faststart),
+   `thumb-tiktok-cover.jpg`, `caption.txt` (carries the count and the question). Look at stills at 0, 3, mid, end.
+5. `python3 pipeline/tools/dd30_gate.py $R --page <same> --rendered` must exit 0. Copy the four files to
+   `/mnt/project-files/deep-dive-<date>/tiktok-30s/` when that folder exists, commit `cut30/` (no mp4 over 50 MB)
+   with the run folder.
+6. The final message names BOTH videos: the full one and "30-second cut: <s> s, opens on <speaker> '<quote>'".

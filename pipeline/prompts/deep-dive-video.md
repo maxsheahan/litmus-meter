@@ -1,5 +1,10 @@
 # The deep-dive video: one for every day's deep dive
 
+**TWO videos every Deep Dive (Max 2026-12-21: "two deep dives. The full one and a 30 second A++++ one").** Steps A-B
+build the full video; Step C (`pipeline/prompts/deep-dive-30s.md`) builds the 30-second cut from real on-camera
+footage, graded A+ on paper. `pipeline/tools/dd30_gate.py` must exit 0 (on paper, then `--rendered`) or the run
+ends with an ALERT. A run that ships only the full video has failed.
+
 Max, 2026-12-12: "Every deep dive needs a video that covers it. Not just gotcha formats." His references were Walter
 Cronkite (report the news straight) and John Oliver (go deep on one story), highlighting spin and heat. "Our anchor voice
 reads it": the LITMUS anchor voice narrates THIS format only. Every other format stays text only (producer.md step 8).
@@ -171,6 +176,16 @@ Everything below must be uploaded by 09:30 Pacific.
    (`public/video-thumbs/<id>.jpg`, the thumb at 540 wide) in one PR to litmus-private `main`, merges it green, publishes,
    reads the story page back on a phone, and makes the video public in the same turn. The preflight refuses a held upload
    whose package names no `story`.
+## Step C: the 30-second cut (required, same task, after step 5)
+
+Read `pipeline/prompts/deep-dive-30s.md` in full and follow it. Gates, in order:
+`python3 $X/dd30_gate.py $R --page <litmus-private>/litmus-client/src/components/deepdive/data/<date>.json` exits 0
+BEFORE any render (A+ on paper), and again with `--rendered` after. Exit 2 (a key clip cannot be downloaded, or the
+labeled trim fallback) makes the final message's FIRST line the ALERT or FALLBACK line from that file, said before
+rendering; never swap in a weaker cut silently. Exit 1, or no `cut30/plan.json` at all: ALERT
+`Deep Dive 30-second cut <date>: <gate output>`. Never skip this step because the full video is done.
+
 6. Hand back: commit the run folder (no mp4 over 50 MB, no secrets) to a new branch `claude/producer-deepdive-<yyyymmdd>`
    and push. The final message (phone, under 80 words) opens with the unlisted video id and link, the title, the length,
    and `held for your OK`, or with `ALERT Deep Dive video <date>: <step and why>`.
+   It names BOTH videos: the full one, and the 30-second cut (length, who opens it, `dd30_gate` PASS), or its ALERT/FALLBACK line first.
