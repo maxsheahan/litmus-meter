@@ -1,0 +1,66 @@
+{
+ "mix": {
+  "out": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-20261221/work/final.mp4",
+  "secs": 85.93,
+  "lufs": -14.8,
+  "true_peak": -2.5,
+  "vo": [
+   {
+    "seg": "b0",
+    "at": 1.322,
+    "secs": 3.19
+   },
+   {
+    "seg": "facts",
+    "at": 5.588,
+    "secs": 20.16
+   },
+   {
+    "seg": "b2",
+    "at": 26.74,
+    "secs": 5.3
+   },
+   {
+    "seg": "b1",
+    "at": 33.35,
+    "secs": 11.66
+   },
+   {
+    "seg": "b3",
+    "at": 45.909,
+    "secs": 9.1
+   },
+   {
+    "seg": "b4",
+    "at": 55.824,
+    "secs": 7.23
+   },
+   {
+    "seg": "b5",
+    "at": 64.417,
+    "secs": 8.08
+   },
+   {
+    "seg": "signoff",
+    "at": 73.671,
+    "secs": 10.15
+   }
+  ]
+ },
+ "frame_scan": {
+  "pieces_scanned": 9,
+  "pieces_reused": 9
+ },
+ "sparse_signoff_exempt": true,
+ "sparse_longest": 0.27,
+ "sparse_at": 26.77,
+ "fill_min": 0.007,
+ "format": "1080x1920",
+ "blank_frames": [],
+ "blank_count": 0,
+ "longest_frozen": 1.87,
+ "frozen_at": 3.37,
+ "thumb_vs_opening": 2.19,
+ "polish": [],
+ "fails": []
+}

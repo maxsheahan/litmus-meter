@@ -1,0 +1,314 @@
+{
+ "id": "deepdive-cuba-2026-12-21",
+ "date": "2026-12-21",
+ "played_down": {
+  "n": 4,
+  "of": 30
+ },
+ "title": {
+  "lines": [
+   "Trump and Cuba:",
+   "war,",
+   "or a deal?"
+  ]
+ },
+ "event": {
+  "terms": [
+   "Pentagon",
+   "709 prisoners"
+  ],
+  "why": "the same week"
+ },
+ "page": {
+  "html": "/tmp/dd/dd.html"
+ },
+ "rulings": "rulings.json",
+ "graphics": {
+  "zerohedge": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "ZeroHedge",
+    "heat": 3.5,
+    "headline": "\"You'll Be Seeing The Results\": Trump Sends Marines To Guantanamo As Havana *Sweats*"
+   }
+  },
+  "truthout": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "Truthout",
+    "heat": 3.5,
+    "headline": "Report: Trump Admin Conducting “*High-Level*” Planning for Cuba Military Operation"
+   }
+  },
+  "hill": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "The Hill",
+    "heat": 1.0,
+    "headline": "GOP rep on potential US operations in Cuba: ‘I’ll leave that to Marco Rubio’"
+   }
+  }
+ },
+ "beats": [
+  {
+   "id": "b0",
+   "line": "Trump and Cuba: war, or a deal?"
+  },
+  {
+   "id": "facts",
+   "who": 5,
+   "line": "Trump says some regimes are going to topple. Two U.S. officials say the Pentagon met to update plans for a possible Cuba operation. Cuba's president, Miguel Diaz-Canel, promised hell on earth for any invader, and said Cuba is willing to talk. The same week, Cuba pardoned 709 prisoners.",
+   "show": [
+    {
+     "quote": "Donald Trump is the president. On Dec. 18 he said that some regimes are going to topple, and that something dramatic and positive will happen with Cuba before two years.",
+     "in": "start",
+     "out": "miguel"
+    },
+    {
+     "quote": "Miguel Diaz-Canel is Cuba's president. He succeeded Raúl Castro in 2018 and has said Cuba will never be governed by a foreign power.",
+     "in": "start",
+     "out": "miguel"
+    },
+    {
+     "quote": "Marco Rubio is the secretary of state and the son of Cuban immigrants. On Dec. 18 he announced sanctions on five individuals and 11 entities in Cuba.",
+     "in": "start",
+     "out": "miguel"
+    },
+    {
+     "quote": "Pope Leo XIV is the American-born head of the Catholic Church. On Dec. 20 he welcomed Cuba's pardon of 709 prisoners.",
+     "in": "start",
+     "out": "miguel"
+    },
+    {
+     "quote": "Mike Waltz is the U.S. ambassador to the United Nations and will soon be the White House press secretary. He told CBS News a move on Cuba would be “completely within our law, international law.”",
+     "in": "start",
+     "out": "miguel"
+    },
+    {
+     "quote": "Trump said Friday, Dec. 18: \"I don't want to be talking about toppling a regime or anybody else right now, but there are some that are going to topple.\"",
+     "in": "miguel",
+     "out": "end+0.3"
+    },
+    {
+     "quote": "Two U.S. officials told ABC News that Pentagon officials met the week of Dec. 14 to update plans for a possible Cuba operation. One said it was not a sign of imminent action.",
+     "in": "miguel",
+     "out": "end+0.3"
+    },
+    {
+     "quote": "The Wall Street Journal reported that the U.S. will send Marine units to Guantanamo Bay for an exercise. The Pentagon calls the troop movement routine (The Guardian).",
+     "in": "miguel",
+     "out": "end+0.3"
+    },
+    {
+     "quote": "Diaz-Canel said Dec. 19 that Cuba would be “hell on earth for any invader,” and that it remains willing to seek solutions through “serious and responsible dialogue.”",
+     "in": "miguel",
+     "out": "end+0.3"
+    },
+    {
+     "quote": "Cuba pardoned 709 prisoners, and Pope Leo welcomed it Dec. 20. Newsweek says the U.S. and the Vatican brokered the process; Truthout says it was a deal with the Vatican.",
+     "in": "miguel",
+     "out": "end+0.3"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "line": "Most reports covered the threat of invasion. So is this war, or a deal?",
+   "show": [
+    {
+     "strip": "Most reports covered the threat of invasion.",
+     "in": "start",
+     "out": "end"
+    },
+    {
+     "quote": "So is this war, or a deal?",
+     "in": "start+0.5",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "line": "ZeroHedge ran hot: Havana sweats. Truthout: high-level planning. The Hill stayed calm. Read only ZeroHedge, and you'd think Havana is sweating.",
+   "show": [
+    {
+     "strip": "How hot it ran",
+     "in": "start",
+     "out": "end"
+    },
+    {
+     "g": "zerohedge",
+     "in": "start",
+     "out": "end",
+     "hl": [
+      {
+       "p": "Sweats",
+       "on": "sweats",
+       "kind": "u"
+      }
+     ]
+    },
+    {
+     "g": "truthout",
+     "in": "truthout-0.1",
+     "out": "end",
+     "hl": [
+      {
+       "p": "High-Level",
+       "on": "high-level",
+       "kind": "u"
+      }
+     ]
+    },
+    {
+     "g": "hill",
+     "in": "hill-0.1",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "line": "Three reports tell you what the others leave out. Cuba pardoned 709 prisoners. Newsweek says the U.S. and the Vatican brokered it.",
+   "show": [
+    {
+     "strip": "What the coverage obscured",
+     "in": "start",
+     "out": "end"
+    },
+    {
+     "quote": "Cuba pardoned 709 prisoners, and Pope Leo welcomed it Dec. 20. Newsweek says the U.S. and the Vatican brokered the process",
+     "in": "start",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "line": "Only three of thirty mention the release. One of thirty carries both. Four of thirty played something down.",
+   "show": [
+    {
+     "stat": "3 of 30",
+     "label": "mention the release of the prisoners",
+     "in": "start",
+     "out": "end"
+    },
+    {
+     "strip": "Only 1 of 30 carry both",
+     "in": "one-0.1",
+     "out": "end"
+    },
+    {
+     "strip": "4 of 30 reports played something down",
+     "in": "four-0.1",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "b5",
+   "line": "War or a deal? Both, the same week. Threats: most reports. Prisoners: three.",
+   "show": []
+  }
+ ],
+ "closing": {
+  "beat": "b5",
+  "payoff": {
+   "lines": [
+    "Threats:",
+    "most reports.",
+    "Prisoners:",
+    "three."
+   ],
+   "hot": 3,
+   "in": "prisoners-0.05"
+  },
+  "echo": {
+   "text": "we are ready for a dialogue with the U.S. government",
+   "cite": "Cuba's UN ambassador, Dec. 20",
+   "in": "start"
+  }
+ },
+ "signoff": {
+  "line": "Some headlines are facts. Some are opinions. Litmus shows you which is which. litmus report dot com. Follow Litmus for the facts."
+ },
+ "tiktok_caption": {
+  "text": "Trump says some regimes are going to topple. The same week, Cuba pardoned 709 prisoners. Only 3 of 30 reports told you. Full story: litmusreport.com",
+  "hashtags": [
+   "#Cuba",
+   "#Trump",
+   "#DiazCanel",
+   "#PopeLeo"
+  ]
+ },
+ "thumbnail": {
+  "cards": [
+   {
+    "outlet": "ZeroHedge",
+    "heat": 3.5,
+    "headline": "\"You'll Be Seeing The Results\": Trump Sends Marines To Guantanamo As Havana *Sweats*"
+   },
+   {
+    "outlet": "The Hill",
+    "heat": 1.0,
+    "headline": "GOP rep on potential US operations in Cuba: ‘I’ll leave that to Marco Rubio’"
+   }
+  ],
+  "hook": "One story. 30 reports.",
+  "punch": {
+   "kind": "hook",
+   "why": "the franchise line Max asked for (12-18): one story, many reports; 30 reports on the page"
+  },
+  "theme": "teal",
+  "faces": [
+   {
+    "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-20261221/donald-trump.jpg",
+    "name": "Donald Trump"
+   },
+   {
+    "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-20261221/Miguel-Diaz-Canel.jpg",
+    "name": "Miguel Diaz-Canel"
+   }
+  ]
+ },
+ "cold_open": {
+  "still": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-20261221/donald-trump.jpg",
+  "quote": "there are some\nthat are going\nto topple.",
+  "secs": 3.5,
+  "label": "Donald Trump, Dec. 18",
+  "source": "as quoted by ABC News"
+ },
+ "people": [
+  {
+   "name": "Donald Trump",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-20261221/donald-trump.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Miguel Diaz-Canel",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-20261221/Miguel-Diaz-Canel.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Marco Rubio",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-20261221/R000595.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Pope Leo",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-20261221/Pope-Leo.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Mike Waltz",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-20261221/Mike-Waltz.jpg",
+   "name_card": true
+  }
+ ],
+ "say": {
+  "Diaz-Canel": "Díaz-Canel"
+ }
+}
