@@ -124,6 +124,9 @@ def beat_problems(plan):
         p.append('cold_open: real on-camera hot quotes ("footage": true), the hot_quote segment first')
     if '?' not in b['title'].get('text', ''):
         p.append('title: the spine question, with "?"')
+    if b['title'].get('voiced') is not True:
+        p.append('title: the anchor reads the title aloud ("voiced": true); Max 12-21 8:19 AM: "have the narrator say '
+                 'whatever the opening screen is" (dd30-bad.md D7)')
     fr = b['framing'].get('line', '')
     if not re.search(r'\b(scored|read)\b', fr.lower()):
         p.append('framing: the narrator says what Litmus did before any heat card ("Litmus read N reports on this story.")')
@@ -148,6 +151,11 @@ def beat_problems(plan):
         p.append('reveal must be the same "X of N" as count.text')
     if not b['payoff'].get('text') or b['payoff'].get('style') != 'title':
         p.append('payoff: a line that answers the question, in title type ("style": "title")')
+    kd = str(b['payoff'].get('key_detail') or '').strip()
+    if not kd or kd.lower() not in str(b['payoff'].get('text', '')).lower():
+        p.append('payoff.key_detail: the detail that answers the question (the one Max names, if he named one) must be '
+                 'in the payoff text, attributed; Max 12-21: "the U.S. and the Vatican brokering it. That\'s the key '
+                 'detail." (dd30-bad.md D4)')
     cl = b['close'].get('text', '')
     if '?' not in cl or 'litmusreport.com' not in cl:
         p.append('close: the question plus litmusreport.com')
@@ -162,6 +170,26 @@ def beat_problems(plan):
     if prod.get('lower_half') != 'filled':
         p.append('production.lower_half must be "filled" (no empty bottom half during the cards)')
     return p
+
+
+BAD = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'examples', 'dd30-bad.md')
+
+
+def anti_pattern_ids(path=BAD):
+    """The D ids in dd30-bad.md (headings '## D1. ...'). Lessons are code: each one is named in every plan."""
+    with open(path, encoding='utf-8') as f:
+        return re.findall(r'^## (D\d+)\.', f.read(), re.M)
+
+
+def anti_pattern_problems(plan, ids=None):
+    """The plan names every anti-pattern in dd30-bad.md with one line on how this cut avoids it."""
+    ids = anti_pattern_ids() if ids is None else ids
+    ap = plan.get('anti_patterns') or {}
+    miss = [i for i in ids if not str(ap.get(i, '')).strip()]
+    if miss:
+        return [f'anti_patterns: read pipeline/examples/dd30-good.md and dd30-bad.md, then say in one line how this cut '
+                f'avoids each of {miss}']
+    return []
 
 
 def page_text(path):
@@ -213,6 +241,7 @@ def check_plan(plan, page=None):
         if n_of not in page:
             p.append(f'count "{n_of}" is not printed on the page; copy the page, never recount')
     p += beat_problems(plan)
+    p += anti_pattern_problems(plan)
     q = (plan.get('question') or '').strip()
     if not q.endswith('?'):
         p.append('question must end with "?" (the cut ends on a question)')

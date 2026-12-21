@@ -18,6 +18,8 @@ Built 2026-12-03 for Max's ruling on the always-on pipeline: the Scout picks on 
 
 **top5-good.md** and **top5-bad.md** (2026-12-20, Max: "this is a new format... add lessons and one-shots and anti-patterns"). The weekly top 5 Short: cold open, anchor names each story, verbatim clip, the read's marks on both hot headlines, the played-down line; then eleven anti-patterns from that day's four cuts, each tied to its check (`tools/top5_check.py`, `tools/av_sync.py`). Read by `prompts/top5-weekly.md`.
 
+**dd30-good.md** and **dd30-bad.md** (2026-12-21, Max: "One shot this ... and then use the others as anti-patterns"). The Deep Dive's 30-second cut: the house-style Trump and Cuba cut, every beat timed from the render and why it works; then nine anti-patterns (D1-D9) from that morning's versions. `tools/dd30_gate.py` fails a plan that does not name every D id. Read by `prompts/deep-dive-30s.md`.
+
 ## Gaps: where the record is too thin, so ask Max for more
 
 1. **Scout good examples rest on two stories and one hearing.** Five published examples, but four come from the Huang hearing on one day, and all are hostile questioning of one witness. There is no published example of a TV interview other than Hassett, none of a Democrat answering, none of a press briefing, and none where the meter read mostly straight. The Scout has no example of balance across sides. Ask Max for 3 to 5 exchanges he would have wanted, ideally from a different party and format.

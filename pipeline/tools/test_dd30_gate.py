@@ -19,7 +19,7 @@ GOOD = {
     'production': {'music_beds': 1, 'captions': True, 'lower_half': 'filled', 'renderer': 'pipeline/headlines/run.py'},
     'beats': [
         {'id': 'cold_open', 'footage': True},
-        {'id': 'title', 'text': 'Trump and Cuba: war, or a deal?'},
+        {'id': 'title', 'text': 'Trump and Cuba: war, or a deal?', 'voiced': True},
         {'id': 'framing', 'line': 'Litmus scored the language of 30 reports.'},
         {'id': 'heat_cards', 'cards': [
             {'outlet': 'ZeroHedge', 'lean': 'right', 'heat': 3.8, 'headline': 'x'},
@@ -27,11 +27,13 @@ GOOD = {
             {'outlet': 'The Hill', 'lean': 'center-left', 'heat': 1.6, 'headline': 'z'}]},
         {'id': 'left_out', 'text': 'Cuba pardoned 709 prisoners, brokered by the U.S. and the Vatican.', 'source': 'Newsweek'},
         {'id': 'reveal', 'text': 'Only 3 of 30 reports told you.'},
-        {'id': 'payoff', 'text': 'A deal, brokered with the U.S. and the Vatican.', 'style': 'title'},
+        {'id': 'payoff', 'text': 'A deal, brokered with the U.S. and the Vatican.', 'style': 'title',
+         'key_detail': 'the U.S. and the Vatican'},
         {'id': 'close', 'text': 'War, or a deal? litmusreport.com'}],
     'render_grade': {'letter': 'A+', 'stills': ['s0.jpg', 's1.jpg', 's2.jpg', 's3.jpg'], 'transcript': 'tr.txt',
                      'abrupt_starts': []},
     'grade': {'letter': 'A+', 'items': {k: True for k in g.RUBRIC}},
+    'anti_patterns': {i: 'avoided' for i in g.anti_pattern_ids()},
 }
 
 
@@ -230,3 +232,33 @@ def test_own_renderer_required(tmp_path):
     d = rendered_dir(tmp_path)
     os.remove(d / 'work' / 'plan.json')
     assert any('work/plan.json missing' in x for x in g.check_render(str(tmp_path), GOOD, dur=lambda _: 29.0, levels=FLAT))
+
+
+def test_anti_patterns_file_has_ids():
+    ids = g.anti_pattern_ids()
+    assert ids[:3] == ['D1', 'D2', 'D3'] and len(ids) >= 9
+
+
+def test_every_anti_pattern_named_in_plan():
+    p = copy.deepcopy(GOOD)
+    del p['anti_patterns']['D4']
+    code, probs = g.check_plan(p, PAGE)
+    assert code == 1 and any('anti_patterns' in x and 'D4' in x for x in probs)
+    p['anti_patterns']['D4'] = '  '
+    assert g.check_plan(p, PAGE)[0] == 1
+
+
+def test_title_is_voiced():
+    p = copy.deepcopy(GOOD)
+    p['beats'][1]['voiced'] = False
+    code, probs = g.check_plan(p, PAGE)
+    assert code == 1 and any('reads the title aloud' in x for x in probs)
+
+
+def test_payoff_carries_key_detail():
+    p = copy.deepcopy(GOOD)
+    p['beats'][6]['text'] = 'Threats: most reports. Prisoners: three.'
+    code, probs = g.check_plan(p, PAGE)
+    assert code == 1 and any('key_detail' in x for x in probs)
+    del p['beats'][6]['key_detail']
+    assert g.check_plan(p, PAGE)[0] == 1
