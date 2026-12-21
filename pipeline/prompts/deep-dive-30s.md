@@ -34,6 +34,7 @@ Copy the shape, never the words.
 
 | # | Beat (`beats[].id`) | What it carries | 12-21 example |
 |---|---|---|---|
+| 0 | `setup` (posts only) | when the hot quotes are POSTS, not someone on camera (`cold_open.kind: "posts"`): ONE voiced line naming who, what, when, where, why, at most 25 words, before the posts (Max 12-21 9:57 AM: "we gotta film it before the Twitter things about what the hell's happening. Who, what, when, where, why.") | (Easter: what the Legislature did, when, and why people noticed) |
 | 1 | `cold_open` | real on-camera hot quotes at 0:00 (`"footage": true`), lower third with name, date, source | Trump "there are some that are going to topple", then Díaz-Canel "hell on earth for any invader" |
 | 2 | `title` | the spine question, READ ALOUD by the anchor (`"voiced": true`), the music bed starts under it | TRUMP AND CUBA: WAR, OR A DEAL? (anchor: "Trump and Cuba: war, or a deal?") |
 | 3 | `framing` | the narrator says what Litmus did, with the page's N, BEFORE any heat card | "Litmus read 30 reports on this story." |
@@ -63,7 +64,7 @@ Forbidden); Spanish needs whisper `ggml-base.bin` (small.en is English only). Tr
    with a quote, never a trim of our own card video (Max 12-20 on the first trim: "short but not interesting").
 2. **Real footage** carries the cut: one clash or moment on camera (senator vs. secretary, heckler, press gaggle).
    Whole question and whole answer, punchline last, hard cut.
-3. **About 30 seconds** (gate: 20-36 s).
+3. **30 seconds at most**, a hard cap (gate: 20-30 s; Max 12-21 9:57 AM: "We gotta keep the 30-second cap too").
 4. **One played-down count**, copied from the cards page word for word as the page counts it ("3 of 30 reports
    told you about the 709 prisoners"), never recounted. The gate checks the "n of N" is printed on the page.
 5. **Ends on a question** that names the people and splits the room both ways ("Biden's fault, or Lutnick's?").

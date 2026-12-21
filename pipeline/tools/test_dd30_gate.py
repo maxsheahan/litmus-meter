@@ -222,7 +222,10 @@ def test_left_out_payoff_close_production():
 def test_template_example_passes():
     ex = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'examples', 'dd30', '2026-12-21-cuba.plan.json')
     plan = json.load(open(ex, encoding='utf-8'))
-    assert g.check_plan(plan, 'Only 3 of 30 mention the release of the prisoners') == (0, [])
+    plan['anti_patterns'] = {i: 'avoided' for i in g.anti_pattern_ids()}
+    code, probs = g.check_plan(plan, 'Only 3 of 30 mention the release of the prisoners')
+    # its shape passes; at 34.7 s it is over the 30-second cap Max set later that morning (dd30-bad D11)
+    assert probs == ['seconds 34.7 outside 20-30']
 
 
 def test_own_renderer_required(tmp_path):
@@ -262,3 +265,43 @@ def test_payoff_carries_key_detail():
     assert code == 1 and any('key_detail' in x for x in probs)
     del p['beats'][6]['key_detail']
     assert g.check_plan(p, PAGE)[0] == 1
+
+
+def posts_plan():
+    p = copy.deepcopy(GOOD)
+    beat(p, 'cold_open')['kind'] = 'posts'
+    p['beats'].insert(0, {'id': 'setup', 'who': 'Minnesota Legislature', 'what': 'dropped Easter, kept Eid',
+                          'when': 'Dec. 15', 'where': 'Minnesota', 'why': 'its 2026 session calendar',
+                          'line': "Minnesota's Legislature dropped Easter from its 2026 calendar and kept Eid.",
+                          'voiced': True})
+    p['segments'].insert(0, {'kind': 'narration', 'setup': True, 'text': 'x', 'vo': 'cut30/vo-0.mp3', 'secs': 3.0,
+                             'voiced_for_cut': True})
+    return p
+
+
+def test_posts_need_setup_first():
+    # Max 12-21 9:57 AM on the Easter cut: "we gotta film it before the Twitter things ... Who, what, when, where, why."
+    assert g.check_plan(posts_plan(), PAGE) == (0, [])
+    p = posts_plan()
+    p['beats'].pop(0)
+    assert any('setup line comes first' in x for x in g.check_plan(p, PAGE)[1])
+    p = posts_plan()
+    p['segments'].pop(0)
+    assert any('segment 0 must be the setup' in x for x in g.check_plan(p, PAGE)[1])
+    p = posts_plan()
+    p['beats'][0]['why'] = ''
+    p['beats'][0]['line'] = ' '.join(['word'] * 30)
+    probs = g.check_plan(p, PAGE)[1]
+    assert any('name the why' in x for x in probs) and any('at most 25 words' in x for x in probs)
+
+
+def test_setup_only_before_posts():
+    p = posts_plan()
+    beat(p, 'cold_open')['kind'] = 'on_camera'
+    assert any('only before posts' in x for x in g.check_plan(p, PAGE)[1])
+
+
+def test_hard_30_second_cap(tmp_path):
+    assert any('outside 20-30' in x for x in g.check_plan(dict(GOOD, seconds=30.5), PAGE)[1])
+    rendered_dir(tmp_path)
+    assert any('runs 31.0 s' in x for x in g.check_render(str(tmp_path), GOOD, dur=lambda _: 31.0, levels=FLAT))
