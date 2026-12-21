@@ -5,6 +5,10 @@ description: Build the LITMUS headlines video (opens on the story's spine hook, 
 
 # Headlines video (spine hook, then Just the facts)
 
+**This is one of TWO videos per Deep Dive (Max 2026-12-21).** After it, build the 30-second cut from real on-camera
+footage by `pipeline/prompts/deep-dive-30s.md`; `pipeline/tools/dd30_gate.py` must pass on paper and `--rendered`.
+A Deep Dive with only this video is not done.
+
 Deterministic by design (Max, 2026-12-16): Claude writes ONE file, `production.json`, runs ONE command, and looks at
 the stills. Every other step is a script in `litmus-meter/pipeline/headlines/`, and each step stops the run when it
 fails. Do not hand-edit the stage, timings or captures: change the production file and re-run.
