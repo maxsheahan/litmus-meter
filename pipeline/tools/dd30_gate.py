@@ -18,6 +18,9 @@ Exit 1  FAIL: missing or wrong. Fix the plan or the cut; never the gate.
 over 15 dB in 50 ms at any cut point, and a render_grade (A+, >= 4 stills looked at, a transcript that carries the
 hot quote, no abrupt starts). Paper A+ alone is never A+.
 
+Beat order (Max 12-21, the Cuba cut is the template): cold_open, title, framing, heat_cards, left_out, reveal,
+payoff, close (BEATS / beat_problems). The framing line's "N reports" must equal the reveal's "of N".
+
 Exit 2  ALERT: a key clip cannot be downloaded (plan `blocked`), or the plan is the flagged trim fallback.
         Say so to Max up front, before rendering, in the first line of the final message. Never swap in a
         weaker version silently.
@@ -98,6 +101,69 @@ def abrupt_at_cuts(db, cuts):
     return bad
 
 
+# The template (Max 2026-12-21 8:02 AM PT, on the 12-21 Cuba cut: "Our version with the framing is better. That
+# needs to be the new version."; 7:59 AM: "The narrator needs to frame what he's doing before he just says who was
+# running hot."). Every 30-second cut runs these beats, in this order.
+RENDERER = 'pipeline/headlines/run.py'   # the Deep Dive's own renderer: stage.html + render.mjs + brand fonts
+BEATS = ['cold_open', 'title', 'framing', 'heat_cards', 'left_out', 'reveal', 'payoff', 'close']
+LEFT, RIGHT = {'left', 'lean left', 'center-left'}, {'right', 'lean right', 'center-right'}
+HOT, CALM = 3.0, 2.0   # heat at or above HOT is a hot card, at or below CALM a calm one
+
+
+def beat_problems(plan):
+    """The 8-beat template, each beat checked for what Max asked it to carry."""
+    p = []
+    beats = plan.get('beats') or []
+    ids = [b.get('id') for b in beats]
+    if ids != BEATS:
+        return [f'beats must be exactly {BEATS} in that order (got {ids})']
+    b = {x['id']: x for x in beats}
+    reveal = COUNT.findall(b['reveal'].get('text', ''))
+    n_total = reveal[0][1] if len(reveal) == 1 else None
+    if not b['cold_open'].get('footage'):
+        p.append('cold_open: real on-camera hot quotes ("footage": true), the hot_quote segment first')
+    if '?' not in b['title'].get('text', ''):
+        p.append('title: the spine question, with "?"')
+    fr = b['framing'].get('line', '')
+    if not re.search(r'\b(scored|read)\b', fr.lower()):
+        p.append('framing: the narrator says what Litmus did before any heat card ("Litmus read N reports on this story.")')
+    nums = re.findall(r'\b(\d+) reports\b', fr)
+    if n_total and nums != [n_total]:
+        p.append(f'framing says {nums or "no"} reports but the reveal says of {n_total}: use the page\'s one number')
+    cards = b['heat_cards'].get('cards') or []
+    leans = {str(c.get('lean', '')).lower() for c in cards}
+    heats = [c.get('heat') for c in cards if isinstance(c.get('heat'), (int, float))]
+    if len(cards) < 2 or len(heats) != len(cards) or not all(c.get('outlet') and c.get('headline') for c in cards):
+        p.append('heat_cards: at least 2 cards, each with outlet, lean, heat (the page score) and headline verbatim')
+    if not (leans & LEFT and leans & RIGHT):
+        p.append('heat_cards: cards from both the left and the right')
+    if heats and not (max(heats) >= HOT and min(heats) <= CALM):
+        p.append(f'heat_cards: a hot card (heat >= {HOT}) and a calm one (<= {CALM})')
+    lo = b['left_out']
+    if not lo.get('text') or not lo.get('source'):
+        p.append('left_out: the fact the coverage left out, attributed ("source": who reported it)')
+    if len(reveal) != 1:
+        p.append('reveal: exactly one "X of N"')
+    elif COUNT.findall((plan.get('count') or {}).get('text', '')) != reveal:
+        p.append('reveal must be the same "X of N" as count.text')
+    if not b['payoff'].get('text') or b['payoff'].get('style') != 'title':
+        p.append('payoff: a line that answers the question, in title type ("style": "title")')
+    cl = b['close'].get('text', '')
+    if '?' not in cl or 'litmusreport.com' not in cl:
+        p.append('close: the question plus litmusreport.com')
+    prod = plan.get('production') or {}
+    if prod.get('music_beds') != 1:
+        p.append('production.music_beds must be 1 (one bed under the whole cut)')
+    if prod.get('captions') is not True:
+        p.append('production.captions must be true (the Deep Dive 2-line word-by-word captions)')
+    if prod.get('renderer') != RENDERER:
+        p.append(f'production.renderer must be "{RENDERER}" (stage.html, brand fonts, capPages captions); never a '
+                 'stand-in ffmpeg/PIL renderer (Max 12-21: "The captions look different. What\'s different about it?")')
+    if prod.get('lower_half') != 'filled':
+        p.append('production.lower_half must be "filled" (no empty bottom half during the cards)')
+    return p
+
+
 def page_text(path):
     with open(path, encoding='utf-8') as f:
         return f.read()
@@ -146,6 +212,7 @@ def check_plan(plan, page=None):
         n_of = f'{found[0][0]} of {found[0][1]}'
         if n_of not in page:
             p.append(f'count "{n_of}" is not printed on the page; copy the page, never recount')
+    p += beat_problems(plan)
     q = (plan.get('question') or '').strip()
     if not q.endswith('?'):
         p.append('question must end with "?" (the cut ends on a question)')
@@ -200,6 +267,11 @@ def check_render(run, plan, dur=duration, levels=levels_db):
         p.append(f'music.crossfade_s must be >= {MIN_XFADE_S} at every cut point (or "bed": false for source audio only)')
     for t, step in abrupt_at_cuts(levels(mp4), cut_points(plan)):
         p.append(f'abrupt jump at {t:.2f} s ({step} dB in 50 ms): crossfade or re-cut on silence')
+    # Rendered by the Deep Dive's own renderer: run.py leaves its plan and final.mp4 in cut30/work (Max 12-21: the
+    # first template cut was drawn with PIL in default DejaVu fonts and its captions looked off-brand).
+    for f in ('production.json', 'work/plan.json', 'work/final.mp4'):
+        if not os.path.isfile(os.path.join(d, f)):
+            p.append(f'cut30/{f} missing: render the cut with {RENDERER} --work cut30/work, never a stand-in renderer')
     # The RENDER is graded, not just the paper plan.
     rg = plan.get('render_grade') or {}
     if rg.get('letter') != 'A+':
