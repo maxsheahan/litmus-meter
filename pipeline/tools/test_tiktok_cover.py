@@ -79,9 +79,11 @@ def test_face_size_or_text_size_off_spec_fails(tmp_path):
 
 
 def test_input_errors():
-    assert "face missing" in tc.errors_in({"photo": "x", "name": "a", "source": "b", "quote": "q", "question": "q?"})
+    assert "photo missing" in tc.errors_in({"name": "a", "source": "b", "quote": "q", "question": "q?"})
+    assert tc.errors_in({"photo": "x", "name": "a", "source": "b", "quote": "q", "question": "q?"}) == []  # face is optional (detector)
     assert any("quote marks" in x for x in tc.errors_in({"photo": "x", "face": {"cx": 1, "top": 1, "chin": 100}, "name": "a", "source": "b", "quote": '"Wake up."', "question": "q?"}))
     assert any("end with ?" in x for x in tc.errors_in({"photo": "x", "face": {"cx": 1, "top": 1, "chin": 100}, "name": "a", "source": "b", "quote": "q", "question": "q"}))
+    assert tc.errors_in({"photo": "x", "name": "a", "source": "b", "quote": "", "question": ""}) == ["quote missing", "question missing"]
 
 
 @needs_fonts
@@ -109,3 +111,26 @@ def test_narrow_photo_fails(tmp_path):
     e = tc.render(cfg(tmp_path, photo="narrow.jpg", face={"cx": 150, "top": 150, "chin": 650}), str(tmp_path / "c.jpg"))
     # portrait() above rewrote face.jpg only; narrow.jpg is 300 wide: at face 400 px it is 240 px of 1080
     assert any("wider frame" in x for x in e)
+
+
+def test_production_derives_from_cold_open(tmp_path):
+    (tmp_path / "p.jpg").write_bytes(b"x")
+    prod = {"title": {"lines": ["Trump and Cuba:", "war,", "or a deal?"]},
+            "cold_open": {"still": "p.jpg", "quote": "there are some\nthat are going\nto topple.", "label": "Donald Trump, Dec. 18", "source": "as quoted by ABC News"}}
+    p = tmp_path / "production.json"
+    p.write_text(json.dumps(prod))
+    d = tc.from_production(str(p))
+    assert d["name"] == "Donald Trump" and d["source"] == "via ABC News" and d["quote"] == "there are some that are going to topple."
+    assert d["question"] == "Trump and Cuba: war, or a deal?" and d["photo"] == str(tmp_path / "p.jpg")
+    prod["tiktok_cover"] = {"question": "War, or a deal?", "source": "Dec. 18"}
+    p.write_text(json.dumps(prod))
+    d = tc.from_production(str(p))
+    assert d["question"] == "War, or a deal?" and d["source"] == "Dec. 18"
+    prod["title"] = {"lines": ["Trump and Cuba"]}; prod.pop("tiktok_cover")
+    p.write_text(json.dumps(prod))
+    assert "question missing" in tc.errors_in(tc.from_production(str(p)))
+
+
+def test_auto_face_finds_none_on_a_blank_frame():
+    pytest.importorskip("cv2")
+    assert tc.auto_face(Image.new("RGB", (800, 1000), (40, 40, 40))) is None

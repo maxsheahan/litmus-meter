@@ -9,7 +9,7 @@ timeline["polish_required"]); older pieces are untouched.
   4 beat after the hook   hook_gap_problems  >= 0.5 s of quiet between the spoken hook and the first facts item
   5 music starts once     music_problems     audio cross-correlation finds ONE theme onset at 0: no restart, no doubling
   6 people have faces     people_problems    every person named on screen has a photo and a name card (production "people")
-  7 TikTok cover fits     cover_problems     cover is 1080x1920 and its centre 810x1440 (y 240-1680) is the thumbnail
+  7 TikTok cover         tiktok_cover.check  tiktok-cover.jpg is the 1080x1440 house cover (Max 2026-12-21; TikTok's editor is 3:4)
   8 question early        spine_problems     (from 2026-12-19, plan.py) the spine question is asked by 40 s of the finished
                                              video (cold open included) and before the headline cards; the headline-card
                                              beat is voiced in 16 s or less (Max 2026-12-18 on the Massie video)
@@ -27,7 +27,6 @@ MAX_NEW, NEW_WINDOW = 2, 1.0         # at most 2 new elements inside any 1 s
 HOOK_GAP = 0.5
 DARK_BG, DARK_MIN = 0x30, 0.85       # dark card: 85% of the frame under 0x30 on every channel
 TAB_MIN = 0.002                      # and the orange "Just the facts" tab (F07F2A) on at least 0.2% of it
-COVER_BOX, COVER_DIFF = (135, 240, 945, 1680), 14.0   # tiktok_cover_box: the thumbnail shrunk to 810x1440, centred
 ONSET_MAX, EXTRA_PEAK = 0.1, 0.5     # theme starts within 0.1 s of file 0; any peak the bed itself does not explain, over 0.5, fails
 
 
@@ -177,14 +176,6 @@ def people_problems(prod, dd):
     return out
 
 
-def cover_problems(cover_rgb, thumb_rgb810):
-    """cover_rgb: the TikTok cover as 1920x1080x3 array; thumb_rgb810: the uploaded thumbnail resized to 1440x810x3."""
-    if cover_rgb.shape[:2] != (1920, 1080): return [f"TikTok cover is {cover_rgb.shape[1]}x{cover_rgb.shape[0]}, not 1080x1920"]
-    x0, y0, x1, y1 = COVER_BOX
-    d = float(np.abs(cover_rgb[y0:y1, x0:x1].astype(np.int16) - thumb_rgb810.astype(np.int16)).mean())
-    return [f"the TikTok cover's 3:4 centre (y {y0}-{y1}) is not the thumbnail (mean difference {d:.1f}, limit {COVER_DIFF:.0f}): words or faces would be cut off"] if d > COVER_DIFF else []
-
-
 def _raw(args):
     import subprocess
     return subprocess.check_output(["ffmpeg", "-v", "error", *args, "-"])
@@ -200,11 +191,11 @@ def file_problems(final, bed, thumb=None, cover=None, facts_at=None, offset=0.0)
     mix = audio("-i", final)
     out += music_problems(audio("-t", f"{len(mix) / SR:.2f}", "-i", bed), mix, SR, offset=offset)
     if cover is not None:
-        import os
-        if not os.path.exists(cover): out.append("no thumb-tiktok-cover.jpg: thumb_card.mjs writes it next to thumb.jpg (TikTok keeps only the 3:4 centre)")
-        else:
-            im = lambda p, sz: np.frombuffer(_raw(["-i", p, "-vf", f"scale={sz},format=rgb24", "-f", "rawvideo"]), np.uint8)
-            out += cover_problems(im(cover, "1080:1920").reshape(1920, 1080, 3), im(thumb, "810:1440").reshape(1440, 810, 3))
+        # Max 2026-12-21: one TikTok cover, 1080x1440 (TikTok's cover editor is 3:4), drawn by tiktok_cover.py
+        import os, sys
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+        import tiktok_cover
+        out += [f"TikTok cover: {e}" for e in tiktok_cover.check(cover)]
     return out
 
 

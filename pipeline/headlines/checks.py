@@ -176,9 +176,9 @@ def image_diff(a, b):
 
 
 def polish_checks(work, tl, bed, J, res):
-    """Max 2026-12-18 polish gates on the finished file (polish.py): dark facts card, one theme onset, TikTok cover inside the 3:4."""
+    """Max 2026-12-18 polish gates on the finished file (polish.py): dark facts card, one theme onset, the 1080x1440 TikTok cover (tiktok_cover.py check)."""
     fs = tl["segs"].get("facts")
-    out = polish.file_problems(J("final.mp4"), bed, J("thumb.jpg"), J("thumb-tiktok-cover.jpg"), (fs["vs"] + fs["end"]) / 2 if fs else None)
+    out = polish.file_problems(J("final.mp4"), bed, J("thumb.jpg"), J("tiktok-cover.jpg"), (fs["vs"] + fs["end"]) / 2 if fs else None)
     res["polish"] = out
     return out
 

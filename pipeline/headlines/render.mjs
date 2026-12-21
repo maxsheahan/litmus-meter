@@ -43,6 +43,9 @@ if (!theme) {
 const thumb = { layout: "headlines", ...(theme && theme !== "ink" ? { theme } : {}), ...(prod.title.lines ? { lines: prod.title.lines } : { noun: prod.title.noun, count: prod.title.count }), cards: prod.thumbnail.cards, ...(prod.thumbnail.hook ? { hook: prod.thumbnail.hook } : {}), ...(prod.thumbnail.faces ? { faces: prod.thumbnail.faces } : {}), ...(prod.thumbnail.punch ? { punch: prod.thumbnail.punch } : {}), ...(prod.thumbnail.transcript ? { transcript: prod.thumbnail.transcript } : {}) };
 writeFileSync(join(work, "thumb.json"), JSON.stringify(thumb, null, 1));
 execFileSync("node", [join(here, "../tools/thumb_card.mjs"), join(work, "thumb.json"), fonts, join(work, "thumb.jpg")], { stdio: "inherit" });
+// The TikTok cover is the one 1080x1440 house cover (Max 2026-12-21: covers "wildly inconsistently sized"; TikTok's cover
+// editor is 3:4), from production.json "tiktok_cover" or cold_open + the title. polish.py gates it.
+execFileSync("python3", [join(here, "../tools/tiktok_cover.py"), "production", resolve(prodPath), join(work, "tiktok-cover.jpg")], { stdio: "inherit" });
 
 const browser = await chromium.launch();
 

@@ -9,7 +9,9 @@ the editor's frame is 3:4.
 `tiktok-cover.jpg`, 1080x1440, drawn by `pipeline/tools/tiktok_cover.py render cover.json tiktok-cover.jpg`, and
 `tiktok_cover.py check tiktok-cover.jpg` exits 0. Never a hand-made card, never a 9:16 file, never thumb_card.mjs's
 `thumb-tiktok-cover.jpg` for TikTok. Gates that run it: `dd30_gate.py --rendered` (30-second cuts and trend cuts),
-`shorts_rubric.py` row 4 (Producer Shorts).
+`shorts_rubric.py` row 4 (Producer Shorts), `headlines/polish.py` (the full Deep Dive video: `render.mjs` draws
+`work/tiktok-cover.jpg` with `tiktok_cover.py production production.json`, from its `"tiktok_cover"` block or else
+the cold open's still, quote, label and source and a title that ends in "?").
 
 ## The layout (fixed; the renderer refuses anything it can't fit)
 | part | where | size |
@@ -20,7 +22,7 @@ the editor's frame is 3:4.
 | the question | 28 px under the quote, ends by y 1410 | cream, Inter SemiBold 42 px, at most 2 lines |
 
 `cover.json`: `photo` (relative path), `face` {`cx`, `top`, `chin`} in the photo's own pixels (face centre x, hair top
-y, chin y: read them off the frame), `name` (full name), `source` ("On X", "On Truth Social", "On Fox News",
+y, chin y; leave it out and OpenCV finds the face, give it when the detector picks the wrong face), `name` (full name), `source` ("On X", "On Truth Social", "On Fox News",
 "Senate hearing"), `quote` (word for word, no quote marks, … for a cut), `question` (the cut's closing question, names
 the people). If the renderer says the photo is too narrow, pick a wider frame (more shoulders and background); never
 crop tighter or drop the face.

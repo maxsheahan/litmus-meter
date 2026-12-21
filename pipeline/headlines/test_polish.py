@@ -122,13 +122,12 @@ class People(unittest.TestCase):
 
 
 class Cover(unittest.TestCase):
-    def test_centre_must_be_the_thumbnail(self):
-        th = np.random.RandomState(3).randint(0, 255, (1440, 810, 3), dtype=np.uint8)
-        cov = np.zeros((1920, 1080, 3), np.uint8); cov[240:1680, 135:945] = th
-        self.assertEqual(polish.cover_problems(cov, th), [])
-        full = np.random.RandomState(4).randint(0, 255, (1920, 1080, 3), dtype=np.uint8)   # the unshrunk thumbnail used as the cover
-        self.assertTrue(polish.cover_problems(full, th))
-        self.assertTrue(any("1080x1920" in f for f in polish.cover_problems(cov[:1900], th)))
+    """Max 2026-12-21: the TikTok cover is the 1080x1440 house cover; a 9:16 one is refused."""
+    def test_cover_runs_the_house_gate(self):
+        import inspect
+        src = inspect.getsource(polish.file_problems)
+        self.assertIn("tiktok_cover.check", src)
+        self.assertFalse(hasattr(polish, "cover_problems"))   # the old 9:16 shrunk-card path is gone
 
 
 class ColdOpen(unittest.TestCase):

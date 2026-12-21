@@ -20,20 +20,24 @@ Anti-patterns (each fails here): face filling the frame (Easter cover-face.jpg: 
 (graveyard headline card), a card shrunk into 1080x1920 (Cuba, Melania), any 9:16 file (letterboxed by TikTok).
 
   tiktok_cover.py render cover.json out.jpg   writes out.jpg and out.jpg.stamp.json (exit 1 = spec can't be met)
+  tiktok_cover.py production production.json out.jpg   the full Deep Dive video's cover, from production.json's
+                                              "tiktok_cover" block, or else from cold_open (still + quote + label)
+                                              and a title that ends in "?"
   tiktok_cover.py check  out.jpg              exit 1 = off-spec (not 1080x1440, no stamp, stamp doesn't match the
                                               pixels, or any size/position off the spec)
 
 cover.json: {"photo": "<path, relative to cover.json>",
-             "face": {"cx": <x of the face centre>, "top": <y of the hair top>, "chin": <y of the chin>}  (source px),
+             "face": {"cx": <x of the face centre>, "top": <y of the hair top>, "chin": <y of the chin>}  (source px;
+                     optional: left out, the face is found with OpenCV's frontal-face detector, pip opencv-python-headless),
              "name": "Pete Hegseth", "source": "On X", "quote": "Wake up.", "question": "Who dropped Easter in Minnesota?"}
 Needs Pillow and the Inter fonts (fonts-inter: /usr/share/fonts/opentype/inter) or --fonts <dir with Inter-*.otf>.
 """
-import argparse, json, os, sys
+import argparse, json, os, re, sys
 
 W, H = 1080, 1440
 SPEC = "litmus.tiktok-cover/1"
 FACE_H, FACE_TOP, FACE_CX = 400, 120, 540
-PHOTO_BOTTOM, FADE_FROM, FEATHER = 920, 700, 110
+PHOTO_BOTTOM, FADE_FROM, FEATHER = 920, 700, 70
 MIN_PHOTO_W = 0.45  # the face-scaled photo must cover at least this share of the width (else find a wider frame)
 X0, X1 = 70, 1010
 NAME_Y, NAME_PX = 950, 44
@@ -81,9 +85,25 @@ def dhash(im):
     return f"{bits:064x}"
 
 
+def auto_face(img):
+    """{"cx", "top", "chin"} of the largest frontal face, or None. The detector's box runs brow to chin; the hair top
+    sits ~0.38 box heights above it and the chin ~0.97 below its top (fitted on the 12-21 Hegseth and Trump portraits)."""
+    try:
+        import cv2, numpy as np
+    except ImportError:
+        raise SystemExit('no "face" in cover.json and OpenCV is missing: pip install opencv-python-headless==4.10.0.84, or give face {cx, top, chin}')
+    g = cv2.cvtColor(np.asarray(img.convert("RGB")), cv2.COLOR_RGB2GRAY)
+    det = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
+    found = det.detectMultiScale(g, 1.1, 5, minSize=(max(40, g.shape[1] // 12),) * 2)
+    if len(found) == 0:
+        return None
+    x, y, w, h = (int(v) for v in max(found, key=lambda r: r[2] * r[3]))
+    return {"cx": x + w / 2, "top": y - 0.38 * h, "chin": y + 0.97 * h}
+
+
 def errors_in(d):
     e = []
-    for k in ("photo", "face", "name", "source", "quote", "question"):
+    for k in ("photo", "name", "source", "quote", "question"):
         if not str(d.get(k) or "").strip():
             e.append(f"{k} missing")
     f = d.get("face") or {}
@@ -92,9 +112,9 @@ def errors_in(d):
     elif f and f["chin"] - f["top"] < 60:
         e.append("face: chin must be at least 60 px below the hair top in the source")
     q = str(d.get("quote") or "")
-    if q[:1] in "\"“'" or q[-1:] in "\"”'":
+    if q and (q[0] in "\"“'" or q[-1] in "\"”'"):
         e.append("quote: give the words without quote marks (the renderer adds them)")
-    if str(d.get("question") or "").strip()[-1:] != "?":
+    if str(d.get("question") or "").strip() and str(d["question"]).strip()[-1] != "?":
         e.append("question must end with ?")
     return e
 
@@ -106,16 +126,24 @@ def render(cfg_path, out, fonts=None):
     if errs:
         return errs
     src = Image.open(os.path.join(os.path.dirname(os.path.abspath(cfg_path)), d["photo"])).convert("RGB")
-    fc = d["face"]
+    fc = d.get("face") or auto_face(src)
+    if not fc:
+        return ["face: no face found in the photo; use a frontal frame or give face {cx, top, chin}"]
     s = FACE_H / (fc["chin"] - fc["top"])
     sw, sh = round(src.width * s), round(src.height * s)
     fg = src.resize((sw, sh), Image.LANCZOS)
     ox, oy = round(FACE_CX - fc["cx"] * s), round(FACE_TOP - fc["top"] * s)
-    # the photo band: blurred, darkened cover-fill of the same photo, then the face-scaled photo on top
-    k = max(W / src.width, PHOTO_BOTTOM / src.height)
-    bg = src.resize((round(src.width * k), round(src.height * k)), Image.LANCZOS)
-    bg = bg.crop(((bg.width - W) // 2, 0, (bg.width - W) // 2 + W, PHOTO_BOTTOM)).filter(ImageFilter.GaussianBlur(28))
-    bg = Image.blend(bg, Image.new("RGB", bg.size, INK), 0.45)
+    # the photo band: the face-scaled photo, its edge pixels stretched out to fill the band, blurred and darkened (a
+    # narrow portrait gets a seamless ground, never a ghost copy of the face), then the sharp photo on top
+    import numpy as np
+    arr = np.asarray(fg)
+    l, t = max(0, ox), max(0, oy)
+    cx0, cy0 = max(0, -ox), max(0, -oy)
+    crop = arr[cy0:cy0 + PHOTO_BOTTOM - t, cx0:cx0 + W - l]
+    pad = ((t, max(0, PHOTO_BOTTOM - t - crop.shape[0])), (l, max(0, W - l - crop.shape[1])), (0, 0))
+    bg = Image.fromarray(np.pad(crop, pad, mode="edge")[:PHOTO_BOTTOM, :W])
+    small = bg.resize((W // 4, PHOTO_BOTTOM // 4), Image.BILINEAR).filter(ImageFilter.GaussianBlur(10))
+    bg = Image.blend(small.resize((W, PHOTO_BOTTOM), Image.BILINEAR), Image.new("RGB", (W, PHOTO_BOTTOM), INK), 0.35)
     band = bg.copy()
     mask = Image.new("L", (sw, sh), 255)
     ramp = [round(255 * (i / FEATHER) ** 1.5) for i in range(FEATHER)]
@@ -181,7 +209,8 @@ def render(cfg_path, out, fonts=None):
     if errs:
         return errs
     im.save(out, quality=92)
-    stamp = {"spec": SPEC, "size": [W, H], "face": {"h": FACE_H, "top": FACE_TOP, "cx": FACE_CX, "scale": round(s, 4)},
+    stamp = {"spec": SPEC, "size": [W, H], "face": {"h": FACE_H, "top": FACE_TOP, "cx": FACE_CX, "scale": round(s, 4),
+                                                      "from": "cover.json" if d.get("face") else "detector"},
              "name_px": NAME_PX, "quote_px": qpx, "quote_lines": len(ql), "question_px": QUESTION_PX,
              "question_lines": len(al), "boxes": boxes, "text": {"name": name, "quote": quote, "question": d["question"].strip()},
              "dhash": dhash(Image.open(out))}
@@ -228,14 +257,41 @@ def check(path, stamp_path=None):
     return e
 
 
+def from_production(prod_path):
+    """cover.json for the full Deep Dive video. production.json "tiktok_cover" {photo, name, source, quote, question,
+    face?} wins; any key it leaves out comes from cold_open (still, quote, label "Name, date", source) and the title."""
+    P = json.load(open(prod_path))
+    tc, co = dict(P.get("tiktok_cover") or {}), P.get("cold_open") or {}
+    label = str(co.get("label") or "")
+    src = re.sub(r"^as quoted by\s+", "via ", str(co.get("source") or "").strip(), flags=re.I)
+    t = P.get("title") or {}
+    title = " ".join(t["lines"]) if t.get("lines") else ""
+    faces = (P.get("thumbnail") or {}).get("faces") or []
+    d = {"photo": co.get("still") or (faces[0]["photo"] if faces else ""),
+         "name": label.split(",")[0].strip() or (faces[0]["name"] if faces else ""),
+         "source": src, "quote": " ".join(str(co.get("quote") or "").split()),
+         "question": title if title.strip().endswith("?") else ""}
+    d.update(tc)
+    base = os.path.dirname(os.path.abspath(prod_path))
+    if d.get("photo") and not os.path.isabs(d["photo"]):
+        d["photo"] = os.path.join(base, d["photo"])
+    return d
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("render"); r.add_argument("cfg"); r.add_argument("out"); r.add_argument("--fonts")
     c = sub.add_parser("check"); c.add_argument("cover"); c.add_argument("--stamp")
+    pr = sub.add_parser("production"); pr.add_argument("prod"); pr.add_argument("out"); pr.add_argument("--fonts")
     a = ap.parse_args(argv)
-    if a.cmd == "render":
-        errs = render(a.cfg, a.out, a.fonts)
+    if a.cmd in ("render", "production"):
+        cfg = a.cfg if a.cmd == "render" else a.out + ".cover.json"
+        if a.cmd == "production":
+            json.dump(from_production(a.prod), open(cfg, "w"), indent=1)
+        errs = render(cfg, a.out, a.fonts)
+        if errs and a.cmd == "production":
+            errs = errs + ['set the missing parts in production.json "tiktok_cover": {"photo", "name", "source", "quote", "question"}, then re-run from step 7']
         errs = errs or check(a.out)
     else:
         errs = check(a.cover, a.stamp)
