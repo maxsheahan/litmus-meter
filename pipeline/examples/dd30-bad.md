@@ -68,3 +68,18 @@ Files for each are kept in `/mnt/project-files/deep-dive-2026-12-21/` (same fold
   to, and now you're just fucking playing jazz."
 - Rule: the eight beats in `deep-dive-30s.md` ARE the format (gated in order). Once Max OKs a sheet, build exactly it;
   his later notes are edits to that sheet, never a reason to redesign.
+
+## D10. Posts at 0:00 with no setup (Minnesota Easter trend cut, 12-21)
+- What happened: the cut opened on Pete Hegseth's and Bishop Robert Barron's X posts, so a viewer saw angry posts
+  before knowing what had happened.
+- Max 9:57 AM: "Video's good, but we gotta film it before the Twitter things about what the hell's happening. Who,
+  what, when, where, why."
+- Rule: when the hot quotes are posts, not someone on camera (`cold_open.kind: "posts"`), the cut opens with ONE
+  voiced setup line naming who, what, when, where and why (`setup` beat and a first narration segment with
+  `"setup": true`, at most 25 words), then the posts. People speaking on camera still open at 0:00.
+
+## D11. Over the 30-second cap (Cuba 34.7 s, Easter 35.9 s)
+- What happened: the voiced title and the posts' setup pushed both cuts past 30 seconds.
+- Max 9:57 AM: "We gotta keep the 30-second cap too."
+- Rule: 30.0 s is a hard cap (gated, plan and render). Tighten the cold open to the quote words, the framing line and
+  the close's tail first; never drop the framing line, the key detail, the voiced title or the setup.

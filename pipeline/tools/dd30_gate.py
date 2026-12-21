@@ -27,14 +27,14 @@ Exit 2  ALERT: a key clip cannot be downloaded (plan `blocked`), or the plan is 
 """
 import argparse, json, os, re, subprocess, sys
 
-MIN_S, MAX_S = 20.0, 36.0          # "about 30 seconds"; avg watch on LITMUS TikTok is 18-24 s (tiktok-reach 12-20)
+MIN_S, MAX_S = 20.0, 30.0          # a hard 30-second cap (Max 12-21 9:57 AM PT: "We gotta keep the 30-second cap too")
 RENDER_TOL_S = 1.5
 COUNT = re.compile(r'\b(\d+) of (\d+)\b')
 # The A+ paper grade, one row each (from the 12-20 Kennedy cut Max OK'd). Every row must be true.
 RUBRIC = {
     'hot_quote_at_0': 'the hottest on-camera line plays at 0:00, whole sentence, cut on silence',
     'real_footage': 'real on-camera footage of the moment, never a trim of our own card video',
-    'length': 'about 30 seconds (20-36 s)',
+    'length': '30 seconds at most (20-30 s)',
     'one_clash': 'one clash or moment on camera carries it, not cards',
     'whole_lines': 'whole question and whole answer, punchline last, hard cut',
     'count_from_page': 'exactly one played-down count, worded as the page counts it, printed on the page',
@@ -110,18 +110,54 @@ LEFT, RIGHT = {'left', 'lean left', 'center-left'}, {'right', 'lean right', 'cen
 HOT, CALM = 3.0, 2.0   # heat at or above HOT is a hot card, at or below CALM a calm one
 
 
+SETUP_W = ('who', 'what', 'when', 'where', 'why')
+SETUP_MAX_WORDS = 25
+
+
+def is_posts(plan):
+    """The hot quotes are posts (X, Truth Social...) rather than someone speaking on camera."""
+    for b in plan.get('beats') or []:
+        if b.get('id') == 'cold_open':
+            return b.get('kind') == 'posts'
+    return False
+
+
+def setup_problems(beat):
+    """Posts need context first (Max 12-21 9:57 AM PT on the Minnesota Easter cut: "we gotta film it before the
+    Twitter things about what the hell's happening. Who, what, when, where, why.")."""
+    p = []
+    miss = [w for w in SETUP_W if not str(beat.get(w, '')).strip()]
+    if miss:
+        p.append(f'setup: name the {", ".join(miss)} (one line: who, what, when, where, why) before the posts')
+    line = str(beat.get('line', '')).strip()
+    if not line or beat.get('voiced') is not True:
+        p.append('setup: one line the anchor reads ("line", "voiced": true) before the first post')
+    elif len(line.split()) > SETUP_MAX_WORDS:
+        p.append(f'setup: one line, at most {SETUP_MAX_WORDS} words (has {len(line.split())}); the cap is 30 s')
+    return p
+
+
 def beat_problems(plan):
     """The 8-beat template, each beat checked for what Max asked it to carry."""
     p = []
     beats = plan.get('beats') or []
     ids = [b.get('id') for b in beats]
-    if ids != BEATS:
-        return [f'beats must be exactly {BEATS} in that order (got {ids})']
+    posts = is_posts(plan)
+    want = ['setup'] + BEATS if posts else BEATS
+    if ids != want:
+        why = (' (the hot quotes are posts, so a who/what/when/where/why setup line comes first)' if posts else
+               ' (a setup beat belongs only before posts: cold_open "kind": "posts")' if 'setup' in ids else '')
+        return [f'beats must be exactly {want} in that order (got {ids}){why}']
     b = {x['id']: x for x in beats}
+    if posts:
+        p += setup_problems(b['setup'])
     reveal = COUNT.findall(b['reveal'].get('text', ''))
     n_total = reveal[0][1] if len(reveal) == 1 else None
+    if b['cold_open'].get('kind') not in ('on_camera', 'posts', None):
+        p.append('cold_open.kind is "on_camera" or "posts"')
     if not b['cold_open'].get('footage'):
-        p.append('cold_open: real on-camera hot quotes ("footage": true), the hot_quote segment first')
+        p.append('cold_open: the real hot quotes on screen ("footage": true: people on camera, or the posts themselves), '
+                 'the hot_quote segment first')
     if '?' not in b['title'].get('text', ''):
         p.append('title: the spine question, with "?"')
     if b['title'].get('voiced') is not True:
@@ -229,9 +265,12 @@ def check_plan(plan, page=None):
         if not (isinstance(s.get('start'), (int, float)) and isinstance(s.get('end'), (int, float)) and s['end'] > s['start']):
             p.append(f'segment {i}: start/end must be numbers with end > start')
     if segs:
-        first = segs[0]
-        if not first.get('hot_quote'):
-            p.append('segment 0 must be the hot quote (mark it "hot_quote": true): the hot line plays at 0:00')
+        lead = 1 if is_posts(plan) else 0
+        if lead and not (segs[0].get('kind') == 'narration' and segs[0].get('setup') is True):
+            p.append('segment 0 must be the setup narration ("setup": true): who, what, when, where, why before the posts')
+        if len(segs) <= lead or not segs[lead].get('hot_quote'):
+            p.append(f'segment {lead} must be the hot quote (mark it "hot_quote": true): the hot line plays '
+                     + ('right after the setup line' if lead else 'at 0:00'))
     cnt = plan.get('count') or {}
     found = COUNT.findall(cnt.get('text', ''))
     if len(found) != 1:

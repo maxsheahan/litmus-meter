@@ -56,6 +56,24 @@ and the footage credits.
   that didn't: "This looks different than most of our videos. The captions look different.").
 
 ### What it would still lift
-34.7 s is over "about 30" because the title is now voiced. If a cut must come in under 30, tighten the cold open to
+34.7 s is OVER the hard 30-second cap Max set at 9:57 AM (dd30-bad.md D11), because the title is now voiced. If a cut must come in under 30, tighten the cold open to
 the quote words and the close's tail first; never drop the framing line, the key detail or the voiced title without
 Max's word.
+
+## G2. When the hot quotes are posts: setup line first (Max 12-21 9:57 AM PT)
+
+On camera, the person speaking IS the context, so G1 opens on them at 0:00. Posts are not: "we gotta film it before
+the Twitter things about what the hell's happening. Who, what, when, where, why." So a posts cut opens with one voiced
+setup line, then the posts, then G1's beats unchanged, all inside 30 seconds. Shape, from the Minnesota Easter story
+(the words come from that day's page, never from here):
+
+| Beat | Picture | Voice (example shape) |
+|---|---|---|
+| 0 setup | title-type who/what line over the story's ground | "Last week Minnesota's Legislature dropped Easter from its 2026 calendar and kept Eid. Here's what happened next." |
+| 1 cold open | the posts, each with name, platform and date | (posts on screen; the anchor does not read them all) |
+| 2-8 | as G1 | as G1 |
+
+Plan: `beats` starts with `{"id": "setup", "who", "what", "when", "where", "why", "line", "voiced": true}`;
+`cold_open` carries `"kind": "posts"`; `segments[0]` is the setup narration (`"setup": true`) and `segments[1]` the hot
+quote.
+
