@@ -265,6 +265,15 @@ class SpineEarly(unittest.TestCase):
         self.assertEqual(polish.spine_problems(pr, {"segs": {}}), [])
 
 
+    def test_dd30_title_is_the_spine(self):
+        """The 30-second cut (deep-dive-30s.md): the voiced title is the question; no facts beat, no later question needed."""
+        pr = {"date": "2026-12-21", "format": "dd30", "beats": [{"id": "b0", "line": "Who dropped Easter in Minnesota?"}, {"id": "b1", "line": "Litmus read 25 reports."}]}
+        self.assertEqual(polish.spine_problems(pr, {"segs": {}}), [])
+        pr["beats"][0]["line"] = "Easter in Minnesota."
+        self.assertTrue(any("dd30" in x for x in polish.spine_problems(pr, {"segs": {}})))
+        pr["format"] = ""  # a full video with the same beats still fails the spine rule
+        self.assertTrue(polish.spine_problems(pr, {"segs": {}}))
+
 class TallGraphic(unittest.TestCase):
     """Massie 12-18: a fact-row capture drew 2000+ px tall; plan.py now fails it before any render."""
     def test_tall_capture_fails_at_plan(self):

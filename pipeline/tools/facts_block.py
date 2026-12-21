@@ -183,6 +183,15 @@ def applies_page(date, slug=""):
     return str(date) >= FACTS_FROM and slug not in EXEMPT_DEEP_DIVE_SLUGS
 
 
+DD30_ID = re.compile(r"\bdd30\b|-dd30-")  # the Deep Dive's 30-second cut (deep-dive-30s.md): eight beats, no facts beat
+
+
+def is_dd30(prod):
+    """The 30-second cut (pipeline/prompts/deep-dive-30s.md): its eight beats replace the full video's facts beat and spine
+    question (the voiced title IS the question). production.json says "format": "dd30" (or carries dd30 in its id)."""
+    return str((prod or {}).get("format", "")) == "dd30" or bool(DD30_ID.search(str((prod or {}).get("id", ""))))
+
+
 def exempt_short(*names):
     s = " ".join(str(n).lower() for n in names)
     return any(re.search(p, s) for p in EXEMPT_SHORT_PATTERNS)
