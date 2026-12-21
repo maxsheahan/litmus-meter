@@ -77,3 +77,6 @@ Plan: `beats` starts with `{"id": "setup", "who", "what", "when", "where", "why"
 `cold_open` carries `"kind": "posts"`; `segments[0]` is the setup narration (`"setup": true`) and `segments[1]` the hot
 quote.
 
+Every quoted person is named aloud by the anchor (Max 12-21 9:59 AM: "You gotta name these people too. Pete Hegseth,
+Robert Barron."): a posts cut's narration says "Pete Hegseth: ..." and "Bishop Robert Barron: ..." over each post.
+`cold_open.speakers` lists the full names; the gate checks each is in a narration line (dd30-bad.md D12).

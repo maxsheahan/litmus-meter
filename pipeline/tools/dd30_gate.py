@@ -137,6 +137,19 @@ def setup_problems(beat):
     return p
 
 
+def naming_problems(plan, cold):
+    """Every quoted person is named aloud by the anchor (Max 12-21 9:59 AM PT: "You gotta name these people too.
+    Pete Hegseth, Robert Barron."). cold_open.speakers lists their full names; each must be in the anchor's voice."""
+    names = [str(n).strip() for n in cold.get('speakers') or [] if str(n).strip()]
+    if not names:
+        return ['cold_open.speakers: list the full name of every quoted person (the anchor names each one aloud)']
+    voiced = ' '.join(str(s.get('text', '')) for s in plan.get('segments') or [] if s.get('kind') == 'narration')
+    voiced += ' ' + ' '.join(str(b.get('line') or b.get('text') or '') for b in plan.get('beats') or [] if b.get('voiced'))
+    low = voiced.lower()
+    miss = [n for n in names if n.lower() not in low]
+    return [f'the anchor never says {", ".join(miss)}: name every quoted person aloud ("Pete Hegseth: ...")'] if miss else []
+
+
 def beat_problems(plan):
     """The 8-beat template, each beat checked for what Max asked it to carry."""
     p = []
@@ -153,6 +166,7 @@ def beat_problems(plan):
         p += setup_problems(b['setup'])
     reveal = COUNT.findall(b['reveal'].get('text', ''))
     n_total = reveal[0][1] if len(reveal) == 1 else None
+    p += naming_problems(plan, b['cold_open'])
     if b['cold_open'].get('kind') not in ('on_camera', 'posts', None):
         p.append('cold_open.kind is "on_camera" or "posts"')
     if not b['cold_open'].get('footage'):
