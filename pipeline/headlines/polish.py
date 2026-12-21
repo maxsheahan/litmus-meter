@@ -14,9 +14,12 @@ timeline["polish_required"]); older pieces are untouched.
                                              video (cold open included) and before the headline cards; the headline-card
                                              beat is voiced in 16 s or less (Max 2026-12-18 on the Massie video)
 """
-import os, re
+import os, re, sys
 
 import numpy as np
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+import facts_block  # noqa: E402
 
 POLISH_FROM = "2026-12-18"
 CRISP_MIN = 2.0                      # source pixels per output pixel
@@ -81,6 +84,8 @@ def spine_problems(prod, tl):
     beat that shows the headline cards, and that beat is voiced in HEADLINES_MAX seconds or less."""
     if str(prod.get("date", "")) < SPINE_FROM: return []
     beats = prod.get("beats", [])
+    if facts_block.is_dd30(prod):  # the 30-second cut: the voiced title is the spine question (deep-dive-30s.md beat 2)
+        return [] if beats and "?" in str(beats[0].get("line", "")) else ['dd30: the title (first beat) is the spine question and ends in "?"']
     segs = tl.get("segs") or {}
     q = next((b for b in beats[2:] if "?" in str(b.get("line", ""))), None)
     if q is None: return ['no spine question: a beat after "facts" must ask the Deep Dive\'s question in plain words (ending in "?")']

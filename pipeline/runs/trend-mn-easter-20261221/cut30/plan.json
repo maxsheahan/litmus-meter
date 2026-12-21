@@ -1,0 +1,188 @@
+{
+ "_note": "Trend-scout pick 2026-12-21 (litmus-meter issue 194), Max 'Yeah, build it' 9:03 AM PT. No page on litmusreport.com: counts and heat come from read/page.md (25 reports read in this thread).",
+ "hot_quote": {
+  "text": "why are you afraid to mention Easter?",
+  "speaker": "Robert Barron",
+  "note": "full post on screen: 'in a state that is 65% Christian, why are you afraid to mention Easter?'; the anchor reads the question"
+ },
+ "segments": [
+  {
+   "kind": "footage",
+   "source": "src/hegseth.png",
+   "url": "https://x.com/PeteHegseth/status/2134024655644270989 (captured via the official X embed)",
+   "start": 0.0,
+   "end": 1.8,
+   "hot_quote": true,
+   "note": "real X post; no on-camera clip exists (Max chose this 12-21 9:07 AM PT); names in the lower third",
+   "vo_text": "Wake up."
+  },
+  {
+   "kind": "footage",
+   "source": "src/barron.png",
+   "url": "https://x.com/BishopBarron/status/2133974627562999893 (captured via the official X embed)",
+   "start": 1.8,
+   "end": 4.8,
+   "vo_text": "Why are you afraid to mention Easter?"
+  },
+  {
+   "kind": "narration",
+   "text": "Who dropped Easter in Minnesota?",
+   "secs": 2.33,
+   "voiced_for_cut": true,
+   "vo": "cut30/vo/b0.wav"
+  },
+  {
+   "kind": "narration",
+   "text": "Litmus read 25 reports. Breitbart ran hot. Star Tribune: calm.",
+   "secs": 6.0,
+   "voiced_for_cut": true,
+   "vo": "cut30/vo/b1.wav"
+  },
+  {
+   "kind": "narration",
+   "text": "GOP leader Harry Niska signed it too. Only six of 25 say so.",
+   "secs": 5.6,
+   "voiced_for_cut": true,
+   "vo": "cut30/vo/b2.wav"
+  },
+  {
+   "kind": "narration",
+   "text": "Most reports: Democrats. Newsweek: both sides.",
+   "secs": 4.1,
+   "voiced_for_cut": true,
+   "vo": "cut30/vo/b4.wav"
+  },
+  {
+   "kind": "narration",
+   "text": "Democrats, or both? The facts: litmus report dot com.",
+   "secs": 4.9,
+   "voiced_for_cut": true,
+   "vo": "cut30/vo/signoff.wav"
+  }
+ ],
+ "beats": [
+  {
+   "id": "cold_open",
+   "footage": true,
+   "quotes": [
+    "Pete Hegseth (X, Dec. 18): Wake up.",
+    "Bishop Robert Barron (X, Dec. 18): in a state that is 65% Christian, why are you afraid to mention Easter?"
+   ]
+  },
+  {
+   "id": "title",
+   "text": "WHO DROPPED EASTER IN MINNESOTA?",
+   "voiced": true
+  },
+  {
+   "id": "framing",
+   "line": "Litmus read 25 reports."
+  },
+  {
+   "id": "heat_cards",
+   "cards": [
+    {
+     "outlet": "Breitbart",
+     "lean": "right",
+     "heat": 3.4,
+     "headline": "Minnesota Legislature Cancels Easter, Keeps Muslim and Jewish Holidays"
+    },
+    {
+     "outlet": "Daily Mail",
+     "lean": "right",
+     "heat": 3.4,
+     "headline": "Minnesota shamed into restoring Easter to calendar that added Eid"
+    },
+    {
+     "outlet": "Star Tribune",
+     "lean": "lean left",
+     "heat": 1.4,
+     "headline": "Minnesota lawmakers revise legislative calendar after backlash over Easter omission"
+    }
+   ]
+  },
+  {
+   "id": "left_out",
+   "text": "Republican leader Harry Niska signed the Dec. 15 letter too.",
+   "source": "Newsweek, Fox News"
+  },
+  {
+   "id": "reveal",
+   "text": "6 of 25"
+  },
+  {
+   "id": "payoff",
+   "text": "MOST REPORTS: DEMOCRATS. NEWSWEEK: BOTH SIDES.",
+   "style": "title",
+   "key_detail": "both sides",
+   "echo": "Harry Niska on X, Dec. 18: 'My team raised this.'"
+  },
+  {
+   "id": "close",
+   "text": "Democrats, or both? The facts: litmusreport.com"
+  }
+ ],
+ "anti_patterns": {
+  "D1": "Built for 30 seconds from the real posts and fresh narration; nothing trimmed from another video.",
+  "D2": "Every narrator line voiced fresh for this cut; one bed crossfaded; the render gets graded, not just the plan.",
+  "D3": "Rendered through pipeline/headlines/run.py (stage.html, house fonts, capPages captions).",
+  "D4": "The payoff carries the key detail: Newsweek says both sides signed (Niska), with Niska's own words as the echo.",
+  "D5": "One N everywhere: 25 in the framing and 'of 25' in the reveal.",
+  "D6": "Framing line ('Litmus read 25 reports') comes before any heat card.",
+  "D7": "The anchor reads the title aloud.",
+  "D8": "Footage search done once (posts, Fox, Breitbart, KTTC newscast); no on-camera clip exists, Max picked the real posts at 9:07 AM.",
+  "D9": "The eight beats in order, Cuba shape; Max's edits go onto this sheet only."
+ },
+ "production": {
+  "music_beds": 1,
+  "captions": true,
+  "lower_half": "filled",
+  "renderer": "pipeline/headlines/run.py"
+ },
+ "count": {
+  "text": "6 of 25 reports say Republican leaders signed the letter that left Easter unnamed"
+ },
+ "question": "Democrats, or both?",
+ "seconds": 35.9,
+ "music": {
+  "crossfade_s": 0.3
+ },
+ "caption": "Pete Hegseth: \"Wake up.\" Bishop Robert Barron: \"in a state that is 65% Christian, why are you afraid to mention Easter?\" Minnesota's 2027 legislative calendar named Eid and Passover but not Easter. Republican leader Harry Niska signed that Dec. 15 letter too. Only 6 of 25 reports mention it. Democrats, or both? litmusreport.com #Minnesota #Easter #PeteHegseth #BishopBarron #HarryNiska",
+ "grade": {
+  "letter": "A",
+  "items": {
+   "hot_quote_at_0": false,
+   "real_footage": false,
+   "length": true,
+   "one_clash": true,
+   "whole_lines": true,
+   "count_from_page": true,
+   "question_end": true,
+   "names": true,
+   "concrete": true,
+   "av_sync": true,
+   "fair": true
+  },
+  "waived_by_max": "hot_quote_at_0 and real_footage: the quotes exist only as X posts; Max chose the real posts at 0:00 (card, 12-21 9:07 AM PT)"
+ },
+ "render_grade": {
+  "letter": "A+",
+  "stills": [
+   "cut30/stills/s0.3.jpg",
+   "cut30/stills/s2.5.jpg",
+   "cut30/stills/s5.5.jpg",
+   "cut30/stills/s9.jpg",
+   "cut30/stills/s13.jpg",
+   "cut30/stills/s16.jpg",
+   "cut30/stills/s19.jpg",
+   "cut30/stills/s22.5.jpg",
+   "cut30/stills/s26.jpg",
+   "cut30/stills/s30.jpg",
+   "cut30/stills/s33.jpg",
+   "cut30/stills/s35.5.jpg"
+  ],
+  "transcript": "cut30/transcript.txt",
+  "abrupt_starts": [],
+  "notes": "35.9 s, 1080x1920. run.py checks PASS (render, mix -15 LUFS, blank/frozen/sparse, cold open). Seams: 1.8 s and 4.8 s cut from silence (0.15 s video fade); the theme's first hit at 4.8 s is the house open. Whisper base.en hears every line. Paper grade stays A with Max's waiver (no on-camera clip)."
+ }
+}

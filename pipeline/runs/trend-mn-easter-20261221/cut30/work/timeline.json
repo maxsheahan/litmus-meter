@@ -1,0 +1,438 @@
+{
+ "total": 31.067,
+ "beats_total": 47,
+ "bt": 0.661,
+ "b0": 0.465,
+ "stack": [
+  270,
+  1310
+ ],
+ "x0": 60,
+ "w": 800,
+ "opening": {
+  "end": 4.627,
+  "thumb_t": 4.327,
+  "hook_in": 2.362,
+  "hook_text": "One story. 25 reports."
+ },
+ "segs": {
+  "b0": {
+   "start": 0.0,
+   "vs": 1.322,
+   "end": 4.627,
+   "secs": 2.329,
+   "beats_at": 0
+  },
+  "b1": {
+   "start": 4.627,
+   "vs": 4.927,
+   "end": 11.898,
+   "secs": 6.023,
+   "beats_at": 7
+  },
+  "b2": {
+   "start": 11.898,
+   "vs": 12.198,
+   "end": 18.508,
+   "secs": 5.512,
+   "beats_at": 18
+  },
+  "b4": {
+   "start": 18.508,
+   "vs": 18.808,
+   "end": 23.796,
+   "secs": 4.344,
+   "beats_at": 28
+  },
+  "signoff": {
+   "start": 23.796,
+   "vs": 24.096,
+   "end": 31.067,
+   "secs": 4.899,
+   "beats_at": 36
+  }
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "start": 4.627,
+   "end": 11.898,
+   "items": [
+    {
+     "tin": 4.627,
+     "tout": 11.898,
+     "fx": "up",
+     "center": false,
+     "kind": "strip",
+     "html": "25 reports read: 2 Calm, 13 Grounded, 10 Mixed"
+    },
+    {
+     "tin": 4.627,
+     "tout": 7.278,
+     "fx": "up",
+     "center": false,
+     "kind": "stat",
+     "html": "25",
+     "label": "reports read"
+    },
+    {
+     "tin": 7.278,
+     "tout": 11.898,
+     "fx": "up",
+     "center": false,
+     "kind": "img",
+     "name": "bb",
+     "src": "bb.png",
+     "w": 800,
+     "h": 328.0,
+     "crop": 0.0,
+     "hls": [
+      {
+       "kind": "u",
+       "x": 489.1,
+       "y": 128.6,
+       "w": 152.4,
+       "h": 44.2,
+       "t": 7.678
+      },
+      {
+       "kind": "u",
+       "x": 31.2,
+       "y": 188.1,
+       "w": 126.2,
+       "h": 44.2,
+       "t": 7.858
+      }
+     ],
+     "minfont": 33.8,
+     "src_w": 1600
+    },
+    {
+     "tin": 8.236,
+     "tout": 11.898,
+     "fx": "up",
+     "center": false,
+     "kind": "img",
+     "name": "dm",
+     "src": "dm.png",
+     "w": 800,
+     "h": 268.5,
+     "crop": 0.0,
+     "hls": [
+      {
+       "kind": "u",
+       "x": 259.3,
+       "y": 128.6,
+       "w": 150.9,
+       "h": 44.2,
+       "t": 8.736
+      }
+     ],
+     "minfont": 33.8,
+     "src_w": 1600
+    },
+    {
+     "tin": 8.927,
+     "tout": 11.898,
+     "fx": "up",
+     "center": false,
+     "kind": "img",
+     "name": "st",
+     "src": "st.png",
+     "w": 800,
+     "h": 328.0,
+     "crop": 0.0,
+     "hls": [],
+     "minfont": 33.8,
+     "src_w": 1600
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "start": 11.898,
+   "end": 18.508,
+   "items": [
+    {
+     "tin": 11.898,
+     "tout": 15.244,
+     "fx": "up",
+     "center": false,
+     "kind": "strip",
+     "html": "What the coverage left out"
+    },
+    {
+     "tin": 11.898,
+     "tout": 15.244,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "Republican leader Harry Niska signed the Dec. 15 letter too.",
+     "cite": ""
+    },
+    {
+     "tin": 15.244,
+     "tout": 18.508,
+     "fx": "up",
+     "center": false,
+     "kind": "stat",
+     "html": "6 of 25",
+     "label": "reports say Republicans signed the letter"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "start": 18.508,
+   "end": 23.796,
+   "items": [
+    {
+     "tin": 18.508,
+     "tout": 21.133,
+     "fx": "up",
+     "center": false,
+     "kind": "img",
+     "name": "bb",
+     "src": "bb.png",
+     "w": 800,
+     "h": 328.0,
+     "crop": 0.0,
+     "hls": [
+      {
+       "kind": "u",
+       "x": 489.1,
+       "y": 128.6,
+       "w": 152.4,
+       "h": 44.2,
+       "t": 20.063
+      },
+      {
+       "kind": "u",
+       "x": 31.2,
+       "y": 188.1,
+       "w": 126.2,
+       "h": 44.2,
+       "t": 20.243
+      }
+     ],
+     "minfont": 33.8,
+     "src_w": 1600
+    }
+   ]
+  }
+ ],
+ "facts_required": false,
+ "length_waiver": null,
+ "polish_required": true,
+ "payoff": {
+  "lines": [
+   "Most reports:",
+   "Democrats.",
+   "Newsweek:",
+   "both sides."
+  ],
+  "hot": 3,
+  "tin": 21.183,
+  "tout": 23.896
+ },
+ "echo": {
+  "html": "My team raised this.",
+  "cite": "Harry Niska \u00b7 on X, Dec. 18",
+  "tin": 21.633,
+  "tout": 23.796
+ },
+ "signoff": {
+  "start": 23.796,
+  "tag": 26.077,
+  "url": 27.107,
+  "dot": 28.276,
+  "lead_end": 26.808
+ },
+ "captions": [
+  {
+   "a": 4.927,
+   "b": 10.95,
+   "t": "Litmus read 25 reports. Breitbart ran hot. Star Tribune: calm.",
+   "w": [
+    [
+     "Litmus",
+     4.927,
+     5.555
+    ],
+    [
+     "read",
+     5.555,
+     6.004
+    ],
+    [
+     "25",
+     6.004,
+     6.273
+    ],
+    [
+     "reports.",
+     6.273,
+     7.081
+    ],
+    [
+     "Breitbart",
+     7.378,
+     8.062
+    ],
+    [
+     "ran",
+     8.062,
+     8.336
+    ],
+    [
+     "hot.",
+     8.336,
+     8.678
+    ],
+    [
+     "Star",
+     9.027,
+     9.383
+    ],
+    [
+     "Tribune:",
+     9.383,
+     10.025
+    ],
+    [
+     "calm.",
+     10.314,
+     10.95
+    ]
+   ]
+  },
+  {
+   "a": 12.198,
+   "b": 17.71,
+   "t": "GOP leader Harry Niska signed it too. Only six of 25 say so.",
+   "w": [
+    [
+     "GOP",
+     12.198,
+     12.488
+    ],
+    [
+     "leader",
+     12.488,
+     12.996
+    ],
+    [
+     "Harry",
+     12.996,
+     13.432
+    ],
+    [
+     "Niska",
+     13.432,
+     13.867
+    ],
+    [
+     "signed",
+     13.867,
+     14.375
+    ],
+    [
+     "it",
+     14.375,
+     14.593
+    ],
+    [
+     "too.",
+     14.593,
+     14.956
+    ],
+    [
+     "Only",
+     15.344,
+     15.858
+    ],
+    [
+     "six",
+     15.858,
+     16.27
+    ],
+    [
+     "of",
+     16.27,
+     16.578
+    ],
+    [
+     "25",
+     16.578,
+     16.887
+    ],
+    [
+     "say",
+     16.887,
+     17.299
+    ],
+    [
+     "so.",
+     17.299,
+     17.71
+    ]
+   ]
+  },
+  {
+   "a": 18.808,
+   "b": 20.793,
+   "t": "Most reports: Democrats.",
+   "w": [
+    [
+     "Most",
+     18.808,
+     19.144
+    ],
+    [
+     "reports:",
+     19.144,
+     19.748
+    ],
+    [
+     "Democrats.",
+     20.063,
+     20.793
+    ]
+   ]
+  },
+  {
+   "a": 24.096,
+   "b": 26.808,
+   "t": "Democrats, or both? The facts:",
+   "w": [
+    [
+     "Democrats,",
+     24.096,
+     24.969
+    ],
+    [
+     "or",
+     24.969,
+     25.208
+    ],
+    [
+     "both?",
+     25.208,
+     25.684
+    ],
+    [
+     "The",
+     26.127,
+     26.375
+    ],
+    [
+     "facts:",
+     26.375,
+     26.808
+    ]
+   ]
+  }
+ ],
+ "captions_from": 4.627,
+ "faces": []
+}

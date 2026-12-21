@@ -314,9 +314,10 @@ def check(prod, page_html=None, base=".", private=None):
             if it.get("g") and G.get(it["g"], {}).get("factrow") and not it.get("fill"): E(f"beat {b['id']}: fact row {it['g']} needs fill (the word the count is said on)")
     for name in G:
         if name not in used and not any(G[o].get("of") == name for o in G if o in used): warns.append(f"graphic {name} is captured but never shown")
-    errs += facts_beat(prod)
+    if not facts_block.is_dd30(prod):  # the 30-second cut has no facts beat; its terms are in the title and payoff
+        errs += facts_beat(prod)
+        errs += plain_event_problems(prod)
     errs += hook_problems(prod)
-    errs += plain_event_problems(prod)
     errs += thumb_franchise_problems(prod)
     cl = prod["closing"]
     if cl.get("beat") not in ids[1:]: E("closing.beat must name a content beat")

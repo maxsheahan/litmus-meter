@@ -240,7 +240,7 @@ def build(prod, voice, meta):
         "total": total, "beats_total": total_beats, "bt": BT, "b0": B0, "stack": STACK, "x0": X0, "w": FRAME_W,
         "opening": {"end": segs[first]["start"], "thumb_t": round(segs[first]["start"] - 0.3, 3), **hook_info(prod)},
         "segs": {k: {x: v[x] for x in ("start", "vs", "end", "secs", "beats_at")} for k, v in segs.items()},
-        "beats": beats, "facts_required": bool(str(prod.get("date", "")) >= facts_block.FACTS_FROM and not facts_block.exempt_short(prod.get("id", ""))), "length_waiver": prod.get("length_waiver"), "polish_required": bool(str(prod.get("date", "")) >= "2026-12-18"), "payoff": pay, "echo": echo, "signoff": sign, "captions": caps,
+        "beats": beats, "facts_required": bool(str(prod.get("date", "")) >= facts_block.FACTS_FROM and not facts_block.exempt_short(prod.get("id", "")) and not facts_block.is_dd30(prod)), "length_waiver": prod.get("length_waiver"), "polish_required": bool(str(prod.get("date", "")) >= "2026-12-18"), "payoff": pay, "echo": echo, "signoff": sign, "captions": caps,
         "captions_from": segs[first]["start"],
     }
 

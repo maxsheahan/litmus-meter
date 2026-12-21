@@ -107,4 +107,18 @@ class Completeness(unittest.TestCase):
         g = fb.grade(PAGE); self.assertEqual(len(g), 5); self.assertTrue(all(x[1] in ("PASS", "FAIL") for x in g))
 
 
+
+
+class Dd30(unittest.TestCase):
+    """The 30-second cut has no facts beat (deep-dive-30s.md); only it is exempt, by format or id."""
+    def test_format_or_id_marks_dd30(self):
+        self.assertTrue(fb.is_dd30({"format": "dd30"}))
+        self.assertTrue(fb.is_dd30({"id": "trend-mn-easter-dd30-2026-12-21"}))
+
+    def test_full_videos_are_not_dd30(self):
+        self.assertFalse(fb.is_dd30({"id": "deep-dive-2026-12-21"}))
+        self.assertFalse(fb.is_dd30({}))
+        self.assertFalse(fb.is_dd30(None))
+
+
 if __name__ == "__main__": unittest.main()
