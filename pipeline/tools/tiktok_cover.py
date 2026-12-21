@@ -10,6 +10,8 @@ photo" editor is a 3:4 frame: a 1080x1920 cover is letterboxed with grey bars an
   photo     y 0-920      a real face (footage frame or official portrait), scaled so hair-top-to-chin is FACE_H px,
                          hair top at y FACE_TOP, face centred at x 540; a source too narrow to fill the width is
                          extended with its own blurred, darkened copy; fades into the ink panel from y 700
+  tag       y 48-106     optional series tag in an orange pill, TAG_PX ink type (TAGS: "Daily Deep Dive", Max 12-21
+                         picked it for every Deep Dive: the house cover plus the tag, face and words from the cold open)
   name      y 950        NAME · SOURCE, orange, NAME_PX, uppercase, one line
   quote     y 1015-1290  the speaker's own words in quote marks, white, auto-fit QUOTE_MIN-QUOTE_MAX px, at most 3 lines
   question  QUESTION_GAP px under the quote, ending by y 1410: the cut's question, cream, QUESTION_PX, at most 2 lines
@@ -43,6 +45,7 @@ X0, X1 = 70, 1010
 NAME_Y, NAME_PX = 950, 44
 QUOTE_Y, QUOTE_BOTTOM, QUOTE_MIN, QUOTE_MAX, QUOTE_LINES, QUOTE_LH = 1015, 1290, 64, 96, 3, 1.08
 QUESTION_GAP, QUESTION_BOTTOM, QUESTION_PX, QUESTION_LINES, QUESTION_LH = 28, 1410, 42, 2, 1.18
+TAG_X, TAG_Y, TAG_PX, TAG_H, TAGS = 70, 48, 34, 58, ("Daily Deep Dive",)
 INK, ORANGE, WHITE, CREAM = (11, 12, 16), (255, 138, 31), (255, 255, 255), (241, 237, 228)
 FONT_DIRS = ["/usr/share/fonts/opentype/inter"]
 DHASH_MAX = 12  # bits of 256 the pixels may drift from the stamp (the project mount re-encodes JPEGs)
@@ -114,6 +117,8 @@ def errors_in(d):
     q = str(d.get("quote") or "")
     if q and (q[0] in "\"“'" or q[-1] in "\"”'"):
         e.append("quote: give the words without quote marks (the renderer adds them)")
+    if d.get("tag") not in (None, "") and d["tag"] not in TAGS:
+        e.append(f"tag must be one of {', '.join(TAGS)} or left out")
     if str(d.get("question") or "").strip() and str(d["question"]).strip()[-1] != "?":
         e.append("question must end with ?")
     return e
@@ -125,7 +130,10 @@ def render(cfg_path, out, fonts=None):
     errs = errors_in(d)
     if errs:
         return errs
-    src = Image.open(os.path.join(os.path.dirname(os.path.abspath(cfg_path)), d["photo"])).convert("RGB")
+    photo = os.path.join(os.path.dirname(os.path.abspath(cfg_path)), d["photo"])
+    if not os.path.isfile(photo):
+        return [f"photo {photo} not found"]
+    src = Image.open(photo).convert("RGB")
     fc = d.get("face") or auto_face(src)
     if not fc:
         return ["face: no face found in the photo; use a frontal frame or give face {cx, top, chin}"]
@@ -175,6 +183,12 @@ def render(cfg_path, out, fonts=None):
 
     dr = ImageDraw.Draw(im)
     errs, boxes = [], {}
+    if d.get("tag"):
+        tf, tt = font("ExtraBold", TAG_PX, fonts), d["tag"].upper()
+        tw = round(dr.textlength(tt, font=tf))
+        dr.rounded_rectangle([TAG_X, TAG_Y, TAG_X + tw + 36, TAG_Y + TAG_H], 10, fill=ORANGE)
+        dr.text((TAG_X + 18, TAG_Y + 9), tt, font=tf, fill=INK)
+        boxes["tag"] = [TAG_X, TAG_Y, TAG_X + tw + 36, TAG_Y + TAG_H]
     name = f"{d['name'].strip()} · {d['source'].strip()}".upper()
     nf = font("Bold", NAME_PX, fonts)
     if dr.textlength(name, font=nf) > X1 - X0:
@@ -211,7 +225,7 @@ def render(cfg_path, out, fonts=None):
     im.save(out, quality=92)
     stamp = {"spec": SPEC, "size": [W, H], "face": {"h": FACE_H, "top": FACE_TOP, "cx": FACE_CX, "scale": round(s, 4),
                                                       "from": "cover.json" if d.get("face") else "detector"},
-             "name_px": NAME_PX, "quote_px": qpx, "quote_lines": len(ql), "question_px": QUESTION_PX,
+             "tag": d.get("tag") or None, "name_px": NAME_PX, "quote_px": qpx, "quote_lines": len(ql), "question_px": QUESTION_PX,
              "question_lines": len(al), "boxes": boxes, "text": {"name": name, "quote": quote, "question": d["question"].strip()},
              "dhash": dhash(Image.open(out))}
     json.dump(stamp, open(out + ".stamp.json", "w"), indent=1)
@@ -249,6 +263,10 @@ def check(path, stamp_path=None):
     if not (QUOTE_MIN <= st.get("quote_px", 0) <= QUOTE_MAX) or not 1 <= st.get("quote_lines", 0) <= QUOTE_LINES:
         e.append(f"quote must be {QUOTE_MIN}-{QUOTE_MAX} px on 1 to {QUOTE_LINES} lines")
     B = st.get("boxes", {})
+    if st.get("tag"):
+        b = B.get("tag")
+        if st["tag"] not in TAGS or not b or b[:2] != [TAG_X, TAG_Y] or b[3] != TAG_Y + TAG_H or b[2] > X1:
+            e.append(f"tag {st['tag']!r} at {b}: must be one of {TAGS}, pill at x {TAG_X}, y {TAG_Y}-{TAG_Y + TAG_H}")
     qtop = (B.get("quote") or [0, 0, 0, 0])[3] + QUESTION_GAP
     for k, (top, bottom) in {"name": (NAME_Y, QUOTE_Y), "quote": (QUOTE_Y, QUOTE_BOTTOM), "question": (qtop, QUESTION_BOTTOM)}.items():
         b = B.get(k)
@@ -267,7 +285,7 @@ def from_production(prod_path):
     t = P.get("title") or {}
     title = " ".join(t["lines"]) if t.get("lines") else ""
     faces = (P.get("thumbnail") or {}).get("faces") or []
-    d = {"photo": co.get("still") or (faces[0]["photo"] if faces else ""),
+    d = {"tag": "Daily Deep Dive", "photo": co.get("still") or (faces[0]["photo"] if faces else ""),
          "name": label.split(",")[0].strip() or (faces[0]["name"] if faces else ""),
          "source": src, "quote": " ".join(str(co.get("quote") or "").split()),
          "question": title if title.strip().endswith("?") else ""}
