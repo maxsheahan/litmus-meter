@@ -807,6 +807,13 @@ class CoverAndPeakFix(unittest.TestCase):
         src = open(os.path.join(os.path.dirname(__file__), "..", "tools", "story_mix.py")).read()
         self.assertIn("alimiter", src.split("loudnorm")[1])
 
+    def test_mix_nudges_gain_into_the_loudness_window(self):
+        # 12-21 graveyard 30-second cut: one-pass loudnorm landed -15.1 LUFS and the mix failed its own -14..-15 check
+        sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "tools")); import story_mix
+        self.assertEqual(story_mix.next_gain(-15.1, 0.0), 0.6)
+        self.assertEqual(story_mix.next_gain(-13.6, 0.6), -0.3)
+        self.assertEqual(story_mix.next_gain(-14.5, 0.4), 0.4)
+
     def test_auto_theme_prefers_dark_and_mix_steps_limiter_down(self):
         here = os.path.dirname(__file__)
         self.assertIn('"blue", "teal"', open(os.path.join(here, "render.mjs")).read())

@@ -1,0 +1,140 @@
+{
+ "id": "trend-trump-graveyard-dd30-2026-12-21",
+ "date": "2026-12-21",
+ "_note": "30-second trend cut (dd30 template, Easter v3 shape). No Deep Dive page exists for this story: count and heat come from read/page.md (24 reports read in this thread); page host is a past standalone Deep Dive page, cards injected from this file. dd30_gate.py checks the count against read/page.md.",
+ "played_down": {
+  "waived": "trend cut with no Deep Dive page; the cut's count is a 'mention' count from read/page.md"
+ },
+ "title": {
+  "lines": [
+   "Who's in",
+   "Trump's",
+   "graveyard?"
+  ]
+ },
+ "page": {
+  "html": "page-host.html"
+ },
+ "event": {
+  "terms": [
+   "Trump graveyard",
+   "Ben Sasse"
+  ],
+  "why": "Trump's Truth Social image put tombstones on Republicans who voted to impeach him; Ben Sasse, who has terminal cancer, is in the front row."
+ },
+ "graphics": {
+  "hp": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "HuffPost",
+    "heat": 3.4,
+    "headline": "Trump's *Gloating* Sunday *Screed* About A 'TRUMP GRAVEYARD' Comes Back To Haunt Him"
+   }
+  },
+  "nm": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "Newsmax",
+    "heat": 1.4,
+    "headline": "Trump Celebrates Defeats of His GOP Critics"
+   }
+  },
+  "nyp": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "New York Post",
+    "heat": 3.1,
+    "headline": "Trump gloats over 'graveyard' of GOPers — including terminally ill Ben Sasse — who defied him, but 'the worst' remains in office"
+   }
+  }
+ },
+ "beats": [
+  {
+   "id": "b0",
+   "line": "Who's in Trump's graveyard?"
+  },
+  {
+   "id": "b1",
+   "line": "Litmus read 24 reports. Front row: Ben Sasse. He has terminal cancer. Only eight say so.",
+   "show": [
+    {
+     "g": "hp",
+     "in": "start",
+     "out": "ben-0.1"
+    },
+    {
+     "g": "nyp",
+     "in": "read",
+     "out": "ben-0.1"
+    },
+    {
+     "g": "nm",
+     "in": "reports",
+     "out": "ben-0.1"
+    },
+    {
+     "quote": "Front row: Ben Sasse. He has stage-four pancreatic cancer.",
+     "in": "ben-0.1",
+     "out": "only-0.1"
+    }
+   ]
+  }
+ ],
+ "closing": {
+  "beat": "b1",
+  "payoff": {
+   "lines": [
+    "Most reports:",
+    "impeachment.",
+    "8 of 24:",
+    "cancer."
+   ],
+   "hot": 3,
+   "in": "only-0.05"
+  },
+  "echo": {
+   "text": "…and am gonna die.",
+   "cite": "Ben Sasse on his cancer · Dec. 2025",
+   "in": "eight"
+  }
+ },
+ "signoff": {
+  "line": "Victory lap, or cruelty to Ben Sasse?"
+ },
+ "cold_open": {
+  "clip": "/home/user/litmus-meter/pipeline/runs/trend-trump-graveyard-20261221/cut30/cold-open.mp4",
+  "start": 0.0,
+  "secs": 11.05,
+  "whole_announcement": true,
+  "label": "Truth Social, Dec. 20",
+  "source": "Donald Trump"
+ },
+ "tiktok_caption": {
+  "text": "Donald Trump on Truth Social: \"They did not put America First, or support MAGA, and are now in THE TRUMP GRAVEYARD, and will stay there for all of ETERNITY!\" His tombstone image puts Ben Sasse, who has terminal cancer, in the front row. Only 8 of 24 reports mention the cancer. Victory lap, or cruelty to Ben Sasse? litmusreport.com",
+  "hashtags": [
+   "#Trump",
+   "#BenSasse",
+   "#TrumpGraveyard",
+   "#LisaMurkowski",
+   "#ThomasMassie"
+  ]
+ },
+ "thumbnail": {
+  "cards": [
+   {
+    "outlet": "HuffPost",
+    "heat": 3.4,
+    "headline": "Trump's *Gloating* Sunday *Screed* About A 'TRUMP GRAVEYARD' Comes Back To Haunt Him"
+   }
+  ],
+  "hook": "24 reports.",
+  "punch": {
+   "kind": "hook",
+   "why": "dd30 framing hook (house template PR 190): the count Litmus read, not a speaker line"
+  }
+ },
+ "format": "dd30"
+}

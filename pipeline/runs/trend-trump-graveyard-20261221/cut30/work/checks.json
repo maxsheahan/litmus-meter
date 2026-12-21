@@ -1,0 +1,41 @@
+{
+ "mix": {
+  "out": "/home/user/litmus-meter/pipeline/runs/trend-trump-graveyard-20261221/cut30/work/final.mp4",
+  "secs": 18.5,
+  "lufs": -14.5,
+  "true_peak": -2.5,
+  "vo": [
+   {
+    "seg": "b0",
+    "at": 1.322,
+    "secs": 1.95
+   },
+   {
+    "seg": "b1",
+    "at": 4.266,
+    "secs": 7.91
+   },
+   {
+    "seg": "signoff",
+    "at": 13.52,
+    "secs": 3.16
+   }
+  ]
+ },
+ "frame_scan": {
+  "pieces_scanned": 3,
+  "pieces_reused": 1
+ },
+ "sparse_signoff_exempt": true,
+ "sparse_longest": 1.0,
+ "sparse_at": 10.7,
+ "fill_min": 0.042,
+ "format": "1080x1920",
+ "blank_frames": [],
+ "blank_count": 0,
+ "longest_frozen": 1.27,
+ "frozen_at": 11.9,
+ "thumb_vs_opening": 1.67,
+ "polish": [],
+ "fails": []
+}
