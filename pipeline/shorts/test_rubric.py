@@ -11,7 +11,8 @@ import caption_txt
 import tiktok_cover as _tc
 
 _real_cover_check = _tc.check
-_tc.check = lambda p, *a: [] if str(p).startswith("/fake/") else _real_cover_check(p, *a)  # Fake's cover is on spec
+_tc.check = lambda p, *a, **k: [] if str(p).startswith("/fake/") else _real_cover_check(p, *a, **k)  # Fake's cover is on spec
+_tc.check_for_cut = lambda p: _tc.check(p)
 
 
 def words(text, t0, per=0.3):
@@ -220,9 +221,9 @@ class Rows(unittest.TestCase):
         real = tiktok_cover.check
         try:
             self.assertEqual(self.row(4)[0], 2)
-            tiktok_cover.check = lambda p: []
+            tiktok_cover.check = lambda p, *a, **k: []
             self.assertEqual(self.row(4)[0], 2)
-            tiktok_cover.check = lambda p: ["cover must be 1080x1440 (3:4); this one is 9:16"]
+            tiktok_cover.check = lambda p, *a, **k: ["cover must be 1080x1440 (3:4); this one is 9:16"]
             self.assertEqual(self.row(4)[0], 0)   # Max 12-21: a 9:16 cover is letterboxed by TikTok's cover editor
         finally:
             tiktok_cover.check = real

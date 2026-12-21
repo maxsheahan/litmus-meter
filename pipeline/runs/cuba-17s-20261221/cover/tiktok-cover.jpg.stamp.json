@@ -1,0 +1,70 @@
+{
+ "spec": "litmus.tiktok-cover/1",
+ "layout": "split",
+ "ground": "ink-bw",
+ "size": [
+  1080,
+  1440
+ ],
+ "sizes": {
+  "face_h": 555,
+  "eye": 340,
+  "band_px": 108,
+  "name_px": 56,
+  "quote_px": 40
+ },
+ "boxes": {
+  "band": [
+   0,
+   760,
+   1080,
+   1082
+  ],
+  "name0": [
+   60,
+   1114,
+   265,
+   1156
+  ],
+  "quote0_0": [
+   60,
+   1183,
+   423,
+   1223
+  ],
+  "name1": [
+   666,
+   1101,
+   1020,
+   1156
+  ],
+  "quote1_0": [
+   614,
+   1183,
+   1020,
+   1223
+  ],
+  "quote1_1": [
+   854,
+   1231,
+   1020,
+   1262
+  ]
+ },
+ "text": {
+  "sides": [
+   {
+    "name": "Trump",
+    "quote": "…going to topple",
+    "said": "there are some that are going to topple."
+   },
+   {
+    "name": "Díaz-Canel",
+    "quote": "hell on earth for any invader",
+    "said": "hell on earth for any invader."
+   }
+  ],
+  "question": "War, or a deal?"
+ },
+ "dhash": "3e423e43164106430e6906440646264024992caad6a8ffff1e933633c0c3040c"
+}

@@ -1,3 +1,4 @@
+import os
 import copy, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dd30_gate as g
@@ -89,6 +90,8 @@ def test_missing_plan_fails(tmp_path):
 
 
 from test_tiktok_cover import fake_cover  # noqa: E402
+
+g.tiktok_cover.LEDGER = os.devnull + '.none'  # the cover-layout ledger is tested in test_tiktok_cover
 
 
 FLAT = lambda _: [40.0] * 700  # 35 s of steady level, 50 ms windows

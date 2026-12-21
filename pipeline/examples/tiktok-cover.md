@@ -1,4 +1,4 @@
-# The TikTok cover: one renderer, one layout (Max 2026-12-21)
+# The TikTok cover: one renderer, four rotating layouts (Max 2026-12-21)
 
 Max, 12-21 11:54 AM PT: "Do we have a rule or workflow for TikTok cover images? Because they're coming out wildly
 inconsistently sized." His profile grid showed faces, name lines and quote type changing from cut to cut, and his
@@ -13,7 +13,7 @@ the editor's frame is 3:4.
 `work/tiktok-cover.jpg` with `tiktok_cover.py production production.json`, from its `"tiktok_cover"` block or else
 the cold open's still, quote, label and source and a title that ends in "?").
 
-## The layout (fixed; the renderer refuses anything it can't fit)
+## The house layout (fixed sizes; the renderer refuses anything it can't fit)
 | part | where | size |
 |---|---|---|
 | face (footage frame or official portrait) | hair top y 120, centred x 540 | hair-top-to-chin 400 px, every cover |
@@ -24,8 +24,27 @@ the cold open's still, quote, label and source and a title that ends in "?").
 `cover.json`: `photo` (relative path), `face` {`cx`, `top`, `chin`} in the photo's own pixels (face centre x, hair top
 y, chin y; leave it out and OpenCV finds the face, give it when the detector picks the wrong face), `name` (full name), `source` ("On X", "On Truth Social", "On Fox News",
 "Senate hearing"), `quote` (word for word, no quote marks, … for a cut), `question` (the cut's closing question, names
-the people). If the renderer says the photo is too narrow, pick a wider frame (more shoulders and background); never
+the people), `said` (the speaker's full sentence from the transcript or post; the gate refuses a `quote` that is
+not word for word from it). If the renderer says the photo is too narrow, pick a wider frame (more shoulders and background); never
 crop tighter or drop the face.
+
+## Four layouts, rotated (Max 12-21 1:19 PM PT)
+Max on the grid: "It's the picture and then the orange and then the quote. They all look identical." and "if we put too
+many that have the same cover, they're going to think we're a bot." Same 3:4 size, same fonts and orange; the layout
+changes by story. Set `"layout"` in cover.json:
+| layout | use it when | cover.json |
+|---|---|---|
+| `house` (default) | one speaker, one line | as above |
+| `split` | two people clash (Max picked it for the 12-21 Cuba cut) | `left`/`right` {`photo`, `face`, `name`, `quote`, `said`}, `question` |
+| `quote` | the words are the story | `photo`, `face`, `name`, `role`, `quote`, `said` |
+| `number` | the played-down count is the story | `n`, `of`, `line`, `count_text` (contains "n of M"), `people` [{`photo`, `face`, `name`}] |
+Split: both faces at the same head size and eye line, each filling its half edge to edge, grayscale, the question on an
+orange band. Examples: `tiktok-cover/layout-{split,quote,number}-cuba.jpg`.
+
+**No repeats.** `pipeline/ledger/tiktok-covers.json` lists the covers posted. `tiktok_cover.py check cover.jpg --ledger`
+(and every gate, via `check_for_cut`) fails a cover whose layout matches either of the last two. After a cover is
+delivered for posting: `tiktok_cover.py record tiktok-cover.jpg --id <cut id> --day <ISO time>` and commit the ledger.
+Daily Deep Dive covers (tagged) are exempt: Max fixed them as house + tag.
 
 ## Deep Dive covers
 Every Deep Dive cover, the full video's and the 30-second cut's, is the house cover plus `"tag": "Daily Deep Dive"`
@@ -48,3 +67,5 @@ fixes the sizes. Rendered with it: `tiktok-cover/good-hegseth-easter.jpg` and `t
   fit the centre, so the type is a different size on every cover.
 - **C4 Any 1080x1920 file**: TikTok's cover editor is 3:4; it letterboxes and cuts the top.
 - **C5 Hand-drawn or edited after rendering**: no stamp, or pixels that don't match the stamp.
+- **C6 Same layout three times running**: the grid reads as a bot (Max 12-21). The ledger check fails it.
+- **C7 Paraphrased quote** (12-21 split mock-up: "some are going to topple" for "there are some that are going to topple"): `quote` must be word for word from `said`.
