@@ -178,7 +178,8 @@ Everything below must be uploaded by 09:30 Pacific.
    whose package names no `story`.
 ## Step C: the 30-second cut (required, same task, after step 5)
 
-Read `pipeline/prompts/deep-dive-30s.md` in full and follow it. Gates, in order:
+Read `pipeline/prompts/deep-dive-30s.md` in full and follow it, starting with its one-shot and anti-patterns
+(`pipeline/examples/dd30-good.md`, `pipeline/examples/dd30-bad.md`). Gates, in order:
 `python3 $X/dd30_gate.py $R --page <litmus-private>/litmus-client/src/components/deepdive/data/<date>.json` exits 0
 BEFORE any render (A+ on paper), and again with `--rendered` after. Exit 2 (a key clip cannot be downloaded, or the
 labeled trim fallback) makes the final message's FIRST line the ALERT or FALLBACK line from that file, said before

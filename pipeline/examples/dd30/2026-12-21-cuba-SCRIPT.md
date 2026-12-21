@@ -1,3 +1,7 @@
+> SUPERSEDED as the one-shot by `pipeline/examples/dd30-good.md` (the house-style render, 34.7 s, title read aloud).
+> This file is the PIL-drawn `tiktok-30s-final` cut, kept as the record behind anti-patterns D3 and D7 in
+> `pipeline/examples/dd30-bad.md`. Its beats and words still match; its look and its silent title do not.
+
 # Deep Dive 30-second cut, 2026-12-21 (Trump and Cuba) — final, held, 32.8 s
 
 Beat order (Max's agreed sheet): cold open, title, framing, heat cards, left out, reveal, payoff, close. One music bed (litmus-reading-take3-straight) from the title on; 2-line word-by-word captions (y 1330-1490); anchor voice (voice.py tts, atempo 1.07).

@@ -12,6 +12,15 @@ the full video: "This is terrible. It just jumps in there. The narrator." / "how
 RENDER is graded too: narration voiced fresh for the cut, music crossfaded at every cut point, no abrupt jump at any
 cut point, and a render grade from stills plus a transcript of the render.
 
+## Before anything else: the one-shot and the anti-patterns (Max 2026-12-21 8:23 AM PT)
+
+Read `pipeline/examples/dd30-good.md` (the house-style Cuba cut, every beat timed, and why each works) and
+`pipeline/examples/dd30-bad.md` (D1-D9: the trim, the spliced narrator, the default-font renderer, the dropped key
+detail, the two counts, heat before framing, the silent title, the footage hunt, the redesign) before step 1. Max:
+"One shot this ... and then use the others as anti-patterns." The plan's `anti_patterns` names every D id with one
+line on how this cut avoids it; `dd30_gate.py` fails the plan if one is missing. Build the beats Max agreed; never
+redesign the format mid-thread (D9).
+
 The gate is `pipeline/tools/dd30_gate.py`. The run is not finished, and the final message may not say "ready",
 until it exits 0 twice: on paper before render, and with `--rendered` after.
 
@@ -19,18 +28,19 @@ until it exits 0 twice: on paper before render, and with `--rendered` after.
 
 Max 7:59 AM PT: "The narrator needs to frame what he's doing before he just says who was running hot." 8:02 AM:
 "Our version with the framing is better. That needs to be the new version." The 12-21 Cuba cut is the worked example:
-`pipeline/examples/dd30/2026-12-21-cuba-SCRIPT.md` (every line and timing) and `2026-12-21-cuba.plan.json` (its plan).
+`pipeline/examples/dd30-good.md` (every line, measured from the house render) and
+`pipeline/examples/dd30/2026-12-21-cuba.plan.json` (its plan).
 Copy the shape, never the words.
 
 | # | Beat (`beats[].id`) | What it carries | 12-21 example |
 |---|---|---|---|
 | 1 | `cold_open` | real on-camera hot quotes at 0:00 (`"footage": true`), lower third with name, date, source | Trump "there are some that are going to topple", then Díaz-Canel "hell on earth for any invader" |
-| 2 | `title` | the spine question, music alone two beats | TRUMP AND CUBA: WAR, OR A DEAL? |
+| 2 | `title` | the spine question, READ ALOUD by the anchor (`"voiced": true`), the music bed starts under it | TRUMP AND CUBA: WAR, OR A DEAL? (anchor: "Trump and Cuba: war, or a deal?") |
 | 3 | `framing` | the narrator says what Litmus did, with the page's N, BEFORE any heat card | "Litmus read 30 reports on this story." |
 | 4 | `heat_cards` | hot AND calm headline cards from the left AND the right, page heat scores | ZeroHedge 3.5 hot, Truthout 3.5 hot, The Hill 1.0 calm |
 | 5 | `left_out` | the fact the coverage left out, attributed (`source`) | "The same week, Cuba pardoned 709 prisoners." |
 | 6 | `reveal` | "X of N", the same count the page prints (`count.text`) | "Only three of thirty mention the release." |
-| 7 | `payoff` | answers the question, in title type (`"style": "title"`) | MOST REPORTS: INVASION. NEWSWEEK: U.S. + VATICAN DEAL. |
+| 7 | `payoff` | answers the question, in title type (`"style": "title"`), carrying the key detail attributed (`key_detail`, the one Max names if he named one) | MOST REPORTS: INVASION. NEWSWEEK: U.S. + VATICAN DEAL. (`key_detail`: "Vatican") |
 | 8 | `close` | the question plus litmusreport.com | "So is this war, or a deal? litmusreport.com" |
 
 **Rendered by the Deep Dive's own renderer** (Max 12-21 8:03 AM PT on the PIL/ffmpeg cut: "This looks different than
@@ -78,11 +88,13 @@ Forbidden); Spanish needs whisper `ggml-base.bin` (small.en is English only). Tr
    {"hot_quote": {"text": "<verbatim>", "speaker": "<full name>"},
     "segments": [{"source": "<whole downloaded file>", "url": "<page it came from>", "start": 12.0, "end": 15.0,
                   "hot_quote": true}, {"source": "...", "url": "...", "start": 40.0, "end": 62.0}],
-    "beats": [{"id": "cold_open", "footage": true}, {"id": "title", "text": "...?"},
+    "beats": [{"id": "cold_open", "footage": true}, {"id": "title", "text": "...?", "voiced": true},
               {"id": "framing", "line": "Litmus read <N> reports on this story."},
               {"id": "heat_cards", "cards": [{"outlet", "lean", "heat", "headline"}, ...]},
               {"id": "left_out", "text", "source"}, {"id": "reveal", "text": "<X of N>"},
-              {"id": "payoff", "text", "style": "title"}, {"id": "close", "text": "<question>? litmusreport.com"}],
+              {"id": "payoff", "text", "style": "title", "key_detail": "<words in text>"},
+              {"id": "close", "text": "<question>? litmusreport.com"}],
+    "anti_patterns": {"D1": "<how this cut avoids it>", "...": "...", "D9": "..."},
     "production": {"music_beds": 1, "captions": true, "lower_half": "filled"},
     "count": {"text": "<the page's n of N line, verbatim>"},
     "question": "<the closing question>?",

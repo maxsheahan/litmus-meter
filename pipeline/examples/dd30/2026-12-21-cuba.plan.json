@@ -1,5 +1,5 @@
 {
- "_note": "The template 30-second cut (Max 2026-12-21 8:02 AM PT: 'Our version with the framing is better. That needs to be the new version.'). Built by hand from SCRIPT.md beside this file; segments are the footage and fresh narration in order. Copy the shape, never the words. NOTE: the 12-21 cut itself was drawn with PIL/ffmpeg in default fonts, which Max caught as off-brand; from 12-22 the cut renders through run.py (stage.html, brand fonts, capPages captions). Its beats and words are the template; its look is not.",
+ "_note": "The one-shot 30-second cut (Max 2026-12-21 8:23 AM PT: 'Alright, excellent. One shot this.'): the house-style render in /mnt/project-files/deep-dive-2026-12-21/tiktok-30s-house/, 34.7 s, measured line by line in pipeline/examples/dd30-good.md. Segments are the footage and fresh narration in order. Copy the shape, never the words. Anti-patterns: pipeline/examples/dd30-bad.md.",
  "hot_quote": {
   "text": "there are some that are going to topple",
   "speaker": "Donald Trump"
@@ -23,8 +23,11 @@
    "av_sync": "PASS"
   },
   {
-   "kind": "card",
-   "secs": 1.35
+   "kind": "narration",
+   "text": "Trump and Cuba: war, or a deal?",
+   "vo": "cut30/vo-0.mp3",
+   "secs": 3.4,
+   "voiced_for_cut": true
   },
   {
    "kind": "narration",
@@ -80,7 +83,8 @@
   },
   {
    "id": "title",
-   "text": "Trump and Cuba: war, or a deal?"
+   "text": "Trump and Cuba: war, or a deal?",
+   "voiced": true
   },
   {
    "id": "framing",
@@ -93,19 +97,19 @@
      "outlet": "ZeroHedge",
      "lean": "right",
      "heat": 3.5,
-     "headline": "see SCRIPT.md"
+     "headline": "\"You'll Be Seeing The Results\": Trump Sends Marines To Guantanamo As Havana Sweats"
     },
     {
      "outlet": "Truthout",
      "lean": "left",
      "heat": 3.5,
-     "headline": "see SCRIPT.md"
+     "headline": "Report: Trump Admin Conducting “High-Level” Planning for Cuba Military Operation"
     },
     {
      "outlet": "The Hill",
      "lean": "center-left",
      "heat": 1.0,
-     "headline": "see SCRIPT.md"
+     "headline": "GOP rep on potential US operations in Cuba: ‘I’ll leave that to Marco Rubio’"
     }
    ]
   },
@@ -121,7 +125,8 @@
   {
    "id": "payoff",
    "text": "Most reports: invasion. Newsweek: U.S. + Vatican deal.",
-   "style": "title"
+   "style": "title",
+   "key_detail": "Vatican"
   },
   {
    "id": "close",
@@ -132,8 +137,8 @@
   "text": "Only 3 of 30 mention the release of the prisoners"
  },
  "question": "War, or a deal?",
- "seconds": 32.8,
- "caption": "Trump: \"there are some that are going to topple.\" Cuba's president: \"hell on earth for any invader.\" The same week, Cuba pardoned 709 prisoners. Only 3 of 30 reports told you. War, or a deal? Full story: litmusreport.com #Cuba #Trump #DiazCanel #PopeLeo",
+ "seconds": 34.7,
+ "caption": "Trump: \"there are some that are going to topple.\" Cuba's president: \"hell on earth for any invader.\" The same week, Cuba pardoned 709 prisoners. Newsweek says the U.S. and the Vatican brokered it. Only 3 of 30 reports mention the release. War, or a deal? Full story: litmusreport.com #Cuba #Trump #DiazCanel #PopeLeo",
  "music": {
   "crossfade_s": 0.3
  },
@@ -158,5 +163,16 @@
    "av_sync": true,
    "fair": true
   }
+ },
+ "anti_patterns": {
+  "D1": "built for 30 s on run.py; no ffmpeg trim of the 89 s video",
+  "D2": "every narrator line voiced fresh into cut30/, one bed crossfaded 0.3 s, render graded from stills and a transcript",
+  "D3": "rendered by pipeline/headlines/run.py; still compared side by side with the full Deep Dive",
+  "D4": "payoff carries Newsweek: a deal brokered by the U.S. and the Vatican (Max: the key detail)",
+  "D5": "framing says 30 reports, reveal says 3 of 30; the 29 scored stays on the heat strip only",
+  "D6": "\"Litmus read 30 reports on this story.\" comes before the first heat card",
+  "D7": "the anchor reads the title aloud",
+  "D8": "Trump clip from the full video's Fox source; Diaz-Canel via api.fxtwitter.com, found in the same pass",
+  "D9": "the eight template beats exactly, as Max agreed them"
  }
 }
