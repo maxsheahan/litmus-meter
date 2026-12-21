@@ -20,10 +20,10 @@ def main():
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", J("final.mp4"), "-vf", "scale=720:-2", "-c:v", "libx264", "-crf", "24", "-c:a", "aac", "-b:a", "128k",
                     "-movflags", "+faststart", os.path.join(out, "cut-720.mp4")], check=True)
     shutil.copyfile(J("thumb.jpg"), os.path.join(out, "thumb.jpg"))
-    cover = J("thumb-tiktok-cover.jpg")  # thumb_card.mjs writes it next to thumb.jpg (TikTok keeps only the centered 3:4)
+    cover = J("tiktok-cover.jpg")  # tiktok_cover.py, 1080x1440 (TikTok's cover editor is 3:4; Max 2026-12-21)
     has_cover = os.path.exists(cover)
     if has_cover:
-        shutil.copyfile(cover, os.path.join(out, "thumb-tiktok-cover.jpg"))
+        shutil.copyfile(cover, os.path.join(out, "tiktok-cover.jpg"))
     stills = sorted(os.listdir(J("stills")))
     for s in stills:
         shutil.copyfile(J("stills", s), os.path.join(out, "stills", s))
@@ -48,7 +48,7 @@ img.t{{width:270px;border:1px solid #ccc}}.st img{{width:160px;margin:0 6px 6px 
 <h1>{e(title)}</h1><p>{e(prod["date"])} · headlines video for review. Nothing is uploaded until Max says so.</p>
 <video src="cut-720.mp4" controls playsinline poster="thumb.jpg"></video>
 <h2>Thumbnail (this exact file uploads)</h2><img class=t src="thumb.jpg">
-{'<h2>TikTok cover</h2><img class=t src="thumb-tiktok-cover.jpg">' if has_cover else ''}
+{'<h2>TikTok cover</h2><img class=t src="tiktok-cover.jpg">' if has_cover else ''}
 <h2>TikTok description</h2><pre id=cap style="white-space:pre-wrap;background:#fff;border:1px solid #ccc;padding:10px">{e(caption)}</pre>
 <button onclick="navigator.clipboard.writeText(document.getElementById('cap').innerText).then(()=>this.textContent='Copied')" style="font:700 16px system-ui;padding:10px 16px">Copy description</button> <a href="caption.txt" download>caption.txt</a>
 <h2>Checks</h2><ul>{''.join(f'<li>{e(f)}</li>' for f in facts)}</ul>

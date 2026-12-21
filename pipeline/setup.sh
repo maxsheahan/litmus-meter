@@ -24,6 +24,10 @@ npx playwright install --with-deps chromium >/dev/null
 
 python3 -m pip install --quiet --user --break-system-packages "yt-dlp==2026.10.21" 2>/dev/null \
   || python3 -m pip install --quiet --user "yt-dlp==2026.10.21"
+# tiktok_cover.py (the one 1080x1440 TikTok cover, Max 2026-12-21): Inter for its type, OpenCV to find the face
+python3 -m pip install --quiet --user --break-system-packages "opencv-python-headless==4.10.0.84" 2>/dev/null \
+  || python3 -m pip install --quiet --user "opencv-python-headless==4.10.0.84"
+[ -f /usr/share/fonts/opentype/inter/Inter-ExtraBold.otf ] || { sudo apt-get update -qq && sudo apt-get install -y -qq fonts-inter; }
 
 if [ ! -x whisper.cpp/build/bin/whisper-cli ]; then
   git clone --quiet --depth 1 https://github.com/ggml-org/whisper.cpp
