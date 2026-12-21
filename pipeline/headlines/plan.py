@@ -135,6 +135,10 @@ def signoff_cues(segs):
         hits = [i for i, w in enumerate(ws) if w.startswith(word) and i > after]
         return hits[0] if hits else None
     ui = next((i for i, w in enumerate(ws) if w.startswith("litmus") and (w.startswith("litmusreport") or (i + 1 < len(ws) and ws[i + 1].startswith("report")))), None)
+    if ui is None and nth("litmus") is None:
+        # 12-21 dd30: the 30-second cut voices only its question; the card's tag, URL and underline land after the last word
+        last = round(W[-1]["e"], 3)
+        return {"start": so["start"], "tag": round(so["vs"], 3), "url": round(last + 0.1, 3), "dot": round(last + 0.4, 3), "lead_end": last}
     url = round(W[ui]["t"] - 0.05, 3) if ui is not None else resolve("litmus-0.05", "signoff", segs)
     sign = {"start": so["start"], "tag": resolve("the-0.05", "signoff", segs), "url": url, "dot": resolve("dot", "signoff", segs)}
     if ui and any(x["w"].endswith((".", "?", "!")) for x in W[:ui]):  # a whole tagline before the URL: captioned (captions_signoff_lead)

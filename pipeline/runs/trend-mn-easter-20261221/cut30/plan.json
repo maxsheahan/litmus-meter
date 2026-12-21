@@ -1,5 +1,5 @@
 {
- "_note": "Trend-scout pick 2026-12-21 (litmus-meter issue 194), Max 'Yeah, build it' 9:03 AM PT. No page on litmusreport.com: counts and heat come from read/page.md (25 reports read in this thread).",
+ "_note": "Trend-scout pick 2026-12-21 (litmus-meter issue 194), Max 'Yeah, build it' 9:03 AM PT. No page on litmusreport.com: counts and heat come from read/page.md (25 reports read in this thread). v3 12-21 ~10:40 AM PT: setup line before the posts, both names aloud (Max 9:57/9:59 AM PT), hard 30 s cap (PR 196/197).",
  "hot_quote": {
   "text": "why are you afraid to mention Easter?",
   "speaker": "Robert Barron",
@@ -7,66 +7,89 @@
  },
  "segments": [
   {
+   "kind": "narration",
+   "text": "Minnesota lawmakers named Eid and Passover on the 2027 calendar, not Easter.",
+   "secs": 5.84,
+   "voiced_for_cut": true,
+   "vo": "cut30/vo/co-setup.wav",
+   "setup": true
+  },
+  {
    "kind": "footage",
    "source": "src/hegseth.png",
-   "url": "https://x.com/PeteHegseth/status/2134024655644270989 (captured via the official X embed)",
-   "start": 0.0,
-   "end": 1.8,
+   "url": "https://x.com/PeteHegseth/status/2134024655644270989",
+   "start": 5.84,
+   "end": 8.12,
    "hot_quote": true,
-   "note": "real X post; no on-camera clip exists (Max chose this 12-21 9:07 AM PT); names in the lower third",
-   "vo_text": "Wake up."
+   "vo_text": "Pete Hegseth: Wake up."
   },
   {
    "kind": "footage",
    "source": "src/barron.png",
-   "url": "https://x.com/BishopBarron/status/2133974627562999893 (captured via the official X embed)",
-   "start": 1.8,
-   "end": 4.8,
-   "vo_text": "Why are you afraid to mention Easter?"
+   "url": "https://x.com/BishopBarron/status/2133974627562999893",
+   "start": 8.12,
+   "end": 12.0,
+   "vo_text": "Bishop Robert Barron: Why are you afraid to mention Easter?"
   },
   {
    "kind": "narration",
-   "text": "Who dropped Easter in Minnesota?",
+   "text": "Pete Hegseth: Wake up.",
+   "secs": 2.08,
+   "voiced_for_cut": true,
+   "vo": "cut30/vo/co-hegseth.wav"
+  },
+  {
+   "kind": "narration",
+   "text": "Bishop Robert Barron: Why are you afraid to mention Easter?",
+   "secs": 3.65,
+   "voiced_for_cut": true,
+   "vo": "cut30/vo/co-barron.wav"
+  },
+  {
+   "kind": "narration",
+   "text": "Who dropped Easter, in Minnesota?",
    "secs": 2.33,
    "voiced_for_cut": true,
    "vo": "cut30/vo/b0.wav"
   },
   {
    "kind": "narration",
-   "text": "Litmus read 25 reports. Breitbart ran hot. Star Tribune: calm.",
-   "secs": 6.0,
+   "text": "Litmus read 25 reports. Most blame Democrats. But Republican Harry Niska signed it too. Six say so.",
+   "secs": 8.0,
    "voiced_for_cut": true,
    "vo": "cut30/vo/b1.wav"
   },
   {
    "kind": "narration",
-   "text": "GOP leader Harry Niska signed it too. Only six of 25 say so.",
-   "secs": 5.6,
-   "voiced_for_cut": true,
-   "vo": "cut30/vo/b2.wav"
-  },
-  {
-   "kind": "narration",
-   "text": "Most reports: Democrats. Newsweek: both sides.",
-   "secs": 4.1,
-   "voiced_for_cut": true,
-   "vo": "cut30/vo/b4.wav"
-  },
-  {
-   "kind": "narration",
-   "text": "Democrats, or both? The facts: litmus report dot com.",
-   "secs": 4.9,
+   "text": "Democrats, or Niska too?",
+   "secs": 2.3,
    "voiced_for_cut": true,
    "vo": "cut30/vo/signoff.wav"
   }
  ],
  "beats": [
   {
+   "id": "setup",
+   "who": "Minnesota legislative leaders (DFL and Republican)",
+   "what": "named Eid and Passover breaks on the 2027 calendar, not Easter",
+   "when": "Dec. 15 (restored Dec. 19)",
+   "where": "Minnesota Legislature",
+   "why": "the calendar named the other holidays' breaks; the backlash got Easter restored",
+   "line": "Minnesota lawmakers named Eid and Passover on the 2027 calendar, not Easter.",
+   "voiced": true
+  },
+  {
    "id": "cold_open",
    "footage": true,
    "quotes": [
     "Pete Hegseth (X, Dec. 18): Wake up.",
     "Bishop Robert Barron (X, Dec. 18): in a state that is 65% Christian, why are you afraid to mention Easter?"
+   ],
+   "context": "Minnesota, Dec. 15: 2027 legislative calendar named Eid and Passover, not Easter; restored Dec. 19 after backlash.",
+   "kind": "posts",
+   "speakers": [
+    "Pete Hegseth",
+    "Bishop Robert Barron"
    ]
   },
   {
@@ -99,11 +122,12 @@
      "heat": 1.4,
      "headline": "Minnesota lawmakers revise legislative calendar after backlash over Easter omission"
     }
-   ]
+   ],
+   "note": "Breitbart, Daily Mail, Star Tribune cards land on 'Litmus read 25 reports. Most blame Democrats.'"
   },
   {
    "id": "left_out",
-   "text": "Republican leader Harry Niska signed the Dec. 15 letter too.",
+   "text": "Republican Harry Niska signed it too.",
    "source": "Newsweek, Fox News"
   },
   {
@@ -112,26 +136,29 @@
   },
   {
    "id": "payoff",
-   "text": "MOST REPORTS: DEMOCRATS. NEWSWEEK: BOTH SIDES.",
+   "text": "MOST REPORTS: DEMOCRATS. 6 OF 25: NISKA TOO.",
    "style": "title",
-   "key_detail": "both sides",
-   "echo": "Harry Niska on X, Dec. 18: 'My team raised this.'"
+   "key_detail": "Niska",
+   "echo": "Harry Niska on X, Dec. 18: 'This was a deliberate omission.'"
   },
   {
    "id": "close",
-   "text": "Democrats, or both? The facts: litmusreport.com"
+   "text": "Democrats, or Niska too? litmusreport.com (on the card; voiced: the question)"
   }
  ],
  "anti_patterns": {
   "D1": "Built for 30 seconds from the real posts and fresh narration; nothing trimmed from another video.",
   "D2": "Every narrator line voiced fresh for this cut; one bed crossfaded; the render gets graded, not just the plan.",
   "D3": "Rendered through pipeline/headlines/run.py (stage.html, house fonts, capPages captions).",
-  "D4": "The payoff carries the key detail: Newsweek says both sides signed (Niska), with Niska's own words as the echo.",
+  "D4": "The payoff carries the key detail: 6 of 25 say Niska signed it too; Niska's own words as pull and echo.",
   "D5": "One N everywhere: 25 in the framing and 'of 25' in the reveal.",
   "D6": "Framing line ('Litmus read 25 reports') comes before any heat card.",
   "D7": "The anchor reads the title aloud.",
   "D8": "Footage search done once (posts, Fox, Breitbart, KTTC newscast); no on-camera clip exists, Max picked the real posts at 9:07 AM.",
-  "D9": "The eight beats in order, Cuba shape; Max's edits go onto this sheet only."
+  "D9": "The eight beats in order, Cuba shape; Max's edits go onto this sheet only.",
+  "D10": "Setup line first: 'Minnesota lawmakers named Eid and Passover on the 2027 calendar, not Easter.' over the Dec. 15 calendar card, then the posts.",
+  "D11": "29.8 s: title and framing folded into one body line, sign-off voices only the question (URL on the card).",
+  "D12": "Anchor says 'Pete Hegseth: Wake up.' and 'Bishop Robert Barron: Why are you afraid to mention Easter?'"
  },
  "production": {
   "music_beds": 1,
@@ -142,12 +169,12 @@
  "count": {
   "text": "6 of 25 reports say Republican leaders signed the letter that left Easter unnamed"
  },
- "question": "Democrats, or both?",
- "seconds": 35.9,
+ "question": "Democrats, or Niska too?",
+ "seconds": 29.8,
  "music": {
   "crossfade_s": 0.3
  },
- "caption": "Pete Hegseth: \"Wake up.\" Bishop Robert Barron: \"in a state that is 65% Christian, why are you afraid to mention Easter?\" Minnesota's 2027 legislative calendar named Eid and Passover but not Easter. Republican leader Harry Niska signed that Dec. 15 letter too. Only 6 of 25 reports mention it. Democrats, or both? litmusreport.com #Minnesota #Easter #PeteHegseth #BishopBarron #HarryNiska",
+ "caption": "Dec. 15: Minnesota lawmakers' 2027 calendar named Eid and Passover, not Easter. It was restored Dec. 19 after backlash. Pete Hegseth: \"Wake up.\" Bishop Robert Barron: \"in a state that is 65% Christian, why are you afraid to mention Easter?\" Republican leader Harry Niska signed the calendar letter too. Only 6 of 25 reports say so. Democrats, or Niska too? litmusreport.com #Minnesota #Easter #PeteHegseth #BishopBarron #HarryNiska",
  "grade": {
   "letter": "A",
   "items": {
@@ -169,20 +196,20 @@
   "letter": "A+",
   "stills": [
    "cut30/stills/s0.3.jpg",
-   "cut30/stills/s2.5.jpg",
-   "cut30/stills/s5.5.jpg",
-   "cut30/stills/s9.jpg",
+   "cut30/stills/s3.jpg",
+   "cut30/stills/s6.5.jpg",
+   "cut30/stills/s9.5.jpg",
    "cut30/stills/s13.jpg",
-   "cut30/stills/s16.jpg",
-   "cut30/stills/s19.jpg",
+   "cut30/stills/s15.5.jpg",
+   "cut30/stills/s18.jpg",
+   "cut30/stills/s20.jpg",
    "cut30/stills/s22.5.jpg",
-   "cut30/stills/s26.jpg",
-   "cut30/stills/s30.jpg",
-   "cut30/stills/s33.jpg",
-   "cut30/stills/s35.5.jpg"
+   "cut30/stills/s24.5.jpg",
+   "cut30/stills/s26.5.jpg",
+   "cut30/stills/s29.3.jpg"
   ],
   "transcript": "cut30/transcript.txt",
   "abrupt_starts": [],
-  "notes": "35.9 s, 1080x1920. run.py checks PASS (render, mix -15 LUFS, blank/frozen/sparse, cold open). Seams: 1.8 s and 4.8 s cut from silence (0.15 s video fade); the theme's first hit at 4.8 s is the house open. Whisper base.en hears every line. Paper grade stays A with Max's waiver (no on-camera clip)."
+  "notes": "v3 29.8 s. run.py checks PASS. Cold-open reads at atempo 1.12 to fit 30 s. Seams cut from silence with 0.12 s fades; theme's first hit at 12.0 s is the house open. Whisper base.en hears every line ('Hegseth' as 'Haggseth'). URL on the sign-off card only, ~1 s before the loop."
  }
 }

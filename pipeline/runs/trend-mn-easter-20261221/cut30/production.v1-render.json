@@ -1,0 +1,200 @@
+{
+ "id": "trend-mn-easter-dd30-2026-12-21",
+ "date": "2026-12-21",
+ "_note": "30-second trend cut (dd30 template). No Deep Dive page exists for this story: the counts and heat come from read/page.md (25 reports read in this thread); the page host for card styling is a past standalone Deep Dive page, cards injected from this file. Steps 1-2 (page checks) do not apply; dd30_gate.py checks the count against read/page.md.",
+ "played_down": {
+  "waived": "trend cut with no Deep Dive page; the cut's count is a 'mention' count from read/page.md"
+ },
+ "title": {
+  "lines": [
+   "Who dropped",
+   "Easter in",
+   "Minnesota?"
+  ]
+ },
+ "page": {
+  "html": "page-host.html"
+ },
+ "event": {
+  "terms": [
+   "Easter",
+   "legislative calendar"
+  ],
+  "why": "The 2027 calendar named Eid and Passover but not Easter."
+ },
+ "graphics": {
+  "bb": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "Breitbart",
+    "heat": 3.4,
+    "headline": "Minnesota Legislature *Cancels Easter*, Keeps Muslim and Jewish Holidays"
+   }
+  },
+  "dm": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "Daily Mail",
+    "heat": 3.4,
+    "headline": "Minnesota *shamed* into restoring Easter to calendar that added Eid"
+   }
+  },
+  "st": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "Star Tribune",
+    "heat": 1.4,
+    "headline": "Minnesota lawmakers revise legislative calendar after backlash over Easter omission"
+   }
+  }
+ },
+ "beats": [
+  {
+   "id": "b0",
+   "line": "Who dropped Easter, in Minnesota?"
+  },
+  {
+   "id": "b1",
+   "line": "Litmus read 25 reports. Breitbart ran hot. Star Tribune: calm.",
+   "show": [
+    {
+     "strip": "25 reports read: 2 Calm, 13 Grounded, 10 Mixed",
+     "in": "start",
+     "out": "end"
+    },
+    {
+     "stat": "25",
+     "label": "reports read",
+     "in": "start",
+     "out": "breitbart-0.1"
+    },
+    {
+     "g": "bb",
+     "in": "breitbart-0.1",
+     "out": "end",
+     "hl": [
+      {
+       "p": "Cancels Easter",
+       "on": "breitbart+0.3",
+       "kind": "u"
+      }
+     ]
+    },
+    {
+     "g": "dm",
+     "in": "hot-0.1",
+     "out": "end",
+     "hl": [
+      {
+       "p": "shamed",
+       "on": "hot+0.4",
+       "kind": "u"
+      }
+     ]
+    },
+    {
+     "g": "st",
+     "in": "star-0.1",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "line": "GOP leader Harry Niska signed it too. Only six of 25 say so.",
+   "show": [
+    {
+     "strip": "What the coverage left out",
+     "in": "start",
+     "out": "only-0.1"
+    },
+    {
+     "quote": "Republican leader Harry Niska signed the Dec. 15 letter too.",
+     "in": "start",
+     "out": "only-0.1"
+    },
+    {
+     "stat": "6 of 25",
+     "label": "reports say Republicans signed the letter",
+     "in": "only-0.1",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "line": "Most reports: Democrats. Newsweek: both sides.",
+   "show": [
+    {
+     "g": "bb",
+     "in": "start",
+     "out": "newsweek-0.1",
+     "hl": [
+      {
+       "p": "Cancels Easter",
+       "on": "democrats",
+       "kind": "u"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "closing": {
+  "beat": "b4",
+  "payoff": {
+   "lines": [
+    "Most reports:",
+    "Democrats.",
+    "Newsweek:",
+    "both sides."
+   ],
+   "hot": 3,
+   "in": "newsweek-0.05"
+  },
+  "echo": {
+   "text": "My team raised this.",
+   "cite": "Harry Niska · on X, Dec. 18",
+   "in": "newsweek+0.4"
+  }
+ },
+ "signoff": {
+  "line": "Democrats, or both? The facts: litmus report dot com."
+ },
+ "cold_open": {
+  "clip": "/home/user/litmus-meter/pipeline/runs/trend-mn-easter-20261221/cut30/cold-open.mp4",
+  "start": 0.0,
+  "secs": 4.8,
+  "whole_announcement": true,
+  "label": "Posts on X, Dec. 18",
+  "source": "Pete Hegseth · Bishop Robert Barron"
+ },
+ "tiktok_caption": {
+  "text": "Pete Hegseth: \"Wake up.\" Bishop Robert Barron: \"in a state that is 65% Christian, why are you afraid to mention Easter?\" Minnesota's 2027 legislative calendar named Eid and Passover but not Easter. Republican leader Harry Niska signed that letter too, and says his team objected first. Only 6 of 25 reports mention it. Who dropped Easter: the Democrats, or Niska too? litmusreport.com",
+  "hashtags": [
+   "#Minnesota",
+   "#Easter",
+   "#PeteHegseth",
+   "#BishopBarron",
+   "#HarryNiska"
+  ]
+ },
+ "thumbnail": {
+  "hook": "One story. 25 reports.",
+  "cards": [
+   {
+    "outlet": "Breitbart",
+    "heat": 3.4,
+    "headline": "Minnesota Legislature *Cancels Easter*, Keeps Muslim and Jewish Holidays"
+   }
+  ],
+  "punch": {
+   "kind": "hook",
+   "why": "dd30 framing hook (house template PR 190): the count Litmus read, not a speaker line"
+  }
+ },
+ "format": "dd30"
+}

@@ -273,12 +273,15 @@ def check(prod, page_html=None, base=".", private=None):
     ids = [b.get("id") for b in beats]
     if len(set(ids)) != len(ids): E("beat ids must be unique")
     want_title = " ".join(title_lines)
-    if not beats or norm(beats[0].get("line", "")) != norm(want_title):
+    said = lambda x: norm(x).replace(",", "")  # a comma is a breath in the anchor's read, not a different title (dd30 12-21)
+    if not beats or said(beats[0].get("line", "")) != said(want_title):
         E(f'the first beat says the title and nothing else: "{want_title}"')
     if beats and beats[0].get("show"): E("the first beat is the title card (the thumbnail design); it takes no show list")
     so = prod["signoff"]
     if not str(so.get("line", "")).strip(): E("signoff.line is required: the narrator always ends on a voiced sign-off (Max 2026-12-16)")
-    elif "litmus report dot com" not in norm(so["line"]): E('signoff.line must say the site the way the anchor reads it: "litmus report dot com"')
+    elif "litmus report dot com" not in norm(so["line"]) and not facts_block.is_dd30(prod):
+        # the 30-second cut ends on its question; the sign-off card still prints litmusreport.com (hard 30 s cap, Max 12-21)
+        E('signoff.line must say the site the way the anchor reads it: "litmus report dot com"')
     errs += acronym_problems(prod, private)
     chars = sum(len(b.get("line", "")) for b in beats) + len(so.get("line", ""))
     if chars > MAX_CHARS: E(f"voice lines total {chars} characters, over the {MAX_CHARS} budget")
