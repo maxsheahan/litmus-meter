@@ -88,6 +88,9 @@ def test_missing_plan_fails(tmp_path):
     assert g.main([str(tmp_path), '--page', str(page)]) == 1
 
 
+from test_tiktok_cover import fake_cover  # noqa: E402
+
+
 FLAT = lambda _: [40.0] * 700  # 35 s of steady level, 50 ms windows
 
 
@@ -95,7 +98,7 @@ def rendered_dir(tmp_path):
     d = tmp_path / 'cut30'
     d.mkdir(exist_ok=True)
     (d / 'cut-1080.mp4').write_bytes(b'x')
-    (d / 'thumb-tiktok-cover.jpg').write_bytes(b'x')
+    fake_cover(d / 'tiktok-cover.jpg')
     (d / 'caption.txt').write_text('Only 3 of 30 reports told you. War, or a deal? litmusreport.com')
     (d / 'work').mkdir(exist_ok=True)
     for f in ('production.json', 'work/plan.json', 'work/final.mp4'):

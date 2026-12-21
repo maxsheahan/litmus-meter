@@ -10,6 +10,9 @@ cover.jpg, stills.jpg). Plan in the gate's shape: `pipeline/examples/dd30/2026-1
 was measured from cut-720.mp4 (faster-whisper word times for the voice, ffmpeg scene cuts for the picture, both
 about +/- 0.3 s), not taken from a plan.
 
+**The cover is the exception:** that cut's `cover.jpg` is anti-pattern C3 (a card shrunk into 9:16). Every cut's TikTok
+cover is `cut30/tiktok-cover.jpg` from `pipeline/tools/tiktok_cover.py` (1080x1440): `pipeline/examples/tiktok-cover.md`.
+
 ## G1. Trump and Cuba: war, or a deal? (12-21, 34.7 s, held)
 
 Story: Trump said some regimes "are going to topple"; Cuba's president vowed "hell on earth for any invader"; the same
