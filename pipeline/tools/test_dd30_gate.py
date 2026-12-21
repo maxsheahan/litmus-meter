@@ -16,6 +16,19 @@ GOOD = {
     'seconds': 29.0,
     'caption': 'x',
     'music': {'crossfade_s': 0.3},
+    'production': {'music_beds': 1, 'captions': True, 'lower_half': 'filled'},
+    'beats': [
+        {'id': 'cold_open', 'footage': True},
+        {'id': 'title', 'text': 'Trump and Cuba: war, or a deal?'},
+        {'id': 'framing', 'line': 'Litmus scored the language of 30 reports.'},
+        {'id': 'heat_cards', 'cards': [
+            {'outlet': 'ZeroHedge', 'lean': 'right', 'heat': 3.8, 'headline': 'x'},
+            {'outlet': 'Truthout', 'lean': 'left', 'heat': 3.4, 'headline': 'y'},
+            {'outlet': 'The Hill', 'lean': 'center-left', 'heat': 1.6, 'headline': 'z'}]},
+        {'id': 'left_out', 'text': 'Cuba pardoned 709 prisoners, brokered by the U.S. and the Vatican.', 'source': 'Newsweek'},
+        {'id': 'reveal', 'text': 'Only 3 of 30 reports told you.'},
+        {'id': 'payoff', 'text': 'A deal, brokered with the U.S. and the Vatican.', 'style': 'title'},
+        {'id': 'close', 'text': 'War, or a deal? litmusreport.com'}],
     'render_grade': {'letter': 'A+', 'stills': ['s0.jpg', 's1.jpg', 's2.jpg', 's3.jpg'], 'transcript': 'tr.txt',
                      'abrupt_starts': []},
     'grade': {'letter': 'A+', 'items': {k: True for k in g.RUBRIC}},
@@ -158,3 +171,50 @@ def test_main_end_to_end(tmp_path):
     page.write_text(PAGE)
     assert g.main([str(tmp_path), '--page', str(page)]) == 0
     assert g.main([str(tmp_path), '--page', str(page), '--rendered']) == 1  # no render yet
+
+
+def beat(p, i):
+    return next(b for b in p['beats'] if b['id'] == i)
+
+
+def test_template_beats_in_order():
+    p = copy.deepcopy(GOOD)
+    p['beats'][2], p['beats'][3] = p['beats'][3], p['beats'][2]   # heat cards before the framing line
+    assert any('in that order' in x for x in g.check_plan(p, PAGE)[1])
+
+
+def test_framing_count_matches_reveal():
+    # 12-21: the framing said "29 reports" while the reveal said "3 of 30"
+    p = copy.deepcopy(GOOD)
+    beat(p, 'framing')['line'] = 'Litmus scored the language of 29 reports.'
+    assert any("page's one number" in x for x in g.check_plan(p, PAGE)[1])
+    beat(p, 'framing')['line'] = 'Here is who ran hot.'
+    assert any('says what Litmus did' in x for x in g.check_plan(p, PAGE)[1])
+
+
+def test_cards_need_both_sides_and_hot_and_calm():
+    p = copy.deepcopy(GOOD)
+    for c in beat(p, 'heat_cards')['cards']:
+        c['lean'] = 'right'
+    assert any('left and the right' in x for x in g.check_plan(p, PAGE)[1])
+    p = copy.deepcopy(GOOD)
+    for c in beat(p, 'heat_cards')['cards']:
+        c['heat'] = 3.5
+    assert any('calm one' in x for x in g.check_plan(p, PAGE)[1])
+
+
+def test_left_out_payoff_close_production():
+    p = copy.deepcopy(GOOD)
+    beat(p, 'left_out').pop('source')
+    beat(p, 'payoff')['style'] = 'card'
+    beat(p, 'close')['text'] = 'War, or a deal?'
+    p['production'] = {'music_beds': 2, 'captions': False}
+    probs = g.check_plan(p, PAGE)[1]
+    for want in ('attributed', 'title type', 'litmusreport.com', 'one bed', 'captions', 'lower_half'):
+        assert any(want in x for x in probs), want
+
+
+def test_template_example_passes():
+    ex = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'examples', 'dd30', '2026-12-21-cuba.plan.json')
+    plan = json.load(open(ex, encoding='utf-8'))
+    assert g.check_plan(plan, 'Only 3 of 30 mention the release of the prisoners') == (0, [])

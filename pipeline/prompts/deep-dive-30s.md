@@ -15,6 +15,31 @@ cut point, and a render grade from stills plus a transcript of the render.
 The gate is `pipeline/tools/dd30_gate.py`. The run is not finished, and the final message may not say "ready",
 until it exits 0 twice: on paper before render, and with `--rendered` after.
 
+## The template: eight beats, in this order (Max 2026-12-21, gate `dd30_gate.BEATS`)
+
+Max 7:59 AM PT: "The narrator needs to frame what he's doing before he just says who was running hot." 8:02 AM:
+"Our version with the framing is better. That needs to be the new version." The 12-21 Cuba cut is the worked example:
+`pipeline/examples/dd30/2026-12-21-cuba-SCRIPT.md` (every line and timing) and `2026-12-21-cuba.plan.json` (its plan).
+Copy the shape, never the words.
+
+| # | Beat (`beats[].id`) | What it carries | 12-21 example |
+|---|---|---|---|
+| 1 | `cold_open` | real on-camera hot quotes at 0:00 (`"footage": true`), lower third with name, date, source | Trump "there are some that are going to topple", then Díaz-Canel "hell on earth for any invader" |
+| 2 | `title` | the spine question, music alone two beats | TRUMP AND CUBA: WAR, OR A DEAL? |
+| 3 | `framing` | the narrator says what Litmus did, with the page's N, BEFORE any heat card | "Litmus read 30 reports on this story." |
+| 4 | `heat_cards` | hot AND calm headline cards from the left AND the right, page heat scores | ZeroHedge 3.5 hot, Truthout 3.5 hot, The Hill 1.0 calm |
+| 5 | `left_out` | the fact the coverage left out, attributed (`source`) | "The same week, Cuba pardoned 709 prisoners." |
+| 6 | `reveal` | "X of N", the same count the page prints (`count.text`) | "Only three of thirty mention the release." |
+| 7 | `payoff` | answers the question, in title type (`"style": "title"`) | MOST REPORTS: INVASION. NEWSWEEK: U.S. + VATICAN DEAL. |
+| 8 | `close` | the question plus litmusreport.com | "So is this war, or a deal? litmusreport.com" |
+
+Production (`production` in the plan): fresh narration voiced for the cut, ONE music bed from the title on
+(`music_beds: 1`), the Deep Dive's 2-line word-by-word captions (`captions: true`), the lower half filled during
+the cards (`lower_half: "filled"`). The gate fails a framing line whose "N reports" differs from the reveal's "of N"
+(12-21 first draft said 29 while the reveal said 3 of 30). Footage that worked from the cloud box: Fox article pages
+carry a `vod.foxnews.com` main.mp4; an X video comes through `api.fxtwitter.com/status/<id>` (cdn.syndication is
+Forbidden); Spanish needs whisper `ggml-base.bin` (small.en is English only). Try these before reporting a block.
+
 ## What A+ means (every row, `dd30_gate.RUBRIC`)
 1. **Hot quote at 0:00, on camera.** The hottest line a named person said on camera about the story, a whole sentence,
    cut on silence, first frame of the video. Real footage of that person saying it, never our narrator, never a still
@@ -46,6 +71,12 @@ until it exits 0 twice: on paper before render, and with `--rendered` after.
    {"hot_quote": {"text": "<verbatim>", "speaker": "<full name>"},
     "segments": [{"source": "<whole downloaded file>", "url": "<page it came from>", "start": 12.0, "end": 15.0,
                   "hot_quote": true}, {"source": "...", "url": "...", "start": 40.0, "end": 62.0}],
+    "beats": [{"id": "cold_open", "footage": true}, {"id": "title", "text": "...?"},
+              {"id": "framing", "line": "Litmus read <N> reports on this story."},
+              {"id": "heat_cards", "cards": [{"outlet", "lean", "heat", "headline"}, ...]},
+              {"id": "left_out", "text", "source"}, {"id": "reveal", "text": "<X of N>"},
+              {"id": "payoff", "text", "style": "title"}, {"id": "close", "text": "<question>? litmusreport.com"}],
+    "production": {"music_beds": 1, "captions": true, "lower_half": "filled"},
     "count": {"text": "<the page's n of N line, verbatim>"},
     "question": "<the closing question>?",
     "seconds": 29.0,

@@ -1,0 +1,35 @@
+{
+ "_note": "The template 30-second cut (Max 2026-12-21 8:02 AM PT: 'Our version with the framing is better. That needs to be the new version.'). Built by hand from SCRIPT.md beside this file; segments are the footage and fresh narration in order. Copy the shape, never the words.",
+ "hot_quote": {"text": "there are some that are going to topple", "speaker": "Donald Trump"},
+ "segments": [
+  {"kind": "footage", "source": "src/fox-trump-main.mp4", "url": "https://vod.foxnews.com (Fox News article player main.mp4)", "start": 25.7, "end": 28.6, "hot_quote": true, "av_sync": "PASS"},
+  {"kind": "footage", "source": "src/diazcanel-x-2134392677181313080.mp4", "url": "https://x.com/agusantonetti/status/2134392677181313080 (via api.fxtwitter.com)", "start": 13.1, "end": 16.9, "av_sync": "PASS"},
+  {"kind": "card", "secs": 1.35},
+  {"kind": "narration", "text": "Litmus read 30 reports on this story.", "vo": "cut30/vo-1.mp3", "secs": 2.65, "voiced_for_cut": true},
+  {"kind": "narration", "text": "ZeroHedge ran hot. Truthout too. The Hill stayed calm.", "vo": "cut30/vo-2.mp3", "secs": 4.6, "voiced_for_cut": true},
+  {"kind": "narration", "text": "The same week, Cuba pardoned 709 prisoners.", "vo": "cut30/vo-3.mp3", "secs": 3.9, "voiced_for_cut": true},
+  {"kind": "narration", "text": "Only three of thirty mention the release.", "vo": "cut30/vo-4.mp3", "secs": 2.7, "voiced_for_cut": true},
+  {"kind": "narration", "text": "Most reports: invasion. Newsweek: a deal brokered by the U.S. and the Vatican.", "vo": "cut30/vo-5.mp3", "secs": 5.9, "voiced_for_cut": true},
+  {"kind": "narration", "text": "So is this war, or a deal? litmusreport.com", "vo": "cut30/vo-6.mp3", "secs": 5.0, "voiced_for_cut": true}
+ ],
+ "beats": [
+  {"id": "cold_open", "footage": true, "quotes": ["Trump: there are some that are going to topple", "Díaz-Canel: hell on earth for any invader"]},
+  {"id": "title", "text": "Trump and Cuba: war, or a deal?"},
+  {"id": "framing", "line": "Litmus read 30 reports on this story."},
+  {"id": "heat_cards", "cards": [
+   {"outlet": "ZeroHedge", "lean": "right", "heat": 3.5, "headline": "see SCRIPT.md"},
+   {"outlet": "Truthout", "lean": "left", "heat": 3.5, "headline": "see SCRIPT.md"},
+   {"outlet": "The Hill", "lean": "center-left", "heat": 1.0, "headline": "see SCRIPT.md"}]},
+  {"id": "left_out", "text": "Cuba pardoned 709 prisoners, and Pope Leo welcomed it Dec. 20.", "source": "Newsweek"},
+  {"id": "reveal", "text": "3 of 30 mention the release of the prisoners"},
+  {"id": "payoff", "text": "Most reports: invasion. Newsweek: U.S. + Vatican deal.", "style": "title"},
+  {"id": "close", "text": "War, or a deal? litmusreport.com"}
+ ],
+ "count": {"text": "Only 3 of 30 mention the release of the prisoners"},
+ "question": "War, or a deal?",
+ "seconds": 32.8,
+ "caption": "Trump: \"there are some that are going to topple.\" Cuba's president: \"hell on earth for any invader.\" The same week, Cuba pardoned 709 prisoners. Only 3 of 30 reports told you. War, or a deal? Full story: litmusreport.com #Cuba #Trump #DiazCanel #PopeLeo",
+ "music": {"crossfade_s": 0.3},
+ "production": {"music_beds": 1, "captions": true, "lower_half": "filled"},
+ "grade": {"letter": "A+", "items": {"hot_quote_at_0": true, "real_footage": true, "length": true, "one_clash": true, "whole_lines": true, "count_from_page": true, "question_end": true, "names": true, "concrete": true, "av_sync": true, "fair": true}}
+}
