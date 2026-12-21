@@ -7,6 +7,11 @@ the full video (the rule was a memory note, not a step) and after an ffmpeg trim
 the A+. This is the tenth time you've flaked on something like this." Then: "two deep dives. The full one and a 30
 second A++++ one."
 
+Max 2026-12-21 7:54 AM PT on the first "A+" cut, which was graded only on paper and spliced narrator lines out of
+the full video: "This is terrible. It just jumps in there. The narrator." / "how did this get to be an A+?" So the
+RENDER is graded too: narration voiced fresh for the cut, music crossfaded at every cut point, no abrupt jump at any
+cut point, and a render grade from stills plus a transcript of the render.
+
 The gate is `pipeline/tools/dd30_gate.py`. The run is not finished, and the final message may not say "ready",
 until it exits 0 twice: on paper before render, and with `--rendered` after.
 
@@ -44,6 +49,7 @@ until it exits 0 twice: on paper before render, and with `--rendered` after.
     "count": {"text": "<the page's n of N line, verbatim>"},
     "question": "<the closing question>?",
     "seconds": 29.0,
+    "music": {"crossfade_s": 0.3},
     "caption": "<quote>. <who, what>. <count>. <question> litmusreport.com #Names",
     "grade": {"letter": "A+", "items": {"hot_quote_at_0": true, "real_footage": true, "length": true,
               "one_clash": true, "whole_lines": true, "count_from_page": true, "question_end": true,
@@ -51,11 +57,21 @@ until it exits 0 twice: on paper before render, and with `--rendered` after.
    ```
    `python3 pipeline/tools/dd30_gate.py $R --page <litmus-private>/litmus-client/src/components/deepdive/data/<date>.json`
    must exit 0 before any render. A row you cannot honestly mark true is a FAIL: fix the plan, never the gate.
-4. **Render once**: cut each segment from the whole file (picture and sound at the same `-ss`), `av_sync.py` on
+4. **Narration, if any, is voiced FRESH for the cut** in the anchor voice (ElevenLabs), written to lead in from the
+   clip before it, and saved under `$R/cut30/` (segment `{"kind": "narration", "text", "vo": "cut30/vo-N.mp3",
+   "secs", "voiced_for_cut": true}`). Never splice narrator lines out of the full video's mix: they start and stop
+   mid-thought and the bed under them jumps. **Music:** set `"music": {"crossfade_s": 0.3}` (>= 0.25) and crossfade
+   the bed at every cut point, or `"bed": false` for source audio only. Cut footage on silence.
+   **Render once**: cut each segment from the whole file (picture and sound at the same `-ss`), `av_sync.py` on
    each (write `"av_sync": "PASS"` into its segment), vertical layout, captions, end text (count, then question,
    then litmusreport.com), one encode. Save `$R/cut30/cut-1080.mp4`, `cut-720.mp4` (faststart),
    `thumb-tiktok-cover.jpg`, `caption.txt` (carries the count and the question). Look at stills at 0, 3, mid, end.
-5. `python3 pipeline/tools/dd30_gate.py $R --page <same> --rendered` must exit 0. Copy the four files to
+5. **Grade the render, not the plan.** Watch it: stills at 0 s, at every cut point and at the end; transcribe the
+   render (whisper) to `cut30/transcript.txt`; listen at every cut point for a voice or bed that jumps in. Write
+   `"render_grade": {"letter": "A+", "stills": [...], "transcript": "cut30/transcript.txt", "abrupt_starts": []}`.
+   Any abrupt start is a re-cut, never an A+.
+   `python3 pipeline/tools/dd30_gate.py $R --page <same> --rendered` must exit 0 (it also measures the render: a level
+   step over 15 dB within 50 ms at any cut point fails). Copy the four files to
    `/mnt/project-files/deep-dive-<date>/tiktok-30s/` when that folder exists, commit `cut30/` (no mp4 over 50 MB)
    with the run folder.
 6. The final message names BOTH videos: the full one and "30-second cut: <s> s, opens on <speaker> '<quote>'".

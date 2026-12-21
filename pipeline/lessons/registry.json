@@ -2596,7 +2596,7 @@
     "shorts",
     "tiktok"
    ],
-   "note": "dd30_gate.py fails a run with no cut30/plan.json, a trim of our own video, no hot quote at 0:00, a count not on the page, no closing question, not A+; exits 2 (ALERT) on a blocked clip or the labeled trim fallback. The 6:30 AM task loader names Step C."
+   "note": "dd30_gate.py fails a run with no cut30/plan.json, a trim of our own video, no hot quote at 0:00, a count not on the page, no closing question, not A+; exits 2 (ALERT) on a blocked clip or the labeled trim fallback. The 6:30 AM task loader names Step C. --rendered grades the render: fresh narration (no splices of the full video), music crossfade >= 0.25 s, no 15 dB step at a cut point, render_grade A+ with stills and a transcript carrying the hot quote."
   }
  ]
 }
