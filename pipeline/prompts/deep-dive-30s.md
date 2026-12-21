@@ -33,6 +33,13 @@ Copy the shape, never the words.
 | 7 | `payoff` | answers the question, in title type (`"style": "title"`) | MOST REPORTS: INVASION. NEWSWEEK: U.S. + VATICAN DEAL. |
 | 8 | `close` | the question plus litmusreport.com | "So is this war, or a deal? litmusreport.com" |
 
+**Rendered by the Deep Dive's own renderer** (Max 12-21 8:03 AM PT on the PIL/ffmpeg cut: "This looks different than
+most of our videos. The captions look different."): write `cut30/production.json` in the headlines format and run
+`python3 pipeline/headlines/run.py $R/cut30/production.json --work $R/cut30/work --review $R/cut30/review --fonts $F`
+(stage.html, Archivo/Newsreader/Instrument Sans, capPages captions). `production.renderer` is
+`"pipeline/headlines/run.py"`; `--rendered` fails without `cut30/work/plan.json` and `cut30/work/final.mp4`. Never draw
+frames with PIL or a one-off ffmpeg script. The 12-21 example's beats and words are the template; its look is not.
+
 Production (`production` in the plan): fresh narration voiced for the cut, ONE music bed from the title on
 (`music_beds: 1`), the Deep Dive's 2-line word-by-word captions (`captions: true`), the lower half filled during
 the cards (`lower_half: "filled"`). The gate fails a framing line whose "N reports" differs from the reveal's "of N"

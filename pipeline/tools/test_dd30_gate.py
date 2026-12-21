@@ -16,7 +16,7 @@ GOOD = {
     'seconds': 29.0,
     'caption': 'x',
     'music': {'crossfade_s': 0.3},
-    'production': {'music_beds': 1, 'captions': True, 'lower_half': 'filled'},
+    'production': {'music_beds': 1, 'captions': True, 'lower_half': 'filled', 'renderer': 'pipeline/headlines/run.py'},
     'beats': [
         {'id': 'cold_open', 'footage': True},
         {'id': 'title', 'text': 'Trump and Cuba: war, or a deal?'},
@@ -95,6 +95,9 @@ def rendered_dir(tmp_path):
     (d / 'cut-1080.mp4').write_bytes(b'x')
     (d / 'thumb-tiktok-cover.jpg').write_bytes(b'x')
     (d / 'caption.txt').write_text('Only 3 of 30 reports told you. War, or a deal? litmusreport.com')
+    (d / 'work').mkdir(exist_ok=True)
+    for f in ('production.json', 'work/plan.json', 'work/final.mp4'):
+        (d / f).write_text('x')
     for n in range(4):
         (tmp_path / f's{n}.jpg').write_bytes(b'x')
     (tmp_path / 'tr.txt').write_text('Some regimes are going to topple. Only three of thirty...')
@@ -218,3 +221,12 @@ def test_template_example_passes():
     ex = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'examples', 'dd30', '2026-12-21-cuba.plan.json')
     plan = json.load(open(ex, encoding='utf-8'))
     assert g.check_plan(plan, 'Only 3 of 30 mention the release of the prisoners') == (0, [])
+
+
+def test_own_renderer_required(tmp_path):
+    p = copy.deepcopy(GOOD)
+    p['production']['renderer'] = 'ffmpeg+PIL'
+    assert any('stand-in' in x for x in g.check_plan(p, PAGE)[1])
+    d = rendered_dir(tmp_path)
+    os.remove(d / 'work' / 'plan.json')
+    assert any('work/plan.json missing' in x for x in g.check_render(str(tmp_path), GOOD, dur=lambda _: 29.0, levels=FLAT))

@@ -104,6 +104,7 @@ def abrupt_at_cuts(db, cuts):
 # The template (Max 2026-12-21 8:02 AM PT, on the 12-21 Cuba cut: "Our version with the framing is better. That
 # needs to be the new version."; 7:59 AM: "The narrator needs to frame what he's doing before he just says who was
 # running hot."). Every 30-second cut runs these beats, in this order.
+RENDERER = 'pipeline/headlines/run.py'   # the Deep Dive's own renderer: stage.html + render.mjs + brand fonts
 BEATS = ['cold_open', 'title', 'framing', 'heat_cards', 'left_out', 'reveal', 'payoff', 'close']
 LEFT, RIGHT = {'left', 'lean left', 'center-left'}, {'right', 'lean right', 'center-right'}
 HOT, CALM = 3.0, 2.0   # heat at or above HOT is a hot card, at or below CALM a calm one
@@ -155,6 +156,9 @@ def beat_problems(plan):
         p.append('production.music_beds must be 1 (one bed under the whole cut)')
     if prod.get('captions') is not True:
         p.append('production.captions must be true (the Deep Dive 2-line word-by-word captions)')
+    if prod.get('renderer') != RENDERER:
+        p.append(f'production.renderer must be "{RENDERER}" (stage.html, brand fonts, capPages captions); never a '
+                 'stand-in ffmpeg/PIL renderer (Max 12-21: "The captions look different. What\'s different about it?")')
     if prod.get('lower_half') != 'filled':
         p.append('production.lower_half must be "filled" (no empty bottom half during the cards)')
     return p
@@ -263,6 +267,11 @@ def check_render(run, plan, dur=duration, levels=levels_db):
         p.append(f'music.crossfade_s must be >= {MIN_XFADE_S} at every cut point (or "bed": false for source audio only)')
     for t, step in abrupt_at_cuts(levels(mp4), cut_points(plan)):
         p.append(f'abrupt jump at {t:.2f} s ({step} dB in 50 ms): crossfade or re-cut on silence')
+    # Rendered by the Deep Dive's own renderer: run.py leaves its plan and final.mp4 in cut30/work (Max 12-21: the
+    # first template cut was drawn with PIL in default DejaVu fonts and its captions looked off-brand).
+    for f in ('production.json', 'work/plan.json', 'work/final.mp4'):
+        if not os.path.isfile(os.path.join(d, f)):
+            p.append(f'cut30/{f} missing: render the cut with {RENDERER} --work cut30/work, never a stand-in renderer')
     # The RENDER is graded, not just the paper plan.
     rg = plan.get('render_grade') or {}
     if rg.get('letter') != 'A+':
