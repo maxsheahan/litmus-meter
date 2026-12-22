@@ -113,3 +113,34 @@ def test_gate_needs_coverage_tiktok_and_enough_reports():
 def test_gate_dedupes_the_last_day():
     probs = ts.gate(PICK, COV, ["trend pick: Trump Ben Sasse (2026-12-21 10:05 PT)"], t=NOON)
     assert any("already sent" in p for p in probs)
+
+
+# 12-21 7:11 PM PT: the Red Cross / Trump library story came back under a new title and the title-only check missed it.
+RED_CROSS_206 = {"title": "trend pick: Trump library Red Cross headquarters (2026-12-21 17:13 PT)",
+                 "body": 'Trend pick\n\n```json\n{"topic": "Trump library Red Cross headquarters", "people": ["Donald Trump", '
+                         '"Eric Trump", "Cliff Holtz"], "heat_source_url": "https://www.mediaite.com/politics/trump/red-cross/"}\n```'}
+SASSE_198 = {"title": "trend pick: Trump graveyard Sasse (2026-12-21 10:10 PT)",
+             "body": '```json\n{"topic": "Trump graveyard Sasse", "people": ["Donald Trump", "Ben Sasse"], '
+                     '"heat_source_url": "https://www.rawstory.com/sasse/"}\n```'}
+RETITLED = dict(PICK, topic="Red Cross building sold to Trump presidential library", people=["Donald Trump", "Cliff Holtz"],
+                heat_source_url="https://www.washingtonpost.com/politics/red-cross-trump-library/")
+
+
+def test_same_story_under_a_new_title_is_a_repeat():
+    assert ts.same_story(RETITLED, RED_CROSS_206)
+    probs = ts.gate(RETITLED, dict(COV, topic=RETITLED["topic"]), [SASSE_198, RED_CROSS_206], t=NOON)
+    assert any("already sent" in p and "Red Cross" in p for p in probs)
+
+
+def test_a_different_story_about_the_same_person_is_not_a_repeat():
+    boebert = dict(PICK, topic="Trump pardons Tina Peters", people=["Donald Trump", "Tina Peters"],
+                   heat_source_url="https://www.foxnews.com/politics/peters")
+    assert ts.same_story(boebert, RED_CROSS_206) == ""
+    assert ts.same_story(boebert, SASSE_198) == ""
+    assert ts.gate(boebert, dict(COV, topic=boebert["topic"]), [RED_CROSS_206, SASSE_198], t=NOON) == []
+
+
+def test_same_link_is_a_repeat_and_bare_titles_still_work():
+    assert ts.same_story(dict(RETITLED, topic="GSA sale"), dict(RED_CROSS_206, body=RED_CROSS_206["body"].replace(
+        "https://www.mediaite.com/politics/trump/red-cross/", RETITLED["heat_source_url"]))) == "same source link"
+    assert ts.same_story(RETITLED, "trend pick: Trump library Red Cross headquarters (2026-12-21 17:13 PT)")
