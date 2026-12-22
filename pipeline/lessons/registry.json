@@ -2685,6 +2685,107 @@
     "tiktok"
    ],
    "note": "Max 12-21 11:54 AM PT: covers were 'wildly inconsistently sized'; TikTok's cover editor is 3:4 and letterboxed the 9:16 covers. tiktok_cover.py render draws face 400 px hair-to-chin at y 120 x 540, NAME · SOURCE 44 px, quote 64-96 px <= 3 lines, question 42 px <= 2 lines; check fails non-1080x1440, no stamp, pixels edited after render, or any size/position off. dd30_gate --rendered and shorts_rubric row 4 run it. Full Deep Dive video: render.mjs draws work/tiktok-cover.jpg (tiktok_cover.py production, from production.json tiktok_cover or cold_open + title) and polish.py gate 7 checks it; the old 9:16 cover_problems path is removed. 12-21 1:19 PM PT (Max: 'They all look identical' ... 'they're going to think we're a bot'): four layouts (house, split, quote, number), the ledger pipeline/ledger/tiktok-covers.json refuses the layout of either of the last two covers (tagged Daily Deep Dive covers exempt), and cover.json 'said' proves the quote word for word. 12-22 (Max: 'markedly different covers for my short deep dive and my long deep dive'): the full video's cover is the number layout from played_down (from_production), the cut keeps the cold-open house cover; tiktok_cover.py pair, run by dd30_gate --rendered, fails a pair with the same layout or quote."
+  },
+  {
+   "id": "2026-12-22-a-clip-never-cuts-a-speaker-off-the",
+   "title": "A clip never cuts a speaker off: the cold open and the 30-second cut are heard in full",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/cold_open.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/dd30_gate.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_dd30_gate.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/prompts/deep-dive-30s.md",
+     "kind": "prose"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/prompts/deep-dive-video.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "deep-dive",
+    "shorts"
+   ],
+   "note": "cold_open.py step 8.5 hears the clip and fails when its last word is missing; dd30_gate.py --rendered checks the whole hot quote (12-22 cut lost 'stand'); test_speaker_not_cut_off and test_cut_off_problems fail without it"
+  },
+  {
+   "id": "2026-12-22-the-full-deep-dive-video-and-its-30",
+   "title": "The full Deep Dive video and its 30-second cut get markedly different TikTok covers",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/tiktok_cover.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_tiktok_cover.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/dd30_gate.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/examples/tiktok-cover.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "deep-dive",
+    "tiktok"
+   ],
+   "note": "tiktok_cover.py pair fails two covers that share a layout or a quote; dd30_gate.py --rendered runs it; test_pair_must_differ"
+  },
+  {
+   "id": "2026-12-22-the-played-down-count-comes-from-the-played",
+   "title": "The played-down count comes from the played-down sentence, never a left-out chart bar before it",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/check_production.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/test_headlines.py",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "deep-dive",
+    "headlines"
+   ],
+   "note": "page_played_down skips an 'N of M' sitting before the count; test in test_headlines.py (12-22 page read 11 of 18, not 7 of 18)"
+  },
+  {
+   "id": "2026-12-22-known-gap-not-a-rule-the-paper-went",
+   "title": "Known gap, not a rule: the paper went live 3 hours late when GitHub Actions billing and the Mac safety check both blocked the 9:00 deploy",
+   "strength": "gap",
+   "enforcers": [],
+   "applies_to": [
+    "paper"
+   ],
+   "note": "No check or fallback deploys the paper when Actions billing is refused and the Mac session declines the go; PR 300 stayed unmerged"
   }
  ]
 }
