@@ -63,7 +63,7 @@
    "line": "Trump's appointees at the General Services Administration agreed to sell the Red Cross headquarters to the Trump library foundation for $25 million, under a quarter of its assessed value. The Red Cross learned of it from a reporter. The agency says the Red Cross can stay on the campus.",
    "show": [
     {
-     "quote": "Donald Trump is the president. He told the Washington Post the site could be an expansion of the West Wing or “a library museum, the Trump library museum.”",
+     "quote": "Donald Trump is the president. He told the Washington Post the site could be an expansion of the West Wing or \u201ca library museum, the Trump library museum.\u201d",
      "in": "start",
      "out": "assessed"
     },
@@ -108,7 +108,7 @@
      "out": "end+0.3"
     },
     {
-     "quote": "A 1913 law says the site “shall be used as the permanent headquarters of the American Red Cross.” The group's charter says the U.S. government “shall retain ownership” of it.",
+     "quote": "A 1913 law says the site \u201cshall be used as the permanent headquarters of the American Red Cross.\u201d The group's charter says the U.S. government \u201cshall retain ownership\u201d of it.",
      "in": "assessed",
      "out": "end+0.3"
     },
@@ -276,11 +276,12 @@
   ]
  },
  "cold_open": {
-  "still": "/home/user/litmus-meter/pipeline/runs/deepdive-redcross-20261222/DeLauro-msnow.jpg",
-  "quote": "They're basically\nstealing this\nbuilding.",
-  "secs": 3.0,
+  "clip": "/home/user/litmus-meter/pipeline/runs/deepdive-redcross-20261222/cut30/co-delauro2.mp4",
+  "start": 0.0,
+  "secs": 3.5667,
   "label": "Rep. Rosa DeLauro, Dec. 21",
-  "source": "MS NOW, via Breitbart"
+  "source": "MS NOW, The Weeknight",
+  "caption": "They're basically stealing this building, and we can't let this stand."
  },
  "people": [
   {

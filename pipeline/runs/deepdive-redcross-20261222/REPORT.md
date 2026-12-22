@@ -30,3 +30,8 @@ status: both videos built, held, not uploaded (this account has no YouTube clien
 
 ## Files for Max
 /mnt/project-files/deep-dive-2026-12-22/ (index.html player for both videos, cut-1080.mp4, cut-720.mp4, thumb.jpg, thumb-tiktok-cover.jpg, caption.txt; tiktok-30s/ cut-1080.mp4, cut-720.mp4, thumb-tiktok-cover.jpg, caption.txt).
+
+## 12-22 8:45 AM PT patch (Max: "we cut off the cold open before she says stand"; full video "no audio")
+- Both cold opens now play DeLauro's clip 191.79-195.36 s ("...and we can't let this stand.", word ends read from a spectrogram), audio fade 0.04 s, her room sound fading under the bed's 0.3 s ramp. Spliced only the opening; bodies unchanged.
+- 30 s cut 30.0 s, dd30_gate --rendered PASS. Full video 88.2 s, -14.8 LUFS, now with her voice instead of the silent still.
+- Gate: litmus-meter PR 211 (cold_open.py and dd30_gate hear the whole line).
