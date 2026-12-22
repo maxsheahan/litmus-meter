@@ -389,7 +389,9 @@ def page_played_down(dd, html="", story=None):
     veto page's wording) in the page body or the rendered page text."""
     pd = dd.get("playedDown")
     if isinstance(pd, dict) and isinstance(pd.get("n"), int) and isinstance(pd.get("of"), int): return pd["n"], pd["of"]
-    pat = r"(\d+)\s+of\s+(\d+)[^.<]{0,60}played (?:it |something )?down"
+    # the gap may not hold another "N of M": the 12-22 page's left-out chart ends "... 11 of 18 No other bidders 12 of 18"
+    # right before "7 of 18 reports played something down", and the leftmost match read 11 of 18
+    pat = r"(\d+)\s+of\s+(\d+)(?:(?!\d+\s+of\s+\d+)[^.<]){0,60}played (?:it |something )?down"
     mm = re.search(pat, re.sub(r"<[^>]+>", " ", dd.get("bodyHtml", "")), re.I) or re.search(pat, re.sub(r"<[^>]+>", " ", html), re.I)
     if mm: return int(mm.group(1)), int(mm.group(2))
     # the veto page writes "{{PLAYED_DOWN}} of {{PLAYED_JUDGED}} reports played something down", filled when the page

@@ -351,6 +351,8 @@ class PlayedDown(unittest.TestCase):
         self.assertEqual([e for e in cp.check(p)[0] if "played" in e], [])
         self.assertTrue(any("but the page says 1 of 2" in e for e in cp.check(p, html)[0]))
         self.assertEqual(cp.page_played_down({"bodyHtml": "<p>0 of 25 reports played something down</p>"}), (0, 25))
+        # 12-22: the left-out chart's last bars sit right before the count; the gap may not hold another "N of M"
+        self.assertEqual(cp.page_played_down({"bodyHtml": "<li>Red Cross can stay 11 of 18</li><li>No other bidders 12 of 18</li><p>7 of 18 reports played something down</p>"}), (7, 18))
         p["played_down"] = {"n": 0, "of": 0}
         self.assertTrue(any("of > 0" in e for e in cp.check(p)[0]))
 
