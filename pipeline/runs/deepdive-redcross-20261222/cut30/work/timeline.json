@@ -1,0 +1,392 @@
+{
+ "total": 26.44,
+ "beats_total": 40,
+ "bt": 0.661,
+ "b0": 0.465,
+ "stack": [
+  270,
+  1310
+ ],
+ "x0": 60,
+ "w": 800,
+ "opening": {
+  "end": 4.627,
+  "thumb_t": 4.327,
+  "hook_in": 2.692,
+  "hook_text": "One story. 18 reports."
+ },
+ "segs": {
+  "b0": {
+   "start": 0.0,
+   "vs": 1.322,
+   "end": 4.627,
+   "secs": 2.315,
+   "beats_at": 0
+  },
+  "b1": {
+   "start": 4.627,
+   "vs": 4.927,
+   "end": 20.491,
+   "secs": 14.732,
+   "beats_at": 7
+  },
+  "signoff": {
+   "start": 20.491,
+   "vs": 20.791,
+   "end": 26.44,
+   "secs": 3.884,
+   "beats_at": 31
+  }
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "start": 4.627,
+   "end": 20.491,
+   "items": [
+    {
+     "tin": 4.627,
+     "tout": 7.266,
+     "fx": "up",
+     "center": false,
+     "kind": "stat",
+     "html": "18 reports",
+     "label": "from 13 outlets"
+    },
+    {
+     "tin": 7.266,
+     "tout": 11.594,
+     "fx": "up",
+     "center": false,
+     "kind": "img",
+     "name": "rawstory",
+     "src": "rawstory.png",
+     "w": 800,
+     "h": 328.0,
+     "crop": 0.0,
+     "hls": [
+      {
+       "kind": "u",
+       "x": 402.6,
+       "y": 128.6,
+       "w": 251.9,
+       "h": 44.2,
+       "t": 8.431
+      }
+     ],
+     "minfont": 33.8,
+     "src_w": 1600
+    },
+    {
+     "tin": 8.027,
+     "tout": 11.594,
+     "fx": "up",
+     "center": false,
+     "kind": "img",
+     "name": "breitbart",
+     "src": "breitbart.png",
+     "w": 800,
+     "h": 328.0,
+     "crop": 0.0,
+     "hls": [
+      {
+       "kind": "u",
+       "x": 36.4,
+       "y": 188.1,
+       "w": 158.4,
+       "h": 44.2,
+       "t": 8.431
+      }
+     ],
+     "minfont": 33.8,
+     "src_w": 1600
+    },
+    {
+     "tin": 9.479,
+     "tout": 11.594,
+     "fx": "up",
+     "center": false,
+     "kind": "img",
+     "name": "examiner",
+     "src": "examiner.png",
+     "w": 800,
+     "h": 268.5,
+     "crop": 0.0,
+     "hls": [],
+     "minfont": 33.8,
+     "src_w": 1600
+    },
+    {
+     "tin": 11.594,
+     "tout": 14.028,
+     "fx": "up",
+     "center": false,
+     "kind": "strip",
+     "html": "What the coverage obscured"
+    },
+    {
+     "tin": 11.594,
+     "tout": 17.476,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "The agency says $25 million is 45% higher than an outside appraisal",
+     "cite": ""
+    },
+    {
+     "tin": 14.028,
+     "tout": 17.476,
+     "fx": "up",
+     "center": false,
+     "kind": "strip",
+     "html": "7 of 18 reports played something down"
+    }
+   ]
+  }
+ ],
+ "facts_required": false,
+ "length_waiver": null,
+ "polish_required": true,
+ "payoff": {
+  "lines": [
+   "Agency: above",
+   "appraisal.",
+   "Red Cross:",
+   "no legal basis."
+  ],
+  "hot": 3,
+  "tin": 17.526,
+  "tout": 20.591
+ },
+ "echo": {
+  "html": "$25 million for the American people",
+  "cite": "Michael Tammero, GSA",
+  "tin": 14.428,
+  "tout": 20.491
+ },
+ "signoff": {
+  "start": 20.491,
+  "tag": 20.791,
+  "url": 24.775,
+  "dot": 25.075,
+  "lead_end": 24.675
+ },
+ "captions": [
+  {
+   "a": 4.927,
+   "b": 17.576,
+   "t": "Litmus read 18 reports. Raw Story ran hot. The Examiner stayed calm. The agency says the price beats an appraisal. Seven of eighteen played something down. The",
+   "w": [
+    [
+     "Litmus",
+     4.927,
+     5.532
+    ],
+    [
+     "read",
+     5.532,
+     5.965
+    ],
+    [
+     "18",
+     5.965,
+     6.224
+    ],
+    [
+     "reports.",
+     6.224,
+     7.003
+    ],
+    [
+     "Raw",
+     7.366,
+     7.67
+    ],
+    [
+     "Story",
+     7.67,
+     8.127
+    ],
+    [
+     "ran",
+     8.127,
+     8.431
+    ],
+    [
+     "hot.",
+     8.431,
+     8.812
+    ],
+    [
+     "The",
+     9.31,
+     9.579
+    ],
+    [
+     "Examiner",
+     9.579,
+     10.184
+    ],
+    [
+     "stayed",
+     10.184,
+     10.655
+    ],
+    [
+     "calm.",
+     10.655,
+     11.058
+    ],
+    [
+     "The",
+     11.471,
+     11.694
+    ],
+    [
+     "agency",
+     11.694,
+     12.084
+    ],
+    [
+     "says",
+     12.084,
+     12.363
+    ],
+    [
+     "the",
+     12.363,
+     12.586
+    ],
+    [
+     "price",
+     12.586,
+     12.92
+    ],
+    [
+     "beats",
+     12.92,
+     13.255
+    ],
+    [
+     "an",
+     13.255,
+     13.422
+    ],
+    [
+     "appraisal.",
+     13.422,
+     14.035
+    ],
+    [
+     "Seven",
+     14.428,
+     14.8
+    ],
+    [
+     "of",
+     14.8,
+     14.985
+    ],
+    [
+     "eighteen",
+     14.985,
+     15.543
+    ],
+    [
+     "played",
+     15.543,
+     15.976
+    ],
+    [
+     "something",
+     15.976,
+     16.595
+    ],
+    [
+     "down.",
+     16.595,
+     16.967
+    ],
+    [
+     "The",
+     17.307,
+     17.576
+    ]
+   ]
+  },
+  {
+   "a": 20.791,
+   "b": 24.675,
+   "t": "Fair sale, or stealing, as Rosa DeLauro says?",
+   "w": [
+    [
+     "Fair",
+     20.791,
+     21.213
+    ],
+    [
+     "sale,",
+     21.213,
+     21.72
+    ],
+    [
+     "or",
+     21.72,
+     21.973
+    ],
+    [
+     "stealing,",
+     21.973,
+     22.817
+    ],
+    [
+     "as",
+     22.817,
+     23.071
+    ],
+    [
+     "Rosa",
+     23.071,
+     23.493
+    ],
+    [
+     "DeLauro",
+     23.493,
+     24.168
+    ],
+    [
+     "says?",
+     24.168,
+     24.675
+    ]
+   ]
+  }
+ ],
+ "captions_from": 4.627,
+ "faces": [
+  {
+   "name": "Cliff Holtz",
+   "src": "faces/holtz.jpg"
+  },
+  {
+   "name": "Donald Trump",
+   "src": "faces/trump.jpg"
+  },
+  {
+   "name": "General Services Administration",
+   "src": "faces/administration.jpg"
+  },
+  {
+   "name": "American Red Cross",
+   "src": "faces/cross.jpg"
+  },
+  {
+   "name": "Trump library foundation",
+   "src": "faces/foundation.jpg"
+  },
+  {
+   "name": "Rosa DeLauro",
+   "src": "faces/delauro.jpg"
+  }
+ ]
+}

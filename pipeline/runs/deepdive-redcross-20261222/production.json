@@ -1,0 +1,326 @@
+{
+ "id": "deepdive-redcross-2026-12-22",
+ "date": "2026-12-22",
+ "played_down": {
+  "n": 7,
+  "of": 18
+ },
+ "title": {
+  "lines": [
+   "Red Cross",
+   "building to",
+   "Trump library?"
+  ]
+ },
+ "event": {
+  "terms": [
+   "Red Cross headquarters",
+   "Trump library foundation"
+  ],
+  "why": "learned of it from a reporter"
+ },
+ "page": {
+  "html": "/tmp/dd/dd.html"
+ },
+ "rulings": "rulings.json",
+ "graphics": {
+  "rawstory": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "Raw Story",
+    "heat": 4.3,
+    "headline": "'Something's bad': *Alarms blare* as Scott Jennings *squirms* over Trump's Red Cross deal"
+   }
+  },
+  "breitbart": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "Breitbart",
+    "heat": 3.5,
+    "headline": "Dem Rep. DeLauro: Trump Is *Stealing* Red Cross Building, 'We Can't Let This Stand'"
+   }
+  },
+  "examiner": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "Washington Examiner",
+    "heat": 1.0,
+    "headline": "Red Cross says it was not consulted on reported GSA sale of headquarters"
+   }
+  }
+ },
+ "beats": [
+  {
+   "id": "b0",
+   "line": "Red Cross building to Trump library?"
+  },
+  {
+   "id": "facts",
+   "who": 6,
+   "line": "Trump's appointees at the General Services Administration agreed to sell the Red Cross headquarters to the Trump library foundation for $25 million, under a quarter of its assessed value. The Red Cross learned of it from a reporter. The agency says the Red Cross can stay on the campus.",
+   "show": [
+    {
+     "quote": "Donald Trump is the president. He told the Washington Post the site could be an expansion of the West Wing or “a library museum, the Trump library museum.”",
+     "in": "start",
+     "out": "assessed"
+    },
+    {
+     "quote": "The General Services Administration manages federal real estate and is run by Trump appointees. It agreed to the sale and says the Red Cross can remain on the campus.",
+     "in": "start",
+     "out": "assessed"
+    },
+    {
+     "quote": "The American Red Cross is a relief organization that distributes around 40% of the nation's blood supply. Congress granted it permanent use of this property in 1913.",
+     "in": "start",
+     "out": "assessed"
+    },
+    {
+     "quote": "Cliff Holtz is president and CEO of the American Red Cross. A Washington Post reporter told his organization of the deal; it says it had not been able to talk with the government.",
+     "in": "start",
+     "out": "assessed"
+    },
+    {
+     "quote": "The Trump library foundation is led by the president's son, the Washington Post reported, and Eric Trump is a trustee. It already plans a presidential library in Miami.",
+     "in": "start",
+     "out": "assessed"
+    },
+    {
+     "quote": "Rosa DeLauro is a Democratic representative from Connecticut. She said she will build investigative capacity into the Appropriations Committee and look to undo the sale.",
+     "in": "start",
+     "out": "assessed"
+    },
+    {
+     "quote": "The General Services Administration agreed Dec. 21 to sell the Red Cross headquarters block to the Trump library foundation for $25 million. It is assessed at more than $111 million.",
+     "in": "assessed",
+     "out": "end+0.3"
+    },
+    {
+     "quote": "The agency never publicly offered the property or considered other bidders, which the federal government is generally required to do, the Washington Post reported.",
+     "in": "assessed",
+     "out": "end+0.3"
+    },
+    {
+     "quote": "The agency says $25 million is 45% higher than an outside appraisal that assumed the Red Cross stays. It did not give the Washington Post the appraised figure.",
+     "in": "assessed",
+     "out": "end+0.3"
+    },
+    {
+     "quote": "A 1913 law says the site “shall be used as the permanent headquarters of the American Red Cross.” The group's charter says the U.S. government “shall retain ownership” of it.",
+     "in": "assessed",
+     "out": "end+0.3"
+    },
+    {
+     "quote": "The Red Cross says it sees no legal basis for the sale. It later said the General Services Administration and the White House had contacted it and were working to set a meeting.",
+     "in": "assessed",
+     "out": "end+0.3"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "line": "So can the government sell the Red Cross headquarters to the president's own library foundation, without asking the Red Cross?",
+   "show": [
+    {
+     "quote": "So can the government sell the Red Cross headquarters to the president's own library foundation without asking the Red Cross?",
+     "in": "start",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "line": "Raw Story ran hot: alarms blare. Breitbart: stealing. The Examiner stayed calm. Read only Raw Story, you'd think Trump's defender had no answer.",
+   "show": [
+    {
+     "strip": "How hot it ran",
+     "in": "start",
+     "out": "end"
+    },
+    {
+     "g": "rawstory",
+     "in": "start",
+     "out": "end",
+     "hl": [
+      {
+       "p": "Alarms blare",
+       "on": "alarms",
+       "kind": "u"
+      }
+     ]
+    },
+    {
+     "g": "breitbart",
+     "in": "breitbart-0.1",
+     "out": "end",
+     "hl": [
+      {
+       "p": "Stealing",
+       "on": "stealing",
+       "kind": "u"
+      }
+     ]
+    },
+    {
+     "g": "examiner",
+     "in": "examiner-0.1",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "line": "Most reports leave this out. The agency says $25 million is 45 percent above an outside appraisal.",
+   "show": [
+    {
+     "strip": "What the coverage obscured",
+     "in": "start",
+     "out": "end"
+    },
+    {
+     "quote": "The agency says $25 million is 45% higher than an outside appraisal that assumed the Red Cross stays. It did not give the Washington Post the appraised figure.",
+     "in": "start",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "line": "Only four of eighteen reports carry that claim. Seven of eighteen played something down.",
+   "show": [
+    {
+     "stat": "4 of 18",
+     "label": "Above the appraisal",
+     "in": "start",
+     "out": "end+1.0"
+    },
+    {
+     "strip": "7 of 18 reports played something down",
+     "in": "seven-0.1",
+     "out": "end+1.0"
+    }
+   ]
+  },
+  {
+   "id": "b5",
+   "line": "The agency cites a 2005 law. The Red Cross sees no legal basis. Legal? Disputed.",
+   "show": [
+    {
+     "quote": "notwithstanding any other law",
+     "in": "start",
+     "out": "legal#1-0.1"
+    }
+   ]
+  }
+ ],
+ "closing": {
+  "beat": "b5",
+  "payoff": {
+   "lines": [
+    "Price:",
+    "$25 million.",
+    "Legal?",
+    "Disputed."
+   ],
+   "hot": 3,
+   "in": "legal#1-0.05"
+  },
+  "echo": {
+   "text": "we see no legal basis",
+   "cite": "Cliff Holtz, Red Cross CEO",
+   "in": "red"
+  }
+ },
+ "signoff": {
+  "line": "Some headlines are facts. Some are opinions. Litmus shows you which is which. litmus report dot com. Follow Litmus for the facts."
+ },
+ "tiktok_caption": {
+  "text": "Rosa DeLauro: \"They're basically stealing this building.\" The agency says $25 million beats its appraisal. Only 4 of 18 reports told you that. Full story: litmusreport.com",
+  "hashtags": [
+   "#RedCross",
+   "#Trump",
+   "#RosaDeLauro",
+   "#CliffHoltz"
+  ]
+ },
+ "thumbnail": {
+  "cards": [
+   {
+    "outlet": "Raw Story",
+    "heat": 4.3,
+    "headline": "'Something's bad': *Alarms blare* as Scott Jennings *squirms* over Trump's Red Cross deal"
+   },
+   {
+    "outlet": "Washington Examiner",
+    "heat": 1.0,
+    "headline": "Red Cross says it was not consulted on reported GSA sale of headquarters"
+   }
+  ],
+  "hook": "One story. 18 reports.",
+  "punch": {
+   "kind": "hook",
+   "why": "the franchise line Max asked for (12-18): one story, many reports; 18 reports on the page"
+  },
+  "theme": "teal",
+  "faces": [
+   {
+    "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-redcross-20261222/donald-trump.jpg",
+    "name": "Donald Trump"
+   },
+   {
+    "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-redcross-20261222/D000216.jpg",
+    "name": "Rosa DeLauro"
+   }
+  ]
+ },
+ "cold_open": {
+  "still": "/home/user/litmus-meter/pipeline/runs/deepdive-redcross-20261222/DeLauro-msnow.jpg",
+  "quote": "They're basically\nstealing this\nbuilding.",
+  "secs": 3.0,
+  "label": "Rep. Rosa DeLauro, Dec. 21",
+  "source": "MS NOW, via Breitbart"
+ },
+ "people": [
+  {
+   "name": "Cliff Holtz",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-redcross-20261222/Cliff-Holtz.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Donald Trump",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-redcross-20261222/donald-trump.jpg",
+   "name_card": true
+  },
+  {
+   "name": "General Services Administration",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-redcross-20261222/GSA-seal.jpg",
+   "name_card": true
+  },
+  {
+   "name": "American Red Cross",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-redcross-20261222/American-Red-Cross.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Trump library foundation",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-redcross-20261222/Eric-Trump.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Rosa DeLauro",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-redcross-20261222/D000216.jpg",
+   "name_card": true
+  }
+ ],
+ "tiktok_cover": {
+  "face": {
+   "cx": 440,
+   "top": 45,
+   "chin": 330
+  },
+  "said": "They're basically stealing this building and we can't let this stand, which is why it's so critical.",
+  "source": "MS NOW"
+ }
+}

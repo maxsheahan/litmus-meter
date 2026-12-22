@@ -1,0 +1,36 @@
+{
+ "layout": "headlines",
+ "theme": "teal",
+ "lines": [
+  "Red Cross",
+  "building to",
+  "Trump library?"
+ ],
+ "cards": [
+  {
+   "outlet": "Raw Story",
+   "heat": 4.3,
+   "headline": "'Something's bad': *Alarms blare* as Scott Jennings *squirms* over Trump's Red Cross deal"
+  },
+  {
+   "outlet": "Washington Examiner",
+   "heat": 1,
+   "headline": "Red Cross says it was not consulted on reported GSA sale of headquarters"
+  }
+ ],
+ "hook": "One story. 18 reports.",
+ "faces": [
+  {
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-redcross-20261222/donald-trump.jpg",
+   "name": "Donald Trump"
+  },
+  {
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-redcross-20261222/D000216.jpg",
+   "name": "Rosa DeLauro"
+  }
+ ],
+ "punch": {
+  "kind": "hook",
+  "why": "the franchise line Max asked for (12-18): one story, many reports; 18 reports on the page"
+ }
+}

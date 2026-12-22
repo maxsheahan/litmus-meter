@@ -1,0 +1,67 @@
+{
+ "mix": {
+  "out": "/home/user/litmus-meter/pipeline/runs/deepdive-redcross-20261222/work/final.mp4",
+  "secs": 84.6,
+  "lufs": -14.7,
+  "true_peak": -2.5,
+  "vo": [
+   {
+    "seg": "b0",
+    "at": 1.322,
+    "secs": 2.32
+   },
+   {
+    "seg": "facts",
+    "at": 4.927,
+    "secs": 19.36
+   },
+   {
+    "seg": "b2",
+    "at": 25.418,
+    "secs": 7.4
+   },
+   {
+    "seg": "b1",
+    "at": 34.011,
+    "secs": 11.82
+   },
+   {
+    "seg": "b3",
+    "at": 47.231,
+    "secs": 7.96
+   },
+   {
+    "seg": "b4",
+    "at": 56.485,
+    "secs": 6.2
+   },
+   {
+    "seg": "b5",
+    "at": 63.756,
+    "secs": 7.59
+   },
+   {
+    "seg": "signoff",
+    "at": 72.349,
+    "secs": 10.47
+   }
+  ]
+ },
+ "frame_scan": {
+  "pieces_scanned": 2,
+  "pieces_reused": 15
+ },
+ "sparse_signoff_exempt": true,
+ "sparse_longest": 0.13,
+ "sparse_at": 1.97,
+ "fill_min": 0.007,
+ "format": "1080x1920",
+ "blank_frames": [],
+ "blank_count": 0,
+ "longest_frozen": 2.6,
+ "frozen_at": 15.07,
+ "warning": "frozen 2.60 s from 15.07 s (target 2.4)",
+ "thumb_vs_opening": 2.21,
+ "polish": [],
+ "fails": []
+}

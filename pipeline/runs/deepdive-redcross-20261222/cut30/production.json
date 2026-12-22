@@ -1,0 +1,232 @@
+{
+ "id": "deepdive-redcross-dd30-2026-12-22",
+ "date": "2026-12-22",
+ "format": "dd30",
+ "_note": "The Deep Dive's 30-second cut (deep-dive-30s.md, Step C). Built from the 12-22 cards page (litmus-private PR 300 head). Cold open: Rep. Rosa DeLauro on MS NOW's The Weeknight, Dec. 21, cut from the whole Breitbart-hosted file at 191.78 s for 3.14 s, cropped to the two-shot.",
+ "played_down": {
+  "n": 7,
+  "of": 18
+ },
+ "title": {
+  "lines": [
+   "Red Cross",
+   "building to",
+   "Trump library?"
+  ]
+ },
+ "page": {
+  "html": "/tmp/dd/dd.html"
+ },
+ "rulings": "../rulings.json",
+ "event": {
+  "terms": [
+   "Red Cross",
+   "Trump library"
+  ],
+  "why": "the agency agreed to sell the Red Cross headquarters to the Trump library foundation"
+ },
+ "graphics": {
+  "rawstory": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "Raw Story",
+    "heat": 4.3,
+    "headline": "'Something's bad': *Alarms blare* as Scott Jennings *squirms* over Trump's Red Cross deal"
+   }
+  },
+  "breitbart": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "Breitbart",
+    "heat": 3.5,
+    "headline": "Dem Rep. DeLauro: Trump Is *Stealing* Red Cross Building, 'We Can't Let This Stand'"
+   }
+  },
+  "examiner": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "Washington Examiner",
+    "heat": 1.0,
+    "headline": "Red Cross says it was not consulted on reported GSA sale of headquarters"
+   }
+  }
+ },
+ "beats": [
+  {
+   "id": "b0",
+   "line": "Red Cross building to Trump library?"
+  },
+  {
+   "id": "b1",
+   "line": "Litmus read 18 reports. Raw Story ran hot. The Examiner stayed calm. The agency says the price beats an appraisal. Seven of eighteen played something down. The Red Cross sees no legal basis.",
+   "show": [
+    {
+     "stat": "18 reports",
+     "label": "from 13 outlets",
+     "in": "start",
+     "out": "raw-0.1"
+    },
+    {
+     "g": "rawstory",
+     "in": "raw-0.1",
+     "out": "agency-0.1",
+     "hl": [
+      {
+       "p": "Alarms blare",
+       "on": "hot",
+       "kind": "u"
+      }
+     ]
+    },
+    {
+     "g": "breitbart",
+     "in": "ran-0.1",
+     "out": "agency-0.1",
+     "hl": [
+      {
+       "p": "Stealing",
+       "on": "hot",
+       "kind": "u"
+      }
+     ]
+    },
+    {
+     "g": "examiner",
+     "in": "examiner-0.1",
+     "out": "agency-0.1"
+    },
+    {
+     "strip": "What the coverage obscured",
+     "in": "agency-0.1",
+     "out": "seven-0.4"
+    },
+    {
+     "quote": "The agency says $25 million is 45% higher than an outside appraisal",
+     "in": "agency-0.1",
+     "out": "red-0.1"
+    },
+    {
+     "strip": "7 of 18 reports played something down",
+     "in": "seven-0.4",
+     "out": "end"
+    }
+   ]
+  }
+ ],
+ "closing": {
+  "beat": "b1",
+  "payoff": {
+   "lines": [
+    "Agency: above",
+    "appraisal.",
+    "Red Cross:",
+    "no legal basis."
+   ],
+   "hot": 3,
+   "in": "red-0.05"
+  },
+  "echo": {
+   "text": "$25 million for the American people",
+   "cite": "Michael Tammero, GSA",
+   "in": "seven"
+  }
+ },
+ "signoff": {
+  "line": "Fair sale, or stealing, as Rosa DeLauro says?"
+ },
+ "cold_open": {
+  "clip": "/home/user/litmus-meter/pipeline/runs/deepdive-redcross-20261222/cut30/co-delauro.mp4",
+  "start": 0.0,
+  "secs": 3.19,
+  "label": "Rep. Rosa DeLauro, Dec. 21",
+  "source": "MS NOW, The Weeknight",
+  "caption": "They're basically stealing this building, and we can't let this stand."
+ },
+ "tiktok_caption": {
+  "text": "Rep. Rosa DeLauro: \"They're basically stealing this building, and we can't let this stand.\" Trump's appointees agreed to sell the Red Cross headquarters to the Trump library foundation for $25 million. The agency says that is 45% above an outside appraisal; the Red Cross sees no legal basis. 7 of 18 reports played something down. A fair sale, or stealing? litmusreport.com",
+  "hashtags": [
+   "#RedCross",
+   "#Trump",
+   "#RosaDeLauro",
+   "#TrumpLibrary"
+  ]
+ },
+ "thumbnail": {
+  "cards": [
+   {
+    "outlet": "Raw Story",
+    "heat": 4.3,
+    "headline": "'Something's bad': *Alarms blare* as Scott Jennings *squirms* over Trump's Red Cross deal"
+   },
+   {
+    "outlet": "Washington Examiner",
+    "heat": 1.0,
+    "headline": "Red Cross says it was not consulted on reported GSA sale of headquarters"
+   }
+  ],
+  "hook": "One story. 18 reports.",
+  "punch": {
+   "kind": "hook",
+   "why": "the franchise line Max asked for (12-18): one story, many reports; 18 reports on the page"
+  },
+  "theme": "teal",
+  "faces": [
+   {
+    "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-redcross-20261222/donald-trump.jpg",
+    "name": "Donald Trump"
+   },
+   {
+    "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-redcross-20261222/D000216.jpg",
+    "name": "Rosa DeLauro"
+   }
+  ]
+ },
+ "tiktok_cover": {
+  "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-redcross-20261222/DeLauro-msnow.jpg",
+  "face": {
+   "cx": 440,
+   "top": 45,
+   "chin": 330
+  },
+  "name": "Rep. Rosa DeLauro",
+  "source": "MS NOW",
+  "quote": "They're basically stealing this building.",
+  "said": "They're basically stealing this building and we can't let this stand, which is why it's so critical.",
+  "question": "A fair sale, or stealing?"
+ },
+ "people": [
+  {
+   "name": "Cliff Holtz",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-redcross-20261222/Cliff-Holtz.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Donald Trump",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-redcross-20261222/donald-trump.jpg",
+   "name_card": true
+  },
+  {
+   "name": "General Services Administration",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-redcross-20261222/GSA-seal.jpg",
+   "name_card": true
+  },
+  {
+   "name": "American Red Cross",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-redcross-20261222/American-Red-Cross.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Trump library foundation",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-redcross-20261222/Eric-Trump.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Rosa DeLauro",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-redcross-20261222/D000216.jpg",
+   "name_card": true
+  }
+ ]
+}
