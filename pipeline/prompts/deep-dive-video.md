@@ -142,6 +142,7 @@ report. List every quote with its source in the final message.
    **Cold open (Max 2026-12-18, every Deep Dive video):** production.json carries `"cold_open": {"clip": "<url>", "start": <s>, "secs": 3-5, "label": "<lower third>", "source": "<host>"}`
    (add `"whole": true` to let one whole spoken announcement run to 15 s): public footage of the key moment from house.gov, senate.gov, whitehouse.gov or DVIDS, never YouTube or C-SPAN.
    No clean clip: `still` + `quote`. Neither: `{"skip": "<why>"}`. A production.json with no `cold_open` block fails run.py at step 8.5: ALERT, never ship without one.
+   **Never cut a speaker off (Max 12-22: "we do that a lot").** A clip carries `caption` = the speaker's WHOLE line, and the clip ends after its last word, on a pause (find the word ends in whisper or a spectrogram, never guess). cold_open.py hears the clip (whisper) and fails step 8.5 when any word of the line, above all the last, is not heard. A still never stands in for an existing clip: the viewer hears the speaker.
 
 ## Step B: build, upload (same task, after step A)
 

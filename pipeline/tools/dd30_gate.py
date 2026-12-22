@@ -29,6 +29,9 @@ import argparse, json, os, re, subprocess, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tiktok_cover  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'headlines'))
+import cold_open  # noqa: E402
+HEAR = cold_open.hear  # transcript of the first N seconds of a file (tests swap it)
 
 MIN_S, MAX_S = 20.0, 30.0          # a hard 30-second cap (Max 12-21 9:57 AM PT: "We gotta keep the 30-second cap too")
 RENDER_TOL_S = 1.5
@@ -376,6 +379,20 @@ def check_render(run, plan, dur=duration, levels=levels_db):
         quote = norm((plan.get('hot_quote') or {}).get('text', ''))
         if quote and quote[:40] not in heard:
             p.append('the hot quote is not heard in the render transcript')
+    # The speaker finishes the line inside the opening clip (Max 12-22: "we cut off the cold open before she says
+    # stand ... we do that a lot"). The old check read only the quote's first 40 characters, so a clip that stopped a
+    # word short passed. Heard from the render's own opening seconds, not the whole transcript.
+    quote = (plan.get('hot_quote') or {}).get('text', '')
+    lead = 0.0
+    for s in plan.get('segments') or []:
+        if s.get('kind', 'footage') != 'footage' or not s.get('hot_quote'):
+            break
+        lead += seg_secs(s)
+    if quote and lead > 0:
+        try:
+            p += cold_open.cut_off_problems(quote, HEAR(mp4, lead))
+        except Exception as e:
+            p.append(f'could not hear the opening clip ({e}): an unchecked clip is not a passed clip')
     if rg.get('abrupt_starts'):
         p.append(f"render_grade.abrupt_starts not empty: {rg['abrupt_starts']}")
     cap = os.path.join(d, 'caption.txt')

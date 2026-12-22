@@ -94,6 +94,7 @@ from test_tiktok_cover import fake_cover  # noqa: E402
 g.tiktok_cover.LEDGER = os.devnull + '.none'  # the cover-layout ledger is tested in test_tiktok_cover
 
 
+g.HEAR = lambda *_: 'Some regimes are going to topple.'  # the opening clip, as heard
 FLAT = lambda _: [40.0] * 700  # 35 s of steady level, 50 ms windows
 
 
@@ -327,3 +328,28 @@ def test_every_quoted_person_named_aloud():
     assert any('anchor never says Pete Hegseth' in x for x in g.check_plan(p, PAGE)[1])
     beat(p, 'cold_open')['speakers'] = []
     assert any('cold_open.speakers' in x for x in g.check_plan(p, PAGE)[1])
+
+
+def test_speaker_not_cut_off(tmp_path):
+    # 12-22: DeLauro's clip ended before "stand"; the old 40-character check passed it
+    rendered_dir(tmp_path)
+    p = copy.deepcopy(GOOD)
+    p['hot_quote']['text'] = "They're basically stealing this building, and we can't let this stand."
+    (tmp_path / 'tr.txt').write_text(p['hot_quote']['text'])
+    old, g.HEAR = g.HEAR, (lambda *_: "They're basically stealing this building.")
+    try:
+        probs = g.check_render(str(tmp_path), p, dur=lambda _: 29.2, levels=FLAT)
+        assert any('cuts the speaker off' in x and 'stand' in x for x in probs)
+        g.HEAR = lambda *_: "They're basically stealing this building, and we can't let this stand."
+        assert g.check_render(str(tmp_path), p, dur=lambda _: 29.2, levels=FLAT) == []
+    finally:
+        g.HEAR = old
+
+
+def test_cut_off_problems():
+    co = g.cold_open
+    line = "They're basically stealing this building, and we can't let this stand."
+    assert co.cut_off_problems(line, "They're basically stealing this building, and we can't let this stand.") == []
+    assert 'stand' in co.cut_off_problems(line, "They're basically stealing this building.")[0]
+    assert 'first word' in co.cut_off_problems(line, "basically stealing this building, and we can't let this stand.")[0]
+    assert 'no caption' in co.cut_off_problems('', 'anything')[0]

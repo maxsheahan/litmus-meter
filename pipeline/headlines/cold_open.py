@@ -14,7 +14,7 @@ production.json:  "cold_open": {"clip": "<url|path>", "start": 12.0, "secs": 4.0
 Usage: python3 cold_open.py <work-dir> <production.json> [--bed theme.mp3]   (after checks.py passes: body.mp4 <- final.mp4)
 Writes <work>/cold_open.json and replaces final.mp4 (the body is kept as body.mp4).
 """
-import json, os, shutil, subprocess, sys, glob, textwrap
+import json, os, re, shutil, subprocess, sys, glob, textwrap
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 MIN_SECS, MAX_SECS, WHOLE_MAX_SECS = 3.0, 5.0, 15.0
@@ -58,6 +58,45 @@ def quote_problems(spec):
     if len(lines) > QUOTE_LINES: return [f"cold_open.quote wraps to {len(lines)} lines, the card holds {QUOTE_LINES}: cut it to the spoken line (about {QUOTE_CHARS * QUOTE_LINES} characters)"]
     if max(len(l) for l in lines) > QUOTE_CHARS + 4: return [f"cold_open.quote has a word too long for the card: \"{max(lines, key=len)}\""]
     return []
+
+
+# Never cut a speaker off (Max 12-22: "we cut off the cold open before she says stand ... we do that a lot"). The 12-22
+# clip ended 0.03 s before "stand" and a 0.15 s fade swallowed the rest; the gate only compared the quote's first 40
+# characters. Now the clip's caption is the speaker's whole line, and every word of it must be heard in the clip itself.
+def _words(t):
+    return re.findall(r"[a-z0-9]+", str(t).lower().replace("\u2019", "'").replace("'", ""))
+
+
+def cut_off_problems(said, heard):
+    """[errors] when the clip does not carry every word of `said` (the speaker's line), above all its last word.
+    said = the caption / quote; heard = a transcript of the clip's own audio (only the clip, not what follows)."""
+    want, got = _words(said), _words(heard)
+    if not want: return ["the clip has no caption: write the speaker's whole line in cold_open.caption so the gate can hear it all"]
+    i, missed = 0, []
+    for w in want:
+        j = got.index(w, i) if w in got[i:] else -1
+        if j < 0: missed.append(w)
+        else: i = j + 1
+    if not missed: return []
+    if missed[-1] == want[-1] or want[-1] not in got:
+        return [f"the clip cuts the speaker off: \"{want[-1]}\" (the line's last word) is not heard; end the clip after it, on a pause"]
+    if missed[0] == want[0]:
+        return [f"the clip starts after the speaker's first word \"{want[0]}\"; start it on a pause before the line"]
+    return [f"words of the line not heard in the clip: {', '.join(missed)}"] if len(missed) > 1 else []
+
+
+def hear(path, secs=None):
+    """Transcript of the first `secs` of path's audio (whisper-cli from setup.sh). Raises when whisper is missing: an
+    unchecked clip is not a passed clip."""
+    wh, model = os.environ.get("WHISPER"), os.environ.get("WHISPER_MODEL")
+    if not (wh and model and os.path.exists(wh) and os.path.exists(model)):
+        raise RuntimeError("whisper missing: run `source /root/shorts-env/env.sh` (pipeline/setup.sh) so the clip can be heard")
+    import tempfile
+    with tempfile.TemporaryDirectory() as t:
+        wav = os.path.join(t, "a.wav")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", *(["-t", f"{secs:.3f}"] if secs else []), "-i", path, "-vn", "-ac", "1",
+                        "-ar", "16000", "-af", "apad=pad_dur=0.7", wav], check=True)
+        return subprocess.run([wh, "-m", model, "-f", wav, "-nt"], capture_output=True, text=True, check=True).stdout.strip()
 
 
 def _get(src, dest):
@@ -108,7 +147,7 @@ def build_prefix(spec, tmp):
         try:
             src = os.path.join(tmp, "clip.src"); _get(clip, src)
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(spec.get("start", 0)), "-t", f"{secs:.2f}", "-i", src,
-                            "-filter_complex", FIT + tail, "-map", "[v]", "-map", "0:a:0?", "-af", f"aresample=48000,loudnorm=I=-16:TP=-2,apad=whole_dur={secs:.2f},atrim=0:{secs:.2f},afade=t=out:st={secs-0.15:.2f}:d=0.15",
+                            "-filter_complex", FIT + tail, "-map", "[v]", "-map", "0:a:0?", "-af", f"aresample=48000,loudnorm=I=-16:TP=-2,apad=whole_dur={secs:.2f},atrim=0:{secs:.2f},afade=t=out:st={secs-0.04:.2f}:d=0.04",
                             "-ac", "2", "-c:v", "libx264", "-crf", "20", "-c:a", "aac", "-b:a", "192k", "-t", f"{secs:.2f}", out], check=True, capture_output=True)
             return out, "clip", note.strip()
         except Exception as e:
@@ -178,6 +217,12 @@ def main():
     if spec.get("skip"):
         json.dump({"mode": "none", "note": spec["skip"], "secs": 0.0}, open(os.path.join(work, "cold_open.json"), "w")); return
     res = attach(work, spec)
+    if res["mode"] == "clip":
+        try: res["heard"] = hear(os.path.join(work, "final.mp4"), res["secs"])
+        except Exception as e: sys.exit(f"cold_open: could not hear the clip ({e})")
+        json.dump(res, open(os.path.join(work, "cold_open.json"), "w"), indent=1)
+        cut = cut_off_problems(spec.get("caption") or spec.get("quote") or "", res["heard"])
+        if cut: sys.exit("cold_open: " + "; ".join(cut) + f' (heard: "{res["heard"]}")')
     print(json.dumps(res))
     bed = sys.argv[sys.argv.index("--bed") + 1] if "--bed" in sys.argv else None
     if res["mode"] != "none" and bed:
