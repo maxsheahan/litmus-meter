@@ -312,19 +312,80 @@ def gate(pick, cov, recent_titles=(), t=None, mode=None):
             out.append("TikTok coverage was not measured (tiktok_tag.mjs failed): say so, do not guess underserved")
     else:
         out.append("no coverage file: run `trend_scout.py coverage` first")
-    key = re.sub(r"[^a-z0-9]+", "", str(pick.get("topic", "")).lower())
-    for title in recent_titles:
-        if key and key in re.sub(r"[^a-z0-9]+", "", title.lower()):
-            out.append(f'already sent in the last 24 h: "{title}"')
+    for prev in recent_titles:
+        why = same_story(pick, prev)
+        if why:
+            out.append(f'already sent in the last 24 h: "{prev.get("title") if isinstance(prev, dict) else prev}" ({why})')
             break
     return out
+
+
+# ---------- same story, any wording (12-21 7:11 PM PT: the Red Cross / Trump library pick came back retitled) ----------
+
+STOP = set("""a an the and or of to in on for at by with from as is are was were be been his her their its this that these
+those after before over under into about against than then new says said say just still now amid trend pick pt""".split())
+
+
+def _terms(text):
+    """Content words, lowercased, plural s dropped: 'Red Cross headquarters' -> {'red', 'cross', 'headquarter'}."""
+    out = set()
+    for w in re.findall(r"[a-z0-9]+", str(text).lower()):
+        if w in STOP or len(w) < 3 or w.isdigit(): continue
+        out.add(w[:-1] if len(w) > 4 and w.endswith("s") and not w.endswith("ss") else w)
+    return out
+
+
+def _pick_of(prev):
+    """A recent pick as {title, topic, people, heat_source_url}: from an issue (title + body with the pick json) or a bare title."""
+    if not isinstance(prev, dict): prev = {"title": str(prev)}
+    title = prev.get("title", "")
+    rec = {"title": title, "topic": re.sub(r"^trend pick:\s*|\s*\(\d{4}-\d\d-\d\d[^)]*\)\s*$", "", title)}
+    m = re.search(r"```json\s*(\{.*?\})\s*```", prev.get("body") or "", re.S)
+    if m:
+        try:
+            j = json.loads(m.group(1))
+            rec.update({k: j[k] for k in ("topic", "people", "heat_source_url") if j.get(k)})
+        except ValueError:
+            pass
+    return rec
+
+
+def same_story(pick, prev):
+    """Why `pick` repeats `prev` ('' = a different story). Same heat source link; or at least two shared topic words that
+    are not the people's names (the Red Cross / Trump library retitle shares red, cross, library); or, with no people on
+    either side, most of the shorter topic's words. One shared person alone is never enough: a second Trump story is new."""
+    prev = _pick_of(prev)
+    a_url, b_url = str(pick.get("heat_source_url", "")).split("?")[0], str(prev.get("heat_source_url", "")).split("?")[0]
+    if a_url and a_url == b_url: return "same source link"
+    names = set()
+    for p in list(pick.get("people") or []) + list(prev.get("people") or []):
+        names |= _terms(p)
+    ta, tb = _terms(pick.get("topic", "")), _terms(prev.get("topic", ""))
+    shared = (ta & tb) - names
+    if len(shared) >= 2: return "same topic words: " + ", ".join(sorted(shared))
+    if ta and tb and len(ta & tb) >= 2 and len(ta & tb) >= 0.6 * min(len(ta), len(tb)): return "same topic words: " + ", ".join(sorted(ta & tb))
+    return ""
+
+
+def recent_picks(hours=24):
+    """The last day's trend-pick issues (title + body), so the gate compares people, links and topic words, not titles."""
+    since = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=hours)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    try:
+        p = subprocess.run(["gh", "api", f"repos/maxsheahan/litmus-meter/issues?labels=trend-pick&state=all&since={since}&per_page=50",
+                            "--jq", "[.[]|{title,body}]"], capture_output=True, text=True, timeout=60)
+        return json.loads(p.stdout) if p.returncode == 0 else None
+    except Exception:
+        return None
 
 
 def cmd_gate(a):
     pick = json.load(open(a.pick))
     cov = json.load(open(a.coverage)) if a.coverage and os.path.exists(a.coverage) else None
-    recent = [l.strip() for l in open(a.recent)] if a.recent and os.path.exists(a.recent) else []
-    probs = gate(pick, cov, recent)
+    recent = [l.strip() for l in open(a.recent) if l.strip()] if a.recent and os.path.exists(a.recent) else []
+    fetched = None if a.no_fetch else recent_picks()
+    probs = gate(pick, cov, (fetched or []) + recent)
+    if fetched is None and not a.no_fetch:
+        probs.append("could not read the last day's trend-pick issues (gh api): the repeat check ran on --recent titles only")
     print(json.dumps({"ok": not probs, "problems": probs}, indent=1))
     return 0 if not probs else 1
 
@@ -335,7 +396,7 @@ def main(argv=None):
     sub.add_parser("quiet")
     s = sub.add_parser("scan"); s.add_argument("--out"); s.add_argument("--max", type=int, default=6); s.add_argument("--x-top", type=int, default=30)
     c = sub.add_parser("coverage"); c.add_argument("topic"); c.add_argument("--tags"); c.add_argument("--out"); c.add_argument("--private")
-    g = sub.add_parser("gate"); g.add_argument("pick"); g.add_argument("--coverage"); g.add_argument("--recent")
+    g = sub.add_parser("gate"); g.add_argument("pick"); g.add_argument("--coverage"); g.add_argument("--recent"); g.add_argument("--no-fetch", action="store_true")
     a = ap.parse_args(argv)
     if a.cmd == "quiet":
         t = now_pt(); q = is_quiet(t)
