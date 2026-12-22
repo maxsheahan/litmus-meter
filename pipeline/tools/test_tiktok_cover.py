@@ -207,3 +207,46 @@ def test_ledger_records_newest_first(tmp_path):
     tc.record(a, "a", "2026-12-21T10:00", led)
     tc.record(b, "b", "2026-12-21T12:00", led)
     assert tc.ledger_layouts(led) == ["split", "house"]
+
+
+def test_full_deep_dive_cover_leads_with_the_count(tmp_path):
+    # Max 12-22: "I need markedly different covers for my short deep dive and my long deep dive on TikTok."
+    prod = {"title": {"lines": ["Red Cross", "building to", "Trump library?"]}, "played_down": {"n": 7, "of": 18},
+            "cold_open": {"quote": "They're basically stealing this building.", "label": "Rep. Rosa DeLauro, Dec. 21"},
+            "tiktok_cover": {"source": "MS NOW"},
+            "thumbnail": {"faces": [{"photo": "t.jpg", "name": "Donald Trump"}, {"photo": "d.jpg", "name": "Rosa DeLauro"}]}}
+    p = tmp_path / "production.json"
+    p.write_text(json.dumps(prod))
+    d = tc.from_production(str(p))
+    assert d["layout"] == "number" and d["tag"] == "Daily Deep Dive" and d["count"] == {"n": 7, "of": 18}
+    assert "7 of 18" in d["count_text"] and d["line"].endswith("Red Cross building to Trump library?")
+    assert [f["name"] for f in d["faces"]] == ["Trump", "DeLauro"] and d["faces"][0]["photo"] == str(tmp_path / "t.jpg")
+    assert tc.alt_errors(d) == []
+    prod["tiktok_cover"] = {"layout": "quote"}
+    p.write_text(json.dumps(prod))
+    assert tc.from_production(str(p)).get("layout") == "quote"
+
+
+def test_pair_must_differ(tmp_path):
+    a = fake_cover(tmp_path / "a.jpg", text={"quote": "They're basically stealing this building."})
+    b = fake_cover(tmp_path / "b.jpg", text={"quote": "They're basically stealing this building."})
+    e = tc.pair_errors(a, b)
+    assert any("both 'house'" in x for x in e) and any("same quote" in x for x in e)
+    n = fake_cover(tmp_path / "n.jpg", layout="number", text={"count": {"n": 7, "of": 18}})
+    assert tc.pair_errors(n, b) == []
+
+
+@needs_fonts
+def test_tag_on_an_alt_layout(tmp_path):
+    portrait(tmp_path / "a.jpg", w=1600, h=2000)
+    d = {"layout": "number", "tag": "Daily Deep Dive", "count": {"n": 7, "of": 18}, "count_text": "7 of 18 reports played something down.",
+         "line": "reports played something down.", "faces": [{"photo": "a.jpg", "face": {"cx": 800, "top": 150, "chin": 650}, "name": "Trump"}]}
+    p = tmp_path / "n.json"
+    p.write_text(json.dumps(d))
+    out = str(tmp_path / "n.jpg")
+    assert tc.render(str(p), out) == [] and tc.check(out) == []
+    st = json.load(open(out + ".stamp.json"))
+    assert st["tag"] == "Daily Deep Dive" and st["boxes"]["tag"][2] == tc.X1
+    d["tag"] = "Breaking"
+    p.write_text(json.dumps(d))
+    assert tc.render(str(p), out) != []

@@ -362,6 +362,8 @@ GROUND = {"house": "ink", "split": "ink-bw", "quote": "cream", "number": "orange
 
 def alt_errors(d):
     lay, e = d["layout"], []
+    if d.get("tag") not in (None, "") and d["tag"] not in TAGS:
+        e.append(f"tag must be one of {', '.join(TAGS)} or left out")
     if lay == "split":
         S = d.get("sides") or []
         if len(S) != 2:
@@ -411,10 +413,14 @@ def _photo(base, p):
 
 def _circle(src, face, size, fh):
     from PIL import Image, ImageDraw
-    s = fh / (face["chin"] - face["top"])
+    # The photo always covers the whole circle (12-22: a narrow portrait left its rectangle showing inside the ring):
+    # grow the face only as much as covering needs, and slide the photo so no edge shows.
+    s = max(fh / (face["chin"] - face["top"]), size / src.width, size / src.height)
     im = src.resize((round(src.width * s), round(src.height * s)), Image.LANCZOS)
     c = Image.new("RGB", (size, size), INK)
-    c.paste(im, (round(size / 2 - face["cx"] * s), round(size / 2 - (face["top"] + 0.5 * (face["chin"] - face["top"])) * s)))
+    x = min(0, max(size - im.width, round(size / 2 - face["cx"] * s)))
+    y = min(0, max(size - im.height, round(size / 2 - (face["top"] + 0.5 * (face["chin"] - face["top"])) * s)))
+    c.paste(im, (x, y))
     m = Image.new("L", (size, size), 0)
     ImageDraw.Draw(m).ellipse([0, 0, size - 1, size - 1], fill=255)
     return c, m
@@ -564,15 +570,26 @@ def render_alt(d, base, out, fonts=None):
             boxes[f"face{i}"] = _box(dr, (cx + 225, 1220), nm, ff)
         sizes = {"n_px": NUMBER_N_PX, "line_px": px, "line_lines": len(lines)}
         text = {"count": c_, "count_text": d["count_text"], "line": d["line"], "faces": [x["name"] for x in d["faces"]]}
+    if d.get("tag"):
+        # Same pill as the house cover, set right so it clears ONLY / the quote mark (Max 12-22: Deep Dive covers vary)
+        dr = ImageDraw.Draw(im)
+        tf, tt = font("ExtraBold", TAG_PX, fonts), d["tag"].upper()
+        tw = round(dr.textlength(tt, font=tf))
+        x0 = X1 - tw - 36
+        dr.rounded_rectangle([x0, TAG_Y, X1, TAG_Y + TAG_H], radius=10, fill=ORANGE if lay != "number" else INK)
+        dr.text((x0 + 18, TAG_Y + 9), tt, font=tf, fill=INK if lay != "number" else ORANGE)
+        boxes["tag"] = [x0, TAG_Y, X1, TAG_Y + TAG_H]
     im.save(out, quality=92)
     stamp = {"spec": SPEC, "layout": lay, "ground": GROUND[lay], "size": [W, H], "sizes": sizes, "boxes": boxes,
-             "text": text, "dhash": dhash(Image.open(out))}
+             "text": text, "tag": d.get("tag") or None, "dhash": dhash(Image.open(out))}
     json.dump(stamp, open(out + ".stamp.json", "w"), indent=1, ensure_ascii=False)
     return []
 
 
 def alt_check(st):
     e, lay, T, S = [], st.get("layout"), st.get("text") or {}, st.get("sizes") or {}
+    if st.get("tag") and (st["tag"] not in TAGS or not (st.get("boxes") or {}).get("tag")):
+        e.append(f"tag {st['tag']!r} must be one of {TAGS} and drawn")
     for k, b in (st.get("boxes") or {}).items():
         if k == "band":
             continue
@@ -598,6 +615,27 @@ def alt_check(st):
     return e
 
 
+def pair_errors(full_cover, cut_cover):
+    """A Deep Dive's two TikTok covers (the full video and the 30-second cut) must look nothing alike (Max 12-22: "I
+    need markedly different covers for my short deep dive and my long deep dive on TikTok."): different layouts and
+    different words. The full video leads with the played-down count (number layout); the cut keeps its hot quote."""
+    st = []
+    for p in (full_cover, cut_cover):
+        sp = p + ".stamp.json"
+        if not os.path.isfile(sp):
+            return [f"{p}: no stamp; draw it with tiktok_cover.py"]
+        st.append(json.load(open(sp)))
+    lay = [x.get("layout", "house") for x in st]
+    e = []
+    if lay[0] == lay[1]:
+        e.append(f"the full video's cover and the 30-second cut's cover are both '{lay[0]}': the pair must use different "
+                 "layouts (full video: number, from production.json played_down; the cut: its hot quote)")
+    words = [_norm(str((x.get("text") or {}).get(k) or "")) for x in st for k in ("quote",)]
+    if words[0] and words[0] == words[1]:
+        e.append("the two covers carry the same quote: give each video its own words")
+    return e
+
+
 def from_production(prod_path):
     """cover.json for the full Deep Dive video. production.json "tiktok_cover" {photo, name, source, quote, question,
     face?, said?} wins; any key it leaves out comes from cold_open (still, quote, label "Name, date", source) and the title."""
@@ -615,6 +653,20 @@ def from_production(prod_path):
          "question": title if title.strip().endswith("?") else ""}
     d.update(tc)
     base = os.path.dirname(os.path.abspath(prod_path))
+    pd = P.get("played_down") or {}
+    if "layout" not in tc and isinstance(pd.get("n"), int) and isinstance(pd.get("of"), int) and faces:
+        # Max 12-22: the full video's cover must look nothing like the 30-second cut's (which keeps the cold open's
+        # face and words), so the full video leads with the played-down count from the page.
+        line = "reports played something down."
+        if title and len(title) <= 40:
+            line += " " + title
+        d = {"layout": "number", "tag": "Daily Deep Dive", "count": {"n": pd["n"], "of": pd["of"]},
+             "count_text": f"{pd['n']} of {pd['of']} reports played something down.", "line": line,
+             "faces": [{"photo": f["photo"], "name": str(f["name"]).split()[-1]} for f in faces[:2]]}
+        for f in d["faces"]:
+            if not os.path.isabs(f["photo"]):
+                f["photo"] = os.path.join(base, f["photo"])
+        return d
     if d.get("photo") and not os.path.isabs(d["photo"]):
         d["photo"] = os.path.join(base, d["photo"])
     return d
@@ -628,8 +680,14 @@ def main(argv=None):
     c.add_argument("--recent", nargs="*", default=[], help="the last posted covers, newest first")
     c.add_argument("--ledger", action="store_true", help="refuse a layout used by either of the last two covers in pipeline/ledger/tiktok-covers.json")
     rc = sub.add_parser("record"); rc.add_argument("cover"); rc.add_argument("--id", required=True); rc.add_argument("--day", required=True)
+    pa = sub.add_parser("pair", help="a Deep Dive's full-video and 30-second covers must differ")
+    pa.add_argument("full"); pa.add_argument("cut")
     pr = sub.add_parser("production"); pr.add_argument("prod"); pr.add_argument("out"); pr.add_argument("--fonts")
     a = ap.parse_args(argv)
+    if a.cmd == "pair":
+        e = pair_errors(a.full, a.cut)
+        print("\n".join(e) if e else "ok: the two covers differ")
+        return 1 if e else 0
     if a.cmd == "record":
         record(a.cover, a.id, a.day)
         print(f"recorded {a.id} ({a.day})")

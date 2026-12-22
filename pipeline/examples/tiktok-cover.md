@@ -47,10 +47,17 @@ delivered for posting: `tiktok_cover.py record tiktok-cover.jpg --id <cut id> --
 Daily Deep Dive covers (tagged) are exempt: Max fixed them as house + tag.
 
 ## Deep Dive covers
-Every Deep Dive cover, the full video's and the 30-second cut's, is the house cover plus `"tag": "Daily Deep Dive"`
-(an orange pill at x 70, y 48). Face and words come from the cold open: the person who says the opening line, in their
-own words (Max 12-21 12:16 PM PT picked option A: "All right, sounds good. Approved."). `tiktok_cover.py production`
-sets the tag by itself; a 30-second cut's `cut30/cover.json` carries it by hand.
+Both Deep Dive covers carry `"tag": "Daily Deep Dive"` (an orange pill; on the alt layouts it sits top right). The two
+covers of one Deep Dive must look nothing alike (Max 12-22: "I need markedly different covers for my short deep dive
+and my long deep dive on TikTok."):
+- **30-second cut**: the house cover, face and words from the cold open speaker (Max 12-21 option A), in
+  `cut30/cover.json`.
+- **Full video**: the number layout, led by the page's played-down count, the title as the question, Trump-style small
+  portraits from `thumbnail.faces`. `tiktok_cover.py production` draws it by itself from production.json `played_down`;
+  a `"tiktok_cover"` block with a `"layout"` key overrides it.
+- Gate: `tiktok_cover.py pair work/tiktok-cover.jpg cut30/tiktok-cover.jpg`, run by `dd30_gate.py --rendered`, fails a
+  pair with the same layout or the same quote. Example: 12-22 Red Cross (`deep-dive-2026-12-22/covers-full-vs-short.jpg`
+  in project files).
 
 ## One-shot
 `tiktok-cover/one-shot-kennedy-homework-style.jpg` (12-20, Kennedy "Biden ate your homework"): a real face on top at a
@@ -69,3 +76,4 @@ fixes the sizes. Rendered with it: `tiktok-cover/good-hegseth-easter.jpg` and `t
 - **C5 Hand-drawn or edited after rendering**: no stamp, or pixels that don't match the stamp.
 - **C6 Same layout three times running**: the grid reads as a bot (Max 12-21). The ledger check fails it.
 - **C7 Paraphrased quote** (12-21 split mock-up: "some are going to topple" for "there are some that are going to topple"): `quote` must be word for word from `said`.
+- **C8 Full video and 30-second cut with the same cover** (12-22 Red Cross: both DeLauro, both "They're basically stealing this building."): two posts, one look. `pair` fails it.
