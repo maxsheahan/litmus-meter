@@ -154,9 +154,10 @@ Everything below must be uploaded by 09:30 Pacific.
    (`pipeline/headlines/polish.py`). On a failure fix production.json, never the tools, and re-run from that step with `--from N`, at most twice,
    then ALERT with the step. LOOK at the stills in `$R/work/stills`. Grade it by `plugins/litmus/skills/headlines-video/rubric.md`; only an A uploads.
 2. Output: `$R/work/final.mp4`, `$R/work/thumb.jpg` (thumb_card's stamped render, the punchline gate runs inside it),
-   `$R/work/tiktok-cover.jpg` (the TikTok cover: 1080x1440 house cover, render.mjs draws it with `$X/tiktok_cover.py production`
-   from production.json `"tiktok_cover"` {photo, name, source, quote, question} or else cold_open still/quote/label/source and a
-   title ending in "?", with the "Daily Deep Dive" tag (Max 12-21 picked it); polish gates it; Max 2026-12-21, `pipeline/examples/tiktok-cover.md`), `$R/review/caption.txt`. Credits: add every line of `$R/credits.json` to the description as "Photos: ...".
+   `$R/work/tiktok-cover.jpg` (the TikTok cover: 1080x1440, render.mjs draws it with `$X/tiktok_cover.py production`: the number layout led by
+   production.json `played_down` and the title, with the "Daily Deep Dive" tag, so it looks nothing like the 30-second cut's
+   cold-open cover (Max 12-22: "markedly different covers for my short deep dive and my long deep dive"); a `"tiktok_cover"`
+   block with `"layout"` overrides it; polish gates it; `pipeline/examples/tiktok-cover.md`), `$R/review/caption.txt`. Credits: add every line of `$R/credits.json` to the description as "Photos: ...".
    For the paper's page the card image is `ffmpeg -i $R/work/thumb.jpg -vf scale=540:960 $R/thumb-540.jpg` (never a frame of the video).
 3. Punchline, never a summary (Max 2026-12-18; gate `$X/punchline_gate.mjs`, run by `thumb_card.mjs`): the thumbnail hook, title, caption line 1 and description line 2 pass
    `python3 $X/punch_text.py package.json` (add `"transcript"` and, for a hook, `"punch"`).

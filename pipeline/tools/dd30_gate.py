@@ -351,6 +351,11 @@ def check_render(run, plan, dur=duration, levels=levels_db):
     # question layout, drawn by tiktok_cover.py. A 9:16 cover is letterboxed and cut by TikTok's cover editor.
     for e in tiktok_cover.check_for_cut(os.path.join(d, 'tiktok-cover.jpg')):
         p.append(f'cut30/tiktok-cover.jpg: {e}')
+    # Max 12-22: "markedly different covers for my short deep dive and my long deep dive on TikTok."
+    full = os.path.join(run, 'work', 'tiktok-cover.jpg')
+    if os.path.isfile(full) and os.path.isfile(os.path.join(d, 'tiktok-cover.jpg')):
+        for e in tiktok_cover.pair_errors(full, os.path.join(d, 'tiktok-cover.jpg')):
+            p.append(f'covers: {e}')
     # Music crossfades at every cut point, and the render has no abrupt jumps there (Max 12-21 on the first
     # "A+" cut: "This is terrible. It just jumps in there. The narrator." / "how did this get to be an A+?").
     m = plan.get('music') or {}
