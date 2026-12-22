@@ -22,6 +22,8 @@ def fake_cover(path, **over):
     st = {"spec": tc.SPEC, "size": [tc.W, tc.H], "face": {"h": tc.FACE_H, "top": tc.FACE_TOP, "cx": tc.FACE_CX, "scale": 0.4},
           "name_px": tc.NAME_PX, "quote_px": 96, "quote_lines": 1, "question_px": tc.QUESTION_PX, "question_lines": 1,
           "boxes": {"name": [70, 955, 600, 990], "quote": [70, 1015, 600, 1119], "question": [70, 1147, 800, 1197]},
+          "text": {"name": "PETE HEGSETH · ON X", "quote": "\u201cWake up.\u201d", "question": "Who dropped Easter in Minnesota?"},
+          "story": {"who": ["Hegseth"], "what": ["Easter"]},
           "dhash": tc.dhash(Image.open(path).convert("RGB"))}
     st.update(over)
     json.dump(st, open(path + ".stamp.json", "w"))
@@ -37,7 +39,8 @@ def portrait(path, w=1200, h=1500):
 def cfg(tmp_path, **over):
     portrait(tmp_path / "face.jpg")
     d = {"photo": "face.jpg", "face": {"cx": 600, "top": 150, "chin": 650}, "name": "Pete Hegseth", "source": "On X",
-         "quote": "Wake up.", "said": "Wake up.", "question": "Who dropped Easter in Minnesota?"}
+         "quote": "Wake up.", "said": "Wake up.", "question": "Who dropped Easter in Minnesota?",
+         "story": {"who": ["Hegseth"], "what": ["Easter", "Minnesota"]}}
     d.update(over)
     p = tmp_path / "cover.json"
     p.write_text(json.dumps(d))
@@ -80,10 +83,11 @@ def test_face_size_or_text_size_off_spec_fails(tmp_path):
 
 def test_input_errors():
     assert "photo missing" in tc.errors_in({"name": "a", "source": "b", "quote": "q", "question": "q?"})
-    assert tc.errors_in({"photo": "x", "name": "a", "source": "b", "quote": "q", "said": "q", "question": "q?"}) == []  # face is optional (detector)
+    assert tc.errors_in({"photo": "x", "name": "a", "source": "b", "quote": "q", "said": "q", "question": "q?",
+                         "story": {"who": ["a"], "what": ["q"]}}) == []  # face is optional (detector)
     assert any("quote marks" in x for x in tc.errors_in({"photo": "x", "face": {"cx": 1, "top": 1, "chin": 100}, "name": "a", "source": "b", "quote": '"Wake up."', "question": "q?"}))
     assert any("end with ?" in x for x in tc.errors_in({"photo": "x", "face": {"cx": 1, "top": 1, "chin": 100}, "name": "a", "source": "b", "quote": "q", "question": "q"}))
-    assert tc.errors_in({"photo": "x", "name": "a", "source": "b", "quote": "", "question": ""}) == ["quote missing", "question missing"]
+    assert tc.errors_in({"photo": "x", "name": "a", "source": "b", "quote": "", "question": "", "story": {"who": ["a"], "what": ["b"]}}) == ["quote missing", "question missing"]
     assert any("said" in x for x in tc.errors_in({"photo": "x", "name": "a", "source": "b", "quote": "q", "question": "q?"}))
 
 
@@ -181,12 +185,12 @@ def test_three_layouts_render_on_spec_and_do_not_repeat(tmp_path):
     portrait(tmp_path / "b.jpg", w=1600, h=2000)
     F_ = {"cx": 800, "top": 150, "chin": 650}
     covers = {
-        "split": {"layout": "split", "question": "War, or a deal?", "sides": [
+        "split": {"layout": "split", "question": "War, or a deal?", "story": {"who": ["Trump", "D\u00edaz-Canel"], "what": ["topple"]}, "sides": [
             {"photo": "a.jpg", "face": F_, "name": "Trump", "quote": "\u2026going to topple", "said": "there are some that are going to topple."},
             {"photo": "b.jpg", "face": F_, "name": "D\u00edaz-Canel", "quote": "hell on earth for any invader", "said": "hell on earth for any invader."}]},
-        "quote": {"layout": "quote", "photo": "b.jpg", "face": F_, "name": "Miguel D\u00edaz-Canel", "role": "Cuba's president, Dec. 19",
+        "quote": {"layout": "quote", "story": {"who": ["D\u00edaz-Canel"], "what": ["invader"]}, "photo": "b.jpg", "face": F_, "name": "Miguel D\u00edaz-Canel", "role": "Cuba's president, Dec. 19",
                   "quote": "hell on earth for any invader", "said": "hell on earth for any invader."},
-        "number": {"layout": "number", "count": {"n": 3, "of": 30}, "count_text": "Only 3 of 30 reports mention the release of the prisoners",
+        "number": {"layout": "number", "story": {"who": ["Trump"], "what": ["Cuba", "prisoners"]}, "count": {"n": 3, "of": 30}, "count_text": "Only 3 of 30 reports mention the release of the prisoners",
                    "line": "reports mention that Cuba pardoned 709 prisoners.", "faces": [{"photo": "a.jpg", "face": F_, "name": "Trump"}]},
     }
     outs = {}
@@ -240,7 +244,7 @@ def test_pair_must_differ(tmp_path):
 def test_tag_on_an_alt_layout(tmp_path):
     portrait(tmp_path / "a.jpg", w=1600, h=2000)
     d = {"layout": "number", "tag": "Daily Deep Dive", "count": {"n": 7, "of": 18}, "count_text": "7 of 18 reports played something down.",
-         "line": "reports played something down.", "faces": [{"photo": "a.jpg", "face": {"cx": 800, "top": 150, "chin": 650}, "name": "Trump"}]}
+         "line": "reports played down the Red Cross sale.", "story": {"who": ["Trump"], "what": ["Red Cross"]}, "faces": [{"photo": "a.jpg", "face": {"cx": 800, "top": 150, "chin": 650}, "name": "Trump"}]}
     p = tmp_path / "n.json"
     p.write_text(json.dumps(d))
     out = str(tmp_path / "n.jpg")
@@ -250,3 +254,34 @@ def test_tag_on_an_alt_layout(tmp_path):
     d["tag"] = "Breaking"
     p.write_text(json.dumps(d))
     assert tc.render(str(p), out) != []
+
+
+def test_rubric_fails_the_teaser_cover_and_passes_a_plain_one():
+    # Max 12-22: "It doesn't mention the Red Cross, doesn't mention Trump, doesn't mention his library. It just says,
+    # what does your feed tell you?" (draft-v3 cover: quote layout, "Did your feed tell you?", "The other number")
+    bad = {"layout": "quote", "text": {"name": "The other number", "role": "Only 1 of the top 10 told you",
+                                       "quote": "Did your feed tell you?"},
+           "story": {"who": ["Trump"], "what": ["Red Cross", "library"]}}
+    e = tc.rubric(bad)
+    assert any(x.startswith("R1") for x in e) and any(x.startswith("R3") for x in e) and any(x.startswith("R4") for x in e)
+    good = {"layout": "split", "text": {"question": "Trump's library is buying the Red Cross building", "sub": "What 9 of 10 top TikToks left out",
+                                        "sides": [{"name": "Trump", "quote": ""}, {"name": "Red Cross HQ", "quote": "", "kind": "place"}]},
+            "story": {"who": ["Trump"], "what": ["Red Cross", "library"]}}
+    assert tc.rubric(good) == []
+    named_only = dict(good, story={"who": ["Trump", "DeLauro"], "what": ["Red Cross"]})
+    assert any("R1" in x for x in tc.rubric(named_only))
+    place_label = dict(good, story={"who": ["Cross"], "what": ["Red Cross"]})
+    assert any(x.startswith("R2") for x in tc.rubric(place_label))
+    assert "no story" in tc.rubric({"layout": "house", "text": {}})[0]
+
+
+@needs_fonts
+def test_quick_cover_in_one_command(tmp_path, monkeypatch):
+    portrait(tmp_path / "a.jpg", w=1600, h=2000)
+    monkeypatch.setattr(tc, "auto_face", lambda im: {"cx": 800, "top": 150, "chin": 650})
+    Image.new("RGB", (1280, 996), (200, 200, 210)).save(tmp_path / "b.jpg")
+    out = str(tmp_path / "q.jpg")
+    assert tc.main(["quick", out, "--headline", "Trump's library is buying the Red Cross building", "--who", "Trump",
+                    "--photo", str(tmp_path / "a.jpg"), "--picture", str(tmp_path / "b.jpg"), "--picture-name", "Red Cross HQ",
+                    "--what", "Red Cross", "--what", "library", "--sub", "What 9 of 10 top TikToks left out"]) == 0
+    assert tc.check(out) == []

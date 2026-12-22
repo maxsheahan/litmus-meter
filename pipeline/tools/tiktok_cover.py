@@ -130,13 +130,21 @@ def verbatim_errors(quote, said, who="quote"):
     return [f'{who}: "{b}" is not word for word in what was said ("{said}")' for b in bad]
 
 
+def story_errors(d):
+    st = d.get("story") or {}
+    if not (isinstance(st.get("who"), list) and st["who"] and isinstance(st.get("what"), list) and st["what"]):
+        return ['story missing: cover.json needs "story": {"who": [last names of the people], "what": [the thing, in '
+                'plain words, e.g. "Red Cross", "library"]}; the cover rubric checks the cover shows them']
+    return []
+
+
 def errors_in(d):
     lay = d.get("layout", "house")
     if lay not in LAYOUTS:
         return [f"layout must be one of {', '.join(LAYOUTS)}"]
     if lay != "house":
-        return alt_errors(d)
-    e = []
+        return story_errors(d) + alt_errors(d)
+    e = story_errors(d)
     for k in ("photo", "name", "source", "quote", "question"):
         if not str(d.get(k) or "").strip():
             e.append(f"{k} missing")
@@ -261,7 +269,7 @@ def render(cfg_path, out, fonts=None):
     stamp = {"spec": SPEC, "layout": "house", "said": d.get("said"), "size": [W, H], "face": {"h": FACE_H, "top": FACE_TOP, "cx": FACE_CX, "scale": round(s, 4),
                                                       "from": "cover.json" if d.get("face") else "detector"},
              "tag": d.get("tag") or None, "name_px": NAME_PX, "quote_px": qpx, "quote_lines": len(ql), "question_px": QUESTION_PX,
-             "question_lines": len(al), "boxes": boxes, "text": {"name": name, "quote": quote, "question": d["question"].strip()},
+             "question_lines": len(al), "boxes": boxes, "text": {"name": name, "quote": quote, "question": d["question"].strip()}, "story": d.get("story"),
              "dhash": dhash(Image.open(out))}
     json.dump(stamp, open(out + ".stamp.json", "w"), indent=1)
     return []
@@ -295,6 +303,65 @@ def check_for_cut(path):
     return check(path, recent_layouts=() if tag else ledger_layouts())
 
 
+VAGUE = re.compile(r"\byour (feed|news|timeline|fyp|for you page)\b|\bthe other (number|side)\b|\bthis story\b|"
+                   r"\bwhat (they|nobody|no one) (told|tells|tell) you\b|\byou won.?t believe\b|\bleft out\b|\bthe truth\b", re.I)
+
+
+def _shown(st):
+    """(every string drawn on the cover, the picture labels, the lead line) from a stamp."""
+    T, lay = st.get("text") or {}, st.get("layout", "house")
+    if lay == "split":
+        sides = T.get("sides") or []
+        labels = [x.get("name", "") for x in sides if x.get("kind", "person") != "place"]
+        shown = [x.get(k, "") for x in sides for k in ("name", "quote")] + [T.get("question", ""), T.get("sub", "")]
+        lead = T.get("question", "")
+    elif lay == "number":
+        labels = list(T.get("faces") or [])
+        c = T.get("count") or {}
+        shown = labels + [T.get("line", ""), f"{c.get('n')} of {c.get('of')}"]
+        lead = T.get("line", "")
+    elif lay == "quote":
+        labels = [T.get("name", "")]
+        shown = [T.get(k, "") for k in ("name", "role", "quote")]
+        lead = T.get("quote", "")
+    else:
+        labels = [T.get("name", "")]
+        shown = [T.get(k, "") for k in ("name", "quote", "question")]
+        lead = T.get("quote", "")
+    return shown, labels, lead
+
+
+def rubric(st):
+    """The cover rubric (Max 12-22: "we need a rubric for our covers because that one sucks. It doesn't mention the Red
+    Cross, doesn't mention Trump, doesn't mention his library."). A stranger scrolling past must tell from the cover
+    alone who the story is about and what happened. Every row must pass:
+      R1 who named      every story.who name is written on the cover
+      R2 who pictured   every story.who name labels a face on the cover (a photo of them, not just the name)
+      R3 what named     every story.what term is written on the cover
+      R4 lead is plain  the biggest line is not a vague teaser ("Did your feed tell you?", "the other number") unless
+                        it names the who or the what itself
+    Returns a list of failed rows (empty = pass)."""
+    story = st.get("story") or {}
+    if not story.get("who") or not story.get("what"):
+        return ["rubric: the stamp has no story {who, what}: re-render with cover.json \"story\" (examples/tiktok-cover.md)"]
+    shown, labels, lead = _shown(st)
+    text = " " + _norm(" ".join(shown)) + " "
+    lab = " " + _norm(" ".join(labels)) + " "
+    e = []
+    for w in story["who"]:
+        if f" {_norm(w)} " not in text:
+            e.append(f"R1 who named: '{w}' is not written on the cover")
+        elif f" {_norm(w)} " not in lab:
+            e.append(f"R2 who pictured: '{w}' labels no face on the cover: show their photo")
+    for w in story["what"]:
+        if f" {_norm(w)} " not in text:
+            e.append(f"R3 what named: '{w}' is not written on the cover: say what the story is about in plain words")
+    terms = [_norm(x) for x in story["who"] + story["what"]]
+    if VAGUE.search(lead or "") and not any(f" {t} " in f" {_norm(lead)} " for t in terms):
+        e.append(f"R4 lead is plain: '{lead}' is a teaser a stranger can't place: lead with who and what")
+    return e
+
+
 def check(path, stamp_path=None, recent=(), recent_layouts=()):
     """Reasons the cover is off-spec (empty = on spec). recent: the last posted covers (newest first); the layout may
     not repeat either of the last two."""
@@ -318,6 +385,7 @@ def check(path, stamp_path=None, recent=(), recent_layouts=()):
     if bits > DHASH_MAX:
         e.append(f"the pixels don't match the stamp ({bits} of 256 bits differ): the cover was edited after rendering")
     lay = st.get("layout", "house")
+    e += rubric(st)
     for r in list(recent)[:2]:
         rs = r + ".stamp.json" if not r.endswith(".json") else r
         rl = json.load(open(rs)).get("layout", "house") if os.path.isfile(rs) else None
@@ -368,14 +436,17 @@ def alt_errors(d):
         S = d.get("sides") or []
         if len(S) != 2:
             return ["split needs sides: two of {photo, name, quote, said}"]
+        if all(x.get("kind") == "place" for x in S):
+            e.append("split needs at least one person side (a face)")
         for i, x in enumerate(S):
-            for k in ("photo", "name", "quote"):
+            for k in ("photo", "name") + (() if d.get("sub") else ("quote",)):
                 if not str(x.get(k) or "").strip():
                     e.append(f"side {i}: {k} missing")
-            e += verbatim_errors(x.get("quote", ""), x.get("said"), f"side {i} quote")
+            if str(x.get("quote") or "").strip():
+                e += verbatim_errors(x.get("quote", ""), x.get("said"), f"side {i} quote")
         q = str(d.get("question") or "").strip()
-        if not q.endswith("?"):
-            e.append("split needs the question (ends with ?) for the band")
+        if not q or (not q.endswith("?") and not d.get("sub")):
+            e.append("split needs the question (ends with ?) for the band, or a headline plus a sub line")
     elif lay == "quote":
         for k in ("photo", "name", "role", "quote"):
             if not str(d.get(k) or "").strip():
@@ -444,6 +515,9 @@ def render_alt(d, base, out, fonts=None):
         return [f"photo {x} not found"]
     faces = []
     for i, src in enumerate(srcs):
+        if lay == "split" and d["sides"][i].get("kind") == "place":
+            faces.append(None)  # a building or place (12-22 Red Cross HQ): fills its half, centred on "focus"
+            continue
         given = (d["sides"][i] if lay == "split" else d if lay == "quote" else d["faces"][i]).get("face")
         f = given or auto_face(src)
         if not f:
@@ -452,26 +526,45 @@ def render_alt(d, base, out, fonts=None):
     if lay == "split":
         im = Image.new("RGB", (W, H), INK)
         fh = next((x for x in range(SPLIT_FACE_MIN, SPLIT_FACE_MAX + 1, 5)
-                   if all(_face_fit(s_, f_, SPLIT_W, SPLIT_H, SPLIT_EYE, x) for s_, f_ in zip(srcs, faces))), None)
+                   if all(_face_fit(s_, f_, SPLIT_W, SPLIT_H, SPLIT_EYE, x) for s_, f_ in zip(srcs, faces) if f_)), None)
         if fh is None:
             return [f"split: the photos are too tight to fill their halves with the heads at most {SPLIT_FACE_MAX} px: use wider frames"]
         for i, (s_, f_) in enumerate(zip(srcs, faces)):
-            sc, ox, oy = _face_fit(s_, f_, SPLIT_W, SPLIT_H, SPLIT_EYE, fh)
+            if f_:
+                sc, ox, oy = _face_fit(s_, f_, SPLIT_W, SPLIT_H, SPLIT_EYE, fh)
+            else:
+                fc = d["sides"][i].get("focus") or {"cx": s_.width / 2, "cy": s_.height / 2}
+                sc = max(SPLIT_W / s_.width, SPLIT_H / s_.height) * float(d["sides"][i].get("zoom", 1))
+                ox = min(0, max(SPLIT_W - s_.width * sc, SPLIT_W / 2 - fc["cx"] * sc))
+                oy = min(0, max(SPLIT_H - s_.height * sc, SPLIT_EYE - fc["cy"] * sc))
             panel = Image.new("RGB", (SPLIT_W, SPLIT_H))
             panel.paste(s_.resize((round(s_.width * sc), round(s_.height * sc)), Image.LANCZOS), (round(ox), round(oy)))
-            im.paste(ImageOps.grayscale(panel).convert("RGB"), (i * SPLIT_W, 0))
+            im.paste(panel if d.get("color") else ImageOps.grayscale(panel).convert("RGB"), (i * SPLIT_W, 0))
         dr = ImageDraw.Draw(im)
         dr.rectangle([SPLIT_W - 4, 0, SPLIT_W + 4, SPLIT_H], fill=ORANGE)
         q = d["question"].strip().upper()
-        px = SPLIT_BAND_PX
-        while px > 72 and dr.textlength(q, font=font("ExtraBold", px, fonts)) > 980:
-            px -= 4
-        if dr.textlength(q, font=font("ExtraBold", px, fonts)) > 980:
-            return [f"split: the question '{q}' doesn't fit the band at 72 px: shorten it"]
+        # One line from 112 down to 72 px; a longer question (one that names who and what, the cover rubric) takes
+        # two lines from 92 down to 64 px.
+        bl = None
+        for px in range(SPLIT_BAND_PX, 71, -4):
+            if dr.textlength(q, font=font("ExtraBold", px, fonts)) <= 980:
+                bl = [q]
+                break
+        if not bl:
+            for px in range(92, 55, -4):
+                ls_ = wrap(dr, q, font("ExtraBold", px, fonts), 980)
+                if len(ls_) == 2 and fits(dr, ls_, font("ExtraBold", px, fonts), 980):
+                    bl = ls_
+                    break
+        if not bl:
+            return [f"split: the question '{q}' doesn't fit the band on 2 lines at 56 px: shorten it"]
         band = Image.new("RGBA", (1300, 230), ORANGE + (255,))
         bd = ImageDraw.Draw(band)
         bf = font("ExtraBold", px, fonts)
-        bd.text(((1300 - bd.textlength(q, font=bf)) / 2, (230 - px) / 2 - 10), q, font=bf, fill=INK)
+        lh = round(px * 1.05)
+        y0 = (230 - lh * len(bl)) / 2 - 8
+        for j, l in enumerate(bl):
+            bd.text(((1300 - bd.textlength(l, font=bf)) / 2, y0 + j * lh), l, font=bf, fill=INK)
         band = band.rotate(4, expand=True, resample=Image.BICUBIC)
         im.paste(band, (-110, SPLIT_BAND_Y), band)
         boxes["band"] = [0, SPLIT_BAND_Y, W, SPLIT_BAND_Y + band.height]
@@ -482,6 +575,8 @@ def render_alt(d, base, out, fonts=None):
             nx = 1020 - dr.textlength(nm, font=nf) if right else 60
             dr.text((nx, SPLIT_NAME_Y), nm, font=nf, fill=WHITE)
             boxes[f"name{i}"] = _box(dr, (nx, SPLIT_NAME_Y), nm, nf)
+            if not str(x.get("quote") or "").strip():
+                continue
             lines = wrap(dr, f"\u201c{x['quote'].strip()}\u201d", qf, 440)
             if len(lines) > 2:
                 return [f"side {i}: the quote runs past 2 lines at {SPLIT_Q_PX} px: use a shorter verbatim fragment (… marks a cut)"]
@@ -489,8 +584,23 @@ def render_alt(d, base, out, fonts=None):
                 lx = 1020 - dr.textlength(l, font=qf) if right else 60
                 dr.text((lx, SPLIT_NAME_Y + 75 + j * 48), l, font=qf, fill=CREAM)
                 boxes[f"quote{i}_{j}"] = _box(dr, (lx, SPLIT_NAME_Y + 75 + j * 48), l, qf)
-        sizes = {"face_h": fh, "eye": SPLIT_EYE, "band_px": px, "name_px": SPLIT_NAME_PX, "quote_px": SPLIT_Q_PX}
-        text = {"sides": [{"name": x["name"], "quote": x["quote"], "said": x.get("said")} for x in d["sides"]], "question": d["question"]}
+        if d.get("sub"):
+            # one plain line under the names (12-22 Red Cross: "What 9 of 10 top TikToks left out")
+            sub, sf = d["sub"].strip(), None
+            for spx, nl in [(x, 1) for x in range(64, 43, -4)] + [(x, 2) for x in range(64, 39, -4)]:
+                sl = wrap(dr, sub, font("ExtraBold", spx, fonts), 960)
+                if len(sl) <= nl and fits(dr, sl, font("ExtraBold", spx, fonts), 960):
+                    sf = font("ExtraBold", spx, fonts)
+                    break
+            if not sf:
+                return ["split: sub doesn't fit 2 lines at 40 px: shorten it"]
+            for j, l in enumerate(sl):
+                lx = (W - dr.textlength(l, font=sf)) / 2
+                dr.text((lx, 1215 + j * round(spx * 1.12)), l, font=sf, fill=ORANGE)
+                boxes[f"sub{j}"] = _box(dr, (lx, 1215 + j * round(spx * 1.12)), l, sf)
+        sizes = {"face_h": fh, "eye": SPLIT_EYE, "band_px": px, "band_lines": len(bl), "name_px": SPLIT_NAME_PX, "quote_px": SPLIT_Q_PX}
+        text = {"sides": [{"name": x["name"], "quote": x.get("quote", ""), "said": x.get("said"), "kind": x.get("kind", "person")} for x in d["sides"]],
+                "question": d["question"], "sub": d.get("sub", "")}
     elif lay == "quote":
         im = Image.new("RGB", (W, H), CREAM)
         dr = ImageDraw.Draw(im)
@@ -581,7 +691,7 @@ def render_alt(d, base, out, fonts=None):
         boxes["tag"] = [x0, TAG_Y, X1, TAG_Y + TAG_H]
     im.save(out, quality=92)
     stamp = {"spec": SPEC, "layout": lay, "ground": GROUND[lay], "size": [W, H], "sizes": sizes, "boxes": boxes,
-             "text": text, "tag": d.get("tag") or None, "dhash": dhash(Image.open(out))}
+             "text": text, "tag": d.get("tag") or None, "story": d.get("story"), "dhash": dhash(Image.open(out))}
     json.dump(stamp, open(out + ".stamp.json", "w"), indent=1, ensure_ascii=False)
     return []
 
@@ -599,7 +709,8 @@ def alt_check(st):
         if not SPLIT_FACE_MIN <= S.get("face_h", 0) <= SPLIT_FACE_MAX or S.get("eye") != SPLIT_EYE:
             e.append(f"split faces must share one head size {SPLIT_FACE_MIN}-{SPLIT_FACE_MAX} px on the eye line y {SPLIT_EYE}")
         for i, x in enumerate(T.get("sides") or []):
-            e += verbatim_errors(x.get("quote"), x.get("said"), f"side {i} quote")
+            if x.get("quote"):
+                e += verbatim_errors(x.get("quote"), x.get("said"), f"side {i} quote")
     elif lay == "quote":
         if not QUOTE_WORDS_MIN <= S.get("words_px", 0) <= QUOTE_WORDS_MAX:
             e.append(f"quote words must be {QUOTE_WORDS_MIN}-{QUOTE_WORDS_MAX} px")
@@ -651,6 +762,8 @@ def from_production(prod_path):
          "source": src, "quote": " ".join(str(co.get("quote") or "").split()),
          "said": " ".join(str(co.get("said") or co.get("quote") or "").split()),
          "question": title if title.strip().endswith("?") else ""}
+    d["story"] = {"who": [d["name"].split()[-1]] if d["name"].strip() else [],
+                  "what": [title.rstrip("?").strip()] if title else []}
     d.update(tc)
     base = os.path.dirname(os.path.abspath(prod_path))
     pd = P.get("played_down") or {}
@@ -662,7 +775,9 @@ def from_production(prod_path):
             line += " " + title
         d = {"layout": "number", "tag": "Daily Deep Dive", "count": {"n": pd["n"], "of": pd["of"]},
              "count_text": f"{pd['n']} of {pd['of']} reports played something down.", "line": line,
-             "faces": [{"photo": f["photo"], "name": str(f["name"]).split()[-1]} for f in faces[:2]]}
+             "faces": [{"photo": f["photo"], "name": str(f["name"]).split()[-1]} for f in faces[:2]],
+             "story": tc.get("story") or {"who": [str(f["name"]).split()[-1] for f in faces[:2]],
+                                          "what": [title.rstrip("?").strip()] if title else []}}
         for f in d["faces"]:
             if not os.path.isabs(f["photo"]):
                 f["photo"] = os.path.join(base, f["photo"])
@@ -678,12 +793,42 @@ def main(argv=None):
     r = sub.add_parser("render"); r.add_argument("cfg"); r.add_argument("out"); r.add_argument("--fonts")
     c = sub.add_parser("check"); c.add_argument("cover"); c.add_argument("--stamp")
     c.add_argument("--recent", nargs="*", default=[], help="the last posted covers, newest first")
+    rb = sub.add_parser("rubric", help="the cover rubric rows for a rendered cover"); rb.add_argument("cover")
     c.add_argument("--ledger", action="store_true", help="refuse a layout used by either of the last two covers in pipeline/ledger/tiktok-covers.json")
     rc = sub.add_parser("record"); rc.add_argument("cover"); rc.add_argument("--id", required=True); rc.add_argument("--day", required=True)
     pa = sub.add_parser("pair", help="a Deep Dive's full-video and 30-second covers must differ")
     pa.add_argument("full"); pa.add_argument("cut")
+    qk = sub.add_parser("quick", help="the one-minute cover: plain headline, the named person, a recognizable picture")
+    qk.add_argument("out"); qk.add_argument("--headline", required=True, help="plain words: who did what to what")
+    qk.add_argument("--who", required=True, help="the person's name as printed under their photo, e.g. Trump")
+    qk.add_argument("--photo", required=True, help="the person's photo (official portrait or a footage frame)")
+    qk.add_argument("--picture", required=True, help="the second picture: the place or thing, or a second person")
+    qk.add_argument("--picture-name", required=True, help="its label, e.g. 'Red Cross HQ'")
+    qk.add_argument("--person2", action="store_true", help="the second picture is a person (face-matched)")
+    qk.add_argument("--what", action="append", required=True, help="a story term the headline must carry (repeat)")
+    qk.add_argument("--sub", default="", help="one short line under the names")
+    qk.add_argument("--fonts")
     pr = sub.add_parser("production"); pr.add_argument("prod"); pr.add_argument("out"); pr.add_argument("--fonts")
     a = ap.parse_args(argv)
+    if a.cmd == "quick":
+        side2 = {"photo": os.path.abspath(a.picture), "name": a.picture_name}
+        if not a.person2:
+            side2["kind"] = "place"
+        d = {"layout": "split", "color": True, "question": a.headline, "sub": a.sub,
+             "story": {"who": [a.who.split()[-1]] + ([a.picture_name.split()[-1]] if a.person2 else []), "what": a.what},
+             "sides": [{"photo": os.path.abspath(a.photo), "name": a.who}, side2]}
+        if not d["sub"] and not a.headline.strip().endswith("?"):
+            d["question"] = a.headline.strip().rstrip(".") + "?"
+        cfg = a.out + ".cover.json"
+        json.dump(d, open(cfg, "w"), indent=1, ensure_ascii=False)
+        errs = render(cfg, a.out, a.fonts) or check(a.out)
+        print("OFF-SPEC: " + " | ".join(errs) if errs else f"ok: {a.out} (cover.json beside it)")
+        return 1 if errs else 0
+    if a.cmd == "rubric":
+        st = json.load(open(a.cover + ".stamp.json")) if os.path.isfile(a.cover + ".stamp.json") else {}
+        e = rubric(st) if st else ["no stamp: render the cover with tiktok_cover.py"]
+        print("\n".join(e) if e else "PASS R1 who named, R2 who pictured, R3 what named, R4 lead is plain")
+        return 1 if e else 0
     if a.cmd == "pair":
         e = pair_errors(a.full, a.cut)
         print("\n".join(e) if e else "ok: the two covers differ")
