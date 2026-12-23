@@ -232,7 +232,7 @@ def build(prod, voice, meta):
                           "tout": payoff_t - 0.05, "fx": "up", "center": False})
         beats.append({"id": sid, "start": S["start"], "end": S["end"], "items": items, **({"who": int(b.get("who", 1))} if sid == "facts" else {})})
     so = segs["signoff"]
-    pay = {"lines": closing["payoff"]["lines"], "hot": closing["payoff"].get("hot", len(closing["payoff"]["lines"]) - 1), "tin": payoff_t, "tout": round(so["start"] + 0.1, 3)}  # held into the sign-off's first frames: no empty frame
+    pay = {"lines": closing["payoff"]["lines"], "hot": closing["payoff"].get("hot", len(closing["payoff"]["lines"]) - 1), "tin": payoff_t, "tout": round(so["start"] + 0.034, 3)}  # one frame into the sign-off: no empty frame, and no payoff under the LITMUS mark (12-23)
     echo = None
     if closing.get("echo"):
         e = closing["echo"]

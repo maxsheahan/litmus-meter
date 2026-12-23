@@ -1,0 +1,1049 @@
+{
+ "total": 75.354,
+ "beats_total": 114,
+ "bt": 0.661,
+ "b0": 0.465,
+ "stack": [
+  270,
+  1310
+ ],
+ "x0": 60,
+ "w": 800,
+ "opening": {
+  "end": 5.949,
+  "thumb_t": 5.649,
+  "hook_in": 2.692,
+  "hook_text": "One story. 43 reports."
+ },
+ "segs": {
+  "b0": {
+   "start": 0.0,
+   "vs": 1.322,
+   "end": 5.949,
+   "secs": 3.543,
+   "beats_at": 0
+  },
+  "facts": {
+   "start": 5.949,
+   "vs": 6.249,
+   "end": 25.118,
+   "secs": 17.899,
+   "beats_at": 9
+  },
+  "b2": {
+   "start": 25.118,
+   "vs": 25.418,
+   "end": 29.745,
+   "secs": 3.709,
+   "beats_at": 38
+  },
+  "b1": {
+   "start": 29.745,
+   "vs": 30.045,
+   "end": 42.965,
+   "secs": 12.066,
+   "beats_at": 45
+  },
+  "b4": {
+   "start": 42.965,
+   "vs": 43.265,
+   "end": 50.236,
+   "secs": 6.437,
+   "beats_at": 65
+  },
+  "b3": {
+   "start": 50.236,
+   "vs": 50.536,
+   "end": 58.168,
+   "secs": 6.639,
+   "beats_at": 76
+  },
+  "b5": {
+   "start": 58.168,
+   "vs": 58.468,
+   "end": 63.456,
+   "secs": 4.395,
+   "beats_at": 88
+  },
+  "signoff": {
+   "start": 63.456,
+   "vs": 63.756,
+   "end": 75.354,
+   "secs": 10.068,
+   "beats_at": 96
+  }
+ },
+ "beats": [
+  {
+   "id": "facts",
+   "start": 5.949,
+   "end": 25.118,
+   "items": [
+    {
+     "tin": 5.949,
+     "tout": 11.669,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "Gadi Eisenkot is Israel's prime minister. A former army chief, he was sworn in on Dec. 10, replacing Netanyahu.",
+     "cite": ""
+    },
+    {
+     "tin": 5.949,
+     "tout": 11.669,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "Donald Trump is the president. He said in November that US military aid to Israel would end.",
+     "cite": ""
+    },
+    {
+     "tin": 5.949,
+     "tout": 11.669,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "Benjamin Netanyahu is the former prime minister, now leading the opposition. Trump says he discussed ending the aid with him.",
+     "cite": ""
+    },
+    {
+     "tin": 11.669,
+     "tout": 18.899,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "On Dec. 22, beside Eisenkot, Trump said Israel does not \u201cexpect to get that money anymore.\u201d He said he discussed it with Netanyahu and with Eisenkot.",
+     "cite": ""
+    },
+    {
+     "tin": 11.669,
+     "tout": 18.899,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "The aid is about $3.8 billion a year. Before the meeting, an official in Eisenkot's office said he would ask Trump not to halt it.",
+     "cite": ""
+    },
+    {
+     "tin": 11.669,
+     "tout": 18.899,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "Eisenkot said aid was not discussed in the meeting and that he would have to speak to Netanyahu to understand what was agreed.",
+     "cite": ""
+    },
+    {
+     "tin": 18.899,
+     "tout": 25.418,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "Trump said there is no immediate plan for action against Iran, and that Netanyahu would not have attacked Iran without the United States.",
+     "cite": ""
+    },
+    {
+     "tin": 18.899,
+     "tout": 25.418,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "Netanyahu says the new government canceled a strike on Iran that he had ordered. Eisenkot's party says no attack was canceled.",
+     "cite": ""
+    }
+   ],
+   "who": 3
+  },
+  {
+   "id": "b2",
+   "start": 25.118,
+   "end": 29.745,
+   "items": [
+    {
+     "tin": 25.118,
+     "tout": 29.745,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "what did Netanyahu agree to before he lost office",
+     "cite": ""
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "start": 29.745,
+   "end": 42.965,
+   "items": [
+    {
+     "tin": 29.745,
+     "tout": 42.965,
+     "fx": "up",
+     "center": false,
+     "kind": "strip",
+     "html": "How hot it ran"
+    },
+    {
+     "tin": 29.745,
+     "tout": 42.965,
+     "fx": "up",
+     "center": false,
+     "kind": "img",
+     "name": "beast",
+     "src": "beast.png",
+     "w": 800,
+     "h": 290.0,
+     "crop": 0.0,
+     "hls": [
+      {
+       "kind": "u",
+       "x": 36.4,
+       "y": 209.7,
+       "w": 345.5,
+       "h": 44.2,
+       "t": 32.384
+      }
+     ],
+     "minfont": 33.8,
+     "src_w": 1600
+    },
+    {
+     "tin": 34.926,
+     "tout": 42.965,
+     "fx": "up",
+     "center": false,
+     "kind": "img",
+     "name": "blaze",
+     "src": "blaze.png",
+     "w": 800,
+     "h": 328.0,
+     "crop": 0.0,
+     "hls": [
+      {
+       "kind": "u",
+       "x": 36.4,
+       "y": 247.7,
+       "w": 176.6,
+       "h": 44.2,
+       "t": 36.942
+      }
+     ],
+     "minfont": 33.8,
+     "src_w": 1600
+    },
+    {
+     "tin": 38.048,
+     "tout": 42.965,
+     "fx": "up",
+     "center": false,
+     "kind": "img",
+     "name": "examiner",
+     "src": "examiner.png",
+     "w": 800,
+     "h": 268.5,
+     "crop": 0.0,
+     "hls": [],
+     "minfont": 33.8,
+     "src_w": 1600
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "start": 42.965,
+   "end": 50.236,
+   "items": [
+    {
+     "tin": 42.965,
+     "tout": 51.236,
+     "fx": "up",
+     "center": false,
+     "kind": "stat",
+     "html": "5 of 43",
+     "label": "Eisenkot's answer"
+    },
+    {
+     "tin": 47.474,
+     "tout": 51.236,
+     "fx": "up",
+     "center": false,
+     "kind": "strip",
+     "html": "24 of 43 reports played something down"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "start": 50.236,
+   "end": 58.168,
+   "items": [
+    {
+     "tin": 50.236,
+     "tout": 58.168,
+     "fx": "up",
+     "center": false,
+     "kind": "strip",
+     "html": "What the coverage obscured"
+    },
+    {
+     "tin": 50.236,
+     "tout": 54.321,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "Eisenkot said aid was not discussed in the meeting",
+     "cite": ""
+    },
+    {
+     "tin": 54.321,
+     "tout": 58.168,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "he would have to speak to Netanyahu to understand what was agreed",
+     "cite": ""
+    }
+   ]
+  },
+  {
+   "id": "b5",
+   "start": 58.168,
+   "end": 63.456,
+   "items": [
+    {
+     "tin": 58.168,
+     "tout": 60.295,
+     "fx": "up",
+     "center": false,
+     "kind": "strip",
+     "html": "is the aid really over?"
+    }
+   ]
+  }
+ ],
+ "facts_required": true,
+ "length_waiver": null,
+ "polish_required": true,
+ "payoff": {
+  "lines": [
+   "Trump: over.",
+   "Eisenkot:",
+   "ask",
+   "Netanyahu."
+  ],
+  "hot": 3,
+  "tin": 60.345,
+  "tout": 63.49
+ },
+ "echo": {
+  "html": "what he agreed to",
+  "cite": "Gadi Eisenkot, Jerusalem Post",
+  "tin": 61.577,
+  "tout": 63.456
+ },
+ "signoff": {
+  "start": 63.456,
+  "tag": 73.027,
+  "url": 69.669,
+  "dot": 70.79,
+  "lead_end": 69.333,
+  "follow": 71.805,
+  "facts": 73.349
+ },
+ "captions": [
+  {
+   "a": 6.249,
+   "b": 24.148,
+   "t": "He thanked Trump, with no word of the aid. Gadi Eisenkot replaced Benjamin Netanyahu two weeks ago. US military aid is about $3.8 billion a year. An official in his office said he would ask to keep it. But Trump says ending it was Netanyahu's idea.",
+   "w": [
+    [
+     "He",
+     6.249,
+     6.419
+    ],
+    [
+     "thanked",
+     6.419,
+     6.871
+    ],
+    [
+     "Trump,",
+     6.871,
+     7.267
+    ],
+    [
+     "with",
+     7.473,
+     7.776
+    ],
+    [
+     "no",
+     7.776,
+     7.958
+    ],
+    [
+     "word",
+     7.958,
+     8.261
+    ],
+    [
+     "of",
+     8.261,
+     8.443
+    ],
+    [
+     "the",
+     8.443,
+     8.685
+    ],
+    [
+     "aid.",
+     8.685,
+     8.988
+    ],
+    [
+     "Gadi",
+     9.493,
+     9.812
+    ],
+    [
+     "Eisenkot",
+     9.812,
+     10.388
+    ],
+    [
+     "replaced",
+     10.388,
+     10.963
+    ],
+    [
+     "Benjamin",
+     10.963,
+     11.538
+    ],
+    [
+     "Netanyahu",
+     11.538,
+     12.177
+    ],
+    [
+     "two",
+     12.177,
+     12.432
+    ],
+    [
+     "weeks",
+     12.432,
+     12.816
+    ],
+    [
+     "ago.",
+     12.816,
+     13.135
+    ],
+    [
+     "US",
+     13.63,
+     13.886
+    ],
+    [
+     "military",
+     13.886,
+     14.655
+    ],
+    [
+     "aid",
+     14.655,
+     14.996
+    ],
+    [
+     "is",
+     14.996,
+     15.252
+    ],
+    [
+     "about",
+     15.252,
+     15.765
+    ],
+    [
+     "$3.8",
+     15.765,
+     16.192
+    ],
+    [
+     "billion",
+     16.192,
+     16.875
+    ],
+    [
+     "a",
+     16.875,
+     17.046
+    ],
+    [
+     "year.",
+     17.046,
+     17.558
+    ],
+    [
+     "An",
+     17.962,
+     18.108
+    ],
+    [
+     "official",
+     18.108,
+     18.547
+    ],
+    [
+     "in",
+     18.547,
+     18.693
+    ],
+    [
+     "his",
+     18.693,
+     18.888
+    ],
+    [
+     "office",
+     18.888,
+     19.23
+    ],
+    [
+     "said",
+     19.23,
+     19.473
+    ],
+    [
+     "he",
+     19.473,
+     19.619
+    ],
+    [
+     "would",
+     19.619,
+     19.912
+    ],
+    [
+     "ask",
+     19.912,
+     20.107
+    ],
+    [
+     "to",
+     20.107,
+     20.253
+    ],
+    [
+     "keep",
+     20.253,
+     20.497
+    ],
+    [
+     "it.",
+     20.497,
+     20.692
+    ],
+    [
+     "But",
+     21.229,
+     21.477
+    ],
+    [
+     "Trump",
+     21.477,
+     21.85
+    ],
+    [
+     "says",
+     21.85,
+     22.161
+    ],
+    [
+     "ending",
+     22.161,
+     22.595
+    ],
+    [
+     "it",
+     22.595,
+     22.782
+    ],
+    [
+     "was",
+     22.782,
+     23.03
+    ],
+    [
+     "Netanyahu's",
+     23.03,
+     23.775
+    ],
+    [
+     "idea.",
+     23.775,
+     24.148
+    ]
+   ]
+  },
+  {
+   "a": 25.418,
+   "b": 29.127,
+   "t": "So what did Netanyahu agree to before he lost office?",
+   "w": [
+    [
+     "So",
+     25.418,
+     25.624
+    ],
+    [
+     "what",
+     25.624,
+     25.967
+    ],
+    [
+     "did",
+     25.967,
+     26.242
+    ],
+    [
+     "Netanyahu",
+     26.242,
+     26.929
+    ],
+    [
+     "agree",
+     26.929,
+     27.341
+    ],
+    [
+     "to",
+     27.341,
+     27.547
+    ],
+    [
+     "before",
+     27.547,
+     28.028
+    ],
+    [
+     "he",
+     28.028,
+     28.234
+    ],
+    [
+     "lost",
+     28.234,
+     28.578
+    ],
+    [
+     "office?",
+     28.578,
+     29.127
+    ]
+   ]
+  },
+  {
+   "a": 30.045,
+   "b": 42.111,
+   "t": "The Daily Beast ran hot: a disturbingly odd handshake. The Blaze: Netanyahu, thwarted. The Washington Examiner stayed calm: Trump on US aid.",
+   "w": [
+    [
+     "The",
+     30.045,
+     30.336
+    ],
+    [
+     "Daily",
+     30.336,
+     30.773
+    ],
+    [
+     "Beast",
+     30.773,
+     31.21
+    ],
+    [
+     "ran",
+     31.21,
+     31.501
+    ],
+    [
+     "hot:",
+     31.501,
+     31.865
+    ],
+    [
+     "a",
+     32.244,
+     32.384
+    ],
+    [
+     "disturbingly",
+     32.384,
+     33.291
+    ],
+    [
+     "odd",
+     33.291,
+     33.57
+    ],
+    [
+     "handshake.",
+     33.57,
+     34.337
+    ],
+    [
+     "The",
+     34.754,
+     35.026
+    ],
+    [
+     "Blaze:",
+     35.026,
+     35.503
+    ],
+    [
+     "Netanyahu,",
+     35.877,
+     36.742
+    ],
+    [
+     "thwarted.",
+     36.942,
+     37.494
+    ],
+    [
+     "The",
+     37.913,
+     38.148
+    ],
+    [
+     "Washington",
+     38.148,
+     38.794
+    ],
+    [
+     "Examiner",
+     38.794,
+     39.322
+    ],
+    [
+     "stayed",
+     39.322,
+     39.733
+    ],
+    [
+     "calm:",
+     39.733,
+     40.085
+    ],
+    [
+     "Trump",
+     40.423,
+     41.019
+    ],
+    [
+     "on",
+     41.019,
+     41.317
+    ],
+    [
+     "US",
+     41.317,
+     41.615
+    ],
+    [
+     "aid.",
+     41.615,
+     42.111
+    ]
+   ]
+  },
+  {
+   "a": 43.265,
+   "b": 49.702,
+   "t": "Only five of forty-three reports carry Eisenkot's answer. Twenty-four played something down.",
+   "w": [
+    [
+     "Only",
+     43.265,
+     43.6
+    ],
+    [
+     "five",
+     43.6,
+     43.934
+    ],
+    [
+     "of",
+     43.934,
+     44.135
+    ],
+    [
+     "forty-three",
+     44.135,
+     44.938
+    ],
+    [
+     "reports",
+     44.938,
+     45.473
+    ],
+    [
+     "carry",
+     45.473,
+     45.875
+    ],
+    [
+     "Eisenkot's",
+     45.875,
+     46.611
+    ],
+    [
+     "answer.",
+     46.611,
+     47.146
+    ],
+    [
+     "Twenty-four",
+     47.574,
+     48.304
+    ],
+    [
+     "played",
+     48.304,
+     48.729
+    ],
+    [
+     "something",
+     48.729,
+     49.337
+    ],
+    [
+     "down.",
+     49.337,
+     49.702
+    ]
+   ]
+  },
+  {
+   "a": 50.536,
+   "b": 57.175,
+   "t": "So here it is. The aid was not discussed, he said. He has to ask Netanyahu what was agreed.",
+   "w": [
+    [
+     "So",
+     50.536,
+     50.734
+    ],
+    [
+     "here",
+     50.734,
+     51.065
+    ],
+    [
+     "it",
+     51.065,
+     51.263
+    ],
+    [
+     "is.",
+     51.263,
+     51.527
+    ],
+    [
+     "The",
+     51.944,
+     52.194
+    ],
+    [
+     "aid",
+     52.194,
+     52.443
+    ],
+    [
+     "was",
+     52.443,
+     52.693
+    ],
+    [
+     "not",
+     52.693,
+     52.942
+    ],
+    [
+     "discussed,",
+     52.942,
+     53.629
+    ],
+    [
+     "he",
+     53.629,
+     53.816
+    ],
+    [
+     "said.",
+     53.816,
+     54.19
+    ],
+    [
+     "He",
+     54.621,
+     54.808
+    ],
+    [
+     "has",
+     54.808,
+     55.057
+    ],
+    [
+     "to",
+     55.057,
+     55.244
+    ],
+    [
+     "ask",
+     55.244,
+     55.493
+    ],
+    [
+     "Netanyahu",
+     55.493,
+     56.116
+    ],
+    [
+     "what",
+     56.116,
+     56.427
+    ],
+    [
+     "was",
+     56.427,
+     56.677
+    ],
+    [
+     "agreed.",
+     56.677,
+     57.175
+    ]
+   ]
+  },
+  {
+   "a": 58.468,
+   "b": 59.987,
+   "t": "Trump says it's over.",
+   "w": [
+    [
+     "Trump",
+     58.468,
+     58.882
+    ],
+    [
+     "says",
+     58.882,
+     59.228
+    ],
+    [
+     "it's",
+     59.228,
+     59.573
+    ],
+    [
+     "over.",
+     59.573,
+     59.987
+    ]
+   ]
+  },
+  {
+   "a": 63.756,
+   "b": 69.333,
+   "t": "Some headlines are facts. Some are opinions. Litmus shows you which is which.",
+   "w": [
+    [
+     "Some",
+     63.756,
+     64.058
+    ],
+    [
+     "headlines",
+     64.058,
+     64.663
+    ],
+    [
+     "are",
+     64.663,
+     64.905
+    ],
+    [
+     "facts.",
+     64.905,
+     65.328
+    ],
+    [
+     "Some",
+     65.576,
+     65.934
+    ],
+    [
+     "are",
+     65.934,
+     66.221
+    ],
+    [
+     "opinions.",
+     66.221,
+     66.938
+    ],
+    [
+     "Litmus",
+     67.324,
+     67.75
+    ],
+    [
+     "shows",
+     67.75,
+     68.115
+    ],
+    [
+     "you",
+     68.115,
+     68.359
+    ],
+    [
+     "which",
+     68.359,
+     68.724
+    ],
+    [
+     "is",
+     68.724,
+     68.907
+    ],
+    [
+     "which.",
+     68.907,
+     69.333
+    ]
+   ]
+  }
+ ],
+ "captions_from": 5.949,
+ "faces": [
+  {
+   "name": "Gadi Eisenkot",
+   "src": "faces/eisenkot.jpg"
+  },
+  {
+   "name": "Donald Trump",
+   "src": "faces/trump.jpg"
+  },
+  {
+   "name": "Benjamin Netanyahu",
+   "src": "faces/netanyahu.jpg"
+  }
+ ]
+}
