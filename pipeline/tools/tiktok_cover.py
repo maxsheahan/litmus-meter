@@ -58,7 +58,7 @@ NAME_Y, NAME_PX = 950, 44
 QUOTE_Y, QUOTE_BOTTOM, QUOTE_MIN, QUOTE_MAX, QUOTE_LINES, QUOTE_LH = 1015, 1290, 64, 96, 3, 1.08
 QUESTION_GAP, QUESTION_BOTTOM, QUESTION_PX, QUESTION_LINES, QUESTION_LH = 28, 1410, 42, 2, 1.18
 LAYOUTS = ("house", "split", "quote", "number")
-TAG_X, TAG_Y, TAG_PX, TAG_H, TAGS = 70, 48, 34, 58, ("Daily Deep Dive",)
+TAG_X, TAG_Y, TAG_PX, TAG_H, TAGS = 70, 48, 34, 58, ("Daily Deep Dive", "What TikTok left out")
 INK, ORANGE, WHITE, CREAM = (11, 12, 16), (255, 138, 31), (255, 255, 255), (241, 237, 228)
 FONT_DIRS = ["/usr/share/fonts/opentype/inter"]
 DHASH_MAX = 12  # bits of 256 the pixels may drift from the stamp (the project mount re-encodes JPEGs)
@@ -357,6 +357,9 @@ SPLIT_W, SPLIT_H, SPLIT_EYE, SPLIT_FACE_MIN, SPLIT_FACE_MAX = 540, 880, 340, 300
 SPLIT_BAND_Y, SPLIT_BAND_PX, SPLIT_NAME_Y, SPLIT_NAME_PX, SPLIT_Q_PX = 760, 112, 1100, 56, 40
 QUOTE_FACE, QUOTE_WORDS_MAX, QUOTE_WORDS_MIN = 360, 168, 110
 NUMBER_N_PX, NUMBER_LINE_MAX, NUMBER_LINE_MIN = 520, 92, 72
+# quote layout with "missing" (Max 12-23: "The cover doesn't say what TikTok left out"): a full-width series tag, the words
+# smaller, and the left-out fact in an ink panel between the words and the face
+GAP_TAG, MISSING_TAG_PX, MISSING_WORDS_Y, MISSING_PANEL, MISSING_PX, MISSING_FACT_PX = "What TikTok left out", 72, 186, (70, 666, 1010, 1000), 56, 124
 GROUND = {"house": "ink", "split": "ink-bw", "quote": "cream", "number": "orange"}
 
 
@@ -381,6 +384,11 @@ def alt_errors(d):
             if not str(d.get(k) or "").strip():
                 e.append(f"{k} missing")
         e += verbatim_errors(d.get("quote", ""), d.get("said"))
+        m = d.get("missing")
+        if d.get("tag") == GAP_TAG and not m:
+            e.append(f'a "{GAP_TAG}" cover must show the fact that was left out: missing {{lead, fact, note}}')
+        if m and not all(str(m.get(k) or "").strip() for k in ("lead", "fact", "note")):
+            e.append("missing needs lead (who says so), fact (the number) and note (its condition)")
     elif lay == "number":
         c = d.get("count") or {}
         if not (isinstance(c.get("n"), int) and isinstance(c.get("of"), int) and 0 <= c["n"] <= c["of"]):
@@ -494,12 +502,16 @@ def render_alt(d, base, out, fonts=None):
     elif lay == "quote":
         im = Image.new("RGB", (W, H), CREAM)
         dr = ImageDraw.Draw(im)
-        dr.text((50, 20), "\u201c", font=font("ExtraBold", 360, fonts), fill=ORANGE)
-        words, chosen = d["quote"].strip(), None
+        miss = d.get("missing")
+        words, chosen, wy, wbottom = d["quote"].strip(), None, 300, 1000
+        if miss:
+            words, wy, wbottom = f"\u201c{words}\u201d", MISSING_WORDS_Y, MISSING_PANEL[1] - 20
+        else:
+            dr.text((50, 20), "\u201c", font=font("ExtraBold", 360, fonts), fill=ORANGE)
         for px in range(QUOTE_WORDS_MAX, QUOTE_WORDS_MIN - 1, -4):
             f = font("ExtraBold", px, fonts)
             lines = wrap(dr, words, f, 940)
-            if fits(dr, lines, f, 940) and 300 + len(lines) * round(px * 1.01) <= 1000:
+            if fits(dr, lines, f, 940) and wy + len(lines) * round(px * 1.01) <= wbottom:
                 chosen = (px, lines)
                 break
         if not chosen:
@@ -507,8 +519,18 @@ def render_alt(d, base, out, fonts=None):
         px, lines = chosen
         f = font("ExtraBold", px, fonts)
         for j, l in enumerate(lines):
-            dr.text((70, 300 + j * round(px * 1.01)), l, font=f, fill=INK)
-        boxes["words"] = [70, 300, 70 + max(round(dr.textlength(l, font=f)) for l in lines), 300 + len(lines) * round(px * 1.01)]
+            dr.text((70, wy + j * round(px * 1.01)), l, font=f, fill=INK)
+        boxes["words"] = [70, wy, 70 + max(round(dr.textlength(l, font=f)) for l in lines), wy + len(lines) * round(px * 1.01)]
+        if miss:
+            x0, y0, x1, y1 = MISSING_PANEL
+            dr.rounded_rectangle([x0, y0, x1, y1], 18, fill=INK)
+            boxes["missing"] = [x0, y0, x1, y1]
+            for k, y, mpx, w_, col in (("lead", y0 + 26, MISSING_PX, "Bold", WHITE), ("fact", y0 + 84, MISSING_FACT_PX, "ExtraBold", ORANGE),
+                                       ("note", y0 + 246, MISSING_PX, "Bold", WHITE)):
+                mf = font(w_, mpx, fonts)
+                if dr.textlength(miss[k].strip(), font=mf) > x1 - x0 - 72:
+                    return [f"missing {k} '{miss[k]}' is wider than {x1 - x0 - 72} px at {mpx} px: shorten it"]
+                dr.text((x0 + 36, y), miss[k].strip(), font=mf, fill=col)
         c, m = _circle(srcs[0], faces[0], QUOTE_FACE, 230)
         im.paste(c, (70, 1030), m)
         dr.ellipse([66, 1026, 70 + QUOTE_FACE + 4, 1030 + QUOTE_FACE + 4], outline=ORANGE, width=8)
@@ -525,7 +547,7 @@ def render_alt(d, base, out, fonts=None):
         dr.text((470, 1250), d["role"], font=rf, fill=(90, 90, 90))
         boxes["role"] = _box(dr, (470, 1250), d["role"], rf)
         sizes = {"words_px": px, "words_lines": len(lines), "face": QUOTE_FACE}
-        text = {"name": d["name"], "role": d["role"], "quote": d["quote"], "said": d.get("said")}
+        text = {"name": d["name"], "role": d["role"], "quote": d["quote"], "said": d.get("said"), "missing": miss}
     else:
         im = Image.new("RGB", (W, H), ORANGE)
         dr = ImageDraw.Draw(im)
@@ -576,9 +598,15 @@ def render_alt(d, base, out, fonts=None):
         tf, tt = font("ExtraBold", TAG_PX, fonts), d["tag"].upper()
         tw = round(dr.textlength(tt, font=tf))
         x0 = X1 - tw - 36
-        dr.rounded_rectangle([x0, TAG_Y, X1, TAG_Y + TAG_H], radius=10, fill=ORANGE if lay != "number" else INK)
-        dr.text((x0 + 18, TAG_Y + 9), tt, font=tf, fill=INK if lay != "number" else ORANGE)
-        boxes["tag"] = [x0, TAG_Y, X1, TAG_Y + TAG_H]
+        if d.get("missing"):
+            tf = font("ExtraBold", MISSING_TAG_PX, fonts)
+            dr.rounded_rectangle([X0, TAG_Y, X1, TAG_Y + 110], radius=14, fill=ORANGE)
+            dr.text((W / 2, TAG_Y + 55), tt, font=tf, fill=INK, anchor="mm")
+            boxes["tag"] = [X0, TAG_Y, X1, TAG_Y + 110]
+        else:
+            dr.rounded_rectangle([x0, TAG_Y, X1, TAG_Y + TAG_H], radius=10, fill=ORANGE if lay != "number" else INK)
+            dr.text((x0 + 18, TAG_Y + 9), tt, font=tf, fill=INK if lay != "number" else ORANGE)
+            boxes["tag"] = [x0, TAG_Y, X1, TAG_Y + TAG_H]
     im.save(out, quality=92)
     stamp = {"spec": SPEC, "layout": lay, "ground": GROUND[lay], "size": [W, H], "sizes": sizes, "boxes": boxes,
              "text": text, "tag": d.get("tag") or None, "dhash": dhash(Image.open(out))}
@@ -604,6 +632,8 @@ def alt_check(st):
         if not QUOTE_WORDS_MIN <= S.get("words_px", 0) <= QUOTE_WORDS_MAX:
             e.append(f"quote words must be {QUOTE_WORDS_MIN}-{QUOTE_WORDS_MAX} px")
         e += verbatim_errors(T.get("quote"), T.get("said"))
+        if st.get("tag") == GAP_TAG and not (T.get("missing") and (st.get("boxes") or {}).get("missing")):
+            e.append(f'a "{GAP_TAG}" cover must show the fact that was left out')
     elif lay == "number":
         c = T.get("count") or {}
         if f"{c.get('n')} of {c.get('of')}" not in str(T.get("count_text") or ""):

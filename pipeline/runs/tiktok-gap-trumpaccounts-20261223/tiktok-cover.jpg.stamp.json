@@ -7,16 +7,22 @@
   1440
  ],
  "sizes": {
-  "words_px": 148,
+  "words_px": 112,
   "words_lines": 4,
   "face": 360
  },
  "boxes": {
   "words": [
    70,
-   300,
-   989,
-   896
+   186,
+   831,
+   638
+  ],
+  "missing": [
+   70,
+   666,
+   1010,
+   1000
   ],
   "name0": [
    470,
@@ -35,14 +41,25 @@
    1258,
    797,
    1290
+  ],
+  "tag": [
+   70,
+   48,
+   1010,
+   158
   ]
  },
  "text": {
   "name": "Donald Trump",
   "role": "On Trump Accounts",
   "quote": "It'll be worth hundreds of thousands of dollars",
-  "said": "It'll be worth hundreds of thousands of dollars when you get older, and you'll be very thankful."
+  "said": "It'll be worth hundreds of thousands of dollars when you get older, and you'll be very thankful.",
+  "missing": {
+   "lead": "White House math:",
+   "fact": "$5,800 by 18",
+   "note": "if your family adds nothing"
+  }
  },
- "tag": null,
- "dhash": "5000e028ce03a0cc94ac94cccd68d532ea42daac95207270d308d180c9246218"
+ "tag": "What TikTok left out",
+ "dhash": "d52cc56cd5b3dd429b44cfa4e00bd4d0b6e4b524c69cf26cd30bd184c9246218"
 }
