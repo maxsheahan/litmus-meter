@@ -109,7 +109,7 @@ def pictures(tl):
 def timeline_problems(prod, tl):
     """[errors] on the finished plan, before render."""
     if not applies(prod): return []
-    out, L, segs, total = [], lead(prod), tl["segs"], tl["total"] + lead(prod)
+    out, L, segs, total = footage.news_problems(prod, tl), lead(prod), tl["segs"], tl["total"] + lead(prod)
     lp = prod.get("loop") or {}
     if lp.get("question") in segs:
         at = segs[lp["question"]]["vs"] + L

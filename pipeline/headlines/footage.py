@@ -32,7 +32,7 @@ FPS = 30
 BITE = (1.5, 12.0)       # seconds a sound clip may run inside the video
 FG = (1080, 1010, 270)   # the picture: full width, this tall, from this y; a blurred copy fills the frame behind it
 OFFICIAL = re.compile(r"(\.gov|\.mil)(\.[a-z]{2})?$|\.(gov|gob|gouv|go)\.[a-z]{2}$|(^|\.)(dvidshub\.net|x\.com|twitter\.com|europa\.eu|un\.org)$")  # an official's own page or post
-NEWS_FOOTAGE = False     # Max has not said yes to news companies' clips (CBS News, Al-Monitor) in the full video (asked 12-23); True allows them
+NEWS_SECS = 6.0          # Max 12-23 on news companies' clips: "Yeah, short credited clips are okay." The longest one in that day's cut ran 6 s
 MIN_SRC_H = 480          # a smaller source looks soft at this size
 VOICE_LUFS = -18.0       # the clip's sound sits level with the anchor's takes
 
@@ -70,12 +70,28 @@ def problems(prod):
         u = str(s.get("url") or (s.get("clip") if str(s.get("clip", "")).startswith("http") else ""))
         if not u.startswith("https://"): out.append(f"footage {name}: url (the https page the footage came from) missing")
         elif any(u.split("/")[2].lower().endswith(b) for b in cold_open.BAD_HOSTS): out.append(f"footage {name}: {u.split('/')[2]} is not a source we use (YouTube and C-SPAN never)")
-        elif not NEWS_FOOTAGE and not is_photo(s) and not OFFICIAL.search(u.split("/")[2].lower()): out.append(f"footage {name}: {u.split('/')[2]} is a news company's page; use an official source (whitehouse.gov, house.gov, senate.gov, DVIDS, the official's own post), or footage_short when there is none")
         if float(s.get("start", 0) or 0) < 0: out.append(f"footage {name}: start is before the clip begins")
     printed = {F[n].get("source") for b in prod.get("beats", []) for n in [b.get("bite")] + [it.get("v") for it in b.get("show", []) if not it.get("band")] if n in F} | {(prod.get("cold_open") or {}).get("source")}
     for b in prod.get("beats", []):
         for it in b.get("show", []):
             if it.get("band") and it.get("v") in F and F[it["v"]].get("source") not in printed: out.append(f'beat {b["id"]}: the strip "{it["v"]}" prints no credit, so a full-screen clip must carry the same source')
+    return out
+
+
+def is_news(s):
+    """A clip from a news company: anything not on an official's page. Photos carry their own credit and are not counted."""
+    u = str(s.get("url") or s.get("clip") or "")
+    return not is_photo(s) and not (u.startswith("https://") and OFFICIAL.search(u.split("/")[2].lower()))
+
+
+def news_problems(prod, tl):
+    """[errors]: a news company's footage on screen longer than NEWS_SECS without a break, back-to-back clips and strips included."""
+    F, out, run = prod.get("footage") or {}, [], {}
+    for it in sorted((it for b in tl["beats"] for it in b["items"] if it["kind"] in ("clip", "band") and is_news(F.get(it["name"], {}))), key=lambda it: it["tin"]):
+        a, z = run.get(it["source"], (None, None))
+        run[it["source"]] = (a, max(z, it["tout"])) if a is not None and it["tin"] <= z + 0.05 else (it["tin"], it["tout"])
+        a, z = run[it["source"]]
+        if z - a > NEWS_SECS + 0.05: out.append(f"{it['source']} footage runs {z - a:.1f} s without a break from {a:.1f} s: a news company's clip stays short (at most {NEWS_SECS:.0f} s) and credited; shorten it")
     return out
 
 

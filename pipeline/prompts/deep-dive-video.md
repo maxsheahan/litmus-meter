@@ -54,8 +54,9 @@ an open question, and an answer that comes late, with footage returning in betwe
   answer beat, which quotes it. Never hold back a fact in a way that makes the opening claim false.
 - **Footage comes back 3+ times after the cold open**, a different shot each time, at least once with the person's own voice (a `bite` beat) and once in the
   second half, never more than 20 s apart. It REPLACES time a card would sit there; it never makes the video longer (90 s limit).
-  Sources: whitehouse.gov, house.gov, senate.gov, DVIDS and the officials' own posts. News companies' clips (CBS News, Al-Monitor) are
-  refused in the full video until Max says yes (asked 12-23; `NEWS_FOOTAGE` in footage.py). Never YouTube or C-SPAN. Every clip prints who, when and whose footage it is.
+  Sources: whitehouse.gov, house.gov, senate.gov, DVIDS and the officials' own posts. Then news companies' own pages
+  (Max 12-23: "Yeah, short credited clips are okay"): at most 6 s without a break from one company (`footage.news_problems`), its name
+  on screen, and a "Video: <companies>" line in the description. Never YouTube or C-SPAN. Every clip prints who, when and whose footage it is.
 - **No footage to be found** after a real search: `"footage_short": {"why", "tried": [3 or more pages searched]}`. The run still ships,
   plan.py prints a FALLBACK line, and that line goes FIRST in the final message. Never use it to save time.
 - **A new picture for nearly every line.** Nothing holds longer than 6 s (a Just the facts screen 7.5 s, it has to be read). When a line
