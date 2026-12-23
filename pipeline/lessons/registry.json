@@ -2888,6 +2888,28 @@
     "deploys"
    ],
    "note": "the security gate reads a live npm warning list before same-day builds and in the paper run; the choice to move it is on a card waiting for Max"
+  },
+  {
+   "id": "2026-12-23-a-hot-word-never-sits-in-the-calm",
+   "title": "A hot word never sits in the calm example, and the calm example sounds calm",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/check_production.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "litmus-client/src/components/deepdive/deepDiveSkill.ts",
+     "kind": "gate"
+    }
+   ],
+   "applies_to": [
+    "shorts",
+    "paper"
+   ],
+   "note": "pair_problems and cardPairProblems, pages and videos from 2026-12-24"
   }
  ]
 }

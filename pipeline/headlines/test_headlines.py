@@ -754,6 +754,44 @@ class BalanceAndThumb(unittest.TestCase):
         self.assertEqual(cp.thumb_franchise_problems(p), [])
 
 
+class HotCalmPairs(unittest.TestCase):
+    """Max 2026-12-23: The Blaze hot on "thwarted" beside a calm Axios "thwart Iran's chemical weapons program"."""
+    BLAZE = ("The Blaze", 3.7, "Netanyahu claims he tried to jump-start Iran war during ouster — but was *thwarted* by successor")
+    AXIOS = ("Axios", 1.0, "Eisenkot says he and Trump agreed to thwart Iran's chemical weapons program")
+    EXAMINER = ("Washington Examiner", 1.0, "Trump on US aid to Israel: ‘They don’t need it anymore’")
+    JPOST = ("The Jerusalem Post", 1.0, "Gadi Eisenkot, Donald Trump agree to prevent Iran from developing chemical weapons")
+
+    def run_pairs(self, cards, page, date="2026-12-24", thumb=(), hl=None):
+        card = lambda c: {"outlet": c[0], "heat": c[1], "headline": c[2]}
+        G = {f"c{i}": {"card": card(c)} for i, c in enumerate(cards)}
+        prod = {"date": date, "graphics": G, "thumbnail": {"cards": [card(c) for c in thumb]},
+                "beats": [{"id": "b0"}, {"id": "b1", "show": [{"g": k, "hl": [{"p": hl}] if hl and k == "c0" else []} for k in G]}]}
+        return cp.pair_problems(prod, {"members": [{"outletName": o, "composite": h, "title": t.replace("*", "")} for o, h, t in page]})
+
+    def test_the_1223_cards_fail_twice_and_name_a_better_calm_card(self):
+        p = self.run_pairs([self.BLAZE, self.AXIOS], [self.BLAZE, self.AXIOS, self.EXAMINER, self.JPOST])
+        self.assertEqual(len(p), 2, p)
+        self.assertIn("thwart", p[0]); self.assertIn("weapons", p[1])
+        for x in p: self.assertIn("Washington Examiner", x); self.assertNotIn("Jerusalem Post", x)
+
+    def test_a_calm_card_with_neither_passes(self):
+        page = [self.BLAZE, self.AXIOS, self.EXAMINER]
+        self.assertEqual(self.run_pairs([self.BLAZE, self.EXAMINER], page), [])
+        self.assertEqual(self.run_pairs([self.BLAZE, self.AXIOS], page, date="2026-12-23"), [])
+
+    def test_the_underline_counts_as_a_mark_and_the_thumbnail_is_checked(self):
+        bare = (self.BLAZE[0], self.BLAZE[1], self.BLAZE[2].replace("*", ""))
+        self.assertIn("thwart", self.run_pairs([bare, self.AXIOS], [self.BLAZE, self.AXIOS], hl="thwarted")[0])
+        self.assertIn("thumbnail", self.run_pairs([], [self.BLAZE, self.AXIOS], thumb=[self.BLAZE, self.AXIOS])[0])
+
+    def test_a_story_with_only_grim_calm_headlines_can_still_ship(self):
+        self.assertEqual(self.run_pairs([("Raw Story", 4.0, "A *cartoonish* mess"), self.JPOST], [self.JPOST]), [])
+
+    def test_the_topic_is_not_a_loaded_word(self):
+        page = [("A", 4.0, "A *reckless Cuba gamble*")] + [("B", 1.0, f"Cuba talks, day {i}") for i in range(4)]
+        self.assertEqual(self.run_pairs(page[:2], page), [])
+
+
 class PayoffCue(unittest.TestCase):
     """Massie 12-18: a closing-beat cue that names a word after the payoff word now fails with a plain reason."""
     def build(self, item_in):

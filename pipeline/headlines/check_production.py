@@ -167,6 +167,60 @@ def balance_problems(prod, story, leans):
     return out
 
 
+PAIRS_FROM = "2026-12-24"
+CALM = 2.0  # a card at or below this heat is shown as a calm example (dd30_gate.CALM)
+# Mirror of litmus-private litmus-client/src/components/deepdive/deepDiveSkill.ts cardPairProblems (same words, same stems).
+ALARM = re.compile(r"\b(?:weapons?|bomb\w*|missiles?|nuclear|nukes?|wars?|warfare|kill\w*|dead|deadly|deaths?|dies|died|murder\w*|assassinat\w*|"
+                   r"attack\w*|(?:air)?strikes?|terror\w*|massacre\w*|genocide|shoot\w*|shot|rap(?:e|ed|es|ist)|tortur\w*|hostages?|sabotag\w*|explosions?|"
+                   r"invasions?|invad\w*)\b", re.I)
+
+
+def stems(text):
+    """The words of 4+ letters, endings dropped, so "thwarted" and "thwart" are one word."""
+    out = set()
+    for w in re.findall(r"[a-z]+", re.sub(r"['\u2018\u2019]s?\b", " ", str(text).lower())):
+        if len(w) >= 4: out.add(re.sub(r"(?:ing|ed|es|s|e)$", "", w))
+    return out
+
+
+def pair_problems(prod, story):
+    """[errors] Max 2026-12-23: "it makes us look pretty silly when you say Axios runs cool": The Blaze ran hot with "thwarted"
+    underlined beside a calm Axios card, "agreed to thwart Iran's chemical weapons program". So (1) a word marked on one card
+    never sits unmarked in another card on screen, and (2) a calm example is not about weapons, war or killing while the page
+    has a calm report that is not. A word in a fifth of the page's headlines (at least 4) is the topic, not a loaded word."""
+    if str(prod.get("date", "")) < PAIRS_FROM: return []
+    reports = [(str(m.get("title", "")), m.get("composite"), outlet(m.get("outletName", ""))) for m in story.get("members", [])]
+    seen = [stems(t) for t, _, _ in reports]
+    topic = {w for w in set().union(*seen) if sum(w in s for s in seen) >= max(4, len(seen) / 5)}
+    G = prod.get("graphics", {})
+    marks, shown = {}, []
+    for b in prod.get("beats", [])[1:]:
+        for it in b.get("show", []):
+            k = it.get("g")
+            if not G.get(k, {}).get("card"): continue
+            if k not in shown: shown.append(k)
+            marks.setdefault(k, set()).update(*[stems(h["p"]) for h in it.get("hl", []) if h.get("p")])
+    sets = [("headline cards", [(G[k]["card"], marks[k]) for k in shown]),
+            ("thumbnail cards", [(c, set()) for c in prod.get("thumbnail", {}).get("cards", [])])]
+    out = []
+    for label, cards in sets:
+        cards = [(c, (m | stems(" ".join(re.findall(r"\*([^*]+)\*", c["headline"])))) - topic) for c, m in cards]
+        flagged = set().union(*[m for _, m in cards])
+        ok = [(h, o, t) for t, h, o in reports if h is not None and float(h) <= CALM and not ALARM.search(t) and not stems(t) & flagged]
+        pick = "; ".join(f'{o} {h} "{t}"' for h, o, t in sorted(ok, key=lambda x: float(x[0]))[:4])
+        for a, ma in cards:
+            for b, mb in cards:
+                both = (ma - mb) & stems(b["headline"])
+                if a is not b and both:
+                    out.append(f'{label}: "{", ".join(sorted(both))}" is marked as loaded on {a["outlet"]} ({a["heat"]}) but sits unmarked in {b["outlet"]} ({b["heat"]}): '
+                               "mark other words or swap a card" + (f". Calm reports that fit: {pick}" if pick else ""))
+        for c, _ in cards:
+            hit = ALARM.search(c["headline"])
+            if float(c.get("heat", 5)) <= CALM and hit and ok:
+                out.append(f'{label}: {c["outlet"]} ({c["heat"]}) is a calm example about "{hit.group(0)}": use a calm headline a viewer hears as calm: {pick}')
+    return out
+
+
 THUMB_HOOK = re.compile(r"^One story\. (\d+) reports\.$")
 
 
@@ -472,6 +526,7 @@ def check_page(prod, html, warns, private=None):
     errs += hook_problems(prod, dd)
     errs += [e for e in thumb_franchise_problems(prod, dd, story) if "reports but the page has" in e]
     errs += balance_problems(prod, story, load_leans(private))
+    errs += pair_problems(prod, story)
     if str(prod.get("date", "")) >= COUNT_FROM:
         errs += count_problems(prod, shown or re.sub(r"<[^>]+>", " ", html))
     errs += polish.people_problems(prod, dd)  # Max 2026-12-18: every person named on screen has a face and a name card
