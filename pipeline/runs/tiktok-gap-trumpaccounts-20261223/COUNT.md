@@ -1,3 +1,13 @@
+# FINAL count, redone through TikTok search in Max's Chrome, 2026-12-23 about 8:45 AM PT
+
+Searches: "trump accounts", "trump accounts spacex shares kids", "trump account app claim $1000 december", "cuentas trump acciones spacex", "trump accounts explained how much at 18". About 200 videos posted since Dec. 17 opened for views, merged with the first list below (search did not surface AP, Trump, White House or NBC's second one).
+Captions read in full, on-screen text read by OCR.
+
+1 realdonaldtrump 6.6M, 2 nbcnews 4.2M, 3 apnews 2.7M, 4 creator 855,400 (7722146334874127647), 5 nbcsouthflorida 813,600 (7722305708263296287), 6 cbseveningnews 664,700, 7 creator 653,600 (7721856441086217503), 8 nbcnews 627,400, 9 whitehouse 625,500, 10 telemundo51miami 596,000 (7722307612879965470).
+RESULT: 0 of 10 give a figure for the $1,000 left alone. No. 11, noticiastelemundo (551,400, 7722211426709802253), DOES: up to $6,000 in 18 years, citing trumpaccounts.gov. The video says so on screen.
+Off topic and left out: aaronparnas1 7722319209132346638 (crypto), potatocrimesofficial (draft).
+
+---- first pass, superseded ----
 # Trump Accounts: what the 10 most-viewed TikToks left out (count, read 2026-12-23, 8:31 AM PT)
 
 How found: Max's Chrome was offline, so TikTok search was not used. yt-dlp listed the recent posts of roughly 150 news, politics, money and official accounts from the cloud (some, such as Politico, The Hill, WSJ and Axios, returned nothing); every post since Dec. 17 whose description mentions Trump Accounts or SpaceX shares was ranked by views. A creator outside that list could be missing. Re-check in TikTok search before posting.
