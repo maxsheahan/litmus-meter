@@ -1,0 +1,69 @@
+{
+ "mix": {
+  "out": "/home/user/litmus-meter/pipeline/runs/deepdive-eisenkot-20261223/live/work/final.mp4",
+  "secs": 75.37,
+  "lufs": -14.9,
+  "true_peak": -2.5,
+  "vo": [
+   {
+    "seg": "b0",
+    "at": 1.322,
+    "secs": 3.54
+   },
+   {
+    "seg": "facts",
+    "at": 6.249,
+    "secs": 17.9
+   },
+   {
+    "seg": "b2",
+    "at": 25.418,
+    "secs": 3.71
+   },
+   {
+    "seg": "b1",
+    "at": 30.045,
+    "secs": 12.32
+   },
+   {
+    "seg": "b4",
+    "at": 43.265,
+    "secs": 6.44
+   },
+   {
+    "seg": "b3",
+    "at": 50.536,
+    "secs": 6.64
+   },
+   {
+    "seg": "b5",
+    "at": 58.468,
+    "secs": 4.4
+   },
+   {
+    "seg": "signoff",
+    "at": 63.756,
+    "secs": 10.07
+   }
+  ]
+ },
+ "frame_scan": {
+  "pieces_scanned": 3,
+  "pieces_reused": 13
+ },
+ "sparse_signoff_exempt": true,
+ "sparse_longest": 3.47,
+ "sparse_at": 58.2,
+ "fill_min": 0.005,
+ "format": "1080x1920",
+ "blank_frames": [],
+ "blank_count": 0,
+ "longest_frozen": 2.53,
+ "frozen_at": 3.37,
+ "warning": "frozen 2.53 s from 3.37 s (target 2.4)",
+ "thumb_vs_opening": 2.23,
+ "polish": [],
+ "fails": [
+  "sparse screen: under 18% of the safe box drawn for 3.5 s from 58.2 s, beat b5 (limit 1.0); add a graphic, a bigger quote or a payoff card"
+ ]
+}

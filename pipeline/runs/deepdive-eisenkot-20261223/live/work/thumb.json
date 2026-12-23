@@ -1,0 +1,36 @@
+{
+ "layout": "headlines",
+ "theme": "teal",
+ "lines": [
+  "Trump says",
+  "Israel's aid",
+  "is over. Is it?"
+ ],
+ "cards": [
+  {
+   "outlet": "The Daily Beast",
+   "heat": 4.4,
+   "headline": "Trump Greets World Leader With *Disturbingly Odd* Handshake"
+  },
+  {
+   "outlet": "Washington Examiner",
+   "heat": 1,
+   "headline": "Trump on US aid to Israel: ‘They don’t need it anymore’"
+  }
+ ],
+ "hook": "One story. 43 reports.",
+ "faces": [
+  {
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-eisenkot-20261223/donald-trump.jpg",
+   "name": "Donald Trump"
+  },
+  {
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-eisenkot-20261223/Gadi-Eisenkot.jpg",
+   "name": "Gadi Eisenkot"
+  }
+ ],
+ "punch": {
+  "kind": "hook",
+  "why": "the franchise line Max asked for (12-18): one story, many reports; 43 reports on the page"
+ }
+}

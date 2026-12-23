@@ -42,13 +42,13 @@
     "headline": "Netanyahu claims he tried to jump-start Iran war during ouster — but was *thwarted* by successor"
    }
   },
-  "axios": {
+  "examiner": {
    "section": "belief",
    "width": 340,
    "card": {
-    "outlet": "Axios",
+    "outlet": "Washington Examiner",
     "heat": 1.0,
-    "headline": "Eisenkot says he and Trump agreed to thwart Iran's chemical weapons program"
+    "headline": "Trump on US aid to Israel: ‘They don’t need it anymore’"
    }
   }
  },
@@ -65,41 +65,41 @@
     {
      "quote": "Gadi Eisenkot is Israel's prime minister. A former army chief, he was sworn in on Dec. 10, replacing Netanyahu.",
      "in": "start",
-     "out": "billion"
+     "out": "start+5.72"
     },
     {
      "quote": "Donald Trump is the president. He said in November that US military aid to Israel would end.",
      "in": "start",
-     "out": "billion"
+     "out": "start+5.72"
     },
     {
      "quote": "Benjamin Netanyahu is the former prime minister, now leading the opposition. Trump says he discussed ending the aid with him.",
      "in": "start",
-     "out": "billion"
+     "out": "start+5.72"
     },
     {
      "quote": "On Dec. 22, beside Eisenkot, Trump said Israel does not “expect to get that money anymore.” He said he discussed it with Netanyahu and with Eisenkot.",
-     "in": "billion",
-     "out": "end+0.3"
+     "in": "start+5.72",
+     "out": "start+12.95"
     },
     {
      "quote": "The aid is about $3.8 billion a year. Before the meeting, an official in Eisenkot's office said he would ask Trump not to halt it.",
-     "in": "billion",
-     "out": "end+0.3"
+     "in": "start+5.72",
+     "out": "start+12.95"
     },
     {
      "quote": "Eisenkot said aid was not discussed in the meeting and that he would have to speak to Netanyahu to understand what was agreed.",
-     "in": "billion",
-     "out": "end+0.3"
+     "in": "start+5.72",
+     "out": "start+12.95"
     },
     {
      "quote": "Trump said there is no immediate plan for action against Iran, and that Netanyahu would not have attacked Iran without the United States.",
-     "in": "billion",
+     "in": "start+12.95",
      "out": "end+0.3"
     },
     {
      "quote": "Netanyahu says the new government canceled a strike on Iran that he had ordered. Eisenkot's party says no attack was canceled.",
-     "in": "billion",
+     "in": "start+12.95",
      "out": "end+0.3"
     }
    ]
@@ -117,7 +117,7 @@
   },
   {
    "id": "b1",
-   "line": "The Daily Beast ran hot: a disturbingly odd handshake. The Blaze: Netanyahu, thwarted. Axios stayed calm: chemical weapons. Read only those headlines, you'd never know about the money.",
+   "line": "The Daily Beast ran hot: a disturbingly odd handshake. The Blaze: Netanyahu, thwarted. The Washington Examiner stayed calm: Trump on US aid. Read only the hot ones, you'd miss the money.",
    "show": [
     {
      "strip": "How hot it ran",
@@ -149,8 +149,8 @@
      ]
     },
     {
-     "g": "axios",
-     "in": "axios-0.1",
+     "g": "examiner",
+     "in": "washington-0.1",
      "out": "end"
     }
    ]
@@ -195,7 +195,7 @@
     {
      "quote": "they don't expect to get that money anymore",
      "in": "start",
-     "out": "trump#1-0.1"
+     "out": "trump#1+0.2"
     }
    ]
   }
@@ -210,12 +210,12 @@
     "Netanyahu."
    ],
    "hot": 3,
-   "in": "trump#1-0.05"
+   "in": "trump#1+0.25"
   },
   "echo": {
-   "text": "understand from the opposition leader what he agreed to",
+   "text": "understand … what he agreed to",
    "cite": "Gadi Eisenkot, Jerusalem Post",
-   "in": "trump#1+0.5"
+   "in": "trump#1+1.75"
   }
  },
  "signoff": {
@@ -238,9 +238,9 @@
     "headline": "Trump Greets World Leader With *Disturbingly Odd* Handshake"
    },
    {
-    "outlet": "Axios",
+    "outlet": "Washington Examiner",
     "heat": 1.0,
-    "headline": "Eisenkot says he and Trump agreed to thwart Iran's chemical weapons program"
+    "headline": "Trump on US aid to Israel: ‘They don’t need it anymore’"
    }
   ],
   "hook": "One story. 43 reports.",

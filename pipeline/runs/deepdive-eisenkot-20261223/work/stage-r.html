@@ -76,14 +76,17 @@ function setData(tl,layers){
   for(const b of tl.beats){
     if(b.id==="facts"&&tl.polish_required&&b.items.length){  // Max 2026-12-18: the dark Just the facts card (PR 130 / intro_render.mjs look); two screens when the nine lines do not fit one: who is who (with faces), then what happened
       const k=b.who||1, ramp='<span style="display:flex;gap:4px;align-items:flex-end">'+["#C0C9CE","#B7AE8E","#C1893C","#C05A16","#AD3118"].map((c,i)=>`<i style="width:9px;height:${14+i*4}px;border-radius:2px;background:${c}"></i>`).join("")+'</span>';
-      const draw=(its,who)=>{const ln=its.map(x=>x.html), tin=Math.min(...its.map(x=>x.tin)), tout=Math.max(...its.map(x=>x.tout));
+      const draw=(its,who,n0=0,many=its.length>1)=>{const ln=its.map(x=>x.html), tin=Math.min(...its.map(x=>x.tin)), tout=Math.max(...its.map(x=>x.tout));
         const html='<div class=in><div class=mk>'+ramp+'<span>LITMUS</span></div><div class=lab>Just the facts</div>'+
           (who?ln.map(t=>{const f=(tl.faces||[]).find(q=>t.includes(q.name));return `<div class=wr>${f?`<i class=fc style="background-image:url(file:///home/user/litmus-meter/pipeline/runs/deepdive-eisenkot-20261223/work/assets/${f.src})"></i>`:""}<div class=w>${esc(t)}</div></div>`}).join(""):
-          ln.map((t,i)=>`<div class=row><div class=tag>Fact ${ln.length>1?i+1:""}</div><div class=f>${esc(t).replace(/(\d[\d,]*(?: to \d+)?(?: million)?|first time)/g,'<em>$1</em>')}</div></div>`).join(""))+'</div><div class=bar></div>';
+          ln.map((t,i)=>`<div class=row><div class=tag>Fact ${many?n0+i+1:""}</div><div class=f>${esc(t).replace(/(\d[\d,]*(?: to \d+)?(?: million)?|first time)/g,'<em>$1</em>')}</div></div>`).join(""))+'</div><div class=bar></div>';
         const e=el(html,"it jf","");const inn=e.querySelector(".in");let g=0;  // shrink until the block ends above the captions (y 1300)
         while(inn.getBoundingClientRect().bottom>1280&&g++<30)inn.querySelectorAll(".w,.f,.lab,.tag").forEach(q=>{q.style.fontSize=parseFloat(getComputedStyle(q).fontSize)*0.96+"px"});
         item(e,tin,tout,"none")};
-      if(b.items.length>k){draw(b.items.slice(0,k),true);draw(b.items.slice(k),false)}else draw(b.items,true);continue}
+      if(b.items.length>k){draw(b.items.slice(0,k),true);
+        // facts cued at different times get their own screen (12-23: five facts on one screen shrank to unreadable type); one cue = one screen, as before
+        const fs=b.items.slice(k);for(let i=0,j;i<fs.length;i=j){for(j=i+1;j<fs.length&&fs[j].tin===fs[i].tin;)j++;draw(fs.slice(i,j),false,i,fs.length>1)}
+      }else draw(b.items,true);continue}
     const its=b.items.map(x=>{let e;
       if(x.kind==="img"){e=el(`<img src="file:///home/user/litmus-meter/pipeline/runs/deepdive-eisenkot-20261223/work/assets/${x.src}" style="margin-top:${-x.crop}px">`,"it img",`height:${x.h}px`);
         for(const h of x.hls){const d=document.createElement("div");d.className="hl "+h.kind;

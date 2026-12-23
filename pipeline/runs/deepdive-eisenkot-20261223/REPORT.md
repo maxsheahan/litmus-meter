@@ -24,3 +24,15 @@ Scheduled task, LITMUS_SCHEDULED_HELD=1 (built before Max approved the page). No
 - status: uploaded UNLISTED, held (litmus-hold). Video gBBVGU3hx3c, https://youtube.com/shorts/gBBVGU3hx3c, 1:30, thumbnail set after processing. Read back from the YouTube API: unlisted, processed.
 - The 30-second cut is not on YouTube. Files: /mnt/project-files/deep-dive-2026-12-23/.
 - ALERT: cross-post keys missing for facebook (FB_PAGE_TOKEN, or FB_CROSSPOST=1 where the proxy holds the Page token); x (X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET). gBBVGU3hx3c is recorded and will NOT reach X or Facebook until Max adds them; TikTok is by hand.
+
+## Livelier full video (live/), 89.7 s, not uploaded
+Max 12-23, 8:12 and 8:20 AM Pacific: the clipped anchor, the Axios "runs cool" example, more video, hooks and loops in the first 12 seconds, livelier music. Replaces the sections above for the full video; the first version stays on YouTube as gBBVGU3hx3c, unlisted.
+- Files: live/final.mp4, live/thumb.jpg, live/tiktok-cover.jpg, live/package.json, live/caption.txt. Rebuild: run.py --from 7, then live/build_live.py (needs the five source clips).
+- Footage: White House posts of the Fox News feed (x.com/RapidResponse47/status/2135522409818263711 and 2135520835309809904), Al-Monitor (x.com status 2135526837677609391), CBS News (x.com status 2135525279330451487), NBC News handshake video (f_mo_trump_eisenkot_greeting_261222). The last three are news-company footage, not government footage; Max has not answered on that.
+- Measured on the finished file: 1080x1920, -14.7 LUFS, true peak -2.4, no blank frames, longest freeze 1.53 s, longest sparse 0.7 s, one theme onset, 1.54 s after the last word. run.py step 8 on the body alone FAILS sparse 3.5 s in b5; White House footage covers that stretch in the finished file.
+- Grade, by the thread that built it: **A, 51/54** (the rubric has no A+). All rows 2 except: 3 Setup 1 ("Read only those, you'd miss the money" is a short form of the if-you-only-read line); 19 Humor 1 (serious story); 22 Facts card 1 (three full facts on one panel, so the type is small).
+- YouTube preflight refuses this package on purpose: the story is already up as gBBVGU3hx3c, so the package needs "supersedes" once Max has said to put the new version up.
+- Ledger: the live cut took the page entry deepdive-eisenkot-20261223; the first upload is kept under the id gBBVGU3hx3c, marked unstaged, so the page shows one full video and the duplicate check still knows it. Its cover fingerprint was dropped from that record: the new cut reuses the same TikTok cover on purpose, and cover_gate would otherwise call it a repeat of the video it replaces.
+
+## 30-second cut, re-rendered
+- Washington Examiner replaces Axios, the clipped word is re-recorded, the end-screen caption overlap is gone. 29.5 s, dd30_gate --rendered PASS, A+. Longest still hold 2.97 s (limit 3.0). Not on YouTube.

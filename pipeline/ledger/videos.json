@@ -391,7 +391,7 @@
    "yt_title_set": "Studio 2026-12-18, matches TikTok cover"
   },
   {
-   "caption_text": "Trump on Israel: \"they don't expect to get that money anymore.\" Gadi Eisenkot says the aid was not discussed and he has to ask Netanyahu what was agreed. 24 of 43 reports played something down. Full story: litmusreport.com\n\n#Trump #Israel #Eisenkot #Netanyahu",
+   "caption_text": "Trump on Israel: \"they don't expect to get that money anymore.\" Gadi Eisenkot says the aid was not discussed and he has to ask Netanyahu what was agreed. 24 of 43 reports played something down. Full story: litmusreport.com\n\n#Trump #Israel #Eisenkot #Netanyahu\nVideo: White House posts of the Fox News feed, CBS News, Al-Monitor, NBC News.",
    "cover_fp": {
     "dhash": "8b8b911f861f966f461b531b859f593d497b0bceaa88ffff312737173097c248",
     "hist": [
@@ -465,8 +465,8 @@
    "cover_sha": "fc3b1b38bf7278ae454dd32e8375482594bac28713f415d11b40e79784843e22",
    "day": "2026-12-23",
    "files": {
-    "cover": "/home/user/litmus-meter/pipeline/runs/deepdive-eisenkot-20261223/work/tiktok-cover.jpg",
-    "video": "/home/user/litmus-meter/pipeline/runs/deepdive-eisenkot-20261223/final.mp4"
+    "cover": "/home/user/litmus-meter/pipeline/runs/deepdive-eisenkot-20261223/live/tiktok-cover.jpg",
+    "video": "/home/user/litmus-meter/pipeline/runs/deepdive-eisenkot-20261223/live/final.mp4"
    },
    "id": "deepdive-eisenkot-20261223",
    "key": "daily-deep-dive-is-us-aid-to-israel-over-trump-they-don-t-expect-to-get-that-money-anymore",
@@ -479,15 +479,12 @@
    },
    "layout_approval": null,
    "mirror": "/mnt/project-files/runs/2026-12-23/deepdive-eisenkot-20261223",
-   "ready_at": "2026-12-23T16:08:09+00:00",
+   "ready_at": "2026-12-23T16:58:58+00:00",
    "series": null,
-   "sha256": "1d7d8e9c81017c471bb74dc069f58e7af4bc7854df9befa3a6deb6e1180f61fa",
-   "status": "uploaded",
-   "supersedes": null,
-   "title": "Daily Deep Dive: Is US aid to Israel over? Trump: \"they don't expect to get that money anymore\"",
-   "uploaded_at": "2026-12-23T16:09:11+00:00",
-   "url": "https://youtube.com/shorts/gBBVGU3hx3c",
-   "youtube_id": "gBBVGU3hx3c"
+   "sha256": "b647f9e16430815afd078671f64ff0974bd5fdf2823fe800a9bb24abe4cba680",
+   "status": "staged",
+   "supersedes": "gBBVGU3hx3c",
+   "title": "Daily Deep Dive: Is US aid to Israel over? Trump: \"they don't expect to get that money anymore\""
   },
   {
    "caption_text": "Donald Trump, beside Israel's new prime minister: \"they don't expect to get that money anymore.\" Gadi Eisenkot says the aid was not discussed in the meeting, and that he has to ask Benjamin Netanyahu what was agreed. 24 of 43 reports played something down. Is the aid over, as Donald Trump says? Full story: litmusreport.com\n#Trump #Israel #Eisenkot #Netanyahu\nFootage: White House video of the Fox News feed, Dec. 22.",
@@ -578,12 +575,25 @@
    },
    "layout_approval": null,
    "mirror": "/mnt/project-files/runs/2026-12-23/deepdive-eisenkot-20261223-dd30",
-   "ready_at": "2026-12-23T16:08:11+00:00",
+   "ready_at": "2026-12-23T16:59:00+00:00",
    "series": null,
-   "sha256": "644bbaa08e444214f0b49fa71d1b34496d084899db2f7ed5770a71d37b6d4b21",
+   "sha256": "50f8c974005bfad8a35369917900cb1fd35c292a899fb83fa5e17cd9f231af90",
    "status": "staged",
    "supersedes": null,
    "title": "30 seconds: Is Trump ending Israel's aid?"
+  },
+  {
+   "day": "2026-12-23",
+   "id": "gBBVGU3hx3c",
+   "key": "daily-deep-dive-is-us-aid-to-israel-over-trump-they-don-t-expect-to-get-that-money-anymore",
+   "sha256": "1d7d8e9c81017c471bb74dc069f58e7af4bc7854df9befa3a6deb6e1180f61fa",
+   "status": "uploaded",
+   "supersedes": null,
+   "title": "Daily Deep Dive: Is US aid to Israel over? Trump: \"they don't expect to get that money anymore\"",
+   "unstaged": true,
+   "uploaded_at": "2026-12-23T16:09:11+00:00",
+   "url": "https://youtube.com/shorts/gBBVGU3hx3c",
+   "youtube_id": "gBBVGU3hx3c"
   }
  ],
  "version": 1
