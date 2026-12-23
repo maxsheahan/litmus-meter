@@ -72,11 +72,20 @@ class Footage(unittest.TestCase):
         self.assertIn("is missing", bad); self.assertIn("not a source we use", bad)
 
 
-    def test_news_companies_wait_for_max_and_officials_pass(self):
-        p = prod(); p["footage"]["room"]["url"] = "https://www.cbsnews.com/video/x"
-        self.assertIn("news company", " ".join(footage.problems(p)))
+    def test_news_clips_are_short_and_credited(self):
+        """Max 12-23: "Yeah, short credited clips are okay." """
+        p = prod(); p["footage"]["room"].update(url="https://www.cbsnews.com/video/x", source="CBS News")
+        self.assertEqual(footage.problems(p), [])
+        t = tl([], [(12, 18), (30, 34)])
+        for b in t["beats"]:
+            for it in b["items"]: it["source"] = "CBS News"
+        self.assertEqual(footage.news_problems(p, t), [])
+        t["beats"][0]["items"][1].update(tin=18, tout=22)  # two clips back to back are one long one
+        self.assertIn("CBS News footage runs 10.0 s", footage.news_problems(p, t)[0])
         for u in ("https://x.com/RapidResponse47/status/1", "https://www.gov.il/x", "https://www.dvidshub.net/video/1", "https://www.gov.uk/x"):
-            p["footage"]["room"]["url"] = u; self.assertEqual(footage.problems(p), [], u)
+            p["footage"]["room"]["url"] = u; self.assertEqual(footage.news_problems(p, t), [], u)
+        p["footage"]["room"].update(url="https://www.cbsnews.com/video/x", source="")
+        self.assertIn("is missing", " ".join(footage.problems(p)))
 
     def test_a_strip_is_not_footage_and_needs_a_credit_elsewhere(self):
         p = prod(); p["footage"]["strip"] = {**WH, "source": "Pool"}; p["beats"][1]["show"].append({"v": "strip", "band": True})
