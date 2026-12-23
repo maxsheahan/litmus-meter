@@ -1,0 +1,169 @@
+{
+ "hot_quote": {
+  "text": "They don't expect to get that money anymore.",
+  "speaker": "Donald Trump"
+ },
+ "segments": [
+  {
+   "kind": "footage",
+   "source": "cut30/src/wh-aid-720.mp4",
+   "url": "https://x.com/RapidResponse47/status/2135522409818263711 (White House post of the Fox News feed, Dec. 22)",
+   "start": 11.36,
+   "end": 14.46,
+   "hot_quote": true,
+   "av_sync": "PASS"
+  },
+  {
+   "kind": "narration",
+   "text": "Is Trump ending Israel's aid?",
+   "vo": "cut30/vo/b0.wav",
+   "secs": 2.22,
+   "voiced_for_cut": true
+  },
+  {
+   "kind": "narration",
+   "text": "Litmus read 43 reports. The Daily Beast ran hot. Axios: calm. Eisenkot says aid wasn't discussed. Twenty-four of forty-three played something down. Trump: over. Eisenkot: ask Netanyahu.",
+   "vo": "cut30/vo/b1.wav",
+   "secs": 16.27,
+   "voiced_for_cut": true
+  },
+  {
+   "kind": "narration",
+   "text": "Is the aid over, as Donald Trump says?",
+   "vo": "cut30/vo/signoff.wav",
+   "secs": 2.76,
+   "voiced_for_cut": true
+  }
+ ],
+ "beats": [
+  {
+   "id": "cold_open",
+   "kind": "on_camera",
+   "footage": true,
+   "quotes": [
+    "Donald Trump: They don't expect to get that money anymore."
+   ],
+   "speakers": [
+    "Donald Trump"
+   ]
+  },
+  {
+   "id": "title",
+   "text": "Is Trump ending Israel's aid?",
+   "voiced": true
+  },
+  {
+   "id": "framing",
+   "line": "Litmus read 43 reports."
+  },
+  {
+   "id": "heat_cards",
+   "cards": [
+    {
+     "outlet": "The Daily Beast",
+     "lean": "left",
+     "heat": 4.4,
+     "headline": "Trump Greets World Leader With Disturbingly Odd Handshake"
+    },
+    {
+     "outlet": "The Blaze",
+     "lean": "right",
+     "heat": 3.7,
+     "headline": "Netanyahu claims he tried to jump-start Iran war during ouster — but was thwarted by successor"
+    },
+    {
+     "outlet": "Axios",
+     "lean": "center",
+     "heat": 1.0,
+     "headline": "Eisenkot says he and Trump agreed to thwart Iran's chemical weapons program"
+    }
+   ]
+  },
+  {
+   "id": "left_out",
+   "text": "Eisenkot said aid was not discussed in the meeting",
+   "source": "BBC News"
+  },
+  {
+   "id": "reveal",
+   "text": "24 of 43 reports played something down"
+  },
+  {
+   "id": "payoff",
+   "text": "Trump: over. Eisenkot: ask Netanyahu.",
+   "style": "title",
+   "key_detail": "ask Netanyahu"
+  },
+  {
+   "id": "close",
+   "text": "Is the aid over, as Donald Trump says? litmusreport.com"
+  }
+ ],
+ "anti_patterns": {
+  "D1": "built for 30 s on run.py from the White House clip; no trim of the full video",
+  "D2": "title, body line and question voiced fresh into cut30/vo; one bed; render graded from stills and a transcript",
+  "D3": "rendered by pipeline/headlines/run.py, same cards and captions as the full video",
+  "D4": "payoff carries Eisenkot's answer, ask Netanyahu, quoted to The Jerusalem Post (Max named no key detail today)",
+  "D5": "framing says 43 reports, reveal says 24 of 43; no other count voiced",
+  "D6": "\"Litmus read 43 reports.\" comes before the first heat card",
+  "D7": "the anchor reads the title aloud",
+  "D8": "footage found in one pass from links in the page's own reports",
+  "D9": "the eight template beats exactly, in order",
+  "D10": "not posts: Trump speaks on camera at 0:00, so no setup line",
+  "D11": "3.1 s cold open + 26.4 s body = 29.5 s, under the 30 s cap",
+  "D12": "the anchor says Donald Trump's full name in the closing question",
+  "D13": "TikTok cover from tiktok_cover.py render (1080x1440 house layout, Daily Deep Dive tag)"
+ },
+ "production": {
+  "music_beds": 1,
+  "captions": true,
+  "lower_half": "filled",
+  "renderer": "pipeline/headlines/run.py"
+ },
+ "count": {
+  "text": "24 of 43 reports played something down"
+ },
+ "question": "Is the aid over, as Donald Trump says?",
+ "seconds": 29.5,
+ "music": {
+  "crossfade_s": 0.3
+ },
+ "caption": "Donald Trump, beside Israel's new prime minister: \"they don't expect to get that money anymore.\" Gadi Eisenkot says the aid was not discussed in the meeting, and that he has to ask Benjamin Netanyahu what was agreed. 24 of 43 reports played something down. Is the aid over, as Donald Trump says? Full story: litmusreport.com\n#Trump #Israel #Eisenkot #Netanyahu\nFootage: White House video of the Fox News feed, Dec. 22.",
+ "grade": {
+  "letter": "A+",
+  "items": {
+   "hot_quote_at_0": true,
+   "real_footage": true,
+   "length": true,
+   "one_clash": true,
+   "whole_lines": true,
+   "count_from_page": true,
+   "question_end": true,
+   "names": true,
+   "concrete": true,
+   "av_sync": true,
+   "fair": true
+  }
+ },
+ "grade_notes": {
+  "one_clash": "Trump declares the aid over on camera, seated beside Eisenkot; the cut answers with Eisenkot's words",
+  "whole_lines": "Trump's line is a whole clause cut on the pauses at 11.36 and 14.46 s",
+  "fair": "Eisenkot's answer is voiced and quoted; hot cards from left and right"
+ },
+ "render_grade": {
+  "letter": "A+",
+  "stills": [
+   "cut30/stills/t0.jpg",
+   "cut30/stills/t1.5.jpg",
+   "cut30/stills/t3.05.jpg",
+   "cut30/stills/t5.jpg",
+   "cut30/stills/t9.jpg",
+   "cut30/stills/t13.jpg",
+   "cut30/stills/t20.jpg",
+   "cut30/stills/t23.jpg",
+   "cut30/stills/t28.jpg"
+  ],
+  "transcript": "cut30/transcript.txt",
+  "abrupt_starts": []
+ }
+}

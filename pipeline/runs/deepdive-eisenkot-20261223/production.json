@@ -1,0 +1,317 @@
+{
+ "id": "deepdive-eisenkot-2026-12-23",
+ "date": "2026-12-23",
+ "played_down": {
+  "n": 24,
+  "of": 43
+ },
+ "title": {
+  "lines": [
+   "Trump says",
+   "Israel's aid",
+   "is over. Is it?"
+  ]
+ },
+ "event": {
+  "terms": [
+   "military aid",
+   "Eisenkot"
+  ],
+  "why": "about $3.8 billion a year"
+ },
+ "page": {
+  "html": "/tmp/dd/dd.html"
+ },
+ "rulings": "rulings.json",
+ "graphics": {
+  "beast": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "The Daily Beast",
+    "heat": 4.4,
+    "headline": "Trump Greets World Leader With *Disturbingly Odd* Handshake"
+   }
+  },
+  "blaze": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "The Blaze",
+    "heat": 3.7,
+    "headline": "Netanyahu claims he tried to jump-start Iran war during ouster — but was *thwarted* by successor"
+   }
+  },
+  "axios": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "Axios",
+    "heat": 1.0,
+    "headline": "Eisenkot says he and Trump agreed to thwart Iran's chemical weapons program"
+   }
+  }
+ },
+ "beats": [
+  {
+   "id": "b0",
+   "line": "Trump says Israel's aid is over. Is it?"
+  },
+  {
+   "id": "facts",
+   "who": 3,
+   "line": "Beside Israel's new prime minister, Gadi Eisenkot, Trump said Israel no longer expects US military aid. It is about $3.8 billion a year. Eisenkot said the aid was not discussed in the meeting, and that he has to ask Netanyahu what was agreed.",
+   "show": [
+    {
+     "quote": "Gadi Eisenkot is Israel's prime minister. A former army chief, he was sworn in on Dec. 10, replacing Netanyahu.",
+     "in": "start",
+     "out": "billion"
+    },
+    {
+     "quote": "Donald Trump is the president. He said in November that US military aid to Israel would end.",
+     "in": "start",
+     "out": "billion"
+    },
+    {
+     "quote": "Benjamin Netanyahu is the former prime minister, now leading the opposition. Trump says he discussed ending the aid with him.",
+     "in": "start",
+     "out": "billion"
+    },
+    {
+     "quote": "On Dec. 22, beside Eisenkot, Trump said Israel does not “expect to get that money anymore.” He said he discussed it with Netanyahu and with Eisenkot.",
+     "in": "billion",
+     "out": "end+0.3"
+    },
+    {
+     "quote": "The aid is about $3.8 billion a year. Before the meeting, an official in Eisenkot's office said he would ask Trump not to halt it.",
+     "in": "billion",
+     "out": "end+0.3"
+    },
+    {
+     "quote": "Eisenkot said aid was not discussed in the meeting and that he would have to speak to Netanyahu to understand what was agreed.",
+     "in": "billion",
+     "out": "end+0.3"
+    },
+    {
+     "quote": "Trump said there is no immediate plan for action against Iran, and that Netanyahu would not have attacked Iran without the United States.",
+     "in": "billion",
+     "out": "end+0.3"
+    },
+    {
+     "quote": "Netanyahu says the new government canceled a strike on Iran that he had ordered. Eisenkot's party says no attack was canceled.",
+     "in": "billion",
+     "out": "end+0.3"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "line": "So what did Netanyahu agree to before he lost office, and is the aid really over?",
+   "show": [
+    {
+     "quote": "So what did Netanyahu agree to before he lost office, and is the aid really over?",
+     "in": "start",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "line": "The Daily Beast ran hot: a disturbingly odd handshake. The Blaze: Netanyahu, thwarted. Axios stayed calm: chemical weapons. Read only those headlines, you'd never know about the money.",
+   "show": [
+    {
+     "strip": "How hot it ran",
+     "in": "start",
+     "out": "end"
+    },
+    {
+     "g": "beast",
+     "in": "start",
+     "out": "end",
+     "hl": [
+      {
+       "p": "Disturbingly Odd",
+       "on": "disturbingly",
+       "kind": "u"
+      }
+     ]
+    },
+    {
+     "g": "blaze",
+     "in": "blaze-0.1",
+     "out": "end",
+     "hl": [
+      {
+       "p": "thwarted",
+       "on": "thwarted",
+       "kind": "u"
+      }
+     ]
+    },
+    {
+     "g": "axios",
+     "in": "axios-0.1",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "line": "Then Eisenkot answered. Aid was not discussed, he said, and he has to ask Netanyahu what was agreed.",
+   "show": [
+    {
+     "strip": "What the coverage obscured",
+     "in": "start",
+     "out": "end"
+    },
+    {
+     "quote": "Eisenkot said aid was not discussed in the meeting and that he would have to speak to Netanyahu to understand what was agreed.",
+     "in": "start",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "line": "Five of forty-three reports carry that answer. Many ran before he gave it. Twenty-four of forty-three played something down.",
+   "show": [
+    {
+     "stat": "5 of 43",
+     "label": "Eisenkot's answer",
+     "in": "start",
+     "out": "end+1.0"
+    },
+    {
+     "strip": "24 of 43 reports played something down",
+     "in": "twenty-0.1",
+     "out": "end+1.0"
+    }
+   ]
+  },
+  {
+   "id": "b5",
+   "line": "Trump says Israel doesn't need the money. So is it over? Trump says yes. Eisenkot says, ask Netanyahu.",
+   "show": [
+    {
+     "quote": "they don't expect to get that money anymore",
+     "in": "start",
+     "out": "trump#1-0.1"
+    }
+   ]
+  }
+ ],
+ "closing": {
+  "beat": "b5",
+  "payoff": {
+   "lines": [
+    "Trump: over.",
+    "Eisenkot:",
+    "ask",
+    "Netanyahu."
+   ],
+   "hot": 3,
+   "in": "trump#1-0.05"
+  },
+  "echo": {
+   "text": "understand from the opposition leader what he agreed to",
+   "cite": "Gadi Eisenkot, Jerusalem Post",
+   "in": "trump#1+0.5"
+  }
+ },
+ "signoff": {
+  "line": "Some headlines are facts. Some are opinions. Litmus shows you which is which. litmus report dot com. Follow Litmus for the facts."
+ },
+ "tiktok_caption": {
+  "text": "Trump on Israel: \"they don't expect to get that money anymore.\" Gadi Eisenkot says the aid was not discussed and he has to ask Netanyahu what was agreed. 24 of 43 reports played something down. Full story: litmusreport.com",
+  "hashtags": [
+   "#Trump",
+   "#Israel",
+   "#Eisenkot",
+   "#Netanyahu"
+  ]
+ },
+ "thumbnail": {
+  "cards": [
+   {
+    "outlet": "The Daily Beast",
+    "heat": 4.4,
+    "headline": "Trump Greets World Leader With *Disturbingly Odd* Handshake"
+   },
+   {
+    "outlet": "Axios",
+    "heat": 1.0,
+    "headline": "Eisenkot says he and Trump agreed to thwart Iran's chemical weapons program"
+   }
+  ],
+  "hook": "One story. 43 reports.",
+  "punch": {
+   "kind": "hook",
+   "why": "the franchise line Max asked for (12-18): one story, many reports; 43 reports on the page"
+  },
+  "theme": "teal",
+  "faces": [
+   {
+    "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-eisenkot-20261223/donald-trump.jpg",
+    "name": "Donald Trump"
+   },
+   {
+    "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-eisenkot-20261223/Gadi-Eisenkot.jpg",
+    "name": "Gadi Eisenkot"
+   }
+  ]
+ },
+ "cold_open": {
+  "clip": "/home/user/litmus-meter/pipeline/runs/deepdive-eisenkot-20261223/cut30/co-trump.mp4",
+  "start": 0.0,
+  "secs": 3.1,
+  "label": "Donald Trump, Dec. 22",
+  "source": "White House video, Fox News feed",
+  "caption": "They don't expect to get that money anymore."
+ },
+ "people": [
+  {
+   "name": "Gadi Eisenkot",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-eisenkot-20261223/Gadi-Eisenkot.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Donald Trump",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-eisenkot-20261223/donald-trump.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Benjamin Netanyahu",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-eisenkot-20261223/Benjamin-Netanyahu.jpg",
+   "name_card": true
+  }
+ ],
+ "tiktok_cover": {
+  "layout": "split",
+  "tag": "Daily Deep Dive",
+  "question": "Is US aid to Israel over?",
+  "sides": [
+   {
+    "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-eisenkot-20261223/cut30/trump-frame.jpg",
+    "name": "Donald Trump",
+    "quote": "they don't need it anymore",
+    "said": "and they don't expect to get that money anymore and they don't need it anymore",
+    "face": {
+     "cx": 460,
+     "top": 33,
+     "chin": 318
+    }
+   },
+   {
+    "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-eisenkot-20261223/Gadi-Eisenkot.jpg",
+    "name": "Gadi Eisenkot",
+    "quote": "I need to understand … what he agreed to",
+    "said": "I need to understand from the opposition leader what he agreed to and examine it thoroughly",
+    "face": {
+     "cx": 480,
+     "top": 85,
+     "chin": 520
+    }
+   }
+  ]
+ }
+}

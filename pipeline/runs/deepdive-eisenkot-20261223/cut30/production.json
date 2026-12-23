@@ -1,0 +1,212 @@
+{
+ "id": "deepdive-eisenkot-dd30-2026-12-23",
+ "date": "2026-12-23",
+ "played_down": {
+  "n": 24,
+  "of": 43
+ },
+ "title": {
+  "lines": [
+   "Is Trump ending",
+   "Israel's aid?"
+  ]
+ },
+ "event": {
+  "terms": [
+   "Israel",
+   "aid"
+  ],
+  "why": "aid"
+ },
+ "page": {
+  "html": "/tmp/dd/dd.html"
+ },
+ "rulings": "../rulings.json",
+ "graphics": {
+  "beast": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "The Daily Beast",
+    "heat": 4.4,
+    "headline": "Trump Greets World Leader With *Disturbingly Odd* Handshake"
+   }
+  },
+  "blaze": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "The Blaze",
+    "heat": 3.7,
+    "headline": "Netanyahu claims he tried to jump-start Iran war during ouster — but was *thwarted* by successor"
+   }
+  },
+  "axios": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "Axios",
+    "heat": 1.0,
+    "headline": "Eisenkot says he and Trump agreed to thwart Iran's chemical weapons program"
+   }
+  }
+ },
+ "beats": [
+  {
+   "id": "b0",
+   "line": "Is Trump ending Israel's aid?"
+  },
+  {
+   "id": "b1",
+   "line": "Litmus read 43 reports. The Daily Beast ran hot. Axios: calm. Eisenkot says aid wasn't discussed. Twenty-four of forty-three played something down. Trump: over. Eisenkot: ask Netanyahu.",
+   "show": [
+    {
+     "stat": "43 reports",
+     "label": "from 27 outlets",
+     "in": "start",
+     "out": "daily-0.1"
+    },
+    {
+     "g": "beast",
+     "in": "daily-0.1",
+     "out": "eisenkot-0.1",
+     "hl": [
+      {
+       "p": "Disturbingly Odd",
+       "on": "hot",
+       "kind": "u"
+      }
+     ]
+    },
+    {
+     "g": "blaze",
+     "in": "ran-0.1",
+     "out": "eisenkot-0.1",
+     "hl": [
+      {
+       "p": "thwarted",
+       "on": "hot",
+       "kind": "u"
+      }
+     ]
+    },
+    {
+     "g": "axios",
+     "in": "calm-0.1",
+     "out": "eisenkot-0.1"
+    },
+    {
+     "strip": "What the coverage obscured",
+     "in": "eisenkot-0.1",
+     "out": "twenty-0.4"
+    },
+    {
+     "quote": "Eisenkot said aid was not discussed in the meeting",
+     "in": "eisenkot-0.1",
+     "out": "trump+0.25"
+    },
+    {
+     "strip": "24 of 43 reports played something down",
+     "in": "twenty-0.4",
+     "out": "end"
+    }
+   ]
+  }
+ ],
+ "closing": {
+  "beat": "b1",
+  "payoff": {
+   "lines": [
+    "Trump: over.",
+    "Eisenkot:",
+    "ask",
+    "Netanyahu."
+   ],
+   "hot": 3,
+   "in": "trump+0.3"
+  },
+  "echo": {
+   "text": "understand from the opposition leader what he agreed to",
+   "cite": "Gadi Eisenkot, Jerusalem Post",
+   "in": "eisenkot#1-0.45"
+  }
+ },
+ "signoff": {
+  "line": "Is the aid over, as Donald Trump says?"
+ },
+ "tiktok_caption": {
+  "text": "Trump on Israel: \"they don't expect to get that money anymore.\" Gadi Eisenkot says the aid was not discussed and he has to ask Netanyahu what was agreed. 24 of 43 reports played something down. Full story: litmusreport.com",
+  "hashtags": [
+   "#Trump",
+   "#Israel",
+   "#Eisenkot",
+   "#Netanyahu"
+  ]
+ },
+ "thumbnail": {
+  "cards": [
+   {
+    "outlet": "The Daily Beast",
+    "heat": 4.4,
+    "headline": "Trump Greets World Leader With *Disturbingly Odd* Handshake"
+   },
+   {
+    "outlet": "Axios",
+    "heat": 1.0,
+    "headline": "Eisenkot says he and Trump agreed to thwart Iran's chemical weapons program"
+   }
+  ],
+  "hook": "One story. 43 reports.",
+  "punch": {
+   "kind": "hook",
+   "why": "the franchise line Max asked for (12-18): one story, many reports; 43 reports on the page"
+  },
+  "theme": "teal",
+  "faces": [
+   {
+    "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-eisenkot-20261223/donald-trump.jpg",
+    "name": "Donald Trump"
+   },
+   {
+    "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-eisenkot-20261223/Gadi-Eisenkot.jpg",
+    "name": "Gadi Eisenkot"
+   }
+  ]
+ },
+ "cold_open": {
+  "clip": "/home/user/litmus-meter/pipeline/runs/deepdive-eisenkot-20261223/cut30/co-trump.mp4",
+  "start": 0.0,
+  "secs": 3.1,
+  "label": "Donald Trump, Dec. 22",
+  "source": "White House video, Fox News feed",
+  "caption": "They don't expect to get that money anymore."
+ },
+ "people": [
+  {
+   "name": "Gadi Eisenkot",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-eisenkot-20261223/Gadi-Eisenkot.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Donald Trump",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-eisenkot-20261223/donald-trump.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Benjamin Netanyahu",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-eisenkot-20261223/Benjamin-Netanyahu.jpg",
+   "name_card": true
+  }
+ ],
+ "tiktok_cover": {
+  "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-eisenkot-20261223/cut30/trump-frame.jpg",
+  "name": "Donald Trump",
+  "source": "At Mar-a-Lago",
+  "quote": "they don't expect to get that money anymore",
+  "said": "and they don't expect to get that money anymore and they don't need it anymore",
+  "question": "Is US aid to Israel really over?",
+  "layout": "house"
+ },
+ "format": "dd30",
+ "_note": "The Deep Dive's 30-second cut (deep-dive-30s.md, Step C). Cold open: Trump beside Eisenkot, Dec. 22, from the White House's own post of the Fox News feed, 11.36-14.46 s of the whole file, spatially cropped."
+}

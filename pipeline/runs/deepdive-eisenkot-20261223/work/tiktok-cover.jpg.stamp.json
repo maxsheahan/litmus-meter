@@ -1,0 +1,83 @@
+{
+ "spec": "litmus.tiktok-cover/1",
+ "layout": "split",
+ "ground": "ink-bw",
+ "size": [
+  1080,
+  1440
+ ],
+ "sizes": {
+  "face_h": 605,
+  "eye": 340,
+  "band_px": 72,
+  "name_px": 56,
+  "quote_px": 40
+ },
+ "boxes": {
+  "band": [
+   0,
+   760,
+   1080,
+   1082
+  ],
+  "name0": [
+   60,
+   1113,
+   519,
+   1156
+  ],
+  "quote0_0": [
+   60,
+   1183,
+   417,
+   1223
+  ],
+  "quote0_1": [
+   60,
+   1233,
+   249,
+   1271
+  ],
+  "name1": [
+   586,
+   1113,
+   1020,
+   1156
+  ],
+  "quote1_0": [
+   601,
+   1185,
+   1020,
+   1214
+  ],
+  "quote1_1": [
+   606,
+   1233,
+   1020,
+   1271
+  ],
+  "tag": [
+   690,
+   48,
+   1010,
+   106
+  ]
+ },
+ "text": {
+  "sides": [
+   {
+    "name": "Donald Trump",
+    "quote": "they don't need it anymore",
+    "said": "and they don't expect to get that money anymore and they don't need it anymore"
+   },
+   {
+    "name": "Gadi Eisenkot",
+    "quote": "I need to understand … what he agreed to",
+    "said": "I need to understand from the opposition leader what he agreed to and examine it thoroughly"
+   }
+  ],
+  "question": "Is US aid to Israel over?"
+ },
+ "tag": "Daily Deep Dive",
+ "dhash": "8b8b911f861f966f461b531b859f593d497b0bceaa88ffff312737173097c248"
+}

@@ -1,0 +1,42 @@
+{
+ "mix": {
+  "out": "/home/user/litmus-meter/pipeline/runs/deepdive-eisenkot-20261223/cut30/work/final.mp4",
+  "secs": 26.43,
+  "lufs": -15.0,
+  "true_peak": -2.5,
+  "vo": [
+   {
+    "seg": "b0",
+    "at": 1.322,
+    "secs": 2.22
+   },
+   {
+    "seg": "b1",
+    "at": 4.927,
+    "secs": 16.27
+   },
+   {
+    "seg": "signoff",
+    "at": 22.113,
+    "secs": 2.76
+   }
+  ]
+ },
+ "frame_scan": {
+  "pieces_scanned": 2,
+  "pieces_reused": 4
+ },
+ "sparse_signoff_exempt": true,
+ "sparse_longest": 0.9,
+ "sparse_at": 17.77,
+ "fill_min": 0.007,
+ "format": "1080x1920",
+ "blank_frames": [],
+ "blank_count": 0,
+ "longest_frozen": 2.77,
+ "frozen_at": 19.0,
+ "warning": "frozen 2.77 s from 19.0 s (target 2.4)",
+ "thumb_vs_opening": 2.14,
+ "polish": [],
+ "fails": []
+}
