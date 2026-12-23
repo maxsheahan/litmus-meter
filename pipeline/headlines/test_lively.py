@@ -1,0 +1,145 @@
+"""The lively format (Max 2026-12-23, "What can we do to make this more lively?"): the first cut of 12-23 fails, a lively one passes."""
+import os, sys, unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [HERE, os.path.join(HERE, "..", "tools")]
+import check_production  # noqa: E402,F401  (puts facts_block on the path)
+import footage, lively, plan, story_mix  # noqa: E402
+
+FACT = "Eisenkot said aid was not discussed in the meeting and that he would have to speak to Netanyahu."
+WH = {"clip": "https://www.whitehouse.gov/x.mp4", "url": "https://www.whitehouse.gov/x", "start": 3, "secs": 2.5, "label": "Donald Trump, Dec. 22", "source": "White House"}
+
+
+def prod():
+    return {"date": "2026-12-24", "cold_open": {"secs": 3.0},
+            "footage": {"say": {**WH, "caption": "They don't need it anymore."}, "room": {**WH, "start": 20}},
+            "loop": {"question": "b0", "answer": "b3", "holds": ["not discussed"], "held_fact": FACT},
+            "beats": [{"id": "b0", "line": "Trump says the aid is over. Is it?"},
+                      {"id": "facts", "line": "Two leaders met.", "show": [{"quote": "Two leaders met."}]},
+                      {"id": "v1", "bite": "say", "line": "They don't need it anymore."},
+                      {"id": "b1", "line": "The Blaze ran hot.", "show": [{"g": "blaze"}, {"v": "room"}]},
+                      {"id": "b2", "line": "Few reports say it.", "show": [{"stat": "5 of 43"}, {"v": "room", "from": 6}]},
+                      {"id": "b3", "line": "The aid was not discussed, he said.", "show": [{"quote": "Eisenkot said aid was not discussed in the meeting"}]}]}
+
+
+def tl(marks, clips, total=80.0, answer=50.0, question=0.0):
+    items = [{"kind": "g", "name": f"c{i}", "tin": t, "tout": t + 3} for i, t in enumerate(marks)]
+    items += [{"kind": "clip", "name": "room", "tin": a, "tout": z} for a, z in clips]
+    return {"total": total, "opening": {"end": 5.0}, "signoff": {"start": 70.0}, "beats": [{"id": "b1", "items": items}],
+            "segs": {"b0": {"vs": question, "start": question}, "b3": {"vs": answer, "start": answer}}}
+
+
+class Production(unittest.TestCase):
+    def bad(self, p): return " | ".join(lively.production_problems(p))
+
+    def test_a_lively_production_passes(self):
+        self.assertEqual(lively.production_problems(prod()), [])
+        self.assertEqual(footage.problems(prod()), [])
+
+    def test_the_1223_first_cut_fails_and_older_ones_are_left_alone(self):
+        p = prod(); p.pop("loop"); p["beats"] = [b for b in p["beats"] if not b.get("bite")]
+        for b in p["beats"]: b["show"] = [s for s in b.get("show", []) if "v" not in s]
+        self.assertIn("no open loop", self.bad(p)); self.assertIn("comes back 0 times", self.bad(p)); self.assertIn("no sound clip", self.bad(p))
+        p["date"] = "2026-12-23"
+        self.assertEqual(lively.production_problems(p), [])
+
+    def test_one_shot_shown_again_counts_once(self):
+        p = prod(); p["beats"][4]["show"][1].pop("from")
+        self.assertIn("comes back 2 times", self.bad(p))
+
+    def test_the_answer_may_not_leak_early(self):
+        p = prod(); p["beats"][1]["show"].append({"quote": FACT})
+        self.assertIn("gives the answer away", self.bad(p))
+
+    def test_a_held_fact_must_be_shown_with_the_answer(self):
+        p = prod(); p["beats"][-1]["show"] = []
+        self.assertIn("must quote it on screen", self.bad(p))
+
+    def test_no_footage_ships_only_after_a_real_search_and_says_so(self):
+        p = prod(); p["beats"] = [b for b in p["beats"] if not b.get("bite")]
+        p["footage_short"] = {"why": "the hearing was closed", "tried": ["https://a.gov/1"]}
+        self.assertIn("footage_short needs", self.bad(p)); self.assertEqual(lively.fallback_line(p), "")
+        p["footage_short"]["tried"] += ["https://b.gov/1", "https://c.gov/1"]
+        self.assertEqual(self.bad(p), ""); self.assertTrue(lively.fallback_line(p).startswith("FALLBACK: footage"))
+
+
+class Footage(unittest.TestCase):
+    def test_words_credit_and_source(self):
+        p = prod(); p["beats"][2]["line"] = "They need it."
+        self.assertIn("whole line word for word", " ".join(footage.problems(p)))
+        p = prod(); p["footage"]["room"] = {**WH, "source": "", "url": "https://www.youtube.com/watch?v=x"}
+        bad = " ".join(footage.problems(p))
+        self.assertIn("is missing", bad); self.assertIn("not a source we use", bad)
+
+
+    def test_news_companies_wait_for_max_and_officials_pass(self):
+        p = prod(); p["footage"]["room"]["url"] = "https://www.cbsnews.com/video/x"
+        self.assertIn("news company", " ".join(footage.problems(p)))
+        for u in ("https://x.com/RapidResponse47/status/1", "https://www.gov.il/x", "https://www.dvidshub.net/video/1", "https://www.gov.uk/x"):
+            p["footage"]["room"]["url"] = u; self.assertEqual(footage.problems(p), [], u)
+
+    def test_a_strip_is_not_footage_and_needs_a_credit_elsewhere(self):
+        p = prod(); p["footage"]["strip"] = {**WH, "source": "Pool"}; p["beats"][1]["show"].append({"v": "strip", "band": True})
+        self.assertIn("prints no credit", " ".join(footage.problems(p)))
+        p["footage"]["strip"]["source"] = "White House"; self.assertEqual(footage.problems(p), [])
+        p["beats"][4]["show"][1]["band"] = True
+        self.assertIn("comes back 2 times", " ".join(lively.production_problems(p)))
+
+    def test_a_photo_is_a_picture_not_footage(self):
+        p = prod(); p["footage"]["room"] = {**WH, "clip": "https://www.whitehouse.gov/x.jpg"}
+        self.assertIn("comes back 1 times", " ".join(lively.production_problems(p)))
+        self.assertIn("zoompan", footage.vf({"photo": True}, 2.0))
+        self.assertNotIn("boxblur", footage.vf({"w": 540, "h": 960, "crop": [540, 960, 0, 0]}, 2.0))
+
+
+class Timeline(unittest.TestCase):
+    CLIPS = [(12, 16), (30, 34), (52, 56)]
+    MARKS = [5, 8, 16, 20, 24, 27, 34, 38, 42, 47, 56, 60, 65]
+
+    def bad(self, *a, **k): return " | ".join(lively.timeline_problems(prod(), tl(*a, **k)))
+
+    def test_a_lively_timeline_passes(self):
+        self.assertEqual(self.bad(self.MARKS, self.CLIPS), "")
+
+    def test_a_card_that_sits_fails(self):
+        self.assertIn("one picture", self.bad([m for m in self.MARKS if m not in (38, 42)], self.CLIPS))
+
+    def test_footage_only_early_fails(self):
+        bad = self.bad(self.MARKS + [30, 52], self.CLIPS[:1])
+        self.assertIn("without footage", bad); self.assertIn("second half", bad)
+
+    def test_late_question_and_early_answer_fail(self):
+        self.assertIn("open question starts", self.bad(self.MARKS, self.CLIPS, question=14))
+        self.assertIn("hold it past", self.bad(self.MARKS, self.CLIPS, answer=20))
+
+
+class HeldFactOnTheFactsCard(unittest.TestCase):
+    def test_only_the_named_fact_may_leave_the_card(self):
+        p = prod(); self.assertEqual(lively.held(p), FACT)
+        p["date"] = "2026-12-23"; self.assertEqual(lively.held(p), "")
+
+
+class OutOfFootage(unittest.TestCase):
+    """12-23 test build: a card that faded in as footage ended left three blank frames."""
+    def test_a_card_after_footage_does_not_fade_in(self):
+        P = {"footage": {"room": WH}, "beats": [{"id": "b0", "line": "Hook?"}, {"id": "v1", "bite": "room", "line": "So."},
+             {"id": "b1", "line": "He lost. His bill won.", "show": [{"quote": "He lost.", "in": "start", "out": "end"}]}],
+             "closing": {"beat": "b1", "payoff": {"lines": ["His bill", "won."], "in": "won"}}}
+        w = lambda *x: [[i * 0.7, i * 0.7 + 0.5, s] for i, s in enumerate(x)]
+        v = {"segs": [{"seg": "b0", "secs": 1.0, "iv": w("Hook?")}, {"seg": "v1", "secs": 2.0, "iv": w("So."), "bite": True},
+                      {"seg": "b1", "secs": 4.0, "iv": w("He", "lost.", "His", "bill", "won.")},
+                      {"seg": "signoff", "secs": 4.0, "iv": w("The", "full", "litmus", "dot", "com.")}]}
+        t = plan.build(P, v, {})
+        clip, card = t["beats"][0]["items"][0], t["beats"][1]["items"][0]
+        self.assertEqual((clip["kind"], clip["tout"], card["fx"]), ("clip", card["tin"], "none"))
+
+
+class Music(unittest.TestCase):
+    """12-23: the theme sat 19.5 dB under the voice, no beat to hear. The lively mix sits 8-16 under and comes up in the gaps."""
+    def test_a_buried_theme_fails_and_a_loud_one_too(self):
+        self.assertTrue(story_mix.level_problems(19.5, 6.5)); self.assertTrue(story_mix.level_problems(6.0, 3.0))
+        self.assertEqual(story_mix.level_problems(9.1, 3.1), [])
+
+
+if __name__ == "__main__":
+    unittest.main()

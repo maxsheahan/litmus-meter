@@ -45,7 +45,7 @@ def flash_problems(tl):
     """Dwell is rubric.lint_timeline; this is the pile-up half: no more than 2 elements arriving in any 1 s (the facts card is one element)."""
     t = []
     for b in tl["beats"]:
-        ins = [i["tin"] for i in b["items"]]
+        ins = [i["tin"] for i in b["items"] if i.get("kind") != "band"]
         t += [min(ins)] if b["id"] == "facts" and ins else ins
     if (tl.get("echo") or {}).get("tin") is not None: t.append(tl["echo"]["tin"])
     if (tl.get("payoff") or {}).get("tin") is not None: t.append(tl["payoff"]["tin"])
@@ -86,7 +86,11 @@ def spine_problems(prod, tl):
     if facts_block.is_dd30(prod):  # the 30-second cut: the voiced title is the spine question (deep-dive-30s.md beat 2)
         return [] if beats and "?" in str(beats[0].get("line", "")) else ['dd30: the title (first beat) is the spine question and ends in "?"']
     segs = tl.get("segs") or {}
-    q = next((b for b in beats[2:] if "?" in str(b.get("line", ""))), None)
+    import lively
+    if lively.applies(prod):  # from 12-24 the open question comes in the first 12 s (lively.timeline_problems); a sound clip is not a question
+        q = next((b for b in beats if b.get("id") == (prod.get("loop") or {}).get("question") and "?" in str(b.get("line", ""))), None)
+        if q is None: return []  # lively.production_problems names it
+    else: q = next((b for b in beats[2:] if "?" in str(b.get("line", ""))), None)
     if q is None: return ['no spine question: a beat after "facts" must ask the Deep Dive\'s question in plain words (ending in "?")']
     out = []
     co = prod.get("cold_open") or {}
@@ -110,6 +114,9 @@ def timeline_problems(tl):
     return crisp_problems(tl) + flash_problems(tl) + hook_gap_problems(tl)
 
 
+STRIP_ROWS = 68  # of 480: footage.py's strip, y 0-270 of 1920
+
+
 def facts_card_problems(rgb):
     """rgb: HxWx3 uint8 frame from the middle of the facts beat. The Shorts card (intro_render.mjs dark): #0F1014 full frame, orange tab."""
     a = rgb.astype(np.int16)
@@ -124,7 +131,8 @@ def facts_card_problems(rgb):
 def _xcorr(tpl, sig):
     n = 1 << int(np.ceil(np.log2(len(sig) + len(tpl))))
     c = np.fft.irfft(np.fft.rfft(sig, n) * np.conj(np.fft.rfft(tpl, n)), n)[:len(sig)]
-    e = np.sqrt(np.convolve(sig.astype(np.float64) ** 2, np.ones(len(tpl)), "full")[len(tpl) - 1:len(sig)] + 1e-9)
+    run = np.concatenate([[0.0], np.cumsum(sig.astype(np.float64) ** 2)])  # sliding energy by running sum: np.convolve took minutes when both videos were checked at once
+    e = np.sqrt(np.maximum(run[len(tpl):] - run[:-len(tpl)], 0) + 1e-9)
     c = c[:len(e)] / (e * np.sqrt(float((tpl.astype(np.float64) ** 2).sum()) + 1e-9))
     return c
 
@@ -181,12 +189,12 @@ def _raw(args):
     return subprocess.check_output(["ffmpeg", "-v", "error", *args, "-"])
 
 
-def file_problems(final, bed, thumb=None, cover=None, facts_at=None, offset=0.0):
+def file_problems(final, bed, thumb=None, cover=None, facts_at=None, offset=0.0, strip=False):
     """The checks that read the finished file: dark facts card at facts_at seconds (if given), one theme onset, TikTok cover (if given)."""
     out, SR = [], 8000
     if facts_at is not None:
         fr = np.frombuffer(_raw(["-ss", f"{facts_at:.2f}", "-i", final, "-frames:v", "1", "-vf", "scale=270:480,format=rgb24", "-f", "rawvideo"]), np.uint8).reshape(480, 270, 3)
-        out += facts_card_problems(fr)
+        out += facts_card_problems(fr[STRIP_ROWS:] if strip else fr)  # a moving strip of the people sits above the card
     audio = lambda *a: np.frombuffer(_raw([*a, "-ac", "1", "-ar", str(SR), "-f", "f32le"]), np.float32)
     mix = audio("-i", final)
     out += music_problems(audio("-t", f"{len(mix) / SR:.2f}", "-i", bed), mix, SR, offset=offset)

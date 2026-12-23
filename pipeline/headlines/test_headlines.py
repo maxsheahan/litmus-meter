@@ -504,6 +504,16 @@ class PlainEvent(unittest.TestCase):
         p = self.prod(date="2026-12-18"); p.pop("event")
         self.assertEqual(cp.plain_event_problems(p), [])
 
+def test_a_clipped_take_is_caught():
+    """Max 2026-12-23: the anchor was clipped. Levels are from the two real takes of the Eisenkot Deep Dive video."""
+    import voice
+    quiet, talk = [-61] * 40, [-20] * 100
+    assert voice.clipped([-24] + talk + quiet)[0]                       # "Litmus" began inside its first sound
+    assert not voice.clipped([-42] + talk + quiet)[0]
+    cut, end = voice.clipped([-42] + talk + quiet + [-38, -29, -27, -25, -21])   # half a sound after "agreed"
+    assert not cut and 1.01 < end < 1.41
+    assert voice.clipped([-42] + talk + [-61] * 10 + [-30] * 20)[1] is None      # a real last word stays
+
 
 if __name__ == "__main__":
     unittest.main()

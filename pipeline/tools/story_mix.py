@@ -15,6 +15,38 @@ sys.path.insert(0, os.path.dirname(__file__))
 from story_vo import LEAD, FIRST_LEAD, SIGNOFF_AT  # noqa: E402
 
 
+# "mix": "lively" in the info file (the full Deep Dive video, Max 2026-12-23 on the Wally Walks cut: "the music's popping"): the bed
+# comes up between lines instead of staying down. Measured on the 12-23 take: the first setting sat 19.5 dB under the voice, so no beat
+# was heard; the livelier cut made that day sits 9.1 dB under it and 3.1 dB under it in the gaps (these are its settings). The music file itself is never edited.
+BED = {"": ("-6dB", "threshold=0.02:ratio=8:attack=20:release=400:makeup=1"),
+       "lively": ("-4dB", "threshold=0.035:ratio=3.5:attack=15:release=140:makeup=1")}
+UNDER_VOICE, IN_GAPS = (8.0, 16.0), 6.0  # lively: dB under the voice while it speaks (understandable, still heard); at most this far under it in the gaps
+
+
+def bed_levels(bed, vo, sr=8000):
+    """(dB the bed sits under the voice while it speaks, dB under it in gaps of 0.4 s or more; None without gaps), mono floats at sr."""
+    import numpy as np
+    h = sr // 100; n = min(len(bed), len(vo)) // h
+    b, v = bed[:n * h].reshape(n, h), vo[:n * h].reshape(n, h)
+    talk = 20 * np.log10(np.sqrt((v ** 2).mean(1)) + 1e-6) > -34
+    gap, i = np.zeros(n, bool), 0
+    while i < n:
+        j = i
+        while j < n and not talk[j]: j += 1
+        if j - i >= 40: gap[i + 15:j] = True
+        i = max(j, i + 1)
+    rms = lambda x: 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-6)
+    voice = rms(v[talk])
+    return round(float(voice - rms(b[talk])), 1), round(float(voice - rms(b[gap])), 1) if gap.any() else None
+
+
+def level_problems(under, gaps):
+    out = []
+    if not UNDER_VOICE[0] <= under <= UNDER_VOICE[1]: out.append(f"the music sits {under} dB under the voice (needs {UNDER_VOICE[0]:.0f} to {UNDER_VOICE[1]:.0f}): " + ("the anchor is hard to follow" if under < UNDER_VOICE[0] else "the beat is lost"))
+    if gaps is not None and gaps > IN_GAPS: out.append(f"the music stays {gaps} dB under the voice between lines (at most {IN_GAPS:.0f}): it never comes up")
+    return out
+
+
 def dur(p):
     return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]).decode())
 
@@ -58,11 +90,20 @@ def main():
             fc.append(f"[{i+2}:a]aresample=48000,aformat=channel_layouts=stereo,adelay={ms}|{ms}[v{i}]")
         fc.append("".join(f"[v{i}]" for i in range(len(lines))) + f"amix=inputs={len(lines)}:normalize=0,apad=whole_dur={D:.3f}[vo]")
         fc.append("[vo]asplit=2[vo1][vo2]")
-        fc.append("[bed0]volume=-6dB[bedq]")
-        fc.append("[bedq][vo1]sidechaincompress=threshold=0.02:ratio=8:attack=20:release=400:makeup=1[bedd]")
+        vol, duck = BED[info.get("mix", "")]
+        fc.append(f"[bed0]volume={vol}[bedq]")
+        fc.append(f"[bedq][vo1]sidechaincompress={duck}[bedd]")
         fc.append("[bedd][vo2]amix=inputs=2:normalize=0:weights='1 1.6'[m]")
     else:
         fc.append("[bed0]anull[m]")
+    if lines and info.get("mix") == "lively":
+        import numpy as np
+        stem = lambda label, g: np.frombuffer(subprocess.check_output(["ffmpeg", "-v", "error", *ins, "-filter_complex", ";".join(
+            [x for x in fc if not x.endswith("[m]")] + [f"[{label}]volume={g}[o]", f"[{'vo2' if label == 'bedd' else 'bedd'}]anullsink"]), "-map", "[o]", "-ac", "1", "-ar", "8000", "-f", "f32le", "-"]), np.float32)
+        under, gaps = bed_levels(stem("bedd", 1), stem("vo2", 1.6))
+        print(json.dumps({"music_under_voice_db": under, "music_in_gaps_db": gaps}))
+        bad = level_problems(under, gaps)
+        if bad: sys.exit("story_mix: " + "; ".join(bad))
     # AAC re-encoding overshoots a limited peak by up to ~3 dB at a sharp transient (2026-12-19: -2.5 dBFS in, +0.7 dBTP out),
     # so the limiter ceiling steps down until the ENCODED file's true peak is under the bar.
     limit, gain = 0.75, 0.0

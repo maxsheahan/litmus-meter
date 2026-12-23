@@ -16,11 +16,14 @@ Cue: "[seg:]word[#n][+/-seconds]" = the n-th word (from 0) in that segment's lin
 import json, math, os, re, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
 import facts_block  # noqa: E402
+import footage  # noqa: E402
 
 BT, B0 = 0.661, 0.465
 FIRST_LEAD, LEAD, GAP = 2 * BT, 0.3, 0.5
 TAIL = (1.0, 2.5)
 TAIL_AIM = 1.5  # ceil to the next beat after last word + 1.5 s: the tail lands in 1.5..2.16 s
+BITE_GAP = 0.08          # a sound clip starts on the beat and the next beat follows its last word this soon
+FPS = 30
 FRAME_W, X0, STACK = 800, 60, (270, 1310)  # graphics 800 wide inside the safe box; captions own y 1330-1490
 CUE = re.compile(r"^(?:(?P<seg>[A-Za-z]\w*):)?(?P<w>[^#\s]+?)(?:#(?P<n>\d+))?(?P<off>[+-]\d*\.?\d+)?$")
 
@@ -38,10 +41,10 @@ def grid(voice):
     segs, k = {}, 0
     order = [s["seg"] for s in voice["segs"]]
     for i, s in enumerate(voice["segs"]):
-        lead = FIRST_LEAD if i == 0 else LEAD
+        lead, gap = (0.0, BITE_GAP) if s.get("bite") else (FIRST_LEAD if i == 0 else LEAD, GAP)
         start = round(k * BT, 3)
         segs[s["seg"]] = {"start": start, "vs": round(start + lead, 3), "secs": s["secs"], "iv": s["iv"], "beats_at": k}
-        k += math.ceil((lead + s["secs"] + GAP) / BT)
+        k += math.ceil((lead + s["secs"] + gap) / BT)
     last = segs[order[-1]]
     end = last["vs"] + last["secs"]
     total_beats = math.ceil((end + TAIL_AIM) / BT)
@@ -83,6 +86,17 @@ def resolve(cue, sid, segs):
             if k == n: return round(x["t"] + off, 3)
             k += 1
     raise PlanError(f"cue {cue!r} in {m['seg'] or sid}: no word starting with {w!r} (#{n})")
+
+
+def on_beat(t):
+    """The theme's beat nearest t: a cut to or from silent footage lands on it."""
+    return round(B0 + round((t - B0) / BT) * BT, 3)
+
+
+def clip_item(name, prod, k, tin, tout, start=0.0, bite=False):
+    s = prod["footage"][name]
+    return {"kind": "clip", "name": name, "dir": "footage/%02d-%s" % (k, re.sub(r"[^A-Za-z0-9]+", "-", name)), "tin": tin, "tout": tout, "from": start,
+            "n": math.ceil((tout - tin) * FPS) + 1, **({"photo": True} if footage.is_photo(s) else {}), "label": s["label"], "source": s["source"], "bite": bite, "fx": "none", "center": False}
 
 
 def graphic(name, prod, meta):
@@ -178,21 +192,28 @@ def captions(segs, order, payoff_t):
 
 def build(prod, voice, meta):
     segs, order, total, total_beats = grid(voice)
-    beats = []
+    beats, clips = [], 0
     closing = prod["closing"]
     payoff_t = resolve(closing["payoff"]["in"], closing["beat"], segs)
     for b in prod["beats"][1:]:
         sid, S = b["id"], segs[b["id"]]
         items = []
+        if b.get("bite"):
+            clips += 1; items.append(clip_item(b["bite"], prod, clips, S["start"], S["end"], bite=True))
         for it in b.get("show", []):
             tin = resolve(it["in"], sid, segs)
             tout = resolve(it.get("out", "end"), sid, segs)
             if sid == closing["beat"]:
-                tout = min(tout, payoff_t - 0.05)
+                tout = min(tout, payoff_t if it.get("v") else payoff_t - 0.05)  # footage runs right up to the hard cut
                 if tin >= payoff_t - 0.05:  # Massie 12-18: a cue naming a word after the payoff word
                     raise PlanError(f"beat {sid}: item {it} enters at {tin} s, after the payoff cut at {payoff_t} s: in the closing beat every cue must name a word spoken before the payoff word ({closing['payoff']['in']})")
+            if it.get("v"):  # a beat's own edges and the payoff's hard cut stay put: snapping them left the frame empty (12-23 test build)
+                tin = tin if tin == S["start"] else on_beat(tin)
+                tout = tout if tout == S["end"] or (sid == closing["beat"] and tout > payoff_t - 0.06) else on_beat(tout)
             if tout <= tin:
                 raise PlanError(f"beat {sid}: item {it} leaves before it enters ({tin} >= {tout})")
+            if it.get("v"):
+                clips += 1; items.append(clip_item(it["v"], prod, clips, tin, tout, float(it.get("from", 0))) | ({"kind": "band"} if it.get("band") else {})); continue
             o = {"tin": tin, "tout": tout, "fx": it.get("fx", "up"), "center": bool(it.get("center"))}
             if it.get("g"):
                 G = graphic(it["g"], prod, meta)
@@ -231,8 +252,12 @@ def build(prod, voice, meta):
             items.append({"kind": "pull", "html": pq["text"], "cite": pq.get("cite", ""), "tin": pq_t,
                           "tout": payoff_t - 0.05, "fx": "up", "center": False})
         beats.append({"id": sid, "start": S["start"], "end": S["end"], "items": items, **({"who": int(b.get("who", 1))} if sid == "facts" else {})})
+    ends = [it["tout"] for b in beats for it in b["items"] if it["kind"] == "clip"]
+    for b in beats:  # coming out of footage is a hard cut: a card that faded in there left blank frames (12-23 test build)
+        for it in b["items"]:
+            if it["kind"] not in ("clip", "band") and any(abs(it["tin"] - z) < 0.12 for z in ends): it["fx"] = "none"
     so = segs["signoff"]
-    pay = {"lines": closing["payoff"]["lines"], "hot": closing["payoff"].get("hot", len(closing["payoff"]["lines"]) - 1), "tin": payoff_t, "tout": round(so["start"] + 0.1, 3)}  # held into the sign-off's first frames: no empty frame
+    pay = {"lines": closing["payoff"]["lines"], "hot": closing["payoff"].get("hot", len(closing["payoff"]["lines"]) - 1), "tin": payoff_t, "tout": so["start"]}  # hard cut to the sign-off, whose mark is already on in that frame (stage.html): no empty frame and no payoff under the LITMUS mark (12-23)
     echo = None
     if closing.get("echo"):
         e = closing["echo"]
@@ -277,12 +302,14 @@ def main():
     import rubric
     pf, warns = rubric.lint_production(prod)
     import polish
-    fails = pf + rubric.lint_timeline(tl) + polish.spine_problems(prod, tl)
+    import lively  # Max 2026-12-23: open question, footage through the middle, a new picture for nearly every line
+    fails = pf + rubric.lint_timeline(tl) + polish.spine_problems(prod, tl) + lively.timeline_problems(prod, tl)
     for w in warns: print("plan: warning: " + w)
     if fails:
         sys.exit("plan: rubric checks failed (rubric.md):\n  " + "\n  ".join(fails))
     json.dump(tl, open(os.path.join(work, "timeline.json"), "w"), indent=1)
-    info = {"segments": [{"id": k, "start": v["start"], "vs": v["vs"]} for k, v in tl["segs"].items()], "total": tl["total"]}
+    info = {"segments": [{"id": k, "start": v["start"], "vs": v["vs"]} for k, v in tl["segs"].items()], "total": tl["total"], **({"mix": "lively"} if lively.applies(prod) else {})}
+    if lively.fallback_line(prod): print("plan: " + lively.fallback_line(prod))
     json.dump(info, open(os.path.join(work, "info.json"), "w"), indent=1)
     print(json.dumps({"total": tl["total"], "beats": tl["beats_total"], "seg_beats": {k: v["beats_at"] for k, v in tl["segs"].items()}}))
 
