@@ -8,8 +8,10 @@ Usage: python3 run.py <production.json> --work <dir> --review <dir> [--fonts <fo
                            live-snapshot.mjs --full, then deep-dive-standalone.mjs <page.date>)
      check_production.py   again, against the page: count = outlets, headlines/heat/phrases/quotes word for word
   3  capture.mjs           the page's graphics with the video stylesheet
-  4  voice.py              the anchor's lines (cached by text: unchanged lines are never re-billed)
+  4  footage.py audio      (when production.footage is used) each sound clip cut, levelled and heard whole
+     voice.py              the anchor's lines (cached by text: unchanged lines are never re-billed)
   5-6 plan.py              beat grid, cues, fixed closing beat, sign-off
+  6  footage.py frames     the footage pictures for the timeline
   7  render.mjs            (silent video in cached 5 s pieces: a re-run redraws only pieces whose picture changed, never the whole body) thumbnail (thumb_card), opening layers, safe-box checks, silent video
   8  checks.py             mix + blank / frozen (scans only the pieces redrawn this run) / first word / tail / loudness / sign-off / thumbnail = opening
   8b cold_open.py          3-5 s of public footage (or a still with a quote card) before the hook; the theme starts once after it
@@ -19,6 +21,8 @@ Uploading is not a step: it waits for Max's word, and the thumbnail uploads from
 import json, os, shutil, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import footage  # noqa: E402
 FONTS = os.path.join(HERE, "..", "longform", "ref-2026-12-07", "build", "fonts")
 
 
@@ -48,7 +52,7 @@ def main():
     if len(sys.argv) < 2 or "--work" not in sys.argv or "--review" not in sys.argv:
         print(__doc__); sys.exit(2)
     prod_p = os.path.abspath(sys.argv[1]); work = os.path.abspath(arg("--work")); review = os.path.abspath(arg("--review"))
-    fonts = os.path.abspath(arg("--fonts", FONTS)); start = int(arg("--from", 1))
+    fonts = os.path.abspath(arg("--fonts", FONTS)); start = float(arg("--from", 1))
     os.makedirs(work, exist_ok=True)
     prod = json.load(open(prod_p))
     py, node = sys.executable, "node"
@@ -67,8 +71,12 @@ def main():
             step(2, "build the Deep Dive page", [node, os.path.join(priv, "scripts", "deep-dive-standalone.mjs"), pg["date"], snap, page], 2)
         step(2, "check against the page", [py, os.path.join(HERE, "check_production.py"), prod_p, "--page", page] + (["--private", priv] if os.path.isdir(priv) else []), 2)
     step(3, "capture the page graphics", [node, os.path.join(HERE, "capture.mjs"), prod_p, page, os.path.join(work, "assets")], start)
+    if footage.used(prod):  # Max 12-23: real footage returns through the middle
+        step(4, "footage: fetch, cut and hear the sound clips", [py, os.path.join(HERE, "footage.py"), "audio", prod_p, work], start)
     step(4, "voice", [py, os.path.join(HERE, "voice.py"), prod_p, work], start)
     step(5, "beat grid and closing beat", [py, os.path.join(HERE, "plan.py"), prod_p, work], start)
+    if footage.used(prod):
+        step(6, "footage: cut the pictures", [py, os.path.join(HERE, "footage.py"), "frames", work], start)
     step(7, "render", [node, os.path.join(HERE, "render.mjs"), prod_p, work, fonts], start)
     step(8, "mix and checks", [py, os.path.join(HERE, "checks.py"), work], start)
     step(8.5, "cold open (clip or still, then the theme once; fails when production.json has no cold_open block)", [py, os.path.join(HERE, "cold_open.py"), work, prod_p, "--bed", BED], start)

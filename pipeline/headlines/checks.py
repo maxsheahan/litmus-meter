@@ -177,10 +177,21 @@ def image_diff(a, b):
 
 def polish_checks(work, tl, bed, J, res):
     """Max 2026-12-18 polish gates on the finished file (polish.py): dark facts card, one theme onset, the 1080x1440 TikTok cover (tiktok_cover.py check)."""
-    fs = tl["segs"].get("facts")
-    out = polish.file_problems(J("final.mp4"), bed, J("thumb.jpg"), J("tiktok-cover.jpg"), (fs["vs"] + fs["end"]) / 2 if fs else None)
+    out = polish.file_problems(J("final.mp4"), bed, J("thumb.jpg"), J("tiktok-cover.jpg"), facts_moment(tl), strip=any(it["kind"] == "band" for b in tl["beats"] if b["id"] == "facts" for it in b["items"]))
     res["polish"] = out
     return out
+
+
+def facts_moment(tl):
+    """A second when the facts card itself is on screen: the middle of the beat, or of its longest stretch no footage covers."""
+    fs = tl["segs"].get("facts")
+    if not fs: return None
+    clips = sorted((it["tin"], it["tout"]) for b in tl["beats"] for it in b["items"] if it["kind"] == "clip" and it["tout"] > fs["vs"] and it["tin"] < fs["end"])
+    if not clips: return (fs["vs"] + fs["end"]) / 2
+    free, t = [], fs["vs"]
+    for a, z in clips + [(fs["end"], fs["end"])]:
+        free.append((a - t, (a + t) / 2)); t = max(t, z)
+    return max(free)[1]
 
 
 def beat_at(tl, t):

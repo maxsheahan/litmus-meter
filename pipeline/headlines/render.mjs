@@ -127,11 +127,16 @@ for (const [what, t] of T) {
   for (const r of imgs) if (r.x0 < SAFE.x0 - 1 || r.x1 > SAFE.x1 + 1 || r.y0 < SAFE.y0 - 1 || r.y1 > SAFE.y1 + 1) fails.push(`${what} at ${t.toFixed(2)} s: page graphic outside the safe box (${r.x0 | 0},${r.y0 | 0})-(${r.x1 | 0},${r.y1 | 0})`);
 }
 
+for (const [what, t] of [...T.filter((x) => x[0].startsWith("caption")), ["sign-off lands", tl.signoff.start + 0.08]]) {
+  await p.evaluate((x) => frame(x), t);
+  for (const o of await p.evaluate((x) => overlaps(x), t)) fails.push(`${what} at ${t.toFixed(2)} s: ${o}`);
+}
+
 // ---- the stage at the thumbnail moment, and stills for the review page
 await p.evaluate((x) => frame(x), tl.opening.thumb_t); await p.screenshot({ path: join(work, "thumb-frame.png") });
 const S = join(work, "stills"); mkdirSync(S, { recursive: true });
 const stills = [["00-title", tl.opening.thumb_t]];
-for (const b of tl.beats) for (const it of b.items) if (it.kind === "img" || it.kind === "pull") stills.push([`${b.id}-${it.name || it.kind}`, Math.min(it.tin + 1.2, it.tout - 0.1)]);
+for (const b of tl.beats) for (const it of b.items) if (it.kind === "img" || it.kind === "pull" || it.kind === "clip") stills.push([`${b.id}-${it.name || it.kind}`, Math.min(it.tin + 1.2, it.tout - 0.1)]);
 stills.push(["90-payoff", tl.payoff.tin + 1.5], ["95-signoff", tl.signoff.url + 0.8], ["99-loop", tl.total - 0.05]);
 for (const [n, t] of stills) { await p.evaluate((x) => frame(x), t); await p.screenshot({ path: join(S, `${n}.jpg`), type: "jpeg", quality: 82 }); }
 
