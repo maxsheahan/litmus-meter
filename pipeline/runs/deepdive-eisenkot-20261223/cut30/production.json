@@ -41,13 +41,13 @@
     "headline": "Netanyahu claims he tried to jump-start Iran war during ouster — but was *thwarted* by successor"
    }
   },
-  "axios": {
+  "examiner": {
    "section": "belief",
    "width": 340,
    "card": {
-    "outlet": "Axios",
+    "outlet": "Washington Examiner",
     "heat": 1.0,
-    "headline": "Eisenkot says he and Trump agreed to thwart Iran's chemical weapons program"
+    "headline": "Trump on US aid to Israel: ‘They don’t need it anymore’"
    }
   }
  },
@@ -58,7 +58,7 @@
   },
   {
    "id": "b1",
-   "line": "Litmus read 43 reports. The Daily Beast ran hot. Axios: calm. Eisenkot says aid wasn't discussed. Twenty-four of forty-three played something down. Trump: over. Eisenkot: ask Netanyahu.",
+   "line": "Litmus read 43 reports. The Daily Beast ran hot. The Washington Examiner: calm. Eisenkot says aid wasn't discussed. Twenty-four played something down. Trump: over. Eisenkot: ask Netanyahu.",
    "show": [
     {
      "stat": "43 reports",
@@ -91,8 +91,8 @@
      ]
     },
     {
-     "g": "axios",
-     "in": "calm-0.1",
+     "g": "examiner",
+     "in": "washington-0.1",
      "out": "eisenkot-0.1"
     },
     {
@@ -151,9 +151,9 @@
     "headline": "Trump Greets World Leader With *Disturbingly Odd* Handshake"
    },
    {
-    "outlet": "Axios",
+    "outlet": "Washington Examiner",
     "heat": 1.0,
-    "headline": "Eisenkot says he and Trump agreed to thwart Iran's chemical weapons program"
+    "headline": "Trump on US aid to Israel: ‘They don’t need it anymore’"
    }
   ],
   "hook": "One story. 43 reports.",
