@@ -2888,6 +2888,75 @@
     "deploys"
    ],
    "note": "the security gate reads a live npm warning list before same-day builds and in the paper run; the choice to move it is on a card waiting for Max"
+  },
+  {
+   "id": "2026-12-23-a-hot-word-never-sits-in-the-calm",
+   "title": "A hot word never sits in the calm example, and the calm example sounds calm",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/check_production.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "litmus-client/src/components/deepdive/deepDiveSkill.ts",
+     "kind": "gate"
+    }
+   ],
+   "applies_to": [
+    "shorts",
+    "paper"
+   ],
+   "note": "pair_problems and cardPairProblems, pages and videos from 2026-12-24"
+  },
+  {
+   "id": "2026-12-23-the-full-deep-dive-video-keeps-moving-open",
+   "title": "The full Deep Dive video keeps moving: open question, late answer, footage throughout",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/lively.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/footage.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/story_mix.py",
+     "kind": "gate"
+    }
+   ],
+   "applies_to": [
+    "shorts"
+   ],
+   "note": "full Deep Dive videos from 2026-12-24; tests in test_lively.py; whether a clip is the right moment stays rubric rows 28-30"
+  },
+  {
+   "id": "2026-12-23-the-anchor-s-voice-is-never-clipped-where",
+   "title": "The anchor's voice is never clipped where two takes join, and nothing covers the end screen",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/voice.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/render.mjs",
+     "kind": "gate"
+    }
+   ],
+   "applies_to": [
+    "shorts"
+   ],
+   "note": "voice.py clipped() re-records or mutes; render.mjs overlaps() fails captions and the payoff over the end-screen card; both videos use them"
   }
  ]
 }

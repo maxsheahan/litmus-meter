@@ -9,7 +9,7 @@ Max, 2026-12-12: "Every deep dive needs a video that covers it. Not just gotcha 
 Cronkite (report the news straight) and John Oliver (go deep on one story), highlighting spin and heat. "Our anchor voice
 reads it": the LITMUS anchor voice narrates THIS format only. Every other format stays text only (producer.md step 8).
 
-The video is built from the paper's own cards page, so it needs no footage and no clip download. **One scheduled task
+The video is built from the paper's own cards page, with real footage coming back through the middle (the lively format below). **One scheduled task
 builds it ("LITMUS Deep Dive video", LITMUS Shorts environment, which holds the YouTube upload token and the voice key;
 Max 2026-12-18: "the only things I want automated are the deep dive on the paper and the deep dive video").** It starts at
 04:22 Pacific, gets ready before the page exists (the 6 AM clock below), waits in Step A 0 until the paper run has merged the cards page, then builds, voices, and uploads UNLISTED with the hold tag. It
@@ -27,7 +27,8 @@ run started. So nothing that can happen before the page lands may wait for it:
 
 1. **Before the page (from 04:22).** Run Step B 0 (setup, env) in the background at once, read this file, `deep-dive-30s.md`, its two
    examples and the headlines skill, then read the `PAPER-PICK lead` line in the vault's `Daily/<date>.md` and find the footage
-   (cold open and the 30-second cut's hot quote) and portraits for the people it names. This is scouting only: no script, count,
+   (the cold open, 3 or more clips for the middle of the full video, one of them with the person speaking, and the 30-second
+   cut's hot quote) and portraits for the people it names. Download each whole file now and note the words and the times. This is scouting only: no script, count,
    voice or render before the page is on main, and if the page's lead differs from the pick, scout again.
 2. **When the page lands.** Every Step A gate runs as written. Build the full video and the 30-second cut side by side, never one
    after the other's grade.
@@ -39,6 +40,34 @@ run started. So nothing that can happen before the page lands may wait for it:
    files to the message. An unlisted YouTube link alone is not enough, it lacks the 30-second cut. Then upload.
 4. **Late is said out loud.** At 05:55, if either video is not watchable, post `ALERT Deep Dive video <date>: not ready for 6:00,
    <which video, which step, when it is expected>` and keep building. Never skip a gate or a grade to make 6:00.
+
+## The lively format (Max 2026-12-23; productions from 12-24)
+
+Max on the 12-23 video: "Let's build in hooks and loops to keep people going, keep people watching. And then again, we only have
+video at the beginning, I think, cuts and pictures throughout. What can we do to make this more lively?" The full video is a hook,
+an open question, and an answer that comes late, with footage returning in between. Scripts fail the run on each of these
+(`pipeline/headlines/lively.py`, `footage.py`, `story_mix.py`, `render.mjs`, `voice.py`), so write production.json to them:
+
+- **Open question, late answer.** `"loop": {"question", "answer", "holds": ["<words only the answer may say>"]}`. The question is asked
+  in the first 12 s of the finished video and answered after 55% of it; no line, card or fact says the `holds` words before. When one
+  of the page's Just the facts lines IS the answer, `"held_fact"` moves that one line, word for word, from the facts card to the
+  answer beat, which quotes it. Never hold back a fact in a way that makes the opening claim false.
+- **Footage comes back 3+ times after the cold open**, a different shot each time, at least once with the person's own voice (a `bite` beat) and once in the
+  second half, never more than 20 s apart. It REPLACES time a card would sit there; it never makes the video longer (90 s limit).
+  Sources: whitehouse.gov, house.gov, senate.gov, DVIDS and the officials' own posts. Then news companies' own pages
+  (Max 12-23: "Yeah, short credited clips are okay"): at most 6 s without a break from one company (`footage.news_problems`), its name
+  on screen, and a "Video: <companies>" line in the description. Never YouTube or C-SPAN. Every clip prints who, when and whose footage it is.
+- **No footage to be found** after a real search: `"footage_short": {"why", "tried": [3 or more pages searched]}`. The run still ships,
+  plan.py prints a FALLBACK line, and that line goes FIRST in the final message. Never use it to save time.
+- **A new picture for nearly every line.** Nothing holds longer than 6 s (a Just the facts screen 7.5 s, it has to be read). When a line
+  names someone with no footage, use their photo (it moves in slowly); a moving strip (`"band": true`) of the two people can run above
+  the facts and the count.
+- **Music you can hear.** The theme sits 8 to 16 dB under the voice and comes up between lines; cuts land on its beat. The theme
+  file itself is never edited.
+- **The end leads back to the start:** the last frames return to the opening shot, so a replay runs on.
+
+Yours to judge, no script can: whether the clip is the right moment, whether a joke lands, whether it feels alive. Watch the stills
+in order and score rubric rows 28-30 before you call it an A.
 
 ## An all-calm story gets no deep dive video (Max 2026-12-14)
 
@@ -155,7 +184,8 @@ report. List every quote with its source in the final message.
    (run.py does this itself when `production.page.html` is absent).
 2. **production.json.** Read `plugins/litmus/skills/headlines-video/SKILL.md` and `rubric.md` and write the file by that skill
    (spine hook title, facts beat, three headline cards hottest-to-calmest, the turn, the count, the played-down count, closing,
-   sign-off, caption), using `pipeline/headlines/examples/g20-2026-12-16.json` as the shape. Words come from the page, never
+   sign-off, caption), using `pipeline/headlines/examples/g20-2026-12-16.json` as the shape for cards and closing, and the
+   lively format above for `loop`, `footage`, `bite` beats and `v` items (field by field in the skill, section 1). Words come from the page, never
    from memory. Then fill the page-derived fields by script, never by hand:
    `python3 pipeline/tools/portraits.py $R "<each name on the page's spine>" > $R/portraits.json` then
    `python3 pipeline/headlines/autofill.py $R/production.json <page.html> $R/portraits.json` (sets the facts beat `who` and `people`).
@@ -171,7 +201,7 @@ Both videos are watchable by 06:00 Pacific (the 6 AM clock above); a late page n
 
 0. Setup (`bash pipeline/setup.sh && source ~/shorts-env/env.sh && export LITMUS_SCHEDULED_HELD=1`; Max 2026-12-19, "Yes, build early, held": this task builds before he approves the page, so check_production skips its page-approval line and upload_youtube.py refuses any upload that is not held; a thread building by hand never sets it): `X=$PWD/pipeline/tools; MUSIC=$PWD/pipeline/music; R=pipeline/runs/deepdive-<slug short>-<yyyymmdd>; mkdir -p $R`; `F` from env.sh.
 1. Build: `python3 pipeline/headlines/run.py $R/production.json --work $R/work --review $R/review --fonts $F` (ElevenLabs is a network secret here: leave ELEVENLABS_API_KEY unset).
-   It checks the file and the page, captures, voices, plans, renders and mixes; every gate stops it, including all seven polish gates
+   It checks the file and the page, captures, voices, plans, renders and mixes; every gate stops it, including the footage and lively checks and all seven polish gates
    (`pipeline/headlines/polish.py`). On a failure fix production.json, never the tools, and re-run from that step with `--from N`, at most twice,
    then ALERT with the step. LOOK at the stills in `$R/work/stills`. Grade it by `plugins/litmus/skills/headlines-video/rubric.md`; only an A uploads.
 2. Output: `$R/work/final.mp4`, `$R/work/thumb.jpg` (thumb_card's stamped render, the punchline gate runs inside it),
@@ -214,4 +244,5 @@ rendering; never swap in a weaker cut silently. Exit 1, or no `cut30/plan.json` 
 6. Hand back: commit the run folder (no mp4 over 50 MB, no secrets) to a new branch `claude/producer-deepdive-<yyyymmdd>`
    and push. The final message (phone, under 80 words) opens with the unlisted video id and link, the title, the length,
    and `held for your OK`, or with `ALERT Deep Dive video <date>: <step and why>`.
+   When plan.py printed a `FALLBACK: footage ...` line, that line comes first, word for word.
    It names BOTH videos: the full one, and the 30-second cut (length, who opens it, `dd30_gate` PASS), or its ALERT/FALLBACK line first.

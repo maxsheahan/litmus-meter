@@ -167,7 +167,19 @@ def build_prefix(spec, tmp):
     return None, "none", (note + "no clip and no still: video runs without a cold open").strip()
 
 
-def attach(work, spec):
+LOOP_SECS = 0.6  # stage.html's loop hold: the last frames of the file
+
+
+def loop_overlay(prefix, body, tmp):
+    """(still, seconds) to draw the cold open's first frame over the body's last LOOP_SECS (Max 12-23: an ending that leads back
+    into the opening), so a replay runs on into the speaker's line. Sound untouched."""
+    still = os.path.join(tmp, "loop.png")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", prefix, "-frames:v", "1", still], check=True)
+    d = float(subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=duration", "-of", "csv=p=0", body]).decode())
+    return still, d - LOOP_SECS
+
+
+def attach(work, spec, loop=False):
     body, final = os.path.join(work, "body.mp4"), os.path.join(work, "final.mp4")
     # body.mp4 is always the latest step-8 mix: a final.mp4 newer than body.mp4 is a fresh mix (checks.py rewrote it); after
     # attaching, body is stamped to final's time, so a re-run of 8.5 alone does not wrap the cold open around itself.
@@ -177,8 +189,13 @@ def attach(work, spec):
     res = {"mode": mode, "note": note, "secs": 0.0, "whole": bool(spec.get("whole_announcement"))}
     if pre:
         res["secs"] = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", pre]).decode())
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", pre, "-i", body, "-filter_complex",
-                        "[0:v]setsar=1,fps=30[v0];[1:v]setsar=1,fps=30[v1];[0:a]aresample=48000,aformat=channel_layouts=stereo[a0];[1:a]aresample=48000,aformat=channel_layouts=stereo[a1];"
+        extra, v1 = [], "[1:v]setsar=1,fps=30[v1];"
+        if loop and mode == "clip":
+            still, at = loop_overlay(pre, body, tmp)
+            extra, v1 = ["-i", still], f"[1:v][2:v]overlay=0:0:enable='gte(t,{at:.3f})',setsar=1,fps=30,format=yuv420p[v1];"
+            res["loops_to"] = "the cold open's first frame"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", pre, "-i", body, *extra, "-filter_complex",
+                        "[0:v]setsar=1,fps=30[v0];" + v1 + "[0:a]aresample=48000,aformat=channel_layouts=stereo[a0];[1:a]aresample=48000,aformat=channel_layouts=stereo[a1];"
                         "[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][a]", "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-crf", "18", "-c:a", "aac", "-b:a", "192k",
                         "-movflags", "+faststart", final], check=True)
     st = os.stat(final); os.utime(body, ns=(st.st_atime_ns, st.st_mtime_ns))
@@ -216,7 +233,8 @@ def main():
     if bad: sys.exit("cold_open: " + "; ".join(bad))
     if spec.get("skip"):
         json.dump({"mode": "none", "note": spec["skip"], "secs": 0.0}, open(os.path.join(work, "cold_open.json"), "w")); return
-    res = attach(work, spec)
+    import lively
+    res = attach(work, spec, loop=lively.applies(json.load(open(prod_p))))
     if res["mode"] == "clip":
         try: res["heard"] = hear(os.path.join(work, "final.mp4"), res["secs"])
         except Exception as e: sys.exit(f"cold_open: could not hear the clip ({e})")

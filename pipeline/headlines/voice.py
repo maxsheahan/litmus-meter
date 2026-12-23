@@ -13,7 +13,7 @@ same line is never re-billed (the outline Max approved 2026-12-16: "unchanged li
 Spoken intervals come from silencedetect (-35 dB, 0.2 s); each pause is matched to the nearest punctuation break in
 the text by its share of the speaking time (a word break when no punctuation is near), so a cue lands on its word.
 """
-import hashlib, json, os, re, shutil, subprocess, sys, urllib.request
+import array, hashlib, json, math, os, re, shutil, subprocess, sys, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "tools"))
@@ -38,13 +38,33 @@ def spoken(text, say):
 
 
 def segments(prod):
-    segs = [{"seg": b["id"], "text": b["line"]} for b in prod["beats"]]
+    segs = [{"seg": b["id"], "text": b["line"], **({"bite": b["bite"]} if b.get("bite") else {})} for b in prod["beats"]]
     segs.append({"seg": "signoff", "text": prod["signoff"]["line"]})
     return segs
 
 
 def dur(p):
     return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]).decode())
+
+
+def levels(wav, ms=10):
+    """Loudness (dB) of each ms-long slice of the wav."""
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", wav, "-ac", "1", "-ar", "48000", "-f", "s16le", "-"], capture_output=True, check=True).stdout
+    a, n = array.array("h", raw), 48 * ms
+    return [20 * math.log10(math.sqrt(sum(x * x for x in a[i:i + n]) / n) / 32768 + 1e-5) for i in range(0, len(a) - n + 1, n)]
+
+
+def clipped(lv):
+    """(starts_cut, end_s) for a take's 10 ms levels. Max 2026-12-23 heard the anchor clipped: one take began inside its
+    first word, and one ended on a chopped half-sound after the last word. starts_cut: the first 10 ms is already at
+    speech level. end_s: where to mute the take (its length and every cue stay) when a sound under 0.15 s follows 0.25 s of quiet at the end, else None."""
+    starts_cut = bool(lv) and lv[0] > -26
+    i = len(lv)
+    while i and lv[i - 1] > -50: i -= 1
+    q = i
+    while q and lv[q - 1] <= -50: q -= 1
+    stray = 0 < len(lv) - i < 15 and i - q >= 25 and q > 0
+    return starts_cut, (q + 8) / 100 if stray else None
 
 
 def speech(wav):
@@ -129,20 +149,33 @@ def main():
     os.makedirs(out, exist_ok=True); os.makedirs(cache, exist_ok=True)
     segs = segments(prod)
     say = prod.get("say") or {}
-    texts = [spoken(s["text"], say) for s in segs]
-    todo = [s["seg"] for i, s in enumerate(segs) if not os.path.exists(os.path.join(cache, key(texts[i]) + ".wav"))]
+    texts = ["" if s.get("bite") else spoken(s["text"], say) for s in segs]
+    todo = [s["seg"] for i, s in enumerate(segs) if not s.get("bite") and not os.path.exists(os.path.join(cache, key(texts[i]) + ".wav"))]
     if "--dry" in a:
         print(json.dumps({"to_bill": todo, "chars": sum(len(s["text"]) for s in segs if s["seg"] in todo)})); return
     billed = 0
     for i, s in enumerate(segs):
+        if s.get("bite"):  # a sound clip: footage.py cut its own audio; the anchor never reads it
+            w = os.path.join(out, s["seg"] + ".wav")
+            if not os.path.exists(w): sys.exit(f'voice: {s["seg"]} is a sound clip with no audio; run footage.py audio first')
+            s.update(cached=True, secs=round(dur(w), 3), iv=split_text(s["text"], speech(w)))
+            continue
         c = os.path.join(cache, key(texts[i]) + ".wav")
         s["cached"] = os.path.exists(c)
         if not s["cached"]:
-            mp3 = c[:-4] + ".mp3"
-            billed += tts(texts[i], " ".join(texts[:i]), texts[i + 1] if i + 1 < len(texts) else "", mp3)
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp3, "-af", TRIM, "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", c], check=True)
+            mp3, take = c[:-4] + ".mp3", c[:-4] + ".take.wav"
+            for n in range(3):
+                billed += tts(texts[i], " ".join(t for t in texts[:i] if t), texts[i + 1] if i + 1 < len(texts) else "", mp3)
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp3, "-af", TRIM, "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", take], check=True)
+                if not clipped(levels(take))[0]: break
+            else:
+                os.remove(take); sys.exit(f'voice: {s["seg"]} starts inside its first word in 3 takes; reword the start of "{texts[i][:40]}"')
+            os.replace(take, c)
         w = os.path.join(out, s["seg"] + ".wav")
-        shutil.copyfile(c, w)
+        cut, end = clipped(levels(c))
+        if cut: sys.exit(f'voice: {s["seg"]} (saved take) starts inside its first word; delete {c} and run again')
+        if end: subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", c, "-af", f"atrim=0:{end:.2f},apad=whole_dur={dur(c)}", "-c:a", "pcm_s16le", w], check=True)
+        else: shutil.copyfile(c, w)
         s["secs"] = round(dur(w), 3)
         s["iv"] = split_text(s["text"], speech(w))
     json.dump({"segs": segs, "billed": billed}, open(os.path.join(out, "voice.json"), "w"), indent=1)

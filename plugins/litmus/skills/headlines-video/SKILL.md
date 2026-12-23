@@ -30,6 +30,11 @@ fail a plan whose first beat is not `facts`. Only the 12-17 veto video is exempt
 Copy `pipeline/headlines/examples/g20-2026-12-16.json` (the shipped G20 v4 episode) and change it. Fields:
 - `title`: `lines`, the spine hook in 2 or 3 short lines (3 to 16 characters each, the last drawn in orange) that name the person the Deep Dive's `spine` is about, e.g. `["Massie lost.", "His bill", "beat Trump."]` (Max 2026-12-18: "We want to start with the hook... force the Massie hook"). The title is per story and follows the spine; the fixed "One <noun>. <count> headlines." form (`noun`, `count`) is retired and only pieces dated before 2026-12-18 still use it. `check_production` fails a hook that names none of the page's people. Hook, then Just the facts, then everything else.
 - `cold_open` (required, Max 2026-12-18): `{"clip": url, "start": s, "secs": 3-5, "label": text, "source": host}` from public footage (house.gov, senate.gov, whitehouse.gov, DVIDS; never YouTube or C-SPAN), `"whole": true` for a whole spoken announcement (up to 15 s), `still` + `quote` when no clip exists, or `{"skip": "<why>"}`. Leaving it out fails `run.py` at step 8.5; the theme then starts once, right after the clip.
+- `loop` (required from 2026-12-24, Max 2026-12-23: "hooks and loops to keep people going"): `{"question": "b0", "answer": "b3", "holds": ["not discussed"], "held_fact": "<optional: the one page fact that is the answer, word for word>"}`. Asked by 12 s, answered after 55% of the video; the `holds` words appear nowhere before the answer beat. `held_fact` leaves the facts card and is quoted in the answer beat instead.
+- `footage` (from 2026-12-24, Max: "we only have video at the beginning"): `{"<name>": {"clip": url or file, "url": "<https page it came from>", "start": s, "secs": s, "label": "Donald Trump, Dec. 22", "source": "White House", "caption": "<the speaker's whole line>", "focus": 0-1, "trim_bottom": 0-0.4}}` (`trim_bottom` cuts a network's burned-in banner off the picture, so it never fights our own name line; `crop: [w, h, x, y]` picks one person out of a wide shot; a tall crop fills the frame; a .jpg or .png `clip` is a photo that moves in slowly, a new picture for a line but not counted as footage). Used two ways, 3 or more times after the cold open:
+  - a sound clip is a beat of its own: `{"id": "v1", "bite": "<name>", "line": "<the caption, word for word>"}` (1.5 to 12 s, no `show`); its own sound plays and is heard to the last word;
+  - silent footage is a show item while the anchor talks: `{"v": "<name>", "in": cue, "out": cue, "from": 0}`; it covers the cards under it, so give the card its reading time before or after. `"band": true` makes it a moving strip across the top, above the facts card or a count, which stay readable.
+  - none to be found: `footage_short: {"why", "tried": [3+ https pages]}`; the video ships with a FALLBACK line.
 - `event` (required from 2026-12-19, Max 2026-12-18 on the Massie video: "too opaque ... It just said his bill"): `{"terms": ["veto override", "Epstein files"], "why": "takes two thirds of both the House and the Senate"}`. Every term is spoken in the hook or the facts beat, the why is spoken in the facts beat word for word, and the voice says "the bill" / "his bill" (law, measure) at most twice: name the thing. `check_production.plain_event_problems`.
 - `page`: `{"date": "YYYY-MM-DD"}` builds the LIVE Deep Dive (needs a litmus-private checkout with `npm ci` done in
   litmus-client), or `{"html": "/path/page.html"}` for a page you already built.
@@ -68,7 +73,7 @@ fact counts said), 3 capture graphics (video.css), 4 voice (cached by text: unch
 thumb_card, safe-box check at every settled moment), 8 mix + checks, 9 review page. Re-run from a step with `--from N`.
 
 ## 3. Grade against the rubric, review, then wait
-- Grade the cut with `rubric.md` (27 rows, A = 49+/54, no zero) and put the table in the review reply. Fix below-A rows in
+- Grade the cut with `rubric.md` (30 rows, A = 55+/60, no zero) and put the table in the review reply. Fix below-A rows in
   production.json and re-run before anything goes to Max.
 - Look at every still in `<work>/stills/` (title, each graphic, payoff, sign-off, loop). Fix problems in
   production.json, never in the scripts' output.
@@ -90,9 +95,15 @@ thumb_card, safe-box check at every settled moment), 8 mix + checks, 9 review pa
 - No screen under 18% of the safe box for over 1 s; the file is 1080x1920 (checks.py).
 - Polish (productions from 2026-12-18, `polish.py`): captures at 2x+ their box, the dark Just the facts card, no more than 2 new elements per second, 0.5 s between hook and facts, one theme onset, every named person with a face and name card (`people` in production.json: name, photo, name_card), TikTok cover inside y 240-1680. Weak captures become our own chips.
 - No blank frame, nothing frozen over 3 s (target 2.4), -14..-15 LUFS, opening frame = thumbnail.
+- Lively format (Max 2026-12-23, productions from 12-24; `lively.py`, `footage.py`): the open question and late answer, footage 3+
+  times (one with its own sound, one in the second half, gaps 20 s at most), no picture over 6 s (facts screen 7.5 s), sound clips
+  heard to the last word, theme 8-16 dB under the voice and at most 6 dB under it in the gaps (`story_mix.py`), the last frames back on the opening shot
+  (`cold_open.py`), nothing over the captions or the end-screen bars (`render.mjs`), and no voice take that starts or ends
+  mid-word (`voice.py` re-records it).
 - Massie lessons (Max 2026-12-18, productions from 2026-12-19; each fails the run, never edit the gate):
   - **Question early:** the first beat after the facts that ends in "?" is the spine question. Its first word lands by 40 s of the finished video (the cold open counts), before the headline cards, and the card beat is voiced in 16 s or less. Checked at plan.py, before render (`polish.spine_problems`).
   - **Balanced hot cards:** when 2+ hot cards (heat 3.5+) show, in the video or on the thumbnail, at least one is left or center-left and one is right or center-right. The only exception is a page with no hot report from that side. Leans come from litmus-private `curated/outlets.json`. Checked at run.py step 2 (`check_production.balance_problems`).
+  - **Hot and calm cards that hold up (Max 2026-12-23, productions from 12-24):** a word marked on one card never sits unmarked in another card on screen, and a calm example (heat 2.0 or under) is not about weapons, war or killing while the page has a calm report that is not. The failure names calm reports that fit. Checked at run.py step 2 (`check_production.pair_problems`), for the full video, the 30-second cut and the thumbnail.
   - **Franchise thumbnail:** the spine hook on top (title.lines), with `thumbnail.hook` exactly "One story. N reports.", where N is the page's report count (`thumb_franchise_problems`).
   - **Tall captures:** a graphic taller than the safe box (1230 px) fails at plan.py. Show a count as strips plus one page quote, not a long fact-row capture.
   - **Counts match the page:** every "N of M" (M 10+) in a strip or a voice line is printed as "N of M" on the rendered page; anything else is a recount and fails step 2 (`count_problems`).

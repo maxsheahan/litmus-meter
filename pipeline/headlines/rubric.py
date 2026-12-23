@@ -38,7 +38,7 @@ def length_problems(tl):
 def lint_timeline(tl):
     """Failures for the finished plan: quotes on screen long enough, intro and outro present, graphics inside the box."""
     fails = []
-    if tl.get("facts_required") and (not tl["beats"] or tl["beats"][0]["id"] != "facts"):
+    if tl.get("facts_required") and next((b["id"] for b in tl["beats"] if not any(i.get("bite") for i in b["items"])), "") != "facts":
         fails.append('no "Just the facts" beat first after the title card (Max 2026-12-17): who is who and 3-5 sourced facts before any headline')
     def quote(label, html, tin, tout):
         need = dwell_need(words(html))
@@ -47,7 +47,8 @@ def lint_timeline(tl):
     for b in tl["beats"]:
         for it in b["items"]:
             if it["kind"] in ("quote", "pull", "strip", "stat"):
-                quote(f"{b['id']} {it['kind']}", it["html"] + " " + it.get("label", ""), it["tin"], it["tout"])
+                hid = sum(max(0.0, min(it["tout"], c["tout"]) - max(it["tin"], c["tin"])) for c in b["items"] if c["kind"] == "clip")  # time under footage is not reading time
+                quote(f"{b['id']} {it['kind']}", it["html"] + " " + it.get("label", ""), it["tin"], it["tout"] - hid)
             if it["kind"] == "img":
                 if it.get("minfont") is not None and it["minfont"] < MIN_FONT:  # Max 2026-12-17: drab captures; small text is rebuilt as a chip
                     fails.append(f"{b['id']} graphic {it['name']} has text {it['minfont']:.0f} px tall in the frame (minimum {MIN_FONT} px): rebuild it as a stat or quote chip")

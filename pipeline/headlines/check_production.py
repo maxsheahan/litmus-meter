@@ -19,6 +19,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "tools"))
 from ruling_lint import load_rulings, GLOBAL, norm as rnorm  # noqa: E402
 import facts_block  # noqa: E402  (Max 2026-12-17: every video leads with "Just the facts")
 import polish  # noqa: E402
+import footage, lively  # noqa: E402  (Max 2026-12-23: footage through the middle, an open question)
 
 WORDS = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
 TENS = {20: "twenty", 30: "thirty", 40: "forty", 50: "fifty", 60: "sixty", 70: "seventy", 80: "eighty", 90: "ninety"}
@@ -100,6 +101,7 @@ def plain_event_problems(prod):
     if norm(why).strip() not in norm(beats.get("facts", {}).get("line", "")):
         out.append(f'the facts beat never says why it matters ("{why}"): say it in the facts line, word for word')
     lines = [b.get("line", "") for b in prod.get("beats", [])] + [str((prod.get("signoff") or {}).get("line", ""))]
+    lines = [l for l, b in zip(lines, prod.get("beats", []) + [{}]) if not b.get("bite")]  # a speaker's own words are theirs
     n = sum(len(VAGUE.findall(l)) for l in lines)
     if n > VAGUE_MAX:
         out.append(f'the voice says "the bill" / "his bill" {n} times (at most {VAGUE_MAX}): name it ("the Epstein files bill", "the veto override")')
@@ -167,6 +169,60 @@ def balance_problems(prod, story, leans):
     return out
 
 
+PAIRS_FROM = "2026-12-24"
+CALM = 2.0  # a card at or below this heat is shown as a calm example (dd30_gate.CALM)
+# Mirror of litmus-private litmus-client/src/components/deepdive/deepDiveSkill.ts cardPairProblems (same words, same stems).
+ALARM = re.compile(r"\b(?:weapons?|bomb\w*|missiles?|nuclear|nukes?|wars?|warfare|kill\w*|dead|deadly|deaths?|dies|died|murder\w*|assassinat\w*|"
+                   r"attack\w*|(?:air)?strikes?|terror\w*|massacre\w*|genocide|shoot\w*|shot|rap(?:e|ed|es|ist)|tortur\w*|hostages?|sabotag\w*|explosions?|"
+                   r"invasions?|invad\w*)\b", re.I)
+
+
+def stems(text):
+    """The words of 4+ letters, endings dropped, so "thwarted" and "thwart" are one word."""
+    out = set()
+    for w in re.findall(r"[a-z]+", re.sub(r"['\u2018\u2019]s?\b", " ", str(text).lower())):
+        if len(w) >= 4: out.add(re.sub(r"(?:ing|ed|es|s|e)$", "", w))
+    return out
+
+
+def pair_problems(prod, story):
+    """[errors] Max 2026-12-23: "it makes us look pretty silly when you say Axios runs cool": The Blaze ran hot with "thwarted"
+    underlined beside a calm Axios card, "agreed to thwart Iran's chemical weapons program". So (1) a word marked on one card
+    never sits unmarked in another card on screen, and (2) a calm example is not about weapons, war or killing while the page
+    has a calm report that is not. A word in a fifth of the page's headlines (at least 4) is the topic, not a loaded word."""
+    if str(prod.get("date", "")) < PAIRS_FROM: return []
+    reports = [(str(m.get("title", "")), m.get("composite"), outlet(m.get("outletName", ""))) for m in story.get("members", [])]
+    seen = [stems(t) for t, _, _ in reports]
+    topic = {w for w in set().union(*seen) if sum(w in s for s in seen) >= max(4, len(seen) / 5)}
+    G = prod.get("graphics", {})
+    marks, shown = {}, []
+    for b in prod.get("beats", [])[1:]:
+        for it in b.get("show", []):
+            k = it.get("g")
+            if not G.get(k, {}).get("card"): continue
+            if k not in shown: shown.append(k)
+            marks.setdefault(k, set()).update(*[stems(h["p"]) for h in it.get("hl", []) if h.get("p")])
+    sets = [("headline cards", [(G[k]["card"], marks[k]) for k in shown]),
+            ("thumbnail cards", [(c, set()) for c in prod.get("thumbnail", {}).get("cards", [])])]
+    out = []
+    for label, cards in sets:
+        cards = [(c, (m | stems(" ".join(re.findall(r"\*([^*]+)\*", c["headline"])))) - topic) for c, m in cards]
+        flagged = set().union(*[m for _, m in cards])
+        ok = [(h, o, t) for t, h, o in reports if h is not None and float(h) <= CALM and not ALARM.search(t) and not stems(t) & flagged]
+        pick = "; ".join(f'{o} {h} "{t}"' for h, o, t in sorted(ok, key=lambda x: float(x[0]))[:4])
+        for a, ma in cards:
+            for b, mb in cards:
+                both = (ma - mb) & stems(b["headline"])
+                if a is not b and both:
+                    out.append(f'{label}: "{", ".join(sorted(both))}" is marked as loaded on {a["outlet"]} ({a["heat"]}) but sits unmarked in {b["outlet"]} ({b["heat"]}): '
+                               "mark other words or swap a card" + (f". Calm reports that fit: {pick}" if pick else ""))
+        for c, _ in cards:
+            hit = ALARM.search(c["headline"])
+            if float(c.get("heat", 5)) <= CALM and hit and ok:
+                out.append(f'{label}: {c["outlet"]} ({c["heat"]}) is a calm example about "{hit.group(0)}": use a calm headline a viewer hears as calm: {pick}')
+    return out
+
+
 THUMB_HOOK = re.compile(r"^One story\. (\d+) reports\.$")
 
 
@@ -188,7 +244,7 @@ def facts_beat(prod, expected=None):
     id "facts", it shows the block as quote cards that stay up (an out cue each), and, with the page, the lines are the page's
     justFacts word for word and in order. Exempt: the pieces made before the rule (facts_block.EXEMPT_SHORT_PATTERNS)."""
     if str(prod.get("date", "")) < facts_block.FACTS_FROM or facts_block.exempt_short(prod.get("id", "")): return []
-    beats = prod.get("beats", [])
+    beats = [b for b in prod.get("beats", []) if not b.get("bite")]  # a sound clip may play between the hook and the facts (12-23)
     if len(beats) < 2 or beats[1].get("id") != "facts":
         return ['no "Just the facts" beat: the beat right after the title card has id "facts" and shows the page\'s justFacts (who is who, 3-5 facts) before any headline']
     errs = []
@@ -198,6 +254,10 @@ def facts_beat(prod, expected=None):
     if expected is not None:
         got = [norm(it["quote"]) for it in shown]
         want = [norm(x) for x in facts_block.card_lines(expected)]
+        hf = norm(lively.held(prod))  # the one fact that answers the open question waits for the answer beat (12-23)
+        if hf:
+            if hf not in [norm(f.get("text", "")) for f in expected.get("facts", [])]: errs.append("loop.held_fact is not one of the page's facts, word for word")
+            want = [w for w in want if w != hf]
         if got != want: errs.append(f"facts beat: the cards read {got} but the page's justFacts lines are {want}: word for word, who-is lines first, then the facts")
     elif len(shown) < 2: errs.append("facts beat: shows fewer than 2 quote cards")
     if expected is not None and str(prod.get("date", "")) >= polish.POLISH_FROM and int(beats[1].get("who", 1)) != len(expected.get("who", [])):
@@ -242,7 +302,7 @@ def acronym_problems(prod, private=None):
     Names come from SAY_THE_NAME and the Washington glossary in litmus-private."""
     if str(prod.get("date", "")) < ACRONYM_FROM: return []
     names = {**load_glossary_names(private), **SAY_THE_NAME}
-    lines = [(f"beat {b.get('id')}", b.get("line", "")) for b in prod.get("beats", [])] + [("signoff", prod.get("signoff", {}).get("line", ""))]
+    lines = [(f"beat {b.get('id')}", b.get("line", "")) for b in prod.get("beats", []) if not b.get("bite")] + [("signoff", prod.get("signoff", {}).get("line", ""))]
     out = []
     for where, text in lines:
         for a in ACRONYM.findall(text):
@@ -283,7 +343,7 @@ def check(prod, page_html=None, base=".", private=None):
         # the 30-second cut ends on its question; the sign-off card still prints litmusreport.com (hard 30 s cap, Max 12-21)
         E('signoff.line must say the site the way the anchor reads it: "litmus report dot com"')
     errs += acronym_problems(prod, private)
-    chars = sum(len(b.get("line", "")) for b in beats) + len(so.get("line", ""))
+    chars = sum(len(b.get("line", "")) for b in beats if not b.get("bite")) + len(so.get("line", ""))
     if chars > MAX_CHARS: E(f"voice lines total {chars} characters, over the {MAX_CHARS} budget")
     G = prod["graphics"]
     for name, g in G.items():
@@ -303,8 +363,8 @@ def check(prod, page_html=None, base=".", private=None):
     for b in beats[1:]:
         if not str(b.get("line", "")).strip(): E(f"beat {b.get('id')}: line missing")
         for it in b.get("show", []):
-            kinds = [k for k in ("g", "strip", "quote", "stat") if k in it]
-            if len(kinds) != 1: E(f"beat {b['id']}: each show item is one of g / strip / quote / stat: {it}"); continue
+            kinds = [k for k in ("g", "strip", "quote", "stat", "v") if k in it]
+            if len(kinds) != 1: E(f"beat {b['id']}: each show item is one of g / strip / quote / stat / v: {it}"); continue
             if it.get("g") and it["g"] not in G: E(f"beat {b['id']}: graphic {it['g']} is not in graphics")
             if it.get("g"): used.add(it["g"])
             for key in ("in", "out", "fill", "count"):
@@ -320,6 +380,7 @@ def check(prod, page_html=None, base=".", private=None):
     if not facts_block.is_dd30(prod):  # the 30-second cut has no facts beat; its terms are in the title and payoff
         errs += facts_beat(prod)
         errs += plain_event_problems(prod)
+    errs += footage.problems(prod) + lively.production_problems(prod)
     errs += hook_problems(prod)
     errs += thumb_franchise_problems(prod)
     cl = prod["closing"]
@@ -468,10 +529,11 @@ def check_page(prod, html, warns, private=None):
     if str(prod.get("date", "")) >= facts_block.FACTS_FROM and not facts_block.exempt_short(prod.get("id", "")):
         jf = dd.get("justFacts")
         errs += [e for e in facts_block.validate(jf)]
-        errs += [e for e in facts_beat(prod, jf if isinstance(jf, dict) else None) if e.startswith(("facts beat: the cards read", "facts beat: \"who\""))]
+        errs += [e for e in facts_beat(prod, jf if isinstance(jf, dict) else None) if e.startswith(("facts beat: the cards read", "facts beat: \"who\"", "loop.held_fact"))]
     errs += hook_problems(prod, dd)
     errs += [e for e in thumb_franchise_problems(prod, dd, story) if "reports but the page has" in e]
     errs += balance_problems(prod, story, load_leans(private))
+    errs += pair_problems(prod, story)
     if str(prod.get("date", "")) >= COUNT_FROM:
         errs += count_problems(prod, shown or re.sub(r"<[^>]+>", " ", html))
     errs += polish.people_problems(prod, dd)  # Max 2026-12-18: every person named on screen has a face and a name card

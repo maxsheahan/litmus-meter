@@ -2,8 +2,8 @@
 
 Max, 2026-12-17: "We have pretty high criteria. Build a rubric." Grade every cut against this before Max sees it. Scripts
 enforce the rows marked **[S]** (`pipeline/headlines/rubric.py`, `checks.py`); the rest are graded by the reviewing Claude
-from the stills and the script, each scored 0-2. Total /54 (27 rows). **A = 49+ with no zero, and every [S] row passing.** B = 41-48.
-Anything under 41, or any zero, goes back to production.json, not to Max.
+from the stills and the script, each scored 0-2. Total /60 (30 rows). **A = 55+ with no zero, and every [S] row passing.** B = 46-54.
+Anything under 46, or any zero, goes back to production.json, not to Max.
 
 ## The John Oliver arc (one story in depth, in about a minute)
 1. **Cold open on a question** the viewer wants answered (the Deep Dive's question, in plain words).
@@ -37,7 +37,7 @@ Anything under 41, or any zero, goes back to production.json, not to Max.
 | 17 | Audio | Theme bed untouched, -14..-15 LUFS, tail 1.0-2.5 s after the last word, on a beat. **[S]** |
 | 18 | Thumbnail | Verbatim cards, hook strip at most 44 characters, shown on the review page exactly as uploaded. |
 | 19 | Humor / punch | The dodge or the contradiction is the joke; a laugh line is not forced onto a serious story. |
-| 20 | Loop | Last frame returns to the title so the Short replays cleanly. |
+| 20 | Loop | The last frames return to the opening shot, so the replay runs on from the ending. **[S]** `cold_open.loop_overlay`. |
 | 21 | Sharp captures | Every page capture is at least 2x its output box (1600 px for the 800 px frame), never upscaled; text too small or a flat card is rebuilt as our own stat or quote chip, never shipped soft. **[S]** `polish.crisp_problems`. |
 | 22 | Facts card | The Just the facts screen is the dark styled card (PR 130 look, as the Kennedy Shorts: near-black, orange tab, big who/fact type, source chips), not a plain list. **[S]** `polish.facts_card_problems` on a frame of the finished file. |
 | 23 | No flashing | Every card or quote holds words/4 + 0.7 s, and no more than 2 new elements arrive inside any 1 s. **[S]** `rubric.lint_timeline` + `polish.flash_problems`. |
@@ -45,6 +45,9 @@ Anything under 41, or any zero, goes back to production.json, not to Max.
 | 25 | Music once | One theme onset at the start of the file: no restart, no doubled copy (audio cross-correlation against the bed). **[S]** `polish.music_problems`. |
 | 26 | Faces and names | Every person named on screen has a photo and a name card (`people` in production.json). **[S]** `polish.people_problems`. |
 | 27 | TikTok cover | `thumb-tiktok-cover.jpg` is 1080x1920 and its 3:4 centre (y 240-1680) is the uploaded thumbnail, so no word or face is cut. **[S]** `polish.cover_problems`. |
+| 28 | Footage earns its place | Every clip is the moment the line is about (the handshake, the answer, the door), not filler of the same person; the sound clip is a line people would repeat. Count, gaps and credit are **[S]** `lively.py`, `footage.py`; the choice of moment is yours. |
+| 29 | Open question | The question is one a stranger would want answered, and the answer, when it lands late, is a surprise and not a restatement. Timing and no early leak are **[S]** `lively.py`. |
+| 30 | Alive | Watched in order, nearly every line brings a new picture, the cuts ride an audible beat, and nothing feels like a slide deck. Hold times and music level are **[S]**; the feel is yours. |
 
 ## One-shots (the shipped standard)
 - **G20 v4** (`pipeline/headlines/examples/g20-2026-12-16.json`, 70 s, 106 beats). Open: "What did Trump say about Putin and Zelensky at the end of the G20? Fox: he declares America undisputed leader of the world. The Post: he slams Zelensky. Raw Story: he dodges..." Turn: "Read the Washington Post or the Journal and you'd know what those headlines leave out." Count: "Only eight of twenty-six reports put Trump's line beside Europe's answer." Payoff: "The man / who offered / to quit." Sign-off: "The full story is at litmus report dot com."
@@ -63,6 +66,9 @@ Anything under 41, or any zero, goes back to production.json, not to Max.
 - Captures that look flat or soft (12-18): a low-scale or upscaled screenshot of the page, small text, a plain list on a plain plate. Make our own chips (stat, quote, name card) so the facts page looks impressive, as in the Kennedy Shorts; never ship the raw capture.
 - Facts shown as a plain list instead of the dark Just the facts card; cards that stack three in a second; no beat between the hook and the facts.
 - The theme starting twice or doubled under itself; a named person with no face or name card; a TikTok cover with words in the top or bottom strip TikTok crops.
+- Video only in the first 3 seconds, then cards that sit 6 to 8 s and 18 s of dark facts text (12-23 first cut).
+- The facts card giving away the answer the title asks for; the theme so far under the voice that no beat is heard (19.5 dB, 12-23).
+- A voice take that starts or ends mid-word; a caption box over the end-screen meter bars; the payoff ghosting under the LITMUS mark (12-23).
 - Uploading before Max's word, or a thumbnail that is not the one the review page shows.
 
 ## How to grade
