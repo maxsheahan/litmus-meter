@@ -2786,6 +2786,108 @@
     "paper"
    ],
    "note": "No check or fallback deploys the paper when Actions billing is refused and the Mac session declines the go; PR 300 stayed unmerged"
+  },
+  {
+   "id": "2026-12-22-triple-check-work-before-giving-it-to-max",
+   "title": "Triple-check work before giving it to Max, and send one final version",
+   "strength": "process",
+   "enforcers": [],
+   "applies_to": [
+    "all"
+   ],
+   "note": "check three times, send once; if something still running could change it, wait or say in the first line it is not final"
+  },
+  {
+   "id": "2026-12-22-story-updates-run-no-ci-and-the-rule",
+   "title": "Story updates run no CI, and the rule lives in the repo's code",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "scripts/story-only.mjs",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "scripts/story-only-test.mjs",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-private",
+     "path": ".github/workflows/pr.yml",
+     "kind": "gate"
+    }
+   ],
+   "applies_to": [
+    "prs",
+    "site",
+    "paper",
+    "scoring"
+   ],
+   "note": "pr.yml asks story-only.mjs first and skips the three test jobs on a story-only PR; story-only-test.mjs fails if a code file counts as a story or a job stops asking. Never [skip ci] on a litmus-private PR"
+  },
+  {
+   "id": "2026-12-22-a-tiktok-cover-names-the-people-shows-them",
+   "title": "A TikTok cover names the people, shows them and says the story plainly",
+   "strength": "gap",
+   "enforcers": [],
+   "applies_to": [
+    "shorts",
+    "deep-dive",
+    "tiktok"
+   ],
+   "note": "rubric check is written in litmus-meter PR 214 (open, work in progress; left: guide, no-cream rule, Max's verdict). By hand until it merges: name the person and the story, show their photo, tiktok_cover.py only, no cream"
+  },
+  {
+   "id": "2026-12-22-litmus-is-analysis-not-view-chasing-and-the",
+   "title": "LITMUS is analysis, not view chasing, and the Anchor voice stays",
+   "strength": "prose",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/prompts/trend-scout.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "shorts",
+    "deep-dive",
+    "threads"
+   ],
+   "note": "Max 12-22: judge by follows, shares, comments; keep the Anchor voice; don't push him to film"
+  },
+  {
+   "id": "2026-12-22-finished-litmus-work-is-on-github-before-anyone",
+   "title": "Finished LITMUS work is on GitHub before anyone calls it saved",
+   "strength": "process",
+   "enforcers": [
+    {
+     "repo": "second-brain-v2",
+     "path": "Resources/operator/save-check.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "second-brain-v2",
+     "path": "Resources/operator/litmus-nightly-lessons.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "all"
+   ],
+   "note": "run save-check.py on every item and list it as SAVE: repo:path in the daily; work nobody lists is not caught"
+  },
+  {
+   "id": "2026-12-22-known-gap-not-a-rule-a-new-npm",
+   "title": "Known gap, not a rule: a new npm warning can stop story deploys and the 4 AM paper overnight",
+   "strength": "gap",
+   "enforcers": [],
+   "applies_to": [
+    "paper",
+    "scoring",
+    "deploys"
+   ],
+   "note": "the security gate reads a live npm warning list before same-day builds and in the paper run; the choice to move it is on a card waiting for Max"
   }
  ]
 }
