@@ -12,6 +12,10 @@ The measuring and the gate are code (`pipeline/tools/trend_scout.py`, tests in `
 judgment between them. Never retype a number: copy it from the coverage file. Tokens are scarce (Max's rule 22): a run
 with no candidate ends in under a minute.
 
+**Analysis, not view chasing (Max, 2026-12-22, 1:15 to 1:36 PM PT):** "We are a site of analysis and thinking and nuance."
+Never pitch a clip only because it would draw views; he regrets the Boebert and Vance style clips. What he wants more of is
+follows, shares and comments. The Anchor voice stays ("I believe in the Anchor voice"); never ask him to film.
+
 ## Steps
 
 1. `python3 pipeline/tools/trend_scout.py quiet`: exit 3 means quiet hours, stop now with no message.
