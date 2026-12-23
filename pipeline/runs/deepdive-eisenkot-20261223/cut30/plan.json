@@ -1,360 +1,169 @@
 {
- "total": 26.44,
- "beats_total": 40,
- "bt": 0.661,
- "b0": 0.465,
- "stack": [
-  270,
-  1310
- ],
- "x0": 60,
- "w": 800,
- "opening": {
-  "end": 4.627,
-  "thumb_t": 4.327,
-  "hook_in": 2.692,
-  "hook_text": "One story. 43 reports."
+ "hot_quote": {
+  "text": "They don't expect to get that money anymore.",
+  "speaker": "Donald Trump"
  },
- "segs": {
-  "b0": {
-   "start": 0.0,
-   "vs": 1.322,
-   "end": 4.627,
-   "secs": 2.218,
-   "beats_at": 0
+ "segments": [
+  {
+   "kind": "footage",
+   "source": "cut30/src/wh-aid-720.mp4",
+   "url": "https://x.com/RapidResponse47/status/2135522409818263711 (White House post of the Fox News feed, Dec. 22)",
+   "start": 11.36,
+   "end": 14.46,
+   "hot_quote": true,
+   "av_sync": "PASS"
   },
-  "b1": {
-   "start": 4.627,
-   "vs": 4.927,
-   "end": 21.813,
-   "secs": 16.028,
-   "beats_at": 7
+  {
+   "kind": "narration",
+   "text": "Is Trump ending Israel's aid?",
+   "vo": "cut30/vo/b0.wav",
+   "secs": 2.22,
+   "voiced_for_cut": true
   },
-  "signoff": {
-   "start": 21.813,
-   "vs": 22.113,
-   "end": 26.44,
-   "secs": 2.764,
-   "beats_at": 33
+  {
+   "kind": "narration",
+   "text": "Litmus read 43 reports. The Daily Beast ran hot. The Washington Examiner: calm. Eisenkot says aid wasn't discussed. Twenty-two played something down. Trump: over. Eisenkot: ask Netanyahu.",
+   "vo": "cut30/vo/b1.wav",
+   "secs": 16.03,
+   "voiced_for_cut": true
+  },
+  {
+   "kind": "narration",
+   "text": "Is the aid over, as Donald Trump says?",
+   "vo": "cut30/vo/signoff.wav",
+   "secs": 2.76,
+   "voiced_for_cut": true
   }
- },
+ ],
  "beats": [
   {
-   "id": "b1",
-   "start": 4.627,
-   "end": 21.813,
-   "items": [
+   "id": "cold_open",
+   "kind": "on_camera",
+   "footage": true,
+   "quotes": [
+    "Donald Trump: They don't expect to get that money anymore."
+   ],
+   "speakers": [
+    "Donald Trump"
+   ]
+  },
+  {
+   "id": "title",
+   "text": "Is Trump ending Israel's aid?",
+   "voiced": true
+  },
+  {
+   "id": "framing",
+   "line": "Litmus read 43 reports."
+  },
+  {
+   "id": "heat_cards",
+   "cards": [
     {
-     "tin": 4.627,
-     "tout": 7.807,
-     "fx": "up",
-     "center": false,
-     "kind": "stat",
-     "html": "43 reports",
-     "label": "from 27 outlets"
+     "outlet": "The Daily Beast",
+     "lean": "left",
+     "heat": 4.4,
+     "headline": "Trump Greets World Leader With Disturbingly Odd Handshake"
     },
     {
-     "tin": 7.807,
-     "tout": 12.061,
-     "fx": "up",
-     "center": false,
-     "kind": "img",
-     "name": "beast",
-     "src": "beast.png",
-     "w": 800,
-     "h": 290.0,
-     "crop": 0.0,
-     "hls": [
-      {
-       "kind": "u",
-       "x": 36.4,
-       "y": 209.7,
-       "w": 345.5,
-       "h": 44.2,
-       "t": 8.868
-      }
-     ],
-     "minfont": 33.8,
-     "src_w": 1600
+     "outlet": "The Blaze",
+     "lean": "right",
+     "heat": 3.7,
+     "headline": "Netanyahu claims he tried to jump-start Iran war during ouster — but was thwarted by successor"
     },
     {
-     "tin": 8.528,
-     "tout": 12.061,
-     "fx": "up",
-     "center": false,
-     "kind": "img",
-     "name": "blaze",
-     "src": "blaze.png",
-     "w": 800,
-     "h": 328.0,
-     "crop": 0.0,
-     "hls": [
-      {
-       "kind": "u",
-       "x": 36.4,
-       "y": 247.7,
-       "w": 176.6,
-       "h": 44.2,
-       "t": 8.868
-      }
-     ],
-     "minfont": 33.8,
-     "src_w": 1600
-    },
-    {
-     "tin": 9.763,
-     "tout": 12.061,
-     "fx": "up",
-     "center": false,
-     "kind": "img",
-     "name": "examiner",
-     "src": "examiner.png",
-     "w": 800,
-     "h": 268.5,
-     "crop": 0.0,
-     "hls": [],
-     "minfont": 33.8,
-     "src_w": 1600
-    },
-    {
-     "tin": 12.061,
-     "tout": 14.494,
-     "fx": "up",
-     "center": false,
-     "kind": "strip",
-     "html": "What the coverage obscured"
-    },
-    {
-     "tin": 12.061,
-     "tout": 17.554,
-     "fx": "up",
-     "center": false,
-     "kind": "quote",
-     "html": "Eisenkot said aid was not discussed in the meeting",
-     "cite": ""
-    },
-    {
-     "tin": 14.494,
-     "tout": 17.554,
-     "fx": "up",
-     "center": false,
-     "kind": "strip",
-     "html": "22 of 43 reports played something down"
+     "outlet": "Washington Examiner",
+     "lean": "right",
+     "heat": 1.0,
+     "headline": "Trump on US aid to Israel: ‘They don’t need it anymore’"
     }
    ]
+  },
+  {
+   "id": "left_out",
+   "text": "Eisenkot said aid was not discussed in the meeting",
+   "source": "BBC News"
+  },
+  {
+   "id": "reveal",
+   "text": "22 of 43 reports played something down"
+  },
+  {
+   "id": "payoff",
+   "text": "Trump: over. Eisenkot: ask Netanyahu.",
+   "style": "title",
+   "key_detail": "ask Netanyahu"
+  },
+  {
+   "id": "close",
+   "text": "Is the aid over, as Donald Trump says? litmusreport.com"
   }
  ],
- "facts_required": false,
- "length_waiver": null,
- "polish_required": true,
- "payoff": {
-  "lines": [
-   "Trump: over.",
-   "Eisenkot:",
-   "ask",
-   "Netanyahu."
+ "anti_patterns": {
+  "D1": "built for 30 s on run.py from the White House clip; no trim of the full video",
+  "D2": "title, body line and question voiced fresh into cut30/vo; one bed; render graded from stills and a transcript",
+  "D3": "rendered by pipeline/headlines/run.py, same cards and captions as the full video",
+  "D4": "payoff carries Eisenkot's answer, ask Netanyahu, quoted to The Jerusalem Post (Max named no key detail today)",
+  "D5": "framing says 43 reports, reveal says 22 of 43; no other count voiced",
+  "D6": "\"Litmus read 43 reports.\" comes before the first heat card",
+  "D7": "the anchor reads the title aloud",
+  "D8": "footage found in one pass from links in the page's own reports",
+  "D9": "the eight template beats exactly, in order",
+  "D10": "not posts: Trump speaks on camera at 0:00, so no setup line",
+  "D11": "3.1 s cold open + 26.4 s body = 29.5 s, under the 30 s cap",
+  "D12": "the anchor says Donald Trump's full name in the closing question",
+  "D13": "TikTok cover from tiktok_cover.py render (1080x1440 house layout, Daily Deep Dive tag)"
+ },
+ "production": {
+  "music_beds": 1,
+  "captions": true,
+  "lower_half": "filled",
+  "renderer": "pipeline/headlines/run.py"
+ },
+ "count": {
+  "text": "22 of 43 reports played something down"
+ },
+ "question": "Is the aid over, as Donald Trump says?",
+ "seconds": 29.5,
+ "music": {
+  "crossfade_s": 0.3
+ },
+ "caption": "Donald Trump, beside Israel's new prime minister: \"they don't expect to get that money anymore.\" Gadi Eisenkot says the aid was not discussed in the meeting, and that he has to ask Benjamin Netanyahu what was agreed. 22 of 43 reports played something down. Is the aid over, as Donald Trump says? Full story: litmusreport.com\n#Trump #Israel #Eisenkot #Netanyahu\nFootage: White House video of the Fox News feed, Dec. 22.",
+ "grade": {
+  "letter": "A+",
+  "items": {
+   "hot_quote_at_0": true,
+   "real_footage": true,
+   "length": true,
+   "one_clash": true,
+   "whole_lines": true,
+   "count_from_page": true,
+   "question_end": true,
+   "names": true,
+   "concrete": true,
+   "av_sync": true,
+   "fair": true
+  }
+ },
+ "grade_notes": {
+  "one_clash": "Trump declares the aid over on camera, seated beside Eisenkot; the cut answers with Eisenkot's words",
+  "whole_lines": "Trump's line is a whole clause cut on the pauses at 11.36 and 14.46 s",
+  "fair": "Eisenkot's answer is voiced and quoted; hot cards from left and right"
+ },
+ "render_grade": {
+  "letter": "A+",
+  "stills": [
+   "cut30/stills/t0.jpg",
+   "cut30/stills/t1.5.jpg",
+   "cut30/stills/t3.05.jpg",
+   "cut30/stills/t5.jpg",
+   "cut30/stills/t9.jpg",
+   "cut30/stills/t13.jpg",
+   "cut30/stills/t20.jpg",
+   "cut30/stills/t23.jpg",
+   "cut30/stills/t28.jpg"
   ],
-  "hot": 3,
-  "tin": 17.604,
-  "tout": 21.813
- },
- "echo": {
-  "html": "understand from the opposition leader what he agreed to",
-  "cite": "Gadi Eisenkot, Jerusalem Post",
-  "tin": 18.379,
-  "tout": 21.813
- },
- "signoff": {
-  "start": 21.813,
-  "tag": 22.113,
-  "url": 24.977,
-  "dot": 25.277,
-  "lead_end": 24.877
- },
- "captions": [
-  {
-   "a": 4.927,
-   "b": 17.647,
-   "t": "Litmus read 43 reports. The Daily Beast ran hot. The Washington Examiner: calm. Eisenkot says aid wasn't discussed. Twenty-two played something down. Trump:",
-   "w": [
-    [
-     "Litmus",
-     4.927,
-     5.6
-    ],
-    [
-     "read",
-     5.6,
-     6.08
-    ],
-    [
-     "43",
-     6.08,
-     6.368
-    ],
-    [
-     "reports.",
-     6.368,
-     7.233
-    ],
-    [
-     "The",
-     7.667,
-     7.907
-    ],
-    [
-     "Daily",
-     7.907,
-     8.267
-    ],
-    [
-     "Beast",
-     8.267,
-     8.628
-    ],
-    [
-     "ran",
-     8.628,
-     8.868
-    ],
-    [
-     "hot.",
-     8.868,
-     9.168
-    ],
-    [
-     "The",
-     9.667,
-     9.863
-    ],
-    [
-     "Washington",
-     9.863,
-     10.401
-    ],
-    [
-     "Examiner:",
-     10.401,
-     10.89
-    ],
-    [
-     "calm.",
-     11.219,
-     11.725
-    ],
-    [
-     "Eisenkot",
-     12.161,
-     12.743
-    ],
-    [
-     "says",
-     12.743,
-     13.067
-    ],
-    [
-     "aid",
-     13.067,
-     13.326
-    ],
-    [
-     "wasn't",
-     13.326,
-     13.779
-    ],
-    [
-     "discussed.",
-     13.779,
-     14.491
-    ],
-    [
-     "Twenty-two",
-     14.894,
-     15.547
-    ],
-    [
-     "played",
-     15.547,
-     15.962
-    ],
-    [
-     "something",
-     15.962,
-     16.556
-    ],
-    [
-     "down.",
-     16.556,
-     16.912
-    ],
-    [
-     "Trump:",
-     17.304,
-     17.647
-    ]
-   ]
-  },
-  {
-   "a": 22.113,
-   "b": 24.877,
-   "t": "Is the aid over, as Donald Trump says?",
-   "w": [
-    [
-     "Is",
-     22.113,
-     22.326
-    ],
-    [
-     "the",
-     22.326,
-     22.609
-    ],
-    [
-     "aid",
-     22.609,
-     22.893
-    ],
-    [
-     "over,",
-     22.893,
-     23.318
-    ],
-    [
-     "as",
-     23.318,
-     23.53
-    ],
-    [
-     "Donald",
-     23.53,
-     24.027
-    ],
-    [
-     "Trump",
-     24.027,
-     24.452
-    ],
-    [
-     "says?",
-     24.452,
-     24.877
-    ]
-   ]
-  }
- ],
- "captions_from": 4.627,
- "faces": [
-  {
-   "name": "Gadi Eisenkot",
-   "src": "faces/eisenkot.jpg"
-  },
-  {
-   "name": "Donald Trump",
-   "src": "faces/trump.jpg"
-  },
-  {
-   "name": "Benjamin Netanyahu",
-   "src": "faces/netanyahu.jpg"
-  }
- ]
+  "transcript": "cut30/transcript.txt",
+  "abrupt_starts": []
+ }
 }
