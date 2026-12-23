@@ -103,12 +103,22 @@ def series_problems(entry, led):
             f"or pass --layout-approval with Max's words approving the difference"]
 
 
+def replaced_ids(led, supersedes):
+    """The named video plus every upload it had itself replaced: a third version of a clip names only the second."""
+    by_id, out = {e.get("youtube_id"): e for e in led["entries"] if e.get("youtube_id")}, set()
+    while supersedes and supersedes not in out:
+        out.add(supersedes)
+        supersedes = (by_id.get(supersedes) or {}).get("supersedes")
+    return out
+
+
 def duplicate_problems(key, digest, led, supersedes=None, own_id=None):
     bad = []
+    replaced = replaced_ids(led, supersedes)
     for e in led["entries"]:
         if e.get("status") != "uploaded" or e.get("id") == own_id:
             continue
-        if supersedes and e.get("youtube_id") == supersedes:
+        if e.get("youtube_id") in replaced:
             continue
         if digest and e.get("sha256") == digest:
             bad.append(f"these exact bytes are already up as {e.get('youtube_id') or e['id']}")

@@ -50,6 +50,13 @@ class Duplicate(Base):
         e = self.entry("cbs"); vp.stage(self.led, e); vp.record_upload(self.led, e["sha256"], "ABCDEFGHIJK")
         self.assertEqual(vp.duplicate_problems("cbs", "other", self.led, supersedes="ABCDEFGHIJK"), [])
 
+    def test_third_version_follows_the_chain_of_replaced_videos(self):
+        e = self.entry("v1", key="cbs"); vp.stage(self.led, e); vp.record_upload(self.led, e["sha256"], "VERSIONONE1")
+        e = self.entry("v2", key="cbs", supersedes="VERSIONONE1"); self.assertEqual(vp.stage(self.led, e), [])
+        vp.record_upload(self.led, e["sha256"], "VERSIONTWO2")
+        self.assertEqual(vp.duplicate_problems("cbs", "other", self.led, supersedes="VERSIONTWO2"), [])
+        self.assertTrue(vp.duplicate_problems("cbs", "other", self.led, supersedes="VERSIONONE1"))
+
     def test_same_bytes_refused_even_under_a_new_title(self):
         e = self.entry("a"); vp.stage(self.led, e); vp.record_upload(self.led, e["sha256"], "ABCDEFGHIJK")
         self.assertTrue(vp.duplicate_problems("different", e["sha256"], self.led))
