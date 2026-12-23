@@ -57,6 +57,8 @@ let TL, IT=[], HL=[], AN=[], CAP=[], ERR=[];
 const root=()=>document.getElementById("root");
 function el(html,cls,style){const e=document.createElement("div");e.className=cls;e.style.cssText=style||"";e.innerHTML=html;root().appendChild(e);return e}
 function item(e,tin,tout,fx,ys){const o={e,tin,tout:tout<1e8?tout+0.12:tout,fx:fx||"up",ys:ys||null};IT.push(o);return o}
+// a hard cut: gone in the frame at tout, with no fade and none of item()'s 0.12 s hold (12-23: the payoff sat under the LITMUS mark)
+function hardCut(o,tout){o.cut=1;o.tout=tout-1e-4}
 // shrink a nowrap block until each child line fits w
 function inkW(c){const r=document.createRange();r.selectNodeContents(c);return r.getBoundingClientRect().width}
 function fit(e,w,floor){let fs=parseFloat(getComputedStyle(e).fontSize);const kids=e.children.length?[...e.children]:[e];
@@ -124,21 +126,21 @@ function setData(tl,layers){
   // ---- closing: the payoff in title type (hard cut), the echo under it
   const P=tl.payoff;
   const pay=el(P.lines.map((l,i)=>`<div${i===P.hot?" class=o":""}>${esc(l)}</div>`).join(""),"it ttl","top:300px;font-size:235px");
-  fit(pay,800,120);item(pay,P.tin,P.tout,"none");
+  fit(pay,800,120);hardCut(item(pay,P.tin,P.tout,"none"),P.tout);
   [...pay.children].forEach((c,i)=>{c.style.transformOrigin="0% 60%";AN.push({el:c,t:P.tin+i*0.33,kind:"slam",from:i===P.hot?1.8:1.5,dur:0.24})});
   if(tl.echo){const E=tl.echo;const top=Math.round(300+pay.offsetHeight+70);
-    const e=el(`<span class=oq>“</span>${esc(E.html)}<span class=oq>”</span>`+(E.cite?`<div class=cite>${esc(E.cite)}</div>`:""),(["teal","orange","cream"].includes(layers.theme)?"it qcard":"it quote"),`top:${top}px;`+(["teal","orange","cream"].includes(layers.theme)?"":"font-size:132px"));item(e,E.tin,E.tout,"up")}
+    const e=el(`<span class=oq>“</span>${esc(E.html)}<span class=oq>”</span>`+(E.cite?`<div class=cite>${esc(E.cite)}</div>`:""),(["teal","orange","cream"].includes(layers.theme)?"it qcard":"it quote"),`top:${top}px;`+(["teal","orange","cream"].includes(layers.theme)?"":"font-size:132px"));hardCut(item(e,E.tin,E.tout,"up"),E.tout)}
   // 12-20 (Max: "I want our active, lively cards", not a dark box): on a mid-tone ground the echo is a cream quote card
   // ---- sign-off: LITMUS mark, "The full story", litmusreport.com slams on the word (the anchor reads it), centred in the box
-  const G=tl.signoff, cx=460, end=T-0.6, dy=G.follow?-120:G.lead_end?-130:0;  // with the follow ask the card sits 120 px higher to make room; with a captioned question and no follow ask (dd30) 130 px higher, so the bars end above the caption box (12-23)
+  const G=tl.signoff, cx=460, end=T-0.6, dy=G.follow||G.lead_end?-150:0;  // with a caption or the follow ask under it the card sits 150 px higher, so the bars end above the caption box (12-23)
   const ramp='<span class=ramp>'+[1,2,3,4,5,6,7,8,9].map(k=>`<i style="background:${heatC(1+(k-1)*0.45)}"></i>`).join("")+'</span>';
   // 12-20: on a mid-tone ground (teal, orange, cream) the teal end of the heat ramp vanishes and the outro reads as sparse:
   // the outro sits on the dark card the Just the facts screen uses
   // Max 12-20: no dark box behind the end screen on any ground; it matches the earlier Deep Dives
   const om=el(ramp+'<span style="display:inline-block">LITMUS</span>',"it",`top:860px;left:60px;width:800px;display:flex;justify-content:center;align-items:center;gap:26px;font-family:A;font-weight:900;font-size:52px;letter-spacing:.3em;color:#EFE6D4`);om.style.top=(860+dy)+'px';
   item(om,G.start,end,"none");
-  om.querySelectorAll(".ramp i").forEach((b,i)=>{b.style.transformOrigin="50% 100%";AN.push({el:b,t:G.start+i*0.045,kind:"grow",dur:0.28})});
-  AN.push({el:om.querySelector(":scope > span:last-child"),t:G.start,kind:"slam",from:1.6,dur:0.24});  // lands at once: no empty frame after the payoff
+  om.querySelectorAll(".ramp i").forEach((b,i)=>{b.style.transformOrigin="50% 100%";AN.push({el:b,t:G.start-0.1+i*0.045,kind:"grow",dur:0.28})});
+  AN.push({el:om.querySelector(":scope > span:last-child"),t:G.start-0.1,kind:"slam",from:1.6,dur:0.24});  // lands at once: no empty frame after the payoff
   const tag=el('<span style="display:inline-block;width:14px;height:44px;background:#E4581E;margin-right:14px;vertical-align:-6px"></span>The full story',"it",`top:${760+dy}px;left:60px;width:800px;text-align:center;font-family:A;font-weight:900;font-stretch:80%;font-size:40px;letter-spacing:.1em;text-transform:uppercase;color:#F1F0ED`);
   item(tag,Math.min(G.tag,G.start+0.1),end,"up");
   const url=el('litmusreport.com',"it",`top:${970+dy}px;left:60px;width:800px;text-align:center;font-family:A;font-weight:900;font-stretch:80%;font-size:124px;color:#EFE6D4;white-space:nowrap`);
@@ -148,7 +150,7 @@ function setData(tl,layers){
   strip.querySelectorAll("i").forEach(b=>{b.style.cssText+="flex:1;display:block;height:100%"});
 
   item(strip,G.start,end,"none");
-  strip.querySelectorAll("i").forEach((b,i)=>{b.style.transformOrigin="50% 100%";AN.push({el:b,t:G.start+i*0.02,kind:"grow",dur:0.15})});
+  strip.querySelectorAll("i").forEach((b,i)=>{b.style.transformOrigin="50% 100%";AN.push({el:b,t:G.start-0.1+i*0.02,kind:"grow",dur:0.15})});
   // "dot com": the URL underlines on the word, so the frame keeps moving to the loop
   const ul=el("","it",`left:${cx-200}px;width:400px;top:${970+dy+url.offsetHeight+6}px;height:10px;background:#E4581E;border-radius:4px`);item(ul,G.dot,end,"none");
   HL.push({d:ul,t:G.dot,kind:"u",dur:0.5});
@@ -187,7 +189,7 @@ function frame(t){
       const dx=o.fx=="left"?-300*(1-es):o.fx=="right"?300*(1-es):0, dy0=o.fx=="up"?50*(1-es):0;
       const pz=(o.sc||1)*(o.img?0.97+0.03*Math.min(1,d/7):1);   // slow push, never wider than 800
       tr=`translate(${dx}px,${dy0+yAt(o,t)}px) scale(${pz})`;
-      const ex=o.tout-t; if(ex<0.18&&o.tout<1e8) a*=ex/0.18}
+      const ex=o.tout-t; if(ex<0.18&&o.tout<1e8&&!o.cut) a*=ex/0.18}
     e.style.opacity=a;e.style.transform=tr}
   for(const h of HL){const k=(t-h.t)/(h.dur||0.35);
     if(h.kind==="ring"){h.d.style.opacity=k<0?0:1;h.d.style.transform=`scale(${k<0?1.2:1.2-0.2*ease(k)})`}
