@@ -36,3 +36,8 @@ Max 12-23, 8:12 and 8:20 AM Pacific: the clipped anchor, the Axios "runs cool" e
 
 ## 30-second cut, re-rendered
 - Washington Examiner replaces Axios, the clipped word is re-recorded, the end-screen caption overlap is gone. 29.5 s, dd30_gate --rendered PASS, A+. Longest still hold 2.97 s (limit 3.0). Not on YouTube.
+
+## Count corrected, 24 of 43 to 22 of 43 (12-23, noon Pacific)
+Max chose "Correct all nine" on the played-down card: the New York Post and CBS News no longer count (litmus-private PR 318). The live edition was read back at 22 of 43; 5 of 43 did not change.
+- Both videos: only the sentence "Twenty-two played something down.", its on-screen strip and its burned caption changed. The new line was spliced into the saved takes, so both lengths are the same. Old and new were compared at 10 frames a second: the picture differs only at 61.8-64.0 s (full) and 17.6-20.8 s (30 s cut). Sound differs at the same places; the 30 s cut also has seven brief, tiny level differences elsewhere from re-mixing.
+- dd30_gate and check_production pass against the page rebuilt from the live edition. Numbers above this section that say 24 describe the earlier versions.

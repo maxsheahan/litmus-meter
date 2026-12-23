@@ -27,7 +27,7 @@
    "start": 4.627,
    "vs": 4.927,
    "end": 21.813,
-   "secs": 16.269,
+   "secs": 16.028,
    "beats_at": 7
   },
   "signoff": {
@@ -46,7 +46,7 @@
    "items": [
     {
      "tin": 4.627,
-     "tout": 7.677,
+     "tout": 7.807,
      "fx": "up",
      "center": false,
      "kind": "stat",
@@ -54,8 +54,8 @@
      "label": "from 27 outlets"
     },
     {
-     "tin": 7.677,
-     "tout": 10.463,
+     "tin": 7.807,
+     "tout": 12.061,
      "fx": "up",
      "center": false,
      "kind": "img",
@@ -71,15 +71,15 @@
        "y": 209.7,
        "w": 345.5,
        "h": 44.2,
-       "t": 8.532
+       "t": 8.868
       }
      ],
      "minfont": 33.8,
      "src_w": 1600
     },
     {
-     "tin": 8.243,
-     "tout": 10.463,
+     "tin": 8.528,
+     "tout": 12.061,
      "fx": "up",
      "center": false,
      "kind": "img",
@@ -95,38 +95,38 @@
        "y": 247.7,
        "w": 176.6,
        "h": 44.2,
-       "t": 8.532
+       "t": 8.868
       }
      ],
      "minfont": 33.8,
      "src_w": 1600
     },
     {
-     "tin": 9.459,
-     "tout": 10.463,
+     "tin": 9.763,
+     "tout": 12.061,
      "fx": "up",
      "center": false,
      "kind": "img",
-     "name": "axios",
-     "src": "axios.png",
+     "name": "examiner",
+     "src": "examiner.png",
      "w": 800,
-     "h": 328.0,
+     "h": 268.5,
      "crop": 0.0,
      "hls": [],
      "minfont": 33.8,
      "src_w": 1600
     },
     {
-     "tin": 10.463,
-     "tout": 13.704,
+     "tin": 12.061,
+     "tout": 14.494,
      "fx": "up",
      "center": false,
      "kind": "strip",
      "html": "What the coverage obscured"
     },
     {
-     "tin": 10.463,
-     "tout": 17.71,
+     "tin": 12.061,
+     "tout": 17.554,
      "fx": "up",
      "center": false,
      "kind": "quote",
@@ -134,12 +134,12 @@
      "cite": ""
     },
     {
-     "tin": 13.704,
-     "tout": 17.71,
+     "tin": 14.494,
+     "tout": 17.554,
      "fx": "up",
      "center": false,
      "kind": "strip",
-     "html": "24 of 43 reports played something down"
+     "html": "22 of 43 reports played something down"
     }
    ]
   }
@@ -155,13 +155,13 @@
    "Netanyahu."
   ],
   "hot": 3,
-  "tin": 17.76,
-  "tout": 21.913
+  "tin": 17.604,
+  "tout": 21.813
  },
  "echo": {
   "html": "understand from the opposition leader what he agreed to",
   "cite": "Gadi Eisenkot, Jerusalem Post",
-  "tin": 18.591,
+  "tin": 18.379,
   "tout": 21.813
  },
  "signoff": {
@@ -174,123 +174,123 @@
  "captions": [
   {
    "a": 4.927,
-   "b": 17.812,
-   "t": "Litmus read 43 reports. The Daily Beast ran hot. Axios: calm. Eisenkot says aid wasn't discussed. Twenty-four of forty-three played something down. Trump:",
+   "b": 17.647,
+   "t": "Litmus read 43 reports. The Daily Beast ran hot. The Washington Examiner: calm. Eisenkot says aid wasn't discussed. Twenty-two played something down. Trump:",
    "w": [
     [
      "Litmus",
      4.927,
-     5.591
+     5.6
     ],
     [
      "read",
-     5.591,
-     6.066
+     5.6,
+     6.08
     ],
     [
      "43",
-     6.066,
-     6.351
+     6.08,
+     6.368
     ],
     [
      "reports.",
-     6.351,
-     7.205
+     6.368,
+     7.233
     ],
     [
      "The",
-     7.588,
-     7.777
+     7.667,
+     7.907
     ],
     [
      "Daily",
-     7.777,
-     8.06
+     7.907,
+     8.267
     ],
     [
      "Beast",
-     8.06,
-     8.343
+     8.267,
+     8.628
     ],
     [
      "ran",
-     8.343,
-     8.532
+     8.628,
+     8.868
     ],
     [
      "hot.",
-     8.532,
-     8.768
+     8.868,
+     9.168
     ],
     [
-     "Axios:",
-     8.768,
-     9.098
+     "The",
+     9.667,
+     9.863
+    ],
+    [
+     "Washington",
+     9.863,
+     10.401
+    ],
+    [
+     "Examiner:",
+     10.401,
+     10.89
     ],
     [
      "calm.",
-     9.559,
-     10.277
+     11.219,
+     11.725
     ],
     [
      "Eisenkot",
-     10.563,
-     11.05
+     12.161,
+     12.743
     ],
     [
      "says",
-     11.349,
-     11.78
+     12.743,
+     13.067
     ],
     [
      "aid",
-     11.78,
-     12.124
+     13.067,
+     13.326
     ],
     [
      "wasn't",
-     12.124,
-     12.727
+     13.326,
+     13.779
     ],
     [
      "discussed.",
-     12.727,
-     13.674
+     13.779,
+     14.491
     ],
     [
-     "Twenty-four",
-     14.104,
-     14.825
-    ],
-    [
-     "of",
-     14.825,
-     15.006
-    ],
-    [
-     "forty-three",
-     15.006,
-     15.727
+     "Twenty-two",
+     14.894,
+     15.547
     ],
     [
      "played",
-     15.727,
-     16.148
+     15.547,
+     15.962
     ],
     [
      "something",
-     16.148,
-     16.749
+     15.962,
+     16.556
     ],
     [
      "down.",
-     16.749,
-     17.11
+     16.556,
+     16.912
     ],
     [
      "Trump:",
-     17.46,
-     17.812
+     17.304,
+     17.647
     ]
    ]
   },
