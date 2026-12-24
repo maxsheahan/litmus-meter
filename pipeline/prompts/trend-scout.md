@@ -13,7 +13,8 @@ judgment between them. Never retype a number: copy it from the coverage file. To
 with no candidate ends in under a minute.
 
 **Analysis, not view chasing (Max, 2026-12-22, 1:15 to 1:36 PM PT):** "We are a site of analysis and thinking and nuance."
-Never pitch a clip only because it would draw views; he regrets the Boebert and Vance style clips. What he wants more of is
+Never pitch a clip only because it would draw views. No clips like the Boebert one, his most viewed (Max 12-23: "that's not
+what this does"; 2,701 views, 14 likes, against about 1 like in 10 views on the Deep Dives); the Vance heckler one "is okay, I guess". What he wants more of is
 follows, shares and comments. The Anchor voice stays ("I believe in the Anchor voice"); never ask him to film.
 
 ## Steps

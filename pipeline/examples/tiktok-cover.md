@@ -46,6 +46,11 @@ orange band. Examples: `tiktok-cover/layout-{split,quote,number}-cuba.jpg`.
 delivered for posting: `tiktok_cover.py record tiktok-cover.jpg --id <cut id> --day <ISO time>` and commit the ledger.
 Daily Deep Dive covers (tagged) are exempt: Max fixed them as house + tag.
 
+## "What TikTok left out" covers (Max 12-23: "The cover doesn't say what TikTok left out. Is that okay?" No.)
+`"tag": "What TikTok left out"`, layout `quote`, and `"missing": {"lead", "fact", "note"}`: who says so, the left-out fact,
+its condition ("White House math:" / "$5,800 by 18" / "if your family adds nothing"). The tag alone, or on another layout, is
+refused. The whole recipe: `pipeline/prompts/tiktok-left-out.md`.
+
 ## Deep Dive covers
 Both Deep Dive covers carry `"tag": "Daily Deep Dive"` (an orange pill; on the alt layouts it sits top right). The two
 covers of one Deep Dive must look nothing alike (Max 12-22: "I need markedly different covers for my short deep dive
