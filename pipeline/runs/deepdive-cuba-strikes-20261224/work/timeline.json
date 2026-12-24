@@ -1,0 +1,1345 @@
+{
+ "total": 84.608,
+ "beats_total": 128,
+ "bt": 0.661,
+ "b0": 0.465,
+ "stack": [
+  270,
+  1310
+ ],
+ "x0": 60,
+ "w": 800,
+ "opening": {
+  "end": 5.288,
+  "thumb_t": 4.988,
+  "hook_in": 2.692,
+  "hook_text": "One story. 29 reports."
+ },
+ "segs": {
+  "b0": {
+   "start": 0.0,
+   "vs": 1.322,
+   "end": 5.288,
+   "secs": 3.171,
+   "beats_at": 0
+  },
+  "facts": {
+   "start": 5.288,
+   "vs": 5.588,
+   "end": 31.067,
+   "secs": 24.456,
+   "beats_at": 8
+  },
+  "cards": {
+   "start": 31.067,
+   "vs": 31.367,
+   "end": 44.287,
+   "secs": 12.099,
+   "beats_at": 47
+  },
+  "turn": {
+   "start": 44.287,
+   "vs": 44.587,
+   "end": 50.897,
+   "secs": 5.757,
+   "beats_at": 67
+  },
+  "v1": {
+   "start": 50.897,
+   "vs": 50.897,
+   "end": 55.524,
+   "secs": 4.04,
+   "beats_at": 77
+  },
+  "count": {
+   "start": 55.524,
+   "vs": 55.824,
+   "end": 62.134,
+   "secs": 5.715,
+   "beats_at": 84
+  },
+  "answer": {
+   "start": 62.134,
+   "vs": 62.434,
+   "end": 72.049,
+   "secs": 8.8,
+   "beats_at": 94
+  },
+  "close": {
+   "start": 72.049,
+   "vs": 72.349,
+   "end": 78.659,
+   "secs": 5.42,
+   "beats_at": 109
+  },
+  "signoff": {
+   "start": 78.659,
+   "vs": 78.959,
+   "end": 84.608,
+   "secs": 4.059,
+   "beats_at": 119
+  }
+ },
+ "beats": [
+  {
+   "id": "facts",
+   "start": 5.288,
+   "end": 31.067,
+   "items": [
+    {
+     "tin": 5.288,
+     "tout": 12.312,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "Marco Rubio is the secretary of state and national security adviser. The son of Cuban immigrants, he said this month that Cuba \u201chas to change.\u201d",
+     "cite": ""
+    },
+    {
+     "tin": 5.288,
+     "tout": 12.312,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "Donald Trump is the president. In January he declared Cuba\u2019s government a threat to US national security.",
+     "cite": ""
+    },
+    {
+     "tin": 5.288,
+     "tout": 12.312,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "Jerry Moran is a Republican senator from Kansas who serves on the Senate Intelligence Committee. He is up for reelection in 2028.",
+     "cite": ""
+    },
+    {
+     "kind": "band",
+     "name": "oval",
+     "dir": "footage/01-oval",
+     "tin": 5.288,
+     "tout": 12.363,
+     "from": 0.0,
+     "n": 214,
+     "label": "Trump and Rubio, Dec. 18",
+     "source": "White House pool, via Newsmax",
+     "bite": false,
+     "fx": "none",
+     "center": false
+    },
+    {
+     "kind": "clip",
+     "name": "base",
+     "dir": "footage/02-base",
+     "tin": 15.668,
+     "tout": 16.99,
+     "from": 0.0,
+     "n": 41,
+     "label": "US base, Guantanamo Bay",
+     "source": "CBS News",
+     "bite": false,
+     "fx": "none",
+     "center": false
+    },
+    {
+     "kind": "clip",
+     "name": "havana",
+     "dir": "footage/03-havana",
+     "tin": 24.261,
+     "tout": 25.583,
+     "from": 0.0,
+     "n": 41,
+     "label": "Havana, Cuba",
+     "source": "CBS News",
+     "bite": false,
+     "fx": "none",
+     "center": false
+    },
+    {
+     "tin": 12.312,
+     "tout": 21.905,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "The military announced exercises near Guantanamo Bay this week. Several hundred more troops, mainly Marines, are to be sent.",
+     "cite": ""
+    },
+    {
+     "tin": 12.312,
+     "tout": 21.905,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "On Dec. 22 Trump told Politico there was no \u201cimmediate situation\u201d requiring military action, and that the US would \u201cprobably do something\u201d if Cuba has weapons of any kind.",
+     "cite": ""
+    },
+    {
+     "tin": 21.905,
+     "tout": 31.367,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "The Journal reported that the administration has presented no evidence that Cuba poses an immediate military concern to the US.",
+     "cite": ""
+    },
+    {
+     "tin": 21.905,
+     "tout": 31.367,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "Sen. Jerry Moran, a Republican, and Sen. Jack Reed, a Democrat, each said Cuba is no imminent threat and that an attack needs approval from Congress.",
+     "cite": ""
+    }
+   ],
+   "who": 3
+  },
+  {
+   "id": "cards",
+   "start": 31.067,
+   "end": 44.287,
+   "items": [
+    {
+     "tin": 31.067,
+     "tout": 44.287,
+     "fx": "up",
+     "center": false,
+     "kind": "strip",
+     "html": "How hot it ran"
+    },
+    {
+     "tin": 31.067,
+     "tout": 44.287,
+     "fx": "up",
+     "center": false,
+     "kind": "img",
+     "name": "beast",
+     "src": "beast.png",
+     "w": 800,
+     "h": 290.0,
+     "crop": 0.0,
+     "hls": [
+      {
+       "kind": "u",
+       "x": 207.8,
+       "y": 150.1,
+       "w": 301.3,
+       "h": 44.2,
+       "t": 33.688
+      }
+     ],
+     "minfont": 33.8,
+     "src_w": 1600
+    },
+    {
+     "tin": 35.463,
+     "tout": 44.287,
+     "fx": "up",
+     "center": false,
+     "kind": "img",
+     "name": "examiner",
+     "src": "examiner.png",
+     "w": 800,
+     "h": 290.0,
+     "crop": 0.0,
+     "hls": [
+      {
+       "kind": "u",
+       "x": 36.4,
+       "y": 150.1,
+       "w": 298.7,
+       "h": 44.2,
+       "t": 37.373
+      }
+     ],
+     "minfont": 33.8,
+     "src_w": 1600
+    },
+    {
+     "tin": 39.22,
+     "tout": 44.287,
+     "fx": "up",
+     "center": false,
+     "kind": "img",
+     "name": "abc",
+     "src": "abc.png",
+     "w": 800,
+     "h": 387.5,
+     "crop": 0.0,
+     "hls": [],
+     "minfont": 33.8,
+     "src_w": 1600
+    }
+   ]
+  },
+  {
+   "id": "turn",
+   "start": 44.287,
+   "end": 50.897,
+   "items": [
+    {
+     "kind": "clip",
+     "name": "marines",
+     "dir": "footage/04-marines",
+     "tin": 44.287,
+     "tout": 46.735,
+     "from": 0.0,
+     "n": 75,
+     "label": "US forces training",
+     "source": "Defense Dept., via CBS News",
+     "bite": false,
+     "fx": "none",
+     "center": false
+    },
+    {
+     "tin": 46.613,
+     "tout": 51.197,
+     "fx": "up",
+     "center": false,
+     "kind": "strip",
+     "html": "From Rolling Stone alone, you'd think"
+    },
+    {
+     "tin": 46.613,
+     "tout": 51.197,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "Rubio is leading the drive to bomb Cuba.",
+     "cite": ""
+    }
+   ]
+  },
+  {
+   "id": "v1",
+   "start": 50.897,
+   "end": 55.524,
+   "items": [
+    {
+     "kind": "clip",
+     "name": "rubio_bite",
+     "dir": "footage/05-rubio-bite",
+     "tin": 50.897,
+     "tout": 55.524,
+     "from": 0.0,
+     "n": 140,
+     "label": "Marco Rubio on Cuba, Dec. 15",
+     "source": "White House video",
+     "bite": true,
+     "fx": "none",
+     "center": false
+    }
+   ]
+  },
+  {
+   "id": "count",
+   "start": 55.524,
+   "end": 62.134,
+   "items": [
+    {
+     "tin": 55.524,
+     "tout": 62.634,
+     "fx": "none",
+     "center": false,
+     "kind": "stat",
+     "html": "12 of 29",
+     "label": "Pushback in Congress"
+    },
+    {
+     "kind": "clip",
+     "name": "moran",
+     "dir": "footage/06-moran",
+     "tin": 57.972,
+     "tout": 59.294,
+     "from": 0.0,
+     "n": 41,
+     "photo": true,
+     "label": "Jerry Moran and Jack Reed",
+     "source": "Official Senate portraits",
+     "bite": false,
+     "fx": "none",
+     "center": false
+    },
+    {
+     "tin": 59.606,
+     "tout": 62.634,
+     "fx": "up",
+     "center": false,
+     "kind": "strip",
+     "html": "3 of 29 reports played something down"
+    }
+   ]
+  },
+  {
+   "id": "answer",
+   "start": 62.134,
+   "end": 72.049,
+   "items": [
+    {
+     "kind": "clip",
+     "name": "trump18",
+     "dir": "footage/07-trump18",
+     "tin": 62.134,
+     "tout": 63.26,
+     "from": 0.0,
+     "n": 35,
+     "label": "Donald Trump, Dec. 18",
+     "source": "White House pool, via Newsmax",
+     "bite": false,
+     "fx": "none",
+     "center": false
+    },
+    {
+     "kind": "clip",
+     "name": "rubio",
+     "dir": "footage/08-rubio",
+     "tin": 63.26,
+     "tout": 67.226,
+     "from": 0.0,
+     "n": 120,
+     "label": "Marco Rubio, Dec. 18",
+     "source": "White House pool, via Newsmax",
+     "bite": false,
+     "fx": "none",
+     "center": false
+    },
+    {
+     "tin": 67.055,
+     "tout": 72.049,
+     "fx": "up",
+     "center": false,
+     "kind": "strip",
+     "html": "The Wall Street Journal, Dec. 23"
+    },
+    {
+     "tin": 67.055,
+     "tout": 72.049,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "Rubio has voiced reservations about using force",
+     "cite": ""
+    },
+    {
+     "tin": 69.044,
+     "tout": 72.049,
+     "fx": "up",
+     "center": false,
+     "kind": "stat",
+     "html": "reservations",
+     "label": "about using force"
+    }
+   ]
+  },
+  {
+   "id": "close",
+   "start": 72.049,
+   "end": 78.659,
+   "items": [
+    {
+     "kind": "clip",
+     "name": "helo",
+     "dir": "footage/09-helo",
+     "tin": 72.049,
+     "tout": 75.018,
+     "from": 0.0,
+     "n": 91,
+     "label": "US forces training",
+     "source": "Defense Dept., via CBS News",
+     "bite": false,
+     "fx": "none",
+     "center": false
+    }
+   ]
+  }
+ ],
+ "facts_required": true,
+ "length_waiver": null,
+ "polish_required": true,
+ "payoff": {
+  "lines": [
+   "The man behind",
+   "the pressure",
+   "on Cuba",
+   "has doubts."
+  ],
+  "hot": 3,
+  "tin": 75.018,
+  "tout": 78.659
+ },
+ "echo": {
+  "html": "It\u2019s a failed state, and it has to change.",
+  "cite": "Marco Rubio, Fox News",
+  "tin": 75.359,
+  "tout": 78.659
+ },
+ "signoff": {
+  "start": 78.659,
+  "tag": 82.262,
+  "url": 78.909,
+  "dot": 80.035,
+  "follow": 81.108,
+  "facts": 82.569
+ },
+ "captions": [
+  {
+   "a": 5.588,
+   "b": 30.044,
+   "t": "The Wall Street Journal says officials are drafting options for strikes on Cuba. Trump hasn't decided. Hundreds more troops, mainly Marines, are headed to Guantanamo Bay. Trump says the US would probably do something if Cuba has weapons of any kind. The Journal says no evidence of an immediate threat was shown. A senator from each party says an attack needs approval from Congress.",
+   "w": [
+    [
+     "The",
+     5.588,
+     5.807
+    ],
+    [
+     "Wall",
+     5.807,
+     6.081
+    ],
+    [
+     "Street",
+     6.081,
+     6.464
+    ],
+    [
+     "Journal",
+     6.464,
+     6.901
+    ],
+    [
+     "says",
+     6.901,
+     7.175
+    ],
+    [
+     "officials",
+     7.175,
+     7.722
+    ],
+    [
+     "are",
+     7.722,
+     7.941
+    ],
+    [
+     "drafting",
+     7.941,
+     8.434
+    ],
+    [
+     "options",
+     8.434,
+     8.872
+    ],
+    [
+     "for",
+     8.872,
+     9.091
+    ],
+    [
+     "strikes",
+     9.091,
+     9.528
+    ],
+    [
+     "on",
+     9.528,
+     9.693
+    ],
+    [
+     "Cuba.",
+     9.693,
+     10.021
+    ],
+    [
+     "Trump",
+     10.505,
+     10.841
+    ],
+    [
+     "hasn't",
+     10.841,
+     11.233
+    ],
+    [
+     "decided.",
+     11.233,
+     11.737
+    ],
+    [
+     "Hundreds",
+     12.212,
+     12.75
+    ],
+    [
+     "more",
+     12.75,
+     13.049
+    ],
+    [
+     "troops,",
+     13.049,
+     13.527
+    ],
+    [
+     "mainly",
+     13.527,
+     13.946
+    ],
+    [
+     "Marines,",
+     13.946,
+     14.484
+    ],
+    [
+     "are",
+     14.737,
+     14.956
+    ],
+    [
+     "headed",
+     14.956,
+     15.341
+    ],
+    [
+     "to",
+     15.341,
+     15.505
+    ],
+    [
+     "Guantanamo",
+     15.505,
+     16.109
+    ],
+    [
+     "Bay.",
+     16.109,
+     16.383
+    ],
+    [
+     "Trump",
+     16.894,
+     17.263
+    ],
+    [
+     "says",
+     17.263,
+     17.571
+    ],
+    [
+     "the",
+     17.571,
+     17.817
+    ],
+    [
+     "US",
+     17.817,
+     18.001
+    ],
+    [
+     "would",
+     18.001,
+     18.37
+    ],
+    [
+     "probably",
+     18.37,
+     18.924
+    ],
+    [
+     "do",
+     18.924,
+     19.108
+    ],
+    [
+     "something",
+     19.108,
+     19.723
+    ],
+    [
+     "if",
+     19.723,
+     19.908
+    ],
+    [
+     "Cuba",
+     19.908,
+     20.215
+    ],
+    [
+     "has",
+     20.215,
+     20.461
+    ],
+    [
+     "weapons",
+     20.461,
+     20.953
+    ],
+    [
+     "of",
+     20.953,
+     21.138
+    ],
+    [
+     "any",
+     21.138,
+     21.384
+    ],
+    [
+     "kind.",
+     21.384,
+     21.753
+    ],
+    [
+     "The",
+     22.3,
+     22.505
+    ],
+    [
+     "Journal",
+     22.505,
+     22.916
+    ],
+    [
+     "says",
+     22.916,
+     23.173
+    ],
+    [
+     "no",
+     23.173,
+     23.327
+    ],
+    [
+     "evidence",
+     23.327,
+     23.789
+    ],
+    [
+     "of",
+     23.789,
+     23.943
+    ],
+    [
+     "an",
+     23.943,
+     24.097
+    ],
+    [
+     "immediate",
+     24.097,
+     24.611
+    ],
+    [
+     "threat",
+     24.611,
+     24.97
+    ],
+    [
+     "was",
+     24.97,
+     25.176
+    ],
+    [
+     "shown.",
+     25.176,
+     25.535
+    ],
+    [
+     "A",
+     26.137,
+     26.247
+    ],
+    [
+     "senator",
+     26.247,
+     26.687
+    ],
+    [
+     "from",
+     26.687,
+     26.962
+    ],
+    [
+     "each",
+     26.962,
+     27.238
+    ],
+    [
+     "party",
+     27.238,
+     27.568
+    ],
+    [
+     "says",
+     27.568,
+     27.843
+    ],
+    [
+     "an",
+     27.843,
+     28.008
+    ],
+    [
+     "attack",
+     28.008,
+     28.393
+    ],
+    [
+     "needs",
+     28.393,
+     28.723
+    ],
+    [
+     "approval",
+     28.723,
+     29.219
+    ],
+    [
+     "from",
+     29.219,
+     29.494
+    ],
+    [
+     "Congress.",
+     29.494,
+     30.044
+    ]
+   ]
+  },
+  {
+   "a": 31.367,
+   "b": 43.466,
+   "t": "The Daily Beast ran hot: a staggering plot. A Washington Examiner column: burned by Iran. ABC News, calm: Congress must authorize it.",
+   "w": [
+    [
+     "The",
+     31.367,
+     31.65
+    ],
+    [
+     "Daily",
+     31.65,
+     32.075
+    ],
+    [
+     "Beast",
+     32.075,
+     32.5
+    ],
+    [
+     "ran",
+     32.5,
+     32.784
+    ],
+    [
+     "hot:",
+     32.784,
+     33.138
+    ],
+    [
+     "a",
+     33.546,
+     33.688
+    ],
+    [
+     "staggering",
+     33.688,
+     34.466
+    ],
+    [
+     "plot.",
+     34.466,
+     34.891
+    ],
+    [
+     "A",
+     35.454,
+     35.563
+    ],
+    [
+     "Washington",
+     35.563,
+     36.163
+    ],
+    [
+     "Examiner",
+     36.163,
+     36.654
+    ],
+    [
+     "column:",
+     36.654,
+     37.091
+    ],
+    [
+     "burned",
+     37.373,
+     38.026
+    ],
+    [
+     "by",
+     38.026,
+     38.306
+    ],
+    [
+     "Iran.",
+     38.306,
+     38.866
+    ],
+    [
+     "ABC",
+     39.32,
+     39.766
+    ],
+    [
+     "News,",
+     39.766,
+     40.435
+    ],
+    [
+     "calm:",
+     40.681,
+     41.179
+    ],
+    [
+     "Congress",
+     41.66,
+     42.24
+    ],
+    [
+     "must",
+     42.24,
+     42.563
+    ],
+    [
+     "authorize",
+     42.563,
+     43.208
+    ],
+    [
+     "it.",
+     43.208,
+     43.466
+    ]
+   ]
+  },
+  {
+   "a": 44.587,
+   "b": 50.344,
+   "t": "Read only Rolling Stone Tuesday, and you'd think Rubio leads the drive to bomb Cuba.",
+   "w": [
+    [
+     "Read",
+     44.587,
+     44.926
+    ],
+    [
+     "only",
+     44.926,
+     45.264
+    ],
+    [
+     "Rolling",
+     45.264,
+     45.806
+    ],
+    [
+     "Stone",
+     45.806,
+     46.213
+    ],
+    [
+     "Tuesday,",
+     46.213,
+     46.822
+    ],
+    [
+     "and",
+     46.822,
+     47.093
+    ],
+    [
+     "you'd",
+     47.093,
+     47.499
+    ],
+    [
+     "think",
+     47.499,
+     47.906
+    ],
+    [
+     "Rubio",
+     47.906,
+     48.312
+    ],
+    [
+     "leads",
+     48.312,
+     48.718
+    ],
+    [
+     "the",
+     48.718,
+     48.989
+    ],
+    [
+     "drive",
+     48.989,
+     49.396
+    ],
+    [
+     "to",
+     49.396,
+     49.599
+    ],
+    [
+     "bomb",
+     49.599,
+     49.938
+    ],
+    [
+     "Cuba.",
+     49.938,
+     50.344
+    ]
+   ]
+  },
+  {
+   "a": 50.897,
+   "b": 54.937,
+   "t": "They're very stubborn. That's why they've been there for 60-something years, and that's why their country's a failure.",
+   "w": [
+    [
+     "They're",
+     50.897,
+     51.169
+    ],
+    [
+     "very",
+     51.169,
+     51.338
+    ],
+    [
+     "stubborn.",
+     51.338,
+     51.678
+    ],
+    [
+     "That's",
+     51.678,
+     51.915
+    ],
+    [
+     "why",
+     51.915,
+     52.051
+    ],
+    [
+     "they've",
+     52.051,
+     52.323
+    ],
+    [
+     "been",
+     52.323,
+     52.493
+    ],
+    [
+     "there",
+     52.493,
+     52.696
+    ],
+    [
+     "for",
+     52.696,
+     52.832
+    ],
+    [
+     "60-something",
+     52.832,
+     53.273
+    ],
+    [
+     "years,",
+     53.273,
+     53.511
+    ],
+    [
+     "and",
+     53.511,
+     53.647
+    ],
+    [
+     "that's",
+     53.647,
+     53.885
+    ],
+    [
+     "why",
+     53.885,
+     54.02
+    ],
+    [
+     "their",
+     54.02,
+     54.224
+    ],
+    [
+     "country's",
+     54.224,
+     54.564
+    ],
+    [
+     "a",
+     54.564,
+     54.631
+    ],
+    [
+     "failure.",
+     54.631,
+     54.937
+    ]
+   ]
+  },
+  {
+   "a": 55.824,
+   "b": 61.539,
+   "t": "Twelve of twenty-nine reports had pushback in Congress. Three played something down.",
+   "w": [
+    [
+     "Twelve",
+     55.824,
+     56.261
+    ],
+    [
+     "of",
+     56.261,
+     56.449
+    ],
+    [
+     "twenty-nine",
+     56.449,
+     57.199
+    ],
+    [
+     "reports",
+     57.199,
+     57.699
+    ],
+    [
+     "had",
+     57.699,
+     57.949
+    ],
+    [
+     "pushback",
+     57.949,
+     58.511
+    ],
+    [
+     "in",
+     58.511,
+     58.699
+    ],
+    [
+     "Congress.",
+     58.699,
+     59.324
+    ],
+    [
+     "Three",
+     59.706,
+     60.085
+    ],
+    [
+     "played",
+     60.085,
+     60.528
+    ],
+    [
+     "something",
+     60.528,
+     61.16
+    ],
+    [
+     "down.",
+     61.16,
+     61.539
+    ]
+   ]
+  },
+  {
+   "a": 62.434,
+   "b": 71.234,
+   "t": "So who has doubts? Rubio. The Wall Street Journal reported Wednesday that he has voiced reservations about using force.",
+   "w": [
+    [
+     "So",
+     62.434,
+     62.607
+    ],
+    [
+     "who",
+     62.607,
+     62.838
+    ],
+    [
+     "has",
+     62.838,
+     63.069
+    ],
+    [
+     "doubts?",
+     63.069,
+     63.53
+    ],
+    [
+     "Rubio.",
+     63.53,
+     63.934
+    ],
+    [
+     "The",
+     64.385,
+     64.671
+    ],
+    [
+     "Wall",
+     64.671,
+     65.029
+    ],
+    [
+     "Street",
+     65.55,
+     66.018
+    ],
+    [
+     "Journal",
+     66.018,
+     66.553
+    ],
+    [
+     "reported",
+     66.553,
+     67.155
+    ],
+    [
+     "Wednesday",
+     67.155,
+     67.824
+    ],
+    [
+     "that",
+     67.824,
+     68.158
+    ],
+    [
+     "he",
+     68.158,
+     68.359
+    ],
+    [
+     "has",
+     68.359,
+     68.626
+    ],
+    [
+     "voiced",
+     68.626,
+     69.094
+    ],
+    [
+     "reservations",
+     69.094,
+     69.963
+    ],
+    [
+     "about",
+     69.963,
+     70.365
+    ],
+    [
+     "using",
+     70.365,
+     70.766
+    ],
+    [
+     "force.",
+     70.766,
+     71.234
+    ]
+   ]
+  },
+  {
+   "a": 72.349,
+   "b": 75.118,
+   "t": "So what is the case for a strike? The",
+   "w": [
+    [
+     "So",
+     72.349,
+     72.524
+    ],
+    [
+     "what",
+     72.524,
+     72.815
+    ],
+    [
+     "is",
+     72.815,
+     72.99
+    ],
+    [
+     "the",
+     72.99,
+     73.223
+    ],
+    [
+     "case",
+     73.223,
+     73.514
+    ],
+    [
+     "for",
+     73.514,
+     73.747
+    ],
+    [
+     "a",
+     73.747,
+     73.864
+    ],
+    [
+     "strike?",
+     73.864,
+     74.33
+    ],
+    [
+     "The",
+     74.877,
+     75.118
+    ]
+   ]
+  }
+ ],
+ "captions_from": 5.288,
+ "faces": [
+  {
+   "name": "Marco Rubio",
+   "src": "faces/rubio.jpg"
+  },
+  {
+   "name": "Donald Trump",
+   "src": "faces/trump.jpg"
+  },
+  {
+   "name": "Jerry Moran",
+   "src": "faces/moran.jpg"
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "mix": {
+  "out": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-strikes-20261224/work/final.mp4",
+  "secs": 84.6,
+  "lufs": -14.5,
+  "true_peak": -2.5,
+  "vo": [
+   {
+    "seg": "b0",
+    "at": 1.322,
+    "secs": 3.17
+   },
+   {
+    "seg": "facts",
+    "at": 5.588,
+    "secs": 24.46
+   },
+   {
+    "seg": "cards",
+    "at": 31.367,
+    "secs": 12.1
+   },
+   {
+    "seg": "turn",
+    "at": 44.587,
+    "secs": 5.76
+   },
+   {
+    "seg": "v1",
+    "at": 50.897,
+    "secs": 4.04
+   },
+   {
+    "seg": "count",
+    "at": 55.824,
+    "secs": 5.71
+   },
+   {
+    "seg": "answer",
+    "at": 62.434,
+    "secs": 8.8
+   },
+   {
+    "seg": "close",
+    "at": 72.349,
+    "secs": 5.42
+   },
+   {
+    "seg": "signoff",
+    "at": 78.959,
+    "secs": 4.06
+   }
+  ]
+ },
+ "frame_scan": {
+  "pieces_scanned": 3,
+  "pieces_reused": 14
+ },
+ "sparse_signoff_exempt": true,
+ "sparse_longest": 0.43,
+ "sparse_at": 75.0,
+ "fill_min": 0.005,
+ "format": "1080x1920",
+ "blank_frames": [],
+ "blank_count": 0,
+ "longest_frozen": 2.4,
+ "frozen_at": 76.23,
+ "thumb_vs_opening": 2.26,
+ "polish": [],
+ "fails": []
+}

@@ -1,0 +1,156 @@
+{
+ "video_sha256": "df2158ed7d1fcf797362ec272d5c133cb4b5bb8a5eb957722d86418298ad7048",
+ "rows": {
+  "1": {
+   "row": "Cold open",
+   "score": 2,
+   "evidence": "0:00 Trump on camera, 0:06 the title card (the thumbnail) asks who near Trump doubts it, 0:10 Just the facts; no throat-clearing"
+  },
+  "2": {
+   "row": "Spine",
+   "score": 2,
+   "evidence": "Asked at 0:06, answered at 1:07 to 1:17 (Rubio, by the Journal's report), and the payoff at 1:20 says it in one line"
+  },
+  "3": {
+   "row": "Setup",
+   "score": 2,
+   "evidence": "0:49 'Read only Rolling Stone Tuesday, and you'd think Rubio leads the drive to bomb Cuba'; what the Journal adds is narrated at 1:10. The two halves sit about 20 s apart because the lively format holds the answer"
+  },
+  "4": {
+   "row": "The turn",
+   "score": 2,
+   "evidence": "1:14 the word 'reservations' lands as a big orange chip as the anchor says it, under the Journal line it comes from"
+  },
+  "5": {
+   "row": "Hot-to-cold",
+   "score": 2,
+   "evidence": "0:36 to 0:49 Daily Beast 4.4, Washington Examiner 4.2 and ABC News 1.0 on screen together, 'ran hot' and 'calm' voiced"
+  },
+  "6": {
+   "row": "The count",
+   "score": 2,
+   "evidence": "1:00 'Twelve of twenty-nine reports had pushback in Congress', then '3 of 29 reports played something down' voiced and shown"
+  },
+  "7": {
+   "row": "Quotes readable",
+   "score": 2,
+   "evidence": "plan step passed every dwell; the longest fact (Trump to Politico, 29 words, needs 7.95 s) clears it not counting the clip over it"
+  },
+  "8": {
+   "row": "Intro",
+   "score": 2,
+   "evidence": "checks.json thumb_vs_opening 2.26, theme starts right after the clip and the title builds in the thumbnail design"
+  },
+  "9": {
+   "row": "Outro",
+   "score": 2,
+   "evidence": "1:20 payoff in title type with Rubio's 'failed state' quote under it, 1:23 outro card with the site name, then back to the opening shot"
+  },
+  "10": {
+   "row": "Density",
+   "score": 2,
+   "evidence": "checks.json sparse_longest 0.43 s; the end screens carry the payoff and a full quote card"
+  },
+  "11": {
+   "row": "TikTok format",
+   "score": 2,
+   "evidence": "1080x1920, 89.2 s, render.mjs measured 49 layouts all inside the safe box"
+  },
+  "12": {
+   "row": "Motion",
+   "score": 2,
+   "evidence": "checks.json longest_frozen 2.4 s, no blank frames"
+  },
+  "13": {
+   "row": "Voice",
+   "score": 2,
+   "evidence": "The anchor narrates in sentences; only 12 of 29 and three are voiced as numbers; the title names Trump"
+  },
+  "14": {
+   "row": "Accuracy",
+   "score": 2,
+   "evidence": "check_production PASS against the page as it stands on main after its 5:00 AM text fix"
+  },
+  "15": {
+   "row": "Fairness",
+   "score": 2,
+   "evidence": "Hot cards from the left and the right, the Examiner piece is called a column, Rolling Stone is dated Tuesday because Rubio's doubts came out Wednesday, senators from both parties"
+  },
+  "16": {
+   "row": "Ending line",
+   "score": 2,
+   "evidence": "Last spoken story line is 'The man behind the pressure on Cuba has doubts'; only the sign-off follows"
+  },
+  "17": {
+   "row": "Audio",
+   "score": 2,
+   "evidence": "-14.6 LUFS, peak -2.5 dBFS on the finished file; upload preflight ok; tail inside 1.0 to 2.5 s by plan.py; bed file untouched, room tone blended under its first 0.3 s"
+  },
+  "18": {
+   "row": "Thumbnail",
+   "score": 2,
+   "evidence": "Two word-for-word headlines, hook strip 'One story. 29 reports.' is 22 characters, no crop on thumb.jpg"
+  },
+  "19": {
+   "row": "Humor / punch",
+   "score": 2,
+   "evidence": "Serious story, no joke forced; the punch is the contradiction, the man behind the pressure has doubts"
+  },
+  "20": {
+   "row": "Loop",
+   "score": 2,
+   "evidence": "1:28 to the last frame returns to Trump on the tarmac, the opening shot"
+  },
+  "21": {
+   "row": "Sharp captures",
+   "score": 2,
+   "evidence": "polish crisp_problems clean; cards are 1600 px captures and numbers are our own chips"
+  },
+  "22": {
+   "row": "Facts card",
+   "score": 2,
+   "evidence": "0:10 to 0:36 dark card, orange tab, faces beside the who lines, two facts a screen so the type stays large"
+  },
+  "23": {
+   "row": "No flashing",
+   "score": 2,
+   "evidence": "rubric.lint_timeline and flash_problems clean on the final plan"
+  },
+  "24": {
+   "row": "Beat after the hook",
+   "score": 2,
+   "evidence": "1.1 s between the end of 'doubts it' and the first facts line by the voice timings"
+  },
+  "25": {
+   "row": "Music once",
+   "score": 2,
+   "evidence": "polish music_problems clean: one onset after the cold open, no second copy"
+  },
+  "26": {
+   "row": "Faces and names",
+   "score": 2,
+   "evidence": "Trump, Rubio and Moran have faces and names; Jack Reed, named in fact 4, is shown and named beside Moran at 1:02"
+  },
+  "27": {
+   "row": "TikTok cover",
+   "score": 2,
+   "evidence": "tiktok-cover.jpg number layout, 3 of 29, both faces whole, tiktok_cover check ok and different from the 30 s cut's"
+  },
+  "28": {
+   "row": "Footage earns its place",
+   "score": 2,
+   "evidence": "Guantanamo on 'Guantanamo Bay', a Havana street on 'no immediate threat', Marines boarding for the Rolling Stone picture, Rubio's own 'their country's a failure' as the sound clip, the senators on 'pushback in Congress'"
+  },
+  "29": {
+   "row": "Open question",
+   "score": 2,
+   "evidence": "Who near Trump doubts a strike is a question a stranger would ask; Rolling Stone and Rubio's own clip point the other way until 1:07, when it turns out to be Rubio"
+  },
+  "30": {
+   "row": "Alive",
+   "score": 2,
+   "evidence": "Watched in order: from stills every 3 s, the transcript and the timeline: seven clips, one photo and a moving strip after the title, no picture over 6 s outside the facts, cuts on the theme's beat"
+  }
+ },
+ "checks": "work/checks.json"
+}

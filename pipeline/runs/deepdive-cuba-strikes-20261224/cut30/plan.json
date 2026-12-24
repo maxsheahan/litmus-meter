@@ -1,0 +1,171 @@
+{
+ "hot_quote": {
+  "text": "Well, we're not thinking about that quite yet, but Cuba's in dire trouble.",
+  "speaker": "Donald Trump"
+ },
+ "segments": [
+  {
+   "kind": "footage",
+   "source": "cut30/src/wh-trump-1212.mp4",
+   "url": "https://x.com/RapidResponse47/status/2131940825731129774 (White House post of the LiveNOW from Fox feed, Dec. 12)",
+   "start": 5.12,
+   "end": 9.72,
+   "hot_quote": true,
+   "av_sync": "PASS"
+  },
+  {
+   "kind": "narration",
+   "text": "Will Trump order strikes on Cuba?",
+   "vo": "cut30/vo/b0.wav",
+   "secs": 2.23,
+   "voiced_for_cut": true
+  },
+  {
+   "kind": "narration",
+   "text": "Litmus read 29 reports. The Daily Beast ran hot. ABC News: calm. The Journal reports no evidence of an immediate threat. Three played something down. Trump is undecided, Rubio has doubts.",
+   "vo": "cut30/vo/b1.wav",
+   "secs": 15.55,
+   "voiced_for_cut": true
+  },
+  {
+   "kind": "narration",
+   "text": "Should Donald Trump hit Cuba?",
+   "vo": "cut30/vo/signoff.wav",
+   "secs": 1.95,
+   "voiced_for_cut": true
+  }
+ ],
+ "beats": [
+  {
+   "id": "cold_open",
+   "kind": "on_camera",
+   "footage": true,
+   "quotes": [
+    "Donald Trump: Well, we're not thinking about that quite yet, but Cuba's in dire trouble."
+   ],
+   "speakers": [
+    "Donald Trump"
+   ]
+  },
+  {
+   "id": "title",
+   "text": "Will Trump order strikes on Cuba?",
+   "voiced": true
+  },
+  {
+   "id": "framing",
+   "line": "Litmus read 29 reports."
+  },
+  {
+   "id": "heat_cards",
+   "cards": [
+    {
+     "outlet": "The Daily Beast",
+     "lean": "left",
+     "heat": 4.4,
+     "headline": "Trump’s Staggering Plot After Election Disaster Revealed"
+    },
+    {
+     "outlet": "Breitbart",
+     "lean": "right",
+     "heat": 4.2,
+     "headline": "Mike Waltz: All Options Are on the Table Regarding Cuba"
+    },
+    {
+     "outlet": "ABC News",
+     "lean": "center-left",
+     "heat": 1.0,
+     "headline": "Republican senator says Congress would have to authorize military action against Cuba amid growing tensions"
+    }
+   ]
+  },
+  {
+   "id": "left_out",
+   "text": "the administration has presented no evidence that Cuba poses an immediate military concern",
+   "source": "The Wall Street Journal"
+  },
+  {
+   "id": "reveal",
+   "text": "3 of 29 reports played something down"
+  },
+  {
+   "id": "payoff",
+   "text": "Trump is undecided. Rubio has doubts.",
+   "style": "title",
+   "key_detail": "Rubio has doubts"
+  },
+  {
+   "id": "close",
+   "text": "Should Donald Trump hit Cuba? litmusreport.com"
+  }
+ ],
+ "anti_patterns": {
+  "D1": "built for 30 s on run.py from the White House clip; no trim of the full video",
+  "D2": "title, body line and question voiced fresh into cut30/vo; one bed; render graded from stills and a transcript",
+  "D3": "rendered by pipeline/headlines/run.py, same cards and captions as the full video",
+  "D4": "payoff carries The Wall Street Journal's report that Rubio has doubts about force, quoted and credited on screen (Max named no key detail today)",
+  "D5": "framing says 29 reports, reveal says 3 of 29; no other count voiced",
+  "D6": "\"Litmus read 29 reports.\" comes before the first heat card",
+  "D7": "the anchor reads the title aloud",
+  "D8": "footage found in one pass from the officials' own posts and the page's outlets",
+  "D9": "the eight template beats exactly, in order",
+  "D10": "not posts: Trump speaks on camera at 0:00, so no setup line",
+  "D11": "4.6 s cold open + 25.1 s body = 29.7 s, under the 30 s cap",
+  "D12": "the anchor says Donald Trump's full name in the closing question",
+  "D13": "TikTok cover from tiktok_cover.py render (1080x1440 house layout, Daily Deep Dive tag)"
+ },
+ "production": {
+  "music_beds": 1,
+  "captions": true,
+  "lower_half": "filled",
+  "renderer": "pipeline/headlines/run.py"
+ },
+ "count": {
+  "text": "3 of 29 reports played something down"
+ },
+ "question": "Should Donald Trump hit Cuba?",
+ "seconds": 29.7,
+ "music": {
+  "crossfade_s": 0.3
+ },
+ "caption": "Donald Trump on Cuba: \"we're not thinking about that quite yet, but Cuba's in dire trouble.\" The Wall Street Journal now reports that officials are drafting options for strikes, and that Marco Rubio has voiced reservations about using force. 3 of 29 reports played something down. Should Donald Trump hit Cuba? Full story: litmusreport.com\n#Trump #Rubio #Cuba #News\nFootage: White House video of the Fox feed, Dec. 12.",
+ "grade": {
+  "letter": "A+",
+  "items": {
+   "hot_quote_at_0": true,
+   "real_footage": true,
+   "length": true,
+   "one_clash": true,
+   "whole_lines": true,
+   "count_from_page": true,
+   "question_end": true,
+   "names": true,
+   "concrete": true,
+   "av_sync": true,
+   "fair": true
+  }
+ },
+ "grade_notes": {
+  "one_clash": "Trump: not yet, but Cuba is in dire trouble; the cut answers with Rubio's reported doubts",
+  "whole_lines": "Trump's whole sentence, cut on the pauses",
+  "fair": "hot cards from left and right; Trump's own position is his whole line, and the payoff says he is undecided"
+ },
+ "render_grade": {
+  "letter": "A+",
+  "stills": [
+   "cut30/stills/t0.03.jpg",
+   "cut30/stills/t1.5.jpg",
+   "cut30/stills/t4.4.jpg",
+   "cut30/stills/t7.jpg",
+   "cut30/stills/t11.jpg",
+   "cut30/stills/t14.jpg",
+   "cut30/stills/t18.jpg",
+   "cut30/stills/t22.jpg",
+   "cut30/stills/t24.jpg",
+   "cut30/stills/t28.jpg",
+   "cut30/stills/t29.5.jpg"
+  ],
+  "transcript": "cut30/transcript.txt",
+  "abrupt_starts": []
+ }
+}

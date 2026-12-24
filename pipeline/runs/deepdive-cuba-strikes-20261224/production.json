@@ -1,0 +1,450 @@
+{
+ "id": "deepdive-cuba-strikes-2026-12-24",
+ "date": "2026-12-24",
+ "played_down": {
+  "n": 3,
+  "of": 29
+ },
+ "title": {
+  "lines": [
+   "Strike Cuba?",
+   "Who near Trump",
+   "doubts it?"
+  ]
+ },
+ "event": {
+  "terms": [
+   "strikes on Cuba",
+   "Guantanamo Bay"
+  ],
+  "why": "an attack needs approval from Congress"
+ },
+ "page": {
+  "html": "/tmp/dd/dd.html"
+ },
+ "graphics": {
+  "beast": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "The Daily Beast",
+    "heat": 4.4,
+    "headline": "Trump’s *Staggering Plot* After Election Disaster Revealed"
+   }
+  },
+  "examiner": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "Washington Examiner",
+    "heat": 4.2,
+    "headline": "*Burned by Iran*, Trump still likely to attack Cuba"
+   }
+  },
+  "abc": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "ABC News",
+    "heat": 1.0,
+    "headline": "Republican senator says Congress would have to authorize military action against Cuba amid growing tensions"
+   }
+  }
+ },
+ "beats": [
+  {
+   "id": "b0",
+   "line": "Strike Cuba? Who near Trump doubts it?"
+  },
+  {
+   "id": "facts",
+   "who": 3,
+   "line": "The Wall Street Journal says officials are drafting options for strikes on Cuba. Trump hasn't decided. Hundreds more troops, mainly Marines, are headed to Guantanamo Bay. Trump says the US would probably do something if Cuba has weapons of any kind. The Journal says no evidence of an immediate threat was shown. A senator from each party says an attack needs approval from Congress.",
+   "show": [
+    {
+     "quote": "Marco Rubio is the secretary of state and national security adviser. The son of Cuban immigrants, he said this month that Cuba “has to change.”",
+     "in": "start",
+     "out": "hundreds+0.1"
+    },
+    {
+     "quote": "Donald Trump is the president. In January he declared Cuba’s government a threat to US national security.",
+     "in": "start",
+     "out": "hundreds+0.1"
+    },
+    {
+     "quote": "Jerry Moran is a Republican senator from Kansas who serves on the Senate Intelligence Committee. He is up for reelection in 2028.",
+     "in": "start",
+     "out": "hundreds+0.1"
+    },
+    {
+     "v": "oval",
+     "band": true,
+     "in": "start",
+     "out": "hundreds+0.1"
+    },
+    {
+     "v": "base",
+     "in": "guantanamo-0.1",
+     "out": "guantanamo+1.5"
+    },
+    {
+     "v": "havana",
+     "in": "immediate-0.1",
+     "out": "senator-0.5"
+    },
+    {
+     "quote": "The military announced exercises near Guantanamo Bay this week. Several hundred more troops, mainly Marines, are to be sent.",
+     "in": "hundreds+0.1",
+     "out": "journal#1-0.6"
+    },
+    {
+     "quote": "On Dec. 22 Trump told Politico there was no “immediate situation” requiring military action, and that the US would “probably do something” if Cuba has weapons of any kind.",
+     "in": "hundreds+0.1",
+     "out": "journal#1-0.6"
+    },
+    {
+     "quote": "The Journal reported that the administration has presented no evidence that Cuba poses an immediate military concern to the US.",
+     "in": "journal#1-0.6",
+     "out": "end+0.3"
+    },
+    {
+     "quote": "Sen. Jerry Moran, a Republican, and Sen. Jack Reed, a Democrat, each said Cuba is no imminent threat and that an attack needs approval from Congress.",
+     "in": "journal#1-0.6",
+     "out": "end+0.3"
+    }
+   ]
+  },
+  {
+   "id": "cards",
+   "line": "The Daily Beast ran hot: a staggering plot. A Washington Examiner column: burned by Iran. ABC News, calm: Congress must authorize it.",
+   "show": [
+    {
+     "strip": "How hot it ran",
+     "in": "start",
+     "out": "end"
+    },
+    {
+     "g": "beast",
+     "in": "start",
+     "out": "end",
+     "hl": [
+      {
+       "p": "Staggering Plot",
+       "on": "staggering",
+       "kind": "u"
+      }
+     ]
+    },
+    {
+     "g": "examiner",
+     "in": "washington-0.1",
+     "out": "end",
+     "hl": [
+      {
+       "p": "Burned by Iran",
+       "on": "burned",
+       "kind": "u"
+      }
+     ]
+    },
+    {
+     "g": "abc",
+     "in": "abc-0.1",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "turn",
+   "line": "Read only Rolling Stone Tuesday, and you'd think Rubio leads the drive to bomb Cuba.",
+   "show": [
+    {
+     "v": "marines",
+     "in": "start",
+     "out": "tuesday+0.4"
+    },
+    {
+     "strip": "From Rolling Stone alone, you'd think",
+     "in": "tuesday+0.4",
+     "out": "end+0.3"
+    },
+    {
+     "quote": "Rubio is leading the drive to bomb Cuba.",
+     "in": "tuesday+0.4",
+     "out": "end+0.3"
+    }
+   ]
+  },
+  {
+   "id": "v1",
+   "bite": "rubio_bite",
+   "line": "They're very stubborn. That's why they've been there for 60-something years, and that's why their country's a failure."
+  },
+  {
+   "id": "count",
+   "line": "Twelve of twenty-nine reports had pushback in Congress. Three played something down.",
+   "show": [
+    {
+     "stat": "12 of 29",
+     "label": "Pushback in Congress",
+     "in": "start",
+     "out": "end+0.5"
+    },
+    {
+     "v": "moran",
+     "in": "pushback-0.1",
+     "out": "three-0.2"
+    },
+    {
+     "strip": "3 of 29 reports played something down",
+     "in": "three-0.1",
+     "out": "end+0.5"
+    }
+   ]
+  },
+  {
+   "id": "answer",
+   "line": "So who has doubts? Rubio. The Wall Street Journal reported Wednesday that he has voiced reservations about using force.",
+   "show": [
+    {
+     "v": "trump18",
+     "in": "start",
+     "out": "rubio-0.1"
+    },
+    {
+     "v": "rubio",
+     "in": "rubio-0.1",
+     "out": "wednesday-0.1"
+    },
+    {
+     "strip": "The Wall Street Journal, Dec. 23",
+     "in": "wednesday-0.1",
+     "out": "end"
+    },
+    {
+     "quote": "Rubio has voiced reservations about using force",
+     "in": "wednesday-0.1",
+     "out": "end"
+    },
+    {
+     "stat": "reservations",
+     "label": "about using force",
+     "in": "reservations-0.05",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "close",
+   "line": "So what is the case for a strike? The man behind the pressure on Cuba has doubts.",
+   "show": [
+    {
+     "v": "helo",
+     "in": "start",
+     "out": "man-0.1"
+    }
+   ]
+  }
+ ],
+ "loop": {
+  "question": "b0",
+  "answer": "answer",
+  "holds": [
+   "reservations"
+  ],
+  "held_fact": "The Wall Street Journal reported on Dec. 23 that officials are drafting options that include strikes on Cuba, that Trump has not decided, and that Rubio has voiced reservations about using force."
+ },
+ "footage": {
+  "trump18": {
+   "clip": "/tmp/ft/carter.mp4",
+   "url": "https://x.com/MikeCarterTV/status/2134069284519498075",
+   "start": 24.0,
+   "secs": 4.0,
+   "crop": [
+    600,
+    560,
+    330,
+    60
+   ],
+   "label": "Donald Trump, Dec. 18",
+   "source": "White House pool, via Newsmax"
+  },
+  "helo": {
+   "clip": "/tmp/ft/v-growing.mp4",
+   "url": "https://www.cbsnews.com/video/growing-concerns-that-trump-could-be-planning-cuba/",
+   "start": 55.0,
+   "secs": 4.0,
+   "focus": 0.55,
+   "trim_bottom": 0.23,
+   "label": "US forces training",
+   "source": "Defense Dept., via CBS News"
+  },
+  "moran": {
+   "clip": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-strikes-20261224/senators-2.jpg",
+   "url": "https://unitedstates.github.io/images/congress/original/M000934.jpg",
+   "start": 0,
+   "secs": 4.0,
+   "label": "Jerry Moran and Jack Reed",
+   "source": "Official Senate portraits"
+  },
+  "oval": {
+   "clip": "/tmp/ft/carter.mp4",
+   "url": "https://x.com/MikeCarterTV/status/2134069284519498075",
+   "start": 8.0,
+   "secs": 8.0,
+   "band": true,
+   "crop": [
+    1120,
+    280,
+    90,
+    60
+   ],
+   "label": "Trump and Rubio, Dec. 18",
+   "source": "White House pool, via Newsmax"
+  },
+  "marines": {
+   "clip": "/tmp/ft/v-growing.mp4",
+   "url": "https://www.cbsnews.com/video/growing-concerns-that-trump-could-be-planning-cuba/",
+   "start": 44.3,
+   "secs": 4.0,
+   "focus": 0.45,
+   "trim_bottom": 0.23,
+   "label": "US forces training",
+   "source": "Defense Dept., via CBS News"
+  },
+  "havana": {
+   "clip": "/tmp/ft/v-growing.mp4",
+   "url": "https://www.cbsnews.com/video/growing-concerns-that-trump-could-be-planning-cuba/",
+   "start": 74.6,
+   "secs": 4.0,
+   "focus": 0.45,
+   "trim_bottom": 0.23,
+   "label": "Havana, Cuba",
+   "source": "CBS News"
+  },
+  "base": {
+   "clip": "/tmp/ft/v-incr.mp4",
+   "url": "https://www.cbsnews.com/video/us-increasing-military-activity-near-cuba-sources-say/",
+   "start": 187.4,
+   "secs": 4.0,
+   "focus": 0.5,
+   "trim_bottom": 0.22,
+   "label": "US base, Guantanamo Bay",
+   "source": "CBS News"
+  },
+  "rubio_bite": {
+   "clip": "/tmp/ft/x-2132972412845138317.mp4",
+   "url": "https://x.com/RapidResponse47/status/2132972412845138317",
+   "start": 128.69,
+   "secs": 4.12,
+   "crop": [
+    513,
+    480,
+    26,
+    30
+   ],
+   "label": "Marco Rubio on Cuba, Dec. 15",
+   "source": "White House video",
+   "caption": "They're very stubborn. That's why they've been there for 60-something years, and that's why their country's a failure."
+  },
+  "rubio": {
+   "clip": "/tmp/ft/carter.mp4",
+   "url": "https://x.com/MikeCarterTV/status/2134069284519498075",
+   "start": 8.5,
+   "secs": 5.0,
+   "crop": [
+    513,
+    480,
+    592,
+    80
+   ],
+   "label": "Marco Rubio, Dec. 18",
+   "source": "White House pool, via Newsmax"
+  }
+ },
+ "closing": {
+  "beat": "close",
+  "payoff": {
+   "lines": [
+    "The man behind",
+    "the pressure",
+    "on Cuba",
+    "has doubts."
+   ],
+   "hot": 3,
+   "in": "man-0.1"
+  },
+  "echo": {
+   "text": "It’s a failed state, and it has to change.",
+   "cite": "Marco Rubio, Fox News",
+   "in": "behind"
+  }
+ },
+ "signoff": {
+  "line": "litmus report dot com. Follow Litmus for the facts."
+ },
+ "tiktok_caption": {
+  "text": "Marco Rubio on Cuba's government: \"They're very stubborn.\" Now The Wall Street Journal reports he has voiced reservations about using force there. Donald Trump has not decided. 3 of 29 reports played something down. Full story: litmusreport.com",
+  "hashtags": [
+   "#Trump",
+   "#Rubio",
+   "#Cuba",
+   "#News"
+  ]
+ },
+ "thumbnail": {
+  "cards": [
+   {
+    "outlet": "The Daily Beast",
+    "heat": 4.4,
+    "headline": "Trump’s *Staggering Plot* After Election Disaster Revealed"
+   },
+   {
+    "outlet": "ABC News",
+    "heat": 1.0,
+    "headline": "Republican senator says Congress would have to authorize military action against Cuba amid growing tensions"
+   }
+  ],
+  "hook": "One story. 29 reports.",
+  "punch": {
+   "kind": "hook",
+   "why": "the franchise line Max asked for (12-18): one story, many reports; 29 reports on the page"
+  },
+  "theme": "teal",
+  "faces": [
+   {
+    "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-strikes-20261224/donald-trump.jpg",
+    "name": "Donald Trump"
+   },
+   {
+    "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-strikes-20261224/R000595.jpg",
+    "name": "Marco Rubio"
+   }
+  ]
+ },
+ "cold_open": {
+  "clip": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-strikes-20261224/cut30/co-trump.mp4",
+  "start": 0.0,
+  "secs": 4.6,
+  "label": "Donald Trump, Dec. 12",
+  "source": "White House video, Fox feed",
+  "caption": "Well, we're not thinking about that quite yet, but Cuba's in dire trouble."
+ },
+ "people": [
+  {
+   "name": "Marco Rubio",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-strikes-20261224/R000595.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Donald Trump",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-strikes-20261224/donald-trump.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Jerry Moran",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-strikes-20261224/M000934.jpg",
+   "name_card": true
+  }
+ ]
+}

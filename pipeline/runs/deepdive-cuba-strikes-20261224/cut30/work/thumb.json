@@ -1,0 +1,36 @@
+{
+ "layout": "headlines",
+ "theme": "teal",
+ "lines": [
+  "Will Trump",
+  "order strikes",
+  "on Cuba?"
+ ],
+ "cards": [
+  {
+   "outlet": "The Daily Beast",
+   "heat": 4.4,
+   "headline": "Trump’s *Staggering Plot* After Election Disaster Revealed"
+  },
+  {
+   "outlet": "ABC News",
+   "heat": 1,
+   "headline": "Republican senator says Congress would have to authorize military action against Cuba amid growing tensions"
+  }
+ ],
+ "hook": "One story. 29 reports.",
+ "faces": [
+  {
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-strikes-20261224/donald-trump.jpg",
+   "name": "Donald Trump"
+  },
+  {
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-strikes-20261224/R000595.jpg",
+   "name": "Marco Rubio"
+  }
+ ],
+ "punch": {
+  "kind": "hook",
+  "why": "the franchise line Max asked for (12-18): one story, many reports; 29 reports on the page"
+ }
+}

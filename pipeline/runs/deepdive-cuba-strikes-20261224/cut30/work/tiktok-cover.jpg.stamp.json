@@ -1,0 +1,66 @@
+{
+ "spec": "litmus.tiktok-cover/1",
+ "layout": "number",
+ "ground": "orange",
+ "size": [
+  1080,
+  1440
+ ],
+ "sizes": {
+  "n_px": 520,
+  "line_px": 72,
+  "line_lines": 3
+ },
+ "boxes": {
+  "n": [
+   50,
+   271,
+   392,
+   659
+  ],
+  "of": [
+   422,
+   455,
+   855,
+   587
+  ],
+  "line": [
+   70,
+   770,
+   985,
+   1004
+  ],
+  "face0": [
+   295,
+   1230,
+   441,
+   1259
+  ],
+  "face1": [
+   765,
+   1230,
+   889,
+   1259
+  ],
+  "tag": [
+   690,
+   48,
+   1010,
+   106
+  ]
+ },
+ "text": {
+  "count": {
+   "n": 3,
+   "of": 29
+  },
+  "count_text": "3 of 29 reports played something down.",
+  "line": "reports played something down. Will Trump order strikes on Cuba?",
+  "faces": [
+   "Trump",
+   "Rubio"
+  ]
+ },
+ "tag": "Daily Deep Dive",
+ "dhash": "c574c4746403d250f268708dd1ac66539d3cc850c991b3144acca5c885c84acc"
+}

@@ -1,0 +1,202 @@
+{
+ "id": "deepdive-cuba-strikes-dd30-2026-12-24",
+ "date": "2026-12-24",
+ "played_down": {
+  "n": 3,
+  "of": 29
+ },
+ "title": {
+  "lines": [
+   "Will Trump",
+   "order strikes",
+   "on Cuba?"
+  ]
+ },
+ "event": {
+  "terms": [
+   "strike",
+   "Cuba"
+  ],
+  "why": "no evidence"
+ },
+ "page": {
+  "html": "/tmp/dd/dd.html"
+ },
+ "graphics": {
+  "beast": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "The Daily Beast",
+    "heat": 4.4,
+    "headline": "Trump’s *Staggering Plot* After Election Disaster Revealed"
+   }
+  },
+  "breitbart": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "Breitbart",
+    "heat": 4.2,
+    "headline": "Mike Waltz: *All Options Are on the Table* Regarding Cuba"
+   }
+  },
+  "abc": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "ABC News",
+    "heat": 1.0,
+    "headline": "Republican senator says Congress would have to authorize military action against Cuba amid growing tensions"
+   }
+  }
+ },
+ "beats": [
+  {
+   "id": "b0",
+   "line": "Will Trump order strikes on Cuba?"
+  },
+  {
+   "id": "b1",
+   "line": "Litmus read 29 reports. The Daily Beast ran hot. ABC News: calm. The Journal reports no evidence of an immediate threat. Three played something down. Trump is undecided, Rubio has doubts.",
+   "show": [
+    {
+     "stat": "29 reports",
+     "label": "from 17 outlets",
+     "in": "start",
+     "out": "daily-0.1"
+    },
+    {
+     "g": "beast",
+     "in": "daily-0.1",
+     "out": "journal-0.2",
+     "hl": [
+      {
+       "p": "Staggering Plot",
+       "on": "hot",
+       "kind": "u"
+      }
+     ]
+    },
+    {
+     "g": "breitbart",
+     "in": "daily-0.1",
+     "out": "journal-0.2",
+     "hl": [
+      {
+       "p": "All Options Are on the Table",
+       "on": "hot",
+       "kind": "u"
+      }
+     ]
+    },
+    {
+     "g": "abc",
+     "in": "calm-0.45",
+     "out": "journal-0.2"
+    },
+    {
+     "strip": "What got left out",
+     "in": "journal+0.9",
+     "out": "three-0.6"
+    },
+    {
+     "quote": "the administration has presented no evidence that Cuba poses an immediate military concern",
+     "in": "journal-0.2",
+     "out": "trump-0.05"
+    },
+    {
+     "strip": "3 of 29 reports played something down",
+     "in": "three-0.6",
+     "out": "end"
+    }
+   ]
+  }
+ ],
+ "closing": {
+  "beat": "b1",
+  "payoff": {
+   "lines": [
+    "Trump is",
+    "undecided.",
+    "Rubio has",
+    "doubts."
+   ],
+   "hot": 3,
+   "in": "trump-0.05"
+  },
+  "echo": {
+   "text": "reservations about using force",
+   "cite": "The Wall Street Journal",
+   "in": "undecided-0.2"
+  }
+ },
+ "signoff": {
+  "line": "Should Donald Trump hit Cuba?"
+ },
+ "tiktok_caption": {
+  "text": "Marco Rubio on Cuba's government: \"They're very stubborn.\" Now The Wall Street Journal reports he has voiced reservations about using force there. Donald Trump has not decided. 3 of 29 reports played something down. Full story: litmusreport.com",
+  "hashtags": [
+   "#Trump",
+   "#Rubio",
+   "#Cuba",
+   "#News"
+  ]
+ },
+ "thumbnail": {
+  "cards": [
+   {
+    "outlet": "The Daily Beast",
+    "heat": 4.4,
+    "headline": "Trump’s *Staggering Plot* After Election Disaster Revealed"
+   },
+   {
+    "outlet": "ABC News",
+    "heat": 1.0,
+    "headline": "Republican senator says Congress would have to authorize military action against Cuba amid growing tensions"
+   }
+  ],
+  "hook": "One story. 29 reports.",
+  "punch": {
+   "kind": "hook",
+   "why": "the franchise line Max asked for (12-18): one story, many reports; 29 reports on the page"
+  },
+  "theme": "teal",
+  "faces": [
+   {
+    "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-strikes-20261224/donald-trump.jpg",
+    "name": "Donald Trump"
+   },
+   {
+    "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-strikes-20261224/R000595.jpg",
+    "name": "Marco Rubio"
+   }
+  ]
+ },
+ "cold_open": {
+  "clip": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-strikes-20261224/cut30/co-trump.mp4",
+  "start": 0.0,
+  "secs": 4.6,
+  "label": "Donald Trump, Dec. 12",
+  "source": "White House video, Fox feed",
+  "caption": "Well, we're not thinking about that quite yet, but Cuba's in dire trouble."
+ },
+ "format": "dd30",
+ "people": [
+  {
+   "name": "Marco Rubio",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-strikes-20261224/R000595.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Donald Trump",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-strikes-20261224/donald-trump.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Jerry Moran",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-strikes-20261224/M000934.jpg",
+   "name_card": true
+  }
+ ]
+}
