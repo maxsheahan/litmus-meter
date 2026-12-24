@@ -1,6 +1,7 @@
 import "./styles.css";
 import * as api from "./lib/api.ts";
-import { CaptureError, getMicStream, getTabStream, startPcm, SAMPLE_RATE, type Capture } from "./lib/audio.ts";
+import { inCard, RECAP_EVENT, type RecapDetail } from "./lib/host.ts";
+import { CaptureError, getMicStream, getTabStream, listMics, startPcm, SAMPLE_RATE, type Capture } from "./lib/audio.ts";
 import { BAND_EDGES, bandColor, bandLabel } from "./lib/bands.ts";
 import { countLine, heatWord, heatX, meterDegrees, meterReading } from "./lib/playedDownMeter.ts";
 import { openDeepgram, type TranscriptSocket } from "./lib/deepgramSocket.ts";
@@ -25,6 +26,8 @@ const el = {
   banner: $("budget-banner"),
   btnTab: $<HTMLButtonElement>("btn-tab"),
   btnMic: $<HTMLButtonElement>("btn-mic"),
+  micPick: $("mic-pick"),
+  micDevice: $<HTMLSelectElement>("mic-device"),
   btnStop: $<HTMLButtonElement>("btn-stop"),
   hint: $("hint"),
   error: $("error"),
@@ -352,7 +355,22 @@ function renderRecap(pipeline: Speech, result: api.Synopsis | null, durationMs: 
   );
   el.synAllWrap.hidden = spoken.length === 0;
   report.end();
-  if (scroll) el.report.scrollIntoView({ behavior: "smooth", block: "start" });
+  if (inCard) announceRecap(pipeline, result);
+  if (scroll && !inCard) el.report.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+// Told to Claude as context, never posted as a chat message.
+function announceRecap(pipeline: Speech, result: api.Synopsis): void {
+  const s = result.summary!;
+  const v = result.verdict;
+  const detail: RecapDetail = {
+    reading: v ? `${v.band} ${v.score.toFixed(1)} for the whole speech; the scored lines averaged ${s.score.toFixed(1)}` : `${s.band} ${s.score.toFixed(1)}, the average of the scored lines`,
+    why: result.why ?? "",
+    summary: result.summary_text ?? "",
+    hottest: s.hottest.map((l) => `${l.score.toFixed(1)}: ${l.text}`),
+    transcript: pipeline.store.transcript(),
+  };
+  window.dispatchEvent(new CustomEvent(RECAP_EVENT, { detail }));
 }
 
 // ── messages ─────────────────────────────────────────────────────────────────
@@ -423,7 +441,7 @@ function stopSession(): void {
   r.timers.forEach(clearInterval);
   void sendTick(r);
   el.btnStop.hidden = true;
-  el.btnTab.hidden = false;
+  el.btnTab.hidden = inCard;
   el.btnMic.hidden = false;
   el.hint.hidden = true;
   setText(el.interim, "");
@@ -489,7 +507,8 @@ async function startSession(source: "tab" | "mic"): Promise<void> {
         }, 250),
       );
     } else {
-      const stream = source === "tab" ? await getTabStream() : await getMicStream();
+      const stream = source === "tab" ? await getTabStream() : await getMicStream(el.micDevice.value);
+      if (inCard && source === "mic") void showMics();
       if (running !== r) {
         stream.getTracks().forEach((t) => t.stop());
         return;
@@ -531,6 +550,17 @@ async function startSession(source: "tab" | "mic"): Promise<void> {
     stopSession();
   }
 }
+
+// A card can only hear a microphone, so it offers the choice of which one
+// (a virtual audio device is how it hears the computer's own sound).
+async function showMics(): Promise<void> {
+  const chosen = el.micDevice.value;
+  const mics = await listMics();
+  el.micDevice.replaceChildren(...mics.map((m) => new Option(m.label, m.deviceId, false, m.deviceId === chosen)));
+  el.micPick.hidden = mics.length < 2;
+}
+// Switching while listening would splice two sources into one speech.
+el.micDevice.addEventListener("change", () => stopSession());
 
 el.btnTab.addEventListener("click", () => void startSession("tab"));
 el.btnMic.addEventListener("click", () => void startSession("mic"));
@@ -602,10 +632,12 @@ async function showMeter(): Promise<void> {
 function showGate(): void {
   el.meter.hidden = true;
   el.gate.hidden = false;
-  el.passcode.focus();
+  if (!inCard) el.passcode.focus(); // never pull the cursor out of the chat
 }
 
-el.gateForm.addEventListener("submit", async (ev) => {
+// The button's click, not the form's submit: a chat host may block forms in a
+// card, and then submit never fires. Enter in the field also clicks the button.
+el.gateForm.querySelector("button")!.addEventListener("click", async (ev) => {
   ev.preventDefault();
   el.gateError.hidden = true;
   if (await api.login(el.passcode.value)) {
@@ -617,6 +649,7 @@ el.gateForm.addEventListener("submit", async (ev) => {
   }
 });
 
+el.btnTab.hidden = inCard; // Claude does not let a card share a tab
 drawHeatSteps();
 showMeter().catch((err) => {
   showGate();

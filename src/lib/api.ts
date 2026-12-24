@@ -1,6 +1,7 @@
 // Calls to this app's own /api routes. The session cookie rides along
-// automatically (same origin, HttpOnly).
+// automatically (same origin, HttpOnly); the card inside Claude sends a token.
 
+import { inCard, meterOrigin } from "./host.ts";
 import type { ScoreResult } from "./pipeline.ts";
 import { parseDial } from "./playedDownMeter.ts";
 import type { Appeal, Device } from "../../server/labels.ts";
@@ -18,23 +19,52 @@ export interface SessionInfo extends SpendFields {
 
 export class BudgetReached extends Error {}
 
+// Inside Claude the page is a card on another origin: calls go to the meter's
+// full address with a session token, since the cookie does not travel there.
+const TOKEN_KEY = "litmus-meter:session";
+let token: string | null = null;
+
+function storedToken(): string | null {
+  try {
+    return localStorage.getItem(TOKEN_KEY);
+  } catch {
+    return null; // storage blocked in this frame: the passcode is asked again
+  }
+}
+
+function keepToken(t: string): void {
+  token = t;
+  try {
+    localStorage.setItem(TOKEN_KEY, t);
+  } catch {
+    // kept in memory for this card only
+  }
+}
+
+function headers(): Record<string, string> {
+  if (!inCard) return {};
+  token ??= storedToken();
+  return token ? { authorization: `Bearer ${token}` } : {};
+}
+
 async function post(path: string, body: unknown): Promise<Response> {
-  return fetch(path, {
+  return fetch(meterOrigin + path, {
     method: "POST",
-    headers: { "content-type": "application/json" },
+    headers: { "content-type": "application/json", ...headers() },
     body: JSON.stringify(body),
   });
 }
 
 export async function getSession(): Promise<SessionInfo | null> {
-  const res = await fetch("/api/session");
+  const res = await fetch(`${meterOrigin}/api/session`, { headers: headers() });
   if (res.status === 401) return null;
   if (!res.ok) throw new Error(`session check failed (${res.status})`);
   return (await res.json()) as SessionInfo;
 }
 
 export async function login(passcode: string): Promise<boolean> {
-  const res = await post("/api/login", { passcode });
+  const res = await post("/api/login", inCard ? { passcode, want: "token" } : { passcode });
+  if (res.ok && inCard) keepToken(((await res.json()) as { token: string }).token);
   return res.ok;
 }
 

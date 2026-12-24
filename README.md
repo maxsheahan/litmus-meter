@@ -48,9 +48,17 @@ It runs on Cloudflare Pages with Pages Functions and one KV key. There is no dat
 
 **A stub mode for free local work.** With `STUB_MODE=1` the server fakes Deepgram and Claude with realistic delays, usage numbers and an occasional malformed answer, and the page plays a scripted broadcast through the real pipeline. Stub mode is refused on any host other than localhost. The screenshots above come from it.
 
-**Tests.** 92 tests cover the sentence builder, the scoring guards, the spend cap, the session cookie and the wording of the rubric. `npm test` type-checks and runs them.
+**Tests.** 123 tests cover the sentence builder, the scoring guards, the spend cap, the session cookie and the wording of the rubric, and the Claude connector. `npm test` type-checks and runs them.
 
 **Decisions are written where they apply.** Comments in the code record why a rule exists and the live test that produced it, so a later change does not quietly undo it.
+
+## Inside Claude
+
+The meter also runs as a card in a Claude chat. Add `https://<your-host>/mcp` as a custom connector and ask Claude to open the live meter. The card is the same page, built as one file: it asks for the passcode, listens through a microphone you pick, and shares the recap with Claude so you can ask about it. It never posts a chat message.
+
+A card cannot listen to a browser tab. To score sound playing on the same computer, use the meter on its own site, or pick a virtual audio device as the microphone.
+
+`server/mcp.ts` is the connector, `src/card.ts` ties the page to the chat, and `vite.card.config.ts` builds the card. The card calls `/api` with a signed token that lasts as long as the site's session, and the same spend cap applies.
 
 ## Cost
 

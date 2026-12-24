@@ -40,9 +40,13 @@ async function sign(value: string, secret: string): Promise<string> {
   return toHex(await crypto.subtle.sign("HMAC", key, encoder.encode(value)));
 }
 
-export async function issueSessionCookie(secret: string, nowMs: number, secure: boolean): Promise<string> {
+export async function issueSessionToken(secret: string, nowMs: number): Promise<string> {
   const expiry = String(nowMs + SESSION_TTL_SECONDS * 1000);
-  const token = `${expiry}.${await sign(expiry, secret)}`;
+  return `${expiry}.${await sign(expiry, secret)}`;
+}
+
+export async function issueSessionCookie(secret: string, nowMs: number, secure: boolean): Promise<string> {
+  const token = await issueSessionToken(secret, nowMs);
   const parts = [
     `${COOKIE_NAME}=${token}`,
     "HttpOnly",
@@ -69,9 +73,17 @@ export async function hasValidSession(
   secret: string | undefined,
   nowMs: number,
 ): Promise<boolean> {
-  if (!secret) return false;
-  const token = readCookie(cookieHeader, COOKIE_NAME);
-  if (!token) return false;
+  return isValidToken(readCookie(cookieHeader, COOKIE_NAME), secret, nowMs);
+}
+
+// The card inside Claude runs on another origin, where the SameSite cookie is
+// never sent, so it carries the same signed token in an Authorization header.
+export function readBearer(header: string | null): string | null {
+  return /^Bearer (\S+)$/.exec(header ?? "")?.[1] ?? null;
+}
+
+export async function isValidToken(token: string | null, secret: string | undefined, nowMs: number): Promise<boolean> {
+  if (!secret || !token) return false;
   const dot = token.indexOf(".");
   if (dot === -1) return false;
   const expiry = token.slice(0, dot);
