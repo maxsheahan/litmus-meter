@@ -3139,13 +3139,24 @@
   {
    "id": "2026-12-23-known-gap-not-a-rule-old-copies-of",
    "title": "Known gap, not a rule: old copies of a video stay on YouTube under the same title",
-   "strength": "gap",
-   "enforcers": [],
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/mark_old.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_mark_old.py",
+     "kind": "test"
+    }
+   ],
    "applies_to": [
     "shorts",
     "uploads"
    ],
-   "note": "on 12-23 Max deleted the only Red Cross copy, taking it for an old one; nothing marks or removes superseded uploads, and doing so changes his account"
+   "note": "closed 12-23: on 12-23 Max deleted the only Red Cross copy, taking it for an old one; upload_youtube.py now puts a red OLD VERSION cover on every non-public copy an upload replaces. The cloud token cannot retitle or delete"
   },
   {
    "id": "2026-12-23-known-gap-not-a-rule-max-wants-a",

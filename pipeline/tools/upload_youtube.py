@@ -21,7 +21,9 @@ Env (never printed): YT_CLIENT_ID, YT_REFRESH_TOKEN, and YT_CLIENT_SECRET only w
 In the "LITMUS Shorts" cloud environment the client secret is a network secret: the proxy adds HTTP Basic client
 auth to requests for oauth2.googleapis.com, so the run's box never holds it (Google accepts Basic auth for a refresh,
 measured 2026-12-04: 200; no auth at all: 400).
-Prints one JSON line: {"video_id", "privacy", "url", "thumbnail", "site_entry"}. Stdlib only.
+Prints one JSON line: {"video_id", "privacy", "url", "thumbnail", "site_entry", "old_copies"}. Stdlib only.
+Replacing a video: the package's "supersedes": "<old id>" makes the old, non-public copies wear a red OLD VERSION cover
+  (mark_old.py; Max 2026-12-23 deleted the only Red Cross copy, taking it for an old one). "old_copies" says what happened.
 Site step (Max 2026-12-15, "6 all 6"; the G20 video sat 3 hours off its Deep Dive page because no step put it there): a
   held (hand-approved) upload must name its site story in the package, "story": "<litmus-private story slug>" (plus
   "seconds"), or say "watch_only": true. --preflight refuses it otherwise. After the upload, "site_entry" is the exact
@@ -256,10 +258,28 @@ def main():
         videos_page.save(led)
     except OSError as e:
         print(f"ALERT: upload ledger not written ({e}): add this video to pipeline/ledger/videos.json by hand", file=sys.stderr)
+    old_copies = mark_old_copies(vid)
     import datetime, zoneinfo
     today = datetime.datetime.now(zoneinfo.ZoneInfo("America/Los_Angeles")).date().isoformat()
     print(json.dumps(dict(video_id=vid, privacy=privacy, url=f"https://youtube.com/shorts/{vid}", thumbnail=tstate,
-                          site_entry=site_entry(pkg, vid, today))))
+                          site_entry=site_entry(pkg, vid, today), old_copies=old_copies)))
+
+
+def mark_old_copies(vid):
+    """Put the OLD VERSION cover on the copies this upload replaced (mark_old.py). The upload is already up, so a failure
+    here is an ALERT, never an exit."""
+    try:
+        import mark_old, videos_page
+        led = videos_page.load()
+        out = mark_old.mark_replaced(led, vid)
+        if out:
+            videos_page.save(led)
+    except Exception as e:
+        out = {"error": f"NOT MARKED: {type(e).__name__}: {e}"}
+    for old, state in out.items():
+        if state.startswith(("NOT MARKED", "waiting")):
+            print(f"ALERT: old copy {old} has no OLD VERSION cover ({state}): tell Max which copy is current", file=sys.stderr)
+    return out
 
 
 def set_thumb(vid, thumb, tok):

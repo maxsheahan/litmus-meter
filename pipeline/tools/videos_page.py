@@ -262,7 +262,8 @@ def record_upload(led, digest, youtube_id, key=None, title=None, day=None, super
     now = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
     for e in led["entries"]:
         if e.get("sha256") == digest and e.get("status") in ("staged", "uploaded"):
-            e.update(status="uploaded", youtube_id=youtube_id, uploaded_at=now, url=f"https://youtube.com/shorts/{youtube_id}")
+            e.update(status="uploaded", youtube_id=youtube_id, uploaded_at=now, url=f"https://youtube.com/shorts/{youtube_id}",
+                     supersedes=supersedes or e.get("supersedes"))
             return e
     e = {"id": youtube_id, "key": key, "title": title, "sha256": digest, "day": day or today_pt(), "status": "uploaded",
          "youtube_id": youtube_id, "uploaded_at": now, "url": f"https://youtube.com/shorts/{youtube_id}",
