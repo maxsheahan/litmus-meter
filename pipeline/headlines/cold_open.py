@@ -167,6 +167,43 @@ def build_prefix(spec, tmp):
     return None, "none", (note + "no clip and no still: video runs without a cold open").strip()
 
 
+TAIL_SECS = 0.3  # the clip's room tone runs this far past the cut (dd30_gate MIN_XFADE_S = 0.25)
+TAIL_UNDER_DB = 12.0  # a tail this close to the clip's loudest moment is somebody's next word, not room tone
+
+
+def room_tail(x, k, sr):
+    """x = the clip's sound from its start on (mono or stereo float), k = the cut in samples. Returns (tail, kind): the sound to run past the
+    cut, faded to nothing. First choice is what the recording goes on with; when that is a word, or the file ends there, the clip's own last
+    moment played backwards; when that is loud too, None. The body is never touched, so the theme starts whole at the cut (12-24: the room
+    tone stopped dead at 4.60 s, dd30_gate failed "abrupt jump", and the run mixed the tail by hand)."""
+    import numpy as np
+    n, w = int(TAIL_SECS * sr), int(0.05 * sr)
+    lev = lambda a: max((float(np.sqrt((a[i:i + w] ** 2).mean())) for i in range(0, max(len(a) - w + 1, 1), w)), default=0.0)
+    limit = lev(x[:k]) * 10 ** (-TAIL_UNDER_DB / 20)
+    fade = np.linspace(1, 0, n, dtype=np.float32).reshape((n,) + (1,) * (x.ndim - 1))
+    for tail, kind in ((x[k:k + n], "its own"), (x[max(k - n, 0):k][::-1], "mirrored")):
+        if len(tail) == n and 0 < lev(tail) <= limit: return tail * fade, kind
+    return None, "none"
+
+
+def opening_sound(src, start, secs, cut, tmp):
+    """opening.wav: the clip's sound up to the cut plus its room tail. Returns (path, kind), or (None, "none") to keep the plain cut."""
+    import wave
+    import numpy as np
+    sr = 48000
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(start), "-t", f"{secs + TAIL_SECS + 0.1:.2f}", "-i", src, "-vn", "-af", "aresample=48000,loudnorm=I=-16:TP=-2",
+                          "-ac", "2", "-ar", str(sr), "-f", "f32le", "-"], capture_output=True).stdout
+    x, k = np.frombuffer(raw, np.float32).reshape(-1, 2), int(round(cut * sr))
+    if len(x) < k: return None, "none"
+    tail, kind = room_tail(x, k, sr)
+    if tail is None: return None, "none"
+    out = os.path.join(tmp, "opening.wav")
+    with wave.open(out, "wb") as f:
+        f.setnchannels(2); f.setsampwidth(2); f.setframerate(sr)
+        f.writeframes((np.clip(np.concatenate([x[:k], tail]), -1, 1) * 32767).astype("<i2").tobytes())
+    return out, kind
+
+
 LOOP_SECS = 0.6  # stage.html's loop hold: the last frames of the file
 
 
@@ -194,9 +231,16 @@ def attach(work, spec, loop=False):
             still, at = loop_overlay(pre, body, tmp)
             extra, v1 = ["-i", still], f"[1:v][2:v]overlay=0:0:enable='gte(t,{at:.3f})',setsar=1,fps=30,format=yuv420p[v1];"
             res["loops_to"] = "the cold open's first frame"
+        snd, res["room_tail"] = opening_sound(os.path.join(tmp, "clip.src"), spec.get("start", 0), float(spec.get("secs") or 4.0), res["secs"], tmp) if mode == "clip" else (None, "none")
+        if snd:  # the room tone fades out under the theme's first moment; the body plays as mixed, delayed to the cut
+            extra += ["-i", snd]
+            joined = (f"[v0][v1]concat=n=2:v=1:a=0[v];[1:a]aresample=48000,aformat=channel_layouts=stereo,adelay={round(res['secs'] * 48000)}S:all=1[a1];"
+                      f"[a1][{1 + len(extra) // 2}:a]amix=inputs=2:duration=first:normalize=0[a]")
+        else:
+            joined = ("[0:a]aresample=48000,aformat=channel_layouts=stereo[a0];[1:a]aresample=48000,aformat=channel_layouts=stereo[a1];"
+                      "[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][a]")
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", pre, "-i", body, *extra, "-filter_complex",
-                        "[0:v]setsar=1,fps=30[v0];" + v1 + "[0:a]aresample=48000,aformat=channel_layouts=stereo[a0];[1:a]aresample=48000,aformat=channel_layouts=stereo[a1];"
-                        "[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][a]", "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-crf", "18", "-c:a", "aac", "-b:a", "192k",
+                        "[0:v]setsar=1,fps=30[v0];" + v1 + joined, "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-crf", "18", "-c:a", "aac", "-b:a", "192k",
                         "-movflags", "+faststart", final], check=True)
     st = os.stat(final); os.utime(body, ns=(st.st_atime_ns, st.st_mtime_ns))
     json.dump(res, open(os.path.join(work, "cold_open.json"), "w"), indent=1)
