@@ -1,10 +1,12 @@
 """The lively format (Max 2026-12-23, "What can we do to make this more lively?"): the first cut of 12-23 fails, a lively one passes."""
 import os, sys, unittest
+import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, "..", "tools")]
 import check_production  # noqa: E402,F401  (puts facts_block on the path)
 import footage, lively, plan, story_mix  # noqa: E402
+import cold_open
 
 FACT = "Eisenkot said aid was not discussed in the meeting and that he would have to speak to Netanyahu."
 WH = {"clip": "https://www.whitehouse.gov/x.mp4", "url": "https://www.whitehouse.gov/x", "start": 3, "secs": 2.5, "label": "Donald Trump, Dec. 22", "source": "White House"}
@@ -152,3 +154,23 @@ class Music(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# 2026-12-24: the clip's room tone stopped dead where the theme starts, and the run mixed the tail by hand
+def _tone(level, secs, sr=48000):
+    return (np.random.default_rng(1).standard_normal(int(secs * sr)) * level).astype(np.float32)
+
+
+def test_room_tone_runs_past_the_cut_and_fades():
+    x, k = np.concatenate([_tone(.2, 1), _tone(.01, 1.5)]), int(2 * 48000)
+    tail, kind = cold_open.room_tail(x, k, 48000)
+    assert kind == "its own" and len(tail) == int(cold_open.TAIL_SECS * 48000)
+    assert np.abs(tail[:2400]).max() > .01 and np.abs(tail[-480:]).max() < .002
+
+
+def test_the_next_word_is_never_let_in():
+    x, k = np.concatenate([_tone(.2, 1), _tone(.01, 1), _tone(.2, 1)]), int(2 * 48000)
+    tail, kind = cold_open.room_tail(x, k, 48000)
+    assert kind == "mirrored" and np.abs(tail).max() < .06
+    assert cold_open.room_tail(x[:k], k, 48000)[1] == "mirrored"      # the file ends at the cut
+    assert cold_open.room_tail(_tone(.2, 3), k, 48000) == (None, "none")
