@@ -53,11 +53,6 @@ def mark_replaced(led, new, read=None, set_cover=None, only=None):
     """Mark every copy `new` replaced, plus copies left waiting by an earlier upload. Updates the ledger entries it knows
     (old_cover: "marked" or {"waiting_for": id}) and returns {old_id: outcome}. `only` limits it to one id named by hand."""
     from videos_page import replaced_ids
-    if read is None or set_cover is None:
-        from upload_youtube import access_token, set_thumb
-        tok = access_token()
-        read = read or (lambda ids: read_videos(ids, tok))
-        set_cover = set_cover or (lambda vid: set_thumb(vid, CARD, tok))
     by_id = {e["youtube_id"]: e for e in led["entries"] if e.get("youtube_id")}
     if only:
         pairs = {only: new}
@@ -67,6 +62,11 @@ def mark_replaced(led, new, read=None, set_cover=None, only=None):
         pairs.update({i: new for i in replaced_ids(led, first) if (by_id.get(i) or {}).get("old_cover") != "marked"})
     if not pairs:
         return {}
+    if read is None or set_cover is None:
+        from upload_youtube import access_token, set_thumb
+        tok = access_token()
+        read = read or (lambda ids: read_videos(ids, tok))
+        set_cover = set_cover or (lambda vid: set_thumb(vid, CARD, tok))
     live = read(sorted(set(pairs) | set(pairs.values())))
     keys = {i: e.get("key") for i, e in by_id.items()}
     out = {}

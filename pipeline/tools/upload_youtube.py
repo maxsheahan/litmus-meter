@@ -274,7 +274,7 @@ def mark_old_copies(vid):
         out = mark_old.mark_replaced(led, vid)
         if out:
             videos_page.save(led)
-    except Exception as e:
+    except (Exception, SystemExit) as e:  # access_token() exits when Google refuses it
         out = {"error": f"NOT MARKED: {type(e).__name__}: {e}"}
     for old, state in out.items():
         if state.startswith(("NOT MARKED", "waiting")):

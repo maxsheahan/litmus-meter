@@ -60,6 +60,14 @@ class MarkOld(unittest.TestCase):
         led = {"entries": [dict(up(V2), status="staged", youtube_id=None)]}
         self.assertEqual(vp.record_upload(led, V2, V2, supersedes=V1)["supersedes"], V1)
 
+    def test_a_failure_never_stops_the_upload(self):
+        import contextlib, io, tempfile, unittest.mock as m, upload_youtube
+        with tempfile.TemporaryDirectory() as d, contextlib.redirect_stderr(io.StringIO()) as err:
+            path = os.path.join(d, "videos.json"); vp.save({"entries": [up(V1), up(V2, V1)]}, path)
+            with m.patch.dict(os.environ, {"LITMUS_VIDEOS_LEDGER": path, "YT_CLIENT_ID": "", "YT_REFRESH_TOKEN": ""}):
+                out = upload_youtube.mark_old_copies(V2)
+        self.assertIn("NOT MARKED", out["error"]); self.assertIn("ALERT", err.getvalue())
+
     def test_card_fits_youtube(self):
         self.assertLess(os.path.getsize(mark_old.CARD), 2 * 1024 * 1024)
 
