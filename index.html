@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="robots" content="noindex, nofollow" />
+    <meta name="meter-origin" content="" />
     <title>LITMUS Live</title>
     <meta name="description" content="A live needle scoring how proportionate or hyperbolic broadcast speech is, sentence by sentence." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -38,6 +39,10 @@
           <button id="btn-tab" type="button">Listen to a tab</button>
           <button id="btn-mic" type="button" class="secondary">Use microphone</button>
           <button id="btn-stop" type="button" class="stop" hidden>Stop</button>
+        </div>
+        <div id="card-tools" class="card-tools" hidden>
+          <label id="mic-pick" hidden><span class="label">Listening through</span> <select id="mic-device"></select></label>
+          <button id="open-full" type="button" class="link">Open the full meter</button>
         </div>
         <label class="brief">
           <span class="label">The question or charge put to the speaker</span>

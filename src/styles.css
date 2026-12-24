@@ -286,3 +286,8 @@ mark.hl-loaded {
 
 .brief { display: block; margin: 0 0 12px; }
 .brief textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid var(--ink3); border-radius: 6px; background: transparent; color: var(--ink); resize: vertical; }
+
+/* Only inside Claude. */
+.card-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 10px 0 14px; }
+.card-tools select { max-width: 100%; margin-left: 4px; min-height: 36px; font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--ink3); border-radius: 6px; }
+button.link { min-height: 36px; padding: 0; border: 0; background: none; color: var(--ink2); font-size: 14px; text-decoration: underline; text-underline-offset: 0.2em; }

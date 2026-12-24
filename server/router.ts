@@ -2,7 +2,7 @@
 // reachable without a session cookie; every other path, including unknown
 // ones, is refused with 401 before any route code runs.
 
-import { checkPasscode, hasValidSession, issueSessionCookie } from "./auth.ts";
+import { checkPasscode, hasValidSession, issueSessionCookie, issueSessionToken, isValidToken, readBearer } from "./auth.ts";
 import { DEEPGRAM_TOKEN_TTL_SECONDS, grantDeepgramToken, type DeepgramToken } from "./deepgram.ts";
 import { anthropicCostUsd, deepgramCostUsd, DEEPGRAM_USD_PER_MIN, SPEND_CAP_USD, SPEND_WARN_USD } from "./prices.ts";
 import { acceptCorrection, buildRequest, parseBrief, parseContext, MAX_SENTENCE_CHARS, realAnthropic, SCORER_MODEL, validateToolOutput, type CallAnthropic } from "./score.ts";
@@ -69,7 +69,24 @@ export function defaultDeps(env: Env, request: Request, waitUntil: (p: Promise<u
   };
 }
 
+// The card inside Claude calls these routes from Claude's own origin. "*" never
+// allows cookies, so another site still cannot use a signed-in browser's session.
+const CORS = { "access-control-allow-origin": "*" };
+const PREFLIGHT = {
+  ...CORS,
+  "access-control-allow-methods": "GET, POST",
+  "access-control-allow-headers": "authorization, content-type",
+  "access-control-max-age": "86400",
+};
+
 export async function handle(request: Request, env: Env, deps: Deps): Promise<Response> {
+  if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: PREFLIGHT });
+  const res = await route(request, env, deps);
+  for (const [k, v] of Object.entries(CORS)) res.headers.set(k, v);
+  return res;
+}
+
+async function route(request: Request, env: Env, deps: Deps): Promise<Response> {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, "");
   const stub = env.STUB_MODE === "1";
@@ -84,11 +101,16 @@ export async function handle(request: Request, env: Env, deps: Deps): Promise<Re
       if (!checkPasscode(body?.passcode, env.METER_PASSCODE)) {
         return json({ error: "Wrong passcode" }, 401);
       }
+      // Only the card asks for the token itself; the page keeps its HttpOnly cookie.
+      if (body?.want === "token") return json({ ok: true, token: await issueSessionToken(env.METER_PASSCODE!, deps.now()) });
       const cookie = await issueSessionCookie(env.METER_PASSCODE!, deps.now(), url.protocol === "https:");
       return json({ ok: true }, 200, { "set-cookie": cookie });
     }
 
-    if (!(await hasValidSession(request.headers.get("cookie"), env.METER_PASSCODE, deps.now()))) {
+    const signedIn =
+      (await hasValidSession(request.headers.get("cookie"), env.METER_PASSCODE, deps.now())) ||
+      (await isValidToken(readBearer(request.headers.get("authorization")), env.METER_PASSCODE, deps.now()));
+    if (!signedIn) {
       return json({ error: "Not signed in" }, 401);
     }
 
