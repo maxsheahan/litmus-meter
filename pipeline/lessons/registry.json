@@ -2880,14 +2880,30 @@
   {
    "id": "2026-12-22-known-gap-not-a-rule-a-new-npm",
    "title": "Known gap, not a rule: a new npm warning can stop story deploys and the 4 AM paper overnight",
-   "strength": "gap",
-   "enforcers": [],
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "scripts/story-security-gate.mjs",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "scripts/story-security-gate-test.mjs",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-private",
+     "path": ".github/workflows/sweep.yml",
+     "kind": "gate"
+    }
+   ],
    "applies_to": [
     "paper",
     "scoring",
     "deploys"
    ],
-   "note": "the security gate reads a live npm warning list before same-day builds and in the paper run; the choice to move it is on a card waiting for Max"
+   "note": "closed 12-23 (Max: \"Move package warnings to nightly\", litmus-private PR 308): same-day builds and the 4 AM paper pass npm warnings, a leaked key still blocks, the nightly Sweep keeps the strict gate"
   },
   {
    "id": "2026-12-23-a-hot-word-never-sits-in-the-calm",
@@ -2957,6 +2973,206 @@
     "shorts"
    ],
    "note": "voice.py clipped() re-records or mutes; render.mjs overlaps() fails captions and the payoff over the end-screen card; both videos use them"
+  },
+  {
+   "id": "2026-12-23-run-the-next-step-yourself-never-end-an",
+   "title": "Run the next step yourself; never end an audit, grade or review with a prompt for Max to paste",
+   "strength": "process",
+   "enforcers": [],
+   "applies_to": [
+    "all"
+   ],
+   "note": "written by another session for all projects; do the next step or ask one yes/no question"
+  },
+  {
+   "id": "2026-12-23-browser-tests-on-max-s-mac-run-silent",
+   "title": "Browser tests on Max's Mac run silent",
+   "strength": "process",
+   "enforcers": [],
+   "applies_to": [
+    "all"
+   ],
+   "note": "written by another session for all projects; mute any page with audio before testing it on his Mac"
+  },
+  {
+   "id": "2026-12-23-the-times-post-and-journal-are-in-every",
+   "title": "The Times, Post and Journal are in every edition: cloud first, then the Mac, never in his day",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "ops/mac-drop/ask.mjs",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/mac-ask-test.mjs",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/paper-task-test.mjs",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "paper",
+    "threads"
+   ],
+   "note": "the Mac script refuses to open Chrome outside 3:30 to 5:45 AM Pacific; paper-task-test fails if the big-three step leaves the recipe; an unread paper is an ALERT. First real run is the 12-24 paper"
+  },
+  {
+   "id": "2026-12-23-a-wrong-played-down-call-is-corrected-everywhere",
+   "title": "A wrong played-down call is corrected everywhere it shows, and the daily check judges by METHOD.md",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "scripts/accuracy/accuracy-test.mjs",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "scripts/accuracy/score-checks.mjs",
+     "kind": "gate"
+    }
+   ],
+   "applies_to": [
+    "paper",
+    "scoring",
+    "accuracy"
+   ],
+   "note": "gated in CI: the blind reader's brief, one call per story, no unexplained reads. By hand: nothing compares a finished, unposted video and its caption with the live count after a correction"
+  },
+  {
+   "id": "2026-12-23-news-companies-clips-in-a-deep-dive-video",
+   "title": "News companies' clips in a Deep Dive video are short and credited",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/footage.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/test_lively.py",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "shorts"
+   ],
+   "note": "news_problems: at most 6 s without a break from one company, its name on screen, a Video: line in the description"
+  },
+  {
+   "id": "2026-12-23-a-what-tiktok-left-out-cover-says-what",
+   "title": "A \"What TikTok left out\" cover says what was left out, and its top 10 comes from TikTok search",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/tiktok_cover.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_tiktok_cover_gap.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/prompts/tiktok-left-out.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "shorts",
+    "tiktok"
+   ],
+   "note": "the cover half is gated; the TikTok-search half is recipe text"
+  },
+  {
+   "id": "2026-12-23-both-deep-dive-videos-are-watchable-on-one",
+   "title": "Both Deep Dive videos are watchable on one page by 6:00 AM, before the YouTube upload",
+   "strength": "prose",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/prompts/deep-dive-video.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "shorts",
+    "deep-dive"
+   ],
+   "note": "the 6 AM clock section; ALERT at 05:55 is the run's own; no script times the page"
+  },
+  {
+   "id": "2026-12-23-no-clips-like-the-boebert-one-however-many",
+   "title": "No clips like the Boebert one, however many views it drew",
+   "strength": "prose",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/prompts/trend-scout.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "shorts",
+    "threads"
+   ],
+   "note": "judge by likes, follows and shares; the Vance heckler one \"is okay, I guess\""
+  },
+  {
+   "id": "2026-12-23-a-change-waiting-on-max-s-yes-stays",
+   "title": "A change waiting on Max's yes stays out of main, because the next run publishes main",
+   "strength": "process",
+   "enforcers": [],
+   "applies_to": [
+    "all"
+   ],
+   "note": "pr-sweep merges any green non-draft PR and the scoring run and paper deploy main: keep it on a branch with no PR, or a draft PR, until he says yes"
+  },
+  {
+   "id": "2026-12-23-known-gap-not-a-rule-old-copies-of",
+   "title": "Known gap, not a rule: old copies of a video stay on YouTube under the same title",
+   "strength": "gap",
+   "enforcers": [],
+   "applies_to": [
+    "shorts",
+    "uploads"
+   ],
+   "note": "on 12-23 Max deleted the only Red Cross copy, taking it for an old one; nothing marks or removes superseded uploads, and doing so changes his account"
+  },
+  {
+   "id": "2026-12-23-known-gap-not-a-rule-max-wants-a",
+   "title": "Known gap, not a rule: Max wants A+ on both Deep Dive videos and the full video's rubric stops at A",
+   "strength": "gap",
+   "enforcers": [],
+   "applies_to": [
+    "shorts",
+    "deep-dive"
+   ],
+   "note": "plugins/litmus/skills/headlines-video/rubric.md: A is 55 of 60; only the 30-second cut has an A+ gate (dd30_gate.py)"
+  },
+  {
+   "id": "2026-12-23-session-recordings-are-checked-by-finding-a-recording",
+   "title": "Session recordings are checked by finding a recording, not by the setting being on",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "litmus-client/src/lib/analytics.test.ts",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "site"
+   ],
+   "note": "fails if the PostHog import goes back to dist/recorder; that a recording really arrives is checked by hand"
   }
  ]
 }
