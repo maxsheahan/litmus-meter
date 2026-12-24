@@ -301,7 +301,8 @@ def build(led, day, out):
         man.append(row)
         f, t = row["files"], html.escape(e.get("title") or e["id"])
         link = f' · <a href="{html.escape(e["url"])}">YouTube</a>' if e.get("url") else ""
-        cards.append(f'<div class="c" id="{n}"><h2>{t}</h2><p>{html.escape(e.get("status", ""))}{link}</p>'
+        g = f'<p><b>{html.escape(e["grade"])}</b></p>' if e.get("grade") else ""
+        cards.append(f'<div class="c" id="{n}"><h2>{t}</h2><p>{html.escape(e.get("status", ""))}{link}</p>{g}'
                      f'<video controls playsinline preload="metadata" poster="{f.get("cover", "")}" src="{f.get("video", "")}"></video>'
                      f'<a class="b" href="{f.get("video", "")}" download>Download video</a>'
                      f'<img src="{f.get("cover", "")}" alt="cover"><a class="b" href="{f.get("cover", "")}" download>Download cover</a>'
@@ -397,6 +398,9 @@ def main(argv=None):
                  "sha256": sha256(a.video), "files": {"video": os.path.abspath(a.video), "cover": os.path.abspath(a.cover)},
                  "caption_text": open(a.caption_file).read().strip(), "layout": layout_fingerprint(spec, a.render_flags or ""),
                  "layout_approval": a.layout_approval, "supersedes": a.supersedes}
+        sys.path.insert(0, os.path.join(HERE, "..", "headlines"))
+        import grade  # Max sees the grade beside the cut, above all when it is not the A+ he asked for
+        entry["grade"] = grade.label(a.video)
         entry["cover_fp"] = cover_gate.fingerprint(a.cover); entry["cover_sha"] = sha256(a.cover)
         fb = funnel_problems(a.run_dir, a.funnel_waiver)
         if fb:

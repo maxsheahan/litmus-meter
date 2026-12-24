@@ -541,7 +541,7 @@ class Gate(unittest.TestCase):
 
     def test_formats_with_their_own_rubric_are_named_not_silent(self):
         self.assertEqual(self.U.rubric_problems({"rubric": "headlines"}, self.v), [])
-        self.assertEqual(self.U.rubric_problems({"rubric": "deep-dive"}, self.v), [])
+        self.assertTrue(any("no grade.json" in b for b in self.U.rubric_problems({"rubric": "deep-dive"}, self.v)))  # Max 12-23: A+, test_grade.py
         self.assertTrue(self.U.rubric_problems({"rubric": "anything-else"}, self.v))
 
     def test_package_problems_without_a_video_is_unchanged(self):

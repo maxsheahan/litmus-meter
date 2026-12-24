@@ -3149,14 +3149,25 @@
   },
   {
    "id": "2026-12-23-known-gap-not-a-rule-max-wants-a",
-   "title": "Known gap, not a rule: Max wants A+ on both Deep Dive videos and the full video's rubric stops at A",
-   "strength": "gap",
-   "enforcers": [],
+   "title": "Both Deep Dive videos need an A+, the full one too",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/grade.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/test_grade.py",
+     "kind": "test"
+    }
+   ],
    "applies_to": [
     "shorts",
     "deep-dive"
    ],
-   "note": "plugins/litmus/skills/headlines-video/rubric.md: A is 55 of 60; only the 30-second cut has an A+ gate (dd30_gate.py)"
+   "note": "Max 12-23: 'gotta be A+++++ in your rubrics'. A+ = 60 of 60 on the exact file; upload_youtube.py refuses less unless Max waives that file. Under A+ the cut still goes on his page with its grade, and the run opens with ALERT"
   },
   {
    "id": "2026-12-23-session-recordings-are-checked-by-finding-a-recording",

@@ -73,7 +73,8 @@ fact counts said), 3 capture graphics (video.css), 4 voice (cached by text: unch
 thumb_card, safe-box check at every settled moment), 8 mix + checks, 9 review page. Re-run from a step with `--from N`.
 
 ## 3. Grade against the rubric, review, then wait
-- Grade the cut with `rubric.md` (30 rows, A = 55+/60, no zero) and put the table in the review reply. Fix below-A rows in
+- Grade the cut with `rubric.md` (30 rows; A+ = 60/60, A = 55+ with no zero) and put the table in the review reply. A Deep Dive video
+  needs the A+: `grade.py new <final.mp4>`, score every row, `grade.py check <final.mp4>` exits 0. Fix the low rows in
   production.json and re-run before anything goes to Max.
 - Look at every still in `<work>/stills/` (title, each graphic, payoff, sign-off, loop). Fix problems in
   production.json, never in the scripts' output.

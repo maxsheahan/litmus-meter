@@ -2,7 +2,8 @@
 
 **TWO videos every Deep Dive (Max 2026-12-21: "two deep dives. The full one and a 30 second A++++ one").** Steps A-B
 build the full video; Step C (`pipeline/prompts/deep-dive-30s.md`) builds the 30-second cut from real on-camera
-footage, graded A+ on paper. `pipeline/tools/dd30_gate.py` must exit 0 (on paper, then `--rendered`) or the run
+footage, graded A+ on paper. **Both need an A+ (Max 2026-12-23: "gotta be A+++++ in your rubrics"):** the full video by
+`pipeline/headlines/grade.py` (Step B 1b), the cut by its own gate. `pipeline/tools/dd30_gate.py` must exit 0 (on paper, then `--rendered`) or the run
 ends with an ALERT. A run that ships only the full video has failed.
 
 Max, 2026-12-12: "Every deep dive needs a video that covers it. Not just gotcha formats." His references were Walter
@@ -32,11 +33,11 @@ run started. So nothing that can happen before the page lands may wait for it:
    voice or render before the page is on main, and if the page's lead differs from the pick, scout again.
 2. **When the page lands.** Every Step A gate runs as written. Build the full video and the 30-second cut side by side, never one
    after the other's grade.
-3. **The page goes up BEFORE the YouTube upload.** The moment a video passes its checks, stage it (`$X/videos_page.py stage`, then
+3. **The page goes up BEFORE the YouTube upload.** The moment a video passes run.py's checks and has a grade (an A+ or not, Step B 1b), stage it (`$X/videos_page.py stage`, then
    `build` and `verify`), publish that folder as a private artifact page and post the link in the thread, naming both videos; add
    the second one to the same page when it passes. Page by 05:45. Never wait on YouTube for it (12-23: both files were ready at
    8:08 AM, the run went on to the upload, and Max had to ask where they were). In an artifact a plain download link does nothing:
-   declare the downloads capability and wire the buttons to it, and drop the "staged" labels. No artifact tool: attach the mp4
+   declare the downloads capability and wire the buttons to it, and drop the "staged" labels, never the grade line. No artifact tool: attach the mp4
    files to the message. An unlisted YouTube link alone is not enough, it lacks the 30-second cut. Then upload.
 4. **Late is said out loud.** At 05:55, if either video is not watchable, post `ALERT Deep Dive video <date>: not ready for 6:00,
    <which video, which step, when it is expected>` and keep building. Never skip a gate or a grade to make 6:00.
@@ -57,8 +58,9 @@ an open question, and an answer that comes late, with footage returning in betwe
   Sources: whitehouse.gov, house.gov, senate.gov, DVIDS and the officials' own posts. Then news companies' own pages
   (Max 12-23: "Yeah, short credited clips are okay"): at most 6 s without a break from one company (`footage.news_problems`), its name
   on screen, and a "Video: <companies>" line in the description. Never YouTube or C-SPAN. Every clip prints who, when and whose footage it is.
-- **No footage to be found** after a real search: `"footage_short": {"why", "tried": [3 or more pages searched]}`. The run still ships,
-  plan.py prints a FALLBACK line, and that line goes FIRST in the final message. Never use it to save time.
+- **No footage to be found** after a real search: `"footage_short": {"why", "tried": [3 or more pages searched]}`. The run still
+  builds, plan.py prints a FALLBACK line, and that line goes FIRST in the final message. Such a cut goes on Max's page but is rarely an A+ (rows 28, 30), so it uploads only if
+  `grade.py` passes it. Never use it to save time.
 - **A new picture for nearly every line.** Nothing holds longer than 6 s (a Just the facts screen 7.5 s, it has to be read). When a line
   names someone with no footage, use their photo (it moves in slowly); a moving strip (`"band": true`) of the two people can run above
   the facts and the count.
@@ -67,7 +69,7 @@ an open question, and an answer that comes late, with footage returning in betwe
 - **The end leads back to the start:** the last frames return to the opening shot, so a replay runs on.
 
 Yours to judge, no script can: whether the clip is the right moment, whether a joke lands, whether it feels alive. Watch the stills
-in order and score rubric rows 28-30 before you call it an A.
+in order and score rubric rows 28-30 before you call it an A+.
 
 ## An all-calm story gets no deep dive video (Max 2026-12-14)
 
@@ -107,7 +109,7 @@ raw.githubusercontent link (Max 2026-12-13 9:04 AM PT: "there's got to be a bett
 `/mnt/project-files/<folder>/`: the 720p faststart mp4, `thumb.jpg`, and a simple `index.html` player page (the title as
 the heading, the thumbnail as the video's poster, `<video controls playsinline>`, files by relative path). Then ask the
 coordinator to publish that page as an artifact page and give Max that link. Upload only after he has watched it and said so. The page needs working download buttons for the video and the thumbnail and a paste-ready caption, and `upload_youtube.py --preflight` must pass before the link goes to him (producer.md rulings, 2026-12-15).
-   **Rubric key (2026-12-17):** this package.json carries `"rubric": "deep-dive"`; `upload_youtube.py` refuses a package without a Shorts-rubric A or a named exemption.
+   **Rubric key (2026-12-17):** this package.json carries `"rubric": "deep-dive"`; `upload_youtube.py` refuses it without an A+ `grade.json` beside the video (2026-12-23).
 
 ## Rulings from the 12-15 G20 video (Max 2026-12-15; hand-built and new-format videos)
 
@@ -203,7 +205,17 @@ Both videos are watchable by 06:00 Pacific (the 6 AM clock above); a late page n
 1. Build: `python3 pipeline/headlines/run.py $R/production.json --work $R/work --review $R/review --fonts $F` (ElevenLabs is a network secret here: leave ELEVENLABS_API_KEY unset).
    It checks the file and the page, captures, voices, plans, renders and mixes; every gate stops it, including the footage and lively checks and all seven polish gates
    (`pipeline/headlines/polish.py`). On a failure fix production.json, never the tools, and re-run from that step with `--from N`, at most twice,
-   then ALERT with the step. LOOK at the stills in `$R/work/stills`. Grade it by `plugins/litmus/skills/headlines-video/rubric.md`; only an A uploads.
+   then ALERT with the step. LOOK at the stills in `$R/work/stills`.
+1b. **Grade: only an A+ uploads (Max 2026-12-23).** First make the exact file that uploads, `$R/final.mp4` (the last edit, `thumb_open` in step 5, included):
+   any change after the grade voids it. `python3 pipeline/headlines/grade.py new $R/final.mp4`, score all 30 rows of `plugins/litmus/skills/headlines-video/rubric.md`
+   in `$R/grade.json` with what you saw for each, then `python3 pipeline/headlines/grade.py check $R/final.mp4`. It works the letter out; `upload_youtube.py` runs it again.
+   - Exit 0: A+. Stage it, page it, upload it.
+   - Exit 1, under A+: **stage and publish that cut on the page now**, so Max has a video to watch (the page prints the grade and the low rows). Then fix the rows it
+     lists in production.json, re-run from that step and re-grade, at most twice, swapping the better cut onto the page under the same id. Never raise a score to
+     pass. Still under A+ after two tries, or at 05:40 with no time for another: stop, do NOT upload, and put the `ALERT Deep Dive video` line it prints first in
+     the final message with the low rows. Max can still say yes to that file; his words then go in the package as
+     `"rubric_waiver": {"quote", "by": "Max", "video_sha256"}`. Only he can waive, never the run.
+   - Exit 2: there is no grade yet. Finish it.
 2. Output: `$R/work/final.mp4`, `$R/work/thumb.jpg` (thumb_card's stamped render, the punchline gate runs inside it),
    `$R/work/tiktok-cover.jpg` (the TikTok cover: 1080x1440, render.mjs draws it with `$X/tiktok_cover.py production`: the number layout led by
    production.json `played_down` and the title, with the "Daily Deep Dive" tag, so it looks nothing like the 30-second cut's
@@ -222,7 +234,7 @@ Both videos are watchable by 06:00 Pacific (the 6 AM clock above); a late page n
    Open on the thumbnail (Max 2026-12-13, yes; YouTube's Shorts swipe feed shows a video frame, not the custom thumbnail):
    `python3 $X/thumb_open.py $R/final.mp4 $R/thumb.jpg $R/final-open.mp4 && mv $R/final-open.mp4 $R/final.mp4` (GATE: exit 0).
    **Held for Max's OK (Max 2026-12-18):** run the upload now, UNLISTED with `LITMUS_UPLOAD_HOLD=1` (tags it `litmus-hold`;
-   `publish_due.py` never makes a held video public). Gates first (rubric A, run.py page check, thumb_open, preflight), so no
+   `publish_due.py` never makes a held video public). Gates first (rubric A+ by `grade.py`, run.py page check, thumb_open, preflight), so no
    upload ever needs replacing. Public, the site entry and cross-posting wait for Max's word.
    `LITMUS_UPLOAD_PRIVACY=unlisted LITMUS_UPLOAD_HOLD=1 python3 $X/upload_youtube.py $R/final.mp4 $R/package.json $R/thumb.jpg | tee $R/upload.json`. GATE: upload.json `thumbnail` must be `"set after processing"` (Max 2026-12-13: a thumbnail set during processing showed in Studio as a mid-video card); anything else = `python3 $X/set_thumbnail.py <id> $R/thumb.jpg` once processing has finished, and say so in REPORT.md.
    **Cross-post record (always after an upload; Max 2026-12-13: "Cross post always"; it posts only once Max makes the video public).** `python3 $X/crosspost_record.py $R` writes `CROSSPOST.json` (video id, file, length, and how X and Facebook will take it); commit it with the run folder. The hourly watcher (`crosspost_due.py`) finds it over git and posts to X and the Facebook Page once the video is Public; TikTok stays by hand. Exit 1: fix package.json `social_text` and rerun. Exit 2: the X or Facebook keys are missing here: copy its ALERT line word for word into REPORT.md and the final message. Never skip this step or swallow the ALERT: a video with no record is a video that never gets cross-posted. Deep dives run past 90 s, so Facebook takes them as a Page video, not a Reel.

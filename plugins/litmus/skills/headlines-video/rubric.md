@@ -2,8 +2,10 @@
 
 Max, 2026-12-17: "We have pretty high criteria. Build a rubric." Grade every cut against this before Max sees it. Scripts
 enforce the rows marked **[S]** (`pipeline/headlines/rubric.py`, `checks.py`); the rest are graded by the reviewing Claude
-from the stills and the script, each scored 0-2. Total /60 (30 rows). **A = 55+ with no zero, and every [S] row passing.** B = 46-54.
-Anything under 46, or any zero, goes back to production.json, not to Max.
+from the stills and the script, each scored 0-2. Total /60 (30 rows). **A+ = 60: every row a 2, and every [S] row passing.** A = 55-59 with no zero.
+B = 46-54. **The Deep Dive video needs an A+** (Max 2026-12-23: both Deep Dive videos "gotta be A+++++ in your rubrics"):
+`pipeline/headlines/grade.py` works the letter out from your row scores and `upload_youtube.py` refuses a Deep Dive package
+without it. Any other headlines video needs an A. Anything under 46, or any zero, goes back to production.json, not to Max.
 
 ## The John Oliver arc (one story in depth, in about a minute)
 1. **Cold open on a question** the viewer wants answered (the Deep Dive's question, in plain words).
@@ -36,7 +38,7 @@ Anything under 46, or any zero, goes back to production.json, not to Max.
 | 16 | Ending line | Ends on the most interesting line, never minutiae; no trailing facts after the payoff. |
 | 17 | Audio | Theme bed untouched, -14..-15 LUFS, tail 1.0-2.5 s after the last word, on a beat. **[S]** |
 | 18 | Thumbnail | Verbatim cards, hook strip at most 44 characters, shown on the review page exactly as uploaded. |
-| 19 | Humor / punch | The dodge or the contradiction is the joke; a laugh line is not forced onto a serious story. |
+| 19 | Humor / punch | The dodge or the contradiction is the joke; a laugh line is not forced onto a serious story. A serious story with no joke is a 2 when the contradiction itself lands; a 1 is a punch that falls flat or a joke that does not belong. |
 | 20 | Loop | The last frames return to the opening shot, so the replay runs on from the ending. **[S]** `cold_open.loop_overlay`. |
 | 21 | Sharp captures | Every page capture is at least 2x its output box (1600 px for the 800 px frame), never upscaled; text too small or a flat card is rebuilt as our own stat or quote chip, never shipped soft. **[S]** `polish.crisp_problems`. |
 | 22 | Facts card | The Just the facts screen is the dark styled card (PR 130 look, as the Kennedy Shorts: near-black, orange tab, big who/fact type, source chips), not a plain list. **[S]** `polish.facts_card_problems` on a frame of the finished file. |
@@ -44,7 +46,7 @@ Anything under 46, or any zero, goes back to production.json, not to Max.
 | 24 | Beat after the hook | At least 0.5 s of quiet between the spoken hook and the first facts card. **[S]** `polish.hook_gap_problems`. |
 | 25 | Music once | One theme onset at the start of the file: no restart, no doubled copy (audio cross-correlation against the bed). **[S]** `polish.music_problems`. |
 | 26 | Faces and names | Every person named on screen has a photo and a name card (`people` in production.json). **[S]** `polish.people_problems`. |
-| 27 | TikTok cover | `thumb-tiktok-cover.jpg` is 1080x1920 and its 3:4 centre (y 240-1680) is the uploaded thumbnail, so no word or face is cut. **[S]** `polish.cover_problems`. |
+| 27 | TikTok cover | `tiktok-cover.jpg` is the 1080x1440 house cover drawn by `tiktok_cover.py`, no word or face cut. **[S]** `tiktok_cover.check`. |
 | 28 | Footage earns its place | Every clip is the moment the line is about (the handshake, the answer, the door), not filler of the same person; the sound clip is a line people would repeat. Count, gaps and credit are **[S]** `lively.py`, `footage.py`; the choice of moment is yours. |
 | 29 | Open question | The question is one a stranger would want answered, and the answer, when it lands late, is a surprise and not a restatement. Timing and no early leak are **[S]** `lively.py`. |
 | 30 | Alive | Watched in order, nearly every line brings a new picture, the cuts ride an audible beat, and nothing feels like a slide deck. Hold times and music level are **[S]**; the feel is yours. |
@@ -73,8 +75,9 @@ Anything under 46, or any zero, goes back to production.json, not to Max.
 
 ## How to grade
 Run `python3 run.py ...`, open every still, read the script aloud against the timeline, then fill the table above in the
-review reply: row, score, one line of evidence. State the total and the grade. Anything under an A lists the exact
-production.json change that lifts it, then re-run. Send Max the A cut only.
+review reply: row, score, one line of evidence. State the total and the grade. Every row under a 2 lists the exact
+production.json change that lifts it, then re-run. A Deep Dive video's scores go in `grade.json` (`grade.py new`, then `check`).
+Score what is on the screen: a 2 you cannot point to is a 1, and a true A on Max's page beats a false A+.
 
 ## Gate row (not scored, always enforced)
 **Polish gates (Max 2026-12-18, rows 21-27).** `pipeline/headlines/polish.py`, bound to productions dated 2026-12-18 or later (`timeline.polish_required`); `plan.py`/`rubric.lint_timeline` run the timeline ones before render, `checks.py` the file ones after mix. Tests: `test_polish.py` (fixtures).
