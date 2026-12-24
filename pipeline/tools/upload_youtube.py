@@ -100,7 +100,8 @@ def site_entry(pkg, vid, published):
             f'seconds: {secs}, published: {json.dumps(published)}, story: {json.dumps(pkg["story"])} }},')
 
 
-OWN_RUBRIC = ("headlines", "deep-dive")                # graded by their own rubric (plugins/litmus/skills/<name>/rubric.md)
+OWN_RUBRIC = ("headlines",)                            # graded by its own rubric (plugins/litmus/skills/headlines-video/rubric.md)
+DEEP_DIVE = "deep-dive"                                 # the same rubric, and headlines/grade.py must work out an A+ (Max 2026-12-23)
 NO_RUBRIC_YET = ("countdown", "long-form", "ad")             # formats the Shorts rubric does not cover; named, so an exemption is a decision
 RUBRIC_A_FROM = "shorts-rubric/1"
 
@@ -109,10 +110,11 @@ def rubric_problems(pkg, video):
     """Max 2026-12-17: "The deep dive has a rubric and a grade. It has to reach an A to get published. Do we have anything like
     this for these shorts?" A Short uploads only with a rubric.json beside it (pipeline/shorts/shorts_rubric.py) that is an A, has no
     zero and no unmeasured row, and was graded on THESE bytes. A package for a format with its own graded rubric says so:
-    "rubric": "headlines" or "deep-dive"; formats with none yet say "rubric": "countdown", "long-form" or "ad" (Max 2026-12-17: the 60 s LITMUS ad is exempt, like the headlines and deep-dive packages). No other override except Max's recorded waiver of one set of bytes (package "rubric_waiver": {quote, by: "Max", video_sha256})."""
+    "rubric": "headlines"; "deep-dive" needs an A+ grade.json (headlines/grade.py) and so does any "Daily Deep Dive" title, whatever it declares; formats with none yet say "rubric": "countdown", "long-form" or "ad" (Max 2026-12-17: the 60 s LITMUS ad is exempt, like the headlines and deep-dive packages). No other override except Max's recorded waiver of one set of bytes (package "rubric_waiver": {quote, by: "Max", video_sha256})."""
     import hashlib
     declared = str(pkg.get("rubric", "")).strip().lower()
-    if declared in OWN_RUBRIC + NO_RUBRIC_YET:
+    deep = declared == DEEP_DIVE or str(pkg.get("title", "")).strip().lower().startswith("daily deep dive")
+    if declared in OWN_RUBRIC + NO_RUBRIC_YET and not deep:
         return []
     w = pkg.get("rubric_waiver")  # Max's own words waiving the grade for THESE bytes (2026-12-18: "These feel good enough"); never a default
     if w:
@@ -122,6 +124,10 @@ def rubric_problems(pkg, video):
         if w["video_sha256"] != _h.sha256(open(video, "rb").read()).hexdigest():
             return ["rubric_waiver covers a different file than this video: a waiver is for one set of bytes"]
         return []
+    if deep:
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "headlines"))
+        import grade
+        return ["rubric refused: " + x for x in grade.problems(video)]
     import format_gate   # Max 2026-12-19: an interview Short is only what producer.md builds; refuse a final.mp4 from any other path
     fg = format_gate.problems(os.path.dirname(os.path.abspath(video)))
     if fg:
