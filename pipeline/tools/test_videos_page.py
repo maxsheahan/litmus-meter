@@ -107,6 +107,16 @@ class Delivery(Base):
         for needle in ("<video controls", "Download video", "Download cover", "Copy caption", "cap a"):
             self.assertIn(needle, page)
 
+    def test_a_plain_download_link_is_not_delivered(self):
+        """12-24: the built page's links did nothing inside the artifact and it showed Max the word 'staged'."""
+        vp.stage(self.led, self.entry("a")); out = os.path.join(self.d, "out"); vp.build(self.led, "2026-12-17", out)
+        idx = os.path.join(out, "index.html"); page = open(idx).read()
+        self.assertNotIn("staged", page)
+        self.assertIn("claude.use('downloads')", page)
+        self.assertIn('data-f="a-video.mp4"', page); self.assertIn('data-f="a-cover.jpg"', page)
+        open(idx, "w").write(page.replace('data-f="a-video.mp4"', 'href="a-video.mp4" download'))
+        self.assertTrue(any("no working download button for the video" in b for b in vp.verify(self.led, "2026-12-17", out)))
+
     def test_a_cut_staged_after_the_build_is_not_delivered(self):
         vp.stage(self.led, self.entry("a")); out = os.path.join(self.d, "out"); vp.build(self.led, "2026-12-17", out)
         vp.stage(self.led, self.entry("b"))
