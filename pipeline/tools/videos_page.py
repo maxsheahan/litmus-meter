@@ -276,12 +276,24 @@ def record_upload(led, digest, youtube_id, key=None, title=None, day=None, super
 CSS = ("body{font:16px/1.4 system-ui,sans-serif;margin:0 auto;max-width:640px;padding:12px;color:#111;background:#fff}"
        "@media(prefers-color-scheme:dark){body{color:#eee;background:#111}.c{border-color:#444}textarea{background:#222;color:#eee}}"
        ".c{border:1px solid #ccc;border-radius:10px;padding:10px;margin:14px 0}video{width:100%;max-height:70vh;background:#000}"
-       "img{width:100%;max-width:270px;display:block;margin:8px 0}a.b,button{display:inline-block;padding:10px 14px;margin:4px 6px 4px 0;"
+       "img{width:100%;max-width:270px;display:block;margin:8px 0}button{display:inline-block;padding:10px 14px;margin:4px 6px 4px 0;"
        "border:1px solid #888;border-radius:8px;background:none;color:inherit;font:inherit;text-decoration:none}"
        "textarea{width:100%;box-sizing:border-box;min-height:7em;font:inherit}h1{font-size:1.2em}h2{font-size:1.05em;margin:0 0 6px}")
 JS = ("function cp(id,b){var t=document.getElementById(id);t.select();t.setSelectionRange(0,99999);"
       "(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t.value):Promise.reject()).catch(function(){document.execCommand('copy')})"
-      ".finally(function(){b.textContent='Copied'})}")
+      ".finally(function(){b.textContent='Copied'})}"
+      # A plain <a download> does nothing inside an artifact (12-15, 12-23 and 12-24 pages): save through the downloads
+      # capability there, and through a plain link when the page is opened as a file.
+      "async function dl(f,b){var t=b.dataset.t||(b.dataset.t=b.textContent);b.textContent='Preparing...';try{"
+      "if(window.claude&&window.claude.use){var d=await window.claude.use('downloads');if(!d)throw new Error('page published without downloads');"
+      "var r=await fetch(f);if(!r.ok)throw new Error('file '+r.status);await d.save({filename:f,data:await r.blob()})}"
+      "else{var a=document.createElement('a');a.href=f;a.download=f;document.body.appendChild(a);a.click();a.remove()}"
+      "b.textContent='Saved. '+t}catch(e){b.textContent='Download failed: '+(e&&e.message||e)}}")
+PUBLISH_NOTE = "publish it as an artifact with the downloads capability declared, or the download buttons cannot save"
+
+
+def dl_button(name, label):
+    return f'<button type="button" data-f="{name}" onclick="dl(this.dataset.f,this)">{label}</button>'
 
 
 def build(led, day, out):
@@ -301,12 +313,12 @@ def build(led, day, out):
         row["caption"] = e.get("caption_text") or ""
         man.append(row)
         f, t = row["files"], html.escape(e.get("title") or e["id"])
-        link = f' · <a href="{html.escape(e["url"])}">YouTube</a>' if e.get("url") else ""
+        link = f'<p><a href="{html.escape(e["url"])}">YouTube</a></p>' if e.get("url") else ""
         g = f'<p><b>{html.escape(e["grade"])}</b></p>' if e.get("grade") else ""
-        cards.append(f'<div class="c" id="{n}"><h2>{t}</h2><p>{html.escape(e.get("status", ""))}{link}</p>{g}'
+        cards.append(f'<div class="c" id="{n}"><h2>{t}</h2>{link}{g}'
                      f'<video controls playsinline preload="metadata" poster="{f.get("cover", "")}" src="{f.get("video", "")}"></video>'
-                     f'<a class="b" href="{f.get("video", "")}" download>Download video</a>'
-                     f'<img src="{f.get("cover", "")}" alt="cover"><a class="b" href="{f.get("cover", "")}" download>Download cover</a>'
+                     f'{dl_button(f.get("video", ""), "Download video")}'
+                     f'<img src="{f.get("cover", "")}" alt="cover">{dl_button(f.get("cover", ""), "Download cover")}'
                      f'<textarea id="cap-{n}" readonly>{html.escape(row["caption"])}</textarea>'
                      f'<button type="button" onclick="cp(\'cap-{n}\',this)">Copy caption</button></div>')
     page = (f'<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
@@ -338,8 +350,8 @@ def verify(led, day, out, only=None):
             f = m["files"].get(p)
             if not f or not os.path.isfile(os.path.join(out, f)) or not os.path.getsize(os.path.join(out, f)):
                 bad.append(f"{i}: {p} file missing from the page folder")
-            elif f'href="{f}" download' not in page:
-                bad.append(f"{i}: no download link for the {p}")
+            elif f'data-f="{f}"' not in page or "claude.use('downloads')" not in page:
+                bad.append(f"{i}: no working download button for the {p} (a plain download link does nothing in an artifact)")
         if "<video" not in page or f'id="{slug(i)}"' not in page:
             bad.append(f"{i}: no player on the page")
         if not m.get("caption") or f'id="cap-{slug(i)}"' not in page:
@@ -418,7 +430,7 @@ def main(argv=None):
             print("REFUSED: " + "; ".join(bad)); return 1
         save(led); print(f"STAGED {a.id}: next, videos_page.py build --out <dir>, then verify"); return 0
     if a.cmd == "build":
-        n = len(build(led, a.day, a.out)); print(f"built {n} cut(s) at {a.out}"); return 0
+        n = len(build(led, a.day, a.out)); print(f"built {n} cut(s) at {a.out}: {PUBLISH_NOTE}"); return 0
     if a.cmd == "verify":
         bad = verify(led, a.day, a.out, a.id)
         print("NOT DELIVERED: " + "; ".join(bad) if bad else f"DELIVERED {os.path.join(a.out, 'index.html')}")

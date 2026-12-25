@@ -37,7 +37,8 @@ run started. So nothing that can happen before the page lands may wait for it:
    `build` and `verify`), publish that folder as a private artifact page and post the link in the thread, naming both videos; add
    the second one to the same page when it passes. Page by 05:45. Never wait on YouTube for it (12-23: both files were ready at
    8:08 AM, the run went on to the upload, and Max had to ask where they were). In an artifact a plain download link does nothing:
-   declare the downloads capability and wire the buttons to it, and drop the "staged" labels, never the grade line. No artifact tool: attach the mp4
+   `build` wires the buttons to the downloads capability and `verify` fails a page without them (12-24), so publish the folder
+   as built with the downloads capability declared, and say so when you ask the coordinator to publish. Keep the grade line. No artifact tool: attach the mp4
    files to the message. An unlisted YouTube link alone is not enough, it lacks the 30-second cut. Then upload.
 4. **Late is said out loud.** At 05:55, if either video is not watchable, post `ALERT Deep Dive video <date>: not ready for 6:00,
    <which video, which step, when it is expected>` and keep building. Never skip a gate or a grade to make 6:00.

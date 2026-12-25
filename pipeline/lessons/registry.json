@@ -3195,6 +3195,82 @@
     "site"
    ],
    "note": "fails if the PostHog import goes back to dist/recorder; that a recording really arrives is checked by hand"
+  },
+  {
+   "id": "2026-12-24-the-videos-page-s-download-buttons-save-inside",
+   "title": "The videos page's download buttons save inside the artifact viewer",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/videos_page.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_videos_page.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/prompts/deep-dive-video.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "shorts",
+    "deep-dive",
+    "videos"
+   ],
+   "note": "verify fails a page whose video or cover button is not wired to the downloads capability; the page must still be published with that capability declared, which no script can see"
+  },
+  {
+   "id": "2026-12-24-the-opening-clip-s-sound-fades-out-under",
+   "title": "The opening clip's sound fades out under the theme, it never stops dead",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/cold_open.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/dd30_gate.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/test_lively.py",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "shorts",
+    "deep-dive"
+   ],
+   "note": "cold_open.py makes the 0.3 s fade itself (PR 227); dd30_gate fails an abrupt jump in the 30 s cut; 12-25 is its first real run"
+  },
+  {
+   "id": "2026-12-24-known-gap-not-a-rule-a-heat-miss",
+   "title": "Known gap, not a rule: a heat miss on the accuracy page can rest on an excerpt",
+   "strength": "gap",
+   "enforcers": [],
+   "applies_to": [
+    "accuracy",
+    "scoring"
+   ],
+   "note": "score-checks.mjs skips an excerpt-only played-down read but counts an excerpt-only heat read"
+  },
+  {
+   "id": "2026-12-24-known-gap-not-a-rule-the-morning-paper",
+   "title": "Known gap, not a rule: the morning paper runs without its crawler key",
+   "strength": "gap",
+   "enforcers": [],
+   "applies_to": [
+    "paper"
+   ],
+   "note": "FIRECRAWL_API_KEY was missing in the paper's environment on 12-19, 12-20 and 12-24; the project's own environment has it. Only Max can add it"
   }
  ]
 }
