@@ -1,0 +1,476 @@
+{
+ "date": "2026-12-25",
+ "played_down": {
+  "n": 5,
+  "of": 26
+ },
+ "title": {
+  "lines": [
+   "Trump’s threat:",
+   "Cuba,",
+   "or Iran?"
+  ]
+ },
+ "page": {
+  "html": "/tmp/dd/dd.html"
+ },
+ "graphics": {
+  "beast": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "The Daily Beast",
+    "heat": 4.4,
+    "headline": "Rubio’s Secret Warning Over Trump’s Next *Nightmare* Leaks"
+   }
+  },
+  "post": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "New York Post",
+    "heat": 3.5,
+    "headline": "Trump issues *chilling* Christmas Eve warning to Iran: ‘They won’t be around very long’"
+   }
+  },
+  "hill": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "The Hill",
+    "heat": 1.0,
+    "headline": "Trump says US will ‘figure out’ in next few weeks whether to take military action against Cuba"
+   }
+  }
+ },
+ "tiktok_caption": {
+  "text": "Donald Trump on Christmas Eve: \"They better behave. If they don't behave, they're not going to be around too long.\" Two reports said he meant Cuba. Two said Iran. The tape settles it. 5 of 26 reports played something down. Full story: litmusreport.com",
+  "hashtags": [
+   "#Trump",
+   "#Iran",
+   "#Cuba",
+   "#News"
+  ]
+ },
+ "thumbnail": {
+  "cards": [
+   {
+    "outlet": "New York Post",
+    "heat": 3.5,
+    "headline": "Trump issues *chilling* Christmas Eve warning to Iran: ‘They won’t be around very long’"
+   },
+   {
+    "outlet": "The Hill",
+    "heat": 1.0,
+    "headline": "Trump says US will ‘figure out’ in next few weeks whether to take military action against Cuba"
+   }
+  ],
+  "hook": "One story. 26 reports.",
+  "punch": {
+   "kind": "hook",
+   "why": "the franchise line Max asked for (12-18): one story, many reports; 26 reports on the page"
+  },
+  "theme": "teal",
+  "faces": [
+   {
+    "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-behave-20261225/donald-trump.jpg",
+    "name": "Donald Trump"
+   }
+  ]
+ },
+ "cold_open": {
+  "clip": "/home/user/litmus-meter/pipeline/runs/deepdive-behave-20261225/cut30/src/fox-trump-1224.mp4",
+  "start": 126.75,
+  "secs": 4.0,
+  "label": "Donald Trump, Dec. 24",
+  "source": "Fox News",
+  "caption": "And they better behave. If they don't behave, they're not going to be around too long."
+ },
+ "people": [
+  {
+   "name": "Donald Trump",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-behave-20261225/donald-trump.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Lino Ruiz",
+   "photo": "",
+   "name_card": true
+  },
+  {
+   "name": "Marco Rubio",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-behave-20261225/R000595.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Miguel Díaz-Canel",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-behave-20261225/Miguel-D-az-Canel.jpg",
+   "name_card": true
+  }
+ ],
+ "id": "deepdive-behave-2026-12-25",
+ "event": {
+  "terms": [
+   "military action against Cuba",
+   "Guantanamo Bay"
+  ],
+  "why": "approval from Congress"
+ },
+ "footage": {
+  "tape": {
+   "clip": "/home/user/litmus-meter/pipeline/runs/deepdive-behave-20261225/cut30/src/fox-trump-1224.mp4",
+   "url": "https://www.foxnews.com/world/trump-weighs-iran-cuba-christmas-eve-remarks-following-norad-calls-warns-tehran-better-behave",
+   "start": 124.15,
+   "secs": 3.75,
+   "crop": [
+    513,
+    480,
+    410,
+    60
+   ],
+   "label": "Donald Trump, Dec. 24",
+   "source": "Fox News",
+   "caption": "And we control everything in Iran. And we'll see what happens. And they better behave."
+  },
+  "g20": {
+   "clip": "/mnt/project-files/deep-dive-2026-12-25/footage/x-2132972412845138317.mp4",
+   "url": "https://x.com/RapidResponse47/status/2132972412845138317",
+   "start": 126.0,
+   "secs": 8.0,
+   "crop": [
+    1040,
+    260,
+    120,
+    40
+   ],
+   "label": "Rubio and Trump, Dec. 15",
+   "source": "White House video"
+  },
+  "rubio": {
+   "clip": "/mnt/project-files/deep-dive-2026-12-25/footage/x-2132972412845138317.mp4",
+   "url": "https://x.com/RapidResponse47/status/2132972412845138317",
+   "start": 128.7,
+   "secs": 5.0,
+   "crop": [
+    513,
+    480,
+    26,
+    30
+   ],
+   "label": "Marco Rubio on Cuba, Dec. 15",
+   "source": "White House video"
+  },
+  "base": {
+   "clip": "/mnt/project-files/deep-dive-2026-12-25/footage/cbs-incr.mp4",
+   "url": "https://www.cbsnews.com/video/us-increasing-military-activity-near-cuba-sources-say/",
+   "start": 179.3,
+   "secs": 4.0,
+   "focus": 0.6,
+   "trim_bottom": 0.22,
+   "label": "US base, Guantanamo Bay",
+   "source": "CBS News"
+  },
+  "havana": {
+   "clip": "/mnt/project-files/deep-dive-2026-12-25/footage/cbs-growing.mp4",
+   "url": "https://www.cbsnews.com/video/growing-concerns-that-trump-could-be-planning-cuba/",
+   "start": 89.0,
+   "secs": 4.0,
+   "focus": 0.45,
+   "trim_bottom": 0.23,
+   "label": "A line in Havana, Cuba",
+   "source": "CBS News"
+  },
+  "street": {
+   "clip": "/mnt/project-files/deep-dive-2026-12-25/footage/cbs-growing.mp4",
+   "url": "https://www.cbsnews.com/video/growing-concerns-that-trump-could-be-planning-cuba/",
+   "start": 74.6,
+   "secs": 4.0,
+   "focus": 0.45,
+   "trim_bottom": 0.23,
+   "label": "Havana, Cuba",
+   "source": "CBS News"
+  },
+  "marines": {
+   "clip": "/mnt/project-files/deep-dive-2026-12-25/footage/cbs-growing.mp4",
+   "url": "https://www.cbsnews.com/video/growing-concerns-that-trump-could-be-planning-cuba/",
+   "start": 44.3,
+   "secs": 4.0,
+   "focus": 0.45,
+   "trim_bottom": 0.23,
+   "label": "US forces training",
+   "source": "Defense Dept., via CBS News"
+  },
+  "tanker": {
+   "clip": "/mnt/project-files/deep-dive-2026-12-25/footage/nbc-strike.mp4",
+   "url": "https://www.nbcnews.com/world/middle-east/us-strikes-vehicle-iraq-killing-multiple-iranians-us-official-says-rcna615886",
+   "start": 43.6,
+   "secs": 4.0,
+   "focus": 0.45,
+   "trim_bottom": 0.16,
+   "label": "Tanker near Iran",
+   "source": "NBC News"
+  },
+  "gaggle": {
+   "clip": "/home/user/litmus-meter/pipeline/runs/deepdive-behave-20261225/cut30/src/fox-trump-1224.mp4",
+   "url": "https://www.foxnews.com/world/trump-weighs-iran-cuba-christmas-eve-remarks-following-norad-calls-warns-tehran-better-behave",
+   "start": 19.0,
+   "secs": 5.0,
+   "crop": [
+    513,
+    480,
+    410,
+    60
+   ],
+   "label": "Donald Trump, Dec. 24",
+   "source": "Fox News"
+  }
+ },
+ "loop": {
+  "question": "b0",
+  "answer": "answer",
+  "holds": [
+   "figure it out"
+  ],
+  "held_fact": "On Dec. 24 Trump told NBC News, of possible military action in Cuba, “We don’t know, but over the next couple of weeks we’ll figure it out.”"
+ },
+ "beats": [
+  {
+   "id": "b0",
+   "line": "Trump’s threat: Cuba, or Iran?"
+  },
+  {
+   "id": "facts",
+   "who": 4,
+   "line": "Trump is weighing military action against Cuba. He says he doesn't know if Cuba is making weapons. The Pentagon is sending hundreds of Marines to Guantanamo Bay. Since January, when Trump blocked Cuba's fuel, blackouts have lasted more than 30 hours. Two senators, one from each party, say no attack without approval from Congress.",
+   "show": [
+    {
+     "quote": "Donald Trump is the president. On Dec. 24 he said the US does not want Cuba to have weapons that pose “even a small threat to the United States.”",
+     "in": "start",
+     "out": "pentagon-0.1"
+    },
+    {
+     "quote": "Lino Ruiz is a 65-year-old retiree in Havana. He told The Associated Press he planned to roast four sweet potatoes with lettuce for the holidays.",
+     "in": "start",
+     "out": "pentagon-0.1"
+    },
+    {
+     "quote": "Marco Rubio is the secretary of state, the top US diplomat. He says of Cuba, “It’s a failed state, and it has to change.”",
+     "in": "start",
+     "out": "pentagon-0.1"
+    },
+    {
+     "quote": "Miguel Díaz-Canel is Cuba’s president. He said the country would be “hell on earth for any invader” and that he was willing to resolve tensions with the US.",
+     "in": "start",
+     "out": "pentagon-0.1"
+    },
+    {
+     "v": "g20",
+     "band": true,
+     "in": "start",
+     "out": "pentagon-0.1"
+    },
+    {
+     "quote": "In that call Trump was unsure whether Cuba is “making weapons or anything.” Cuba’s government has denied that it poses a security threat.",
+     "in": "pentagon-0.1",
+     "out": "january-0.4"
+    },
+    {
+     "quote": "The administration is weighing several military options against Cuba, and the Pentagon is sending hundreds of Marines to Guantanamo Bay for training, The Hill reported.",
+     "in": "pentagon-0.1",
+     "out": "january-0.4"
+    },
+    {
+     "v": "g20",
+     "in": "pentagon-0.1",
+     "out": "guantanamo-0.1"
+    },
+    {
+     "v": "base",
+     "in": "guantanamo-0.1",
+     "out": "january-0.4"
+    },
+    {
+     "quote": "In January Trump signed an order that effectively blocked fuel shipments to Cuba. Blackouts that followed lasted more than 30 hours, and 80% of medicines are unavailable.",
+     "in": "january-0.4",
+     "out": "end+0.3"
+    },
+    {
+     "quote": "Sen. Jerry Moran, a Republican, and Sen. Jack Reed, a Democrat, say Cuba is no imminent threat and oppose an attack without approval from Congress.",
+     "in": "january-0.4",
+     "out": "end+0.3"
+    },
+    {
+     "v": "havana",
+     "in": "blackouts-0.1",
+     "out": "two-0.2"
+    }
+   ]
+  },
+  {
+   "id": "cards",
+   "line": "The Daily Beast ran hot: nightmare. The New York Post: chilling. The Hill stayed calm, in Trump's own words.",
+   "show": [
+    {
+     "strip": "How hot it ran",
+     "in": "start",
+     "out": "end"
+    },
+    {
+     "g": "beast",
+     "in": "start",
+     "out": "end",
+     "hl": [
+      {
+       "p": "Nightmare",
+       "on": "nightmare",
+       "kind": "u"
+      }
+     ]
+    },
+    {
+     "g": "post",
+     "in": "new-0.1",
+     "out": "end",
+     "hl": [
+      {
+       "p": "chilling",
+       "on": "chilling",
+       "kind": "u"
+      }
+     ]
+    },
+    {
+     "g": "hill",
+     "in": "hill-0.4",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "turn",
+   "line": "But who did he threaten? Read The Hill on his remarks, and you'd think it was Cuba. Read Fox News, and you'd know it as a warning to Tehran.",
+   "show": [
+    {
+     "v": "gaggle",
+     "in": "start",
+     "out": "read-0.1"
+    },
+    {
+     "strip": "The Hill: Cuba",
+     "in": "read-0.1",
+     "out": "end"
+    },
+    {
+     "quote": "to Cuba and its leaders",
+     "cite": "The Hill",
+     "in": "read-0.1",
+     "out": "end"
+    },
+    {
+     "strip": "Fox News: Iran",
+     "in": "fox-0.1",
+     "out": "end"
+    },
+    {
+     "quote": "a blunt warning for Tehran",
+     "cite": "Fox News",
+     "in": "fox-0.1",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "count",
+   "line": "Only four of twenty-six reports carry that line. Five of twenty-six played something down. So here's the tape.",
+   "show": [
+    {
+     "stat": "4 of 26",
+     "label": "“If they don’t behave”",
+     "in": "start",
+     "out": "end"
+    },
+    {
+     "strip": "5 of 26 reports played something down",
+     "in": "five-0.1",
+     "out": "end"
+    },
+    {
+     "v": "tanker",
+     "in": "so-0.1",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "v1",
+   "bite": "tape",
+   "line": "And we control everything in Iran. And we'll see what happens. And they better behave."
+  },
+  {
+   "id": "answer",
+   "line": "Iran. And Cuba? He told NBC News: over the next couple of weeks, we'll figure it out.",
+   "show": [
+    {
+     "stat": "Iran",
+     "label": "as the video shows",
+     "in": "start",
+     "out": "cuba-0.2"
+    },
+    {
+     "v": "marines",
+     "in": "cuba-0.2",
+     "out": "told-0.1"
+    },
+    {
+     "strip": "Trump to NBC News, Dec. 24",
+     "in": "told-0.1",
+     "out": "end"
+    },
+    {
+     "quote": "We don’t know, but over the next couple of weeks we’ll figure it out.",
+     "cite": "via The Hill",
+     "in": "told-0.1",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "close",
+   "line": "Only eleven of twenty-six reports say how Cubans are living now. Iran got the threat. Cuba got weeks.",
+   "show": [
+    {
+     "stat": "11 of 26",
+     "label": "Life in Cuba now",
+     "in": "start",
+     "out": "cubans-0.1"
+    },
+    {
+     "v": "street",
+     "in": "cubans-0.1",
+     "out": "iran-0.05"
+    }
+   ]
+  }
+ ],
+ "closing": {
+  "beat": "close",
+  "payoff": {
+   "lines": [
+    "Iran got",
+    "the threat.",
+    "Cuba got",
+    "weeks."
+   ],
+   "hot": 3,
+   "in": "iran-0.05"
+  },
+  "echo": {
+   "text": "in a very weakened state",
+   "cite": "Donald Trump on Cuba",
+   "in": "cuba-0.2"
+  }
+ },
+ "signoff": {
+  "line": "litmus report dot com. Follow Litmus for the facts."
+ }
+}

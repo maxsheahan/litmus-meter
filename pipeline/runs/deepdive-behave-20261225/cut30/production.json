@@ -1,0 +1,231 @@
+{
+ "date": "2026-12-25",
+ "played_down": {
+  "n": 5,
+  "of": 26
+ },
+ "title": {
+  "lines": [
+   "Did Trump",
+   "threaten Cuba,",
+   "or Iran?"
+  ]
+ },
+ "page": {
+  "html": "/tmp/dd/dd.html"
+ },
+ "graphics": {
+  "beast": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "The Daily Beast",
+    "heat": 4.4,
+    "headline": "Rubio’s Secret Warning Over Trump’s Next *Nightmare* Leaks"
+   }
+  },
+  "post": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "New York Post",
+    "heat": 3.5,
+    "headline": "Trump issues *chilling* Christmas Eve warning to Iran: ‘They won’t be around very long’"
+   }
+  },
+  "hill": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "The Hill",
+    "heat": 1.0,
+    "headline": "Trump says US will ‘figure out’ in next few weeks whether to take military action against Cuba"
+   }
+  }
+ },
+ "tiktok_caption": {
+  "text": "Donald Trump on Christmas Eve: \"They better behave. If they don't behave, they're not going to be around too long.\" Two reports said he meant Cuba. Two said Iran. The tape settles it. 5 of 26 reports played something down. Full story: litmusreport.com",
+  "hashtags": [
+   "#Trump",
+   "#Iran",
+   "#Cuba",
+   "#News"
+  ]
+ },
+ "thumbnail": {
+  "cards": [
+   {
+    "outlet": "New York Post",
+    "heat": 3.5,
+    "headline": "Trump issues *chilling* Christmas Eve warning to Iran: ‘They won’t be around very long’"
+   },
+   {
+    "outlet": "The Hill",
+    "heat": 1.0,
+    "headline": "Trump says US will ‘figure out’ in next few weeks whether to take military action against Cuba"
+   }
+  ],
+  "hook": "One story. 26 reports.",
+  "punch": {
+   "kind": "hook",
+   "why": "the franchise line Max asked for (12-18): one story, many reports; 26 reports on the page"
+  },
+  "theme": "teal",
+  "faces": [
+   {
+    "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-behave-20261225/donald-trump.jpg",
+    "name": "Donald Trump"
+   }
+  ]
+ },
+ "cold_open": {
+  "clip": "/home/user/litmus-meter/pipeline/runs/deepdive-behave-20261225/cut30/co-trump.mp4",
+  "start": 0.0,
+  "secs": 3.0,
+  "label": "Donald Trump, Dec. 24",
+  "source": "Fox News",
+  "caption": "If they don't behave, they're not going to be around too long."
+ },
+ "people": [
+  {
+   "name": "Donald Trump",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-behave-20261225/donald-trump.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Lino Ruiz",
+   "photo": "",
+   "name_card": true
+  },
+  {
+   "name": "Marco Rubio",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-behave-20261225/R000595.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Miguel Díaz-Canel",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-behave-20261225/Miguel-D-az-Canel.jpg",
+   "name_card": true
+  }
+ ],
+ "id": "deepdive-behave-dd30-2026-12-25",
+ "format": "dd30",
+ "event": {
+  "terms": [
+   "threaten",
+   "Cuba"
+  ],
+  "why": "military action"
+ },
+ "footage": {
+  "tape": {
+   "clip": "/home/user/litmus-meter/pipeline/runs/deepdive-behave-20261225/cut30/src/fox-trump-1224.mp4",
+   "url": "https://www.foxnews.com/world/trump-weighs-iran-cuba-christmas-eve-remarks-following-norad-calls-warns-tehran-better-behave",
+   "start": 124.15,
+   "secs": 3.75,
+   "crop": [
+    513,
+    480,
+    410,
+    60
+   ],
+   "label": "Donald Trump, Dec. 24",
+   "source": "Fox News",
+   "caption": "And we control everything in Iran. And we'll see what happens. And they better behave."
+  }
+ },
+ "beats": [
+  {
+   "id": "b0",
+   "line": "Did Trump threaten Cuba, or Iran?"
+  },
+  {
+   "id": "b1",
+   "line": "Litmus read 26 reports. Some ran hot. The Hill, calm, said Cuba.",
+   "show": [
+    {
+     "stat": "26 reports",
+     "label": "read",
+     "in": "start",
+     "out": "some-0.05"
+    },
+    {
+     "g": "beast",
+     "in": "some-0.1",
+     "out": "cuba-0.72",
+     "hl": [
+      {
+       "p": "Nightmare",
+       "on": "hot",
+       "kind": "u"
+      }
+     ]
+    },
+    {
+     "g": "post",
+     "in": "hot+0.3",
+     "out": "cuba-0.72",
+     "hl": [
+      {
+       "p": "chilling",
+       "on": "hot",
+       "kind": "u"
+      }
+     ]
+    },
+    {
+     "g": "hill",
+     "in": "hill-0.1",
+     "out": "end"
+    },
+    {
+     "quote": "to Cuba and its leaders",
+     "cite": "The Hill",
+     "in": "cuba-0.72",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "v1",
+   "bite": "tape",
+   "line": "And we control everything in Iran. And we'll see what happens. And they better behave."
+  },
+  {
+   "id": "b2",
+   "line": "Five of 26 played something down. Iran got the threat.",
+   "show": [
+    {
+     "strip": "5 of 26 reports played something down",
+     "in": "start",
+     "out": "iran-0.05"
+    },
+    {
+     "stat": "5 of 26",
+     "label": "played something down",
+     "in": "start",
+     "out": "iran-0.05"
+    }
+   ]
+  }
+ ],
+ "closing": {
+  "beat": "b2",
+  "payoff": {
+   "lines": [
+    "Iran got",
+    "the threat."
+   ],
+   "hot": 1,
+   "in": "iran-0.05"
+  },
+  "echo": {
+   "text": "a blunt warning for Tehran",
+   "cite": "Fox News",
+   "in": "got-0.1"
+  }
+ },
+ "signoff": {
+  "line": "Should Donald Trump strike Cuba?"
+ }
+}

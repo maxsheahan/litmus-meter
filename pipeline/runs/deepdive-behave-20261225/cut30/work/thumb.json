@@ -1,0 +1,32 @@
+{
+ "layout": "headlines",
+ "theme": "teal",
+ "lines": [
+  "Did Trump",
+  "threaten Cuba,",
+  "or Iran?"
+ ],
+ "cards": [
+  {
+   "outlet": "New York Post",
+   "heat": 3.5,
+   "headline": "Trump issues *chilling* Christmas Eve warning to Iran: ‘They won’t be around very long’"
+  },
+  {
+   "outlet": "The Hill",
+   "heat": 1,
+   "headline": "Trump says US will ‘figure out’ in next few weeks whether to take military action against Cuba"
+  }
+ ],
+ "hook": "One story. 26 reports.",
+ "faces": [
+  {
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-behave-20261225/donald-trump.jpg",
+   "name": "Donald Trump"
+  }
+ ],
+ "punch": {
+  "kind": "hook",
+  "why": "the franchise line Max asked for (12-18): one story, many reports; 26 reports on the page"
+ }
+}

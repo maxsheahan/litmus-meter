@@ -1,0 +1,450 @@
+{
+ "total": 26.44,
+ "beats_total": 40,
+ "bt": 0.661,
+ "b0": 0.465,
+ "stack": [
+  270,
+  1310
+ ],
+ "x0": 60,
+ "w": 800,
+ "opening": {
+  "end": 4.627,
+  "thumb_t": 4.327,
+  "hook_in": 2.692,
+  "hook_text": "One story. 26 reports."
+ },
+ "segs": {
+  "b0": {
+   "start": 0.0,
+   "vs": 1.322,
+   "end": 4.627,
+   "secs": 2.649,
+   "beats_at": 0
+  },
+  "b1": {
+   "start": 4.627,
+   "vs": 4.927,
+   "end": 12.559,
+   "secs": 6.644,
+   "beats_at": 7
+  },
+  "v1": {
+   "start": 12.559,
+   "vs": 12.559,
+   "end": 16.525,
+   "secs": 3.7,
+   "beats_at": 19
+  },
+  "b2": {
+   "start": 16.525,
+   "vs": 16.825,
+   "end": 22.474,
+   "secs": 4.525,
+   "beats_at": 25
+  },
+  "signoff": {
+   "start": 22.474,
+   "vs": 22.774,
+   "end": 26.44,
+   "secs": 2.126,
+   "beats_at": 34
+  }
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "start": 4.627,
+   "end": 12.559,
+   "items": [
+    {
+     "tin": 4.627,
+     "tout": 7.417,
+     "fx": "up",
+     "center": false,
+     "kind": "stat",
+     "html": "26 reports",
+     "label": "read"
+    },
+    {
+     "tin": 7.367,
+     "tout": 10.358,
+     "fx": "up",
+     "center": false,
+     "kind": "img",
+     "name": "beast",
+     "src": "beast.png",
+     "w": 800,
+     "h": 290.0,
+     "crop": 0.0,
+     "hls": [
+      {
+       "kind": "u",
+       "x": 140.3,
+       "y": 209.7,
+       "w": 210.4,
+       "h": 44.2,
+       "t": 8.096
+      }
+     ],
+     "minfont": 33.8,
+     "src_w": 1600
+    },
+    {
+     "tin": 8.396,
+     "tout": 10.358,
+     "fx": "up",
+     "center": false,
+     "kind": "img",
+     "name": "post",
+     "src": "post.png",
+     "w": 800,
+     "h": 328.0,
+     "crop": 0.0,
+     "hls": [
+      {
+       "kind": "u",
+       "x": 309.1,
+       "y": 128.6,
+       "w": 148.1,
+       "h": 44.2,
+       "t": 8.096
+      }
+     ],
+     "minfont": 33.8,
+     "src_w": 1600
+    },
+    {
+     "tin": 9.24,
+     "tout": 12.559,
+     "fx": "up",
+     "center": false,
+     "kind": "img",
+     "name": "hill",
+     "src": "hill.png",
+     "w": 800,
+     "h": 328.0,
+     "crop": 0.0,
+     "hls": [],
+     "minfont": 33.8,
+     "src_w": 1600
+    },
+    {
+     "tin": 10.358,
+     "tout": 12.559,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "to Cuba and its leaders",
+     "cite": "The Hill"
+    }
+   ]
+  },
+  {
+   "id": "v1",
+   "start": 12.559,
+   "end": 16.525,
+   "items": [
+    {
+     "kind": "clip",
+     "name": "tape",
+     "dir": "footage/01-tape",
+     "tin": 12.559,
+     "tout": 16.525,
+     "from": 0.0,
+     "n": 120,
+     "label": "Donald Trump, Dec. 24",
+     "source": "Fox News",
+     "bite": true,
+     "fx": "none",
+     "center": false
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "start": 16.525,
+   "end": 22.474,
+   "items": [
+    {
+     "tin": 16.525,
+     "tout": 19.901,
+     "fx": "none",
+     "center": false,
+     "kind": "strip",
+     "html": "5 of 26 reports played something down"
+    },
+    {
+     "tin": 16.525,
+     "tout": 19.901,
+     "fx": "none",
+     "center": false,
+     "kind": "stat",
+     "html": "5 of 26",
+     "label": "played something down"
+    }
+   ]
+  }
+ ],
+ "facts_required": false,
+ "length_waiver": null,
+ "polish_required": true,
+ "payoff": {
+  "lines": [
+   "Iran got",
+   "the threat."
+  ],
+  "hot": 1,
+  "tin": 19.951,
+  "tout": 22.474
+ },
+ "echo": {
+  "html": "a blunt warning for Tehran",
+  "cite": "Fox News",
+  "tin": 20.222,
+  "tout": 22.474
+ },
+ "signoff": {
+  "start": 22.474,
+  "tag": 22.774,
+  "url": 25.0,
+  "dot": 25.3,
+  "lead_end": 24.9
+ },
+ "captions": [
+  {
+   "a": 4.927,
+   "b": 11.571,
+   "t": "Litmus read 26 reports. Some ran hot. The Hill, calm, said Cuba.",
+   "w": [
+    [
+     "Litmus",
+     4.927,
+     5.567
+    ],
+    [
+     "read",
+     5.567,
+     6.025
+    ],
+    [
+     "26",
+     6.025,
+     6.3
+    ],
+    [
+     "reports.",
+     6.3,
+     7.123
+    ],
+    [
+     "Some",
+     7.467,
+     7.817
+    ],
+    [
+     "ran",
+     7.817,
+     8.096
+    ],
+    [
+     "hot.",
+     8.096,
+     8.446
+    ],
+    [
+     "The",
+     8.997,
+     9.34
+    ],
+    [
+     "Hill,",
+     9.34,
+     9.854
+    ],
+    [
+     "calm,",
+     9.854,
+     10.368
+    ],
+    [
+     "said",
+     10.667,
+     11.078
+    ],
+    [
+     "Cuba.",
+     11.078,
+     11.571
+    ]
+   ]
+  },
+  {
+   "a": 12.559,
+   "b": 16.259,
+   "t": "And we control everything in Iran. And we'll see what happens. And they better behave.",
+   "w": [
+    [
+     "And",
+     12.559,
+     12.729
+    ],
+    [
+     "we",
+     12.729,
+     12.857
+    ],
+    [
+     "control",
+     12.857,
+     13.197
+    ],
+    [
+     "everything",
+     13.197,
+     13.665
+    ],
+    [
+     "in",
+     13.665,
+     13.792
+    ],
+    [
+     "Iran.",
+     13.792,
+     14.048
+    ],
+    [
+     "And",
+     14.048,
+     14.218
+    ],
+    [
+     "we'll",
+     14.218,
+     14.473
+    ],
+    [
+     "see",
+     14.473,
+     14.643
+    ],
+    [
+     "what",
+     14.643,
+     14.856
+    ],
+    [
+     "happens.",
+     14.856,
+     15.238
+    ],
+    [
+     "And",
+     15.238,
+     15.408
+    ],
+    [
+     "they",
+     15.408,
+     15.621
+    ],
+    [
+     "better",
+     15.621,
+     15.919
+    ],
+    [
+     "behave.",
+     15.919,
+     16.259
+    ]
+   ]
+  },
+  {
+   "a": 16.825,
+   "b": 19.607,
+   "t": "Five of 26 played something down.",
+   "w": [
+    [
+     "Five",
+     16.825,
+     17.234
+    ],
+    [
+     "of",
+     17.234,
+     17.48
+    ],
+    [
+     "26",
+     17.48,
+     17.725
+    ],
+    [
+     "played",
+     17.725,
+     18.298
+    ],
+    [
+     "something",
+     18.298,
+     19.116
+    ],
+    [
+     "down.",
+     19.116,
+     19.607
+    ]
+   ]
+  },
+  {
+   "a": 22.774,
+   "b": 24.9,
+   "t": "Should Donald Trump strike Cuba?",
+   "w": [
+    [
+     "Should",
+     22.774,
+     23.225
+    ],
+    [
+     "Donald",
+     23.225,
+     23.676
+    ],
+    [
+     "Trump",
+     23.676,
+     24.062
+    ],
+    [
+     "strike",
+     24.062,
+     24.513
+    ],
+    [
+     "Cuba?",
+     24.513,
+     24.9
+    ]
+   ]
+  }
+ ],
+ "captions_from": 4.627,
+ "faces": [
+  {
+   "name": "Donald Trump",
+   "src": "faces/trump.jpg"
+  },
+  {
+   "name": "Marco Rubio",
+   "src": "faces/rubio.jpg"
+  },
+  {
+   "name": "Miguel D\u00edaz-Canel",
+   "src": "faces/d\u00edaz-canel.jpg"
+  }
+ ]
+}

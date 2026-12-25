@@ -1,0 +1,51 @@
+{
+ "mix": {
+  "out": "/home/user/litmus-meter/pipeline/runs/deepdive-behave-20261225/cut30/work/final.mp4",
+  "secs": 26.43,
+  "lufs": -14.7,
+  "true_peak": -2.4,
+  "vo": [
+   {
+    "seg": "b0",
+    "at": 1.322,
+    "secs": 2.65
+   },
+   {
+    "seg": "b1",
+    "at": 4.927,
+    "secs": 6.64
+   },
+   {
+    "seg": "v1",
+    "at": 12.559,
+    "secs": 3.7
+   },
+   {
+    "seg": "b2",
+    "at": 16.825,
+    "secs": 4.52
+   },
+   {
+    "seg": "signoff",
+    "at": 22.774,
+    "secs": 2.13
+   }
+  ]
+ },
+ "frame_scan": {
+  "pieces_scanned": 2,
+  "pieces_reused": 4
+ },
+ "sparse_signoff_exempt": true,
+ "sparse_longest": 0.37,
+ "sparse_at": 19.93,
+ "fill_min": 0.005,
+ "format": "1080x1920",
+ "blank_frames": [],
+ "blank_count": 0,
+ "longest_frozen": 1.93,
+ "frozen_at": 20.53,
+ "thumb_vs_opening": 2.17,
+ "polish": [],
+ "fails": []
+}

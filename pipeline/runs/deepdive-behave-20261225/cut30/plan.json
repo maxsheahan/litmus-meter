@@ -1,0 +1,189 @@
+{
+ "hot_quote": {
+  "text": "If they don't behave, they're not going to be around too long.",
+  "speaker": "Donald Trump"
+ },
+ "segments": [
+  {
+   "kind": "footage",
+   "source": "cut30/src/fox-trump-1224.mp4",
+   "url": "https://www.foxnews.com/world/trump-weighs-iran-cuba-christmas-eve-remarks-following-norad-calls-warns-tehran-better-behave",
+   "start": 127.78,
+   "end": 130.78,
+   "av_sync": "PASS",
+   "hot_quote": true
+  },
+  {
+   "kind": "narration",
+   "text": "Did Trump threaten Cuba, or Iran?",
+   "vo": "cut30/vo/b0.wav",
+   "secs": 4.627,
+   "voiced_for_cut": true
+  },
+  {
+   "kind": "narration",
+   "text": "Litmus read 26 reports. Some ran hot. The Hill, calm, said Cuba.",
+   "vo": "cut30/vo/b1.wav",
+   "secs": 7.932,
+   "voiced_for_cut": true
+  },
+  {
+   "kind": "footage",
+   "source": "cut30/src/fox-trump-1224.mp4",
+   "url": "https://www.foxnews.com/world/trump-weighs-iran-cuba-christmas-eve-remarks-following-norad-calls-warns-tehran-better-behave",
+   "start": 124.15,
+   "end": 127.9,
+   "av_sync": "PASS"
+  },
+  {
+   "kind": "narration",
+   "text": "Five of 26 played something down. Iran got the threat.",
+   "vo": "cut30/vo/b2.wav",
+   "secs": 5.949,
+   "voiced_for_cut": true
+  },
+  {
+   "kind": "narration",
+   "text": "Should Donald Trump strike Cuba?",
+   "vo": "cut30/vo/signoff.wav",
+   "secs": 3.966,
+   "voiced_for_cut": true
+  }
+ ],
+ "beats": [
+  {
+   "id": "cold_open",
+   "kind": "on_camera",
+   "footage": true,
+   "quotes": [
+    "Donald Trump: If they don't behave, they're not going to be around too long."
+   ],
+   "speakers": [
+    "Donald Trump"
+   ]
+  },
+  {
+   "id": "title",
+   "text": "Did Trump threaten Cuba, or Iran?",
+   "voiced": true
+  },
+  {
+   "id": "framing",
+   "line": "Litmus read 26 reports."
+  },
+  {
+   "id": "heat_cards",
+   "cards": [
+    {
+     "outlet": "The Daily Beast",
+     "lean": "left",
+     "heat": 4.4,
+     "headline": "Rubio’s Secret Warning Over Trump’s Next Nightmare Leaks"
+    },
+    {
+     "outlet": "New York Post",
+     "lean": "right",
+     "heat": 3.5,
+     "headline": "Trump issues chilling Christmas Eve warning to Iran: ‘They won’t be around very long’"
+    },
+    {
+     "outlet": "The Hill",
+     "lean": "center",
+     "heat": 1.0,
+     "headline": "Trump says US will ‘figure out’ in next few weeks whether to take military action against Cuba"
+    }
+   ]
+  },
+  {
+   "id": "left_out",
+   "text": "And we control everything in Iran. And we'll see what happens. And they better behave.",
+   "source": "Fox News video of Donald Trump, Dec. 24"
+  },
+  {
+   "id": "reveal",
+   "text": "5 of 26 reports played something down"
+  },
+  {
+   "id": "payoff",
+   "text": "Iran got the threat.",
+   "style": "title",
+   "key_detail": "Iran"
+  },
+  {
+   "id": "close",
+   "text": "Should Donald Trump strike Cuba? litmusreport.com"
+  }
+ ],
+ "anti_patterns": {
+  "D1": "built for 30 s on run.py from the Fox News clip; no trim of the full video",
+  "D2": "title, body and question voiced fresh into cut30/vo; one bed; graded from stills and a transcript",
+  "D3": "rendered by pipeline/headlines/run.py, same cards and captions as the full video",
+  "D4": "the payoff answers the title with the tape: he was talking about Iran (Max named no key detail today)",
+  "D5": "framing says 26 reports, reveal says 5 of 26; no other count voiced",
+  "D6": "\"Litmus read 26 reports.\" comes before the first heat card",
+  "D7": "the anchor reads the title aloud",
+  "D8": "both sound clips are one unbroken Fox News shot, found on the outlet's own page",
+  "D9": "the eight template beats exactly, in order",
+  "D10": "not posts: Trump speaks on camera at 0:00, so no setup line",
+  "D11": "3.0 s cold open + 26.4 s body = 29.44 s, under the 30 s cap",
+  "D12": "the anchor says Donald Trump's full name in the closing question",
+  "D13": "TikTok cover from tiktok_cover.py render (1080x1440 house layout, Daily Deep Dive tag)"
+ },
+ "production": {
+  "music_beds": 1,
+  "captions": true,
+  "lower_half": "filled",
+  "renderer": "pipeline/headlines/run.py"
+ },
+ "count": {
+  "text": "5 of 26 reports played something down"
+ },
+ "question": "Should Donald Trump strike Cuba?",
+ "seconds": 29.44,
+ "music": {
+  "crossfade_s": 0.3
+ },
+ "caption": "Donald Trump on Christmas Eve: \"They better behave. If they don't behave, they're not going to be around too long.\" Two reports said he meant Cuba. Two said Iran. The tape settles it. 5 of 26 reports played something down. Full story: litmusreport.com Should Donald Trump strike Cuba?\n#Trump #Iran #Cuba #News\nVideo: Fox News, Dec. 24.",
+ "grade": {
+  "letter": "A+",
+  "items": {
+   "hot_quote_at_0": true,
+   "real_footage": true,
+   "length": true,
+   "one_clash": true,
+   "whole_lines": true,
+   "count_from_page": true,
+   "question_end": true,
+   "names": true,
+   "concrete": true,
+   "av_sync": true,
+   "fair": true
+  }
+ },
+ "grade_notes": {
+  "one_clash": "The Hill says the threat was to Cuba; the tape says Iran",
+  "whole_lines": "both are whole sentences from one unbroken shot",
+  "fair": "hot cards from left and right; the calm outlet that misread the line is quoted word for word and answered with the tape"
+ },
+ "render_grade": {
+  "letter": "A+",
+  "stills": [
+   "cut30/stills/t0.03.jpg",
+   "cut30/stills/t1.5.jpg",
+   "cut30/stills/t2.9.jpg",
+   "cut30/stills/t5.jpg",
+   "cut30/stills/t8.jpg",
+   "cut30/stills/t10.jpg",
+   "cut30/stills/t11.5.jpg",
+   "cut30/stills/t13.jpg",
+   "cut30/stills/t16.jpg",
+   "cut30/stills/t19.jpg",
+   "cut30/stills/t21.5.jpg",
+   "cut30/stills/t24.jpg",
+   "cut30/stills/t26.jpg",
+   "cut30/stills/t28.5.jpg"
+  ],
+  "transcript": "cut30/transcript.txt",
+  "abrupt_starts": []
+ }
+}
