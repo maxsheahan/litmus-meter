@@ -39,4 +39,6 @@ Each has a check that now fails the build, named in brackets.
 19. **Copying one page as the template.** One shot is an anti-pattern (Max 2026-12-18: "You need rubrics for that, and one shot's an
     anti-pattern."): a one-shot teaches the shape, a rubric row grades the choice. Every lesson from a one-shot gets a rubric row
     and, where it can be measured, a check, before it counts as wired.
-
+20. **"Reports disagree", with the tape one click away (12-25).** The page said reports disagreed on whether Trump's "If they don't
+    behave" meant Cuba or Iran, "so this page does not say which is right". Fox News's own report, already on the page, carried the
+    video: he meant Iran. It went live wrong. [`tapeProblems`, from 12-26]
