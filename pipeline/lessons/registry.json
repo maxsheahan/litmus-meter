@@ -3082,7 +3082,17 @@
     },
     {
      "repo": "litmus-meter",
-     "path": "pipeline/prompts/tiktok-left-out.md",
+     "path": "pipeline/tiktok_gap/gap_gate.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tiktok_gap/test_tiktok_gap.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "plugins/litmus/skills/tiktok-left-out/SKILL.md",
      "kind": "prose"
     }
    ],
@@ -3090,7 +3100,7 @@
     "shorts",
     "tiktok"
    ],
-   "note": "the cover half is gated; the TikTok-search half is recipe text"
+   "note": "cover: tiktok_cover.py. Count: gap_gate.py refuses a row not read and a popular untagged post left undecided; the top 10 comes from TikTok's public topic pages plus 130 accounts (12-26), search links optional"
   },
   {
    "id": "2026-12-23-both-deep-dive-videos-are-watchable-on-one",

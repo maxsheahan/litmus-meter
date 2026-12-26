@@ -26,6 +26,6 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter
       - run: python -m pip install pytest numpy pillow scipy opencv-python-headless==4.10.0.84
       - name: pipeline tests
-        run: PYTHONPATH=pipeline/analysis python -m pytest -q pipeline/tools pipeline/headlines pipeline/lessons pipeline/analysis pipeline/shorts scripts/test_pr_sweep.py scripts/test_vault_receipt.py
+        run: PYTHONPATH=pipeline/analysis python -m pytest -q pipeline/tools pipeline/headlines pipeline/lessons pipeline/analysis pipeline/shorts pipeline/tiktok_gap scripts/test_pr_sweep.py scripts/test_vault_receipt.py
       - name: lesson registry (paths exist, gate rows have a gate)
         run: python pipeline/lessons/lesson_check.py --repo litmus-meter=.
