@@ -1,0 +1,51 @@
+{
+ "mix": {
+  "out": "/home/user/litmus-meter/pipeline/runs/deepdive-warship-20261226/cut30/work/final.mp4",
+  "secs": 26.43,
+  "lufs": -14.8,
+  "true_peak": -2.5,
+  "vo": [
+   {
+    "seg": "b0",
+    "at": 1.322,
+    "secs": 2.65
+   },
+   {
+    "seg": "b1",
+    "at": 4.927,
+    "secs": 7.22
+   },
+   {
+    "seg": "v1",
+    "at": 13.22,
+    "secs": 2.8
+   },
+   {
+    "seg": "b2",
+    "at": 16.825,
+    "secs": 4.31
+   },
+   {
+    "seg": "signoff",
+    "at": 22.113,
+    "secs": 2.51
+   }
+  ]
+ },
+ "frame_scan": {
+  "pieces_scanned": 3,
+  "pieces_reused": 3
+ },
+ "sparse_signoff_exempt": true,
+ "sparse_longest": 0.33,
+ "sparse_at": 19.57,
+ "fill_min": 0.005,
+ "format": "1080x1920",
+ "blank_frames": [],
+ "blank_count": 0,
+ "longest_frozen": 1.63,
+ "frozen_at": 20.17,
+ "thumb_vs_opening": 2.14,
+ "polish": [],
+ "fails": []
+}

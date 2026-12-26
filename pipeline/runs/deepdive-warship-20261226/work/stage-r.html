@@ -1,0 +1,234 @@
+<!DOCTYPE html><html><head><meta charset=utf-8><style>
+/* The headlines video stage (pipeline/headlines). It draws timeline.json (plan.py) and nothing else: every time, word
+   and rect was resolved before this page opened. Layout rule: a beat's items stack from y 270 down with 20 px gaps
+   (a lone item marked center sits in the middle of 270..1310), and the stack re-flows (0.45 s) whenever one enters
+   or leaves. Everything stays in the LITMUS safe box x 60-860, y 270-1500 (Max 2026-12-16, measured TikTok overlays);
+   burned-in captions own y 1330-1490. render.mjs checks it. */
+@font-face{font-family:A;src:url(file:///root/shorts-env/node_modules/@fontsource/archivo/files/archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:N;font-weight:500;src:url(file:///root/shorts-env/node_modules/@fontsource/newsreader/files/newsreader-latin-500-normal.woff2)}
+@font-face{font-family:I;font-weight:600;src:url(file:///root/shorts-env/node_modules/@fontsource/instrument-sans/files/instrument-sans-latin-600-normal.woff2)}
+:root{--ink:#1E1F22;--paper:#F1F0ED;--up:#E4581E;--cream:#EFE6D4}
+*{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none!important}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#23252a;color:var(--paper)}
+#bg{position:absolute;inset:0;background:url(file:///home/user/litmus-meter/pipeline/runs/deepdive-warship-20261226/work/layers/bg.png)}
+.jf{left:0;top:0;width:1080px;height:1920px;background:#0F1014;overflow:hidden}
+.jf .in{position:absolute;left:60px;top:300px;width:780px;color:#fff}
+.jf .mk{display:flex;align-items:center;gap:12px;font-family:A;font-weight:900;font-size:30px;letter-spacing:.2em;height:34px;margin-bottom:34px}
+.jf .lab{display:inline-block;background:#F07F2A;color:#0F1014;font-family:A;font-weight:900;font-stretch:76%;font-size:64px;letter-spacing:.05em;text-transform:uppercase;line-height:1;padding:12px 26px 14px;margin-bottom:44px}
+.jf .tag{font-family:A;font-weight:900;font-stretch:80%;font-size:26px;letter-spacing:.22em;color:#F07F2A;text-transform:uppercase;margin:0 0 8px}
+.jf .w{font-family:A;font-weight:900;font-stretch:76%;font-size:82px;line-height:.98;text-transform:uppercase;margin:0 0 14px}
+.jf .f{font-family:N;font-weight:500;font-size:50px;line-height:1.14;margin:0 0 12px}
+.jf .row{border-top:8px solid #fff;padding-top:22px;margin-top:34px}
+.jf .wr{display:flex;gap:18px;align-items:center;margin:0 0 14px}.jf .wr .w{margin:0;flex:1;min-width:0;font-size:44px;line-height:1.08;text-transform:none;font-stretch:100%;font-weight:800}.jf .fc{flex:none;width:104px;height:104px;border-radius:50%;background-size:cover;background-position:50% 18%;border:4px solid #F07F2A}
+.jf .f em{color:#F07F2A;font-style:normal;font-weight:800}.jf .row{border-left:10px solid #F07F2A;padding-left:20px}.jf .bar{position:absolute;left:60px;top:1290px;width:780px;height:10px;background:#F07F2A}
+.it{position:absolute;opacity:0;will-change:transform,opacity;transform-origin:0 0}
+.lay{position:absolute;opacity:0}
+.clip{left:0;top:0;width:1080px;height:1920px;overflow:hidden;z-index:3}
+.clip img{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.clip.band,.clip.band img{height:270px}
+.clip .l3{position:absolute;left:60px;top:1140px;max-width:800px;background:rgba(15,16,20,.82);border-left:10px solid #F07F2A;padding:14px 24px 14px 20px;color:#fff;font-family:A;font-weight:900;font-stretch:80%;font-size:46px;line-height:1.1;white-space:nowrap}
+.clip .l3 span{display:block;font-size:30px;font-weight:700;font-stretch:100%;color:#F7A35F;margin-top:4px}
+.img{position:absolute;left:60px;width:800px;overflow:hidden;transform-origin:0 0;box-shadow:0 10px 28px rgba(0,0,0,.30)}
+.img>img{display:block;width:800px}
+.hl{position:absolute;transform-origin:left center;transform:scaleX(0)}
+.hl.u{height:6px;background:#E4581E;border-radius:3px}
+.hl.box{background:#F08A52;mix-blend-mode:multiply;border-radius:2px}
+.hl.ring{border:5px solid #E4581E;border-radius:999px;opacity:0;transform-origin:center}
+.hl.lit{border-radius:999px;transform:none;opacity:0;transform-origin:center}
+.strip{left:60px;max-width:800px;background:var(--up);color:#fff;font-family:A;font-weight:900;font-stretch:76%;font-size:50px;text-transform:uppercase;padding:12px 22px 8px;line-height:1;white-space:nowrap}
+.quote,.pull{left:60px;width:800px;font-family:N;font-weight:500;line-height:1.1;color:var(--cream)}
+.quote{font-size:68px}.pull{font-size:92px;line-height:1.06;box-sizing:border-box;background:var(--cream);color:#1B1B1F;padding:44px 44px 40px;border-radius:6px}.pull .cite{margin-top:26px}
+.img{box-shadow:0 10px 28px rgba(0,0,0,.5);border-radius:8px;overflow:hidden}
+.qcard{left:60px;width:800px;box-sizing:border-box;font-family:N;font-weight:500;font-size:86px;line-height:1.08;background:var(--cream);color:#1B1B1F;padding:36px 40px 34px;border-radius:6px;box-shadow:0 10px 28px rgba(0,0,0,.5)}
+.qcard .cite{margin-top:24px;font-size:40px}
+.stat{left:60px;width:800px;box-sizing:border-box;background:var(--cream);color:#1B1B1F;padding:36px 44px 40px;border-radius:6px;box-shadow:0 10px 28px rgba(0,0,0,.5);border-top:14px solid #1E1F22}
+.stat b{display:block;white-space:nowrap;font-family:A;font-weight:900;font-stretch:76%;font-size:236px;line-height:1;color:var(--up);text-transform:uppercase}
+.stat span{display:block;margin-top:14px;font-family:A;font-weight:800;font-size:62px;line-height:1.1}
+.cite{font-family:A;font-weight:900;font-size:38px;letter-spacing:.12em;color:var(--up);margin-top:20px;text-transform:uppercase}
+.oq{color:var(--up)}
+.ttl{font-family:A;font-weight:900;font-stretch:66%;text-transform:uppercase;line-height:.88;color:var(--cream);left:60px;width:800px;white-space:nowrap}
+.ttl .o{color:var(--up)}
+#cap{z-index:4;left:60px;width:800px;top:1330px;height:160px;padding:16px 24px;text-align:left;font-family:N;font-weight:500;font-size:54px;line-height:64px;color:var(--cream);background:rgba(27,28,32,.86);border-left:10px solid var(--up);opacity:0;overflow:hidden}
+#cap .w{visibility:hidden}#cap .w.on{visibility:visible} /* no phantom words: a word appears when it is spoken (dash2) */
+.ramp{display:flex;gap:5px;align-items:flex-end}.ramp i{width:9px;height:56px;border-radius:2px}
+</style></head><body><div id=bg></div><div id=root></div>
+<script>
+const ease=k=>1-Math.pow(1-Math.min(1,Math.max(0,k)),3);
+const back=(k,s)=>{k=Math.min(1,Math.max(0,k));return 1+(s+1)*Math.pow(k-1,3)+s*Math.pow(k-1,2)};
+const heatC=h=>{const a=[47,127,134],b=[228,88,30],f=Math.min(1,Math.max(0,(h-1)/3.5));return `rgb(${a.map((x,i)=>Math.round(x+(b[i]-x)*f)).join(",")})`};
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+let TL, VID=[], IT=[], HL=[], AN=[], CAP=[], ERR=[];
+const root=()=>document.getElementById("root");
+function el(html,cls,style){const e=document.createElement("div");e.className=cls;e.style.cssText=style||"";e.innerHTML=html;root().appendChild(e);return e}
+function item(e,tin,tout,fx,ys){const o={e,tin,tout:tout<1e8?tout+0.12:tout,fx:fx||"up",ys:ys||null};IT.push(o);return o}
+// a hard cut: gone in the frame at tout, with no fade and none of item()'s 0.12 s hold (12-23: the payoff sat under the LITMUS mark)
+function hardCut(o,tout){o.cut=true;o.tout=tout-1e-4;return o}
+// shrink a nowrap block until each child line fits w
+function inkW(c){const r=document.createRange();r.selectNodeContents(c);return r.getBoundingClientRect().width}
+function fit(e,w,floor){let fs=parseFloat(getComputedStyle(e).fontSize);const kids=e.children.length?[...e.children]:[e];
+  while(kids.some(c=>inkW(c)>w)&&fs>floor){fs-=2;e.style.fontSize=fs+"px"}return fs}
+function setData(tl,layers){
+  TL=tl; const T=tl.total, BT=tl.bt, B0=tl.b0, bt=k=>B0+k*BT, [S0,S1]=tl.stack;
+  // ---- opening: the thumbnail, layer by layer (render.mjs cut them from thumb_card's own render, so the rest frame IS the thumbnail)
+  const L=(l,tin,tout)=>{const e=document.createElement("img");e.src="file:///home/user/litmus-meter/pipeline/runs/deepdive-warship-20261226/work/layers/"+l.src;e.className="lay";e.style.cssText=`left:${l.x}px;top:${l.y}px;width:${l.w}px;height:${l.h}px`;root().appendChild(e);return item(e,tin,tout,"none")};
+  const oe=tl.opening.end;
+  L(layers.lg,0,oe);
+  layers.title.forEach((l,i)=>{const o=L(l,0,oe);o.e.style.transformOrigin="0% 60%";AN.push({el:o.e,t:bt(i),kind:"slam",from:i===1?1.9:1.55,dur:0.24})});
+  layers.cards.forEach((l,i)=>{const ck=2.5+0.5*i,o=L(l,bt(ck)-0.02,oe);AN.push({el:o.e,t:bt(ck)-0.02,kind:"slide",dir:i%2?1:-1,dur:0.32});
+    if(l.ink){const k=L(l.ink,bt(ck)+0.3,oe);AN.push({el:k.e,t:bt(ck)+0.3,kind:"fade",dur:0.3})}});
+  if(layers.hook){const th=bt(2.5+0.5*(layers.cards.length-1)+0.4)-0.02,o=L(layers.hook,th,oe);AN.push({el:o.e,t:th,kind:"slide",dir:-1,dur:0.32})}
+  if(layers.faces){const tf=bt(2.5+0.5*(layers.cards.length-1)+(layers.hook?0.9:0.4))-0.02,o=L(layers.faces,tf,oe);AN.push({el:o.e,t:tf,kind:"slide",dir:1,dur:0.32})}
+  // ---- content beats: footage first (full screen, over whatever the beat stacks; Max 12-23), then the stacked items
+  for(const b0 of tl.beats){
+    for(const x of b0.items.filter(q=>q.kind==="clip")){
+      const e=el(`<img alt=""><div class=l3><b>${esc(x.label)}</b><span>${esc(x.source)}</span></div>`,"it clip","");
+      fit(e.querySelector("b"),760,28);const it=item(e,x.tin,x.tout-0.12,"none");it.cut=true;VID.push({im:e.querySelector("img"),x,it})}
+    for(const x of b0.items.filter(q=>q.kind==="band")){  // the people, moving, above the facts or a count (12-23 livelier cut)
+      const e=el('<img alt="">',"it clip band",""),it=item(e,x.tin,x.tout-0.12,"none");it.cut=true;VID.push({im:e.querySelector("img"),x,it})}
+    const b={...b0,items:b0.items.filter(q=>q.kind!=="clip"&&q.kind!=="band")};if(!b.items.length)continue;
+    if(b.id==="facts"&&tl.polish_required&&b.items.length){  // Max 2026-12-18: the dark Just the facts card (PR 130 / intro_render.mjs look); two screens when the nine lines do not fit one: who is who (with faces), then what happened
+      const k=b.who||1, ramp='<span style="display:flex;gap:4px;align-items:flex-end">'+["#C0C9CE","#B7AE8E","#C1893C","#C05A16","#AD3118"].map((c,i)=>`<i style="width:9px;height:${14+i*4}px;border-radius:2px;background:${c}"></i>`).join("")+'</span>';
+      const draw=(its,who,n0=0,many=its.length>1)=>{const ln=its.map(x=>x.html), tin=Math.min(...its.map(x=>x.tin)), tout=Math.max(...its.map(x=>x.tout));
+        const html='<div class=in><div class=mk>'+ramp+'<span>LITMUS</span></div><div class=lab>Just the facts</div>'+
+          (who?ln.map(t=>{const f=(tl.faces||[]).find(q=>t.includes(q.name));return `<div class=wr>${f?`<i class=fc style="background-image:url(file:///home/user/litmus-meter/pipeline/runs/deepdive-warship-20261226/work/assets/${f.src})"></i>`:""}<div class=w>${esc(t)}</div></div>`}).join(""):
+          ln.map((t,i)=>`<div class=row><div class=tag>Fact ${many?n0+i+1:""}</div><div class=f>${esc(t).replace(/(\d[\d,]*(?: to \d+)?(?: million)?|first time)/g,'<em>$1</em>')}</div></div>`).join(""))+'</div><div class=bar></div>';
+        const e=el(html,"it jf","");const inn=e.querySelector(".in");let g=0;  // shrink until the block ends above the captions (y 1300)
+        while(inn.getBoundingClientRect().bottom>1280&&g++<30)inn.querySelectorAll(".w,.f,.lab,.tag").forEach(q=>{q.style.fontSize=parseFloat(getComputedStyle(q).fontSize)*0.96+"px"});
+        item(e,tin,tout,"none")};
+      if(b.items.length>k){draw(b.items.slice(0,k),true);
+        // facts cued at different times get their own screen (12-23: five facts on one screen shrank to unreadable type); one cue = one screen, as before
+        const fs=b.items.slice(k);for(let i=0,j;i<fs.length;i=j){for(j=i+1;j<fs.length&&fs[j].tin===fs[i].tin;)j++;draw(fs.slice(i,j),false,i,fs.length>1)}
+      }else draw(b.items,true);continue}
+    const its=b.items.map(x=>{let e;
+      if(x.kind==="img"){e=el(`<img src="file:///home/user/litmus-meter/pipeline/runs/deepdive-warship-20261226/work/assets/${x.src}" style="margin-top:${-x.crop}px">`,"it img",`height:${x.h}px`);
+        for(const h of x.hls){const d=document.createElement("div");d.className="hl "+h.kind;
+          if(h.kind==="u")d.style.cssText=`left:${h.x}px;top:${h.y+h.h-5}px;width:${h.w}px`;
+          else if(h.kind==="ring")d.style.cssText=`left:${h.x-6}px;top:${h.y-6}px;width:${h.w+12}px;height:${h.h+12}px`;
+          else d.style.cssText=`left:${h.x-3}px;top:${h.y}px;width:${h.w+6}px;height:${h.h}px`;
+          e.appendChild(d);HL.push({d,t:h.t,kind:h.kind})}
+        if(x.fact){const f=x.fact;
+          const bar=document.createElement("div");bar.className="hl";bar.style.cssText=`left:${f.bar.x}px;top:${f.bar.y}px;height:${f.bar.h}px;width:${f.bar.w*f.n/f.N}px;background:#1E6068;border-radius:4px`;e.appendChild(bar);HL.push({d:bar,t:f.fill,kind:"grow",dur:1.6});
+          const spr=(r,pad,extra)=>{const d=document.createElement("div");d.className="hl lit";d.style.cssText=`left:${r.x-pad}px;top:${r.y-pad}px;width:${r.w+2*pad}px;height:${r.h+2*pad}px;background-image:url(file:///home/user/litmus-meter/pipeline/runs/deepdive-warship-20261226/work/assets/${f.lit});background-size:${f.full_w}px auto;background-position:${-(r.x-pad)}px ${-(r.y-pad)+x.crop}px;${extra||""}`;e.appendChild(d);return d};
+          f.chips.forEach((c,i)=>HL.push({d:spr(c,0),t:f.fill+0.2*i,kind:"pop"}));
+          HL.push({d:spr(f.cnt,4,"outline:5px solid #E4581E;border-radius:6px"),t:f.count-0.0,kind:"pop"})}}
+      else if(x.kind==="strip"){e=el(esc(x.html),"it strip","")}
+      else if(x.kind==="stat"){e=el(`<b>${esc(x.html)}</b>`+(x.label?`<span>${esc(x.label)}</span>`:""),"it stat","")}
+      else{e=el(`<span class=oq>“</span>${esc(x.html)}<span class=oq>”</span>`+(x.cite?`<div class=cite>${esc(x.cite)}</div>`:""),"it "+(x.kind==="quote"?"qcard":x.kind),"")}
+      if(x.kind==="strip")fit(e,800-44,30);
+      if(x.kind==="stat")fit(e.querySelector("b"),800-88,80);  // the strip pads 22 px each side
+      return {x,e,h:x.kind==="img"?x.h:e.offsetHeight}});
+    // events: every entry and exit; at each, lay out what is visible. If the tallest moment would run past the stack's
+    // bottom, the whole beat is drawn smaller (one factor for the beat, never under 0.9); below that it fails.
+    const ev=[...new Set(its.flatMap(o=>[o.x.tin,o.x.tout]))].sort((a,c)=>a-c);
+    const visAt=t=>its.filter(o=>o.x.tin<=t+1e-6&&t<o.x.tout-1e-6);
+    let sc=1;for(const t of ev){const v=visAt(t);if(v.length<2)continue;const H=v.reduce((q,o)=>q+o.h,0),room=S1-S0-20*(v.length-1);if(H>room)sc=Math.min(sc,room/H)}
+    if(sc<0.9)ERR.push(`beat ${b.id}: the stack needs scale ${sc.toFixed(2)} to fit y ${S0}-${S1}; show fewer graphics at once`);
+    sc=Math.max(sc,0.9);
+    for(const o of its){o.ys=[];o.sc=sc;o.h=o.h*sc}
+    for(const t of ev){const vis=visAt(t);if(!vis.length)continue;
+      let y=S0;const pos=new Map();
+      if(vis.length===1&&vis[0].x.center){pos.set(vis[0],Math.round((S0+S1)/2-vis[0].h/2))}
+      else for(const o of vis){pos.set(o,y);y+=o.h+20}
+      if(y-20>S1+1)ERR.push(`beat ${b.id} at ${t.toFixed(2)} s: stack ends at y ${Math.round(y-20)} (limit ${S1}): ${vis.map(o=>o.x.name||o.x.kind).join(", ")}`);
+      for(const [o,yy] of pos)o.ys.push([t,yy])}
+    for(const o of its){o.e.style.top="0px";const it=item(o.e,o.x.tin,o.x.tout,o.x.fx,o.ys);it.img=o.x.kind==="img";it.sc=o.sc;it.name=o.x.name||o.x.kind}
+  }
+  // ---- closing: the payoff in title type (hard cut), the echo under it
+  const P=tl.payoff;
+  const pay=el(P.lines.map((l,i)=>`<div${i===P.hot?" class=o":""}>${esc(l)}</div>`).join(""),"it ttl","top:300px;font-size:235px");
+  fit(pay,800,120);hardCut(item(pay,P.tin,P.tout,"none"),P.tout);window.__pay=[pay];  // gone when the sign-off card is up (12-23: it showed under the LITMUS mark)
+  [...pay.children].forEach((c,i)=>{c.style.transformOrigin="0% 60%";AN.push({el:c,t:P.tin+(i?i*0.33:-0.08),kind:"slam",from:i===P.hot?1.8:1.5,dur:0.24})});
+  if(tl.echo){const E=tl.echo;const top=Math.round(300+pay.offsetHeight+70);
+    const e=el(`<span class=oq>“</span>${esc(E.html)}<span class=oq>”</span>`+(E.cite?`<div class=cite>${esc(E.cite)}</div>`:""),(["teal","orange","cream"].includes(layers.theme)?"it qcard":"it quote"),`top:${top}px;`+(["teal","orange","cream"].includes(layers.theme)?"":"font-size:132px"));hardCut(item(e,E.tin,E.tout,"up"),E.tout);window.__pay.push(e)}
+  // 12-20 (Max: "I want our active, lively cards", not a dark box): on a mid-tone ground the echo is a cream quote card
+  // ---- sign-off: LITMUS mark, "The full story", litmusreport.com slams on the word (the anchor reads it), centred in the box
+  const G=tl.signoff, cx=460, end=T-0.6, dy=G.follow||G.lead_end?-150:0;  // a caption or the follow line under the card: it sits 150 px higher, so the bars end clear of that box (12-23)
+  const ramp='<span class=ramp>'+[1,2,3,4,5,6,7,8,9].map(k=>`<i style="background:${heatC(1+(k-1)*0.45)}"></i>`).join("")+'</span>';
+  // 12-20: on a mid-tone ground (teal, orange, cream) the teal end of the heat ramp vanishes and the outro reads as sparse:
+  // the outro sits on the dark card the Just the facts screen uses
+  // Max 12-20: no dark box behind the end screen on any ground; it matches the earlier Deep Dives
+  const om=el(ramp+'<span style="display:inline-block">LITMUS</span>',"it",`top:860px;left:60px;width:800px;display:flex;justify-content:center;align-items:center;gap:26px;font-family:A;font-weight:900;font-size:52px;letter-spacing:.3em;color:#EFE6D4`);om.style.top=(860+dy)+'px';
+  item(om,G.start,end,"none");
+  om.querySelectorAll(".ramp i").forEach((b,i)=>{b.style.transformOrigin="50% 100%";AN.push({el:b,t:G.start-0.1+i*0.045,kind:"grow",dur:0.28})});
+  AN.push({el:om.querySelector(":scope > span:last-child"),t:G.start-0.1,kind:"slam",from:1.6,dur:0.24});  // lands at once: no empty frame after the payoff
+  const tag=el('<span style="display:inline-block;width:14px;height:44px;background:#E4581E;margin-right:14px;vertical-align:-6px"></span>The full story',"it",`top:${760+dy}px;left:60px;width:800px;text-align:center;font-family:A;font-weight:900;font-stretch:80%;font-size:40px;letter-spacing:.1em;text-transform:uppercase;color:#F1F0ED`);
+  item(tag,Math.min(G.tag,G.start+0.1),end,"up");
+  const url=el('litmusreport.com',"it",`top:${970+dy}px;left:60px;width:800px;text-align:center;font-family:A;font-weight:900;font-stretch:80%;font-size:124px;color:#EFE6D4;white-space:nowrap`);
+  fit(url,800,60);item(url,G.url,end,"none");AN.push({el:url,t:G.url,kind:"slam",from:1.5,dur:0.26,origin:"50% 50%"});
+  // heat strip: nine big blocks, the meter's ramp at poster size, so the outro card is never sparse (rubric row 10)
+  const strip=el([1,2,3,4,5,6,7,8,9].map(k=>`<i style="background:${heatC(1+(k-1)*0.45)}"></i>`).join(""),"it",`top:${1190+dy}px;left:60px;width:800px;height:260px;display:flex;gap:8px`);
+  strip.querySelectorAll("i").forEach(b=>{b.style.cssText+="flex:1;display:block;height:100%"});
+
+  item(strip,G.start,end,"none");
+  strip.querySelectorAll("i").forEach((b,i)=>{b.style.transformOrigin="50% 100%";AN.push({el:b,t:G.start-0.1+i*0.02,kind:"grow",dur:0.15})});
+  // "dot com": the URL underlines on the word, so the frame keeps moving to the loop
+  const ul=el("","it",`left:${cx-200}px;width:400px;top:${970+dy+url.offsetHeight+6}px;height:10px;background:#E4581E;border-radius:4px`);item(ul,G.dot,end,"none");
+  HL.push({d:ul,t:G.dot,kind:"u",dur:0.5});
+  // the follow ask, shown as it is voiced (Max 12-19), with "facts" underlined on its word so the outro never sits still
+  if(G.follow){const fl=el('<span style="display:inline-block">Follow LITMUS for the <span class=fw style="display:inline-block">facts</span></span>',"it",`top:1360px;left:60px;width:800px;text-align:center;font-family:A;font-weight:900;font-stretch:80%;font-size:72px;color:#F1F0ED;white-space:nowrap`);
+    fit(fl,800,40);item(fl,G.follow,end,"none");AN.push({el:fl,t:G.follow,kind:"slam",from:1.4,dur:0.24,origin:"50% 50%"});
+    if(G.facts){const fw=fl.querySelector(".fw").getBoundingClientRect(),fb=fl.getBoundingClientRect(),fr=fl.offsetHeight;
+      const fu=el("","it",`left:${Math.round(60+(fw.left-fb.left))}px;width:${Math.round(fw.width)}px;top:${1360+fr+4}px;height:10px;background:#E4581E;border-radius:4px`);
+      item(fu,G.facts,end,"none");HL.push({d:fu,t:G.facts,kind:"u",dur:0.45});
+      AN.push({el:fl.querySelector(".fw"),t:G.facts,kind:"slam",from:1.6,dur:0.3,origin:"50% 60%"})}}
+  // ---- loop: snap back to the title for the last 0.6 s
+  layers.title.forEach((l,i)=>{const o=L(l,end,1e9);o.e.style.transformOrigin="0% 60%";AN.push({el:o.e,t:end+i*0.1,kind:"slam",from:1.4,dur:0.2})});
+  L(layers.lg,end,1e9);
+  // ---- captions
+  CAP=capPages(tl.captions);const cp=el("","it","");cp.id="cap";window.__cap=cp;
+  return {total:T,errors:ERR,captions:CAP};
+}
+/* Captions (the dash2 rule, Max 12-17: "just have 2 lines... when it fills up, you go to the next line"; on the narrator 12-19):
+   each voiced line is paged in the real #cap box with the same font, line 1 fills, then line 2, and the page turns only when
+   the next word would not fit. Pages that follow within 0.35 s hold until the next one, so the box does not blink. */
+function capPages(runs){
+  const m=document.createElement("div");m.id="cap";m.className="it";m.style.cssText="opacity:0;height:auto;visibility:hidden";document.body.appendChild(m);
+  const lh=parseFloat(getComputedStyle(m).lineHeight),out=[];
+  for(const r of runs||[]){const W=r.w||[[r.t,r.a,r.b]];let cur=[];
+    const push=()=>{if(cur.length)out.push({a:cur[0][1],b:cur[cur.length-1][2],t:cur.map(x=>x[0]).join(" "),w:cur})};
+    for(const w of W){cur.push(w);m.innerHTML=cur.map(x=>`<span>${esc(x[0])}</span>`).join(" ");
+      if(m.scrollHeight>lh*2+36&&cur.length>1){cur.pop();push();cur=[w]}}
+    push()}
+  m.remove();
+  for(let i=0;i<out.length-1;i++)if(out[i+1].a-out[i].b<0.35)out[i].b=out[i+1].a;
+  return out}
+/* What render.mjs asks at each caption's middle and as the sign-off lands: card parts under the caption box, and closing cards still up
+   on the end screen (12-23: the caption box sat on the meter bars and the payoff showed under the mark; no gate looked). */
+function overlaps(t){
+  const out=[],cp=window.__cap,shown=e=>parseFloat(e.style.opacity||0)>0.05,c=cp.getBoundingClientRect();
+  if(shown(cp))for(const e of document.querySelectorAll("#root > .it, #root > .lay")){if(e===cp||!shown(e)||e.classList.contains("clip"))continue;
+    const r=(e.classList.contains("jf")?e.querySelector(".in"):e).getBoundingClientRect();
+    if(r.width&&r.height&&r.right>c.left+2&&r.left<c.right-2&&r.bottom>c.top+2&&r.top<c.bottom-2)out.push(`the caption box covers "${(e.textContent.trim().slice(0,30)||e.className)}" (y ${Math.round(r.top)}-${Math.round(r.bottom)})`)}
+  if(t>TL.signoff.start+0.06)for(const e of window.__pay||[])if(shown(e))out.push(`"${e.textContent.trim().slice(0,30)}" is still up under the sign-off card`);
+  return out}
+function yAt(o,t){if(!o.ys||!o.ys.length)return 0;let y=o.ys[0][1];for(let i=1;i<o.ys.length;i++){const [tt,yy]=o.ys[i];if(t>=tt){const k=ease((t-tt)/0.45);y=y+(yy-y)*k}}return y}
+function frame(t){
+  for(const o of IT){const e=o.e;let a=0,tr="";const d=t-o.tin;
+    if(t>=o.tin&&t<o.tout){const k=o.fx==="none"?1:Math.min(1,Math.max(0,d/0.3));const es=ease(k);a=o.fx==="none"?1:k;
+      const dx=o.fx=="left"?-300*(1-es):o.fx=="right"?300*(1-es):0, dy0=o.fx=="up"?50*(1-es):0;
+      const pz=(o.sc||1)*(o.img?0.97+0.03*Math.min(1,d/7):1);   // slow push, never wider than 800
+      tr=`translate(${dx}px,${dy0+yAt(o,t)}px) scale(${pz})`;
+      const ex=o.cut?1:o.tout-t; if(ex<0.18&&o.tout<1e8) a*=ex/0.18}
+    e.style.opacity=a;e.style.transform=tr}
+  for(const h of HL){const k=(t-h.t)/(h.dur||0.35);
+    if(h.kind==="ring"){h.d.style.opacity=k<0?0:1;h.d.style.transform=`scale(${k<0?1.2:1.2-0.2*ease(k)})`}
+    else if(h.kind==="pop"){h.d.style.opacity=k<0?0:Math.min(1,k*2);h.d.style.transform=`scale(${k<0?1:1+0.25*(1-ease(k))})`}
+    else h.d.style.transform=`scaleX(${k<0?0:ease(k)})`}
+  for(const a of AN){const k=(t-a.t)/a.dur;const el=a.el;if(a.origin)el.style.transformOrigin=a.origin;
+    const managed=el.classList.contains("lay")||el.classList.contains("it"); // its opacity/transform were set fresh above
+    const base=managed?parseFloat(el.style.opacity||0):1;
+    if(k>=1){if(!managed){el.style.transform="";el.style.opacity=""}continue}
+    if(a.kind==="slam"){el.style.opacity=k<0?0:Math.min(1,k*3)*base;el.style.transform=`scale(${a.from+(1-a.from)*back(k,1.6)})`}
+    else if(a.kind==="slide"){el.style.transform=k<0?"translateX(-2000px)":`translateX(${a.dir*760*(1-back(k,1.4))}px)`}
+    else if(a.kind==="fade"){el.style.opacity=k<0?0:Math.min(1,k)*base}
+    else if(a.kind==="grow"){el.style.transform=`scaleY(${k<0?0:back(k,1.8)})`}}
+  const wait=[];for(const v of VID)if(t>=v.it.tin&&t<v.it.tout){const n=Math.min(v.x.n,Math.max(1,Math.floor((t-v.x.tin)*30+1.001)));
+    if(v.n!==n){v.n=n;v.im.src="file:///home/user/litmus-meter/pipeline/runs/deepdive-warship-20261226/work/assets/"+v.x.dir+"/"+String(n).padStart(4,"0")+".jpg";wait.push(v.im.decode().catch(()=>null))}}
+  let c=null;for(const x of CAP){if(t>=x.a-0.05)c=x;else break}if(c&&t>=c.b+0.1)c=null;const cp=window.__cap;
+  if(c&&t>=TL.captions_from){cp.style.opacity=1;const k=c.a+"|"+c.t;
+    if(cp.dataset.k!==k){cp.dataset.k=k;cp.innerHTML=c.w.map(x=>`<span class=w>${esc(x[0])}</span>`).join(" ");cp.__w=[...cp.children]}
+    c.w.forEach((x,i)=>cp.__w[i].classList.toggle("on",x[1]<=t+0.02))}else cp.style.opacity=0;
+  return wait.length?Promise.all(wait).then(()=>0):0;  // render.mjs waits for the footage picture before it shoots the frame
+}
+</script></body></html>

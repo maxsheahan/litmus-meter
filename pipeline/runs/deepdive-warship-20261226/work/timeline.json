@@ -1,0 +1,1408 @@
+{
+ "total": 84.608,
+ "beats_total": 128,
+ "bt": 0.661,
+ "b0": 0.465,
+ "stack": [
+  270,
+  1310
+ ],
+ "x0": 60,
+ "w": 800,
+ "opening": {
+  "end": 5.288,
+  "thumb_t": 4.988,
+  "hook_in": 2.692,
+  "hook_text": "One story. 19 reports."
+ },
+ "segs": {
+  "b0": {
+   "start": 0.0,
+   "vs": 1.322,
+   "end": 5.288,
+   "secs": 3.19,
+   "beats_at": 0
+  },
+  "facts": {
+   "start": 5.288,
+   "vs": 5.588,
+   "end": 28.423,
+   "secs": 21.942,
+   "beats_at": 8
+  },
+  "cards": {
+   "start": 28.423,
+   "vs": 28.723,
+   "end": 40.982,
+   "secs": 11.326,
+   "beats_at": 43
+  },
+  "turn": {
+   "start": 40.982,
+   "vs": 41.282,
+   "end": 46.27,
+   "secs": 4.209,
+   "beats_at": 62
+  },
+  "v1": {
+   "start": 46.27,
+   "vs": 46.27,
+   "end": 50.236,
+   "secs": 3.44,
+   "beats_at": 70
+  },
+  "count": {
+   "start": 50.236,
+   "vs": 50.536,
+   "end": 59.49,
+   "secs": 8.2,
+   "beats_at": 76
+  },
+  "answer": {
+   "start": 59.49,
+   "vs": 59.79,
+   "end": 72.71,
+   "secs": 12.272,
+   "beats_at": 90
+  },
+  "close": {
+   "start": 72.71,
+   "vs": 73.01,
+   "end": 78.659,
+   "secs": 5.033,
+   "beats_at": 110
+  },
+  "signoff": {
+   "start": 78.659,
+   "vs": 78.959,
+   "end": 84.608,
+   "secs": 4.044,
+   "beats_at": 119
+  }
+ },
+ "beats": [
+  {
+   "id": "facts",
+   "start": 5.288,
+   "end": 28.423,
+   "items": [
+    {
+     "tin": 5.288,
+     "tout": 11.508,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "Scott Sanfilippo is a retiree. He was aboard the cruise ship MS Volendam and shared his footage of the warship with Reuters.",
+     "cite": ""
+    },
+    {
+     "tin": 5.288,
+     "tout": 11.508,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "Donald Trump is the president. His administration\u2019s embargo on oil deliveries to Cuba has worsened blackouts there, The Washington Post reports.",
+     "cite": ""
+    },
+    {
+     "tin": 5.288,
+     "tout": 11.508,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "Ernesto Sober\u00f3n Guzm\u00e1n is Cuba\u2019s ambassador to the United Nations. He says Cuba is ready to defend itself and asks for talks.",
+     "cite": ""
+    },
+    {
+     "tin": 5.288,
+     "tout": 11.508,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "Miguel D\u00edaz-Canel is Cuba\u2019s president. Its military says it has sent snipers and rocket launchers to every municipality; he vows to resist.",
+     "cite": ""
+    },
+    {
+     "kind": "band",
+     "name": "wband",
+     "dir": "footage/01-wband",
+     "tin": 5.288,
+     "tout": 11.702,
+     "from": 0.0,
+     "n": 194,
+     "label": "USS Hershel \u201cWoody\u201d Williams, 2025",
+     "source": "US Navy",
+     "bite": false,
+     "fx": "none",
+     "center": false
+    },
+    {
+     "tin": 11.508,
+     "tout": 18.888,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "On Dec. 24 the USS Hershel \u201cWoody\u201d Williams, a Navy expeditionary sea base, was videoed from a cruise ship off the eastern tip of Cuba.",
+     "cite": ""
+    },
+    {
+     "tin": 11.508,
+     "tout": 18.888,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "Trinidad and Tobago said it would withdraw its diplomats from Havana over concerns about a possible US military intervention.",
+     "cite": ""
+    },
+    {
+     "tin": 18.888,
+     "tout": 28.723,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "Trump said \u201cwe don\u2019t want them to have weapons.\u201d Cuba is thought to have drones from Iran and Russia; how advanced is unclear, a source told The Washington Post.",
+     "cite": ""
+    },
+    {
+     "tin": 18.888,
+     "tout": 28.723,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "Sen. Bill Cassidy, a Republican, and Rep. Pramila Jayapal, a Democrat, say Cuba poses no imminent threat and object to an attack without Congress.",
+     "cite": ""
+    },
+    {
+     "kind": "clip",
+     "name": "havana",
+     "dir": "footage/02-havana",
+     "tin": 22.278,
+     "tout": 23.6,
+     "from": 0.0,
+     "n": 41,
+     "label": "Havana, Cuba",
+     "source": "Fox News",
+     "bite": false,
+     "fx": "none",
+     "center": false
+    }
+   ],
+   "who": 4
+  },
+  {
+   "id": "cards",
+   "start": 28.423,
+   "end": 40.982,
+   "items": [
+    {
+     "tin": 28.423,
+     "tout": 40.982,
+     "fx": "up",
+     "center": false,
+     "kind": "strip",
+     "html": "How hot it ran"
+    },
+    {
+     "tin": 28.423,
+     "tout": 40.982,
+     "fx": "up",
+     "center": false,
+     "kind": "img",
+     "name": "red",
+     "src": "red.png",
+     "w": 800,
+     "h": 328.0,
+     "crop": 0.0,
+     "hls": [
+      {
+       "kind": "u",
+       "x": 506.5,
+       "y": 188.1,
+       "w": 213.0,
+       "h": 44.2,
+       "t": 30.429
+      },
+      {
+       "kind": "u",
+       "x": 31.2,
+       "y": 247.7,
+       "w": 368.8,
+       "h": 44.2,
+       "t": 30.609
+      }
+     ],
+     "minfont": 33.8,
+     "src_w": 1600
+    },
+    {
+     "tin": 32.698,
+     "tout": 40.982,
+     "fx": "up",
+     "center": false,
+     "kind": "img",
+     "name": "wsj",
+     "src": "wsj.png",
+     "w": 800,
+     "h": 349.5,
+     "crop": 0.0,
+     "hls": [
+      {
+       "kind": "u",
+       "x": 194.8,
+       "y": 150.1,
+       "w": 153.2,
+       "h": 44.2,
+       "t": 34.837
+      }
+     ],
+     "minfont": 33.8,
+     "src_w": 1600
+    },
+    {
+     "tin": 35.927,
+     "tout": 39.4,
+     "fx": "up",
+     "center": false,
+     "kind": "img",
+     "name": "abc",
+     "src": "abc.png",
+     "w": 800,
+     "h": 209.0,
+     "crop": 0.0,
+     "hls": [],
+     "minfont": 33.8,
+     "src_w": 1600
+    },
+    {
+     "kind": "clip",
+     "name": "shipD",
+     "dir": "footage/03-shipD",
+     "tin": 39.464,
+     "tout": 40.982,
+     "from": 0.0,
+     "n": 47,
+     "label": "USS Hershel \u201cWoody\u201d Williams, 2025",
+     "source": "US Navy",
+     "bite": false,
+     "fx": "none",
+     "center": false
+    }
+   ]
+  },
+  {
+   "id": "turn",
+   "start": 40.982,
+   "end": 46.27,
+   "items": [
+    {
+     "kind": "clip",
+     "name": "shipB",
+     "dir": "footage/04-shipB",
+     "tin": 40.982,
+     "tout": 42.769,
+     "from": 0.0,
+     "n": 55,
+     "label": "USS Hershel \u201cWoody\u201d Williams, 2025",
+     "source": "US Navy",
+     "bite": false,
+     "fx": "none",
+     "center": false
+    },
+    {
+     "tin": 42.96,
+     "tout": 46.57,
+     "fx": "up",
+     "center": false,
+     "kind": "strip",
+     "html": "From RedState alone, you'd think"
+    },
+    {
+     "tin": 42.96,
+     "tout": 46.57,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "An invasion may be about to start.",
+     "cite": ""
+    }
+   ]
+  },
+  {
+   "id": "v1",
+   "start": 46.27,
+   "end": 50.236,
+   "items": [
+    {
+     "kind": "clip",
+     "name": "trump_bite",
+     "dir": "footage/05-trump-bite",
+     "tin": 46.27,
+     "tout": 50.236,
+     "from": 0.0,
+     "n": 120,
+     "label": "Donald Trump, Dec. 24",
+     "source": "Fox News",
+     "bite": true,
+     "fx": "none",
+     "center": false
+    }
+   ]
+  },
+  {
+   "id": "count",
+   "start": 50.236,
+   "end": 59.49,
+   "items": [
+    {
+     "tin": 50.236,
+     "tout": 54.351,
+     "fx": "none",
+     "center": false,
+     "kind": "stat",
+     "html": "9 of 19",
+     "label": "Action being weighed"
+    },
+    {
+     "kind": "clip",
+     "name": "helo",
+     "dir": "footage/06-helo",
+     "tin": 53.345,
+     "tout": 54.667,
+     "from": 0.0,
+     "n": 41,
+     "label": "US forces training",
+     "source": "Defense Dept., via CBS News",
+     "bite": false,
+     "fx": "none",
+     "center": false
+    },
+    {
+     "tin": 54.351,
+     "tout": 59.99,
+     "fx": "up",
+     "center": false,
+     "kind": "stat",
+     "html": "5 of 19",
+     "label": "Pushback in Congress"
+    },
+    {
+     "kind": "clip",
+     "name": "members",
+     "dir": "footage/07-members",
+     "tin": 55.328,
+     "tout": 57.311,
+     "from": 0.0,
+     "n": 61,
+     "photo": true,
+     "label": "Bill Cassidy and Pramila Jayapal",
+     "source": "Official portraits",
+     "bite": false,
+     "fx": "none",
+     "center": false
+    },
+    {
+     "tin": 56.913,
+     "tout": 59.99,
+     "fx": "up",
+     "center": false,
+     "kind": "strip",
+     "html": "5 of 19 reports played something down"
+    }
+   ]
+  },
+  {
+   "id": "answer",
+   "start": 59.49,
+   "end": 72.71,
+   "items": [
+    {
+     "kind": "clip",
+     "name": "shipC",
+     "dir": "footage/08-shipC",
+     "tin": 59.49,
+     "tout": 63.26,
+     "from": 0.0,
+     "n": 115,
+     "label": "USS Hershel \u201cWoody\u201d Williams, 2025",
+     "source": "US Navy",
+     "bite": false,
+     "fx": "none",
+     "center": false
+    },
+    {
+     "kind": "clip",
+     "name": "gitmo",
+     "dir": "footage/09-gitmo",
+     "tin": 63.26,
+     "tout": 65.243,
+     "from": 0.0,
+     "n": 61,
+     "label": "US base, Guantanamo Bay",
+     "source": "CBS News",
+     "bite": false,
+     "fx": "none",
+     "center": false
+    },
+    {
+     "tin": 68.078,
+     "tout": 72.71,
+     "fx": "up",
+     "center": false,
+     "kind": "strip",
+     "html": "Training, or a plan?"
+    },
+    {
+     "tin": 65.238,
+     "tout": 72.71,
+     "fx": "none",
+     "center": false,
+     "kind": "quote",
+     "html": "Southern Command says it is training near Guantanamo Bay. Two officials told ABC News the Pentagon met last week on plans for a possible operation.",
+     "cite": ""
+    }
+   ]
+  },
+  {
+   "id": "close",
+   "start": 72.71,
+   "end": 78.659,
+   "items": [
+    {
+     "kind": "clip",
+     "name": "trump_v",
+     "dir": "footage/10-trump-v",
+     "tin": 72.71,
+     "tout": 75.536,
+     "from": 0.0,
+     "n": 86,
+     "label": "Donald Trump, Dec. 24",
+     "source": "Fox News",
+     "bite": false,
+     "fx": "none",
+     "center": false
+    }
+   ]
+  }
+ ],
+ "facts_required": true,
+ "length_waiver": null,
+ "polish_required": true,
+ "payoff": {
+  "lines": [
+   "A warship.",
+   "A plan.",
+   "No order",
+   "we can find."
+  ],
+  "hot": 2,
+  "tin": 75.536,
+  "tout": 78.659
+ },
+ "echo": {
+  "html": "Trump has not said what comes next",
+  "cite": "Litmus, this morning's page",
+  "tin": 76.136,
+  "tout": 78.659
+ },
+ "signoff": {
+  "start": 78.659,
+  "tag": 82.253,
+  "url": 78.909,
+  "dot": 80.036,
+  "follow": 81.107,
+  "facts": 82.557
+ },
+ "captions": [
+  {
+   "a": 5.588,
+   "b": 27.53,
+   "t": "On Christmas Eve, a passenger on a holiday cruise filmed a US Navy warship off the coast of Cuba. Trinidad and Tobago says it is pulling its diplomats out of Havana. Trump says he does not want Cuba to have weapons. A Republican and a Democrat in Congress say Cuba is no imminent threat, and object to an attack without Congress.",
+   "w": [
+    [
+     "On",
+     5.588,
+     5.785
+    ],
+    [
+     "Christmas",
+     5.785,
+     6.442
+    ],
+    [
+     "Eve,",
+     6.442,
+     6.77
+    ],
+    [
+     "a",
+     6.977,
+     7.103
+    ],
+    [
+     "passenger",
+     7.103,
+     7.733
+    ],
+    [
+     "on",
+     7.733,
+     7.921
+    ],
+    [
+     "a",
+     7.921,
+     8.047
+    ],
+    [
+     "holiday",
+     8.047,
+     8.551
+    ],
+    [
+     "cruise",
+     8.551,
+     8.992
+    ],
+    [
+     "filmed",
+     8.992,
+     9.433
+    ],
+    [
+     "a",
+     9.433,
+     9.558
+    ],
+    [
+     "US",
+     9.558,
+     9.747
+    ],
+    [
+     "Navy",
+     9.747,
+     10.062
+    ],
+    [
+     "warship",
+     10.062,
+     10.566
+    ],
+    [
+     "off",
+     10.566,
+     10.818
+    ],
+    [
+     "the",
+     10.818,
+     11.07
+    ],
+    [
+     "coast",
+     11.07,
+     11.447
+    ],
+    [
+     "of",
+     11.447,
+     11.636
+    ],
+    [
+     "Cuba.",
+     11.636,
+     12.014
+    ],
+    [
+     "Trinidad",
+     12.712,
+     13.226
+    ],
+    [
+     "and",
+     13.226,
+     13.455
+    ],
+    [
+     "Tobago",
+     13.455,
+     13.855
+    ],
+    [
+     "says",
+     13.855,
+     14.141
+    ],
+    [
+     "it",
+     14.141,
+     14.312
+    ],
+    [
+     "is",
+     14.312,
+     14.484
+    ],
+    [
+     "pulling",
+     14.484,
+     14.941
+    ],
+    [
+     "its",
+     14.941,
+     15.169
+    ],
+    [
+     "diplomats",
+     15.169,
+     15.741
+    ],
+    [
+     "out",
+     15.741,
+     15.969
+    ],
+    [
+     "of",
+     15.969,
+     16.141
+    ],
+    [
+     "Havana.",
+     16.141,
+     16.598
+    ],
+    [
+     "Trump",
+     17.181,
+     17.515
+    ],
+    [
+     "says",
+     17.515,
+     17.793
+    ],
+    [
+     "he",
+     17.793,
+     17.96
+    ],
+    [
+     "does",
+     17.96,
+     18.238
+    ],
+    [
+     "not",
+     18.238,
+     18.461
+    ],
+    [
+     "want",
+     18.461,
+     18.739
+    ],
+    [
+     "Cuba",
+     18.739,
+     19.017
+    ],
+    [
+     "to",
+     19.017,
+     19.184
+    ],
+    [
+     "have",
+     19.184,
+     19.462
+    ],
+    [
+     "weapons.",
+     19.462,
+     19.963
+    ],
+    [
+     "A",
+     20.51,
+     20.572
+    ],
+    [
+     "Republican",
+     20.572,
+     20.91
+    ],
+    [
+     "and",
+     20.91,
+     21.033
+    ],
+    [
+     "a",
+     21.033,
+     21.095
+    ],
+    [
+     "Democrat",
+     21.095,
+     21.372
+    ],
+    [
+     "in",
+     21.372,
+     21.464
+    ],
+    [
+     "Congress",
+     21.464,
+     21.741
+    ],
+    [
+     "say",
+     21.741,
+     21.864
+    ],
+    [
+     "Cuba",
+     21.864,
+     22.018
+    ],
+    [
+     "is",
+     22.018,
+     22.11
+    ],
+    [
+     "no",
+     22.11,
+     22.203
+    ],
+    [
+     "imminent",
+     22.203,
+     22.48
+    ],
+    [
+     "threat,",
+     22.48,
+     22.726
+    ],
+    [
+     "and",
+     22.95,
+     24.893
+    ],
+    [
+     "object",
+     25.204,
+     25.632
+    ],
+    [
+     "to",
+     25.632,
+     25.816
+    ],
+    [
+     "an",
+     25.816,
+     26.0
+    ],
+    [
+     "attack",
+     26.0,
+     26.428
+    ],
+    [
+     "without",
+     26.428,
+     26.918
+    ],
+    [
+     "Congress.",
+     26.918,
+     27.53
+    ]
+   ]
+  },
+  {
+   "a": 28.723,
+   "b": 40.049,
+   "t": "RedState ran hot: something big is going down. The Wall Street Journal: Cuba is bracing. ABC News, calm: US warship spotted.",
+   "w": [
+    [
+     "RedState",
+     28.723,
+     29.383
+    ],
+    [
+     "ran",
+     29.383,
+     29.676
+    ],
+    [
+     "hot:",
+     29.676,
+     30.042
+    ],
+    [
+     "something",
+     30.429,
+     31.048
+    ],
+    [
+     "big",
+     31.048,
+     31.296
+    ],
+    [
+     "is",
+     31.296,
+     31.482
+    ],
+    [
+     "going",
+     31.482,
+     31.853
+    ],
+    [
+     "down.",
+     31.853,
+     32.225
+    ],
+    [
+     "The",
+     32.727,
+     32.898
+    ],
+    [
+     "Wall",
+     32.898,
+     33.111
+    ],
+    [
+     "Street",
+     33.111,
+     33.41
+    ],
+    [
+     "Journal:",
+     33.41,
+     33.794
+    ],
+    [
+     "Cuba",
+     34.187,
+     34.593
+    ],
+    [
+     "is",
+     34.593,
+     34.837
+    ],
+    [
+     "bracing.",
+     34.837,
+     35.569
+    ],
+    [
+     "ABC",
+     36.027,
+     36.472
+    ],
+    [
+     "News,",
+     36.472,
+     37.139
+    ],
+    [
+     "calm:",
+     37.407,
+     37.96
+    ],
+    [
+     "US",
+     38.385,
+     38.635
+    ],
+    [
+     "warship",
+     38.635,
+     39.3
+    ],
+    [
+     "spotted.",
+     39.3,
+     40.049
+    ]
+   ]
+  },
+  {
+   "a": 41.282,
+   "b": 45.491,
+   "t": "Read only RedState, and you'd think an invasion may be about to start.",
+   "w": [
+    [
+     "Read",
+     41.282,
+     41.578
+    ],
+    [
+     "only",
+     41.578,
+     41.875
+    ],
+    [
+     "RedState,",
+     41.875,
+     42.468
+    ],
+    [
+     "and",
+     42.468,
+     42.705
+    ],
+    [
+     "you'd",
+     42.705,
+     43.06
+    ],
+    [
+     "think",
+     43.06,
+     43.416
+    ],
+    [
+     "an",
+     43.416,
+     43.594
+    ],
+    [
+     "invasion",
+     43.594,
+     44.128
+    ],
+    [
+     "may",
+     44.128,
+     44.365
+    ],
+    [
+     "be",
+     44.365,
+     44.542
+    ],
+    [
+     "about",
+     44.542,
+     44.898
+    ],
+    [
+     "to",
+     44.898,
+     45.076
+    ],
+    [
+     "start.",
+     45.076,
+     45.491
+    ]
+   ]
+  },
+  {
+   "a": 46.27,
+   "b": 49.71,
+   "t": "So we'll be seeing what happens with Cuba over the next period of time.",
+   "w": [
+    [
+     "So",
+     46.27,
+     46.413
+    ],
+    [
+     "we'll",
+     46.413,
+     46.7
+    ],
+    [
+     "be",
+     46.7,
+     46.843
+    ],
+    [
+     "seeing",
+     46.843,
+     47.178
+    ],
+    [
+     "what",
+     47.178,
+     47.417
+    ],
+    [
+     "happens",
+     47.417,
+     47.799
+    ],
+    [
+     "with",
+     47.799,
+     48.038
+    ],
+    [
+     "Cuba",
+     48.038,
+     48.277
+    ],
+    [
+     "over",
+     48.277,
+     48.516
+    ],
+    [
+     "the",
+     48.516,
+     48.707
+    ],
+    [
+     "next",
+     48.707,
+     48.946
+    ],
+    [
+     "period",
+     48.946,
+     49.28
+    ],
+    [
+     "of",
+     49.28,
+     49.423
+    ],
+    [
+     "time.",
+     49.423,
+     49.71
+    ]
+   ]
+  },
+  {
+   "a": 50.536,
+   "b": 58.736,
+   "t": "Of nineteen, nine say action is being weighed. Five carry pushback in Congress and five played down a fact.",
+   "w": [
+    [
+     "Of",
+     50.536,
+     50.759
+    ],
+    [
+     "nineteen,",
+     50.759,
+     51.504
+    ],
+    [
+     "nine",
+     51.504,
+     51.876
+    ],
+    [
+     "say",
+     51.876,
+     52.173
+    ],
+    [
+     "action",
+     52.173,
+     52.694
+    ],
+    [
+     "is",
+     52.694,
+     52.918
+    ],
+    [
+     "being",
+     52.918,
+     53.364
+    ],
+    [
+     "weighed.",
+     53.364,
+     54.034
+    ],
+    [
+     "Five",
+     54.395,
+     54.751
+    ],
+    [
+     "carry",
+     54.751,
+     55.178
+    ],
+    [
+     "pushback",
+     55.178,
+     55.818
+    ],
+    [
+     "in",
+     55.818,
+     56.032
+    ],
+    [
+     "Congress",
+     56.032,
+     56.672
+    ],
+    [
+     "and",
+     56.672,
+     56.957
+    ],
+    [
+     "five",
+     56.957,
+     57.313
+    ],
+    [
+     "played",
+     57.313,
+     57.811
+    ],
+    [
+     "down",
+     57.811,
+     58.167
+    ],
+    [
+     "a",
+     58.167,
+     58.309
+    ],
+    [
+     "fact.",
+     58.309,
+     58.736
+    ]
+   ]
+  },
+  {
+   "a": 59.79,
+   "b": 72.062,
+   "t": "So what is the US doing? Southern Command says training near Guantanamo Bay. But two officials told ABC News the Pentagon met last week on plans for a possible operation.",
+   "w": [
+    [
+     "So",
+     59.79,
+     60.024
+    ],
+    [
+     "what",
+     60.024,
+     60.415
+    ],
+    [
+     "is",
+     60.415,
+     60.65
+    ],
+    [
+     "the",
+     60.65,
+     60.962
+    ],
+    [
+     "US",
+     60.962,
+     61.197
+    ],
+    [
+     "doing?",
+     61.197,
+     61.744
+    ],
+    [
+     "Southern",
+     62.179,
+     62.724
+    ],
+    [
+     "Command",
+     62.724,
+     63.208
+    ],
+    [
+     "says",
+     63.208,
+     63.51
+    ],
+    [
+     "training",
+     63.51,
+     64.055
+    ],
+    [
+     "near",
+     64.055,
+     64.357
+    ],
+    [
+     "Guantanamo",
+     64.357,
+     65.023
+    ],
+    [
+     "Bay.",
+     65.023,
+     65.325
+    ],
+    [
+     "But",
+     65.668,
+     65.917
+    ],
+    [
+     "two",
+     65.917,
+     66.166
+    ],
+    [
+     "officials",
+     66.166,
+     66.79
+    ],
+    [
+     "told",
+     66.79,
+     67.101
+    ],
+    [
+     "ABC",
+     67.101,
+     67.35
+    ],
+    [
+     "News",
+     67.35,
+     67.662
+    ],
+    [
+     "the",
+     67.662,
+     67.911
+    ],
+    [
+     "Pentagon",
+     68.178,
+     68.781
+    ],
+    [
+     "met",
+     68.781,
+     69.049
+    ],
+    [
+     "last",
+     69.049,
+     69.383
+    ],
+    [
+     "week",
+     69.383,
+     69.718
+    ],
+    [
+     "on",
+     69.718,
+     69.919
+    ],
+    [
+     "plans",
+     69.919,
+     70.321
+    ],
+    [
+     "for",
+     70.321,
+     70.589
+    ],
+    [
+     "a",
+     70.589,
+     70.723
+    ],
+    [
+     "possible",
+     70.723,
+     71.325
+    ],
+    [
+     "operation.",
+     71.325,
+     72.062
+    ]
+   ]
+  },
+  {
+   "a": 73.01,
+   "b": 75.128,
+   "t": "Any order yet? A warship.",
+   "w": [
+    [
+     "Any",
+     73.01,
+     73.25
+    ],
+    [
+     "order",
+     73.25,
+     73.61
+    ],
+    [
+     "yet?",
+     73.61,
+     73.91
+    ],
+    [
+     "A",
+     74.377,
+     74.514
+    ],
+    [
+     "warship.",
+     74.514,
+     75.128
+    ]
+   ]
+  }
+ ],
+ "captions_from": 5.288,
+ "faces": [
+  {
+   "name": "Scott Sanfilippo",
+   "src": "faces/sanfilippo.jpg"
+  },
+  {
+   "name": "Donald Trump",
+   "src": "faces/trump.jpg"
+  },
+  {
+   "name": "Ernesto Sober\u00f3n Guzm\u00e1n",
+   "src": "faces/guzm\u00e1n.jpg"
+  },
+  {
+   "name": "Miguel D\u00edaz-Canel",
+   "src": "faces/d\u00edaz-canel.jpg"
+  },
+  {
+   "name": "Bill Cassidy",
+   "src": "faces/cassidy.jpg"
+  },
+  {
+   "name": "Pramila Jayapal",
+   "src": "faces/jayapal.jpg"
+  }
+ ]
+}

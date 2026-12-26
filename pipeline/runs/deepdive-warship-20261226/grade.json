@@ -1,0 +1,156 @@
+{
+ "video_sha256": "b3b116531b8046e944f138623e8546d4da85200764e57dd0faf407ed0da9180e",
+ "rows": {
+  "1": {
+   "row": "Cold open",
+   "score": 2,
+   "evidence": "0:00 the ambassador on camera, 0:06 the title card (the thumbnail) names Trump, 0:10 Just the facts; nothing before it"
+  },
+  "2": {
+   "row": "Spine",
+   "score": 2,
+   "evidence": "Asked at 0:08 (What is Trump doing?), answered at 1:05 to 1:17 (training, and a plan being discussed), closed at 1:20 with no order"
+  },
+  "3": {
+   "row": "Setup",
+   "score": 2,
+   "evidence": "0:46 'Read only RedState, and you'd think an invasion may be about to start'; what the others add is narrated at 0:55 (nine say action is being weighed, five carry Congress) and 1:07. The halves sit apart because the lively format holds the answer"
+  },
+  "4": {
+   "row": "The turn",
+   "score": 2,
+   "evidence": "1:13 the Pentagon met last week on plans, shown as the page's own fact line as the anchor says it, with 'Training, or a plan?' over it"
+  },
+  "5": {
+   "row": "Hot-to-cold",
+   "score": 2,
+   "evidence": "0:33 to 0:44 RedState 4.2, The Wall Street Journal 2.4, ABC News 1.0 on screen together; 'ran hot' and 'calm' voiced"
+  },
+  "6": {
+   "row": "The count",
+   "score": 2,
+   "evidence": "0:55 'nine say action is being weighed', 'five carry pushback in Congress and five played down a fact', voiced and shown as 9 of 19, 5 of 19, 5 of 19 reports played something down"
+  },
+  "7": {
+   "row": "Quotes readable",
+   "score": 2,
+   "evidence": "plan step passed every dwell; the 29-word fact is up 8 s not counting the Havana clip over it"
+  },
+  "8": {
+   "row": "Intro",
+   "score": 2,
+   "evidence": "checks.json thumb_vs_opening 2.28; the theme starts at the clip's end and the title builds in the thumbnail design"
+  },
+  "9": {
+   "row": "Outro",
+   "score": 2,
+   "evidence": "1:20 payoff in title type with 'Trump has not said what comes next' under it, then the outro card, then the opening shot"
+  },
+  "10": {
+   "row": "Density",
+   "score": 2,
+   "evidence": "checks.json sparse_longest 0.67 s"
+  },
+  "11": {
+   "row": "TikTok format",
+   "score": 2,
+   "evidence": "1080x1920, 89.5 s, render.mjs measured every layout inside the safe box"
+  },
+  "12": {
+   "row": "Motion",
+   "score": 2,
+   "evidence": "checks.json longest_frozen 1.93 s, no blank frames"
+  },
+  "13": {
+   "row": "Voice",
+   "score": 2,
+   "evidence": "The anchor narrates in sentences; only the counts are voiced as numbers; the title names Trump"
+  },
+  "14": {
+   "row": "Accuracy",
+   "score": 2,
+   "evidence": "check_production PASS against the page built from this morning's data file (sha256 b652f7dc...)"
+  },
+  "15": {
+   "row": "Fairness",
+   "score": 2,
+   "evidence": "One hot card, from the right, because no left report on the page ran hot; Republican and Democrat both named; the Cuban ambassador and Southern Command are quoted in their own words"
+  },
+  "16": {
+   "row": "Ending line",
+   "score": 2,
+   "evidence": "Last spoken story line is 'No order we can find'; only the sign-off follows"
+  },
+  "17": {
+   "row": "Audio",
+   "score": 2,
+   "evidence": "-14.5 LUFS, peak -2.4 dBFS, tail set by plan.py; the opening clip's own room tone fades under the theme"
+  },
+  "18": {
+   "row": "Thumbnail",
+   "score": 2,
+   "evidence": "Two word-for-word headlines, hook strip 'One story. 19 reports.' is 22 characters, no crop on thumb.jpg"
+  },
+  "19": {
+   "row": "Humor / punch",
+   "score": 2,
+   "evidence": "Serious story, no joke forced; the punch is training against a plan meeting"
+  },
+  "20": {
+   "row": "Loop",
+   "score": 2,
+   "evidence": "The last frame returns to the ambassador, the opening shot"
+  },
+  "21": {
+   "row": "Sharp captures",
+   "score": 2,
+   "evidence": "polish crisp_problems clean; cards are 1600 px captures"
+  },
+  "22": {
+   "row": "Facts card",
+   "score": 2,
+   "evidence": "Dark card, orange tab, faces beside the who lines, two facts a screen"
+  },
+  "23": {
+   "row": "No flashing",
+   "score": 2,
+   "evidence": "lint_timeline and flash_problems clean on the final plan"
+  },
+  "24": {
+   "row": "Beat after the hook",
+   "score": 2,
+   "evidence": "0.8 s between the end of the hook and the first facts line by the voice timings"
+  },
+  "25": {
+   "row": "Music once",
+   "score": 2,
+   "evidence": "polish music_problems clean: one onset after the cold open"
+  },
+  "26": {
+   "row": "Faces and names",
+   "score": 2,
+   "evidence": "Trump, Sanfilippo, Soberón Guzmán and Díaz-Canel have faces beside their lines; Cassidy and Jayapal, named in fact 4, are shown and named on 'pushback in Congress'"
+  },
+  "27": {
+   "row": "TikTok cover",
+   "score": 2,
+   "evidence": "Number layout, 5 of 19, face whole, tiktok_cover ok and different from the 30 s cut's cover"
+  },
+  "28": {
+   "row": "Footage earns its place",
+   "score": 2,
+   "evidence": "The ship itself (Navy, 2025) on the warship lines, the Guantanamo sign on 'training near Guantanamo', the Cuban flag in Havana on 'Cuba is no imminent threat', Trump answering about Cuba, the two members on 'pushback in Congress'"
+  },
+  "29": {
+   "row": "Open question",
+   "score": 2,
+   "evidence": "What is Trump doing off Cuba is a question a stranger would ask; RedState points to an invasion until 1:07, when it turns out to be training, and a plan nobody has ordered"
+  },
+  "30": {
+   "row": "Alive",
+   "score": 2,
+   "evidence": "Seen in order from stills every 2.6 s, the transcript and the timeline, not by ear: eight clips, one photo pair and a moving strip after the title, no picture over 6 s outside the facts, cuts on the theme's beat"
+  }
+ },
+ "checks": "work/checks.json"
+}

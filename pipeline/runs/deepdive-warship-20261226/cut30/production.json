@@ -1,0 +1,214 @@
+{
+ "date": "2026-12-26",
+ "played_down": {
+  "n": 5,
+  "of": 19
+ },
+ "page": {
+  "html": "/tmp/dd/dd.html"
+ },
+ "thumbnail": {
+  "cards": [
+   {
+    "outlet": "RedState",
+    "heat": 4.2,
+    "headline": "Is a Cuba Invasion Imminent? New Warship Sighting Hints *Something Big Is Going Down*."
+   },
+   {
+    "outlet": "ABC News",
+    "heat": 1.0,
+    "headline": "US warship spotted headed for Cuba"
+   }
+  ],
+  "hook": "One story. 19 reports.",
+  "punch": {
+   "kind": "hook",
+   "why": "the franchise line Max asked for (12-18): one story, many reports; 19 reports on the page"
+  },
+  "theme": "teal",
+  "faces": [
+   {
+    "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-warship-20261226/donald-trump.jpg",
+    "name": "Donald Trump"
+   }
+  ]
+ },
+ "people": [
+  {
+   "name": "Scott Sanfilippo",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-warship-20261226/Scott-Sanfilippo.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Donald Trump",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-warship-20261226/donald-trump.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Ernesto Soberón Guzmán",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-warship-20261226/Ernesto-Soberon-Guzman.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Miguel Díaz-Canel",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-warship-20261226/Miguel-D-az-Canel.jpg",
+   "name_card": true
+  }
+ ],
+ "id": "deepdive-warship-dd30-2026-12-26",
+ "format": "dd30",
+ "title": {
+  "lines": [
+   "Is Trump about",
+   "to order a",
+   "strike on Cuba?"
+  ]
+ },
+ "event": {
+  "terms": [
+   "strike",
+   "Cuba"
+  ],
+  "why": "pushback in Congress"
+ },
+ "graphics": {
+  "red": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "RedState",
+    "heat": 4.2,
+    "headline": "Is a Cuba Invasion Imminent? New Warship Sighting Hints *Something Big Is Going Down*."
+   }
+  },
+  "wsj": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "The Wall Street Journal",
+    "heat": 2.4,
+    "headline": "Cuba Is *Bracing* for Possible U.S. Strike With Air-Raid Sirens and School Drills"
+   }
+  },
+  "abc": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "ABC News",
+    "heat": 1.0,
+    "headline": "US warship spotted headed for Cuba"
+   }
+  }
+ },
+ "tiktok_caption": {
+  "text": "Donald Trump: \"We'll be seeing what happens with Cuba over the next period of time.\" Cuba's UN ambassador, Ernesto Soberón Guzmán: \"No one in Cuba is thinking to abandon the country.\" 5 of 19 reports played something down. Full story: litmusreport.com",
+  "hashtags": [
+   "#Cuba",
+   "#Trump",
+   "#USNavy",
+   "#News"
+  ]
+ },
+ "cold_open": {
+  "clip": "/home/user/litmus-meter/pipeline/runs/deepdive-warship-20261226/cut30/co-trump.mp4",
+  "start": 0.0,
+  "secs": 3.5,
+  "label": "Donald Trump, Dec. 24",
+  "source": "Fox News",
+  "caption": "So we'll be seeing what happens with Cuba over the next period of time."
+ },
+ "footage": {
+  "tape": {
+   "clip": "/tmp/ft/cbs-amb.mp4",
+   "url": "https://www.cbsnews.com/video/cuban-un-ambassador-on-potential-us-operation-in-cuba/",
+   "start": 243.5,
+   "secs": 2.8,
+   "focus": 0.49,
+   "trim_bottom": 0.24,
+   "label": "Ernesto Soberón Guzmán, Cuba’s UN ambassador",
+   "source": "CBS News",
+   "caption": "No one in Cuba is thinking to abandon the country."
+  }
+ },
+ "beats": [
+  {
+   "id": "b0",
+   "line": "Is Trump about to order a strike on Cuba?"
+  },
+  {
+   "id": "b1",
+   "line": "Litmus read 19 reports, hot RedState and calm ABC. Ernesto Soberón Guzmán.",
+   "show": [
+    {
+     "stat": "19 reports",
+     "label": "read",
+     "in": "start",
+     "out": "hot-0.1"
+    },
+    {
+     "g": "red",
+     "in": "hot-0.1",
+     "out": "end",
+     "hl": [
+      {
+       "p": "Something Big Is Going Down",
+       "on": "redstate",
+       "kind": "u"
+      }
+     ]
+    },
+    {
+     "g": "wsj",
+     "in": "redstate+0.4",
+     "out": "end"
+    },
+    {
+     "g": "abc",
+     "in": "calm-0.1",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "v1",
+   "bite": "tape",
+   "line": "No one in Cuba is thinking to abandon the country."
+  },
+  {
+   "id": "b2",
+   "line": "Five of 19 played something down. No strike order found.",
+   "show": [
+    {
+     "strip": "5 of 19 reports played something down",
+     "in": "start",
+     "out": "no-0.05"
+    },
+    {
+     "stat": "5 of 19",
+     "label": "played something down",
+     "in": "start",
+     "out": "no-0.05"
+    }
+   ]
+  }
+ ],
+ "closing": {
+  "beat": "b2",
+  "payoff": {
+   "lines": [
+    "No strike",
+    "order found."
+   ],
+   "hot": 1,
+   "in": "no-0.05"
+  },
+  "echo": {
+   "text": "what is not decided",
+   "cite": "Litmus, this morning's page",
+   "in": "no+0.2"
+  }
+ },
+ "signoff": {
+  "line": "Does Donald Trump need Congress first?"
+ }
+}

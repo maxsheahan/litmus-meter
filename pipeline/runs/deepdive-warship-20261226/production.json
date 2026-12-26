@@ -1,0 +1,474 @@
+{
+ "id": "deepdive-warship-2026-12-26",
+ "date": "2026-12-26",
+ "played_down": {
+  "n": 5,
+  "of": 19
+ },
+ "title": {
+  "lines": [
+   "A warship off",
+   "Cuba. What is",
+   "Trump doing?"
+  ]
+ },
+ "event": {
+  "terms": [
+   "Navy warship",
+   "Cuba"
+  ],
+  "why": "object to an attack without Congress"
+ },
+ "page": {
+  "html": "/tmp/dd/dd.html"
+ },
+ "graphics": {
+  "red": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "RedState",
+    "heat": 4.2,
+    "headline": "Is a Cuba Invasion Imminent? New Warship Sighting Hints *Something Big Is Going Down*."
+   }
+  },
+  "wsj": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "The Wall Street Journal",
+    "heat": 2.4,
+    "headline": "Cuba Is *Bracing* for Possible U.S. Strike With Air-Raid Sirens and School Drills"
+   }
+  },
+  "abc": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "ABC News",
+    "heat": 1.0,
+    "headline": "US warship spotted headed for Cuba"
+   }
+  }
+ },
+ "beats": [
+  {
+   "id": "b0",
+   "line": "A warship off Cuba. What is Trump doing?"
+  },
+  {
+   "id": "facts",
+   "who": 4,
+   "line": "On Christmas Eve, a passenger on a holiday cruise filmed a US Navy warship off the coast of Cuba. Trinidad and Tobago says it is pulling its diplomats out of Havana. Trump says he does not want Cuba to have weapons. A Republican and a Democrat in Congress say Cuba is no imminent threat, and object to an attack without Congress.",
+   "show": [
+    {
+     "quote": "Scott Sanfilippo is a retiree. He was aboard the cruise ship MS Volendam and shared his footage of the warship with Reuters.",
+     "in": "start",
+     "out": "start+6.22"
+    },
+    {
+     "quote": "Donald Trump is the president. His administration’s embargo on oil deliveries to Cuba has worsened blackouts there, The Washington Post reports.",
+     "in": "start",
+     "out": "start+6.22"
+    },
+    {
+     "quote": "Ernesto Soberón Guzmán is Cuba’s ambassador to the United Nations. He says Cuba is ready to defend itself and asks for talks.",
+     "in": "start",
+     "out": "start+6.22"
+    },
+    {
+     "quote": "Miguel Díaz-Canel is Cuba’s president. Its military says it has sent snipers and rocket launchers to every municipality; he vows to resist.",
+     "in": "start",
+     "out": "start+6.22"
+    },
+    {
+     "v": "wband",
+     "band": true,
+     "in": "start",
+     "out": "start+6.22"
+    },
+    {
+     "quote": "On Dec. 24 the USS Hershel “Woody” Williams, a Navy expeditionary sea base, was videoed from a cruise ship off the eastern tip of Cuba.",
+     "in": "start+6.22",
+     "out": "start+13.6"
+    },
+    {
+     "quote": "Trinidad and Tobago said it would withdraw its diplomats from Havana over concerns about a possible US military intervention.",
+     "in": "start+6.22",
+     "out": "start+13.6"
+    },
+    {
+     "quote": "Trump said “we don’t want them to have weapons.” Cuba is thought to have drones from Iran and Russia; how advanced is unclear, a source told The Washington Post.",
+     "in": "start+13.6",
+     "out": "end+0.3"
+    },
+    {
+     "quote": "Sen. Bill Cassidy, a Republican, and Rep. Pramila Jayapal, a Democrat, say Cuba poses no imminent threat and object to an attack without Congress.",
+     "in": "start+13.6",
+     "out": "end+0.3"
+    },
+    {
+     "v": "havana",
+     "in": "start+17.2",
+     "out": "start+18.5"
+    }
+   ]
+  },
+  {
+   "id": "cards",
+   "line": "RedState ran hot: something big is going down. The Wall Street Journal: Cuba is bracing. ABC News, calm: US warship spotted.",
+   "show": [
+    {
+     "strip": "How hot it ran",
+     "in": "start",
+     "out": "end"
+    },
+    {
+     "g": "red",
+     "in": "start",
+     "out": "end",
+     "hl": [
+      {
+       "p": "Something Big Is Going Down",
+       "on": "something",
+       "kind": "u"
+      }
+     ]
+    },
+    {
+     "g": "wsj",
+     "in": "wall-0.2",
+     "out": "end",
+     "hl": [
+      {
+       "p": "Bracing",
+       "on": "bracing",
+       "kind": "u"
+      }
+     ]
+    },
+    {
+     "g": "abc",
+     "in": "abc-0.1",
+     "out": "spotted+0.1"
+    },
+    {
+     "v": "shipD",
+     "in": "spotted+0.1",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "turn",
+   "line": "Read only RedState, and you'd think an invasion may be about to start.",
+   "show": [
+    {
+     "v": "shipB",
+     "in": "start",
+     "out": "think-0.1"
+    },
+    {
+     "strip": "From RedState alone, you'd think",
+     "in": "think-0.1",
+     "out": "end+0.3"
+    },
+    {
+     "quote": "An invasion may be about to start.",
+     "in": "think-0.1",
+     "out": "end+0.3"
+    }
+   ]
+  },
+  {
+   "id": "v1",
+   "bite": "trump_bite",
+   "line": "So we'll be seeing what happens with Cuba over the next period of time."
+  },
+  {
+   "id": "count",
+   "line": "Of nineteen, nine say action is being weighed. Five carry pushback in Congress and five played down a fact.",
+   "show": [
+    {
+     "stat": "9 of 19",
+     "label": "Action being weighed",
+     "in": "start",
+     "out": "carry-0.4"
+    },
+    {
+     "v": "helo",
+     "in": "weighed-0.1",
+     "out": "carry-0.4"
+    },
+    {
+     "stat": "5 of 19",
+     "label": "Pushback in Congress",
+     "in": "carry-0.4",
+     "out": "end+0.5"
+    },
+    {
+     "v": "members",
+     "in": "pushback+0.1",
+     "out": "played-0.3"
+    },
+    {
+     "strip": "5 of 19 reports played something down",
+     "in": "played-0.4",
+     "out": "end+0.5"
+    }
+   ]
+  },
+  {
+   "id": "answer",
+   "line": "So what is the US doing? Southern Command says training near Guantanamo Bay. But two officials told ABC News the Pentagon met last week on plans for a possible operation.",
+   "show": [
+    {
+     "v": "shipC",
+     "in": "start",
+     "out": "training-0.1"
+    },
+    {
+     "v": "gitmo",
+     "in": "training-0.1",
+     "out": "but-0.1"
+    },
+    {
+     "strip": "Training, or a plan?",
+     "in": "pentagon-0.1",
+     "out": "end"
+    },
+    {
+     "quote": "Southern Command says it is training near Guantanamo Bay. Two officials told ABC News the Pentagon met last week on plans for a possible operation.",
+     "in": "but-0.43",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "close",
+   "line": "Any order yet? A warship. A plan. No order we can find.",
+   "show": [
+    {
+     "v": "trump_v",
+     "in": "start",
+     "out": "plan-0.1"
+    }
+   ]
+  }
+ ],
+ "loop": {
+  "question": "b0",
+  "answer": "answer",
+  "holds": [
+   "training near Guantanamo Bay"
+  ],
+  "held_fact": "Southern Command says it is training near Guantanamo Bay. Two officials told ABC News the Pentagon met last week on plans for a possible operation."
+ },
+ "footage": {
+  "wband": {
+   "clip": "/tmp/ft/dv-958318.mp4",
+   "url": "https://www.dvidshub.net/video/958318/uss-hershel-woody-williams-esb-4-returns-naval-station-norfolk",
+   "start": 1.0,
+   "secs": 6.0,
+   "label": "USS Hershel “Woody” Williams, 2025",
+   "source": "US Navy",
+   "band": true,
+   "crop": [
+    3840,
+    960,
+    0,
+    450
+   ]
+  },
+  "shipD": {
+   "clip": "/tmp/ft/dv-958318.mp4",
+   "url": "https://www.dvidshub.net/video/958318/uss-hershel-woody-williams-esb-4-returns-naval-station-norfolk",
+   "start": 3.5,
+   "secs": 6.0,
+   "label": "USS Hershel “Woody” Williams, 2025",
+   "source": "US Navy",
+   "focus": 0.5
+  },
+  "shipB": {
+   "clip": "/tmp/ft/dv-958318.mp4",
+   "url": "https://www.dvidshub.net/video/958318/uss-hershel-woody-williams-esb-4-returns-naval-station-norfolk",
+   "start": 15.0,
+   "secs": 6.0,
+   "label": "USS Hershel “Woody” Williams, 2025",
+   "source": "US Navy",
+   "focus": 0.55
+  },
+  "shipC": {
+   "clip": "/tmp/ft/dv-958318.mp4",
+   "url": "https://www.dvidshub.net/video/958318/uss-hershel-woody-williams-esb-4-returns-naval-station-norfolk",
+   "start": 2.0,
+   "secs": 6.0,
+   "label": "USS Hershel “Woody” Williams, 2025",
+   "source": "US Navy",
+   "focus": 0.5
+  },
+  "havana": {
+   "clip": "/tmp/ft/fox-cuba-br.mp4",
+   "url": "https://www.foxnews.com/world/cuba-braces-possible-us-military-strike-air-raid-drills-school-exercises",
+   "start": 39.0,
+   "secs": 4.0,
+   "focus": 0.62,
+   "trim_bottom": 0.26,
+   "label": "Havana, Cuba",
+   "source": "Fox News"
+  },
+  "helo": {
+   "clip": "/tmp/ft/cbs-growing.mp4",
+   "url": "https://www.cbsnews.com/video/growing-concerns-that-trump-could-be-planning-cuba/",
+   "start": 53.0,
+   "secs": 4.0,
+   "focus": 0.55,
+   "trim_bottom": 0.23,
+   "label": "US forces training",
+   "source": "Defense Dept., via CBS News"
+  },
+  "members": {
+   "clip": "/home/user/litmus-meter/pipeline/runs/deepdive-warship-20261226/congress.jpg",
+   "url": "https://unitedstates.github.io/images/congress/450x550/C001075.jpg",
+   "start": 0,
+   "secs": 4.0,
+   "label": "Bill Cassidy and Pramila Jayapal",
+   "source": "Official portraits"
+  },
+  "gitmo": {
+   "clip": "/tmp/ft/cbs-amb.mp4",
+   "url": "https://www.cbsnews.com/video/cuban-un-ambassador-on-potential-us-operation-in-cuba/",
+   "start": 21.2,
+   "secs": 4.0,
+   "focus": 0.5,
+   "trim_bottom": 0.24,
+   "label": "US base, Guantanamo Bay",
+   "source": "CBS News"
+  },
+  "trump_bite": {
+   "clip": "/tmp/ft/fox-trump-w.mp4",
+   "url": "https://www.foxnews.com/world/trump-weighs-iran-cuba-christmas-eve-remarks-following-norad-calls-warns-tehran-better-behave",
+   "start": 41.64,
+   "secs": 3.52,
+   "crop": [
+    513,
+    480,
+    410,
+    60
+   ],
+   "label": "Donald Trump, Dec. 24",
+   "source": "Fox News",
+   "caption": "So we'll be seeing what happens with Cuba over the next period of time."
+  },
+  "trump_v": {
+   "clip": "/tmp/ft/fox-trump-w.mp4",
+   "url": "https://www.foxnews.com/world/trump-weighs-iran-cuba-christmas-eve-remarks-following-norad-calls-warns-tehran-better-behave",
+   "start": 27.6,
+   "secs": 4.0,
+   "crop": [
+    513,
+    480,
+    410,
+    60
+   ],
+   "label": "Donald Trump, Dec. 24",
+   "source": "Fox News"
+  }
+ },
+ "closing": {
+  "beat": "close",
+  "payoff": {
+   "lines": [
+    "A warship.",
+    "A plan.",
+    "No order",
+    "we can find."
+   ],
+   "hot": 2,
+   "in": "plan-0.1"
+  },
+  "echo": {
+   "text": "Trump has not said what comes next",
+   "cite": "Litmus, this morning's page",
+   "in": "plan+0.5"
+  }
+ },
+ "signoff": {
+  "line": "litmus report dot com. Follow Litmus for the facts."
+ },
+ "tiktok_caption": {
+  "text": "Cuba's UN ambassador, Ernesto Soberón Guzmán: \"No one in Cuba is thinking to run away.\" A cruise passenger filmed a US warship off Cuba. Donald Trump: \"We'll be seeing what happens with Cuba.\" 5 of 19 reports played something down. Full story: litmusreport.com",
+  "hashtags": [
+   "#Cuba",
+   "#Trump",
+   "#USNavy",
+   "#News"
+  ]
+ },
+ "thumbnail": {
+  "cards": [
+   {
+    "outlet": "RedState",
+    "heat": 4.2,
+    "headline": "Is a Cuba Invasion Imminent? New Warship Sighting Hints *Something Big Is Going Down*."
+   },
+   {
+    "outlet": "ABC News",
+    "heat": 1.0,
+    "headline": "US warship spotted headed for Cuba"
+   }
+  ],
+  "hook": "One story. 19 reports.",
+  "punch": {
+   "kind": "hook",
+   "why": "the franchise line Max asked for (12-18): one story, many reports; 19 reports on the page"
+  },
+  "theme": "teal",
+  "faces": [
+   {
+    "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-warship-20261226/donald-trump.jpg",
+    "name": "Donald Trump"
+   }
+  ]
+ },
+ "cold_open": {
+  "clip": "/home/user/litmus-meter/pipeline/runs/deepdive-warship-20261226/co-soberon.mp4",
+  "start": 0.0,
+  "secs": 4.85,
+  "label": "Ernesto Soberón Guzmán",
+  "source": "Cuba’s UN ambassador, to CBS News",
+  "caption": "No one in Cuba is thinking to surrender. No one in Cuba is thinking to run away."
+ },
+ "people": [
+  {
+   "name": "Scott Sanfilippo",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-warship-20261226/Scott-Sanfilippo.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Donald Trump",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-warship-20261226/donald-trump.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Ernesto Soberón Guzmán",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-warship-20261226/Ernesto-Soberon-Guzman.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Miguel Díaz-Canel",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-warship-20261226/Miguel-D-az-Canel.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Bill Cassidy",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-warship-20261226/cassidy.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Pramila Jayapal",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-warship-20261226/jayapal.jpg",
+   "name_card": true
+  }
+ ]
+}

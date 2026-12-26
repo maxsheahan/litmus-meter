@@ -1,0 +1,71 @@
+{
+ "mix": {
+  "out": "/home/user/litmus-meter/pipeline/runs/deepdive-warship-20261226/work/final.mp4",
+  "secs": 84.6,
+  "lufs": -14.5,
+  "true_peak": -2.4,
+  "vo": [
+   {
+    "seg": "b0",
+    "at": 1.322,
+    "secs": 3.19
+   },
+   {
+    "seg": "facts",
+    "at": 5.588,
+    "secs": 21.94
+   },
+   {
+    "seg": "cards",
+    "at": 28.723,
+    "secs": 11.33
+   },
+   {
+    "seg": "turn",
+    "at": 41.282,
+    "secs": 4.21
+   },
+   {
+    "seg": "v1",
+    "at": 46.27,
+    "secs": 3.44
+   },
+   {
+    "seg": "count",
+    "at": 50.536,
+    "secs": 8.2
+   },
+   {
+    "seg": "answer",
+    "at": 59.79,
+    "secs": 12.27
+   },
+   {
+    "seg": "close",
+    "at": 73.01,
+    "secs": 5.03
+   },
+   {
+    "seg": "signoff",
+    "at": 78.959,
+    "secs": 4.04
+   }
+  ]
+ },
+ "frame_scan": {
+  "pieces_scanned": 5,
+  "pieces_reused": 12
+ },
+ "sparse_signoff_exempt": true,
+ "sparse_longest": 0.67,
+ "sparse_at": 75.53,
+ "fill_min": 0.005,
+ "format": "1080x1920",
+ "blank_frames": [],
+ "blank_count": 0,
+ "longest_frozen": 1.93,
+ "frozen_at": 79.17,
+ "thumb_vs_opening": 2.28,
+ "polish": [],
+ "fails": []
+}

@@ -1,0 +1,59 @@
+{
+ "spec": "litmus.tiktok-cover/1",
+ "layout": "number",
+ "ground": "orange",
+ "size": [
+  1080,
+  1440
+ ],
+ "sizes": {
+  "n_px": 520,
+  "line_px": 92,
+  "line_lines": 2
+ },
+ "boxes": {
+  "n": [
+   50,
+   276,
+   389,
+   659
+  ],
+  "of": [
+   419,
+   455,
+   819,
+   587
+  ],
+  "line": [
+   70,
+   770,
+   862,
+   970
+  ],
+  "face0": [
+   295,
+   1230,
+   441,
+   1259
+  ],
+  "tag": [
+   690,
+   48,
+   1010,
+   106
+  ]
+ },
+ "text": {
+  "count": {
+   "n": 5,
+   "of": 19
+  },
+  "count_text": "5 of 19 reports played something down.",
+  "line": "reports played something down.",
+  "faces": [
+   "Trump"
+  ]
+ },
+ "tag": "Daily Deep Dive",
+ "dhash": "c574c4747203d2a0d250d098d19866709a48ca80dc523308ca80a40084004a00"
+}

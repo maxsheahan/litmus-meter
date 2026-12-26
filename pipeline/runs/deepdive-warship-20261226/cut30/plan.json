@@ -1,0 +1,193 @@
+{
+ "hot_quote": {
+  "text": "So we'll be seeing what happens with Cuba over the next period of time.",
+  "speaker": "Donald Trump"
+ },
+ "segments": [
+  {
+   "kind": "footage",
+   "source": "cut30/src/fox-trump-1224.mp4",
+   "url": "https://www.foxnews.com/world/trump-weighs-iran-cuba-christmas-eve-remarks-following-norad-calls-warns-tehran-better-behave",
+   "start": 41.64,
+   "end": 45.14,
+   "av_sync": "PASS",
+   "hot_quote": true
+  },
+  {
+   "kind": "narration",
+   "text": "Is Trump about to order a strike on Cuba?",
+   "vo": "cut30/vo/b0.wav",
+   "secs": 4.627,
+   "voiced_for_cut": true
+  },
+  {
+   "kind": "narration",
+   "text": "Litmus read 19 reports, hot RedState and calm ABC. Ernesto Soberón Guzmán.",
+   "vo": "cut30/vo/b1.wav",
+   "secs": 8.593,
+   "voiced_for_cut": true
+  },
+  {
+   "kind": "footage",
+   "source": "cut30/src/cbs-amb.mp4",
+   "url": "https://www.cbsnews.com/video/cuban-un-ambassador-on-potential-us-operation-in-cuba/",
+   "start": 243.5,
+   "end": 246.3,
+   "av_sync": "PASS"
+  },
+  {
+   "kind": "narration",
+   "text": "Five of 19 played something down. No strike order found.",
+   "vo": "cut30/vo/b2.wav",
+   "secs": 5.288,
+   "voiced_for_cut": true
+  },
+  {
+   "kind": "narration",
+   "text": "Does Donald Trump need Congress first?",
+   "vo": "cut30/vo/signoff.wav",
+   "secs": 4.627,
+   "voiced_for_cut": true
+  }
+ ],
+ "beats": [
+  {
+   "id": "cold_open",
+   "kind": "on_camera",
+   "footage": true,
+   "quotes": [
+    "Donald Trump: So we'll be seeing what happens with Cuba over the next period of time."
+   ],
+   "speakers": [
+    "Donald Trump"
+   ]
+  },
+  {
+   "id": "title",
+   "text": "Is Trump about to order a strike on Cuba?",
+   "voiced": true
+  },
+  {
+   "id": "framing",
+   "line": "Litmus read 19 reports."
+  },
+  {
+   "id": "heat_cards",
+   "cards": [
+    {
+     "outlet": "RedState",
+     "lean": "right",
+     "heat": 4.2,
+     "headline": "Is a Cuba Invasion Imminent? New Warship Sighting Hints Something Big Is Going Down."
+    },
+    {
+     "outlet": "The Wall Street Journal",
+     "lean": "center-right",
+     "heat": 2.4,
+     "headline": "Cuba Is Bracing for Possible U.S. Strike With Air-Raid Sirens and School Drills"
+    },
+    {
+     "outlet": "ABC News",
+     "lean": "center-left",
+     "heat": 1.0,
+     "headline": "US warship spotted headed for Cuba"
+    }
+   ]
+  },
+  {
+   "id": "left_out",
+   "text": "No one in Cuba is thinking to abandon the country.",
+   "source": "Ernesto Soberón Guzmán, Cuba's UN ambassador, to CBS News"
+  },
+  {
+   "id": "reveal",
+   "text": "5 of 19 reports played something down"
+  },
+  {
+   "id": "payoff",
+   "text": "No strike order found.",
+   "style": "title",
+   "key_detail": "No strike order"
+  },
+  {
+   "id": "close",
+   "text": "Does Donald Trump need Congress first? litmusreport.com"
+  }
+ ],
+ "anti_patterns": {
+  "D1": "built for 30 s on run.py from Fox News and CBS News clips; no trim of the full video",
+  "D2": "title, body and question voiced fresh into cut30/vo; one bed; graded from stills and a transcript",
+  "D3": "rendered by pipeline/headlines/run.py, same cards and captions as the full video",
+  "D4": "the payoff answers the title: no report we read says a strike has been ordered (Max named no key detail today)",
+  "D5": "framing says 19 reports, reveal says 5 of 19; no other count voiced",
+  "D6": "\"Litmus read 19 reports\" comes before the first heat card",
+  "D7": "the anchor reads the title aloud",
+  "D8": "both sound clips are whole lines from one unbroken shot each, found on the outlets' own pages",
+  "D9": "the eight template beats exactly, in order",
+  "D10": "not posts: Trump speaks on camera at 0:00, so no setup line",
+  "D11": "3.5 s cold open + 26.44 s body = 29.94 s, under the 30 s cap",
+  "D12": "the anchor says Donald Trump's full name in the closing question",
+  "D13": "TikTok cover from tiktok_cover.py render (1080x1440 house layout, Daily Deep Dive tag)"
+ },
+ "production": {
+  "music_beds": 1,
+  "captions": true,
+  "lower_half": "filled",
+  "renderer": "pipeline/headlines/run.py"
+ },
+ "count": {
+  "text": "5 of 19 reports played something down"
+ },
+ "question": "Does Donald Trump need Congress first?",
+ "seconds": 29.94,
+ "music": {
+  "crossfade_s": 0.3
+ },
+ "caption": "Donald Trump: \"We'll be seeing what happens with Cuba over the next period of time.\" Cuba's UN ambassador, Ernesto Soberón Guzmán: \"No one in Cuba is thinking to abandon the country.\" 5 of 19 reports played something down. Full story: litmusreport.com Does Donald Trump need Congress first?\n#Cuba #Trump #USNavy #News\nVideo: Fox News, Dec. 24; CBS News.",
+ "grade": {
+  "letter": "A+",
+  "items": {
+   "hot_quote_at_0": true,
+   "real_footage": true,
+   "length": true,
+   "one_clash": true,
+   "whole_lines": true,
+   "count_from_page": true,
+   "question_end": true,
+   "names": true,
+   "concrete": true,
+   "av_sync": true,
+   "fair": true
+  }
+ },
+ "grade_notes": {
+  "one_clash": "Trump: we'll be seeing what happens with Cuba. Cuba's ambassador: no one is thinking to abandon the country",
+  "whole_lines": "both are whole sentences",
+  "fair": "hot card from the right, calm from the left; both governments heard"
+ },
+ "render_grade": {
+  "letter": "A+",
+  "stills": [
+   "cut30/stills/t0.03.jpg",
+   "cut30/stills/t1.5.jpg",
+   "cut30/stills/t3.4.jpg",
+   "cut30/stills/t4.5.jpg",
+   "cut30/stills/t6.5.jpg",
+   "cut30/stills/t8.3.jpg",
+   "cut30/stills/t9.5.jpg",
+   "cut30/stills/t11.jpg",
+   "cut30/stills/t12.4.jpg",
+   "cut30/stills/t14.jpg",
+   "cut30/stills/t16.jpg",
+   "cut30/stills/t17.9.jpg",
+   "cut30/stills/t19.5.jpg",
+   "cut30/stills/t21.9.jpg",
+   "cut30/stills/t23.4.jpg",
+   "cut30/stills/t25.jpg",
+   "cut30/stills/t26.5.jpg",
+   "cut30/stills/t29.jpg"
+  ],
+  "transcript": "cut30/transcript.txt",
+  "abrupt_starts": []
+ }
+}

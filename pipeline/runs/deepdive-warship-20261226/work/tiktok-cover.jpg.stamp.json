@@ -1,0 +1,59 @@
+{
+ "spec": "litmus.tiktok-cover/1",
+ "layout": "number",
+ "ground": "orange",
+ "size": [
+  1080,
+  1440
+ ],
+ "sizes": {
+  "n_px": 520,
+  "line_px": 72,
+  "line_lines": 3
+ },
+ "boxes": {
+  "n": [
+   50,
+   276,
+   389,
+   659
+  ],
+  "of": [
+   419,
+   455,
+   819,
+   587
+  ],
+  "line": [
+   70,
+   770,
+   1010,
+   1004
+  ],
+  "face0": [
+   295,
+   1230,
+   441,
+   1259
+  ],
+  "tag": [
+   690,
+   48,
+   1010,
+   106
+  ]
+ },
+ "text": {
+  "count": {
+   "n": 5,
+   "of": 19
+  },
+  "count_text": "5 of 19 reports played something down.",
+  "line": "reports played something down. A warship off Cuba. What is Trump doing?",
+  "faces": [
+   "Trump"
+  ]
+ },
+ "tag": "Daily Deep Dive",
+ "dhash": "c574c4747203d2a0d250d098d19866679d58ceaccf40b7534a8ca44084004a00"
+}

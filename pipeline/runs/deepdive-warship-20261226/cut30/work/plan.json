@@ -1,0 +1,424 @@
+{
+ "total": 26.44,
+ "beats_total": 40,
+ "bt": 0.661,
+ "b0": 0.465,
+ "stack": [
+  270,
+  1310
+ ],
+ "x0": 60,
+ "w": 800,
+ "opening": {
+  "end": 4.627,
+  "thumb_t": 4.327,
+  "hook_in": 2.692,
+  "hook_text": "One story. 19 reports."
+ },
+ "segs": {
+  "b0": {
+   "start": 0.0,
+   "vs": 1.322,
+   "end": 4.627,
+   "secs": 2.65,
+   "beats_at": 0
+  },
+  "b1": {
+   "start": 4.627,
+   "vs": 4.927,
+   "end": 13.22,
+   "secs": 7.225,
+   "beats_at": 7
+  },
+  "v1": {
+   "start": 13.22,
+   "vs": 13.22,
+   "end": 16.525,
+   "secs": 2.8,
+   "beats_at": 20
+  },
+  "b2": {
+   "start": 16.525,
+   "vs": 16.825,
+   "end": 21.813,
+   "secs": 4.311,
+   "beats_at": 25
+  },
+  "signoff": {
+   "start": 21.813,
+   "vs": 22.113,
+   "end": 26.44,
+   "secs": 2.508,
+   "beats_at": 33
+  }
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "start": 4.627,
+   "end": 13.22,
+   "items": [
+    {
+     "tin": 4.627,
+     "tout": 7.25,
+     "fx": "up",
+     "center": false,
+     "kind": "stat",
+     "html": "19 reports",
+     "label": "read"
+    },
+    {
+     "tin": 7.25,
+     "tout": 13.22,
+     "fx": "up",
+     "center": false,
+     "kind": "img",
+     "name": "red",
+     "src": "red.png",
+     "w": 800,
+     "h": 328.0,
+     "crop": 0.0,
+     "hls": [
+      {
+       "kind": "u",
+       "x": 506.5,
+       "y": 188.1,
+       "w": 213.0,
+       "h": 44.2,
+       "t": 7.728
+      },
+      {
+       "kind": "u",
+       "x": 31.2,
+       "y": 247.7,
+       "w": 368.8,
+       "h": 44.2,
+       "t": 7.908
+      }
+     ],
+     "minfont": 33.8,
+     "src_w": 1600
+    },
+    {
+     "tin": 8.128,
+     "tout": 13.22,
+     "fx": "up",
+     "center": false,
+     "kind": "img",
+     "name": "wsj",
+     "src": "wsj.png",
+     "w": 800,
+     "h": 349.5,
+     "crop": 0.0,
+     "hls": [],
+     "minfont": 33.8,
+     "src_w": 1600
+    },
+    {
+     "tin": 8.858,
+     "tout": 13.22,
+     "fx": "up",
+     "center": false,
+     "kind": "img",
+     "name": "abc",
+     "src": "abc.png",
+     "w": 800,
+     "h": 209.0,
+     "crop": 0.0,
+     "hls": [],
+     "minfont": 33.8,
+     "src_w": 1600
+    }
+   ]
+  },
+  {
+   "id": "v1",
+   "start": 13.22,
+   "end": 16.525,
+   "items": [
+    {
+     "kind": "clip",
+     "name": "tape",
+     "dir": "footage/01-tape",
+     "tin": 13.22,
+     "tout": 16.525,
+     "from": 0.0,
+     "n": 101,
+     "label": "Ernesto Sober\u00f3n Guzm\u00e1n, Cuba\u2019s UN ambassador",
+     "source": "CBS News",
+     "bite": true,
+     "fx": "none",
+     "center": false
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "start": 16.525,
+   "end": 21.813,
+   "items": [
+    {
+     "tin": 16.525,
+     "tout": 19.529,
+     "fx": "none",
+     "center": false,
+     "kind": "strip",
+     "html": "5 of 19 reports played something down"
+    },
+    {
+     "tin": 16.525,
+     "tout": 19.529,
+     "fx": "none",
+     "center": false,
+     "kind": "stat",
+     "html": "5 of 19",
+     "label": "played something down"
+    }
+   ]
+  }
+ ],
+ "facts_required": false,
+ "length_waiver": null,
+ "polish_required": true,
+ "payoff": {
+  "lines": [
+   "No strike",
+   "order found."
+  ],
+  "hot": 1,
+  "tin": 19.579,
+  "tout": 21.813
+ },
+ "echo": {
+  "html": "what is not decided",
+  "cite": "Litmus, this morning's page",
+  "tin": 19.829,
+  "tout": 21.813
+ },
+ "signoff": {
+  "start": 21.813,
+  "tag": 22.113,
+  "url": 24.721,
+  "dot": 25.021,
+  "lead_end": 24.621
+ },
+ "captions": [
+  {
+   "a": 4.927,
+   "b": 12.152,
+   "t": "Litmus read 19 reports, hot RedState and calm ABC. Ernesto Sober\u00f3n Guzm\u00e1n.",
+   "w": [
+    [
+     "Litmus",
+     4.927,
+     5.556
+    ],
+    [
+     "read",
+     5.556,
+     6.005
+    ],
+    [
+     "19",
+     6.005,
+     6.275
+    ],
+    [
+     "reports,",
+     6.275,
+     7.084
+    ],
+    [
+     "hot",
+     7.35,
+     7.728
+    ],
+    [
+     "RedState",
+     7.728,
+     8.58
+    ],
+    [
+     "and",
+     8.58,
+     8.958
+    ],
+    [
+     "calm",
+     8.958,
+     9.431
+    ],
+    [
+     "ABC.",
+     9.431,
+     9.904
+    ],
+    [
+     "Ernesto",
+     10.309,
+     10.923
+    ],
+    [
+     "Sober\u00f3n",
+     10.923,
+     11.538
+    ],
+    [
+     "Guzm\u00e1n.",
+     11.538,
+     12.152
+    ]
+   ]
+  },
+  {
+   "a": 13.22,
+   "b": 16.02,
+   "t": "No one in Cuba is thinking to abandon the country.",
+   "w": [
+    [
+     "No",
+     13.22,
+     13.385
+    ],
+    [
+     "one",
+     13.385,
+     13.604
+    ],
+    [
+     "in",
+     13.604,
+     13.769
+    ],
+    [
+     "Cuba",
+     13.769,
+     14.044
+    ],
+    [
+     "is",
+     14.044,
+     14.208
+    ],
+    [
+     "thinking",
+     14.208,
+     14.702
+    ],
+    [
+     "to",
+     14.702,
+     14.867
+    ],
+    [
+     "abandon",
+     14.867,
+     15.306
+    ],
+    [
+     "the",
+     15.306,
+     15.526
+    ],
+    [
+     "country.",
+     15.526,
+     16.02
+    ]
+   ]
+  },
+  {
+   "a": 16.825,
+   "b": 19.347,
+   "t": "Five of 19 played something down.",
+   "w": [
+    [
+     "Five",
+     16.825,
+     17.196
+    ],
+    [
+     "of",
+     17.196,
+     17.418
+    ],
+    [
+     "19",
+     17.418,
+     17.641
+    ],
+    [
+     "played",
+     17.641,
+     18.16
+    ],
+    [
+     "something",
+     18.16,
+     18.902
+    ],
+    [
+     "down.",
+     18.902,
+     19.347
+    ]
+   ]
+  },
+  {
+   "a": 22.113,
+   "b": 24.621,
+   "t": "Does Donald Trump need Congress first?",
+   "w": [
+    [
+     "Does",
+     22.113,
+     22.435
+    ],
+    [
+     "Donald",
+     22.435,
+     22.885
+    ],
+    [
+     "Trump",
+     22.885,
+     23.271
+    ],
+    [
+     "need",
+     23.271,
+     23.592
+    ],
+    [
+     "Congress",
+     23.592,
+     24.171
+    ],
+    [
+     "first?",
+     24.171,
+     24.621
+    ]
+   ]
+  }
+ ],
+ "captions_from": 4.627,
+ "faces": [
+  {
+   "name": "Scott Sanfilippo",
+   "src": "faces/sanfilippo.jpg"
+  },
+  {
+   "name": "Donald Trump",
+   "src": "faces/trump.jpg"
+  },
+  {
+   "name": "Ernesto Sober\u00f3n Guzm\u00e1n",
+   "src": "faces/guzm\u00e1n.jpg"
+  },
+  {
+   "name": "Miguel D\u00edaz-Canel",
+   "src": "faces/d\u00edaz-canel.jpg"
+  }
+ ]
+}
