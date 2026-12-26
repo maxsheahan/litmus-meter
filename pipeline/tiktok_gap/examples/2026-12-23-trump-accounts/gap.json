@@ -1,0 +1,46 @@
+{
+ "date": "2026-12-23",
+ "script_ok": "Max OK'd the script 2026-12-23 8:33 AM PT",
+ "clip": {
+  "file": "https://www.tiktok.com/@realdonaldtrump/video/7721890572272815373",
+  "start": 5.5, "secs": 3.5, "y": 400, "still": 1.0,
+  "speaker": "Donald Trump", "source": "@realdonaldtrump on TikTok, Dec. 21",
+  "said": "It'll be worth hundreds of thousands of dollars when you get older."
+ },
+ "missing": {
+  "fact": "$5,800", "condition": "if your family adds nothing",
+  "source": "White House Council of Economic Advisers, August 2025",
+  "url": "https://www.whitehouse.gov/wp-content/uploads/2025/08/Trump-Accounts-Give-the-Next-Generation-a-Jump-Start-on-Saving.pdf",
+  "quote": "$5,800 by age 18 and $18,100 by age 28 if no contributions are made"
+ },
+ "hook": {"top": "Trump: “hundreds of thousands”", "big": "$5,800", "side": "White House\nmath, by 18", "below": "if your family adds nothing"},
+ "scenes": [
+  {"type": "number", "label": "The free money, by itself", "before": "$1,000 at birth", "big": "$5,800", "after": "by age 18",
+   "source": "White House economists, Aug. 2025. Estimate, average returns.", "mark_at": "fifty",
+   "doc": {"pdf": "https://www.whitehouse.gov/wp-content/uploads/2025/08/Trump-Accounts-Give-the-Next-Generation-a-Jump-Start-on-Saving.pdf",
+           "quote": "$5,800 by age 18 and $18,100 by age 28 if no contributions are made"},
+   "line": "Trump's own White House says the government's thousand dollars grows to about fifty-eight hundred by eighteen."},
+  {"type": "number", "label": "If your family adds the max", "color": "teal", "big": "$303,800", "after": "by age 18", "note": "Costs your family about\n$5,000 every year",
+   "source": "White House economists, Aug. 2025. Estimate, average returns.", "big_at": "three", "mark_at": "three",
+   "doc": {"pdf": "https://www.whitehouse.gov/wp-content/uploads/2025/08/Trump-Accounts-Give-the-Next-Generation-a-Jump-Start-on-Saving.pdf",
+           "quote": "$303,800 by age 18 and $1,091,900 by age 28 if maximum contributions are made"},
+   "line": "To reach three hundred thousand, your family has to add the max: about five thousand a year."},
+  {"type": "tally", "text": "said the free $1,000\nbecomes about $5,800",
+   "line": "We read the ten most-viewed TikToks we found. None gave you the fifty-eight hundred."},
+  {"type": "card", "label": "Who gets the $1,000", "top": "Only babies born", "big": "2025–2028",
+   "body": "Born before 2025? You can still have an account. You don't get the $1,000.", "source": "White House economists, Aug. 2025",
+   "line": "And if you're old enough to watch this, you don't get the thousand. It's for babies born twenty twenty-five through twenty twenty-eight."},
+  {"type": "ask", "text": "Did your feed tell you that?", "line": "Did your feed tell you that?"}
+ ],
+ "later_said": "up to $6,000",
+ "caption": {
+  "text": "Donald Trump says a Trump Account will \"be worth hundreds of thousands of dollars when you get older.\" His own White House's math: the free $1,000 grows to about $5,800 by 18 if your family adds nothing. None of the 10 most-viewed TikToks we found said so. Did your feed? litmusreport.com",
+  "hashtags": ["#Trump", "#TrumpAccounts", "#ElonMusk", "#SpaceX", "#Money"]
+ },
+ "cover": {
+  "layout": "quote", "photo": "trump-frame.jpg", "face": {"cx": 341, "top": 160, "chin": 528},
+  "name": "Donald Trump", "role": "On Trump Accounts", "quote": "It'll be worth hundreds of thousands of dollars",
+  "said": "It'll be worth hundreds of thousands of dollars when you get older, and you'll be very thankful.",
+  "tag": "What TikTok left out", "missing": {"lead": "White House math:", "fact": "$5,800 by 18", "note": "if your family adds nothing"}
+ }
+}

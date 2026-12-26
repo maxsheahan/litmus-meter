@@ -1,0 +1,79 @@
+<!DOCTYPE html><meta charset=utf-8><!-- The look of the 12-23 Trump Accounts video, which Max liked (12-26). Every word comes from gap.json through gap_build.py's timeline.json. -->
+<style id=fonts></style><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#0F1014;color:#fff}
+.b{position:absolute;left:0;top:0;width:1080px;height:1920px;visibility:hidden}
+.x{position:absolute;left:60px;width:800px}
+.h{font-family:A;font-weight:900;font-stretch:76%;text-transform:uppercase;line-height:.95}
+.fit{white-space:nowrap;width:max-content}
+.lab{display:inline-block;background:#F07F2A;color:#0F1014;font-family:A;font-weight:900;font-stretch:76%;font-size:46px;line-height:1;padding:10px 18px 12px;text-transform:uppercase;white-space:nowrap}
+.lab.teal{background:#2F7F86;color:#fff}
+.s{font-family:I;font-size:31px;line-height:1.3;color:#d9d3c5}
+.o{color:#F07F2A}.te{color:#7fc3c9}
+.paper{position:absolute;left:60px;top:830px;width:800px;height:430px;overflow:hidden;background:#fff;border-top:12px solid #2F7F86}
+.paper img{position:absolute;left:0;top:0;width:800px;height:418px}.mark{position:absolute;background:rgba(240,127,42,.38);transform-origin:0 0}
+.quote{position:absolute;left:60px;width:800px;background:#EFE6D4;color:#1B1B1F;padding:30px 34px;border-top:12px solid #1E1F22;font-family:N;font-size:52px;line-height:1.14}
+.quote div{font-family:I;font-size:27px;margin-top:16px;color:#2F7F86}
+.tile{height:178px;border-radius:20px;border:5px solid #3a3d45;background:#1b1d23;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:A;font-weight:900;font-size:78px;line-height:.9;color:#F07F2A;overflow:hidden}
+.tile.yes{border-color:#2F7F86;color:#7fc3c9}
+.tile span{font-family:I;font-size:25px;color:#fff;margin-bottom:12px;line-height:1.05;text-align:center}
+#cap{position:absolute;left:60px;width:800px;top:1330px;height:156px;padding:16px 24px;font-family:N;font-size:52px;line-height:62px;background:rgba(20,21,25,.93);border-left:10px solid #E4581E;color:#EFE6D4}
+#cap i{font-style:normal}.bg{position:absolute;top:330px;left:0;width:1080px;height:1920px;object-fit:cover}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,#0F1014 0,#0F1014 400px,rgba(15,16,20,.82) 620px,rgba(15,16,20,.76) 1100px,#0F1014 1700px)}
+.ramp{display:flex;gap:10px;align-items:flex-end}.ramp i{width:34px;border-radius:4px}
+</style><body><div id=scenes></div><div id=cap></div>
+<script>
+const $=(q,r=document)=>r.querySelector(q),cl=x=>Math.min(1,Math.max(0,x)),ez=k=>1-Math.pow(1-cl(k),3);
+const E=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/\n/g,'<br>');
+let TL,L,CH,B=[];
+const H={
+hook:s=>`<img id=vid style="position:absolute;left:0;top:${s.y}px;width:1080px;height:1920px">
+ <div style="position:absolute;inset:0;background:linear-gradient(180deg,#0F1014 0,#0F1014 410px,rgba(15,16,20,.75) 560px,rgba(15,16,20,0) 680px,rgba(15,16,20,0) 1500px,#0F1014 1760px)"></div>
+ <div class=x style="top:272px"><div class="h fit" style="font-size:49px">${E(s.top)}</div>
+ <div class=fit style="display:flex;align-items:flex-end;gap:22px;margin-top:16px"><div class="h o" style="font-size:170px;line-height:.82;white-space:nowrap">${E(s.big)}</div><div class=h style="font-size:50px;line-height:1;white-space:nowrap">${E(s.side)}</div></div>
+ <div class="h fit" style="font-size:50px;margin-top:22px">${E(s.below)}</div></div>`,
+number:s=>`<div class=x style="top:275px"><div class="lab fit ${s.color=='teal'?'teal':''}">${E(s.label)}</div>
+ ${s.before?`<div class="h fit" style="font-size:104px;margin-top:26px">${E(s.before)}</div>`:'<div style="height:26px"></div>'}
+ <div class="h fit pop ${s.color=='teal'?'te':'o'}" style="font-size:240px;line-height:.9">${E(s.big)}</div>
+ <div class="h fit" style="font-size:104px">${E(s.after)}</div>${s.note?`<div class="h fit" style="font-size:62px;margin-top:22px;line-height:1">${E(s.note)}</div>`:''}</div>
+ ${s.doc?.img?`<div class=paper><img src="${s.doc.img}">${s.doc.marks.map(m=>`<div class=mark style="left:${m[0]}px;top:${m[1]}px;width:${m[2]}px;height:${m[3]}px"></div>`).join('')}</div>`:s.doc?`<div class="quote slide" style="top:850px">\u201c${E(s.doc.quote)}\u201d</div>`:''}
+ <div class="x s fit" style="top:1274px;font-size:27px">${E(s.source)}</div>`,
+tally:s=>`<div class=x style="top:275px"><div class=h style="font-size:240px;line-height:.86"><span class=o>${s.n}</span> of ${s.of}</div><div class="h fit" style="font-size:76px;margin-top:16px">${E(s.text)}</div></div>
+ <div class=x style="top:760px;display:grid;grid-template-columns:repeat(5,1fr);gap:18px">${s.tiles.map(t=>`<div class="tile ${t.says?'yes':''}"><span>${E(t.name)}</span>${t.says?'\u2713':'\u2715'}</div>`).join('')}</div>
+ <div class="x s" style="top:1160px;font-size:29px">${E(s.note)}</div>`,
+card:s=>`<img class=bg src="${s.bg}"><div class=shade></div><div class=x style="top:275px"><div class="lab fit">${E(s.label)}</div><div class="h fit" style="font-size:96px;margin-top:28px">${E(s.top)}</div><div class="h o fit pop" style="font-size:172px;line-height:.92">${E(s.big)}</div></div>
+ <div class="quote slide" style="top:790px">${E(s.body)}<div>Source: ${E(s.source)}</div></div>`,
+ask:s=>`<img class=bg src="${s.bg}"><div class=shade></div><div class=x style="top:300px"><div class=h style="font-size:176px;line-height:.9">${E(s.text)}</div>
+ <div class=logo style="margin-top:80px"><div class=ramp><i style="height:60px;background:#C0C9CE"></i><i style="height:80px;background:#B7AE8E"></i><i style="height:100px;background:#C1893C"></i><i style="height:120px;background:#C05A16"></i><i style="height:140px;background:#AD3118"></i><div class=h style="font-size:140px;line-height:.75;margin-left:18px">Litmus</div></div><div style="font-family:I;font-size:52px;margin-top:24px;color:#EFE6D4">litmusreport.com</div></div></div>`};
+async function setData(t){
+ TL=t;L=t.lines;$('#fonts').textContent=t.fonts.map(f=>`@font-face{font-family:${f[0]};src:url(${f[1]})${f[2]||''}}`).join('');
+ await Promise.all(['900 20px A','20px N','20px I'].map(f=>document.fonts.load(f)));
+ $('#scenes').innerHTML=L.map((l,i)=>`<div class=b id=b${i}>${H[l.scene.type](l.scene)}</div>`).join('');B=[...document.querySelectorAll('.b')];
+ // a line too wide for the 800 px safe box is set smaller, never cut
+ for(const e of document.querySelectorAll('.fit')){const w=e.offsetWidth;if(w>800){const k=800/w;for(const c of [e,...e.querySelectorAll('*')]){const f=parseFloat(getComputedStyle(c).fontSize);c.dataset.f=f*k}for(const c of [e,...e.querySelectorAll('*')])if(c.dataset.f)c.style.fontSize=c.dataset.f+'px'}}
+ await Promise.all([...document.images].filter(i=>i.getAttribute('src')).map(i=>i.decode()));
+ CH=[];const probe=document.createElement('div');probe.style.cssText='position:absolute;visibility:hidden;width:742px;font-family:N;font-size:52px;line-height:62px';document.body.append(probe);
+ for(const l of L){let cur=[];for(const w of l.words){probe.textContent=[...cur,w].map(x=>x[0]).join(' ');if(probe.offsetHeight>130){CH.push({w:cur});cur=[]}cur.push(w)}CH.push({w:cur})}
+ CH.forEach(p=>p.a=p.w[0][1])}
+const cue=(l,c,d)=>{if(!c)return l.start+d;const n=c.toLowerCase();return (l.words.find(w=>w[0].toLowerCase().startsWith(n))||[0,l.start+d])[1]};
+async function draw(t){
+ let s=0;for(let i=0;i<L.length;i++)if(t>=L[i].start-(i==1?.12:.06))s=i;
+ B.forEach((b,i)=>b.style.visibility=i==s?'visible':'hidden');
+ const l=L[s],c=l.scene,b=B[s],u=t-l.start;
+ if(c.type=='hook'){const v=$('#vid'),f=Math.min(c.frames-1,Math.floor(t*30+.01));v.src=`clip/${String(f+1).padStart(4,'0')}.jpg`;await v.decode()}
+ const p=$('.pop',b);if(p){const q=ez((t-cue(l,c.big_at,c.type=='card'?.1:.7)+.05)/.25);p.style.opacity=q;p.style.transform=`scale(${1+.25*(1-q)})`;p.style.transformOrigin='0 60%'}
+ b.querySelectorAll('.mark').forEach((m,i)=>m.style.transform=`scaleX(${ez((t-cue(l,c.mark_at||c.big_at,.9)+.2-.45*i)/.6)})`);
+ const sl=$('.slide',b);if(sl){const q=ez((u-.7)/.3);sl.style.opacity=q;sl.style.transform=`translateX(${-60*(1-q)}px)`}
+ b.querySelectorAll('.tile').forEach((e,i)=>{const q=ez((u-.15*i)/.2);e.style.opacity=q;e.style.transform=`scale(${.8+.2*q})`});
+ const g=$('.bg',b);if(g)g.style.transform=`scale(${1.04+u*.006})`;
+ const lo=$('.logo',b);if(lo)lo.style.opacity=ez((t-l.end-.1)/.35);
+ const k=$('#cap');let pg=CH[0];for(const x of CH)if(t>=x.a-.05)pg=x;k.style.visibility=t>L.at(-1).end+.5?'hidden':'visible';
+ k.innerHTML=pg.w.map(w=>`<i style="opacity:${t>=w[1]-.04?1:0}">${E(w[0])}</i>`).join(' ')}
+// text outside the safe box (x 60-860, y 270-1500) at the moment drawn
+function outside(){const o=[],w=document.createTreeWalker(document.body,4);while(w.nextNode()){const n=w.currentNode,e=n.parentElement;if(!n.textContent.trim()||e.tagName=='SCRIPT'||getComputedStyle(e).visibility!='visible')continue;
+ const r=document.createRange();r.selectNodeContents(n);const q=r.getBoundingClientRect(),y=e.closest('div').getBoundingClientRect();if(q.right>863||q.left<58||y.top<262||y.bottom>1502)o.push(n.textContent.trim().slice(0,40)+` [${q.left|0}-${q.right|0}, ${y.top|0}-${y.bottom|0}]`)}
+ for(const b of B)if(b.style.visibility=='visible'){const k=[...b.querySelectorAll('.quote,.paper,.x')].map(e=>[e,e.getBoundingClientRect()]).filter(x=>x[1].height);
+  for(let i=0;i<k.length;i++)for(let j=i+1;j<k.length;j++)if(k[i][1].bottom>k[j][1].top+6&&k[j][1].bottom>k[i][1].top+6)o.push(`"${k[i][0].textContent.trim().slice(0,24)}" runs into "${k[j][0].textContent.trim().slice(0,24)||'the picture'}"`);
+  for(const x of k)if(x[1].bottom>1326)o.push(`"${x[0].textContent.trim().slice(0,30)}" runs into the captions`)}
+ return o}
+</script>
