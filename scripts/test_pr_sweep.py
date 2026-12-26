@@ -84,6 +84,42 @@ class Branches(unittest.TestCase):
         self.assertFalse(f(name="main"))
 
 
+class FakeGh:
+    """One recent branch whose compare call fails with `err`."""
+    repo, dry = "o/r", True
+
+    def __init__(self, err):
+        self.err = err
+
+    def has_ci(self):
+        return True
+
+    def open_prs(self):
+        return []
+
+    def api(self, path, ok_fail=False, **k):
+        assert ok_fail and "/compare/" in path
+        return None, self.err
+
+    def get_json(self, path, **k):
+        if "/branches" in path:
+            return [{"name": "claude/mac-ask", "commit": {"sha": "abc"}}]
+        if "/commits/" in path:
+            return {"commit": {"committer": {"date": NOW.isoformat()}}}
+        return [] if "/pulls" in path else {"default_branch": "main"}
+
+
+class UnrelatedBranch(unittest.TestCase):
+    """12-24 and 12-25: claude/mac-ask shares no history with main, and the daily report died on it."""
+
+    def test_report_survives_it(self):
+        ps.run_report(FakeGh('{"message":"No common ancestor between main and claude/mac-ask."}'), NOW)
+
+    def test_any_other_failure_is_still_loud(self):
+        with self.assertRaises(RuntimeError):
+            ps.run_report(FakeGh("HTTP 502"), NOW)
+
+
 class Report(unittest.TestCase):
     def test_text(self):
         t = ps.build_report("o/r", NOW, [(pr(), ["red: lint"])], [("feat", 3, NOW)], [pr(number=9, title="Done")])

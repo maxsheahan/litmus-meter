@@ -287,7 +287,12 @@ def run_report(gh, now):
         last = parse_ts(commit["commit"]["committer"]["date"])
         if now - last > ORPHAN_WINDOW:  # cheap filter first: most branches are old
             return None
-        cmp_ = gh.get_json(f"repos/{gh.repo}/compare/{default}...{name}?per_page=1")
+        out, err = gh.api(f"repos/{gh.repo}/compare/{default}...{name}?per_page=1", ok_fail=True)
+        if out is None:
+            if "No common ancestor" in err:  # a mailbox branch such as claude/mac-ask: it can never become a PR
+                return None
+            raise RuntimeError(f"compare {default}...{name} failed: {err[:300]}")
+        cmp_ = json.loads(out)
         if not is_orphan_branch(name, default, cmp_["ahead_by"], last, now, False, False):
             return None
         prs_for = gh.get_json(f"repos/{gh.repo}/pulls?state=all&head={owner}:{name}&per_page=100")

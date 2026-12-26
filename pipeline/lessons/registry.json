@@ -3271,6 +3271,113 @@
     "paper"
    ],
    "note": "FIRECRAWL_API_KEY was missing in the paper's environment on 12-19, 12-20 and 12-24; the project's own environment has it. Only Max can add it"
+  },
+  {
+   "id": "2026-12-25-when-reports-disagree-about-what-a-speaker-meant",
+   "title": "When reports disagree about what a speaker meant, the recording settles it",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "litmus-client/src/components/deepdive/deepDiveSkill.ts",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "litmus-client/src/gates/deepDiveSkill.gate.test.ts",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "plugins/litmus/skills/deep-dive/SKILL.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "deep-dive",
+    "paper"
+   ],
+   "note": "tapeProblems refuses a page from 12-26 on that says reports disagree about a speaker's words with no tape record; it catches the usual wordings, not every one, and does not read the story summary on Latest"
+  },
+  {
+   "id": "2026-12-25-the-independent-played-down-check-runs-before-the",
+   "title": "The independent played-down check runs before the paper is built, never after it is live",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/carried-check-gate.mjs",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/carried-check-gate-test.mjs",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "paper",
+    "scoring"
+   ],
+   "note": "build-daily-site.sh refuses the paper until every played-down call has a verdict; from 7:45 AM PT it prints an ALERT line instead of holding the paper"
+  },
+  {
+   "id": "2026-12-25-the-daily-pull-request-report-survives-a-branch",
+   "title": "The daily pull request report survives a branch with no shared history",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "scripts/pr_sweep.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "scripts/test_pr_sweep.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "scripts/test_pr_sweep.py",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "ops"
+   ],
+   "note": "the litmus-private report crashed on claude/mac-ask on 12-24 and 12-25; merging was not affected"
+  },
+  {
+   "id": "2026-12-25-known-gap-not-a-rule-a-correction-merged",
+   "title": "Known gap, not a rule: a correction merged after the paper is frozen leaves the live page wrong",
+   "strength": "gap",
+   "enforcers": [],
+   "applies_to": [
+    "paper",
+    "site"
+   ],
+   "note": "12-25: merged 5:09 AM, paper froze 4:59; publishing it needs Max's word and his card was unanswered at 9:50 PM"
+  },
+  {
+   "id": "2026-12-25-known-gap-not-a-rule-a-deep-dive",
+   "title": "Known gap, not a rule: a Deep Dive that names someone with no photo gets no full video",
+   "strength": "gap",
+   "enforcers": [],
+   "applies_to": [
+    "deep-dive",
+    "videos"
+   ],
+   "note": "the face check refuses a named person with no photo; the 12-25 card was withdrawn unanswered"
+  },
+  {
+   "id": "2026-12-25-known-gap-not-a-rule-the-socials-report",
+   "title": "Known gap, not a rule: the socials report misses a TikTok whose caption shares one word with the YouTube title",
+   "strength": "gap",
+   "enforcers": [],
+   "applies_to": [
+    "socials"
+   ],
+   "note": "12-25: the Cuba clip (245 views) showed no clear match; TikTok's list cuts captions short"
   }
  ]
 }
