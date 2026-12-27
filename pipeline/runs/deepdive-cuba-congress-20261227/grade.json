@@ -1,0 +1,156 @@
+{
+ "video_sha256": "5ad0786bcddacf7fecb22d2a0200c32d39e9316d6ea2208f37dd81488f21aafd",
+ "rows": {
+  "1": {
+   "row": "Cold open",
+   "score": 2,
+   "evidence": "0:00 Mike Waltz on camera, 0:04 the title card (the thumbnail) names Trump, 0:08.6 Just the facts; nothing before it"
+  },
+  "2": {
+   "row": "Spine",
+   "score": 2,
+   "evidence": "Asked at 0:05 (Has Trump made the case for a Cuba strike?), answered at 1:08 to 1:18 (on Christmas Eve he said we don't know if they are making weapons), closed at 1:21 with Cassidy's zero effort beside it"
+  },
+  "3": {
+   "row": "Setup",
+   "score": 2,
+   "evidence": "0:49 'Read only Fox News on Waltz, and you'd think Cuba's government is shaky. You'd miss the pushback in Congress', with the page's own Fox line on screen"
+  },
+  "4": {
+   "row": "The turn",
+   "score": 2,
+   "evidence": "1:13 Trump's own Christmas Eve words about weapons, shown as the quote card as the anchor says them"
+  },
+  "5": {
+   "row": "Hot-to-cold",
+   "score": 2,
+   "evidence": "0:38 to 0:48 New York Post 4.4, The Daily Beast 4.1 and The Hill 1.2 on screen together; 'ran hot' and 'stayed calm' voiced"
+  },
+  "6": {
+   "row": "The count",
+   "score": 2,
+   "evidence": "1:01 'Twenty-one of thirty-nine carry Cassidy's zero effort point. Ten played something down', shown as 21 of 39 and 10 of 39 reports played something down"
+  },
+  "7": {
+   "row": "Quotes readable",
+   "score": 2,
+   "evidence": "plan step passed every dwell; the 29-word fact is up 8.6 s not counting the Capitol clip over it"
+  },
+  "8": {
+   "row": "Intro",
+   "score": 2,
+   "evidence": "checks.json thumb_vs_opening clean; the theme starts at the clip's end and the title builds in the thumbnail design"
+  },
+  "9": {
+   "row": "Outro",
+   "score": 2,
+   "evidence": "1:21 payoff in title type with 'No report we read says a strike is ordered' under it, then the voiced sign-off over the outro card, then the opening shot"
+  },
+  "10": {
+   "row": "Density",
+   "score": 2,
+   "evidence": "checks.json sparse_longest 0.57 s after two rebuilds of the closing beat"
+  },
+  "11": {
+   "row": "TikTok format",
+   "score": 2,
+   "evidence": "1080x1920, 89.9 s, render.mjs measured 50 layouts inside the safe box"
+  },
+  "12": {
+   "row": "Motion",
+   "score": 2,
+   "evidence": "checks.json longest_frozen under 2.4 s, no blank frames; the sign-off was rewritten because the first version sat still 2.9 s"
+  },
+  "13": {
+   "row": "Voice",
+   "score": 2,
+   "evidence": "The anchor narrates in sentences; only the counts are voiced as numbers; the title names Trump"
+  },
+  "14": {
+   "row": "Accuracy",
+   "score": 2,
+   "evidence": "check_production PASS against the page built from this morning's data file (sha256 e71b6130...)"
+  },
+  "15": {
+   "row": "Fairness",
+   "score": 2,
+   "evidence": "One hot card from the right (New York Post) and one from the left (The Daily Beast); Republican and Democrat both heard or named; the UN ambassador is quoted in his own words"
+  },
+  "16": {
+   "row": "Ending line",
+   "score": 2,
+   "evidence": "Last spoken story line is 'Trump: we don't know'; only the sign-off follows"
+  },
+  "17": {
+   "row": "Audio",
+   "score": 2,
+   "evidence": "-14.6 LUFS, peak -2.4 dBFS, tail set by plan.py; the opening clip's own room tone fades under the theme. Measured, not listened to"
+  },
+  "18": {
+   "row": "Thumbnail",
+   "score": 2,
+   "evidence": "Two word-for-word headlines, hook strip 'One story. 39 reports.' is 22 characters, nothing cropped on thumb.jpg"
+  },
+  "19": {
+   "row": "Humor / punch",
+   "score": 2,
+   "evidence": "Serious story, no joke forced; the punch is the contradiction, zero effort against we don't know"
+  },
+  "20": {
+   "row": "Loop",
+   "score": 2,
+   "evidence": "The last frame returns to Waltz, the opening shot"
+  },
+  "21": {
+   "row": "Sharp captures",
+   "score": 2,
+   "evidence": "polish crisp_problems clean; cards are 1600 px captures, read at full size"
+  },
+  "22": {
+   "row": "Facts card",
+   "score": 2,
+   "evidence": "Dark card, orange tab, faces beside the four who lines, two facts a screen"
+  },
+  "23": {
+   "row": "No flashing",
+   "score": 2,
+   "evidence": "lint_timeline and flash_problems clean on the final plan"
+  },
+  "24": {
+   "row": "Beat after the hook",
+   "score": 2,
+   "evidence": "polish hook_gap_problems clean: the first facts line starts 0.9 s after the hook ends"
+  },
+  "25": {
+   "row": "Music once",
+   "score": 2,
+   "evidence": "polish music_problems clean: one onset after the cold open"
+  },
+  "26": {
+   "row": "Faces and names",
+   "score": 2,
+   "evidence": "Cassidy, Trump, Diaz-Canel and Waltz have faces beside their lines; Gallego is on camera with his name on screen"
+  },
+  "27": {
+   "row": "TikTok cover",
+   "score": 2,
+   "evidence": "House layout: Waltz whole from the opening clip, his own words, the title question. tiktok_cover ok. A first split cover was refused as too close to the 12-23 one and replaced"
+  },
+  "28": {
+   "row": "Footage earns its place",
+   "score": 2,
+   "evidence": "The ship on the warship lines, US forces on 'the military says it is training nearby', Havana on the fuel cutoff, the Capitol on the war powers vote, Waltz on 'Read only Fox News on Waltz', Gallego's 'Who asked for this? Nobody', Trump on Dec. 24 as his words are read. Three clips were moved to get there"
+  },
+  "29": {
+   "row": "Open question",
+   "score": 2,
+   "evidence": "Has the case been made is what a stranger would ask with a warship off Cuba; the answer comes at 1:13 from Trump himself, and it is that he does not know"
+  },
+  "30": {
+   "row": "Alive",
+   "score": 2,
+   "evidence": "Seen in order from stills every 0.7 to 0.8 s, the transcript and the timeline, not by ear: nine shots and a moving strip after the title, no still picture over 6 s, cuts on the theme's beat"
+  }
+ },
+ "checks": "work/checks.json"
+}

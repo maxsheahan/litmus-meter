@@ -1,0 +1,71 @@
+{
+ "mix": {
+  "out": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-congress-20261227/work/final.mp4",
+  "secs": 85.93,
+  "lufs": -14.6,
+  "true_peak": -2.4,
+  "vo": [
+   {
+    "seg": "b0",
+    "at": 1.322,
+    "secs": 2.7
+   },
+   {
+    "seg": "facts",
+    "at": 4.927,
+    "secs": 28.04
+   },
+   {
+    "seg": "cards",
+    "at": 34.011,
+    "secs": 9.35
+   },
+   {
+    "seg": "turn",
+    "at": 44.587,
+    "secs": 7.19
+   },
+   {
+    "seg": "v1",
+    "at": 52.88,
+    "secs": 3.6
+   },
+   {
+    "seg": "count",
+    "at": 57.146,
+    "secs": 6.36
+   },
+   {
+    "seg": "answer",
+    "at": 64.417,
+    "secs": 8.68
+   },
+   {
+    "seg": "close",
+    "at": 74.332,
+    "secs": 5.05
+   },
+   {
+    "seg": "signoff",
+    "at": 80.281,
+    "secs": 3.6
+   }
+  ]
+ },
+ "frame_scan": {
+  "pieces_scanned": 3,
+  "pieces_reused": 15
+ },
+ "sparse_signoff_exempt": true,
+ "sparse_longest": 0.57,
+ "sparse_at": 76.47,
+ "fill_min": 0.005,
+ "format": "1080x1920",
+ "blank_frames": [],
+ "blank_count": 0,
+ "longest_frozen": 2.27,
+ "frozen_at": 77.7,
+ "thumb_vs_opening": 2.25,
+ "polish": [],
+ "fails": []
+}

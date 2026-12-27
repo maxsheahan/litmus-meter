@@ -1,0 +1,195 @@
+{
+ "hot_quote": {
+  "text": "Please do not go to war in Cuba.",
+  "speaker": "Ruben Gallego"
+ },
+ "segments": [
+  {
+   "kind": "footage",
+   "source": "cut30/src/gallego.mp4",
+   "url": "https://x.com/RubenGallego/status/2136986945653776575",
+   "start": 55.85,
+   "end": 58.9,
+   "hot_quote": true,
+   "av_sync": "PASS"
+  },
+  {
+   "kind": "narration",
+   "text": "Has Trump made the case to strike Cuba?",
+   "vo": "cut30/vo/b0.wav",
+   "secs": 4.627,
+   "voiced_for_cut": true
+  },
+  {
+   "kind": "narration",
+   "text": "Litmus read 39 reports: hot New York Post, calm Hill. Mike Waltz.",
+   "vo": "cut30/vo/b1.wav",
+   "secs": 7.271,
+   "voiced_for_cut": true
+  },
+  {
+   "kind": "footage",
+   "source": "cut30/src/waltz.mp4",
+   "url": "https://x.com/USAmbUN/status/2136809267663347995",
+   "start": 111.72,
+   "end": 114.364,
+   "av_sync": "PASS"
+  },
+  {
+   "kind": "narration",
+   "text": "Ten of 39 played something down. Making weapons? Trump: we don't know.",
+   "vo": "cut30/vo/b2.wav",
+   "secs": 6.61,
+   "voiced_for_cut": true
+  },
+  {
+   "kind": "narration",
+   "text": "Is Ruben Gallego right, or Trump?",
+   "vo": "cut30/vo/signoff.wav",
+   "secs": 4.627,
+   "voiced_for_cut": true
+  }
+ ],
+ "beats": [
+  {
+   "id": "cold_open",
+   "kind": "on_camera",
+   "footage": true,
+   "quotes": [
+    "Ruben Gallego: Please do not go to war in Cuba."
+   ],
+   "speakers": [
+    "Ruben Gallego"
+   ]
+  },
+  {
+   "id": "title",
+   "text": "Has Trump made the case to strike Cuba?",
+   "voiced": true
+  },
+  {
+   "id": "framing",
+   "line": "Litmus read 39 reports."
+  },
+  {
+   "id": "heat_cards",
+   "cards": [
+    {
+     "outlet": "New York Post",
+     "lean": "right",
+     "heat": 4.4,
+     "headline": "White House warns Cuba’s communist regime ‘falling apart’ — as US Navy warship spotted off nation’s coast"
+    },
+    {
+     "outlet": "The Daily Beast",
+     "lean": "left",
+     "heat": 4.1,
+     "headline": "Former MAGA Darling Skewers Trump Goon’s Cuba ‘Propaganda’"
+    },
+    {
+     "outlet": "The Hill",
+     "lean": "center",
+     "heat": 1.2,
+     "headline": "US raises pressure on Cuba amid signs of possible military action"
+    }
+   ]
+  },
+  {
+   "id": "left_out",
+   "text": "The regime is losing its footing.",
+   "source": "Mike Waltz, US ambassador to the UN, on X; the page finds his remarks in 19 of the reports and missing from the rest"
+  },
+  {
+   "id": "reveal",
+   "text": "10 of 39 reports played something down"
+  },
+  {
+   "id": "payoff",
+   "text": "Making weapons? Trump: we don't know.",
+   "style": "title",
+   "key_detail": "we don't know"
+  },
+  {
+   "id": "close",
+   "text": "Is Ruben Gallego right, or Trump? litmusreport.com"
+  }
+ ],
+ "anti_patterns": {
+  "D1": "built for 30 s on run.py from both officials' own X videos; no trim of the full video",
+  "D2": "title, body and question voiced fresh into cut30/vo; one bed; graded from stills and a transcript",
+  "D3": "rendered by pipeline/headlines/run.py, same cards and captions as the full video",
+  "D4": "the payoff answers the title in Trump's own words to NBC News (Max named no key detail today)",
+  "D5": "framing says 39 reports, reveal says 10 of 39; no other count voiced or shown",
+  "D6": "\"Litmus read 39 reports\" comes before the first heat card",
+  "D7": "the anchor reads the title aloud",
+  "D8": "both clips are the speakers' own posts, whole files downloaded once",
+  "D9": "the eight template beats, in order",
+  "D10": "not text posts: Gallego speaks on camera at 0:00, so no setup line",
+  "D11": "3.05 s cold open + 25.78 s body = 28.83 s, under the 30 s cap",
+  "D12": "the anchor says Ruben Gallego's full name in the closing question and Mike Waltz's before his clip",
+  "D13": "TikTok cover from tiktok_cover.py render (1080x1440 house layout, Daily Deep Dive tag)"
+ },
+ "production": {
+  "music_beds": 1,
+  "captions": true,
+  "lower_half": "filled",
+  "renderer": "pipeline/headlines/run.py"
+ },
+ "count": {
+  "text": "10 of 39 reports played something down"
+ },
+ "question": "Is Ruben Gallego right, or Trump?",
+ "seconds": 28.83,
+ "music": {
+  "crossfade_s": 0.3
+ },
+ "caption": "Sen. Ruben Gallego: \"Please do not go to war in Cuba.\" UN ambassador Mike Waltz: \"The regime is losing its footing.\" Donald Trump on weapons there: \"We don't know.\" 10 of 39 reports played something down. Full story: litmusreport.com Is Ruben Gallego right, or Trump?\n#Cuba #Trump #Gallego #News\nVideo: Sen. Ruben Gallego on X; US Mission to the UN on X, Dec. 26.",
+ "grade": {
+  "letter": "A+",
+  "items": {
+   "hot_quote_at_0": true,
+   "real_footage": true,
+   "length": true,
+   "one_clash": true,
+   "whole_lines": true,
+   "count_from_page": true,
+   "question_end": true,
+   "names": true,
+   "concrete": true,
+   "av_sync": true,
+   "fair": true
+  }
+ },
+ "grade_notes": {
+  "one_clash": "Gallego: do not go to war in Cuba. Waltz: the regime is losing its footing",
+  "whole_lines": "both are whole sentences",
+  "fair": "hot cards from the right and the left; a Democrat and the administration each heard on camera"
+ },
+ "render_grade": {
+  "letter": "A+",
+  "stills": [
+   "cut30/stills/t0.03.jpg",
+   "cut30/stills/t1.5.jpg",
+   "cut30/stills/t2.9.jpg",
+   "cut30/stills/t4.5.jpg",
+   "cut30/stills/t6.5.jpg",
+   "cut30/stills/t8.3.jpg",
+   "cut30/stills/t9.5.jpg",
+   "cut30/stills/t11.5.jpg",
+   "cut30/stills/t13.5.jpg",
+   "cut30/stills/t14.8.jpg",
+   "cut30/stills/t15.6.jpg",
+   "cut30/stills/t17.jpg",
+   "cut30/stills/t18.jpg",
+   "cut30/stills/t19.5.jpg",
+   "cut30/stills/t21.jpg",
+   "cut30/stills/t22.5.jpg",
+   "cut30/stills/t24.jpg",
+   "cut30/stills/t25.5.jpg",
+   "cut30/stills/t27.jpg",
+   "cut30/stills/t28.6.jpg"
+  ],
+  "transcript": "cut30/transcript.txt",
+  "abrupt_starts": []
+ }
+}

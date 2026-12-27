@@ -1,0 +1,230 @@
+{
+ "id": "deepdive-cuba-congress-dd30-2026-12-27",
+ "date": "2026-12-27",
+ "played_down": {
+  "n": 10,
+  "of": 39
+ },
+ "title": {
+  "lines": [
+   "Has Trump made",
+   "the case to",
+   "strike Cuba?"
+  ]
+ },
+ "event": {
+  "terms": [
+   "strike",
+   "Cuba"
+  ],
+  "why": "strike Cuba"
+ },
+ "page": {
+  "html": "/tmp/dd/dd.html"
+ },
+ "graphics": {
+  "nyp": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "New York Post",
+    "heat": 4.4,
+    "headline": "White House warns Cuba’s communist regime ‘*falling apart*’ — as US Navy warship spotted off nation’s coast"
+   }
+  },
+  "bst": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "The Daily Beast",
+    "heat": 4.1,
+    "headline": "Former MAGA Darling Skewers Trump *Goon’s* Cuba ‘Propaganda’"
+   }
+  },
+  "hil": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "The Hill",
+    "heat": 1.2,
+    "headline": "US raises pressure on Cuba amid signs of possible military action"
+   }
+  }
+ },
+ "beats": [
+  {
+   "id": "b0",
+   "line": "Has Trump made the case to strike Cuba?"
+  },
+  {
+   "id": "b1",
+   "line": "Litmus read 39 reports: hot New York Post, calm Hill. Mike Waltz.",
+   "show": [
+    {
+     "stat": "39 reports",
+     "label": "read",
+     "in": "start",
+     "out": "hot-0.1"
+    },
+    {
+     "g": "nyp",
+     "in": "hot-0.1",
+     "out": "end",
+     "hl": [
+      {
+       "p": "falling apart",
+       "on": "york",
+       "kind": "u"
+      }
+     ]
+    },
+    {
+     "g": "bst",
+     "in": "york+0.3",
+     "out": "end"
+    },
+    {
+     "g": "hil",
+     "in": "calm-0.1",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "v1",
+   "bite": "waltz",
+   "line": "The regime is losing its footing."
+  },
+  {
+   "id": "b2",
+   "line": "Ten of 39 played something down. Making weapons? Trump: we don't know.",
+   "show": [
+    {
+     "strip": "10 of 39 reports played something down",
+     "in": "start",
+     "out": "making-0.05"
+    },
+    {
+     "stat": "10 of 39",
+     "label": "played something down",
+     "in": "start",
+     "out": "making-0.05"
+    }
+   ]
+  }
+ ],
+ "footage": {
+  "waltz": {
+   "clip": "/tmp/ft/waltz.mp4",
+   "url": "https://x.com/USAmbUN/status/2136809267663347995",
+   "start": 111.72,
+   "secs": 2.56,
+   "crop": [
+    1148,
+    2040,
+    1548,
+    62
+   ],
+   "label": "Mike Waltz, Dec. 26",
+   "source": "US Mission to the UN",
+   "caption": "The regime is losing its footing."
+  }
+ },
+ "closing": {
+  "beat": "b2",
+  "payoff": {
+   "lines": [
+    "Making",
+    "weapons?",
+    "Trump: we",
+    "don't know."
+   ],
+   "hot": 3,
+   "in": "making-0.05"
+  },
+  "echo": {
+   "text": "We don’t know if they are making weapons or anything",
+   "cite": "Trump, to NBC News, Dec. 24",
+   "in": "making+0.1"
+  }
+ },
+ "tiktok_caption": {
+  "text": "Sen. Ruben Gallego: \"Please do not go to war in Cuba.\" UN ambassador Mike Waltz: \"The regime is losing its footing.\" Donald Trump on weapons there: \"We don't know.\" 10 of 39 reports played something down. Full story: litmusreport.com",
+  "hashtags": [
+   "#Cuba",
+   "#Trump",
+   "#Gallego",
+   "#News"
+  ]
+ },
+ "thumbnail": {
+  "cards": [
+   {
+    "outlet": "New York Post",
+    "heat": 4.4,
+    "headline": "White House warns Cuba’s communist regime ‘*falling apart*’ — as US Navy warship spotted off nation’s coast"
+   },
+   {
+    "outlet": "The Daily Beast",
+    "heat": 4.1,
+    "headline": "Former MAGA Darling Skewers Trump *Goon’s* Cuba ‘Propaganda’"
+   }
+  ],
+  "hook": "One story. 39 reports.",
+  "punch": {
+   "kind": "hook",
+   "why": "the franchise line Max asked for (12-18): one story, many reports; 39 reports on the page"
+  },
+  "theme": "teal",
+  "faces": [
+   {
+    "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-congress-20261227/donald-trump.jpg",
+    "name": "Donald Trump"
+   }
+  ]
+ },
+ "tiktok_cover": {
+  "layout": "quote",
+  "role": "Arizona senator, on X",
+  "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-congress-20261227/cut30/G000574.jpg",
+  "name": "Ruben Gallego",
+  "source": "On X, Dec. 26",
+  "quote": "Please do not go to war in Cuba.",
+  "said": "Please do not go to war in Cuba.",
+  "question": "Has Trump made the case to strike Cuba?"
+ },
+ "cold_open": {
+  "clip": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-congress-20261227/cut30/co-gallego.mp4",
+  "start": 0.13,
+  "secs": 3.05,
+  "label": "Ruben Gallego, Dec. 26",
+  "source": "Arizona senator, on X",
+  "caption": "Please do not go to war in Cuba."
+ },
+ "people": [
+  {
+   "name": "Bill Cassidy",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-congress-20261227/C001075.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Donald Trump",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-congress-20261227/donald-trump.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Miguel Díaz-Canel",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-congress-20261227/Miguel-D-az-Canel.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Mike Waltz",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-congress-20261227/Mike-Waltz.jpg",
+   "name_card": true
+  }
+ ],
+ "format": "dd30",
+ "signoff": {
+  "line": "Is Ruben Gallego right, or Trump?"
+ }
+}

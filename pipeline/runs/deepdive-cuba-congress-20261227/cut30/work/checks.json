@@ -1,0 +1,51 @@
+{
+ "mix": {
+  "out": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-congress-20261227/cut30/work/final.mp4",
+  "secs": 25.77,
+  "lufs": -14.6,
+  "true_peak": -2.5,
+  "vo": [
+   {
+    "seg": "b0",
+    "at": 1.322,
+    "secs": 2.4
+   },
+   {
+    "seg": "b1",
+    "at": 4.927,
+    "secs": 6.03
+   },
+   {
+    "seg": "v1",
+    "at": 11.898,
+    "secs": 2.56
+   },
+   {
+    "seg": "b2",
+    "at": 14.842,
+    "secs": 5.81
+   },
+   {
+    "seg": "signoff",
+    "at": 21.452,
+    "secs": 2.6
+   }
+  ]
+ },
+ "frame_scan": {
+  "pieces_scanned": 6,
+  "pieces_reused": 0
+ },
+ "sparse_signoff_exempt": true,
+ "sparse_longest": 0.2,
+ "sparse_at": 17.8,
+ "fill_min": 0.005,
+ "format": "1080x1920",
+ "blank_frames": [],
+ "blank_count": 0,
+ "longest_frozen": 2.1,
+ "frozen_at": 19.03,
+ "thumb_vs_opening": 2.23,
+ "polish": [],
+ "fails": []
+}

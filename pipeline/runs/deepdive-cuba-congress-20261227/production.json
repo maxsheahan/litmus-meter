@@ -1,0 +1,454 @@
+{
+ "id": "deepdive-cuba-congress-2026-12-27",
+ "date": "2026-12-27",
+ "played_down": {
+  "n": 10,
+  "of": 39
+ },
+ "title": {
+  "lines": [
+   "Has Trump made",
+   "the case for",
+   "a Cuba strike?"
+  ]
+ },
+ "event": {
+  "terms": [
+   "strike",
+   "Cuba"
+  ],
+  "why": "a strike needs approval from Congress"
+ },
+ "page": {
+  "html": "/tmp/dd/dd.html"
+ },
+ "graphics": {
+  "nyp": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "New York Post",
+    "heat": 4.4,
+    "headline": "White House warns Cuba’s communist regime ‘*falling apart*’ — as US Navy warship spotted off nation’s coast"
+   }
+  },
+  "bst": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "The Daily Beast",
+    "heat": 4.1,
+    "headline": "Former MAGA Darling Skewers Trump *Goon’s* Cuba ‘Propaganda’"
+   }
+  },
+  "hil": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "The Hill",
+    "heat": 1.2,
+    "headline": "US raises pressure on Cuba amid signs of possible military action"
+   }
+  }
+ },
+ "beats": [
+  {
+   "id": "b0",
+   "line": "Has Trump made the case for a Cuba strike?"
+  },
+  {
+   "id": "facts",
+   "who": 4,
+   "line": "On Christmas Eve, a US Navy warship was seen off the coast of Cuba. The military says it is training nearby. Air Force tankers flew to Florida, and the US has cut off fuel to Cuba this year. Trump says the US will figure it out over the next couple of weeks. Lawmakers of both parties say a strike needs approval from Congress. Democrats promise a war powers vote. Cuba's president says there will be no surrender.",
+   "show": [
+    {
+     "quote": "Bill Cassidy is a Republican senator from Louisiana who lost his re-election bid to a Trump-backed opponent. He says there has been “zero effort” to show Cuba is a significant security risk.",
+     "in": "start",
+     "out": "start+10.05"
+    },
+    {
+     "quote": "Donald Trump is the president. His administration launched the war against Iran in February without approval from Congress, CBS News reports.",
+     "in": "start",
+     "out": "start+10.05"
+    },
+    {
+     "quote": "Miguel Díaz-Canel is Cuba’s president. He has said the country is willing to talk but would also defend itself.",
+     "in": "start",
+     "out": "start+10.05"
+    },
+    {
+     "quote": "Mike Waltz is the US ambassador to the United Nations, due to be White House press secretary Jan. 1. He says Cuba’s government is more isolated than ever.",
+     "in": "start",
+     "out": "start+10.05"
+    },
+    {
+     "v": "wband",
+     "band": true,
+     "in": "start",
+     "out": "start+10.05"
+    },
+    {
+     "v": "helo",
+     "in": "start+5.288",
+     "out": "start+6.61"
+    },
+    {
+     "quote": "On Christmas Eve a US Navy warship was seen off Cuba’s coast. The US military says it is holding training drills near Cuba, including around its Guantanamo Bay base.",
+     "in": "start+10.05",
+     "out": "start+19.4"
+    },
+    {
+     "quote": "US Air Force refueling tankers flew to Florida. The US has also cut off fuel supplies to Cuba this year.",
+     "in": "start+10.05",
+     "out": "start+19.4"
+    },
+    {
+     "v": "havana",
+     "in": "start+12.559",
+     "out": "start+13.881"
+    },
+    {
+     "quote": "Lawmakers of both parties say a strike needs approval from Congress, and Democrats have pushed or promised a war powers vote or a funding ban to stop one.",
+     "in": "start+19.4",
+     "out": "end+0.3"
+    },
+    {
+     "quote": "Trump said the US will “figure it out” over the “next couple of weeks.” Cuba’s president said there will be “no surrender.”",
+     "in": "start+19.4",
+     "out": "end+0.3"
+    },
+    {
+     "v": "capitol",
+     "in": "start+22.474",
+     "out": "start+23.796"
+    }
+   ]
+  },
+  {
+   "id": "cards",
+   "line": "The New York Post ran hot: falling apart. The Daily Beast, hot too: Goon's propaganda. The Hill stayed calm.",
+   "show": [
+    {
+     "strip": "How hot it ran",
+     "in": "start",
+     "out": "end"
+    },
+    {
+     "g": "nyp",
+     "in": "start",
+     "out": "end",
+     "hl": [
+      {
+       "p": "falling apart",
+       "on": "falling",
+       "kind": "u"
+      }
+     ]
+    },
+    {
+     "g": "bst",
+     "in": "daily-0.3",
+     "out": "end",
+     "hl": [
+      {
+       "p": "Goon’s",
+       "on": "goon",
+       "kind": "u"
+      }
+     ]
+    },
+    {
+     "g": "hil",
+     "in": "hill-0.3",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "turn",
+   "line": "Read only Fox News on Waltz, and you'd think Cuba's government is shaky. You'd miss the pushback in Congress.",
+   "show": [
+    {
+     "v": "waltz_v",
+     "in": "start",
+     "out": "think+0.25"
+    },
+    {
+     "strip": "From Fox News alone, you'd think",
+     "in": "think+0.25",
+     "out": "end+0.3"
+    },
+    {
+     "quote": "Waltz says the Cuban government is shaky and isolated, and there is speculation that a U.S. operation may follow.",
+     "in": "think+0.25",
+     "out": "end+0.3"
+    }
+   ]
+  },
+  {
+   "id": "v1",
+   "bite": "gallego",
+   "line": "So again, we're about to go to another war. Who asked for this? Nobody."
+  },
+  {
+   "id": "count",
+   "line": "Twenty-one of thirty-nine carry Cassidy's zero effort point. Ten played something down.",
+   "show": [
+    {
+     "stat": "21 of 39",
+     "label": "Cassidy: “zero effort”",
+     "in": "start",
+     "out": "end+0.5"
+    },
+    {
+     "v": "cassidy_p",
+     "in": "cassidy-0.1",
+     "out": "point+0.3"
+    },
+    {
+     "strip": "10 of 39 reports played something down",
+     "in": "played-0.7",
+     "out": "end+0.5"
+    }
+   ]
+  },
+  {
+   "id": "answer",
+   "line": "Trump says he does not want Cuba to have weapons. On Christmas Eve he told NBC: we don't know if they are making weapons or anything.",
+   "show": [
+    {
+     "v": "trump_v",
+     "in": "start",
+     "out": "eve+0.1"
+    },
+    {
+     "strip": "Trump, on Christmas Eve",
+     "in": "eve+0.1",
+     "out": "end"
+    },
+    {
+     "quote": "We don’t know if they are making weapons or anything, but we’ll figure it out.",
+     "in": "eve+0.1",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "close",
+   "line": "The ship is there. Cassidy: zero effort. Trump: we don't know.",
+   "show": [
+    {
+     "v": "shipB",
+     "in": "start",
+     "out": "end"
+    }
+   ]
+  }
+ ],
+ "loop": {
+  "question": "b0",
+  "answer": "answer",
+  "holds": [
+   "making weapons"
+  ],
+  "held_fact": "Trump said on Christmas Eve: “We don’t know if they are making weapons or anything, but we’ll figure it out.”"
+ },
+ "footage": {
+  "wband": {
+   "clip": "/tmp/ft/dv-958318.mp4",
+   "url": "https://www.dvidshub.net/video/958318/uss-hershel-woody-williams-esb-4-returns-naval-station-norfolk",
+   "start": 1.0,
+   "secs": 6.0,
+   "label": "USS Hershel “Woody” Williams, 2025",
+   "source": "US Navy",
+   "focus": 0.5,
+   "band": true,
+   "crop": [
+    3840,
+    960,
+    0,
+    450
+   ]
+  },
+  "shipB": {
+   "clip": "/tmp/ft/dv-958318.mp4",
+   "url": "https://www.dvidshub.net/video/958318/uss-hershel-woody-williams-esb-4-returns-naval-station-norfolk",
+   "start": 3.5,
+   "secs": 6.0,
+   "label": "USS Hershel “Woody” Williams, 2025",
+   "source": "US Navy",
+   "focus": 0.5
+  },
+  "helo": {
+   "clip": "/tmp/ft/nbc-tens.mp4",
+   "url": "https://www.nbcnews.com/world/cuba/us-warship-spotted-cuba-trump-weighs-military-action-rcna616469",
+   "start": 46.7,
+   "secs": 3.6,
+   "focus": 0.35,
+   "trim_bottom": 0.19,
+   "label": "US forces, file video",
+   "source": "DVIDS, via NBC News"
+  },
+  "havana": {
+   "clip": "/tmp/ft/nbc-tens.mp4",
+   "url": "https://www.nbcnews.com/world/cuba/us-warship-spotted-cuba-trump-weighs-military-action-rcna616469",
+   "start": 78.4,
+   "secs": 3.6,
+   "focus": 0.6,
+   "trim_bottom": 0.19,
+   "label": "Havana, Cuba",
+   "source": "NBC News"
+  },
+  "capitol": {
+   "clip": "/tmp/ft/nbc-tens.mp4",
+   "url": "https://www.nbcnews.com/world/cuba/us-warship-spotted-cuba-trump-weighs-military-action-rcna616469",
+   "start": 81.0,
+   "secs": 3.6,
+   "focus": 0.5,
+   "trim_bottom": 0.19,
+   "label": "The Capitol, Washington",
+   "source": "NBC News"
+  },
+  "waltz_v": {
+   "clip": "/tmp/ft/waltz.mp4",
+   "url": "https://x.com/USAmbUN/status/2136809267663347995",
+   "start": 70.2,
+   "secs": 5,
+   "crop": [
+    1148,
+    2040,
+    1548,
+    62
+   ],
+   "label": "Mike Waltz, Dec. 26",
+   "source": "US Mission to the UN"
+  },
+  "gallego": {
+   "clip": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-congress-20261227/gallego-nobody.mp4",
+   "url": "https://x.com/RubenGallego/status/2136986945653776575",
+   "start": 0.0,
+   "secs": 3.6,
+   "label": "Sen. Ruben Gallego, D-Ariz.",
+   "source": "Ruben Gallego on X, Dec. 26",
+   "caption": "So again, we're about to go to another war. Who asked for this? Nobody."
+  },
+  "cassidy_p": {
+   "clip": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-congress-20261227/C001075.jpg",
+   "url": "https://unitedstates.github.io/images/congress/450x550/C001075.jpg",
+   "start": 0,
+   "secs": 4,
+   "label": "Bill Cassidy, R-La.",
+   "source": "Official portrait"
+  },
+  "trump_v": {
+   "clip": "/tmp/ft/fox-trump-w.mp4",
+   "url": "https://www.foxnews.com/world/trump-weighs-iran-cuba-christmas-eve-remarks-following-norad-calls-warns-tehran-better-behave",
+   "start": 27.0,
+   "secs": 6.0,
+   "crop": [
+    513,
+    480,
+    410,
+    60
+   ],
+   "label": "Donald Trump, Dec. 24",
+   "source": "Fox News"
+  }
+ },
+ "closing": {
+  "beat": "close",
+  "payoff": {
+   "lines": [
+    "Cassidy:",
+    "zero effort.",
+    "Trump: we",
+    "don't know."
+   ],
+   "hot": 3,
+   "in": "zero-0.1"
+  },
+  "echo": {
+   "text": "No report we read says a strike is ordered.",
+   "cite": "Litmus, this morning's page",
+   "in": "zero+0.4"
+  }
+ },
+ "signoff": {
+  "line": "litmus report dot com. Follow for the facts."
+ },
+ "tiktok_caption": {
+  "text": "UN ambassador Mike Waltz on Cuba: \"The regime is losing its footing. It's shaky.\" Sen. Ruben Gallego: \"Who asked for this? Nobody.\" Has Donald Trump made the case for a strike? 10 of 39 reports played something down. Full story: litmusreport.com",
+  "hashtags": [
+   "#Cuba",
+   "#Trump",
+   "#Congress",
+   "#News"
+  ]
+ },
+ "thumbnail": {
+  "cards": [
+   {
+    "outlet": "New York Post",
+    "heat": 4.4,
+    "headline": "White House warns Cuba’s communist regime ‘*falling apart*’ — as US Navy warship spotted off nation’s coast"
+   },
+   {
+    "outlet": "The Daily Beast",
+    "heat": 4.1,
+    "headline": "Former MAGA Darling Skewers Trump *Goon’s* Cuba ‘Propaganda’"
+   }
+  ],
+  "hook": "One story. 39 reports.",
+  "punch": {
+   "kind": "hook",
+   "why": "the franchise line Max asked for (12-18): one story, many reports; 39 reports on the page"
+  },
+  "theme": "teal",
+  "faces": [
+   {
+    "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-congress-20261227/donald-trump.jpg",
+    "name": "Donald Trump"
+   }
+  ]
+ },
+ "tiktok_cover": {
+  "layout": "house",
+  "tag": "Daily Deep Dive",
+  "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-congress-20261227/waltz-frame.jpg",
+  "name": "Mike Waltz",
+  "source": "UN ambassador",
+  "quote": "The regime is losing its footing.",
+  "said": "The regime is losing its footing. It's shaky.",
+  "question": "Has Trump made the case for a Cuba strike?"
+ },
+ "cold_open": {
+  "clip": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-congress-20261227/co-waltz.mp4",
+  "start": 0.0,
+  "secs": 4.0,
+  "label": "Mike Waltz, Dec. 26",
+  "source": "US ambassador to the UN, on X",
+  "caption": "The regime is losing its footing. It's shaky."
+ },
+ "people": [
+  {
+   "name": "Bill Cassidy",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-congress-20261227/C001075.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Donald Trump",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-congress-20261227/donald-trump.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Miguel Díaz-Canel",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-congress-20261227/Miguel-D-az-Canel.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Mike Waltz",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-congress-20261227/Mike-Waltz.jpg",
+   "name_card": true
+  }
+ ]
+}

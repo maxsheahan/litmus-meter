@@ -1,0 +1,1414 @@
+{
+ "total": 85.93,
+ "beats_total": 130,
+ "bt": 0.661,
+ "b0": 0.465,
+ "stack": [
+  270,
+  1310
+ ],
+ "x0": 60,
+ "w": 800,
+ "opening": {
+  "end": 4.627,
+  "thumb_t": 4.327,
+  "hook_in": 2.692,
+  "hook_text": "One story. 39 reports."
+ },
+ "segs": {
+  "b0": {
+   "start": 0.0,
+   "vs": 1.322,
+   "end": 4.627,
+   "secs": 2.697,
+   "beats_at": 0
+  },
+  "facts": {
+   "start": 4.627,
+   "vs": 4.927,
+   "end": 33.711,
+   "secs": 28.043,
+   "beats_at": 7
+  },
+  "cards": {
+   "start": 33.711,
+   "vs": 34.011,
+   "end": 44.287,
+   "secs": 9.349,
+   "beats_at": 51
+  },
+  "turn": {
+   "start": 44.287,
+   "vs": 44.587,
+   "end": 52.88,
+   "secs": 7.186,
+   "beats_at": 67
+  },
+  "v1": {
+   "start": 52.88,
+   "vs": 52.88,
+   "end": 56.846,
+   "secs": 3.6,
+   "beats_at": 80
+  },
+  "count": {
+   "start": 56.846,
+   "vs": 57.146,
+   "end": 64.117,
+   "secs": 6.364,
+   "beats_at": 86
+  },
+  "answer": {
+   "start": 64.117,
+   "vs": 64.417,
+   "end": 74.032,
+   "secs": 8.68,
+   "beats_at": 97
+  },
+  "close": {
+   "start": 74.032,
+   "vs": 74.332,
+   "end": 79.981,
+   "secs": 5.054,
+   "beats_at": 112
+  },
+  "signoff": {
+   "start": 79.981,
+   "vs": 80.281,
+   "end": 85.93,
+   "secs": 3.6,
+   "beats_at": 121
+  }
+ },
+ "beats": [
+  {
+   "id": "facts",
+   "start": 4.627,
+   "end": 33.711,
+   "items": [
+    {
+     "tin": 4.627,
+     "tout": 14.677,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "Bill Cassidy is a Republican senator from Louisiana who lost his re-election bid to a Trump-backed opponent. He says there has been \u201czero effort\u201d to show Cuba is a significant security risk.",
+     "cite": ""
+    },
+    {
+     "tin": 4.627,
+     "tout": 14.677,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "Donald Trump is the president. His administration launched the war against Iran in February without approval from Congress, CBS News reports.",
+     "cite": ""
+    },
+    {
+     "tin": 4.627,
+     "tout": 14.677,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "Miguel D\u00edaz-Canel is Cuba\u2019s president. He has said the country is willing to talk but would also defend itself.",
+     "cite": ""
+    },
+    {
+     "tin": 4.627,
+     "tout": 14.677,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "Mike Waltz is the US ambassador to the United Nations, due to be White House press secretary Jan. 1. He says Cuba\u2019s government is more isolated than ever.",
+     "cite": ""
+    },
+    {
+     "kind": "band",
+     "name": "wband",
+     "dir": "footage/01-wband",
+     "tin": 4.627,
+     "tout": 15.007,
+     "from": 0.0,
+     "n": 313,
+     "label": "USS Hershel \u201cWoody\u201d Williams, 2025",
+     "source": "US Navy",
+     "bite": false,
+     "fx": "none",
+     "center": false
+    },
+    {
+     "kind": "clip",
+     "name": "helo",
+     "dir": "footage/02-helo",
+     "tin": 9.719,
+     "tout": 11.041,
+     "from": 0.0,
+     "n": 41,
+     "label": "US forces, file video",
+     "source": "DVIDS, via NBC News",
+     "bite": false,
+     "fx": "none",
+     "center": false
+    },
+    {
+     "tin": 14.677,
+     "tout": 24.027,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "On Christmas Eve a US Navy warship was seen off Cuba\u2019s coast. The US military says it is holding training drills near Cuba, including around its Guantanamo Bay base.",
+     "cite": ""
+    },
+    {
+     "tin": 14.677,
+     "tout": 24.027,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "US Air Force refueling tankers flew to Florida. The US has also cut off fuel supplies to Cuba this year.",
+     "cite": ""
+    },
+    {
+     "kind": "clip",
+     "name": "havana",
+     "dir": "footage/03-havana",
+     "tin": 16.99,
+     "tout": 18.312,
+     "from": 0.0,
+     "n": 41,
+     "label": "Havana, Cuba",
+     "source": "NBC News",
+     "bite": false,
+     "fx": "none",
+     "center": false
+    },
+    {
+     "tin": 24.027,
+     "tout": 34.011,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "Lawmakers of both parties say a strike needs approval from Congress, and Democrats have pushed or promised a war powers vote or a funding ban to stop one.",
+     "cite": ""
+    },
+    {
+     "tin": 24.027,
+     "tout": 34.011,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "Trump said the US will \u201cfigure it out\u201d over the \u201cnext couple of weeks.\u201d Cuba\u2019s president said there will be \u201cno surrender.\u201d",
+     "cite": ""
+    },
+    {
+     "kind": "clip",
+     "name": "capitol",
+     "dir": "footage/04-capitol",
+     "tin": 26.905,
+     "tout": 28.227,
+     "from": 0.0,
+     "n": 41,
+     "label": "The Capitol, Washington",
+     "source": "NBC News",
+     "bite": false,
+     "fx": "none",
+     "center": false
+    }
+   ],
+   "who": 4
+  },
+  {
+   "id": "cards",
+   "start": 33.711,
+   "end": 44.287,
+   "items": [
+    {
+     "tin": 33.711,
+     "tout": 44.287,
+     "fx": "up",
+     "center": false,
+     "kind": "strip",
+     "html": "How hot it ran"
+    },
+    {
+     "tin": 33.711,
+     "tout": 44.287,
+     "fx": "up",
+     "center": false,
+     "kind": "img",
+     "name": "nyp",
+     "src": "nyp.png",
+     "w": 800,
+     "h": 387.5,
+     "crop": 0.0,
+     "hls": [
+      {
+       "kind": "u",
+       "x": 423.4,
+       "y": 188.1,
+       "w": 236.4,
+       "h": 44.2,
+       "t": 36.128
+      }
+     ],
+     "minfont": 33.8,
+     "src_w": 1600
+    },
+    {
+     "tin": 37.649,
+     "tout": 44.287,
+     "fx": "up",
+     "center": false,
+     "kind": "img",
+     "name": "bst",
+     "src": "bst.png",
+     "w": 800,
+     "h": 268.5,
+     "crop": 0.0,
+     "hls": [
+      {
+       "kind": "u",
+       "x": 184.4,
+       "y": 188.1,
+       "w": 129.9,
+       "h": 44.2,
+       "t": 39.808
+      }
+     ],
+     "minfont": 33.8,
+     "src_w": 1600
+    },
+    {
+     "tin": 41.781,
+     "tout": 44.287,
+     "fx": "up",
+     "center": false,
+     "kind": "img",
+     "name": "hil",
+     "src": "hil.png",
+     "w": 800,
+     "h": 268.5,
+     "crop": 0.0,
+     "hls": [],
+     "minfont": 33.8,
+     "src_w": 1600
+    }
+   ]
+  },
+  {
+   "id": "turn",
+   "start": 44.287,
+   "end": 52.88,
+   "items": [
+    {
+     "kind": "clip",
+     "name": "waltz_v",
+     "dir": "footage/05-waltz-v",
+     "tin": 44.287,
+     "tout": 47.396,
+     "from": 0.0,
+     "n": 95,
+     "label": "Mike Waltz, Dec. 26",
+     "source": "US Mission to the UN",
+     "bite": false,
+     "fx": "none",
+     "center": false
+    },
+    {
+     "tin": 47.265,
+     "tout": 53.18,
+     "fx": "up",
+     "center": false,
+     "kind": "strip",
+     "html": "From Fox News alone, you'd think"
+    },
+    {
+     "tin": 47.265,
+     "tout": 53.18,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "Waltz says the Cuban government is shaky and isolated, and there is speculation that a U.S. operation may follow.",
+     "cite": ""
+    }
+   ]
+  },
+  {
+   "id": "v1",
+   "start": 52.88,
+   "end": 56.846,
+   "items": [
+    {
+     "kind": "clip",
+     "name": "gallego",
+     "dir": "footage/06-gallego",
+     "tin": 52.88,
+     "tout": 56.846,
+     "from": 0.0,
+     "n": 120,
+     "label": "Sen. Ruben Gallego, D-Ariz.",
+     "source": "Ruben Gallego on X, Dec. 26",
+     "bite": true,
+     "fx": "none",
+     "center": false
+    }
+   ]
+  },
+  {
+   "id": "count",
+   "start": 56.846,
+   "end": 64.117,
+   "items": [
+    {
+     "tin": 56.846,
+     "tout": 64.617,
+     "fx": "none",
+     "center": false,
+     "kind": "stat",
+     "html": "21 of 39",
+     "label": "Cassidy: \u201czero effort\u201d"
+    },
+    {
+     "kind": "clip",
+     "name": "cassidy_p",
+     "dir": "footage/07-cassidy-p",
+     "tin": 59.294,
+     "tout": 61.277,
+     "from": 0.0,
+     "n": 61,
+     "photo": true,
+     "label": "Bill Cassidy, R-La.",
+     "source": "Official portrait",
+     "bite": false,
+     "fx": "none",
+     "center": false
+    },
+    {
+     "tin": 61.19,
+     "tout": 64.617,
+     "fx": "none",
+     "center": false,
+     "kind": "strip",
+     "html": "10 of 39 reports played something down"
+    }
+   ]
+  },
+  {
+   "id": "answer",
+   "start": 64.117,
+   "end": 74.032,
+   "items": [
+    {
+     "kind": "clip",
+     "name": "trump_v",
+     "dir": "footage/08-trump-v",
+     "tin": 64.117,
+     "tout": 68.548,
+     "from": 0.0,
+     "n": 134,
+     "label": "Donald Trump, Dec. 24",
+     "source": "Fox News",
+     "bite": false,
+     "fx": "none",
+     "center": false
+    },
+    {
+     "tin": 68.848,
+     "tout": 74.032,
+     "fx": "up",
+     "center": false,
+     "kind": "strip",
+     "html": "Trump, on Christmas Eve"
+    },
+    {
+     "tin": 68.848,
+     "tout": 74.032,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "We don\u2019t know if they are making weapons or anything, but we\u2019ll figure it out.",
+     "cite": ""
+    }
+   ]
+  },
+  {
+   "id": "close",
+   "start": 74.032,
+   "end": 79.981,
+   "items": [
+    {
+     "kind": "clip",
+     "name": "shipB",
+     "dir": "footage/09-shipB",
+     "tin": 74.032,
+     "tout": 76.468,
+     "from": 0.0,
+     "n": 75,
+     "label": "USS Hershel \u201cWoody\u201d Williams, 2025",
+     "source": "US Navy",
+     "bite": false,
+     "fx": "none",
+     "center": false
+    }
+   ]
+  }
+ ],
+ "facts_required": true,
+ "length_waiver": null,
+ "polish_required": true,
+ "payoff": {
+  "lines": [
+   "Cassidy:",
+   "zero effort.",
+   "Trump: we",
+   "don't know."
+  ],
+  "hot": 3,
+  "tin": 76.468,
+  "tout": 79.981
+ },
+ "echo": {
+  "html": "No report we read says a strike is ordered.",
+  "cite": "Litmus, this morning's page",
+  "tin": 76.968,
+  "tout": 79.981
+ },
+ "signoff": {
+  "start": 79.981,
+  "tag": 83.089,
+  "url": 80.231,
+  "dot": 81.359,
+  "follow": 82.347,
+  "facts": 83.409
+ },
+ "captions": [
+  {
+   "a": 4.927,
+   "b": 32.97,
+   "t": "On Christmas Eve, a US Navy warship was seen off the coast of Cuba. The military says it is training nearby. Air Force tankers flew to Florida, and the US has cut off fuel to Cuba this year. Trump says the US will figure it out over the next couple of weeks. Lawmakers of both parties say a strike needs approval from Congress. Democrats promise a war powers vote. Cuba's president says there will be no surrender.",
+   "w": [
+    [
+     "On",
+     4.927,
+     5.122
+    ],
+    [
+     "Christmas",
+     5.122,
+     5.774
+    ],
+    [
+     "Eve,",
+     5.774,
+     6.099
+    ],
+    [
+     "a",
+     6.099,
+     6.23
+    ],
+    [
+     "US",
+     6.23,
+     6.425
+    ],
+    [
+     "Navy",
+     6.425,
+     6.751
+    ],
+    [
+     "warship",
+     6.751,
+     7.272
+    ],
+    [
+     "was",
+     7.272,
+     7.532
+    ],
+    [
+     "seen",
+     7.532,
+     7.858
+    ],
+    [
+     "off",
+     7.858,
+     8.118
+    ],
+    [
+     "the",
+     8.118,
+     8.379
+    ],
+    [
+     "coast",
+     8.379,
+     8.77
+    ],
+    [
+     "of",
+     8.77,
+     8.965
+    ],
+    [
+     "Cuba.",
+     8.965,
+     9.356
+    ],
+    [
+     "The",
+     9.831,
+     10.074
+    ],
+    [
+     "military",
+     10.074,
+     10.619
+    ],
+    [
+     "says",
+     10.619,
+     10.922
+    ],
+    [
+     "it",
+     10.922,
+     11.104
+    ],
+    [
+     "is",
+     11.104,
+     11.286
+    ],
+    [
+     "training",
+     11.286,
+     11.832
+    ],
+    [
+     "nearby.",
+     11.832,
+     12.317
+    ],
+    [
+     "Air",
+     12.822,
+     13.048
+    ],
+    [
+     "Force",
+     13.048,
+     13.388
+    ],
+    [
+     "tankers",
+     13.388,
+     13.841
+    ],
+    [
+     "flew",
+     13.841,
+     14.124
+    ],
+    [
+     "to",
+     14.124,
+     14.294
+    ],
+    [
+     "Florida,",
+     14.294,
+     14.803
+    ],
+    [
+     "and",
+     15.11,
+     15.353
+    ],
+    [
+     "the",
+     15.353,
+     15.595
+    ],
+    [
+     "US",
+     15.595,
+     15.777
+    ],
+    [
+     "has",
+     15.777,
+     16.02
+    ],
+    [
+     "cut",
+     16.02,
+     16.262
+    ],
+    [
+     "off",
+     16.262,
+     16.505
+    ],
+    [
+     "fuel",
+     16.505,
+     16.808
+    ],
+    [
+     "to",
+     16.808,
+     16.99
+    ],
+    [
+     "Cuba",
+     16.99,
+     17.293
+    ],
+    [
+     "this",
+     17.293,
+     17.596
+    ],
+    [
+     "year.",
+     17.596,
+     17.96
+    ],
+    [
+     "Trump",
+     18.551,
+     18.878
+    ],
+    [
+     "says",
+     18.878,
+     19.15
+    ],
+    [
+     "the",
+     19.15,
+     19.368
+    ],
+    [
+     "US",
+     19.368,
+     19.531
+    ],
+    [
+     "will",
+     19.531,
+     19.804
+    ],
+    [
+     "figure",
+     19.804,
+     20.185
+    ],
+    [
+     "it",
+     20.185,
+     20.349
+    ],
+    [
+     "out",
+     20.349,
+     20.566
+    ],
+    [
+     "over",
+     20.566,
+     20.839
+    ],
+    [
+     "the",
+     20.839,
+     21.057
+    ],
+    [
+     "next",
+     21.057,
+     21.329
+    ],
+    [
+     "couple",
+     21.329,
+     21.71
+    ],
+    [
+     "of",
+     21.71,
+     21.874
+    ],
+    [
+     "weeks.",
+     21.874,
+     22.255
+    ],
+    [
+     "Lawmakers",
+     22.828,
+     23.406
+    ],
+    [
+     "of",
+     23.406,
+     23.58
+    ],
+    [
+     "both",
+     23.58,
+     23.869
+    ],
+    [
+     "parties",
+     23.869,
+     24.332
+    ],
+    [
+     "say",
+     24.594,
+     24.811
+    ],
+    [
+     "a",
+     24.811,
+     24.919
+    ],
+    [
+     "strike",
+     24.919,
+     25.299
+    ],
+    [
+     "needs",
+     25.299,
+     25.624
+    ],
+    [
+     "approval",
+     25.624,
+     26.112
+    ],
+    [
+     "from",
+     26.112,
+     26.383
+    ],
+    [
+     "Congress.",
+     26.383,
+     26.925
+    ],
+    [
+     "Democrats",
+     27.345,
+     27.944
+    ],
+    [
+     "promise",
+     27.944,
+     28.423
+    ],
+    [
+     "a",
+     28.423,
+     28.543
+    ],
+    [
+     "war",
+     28.543,
+     28.782
+    ],
+    [
+     "powers",
+     28.782,
+     29.202
+    ],
+    [
+     "vote.",
+     29.202,
+     29.561
+    ],
+    [
+     "Cuba's",
+     30.162,
+     30.555
+    ],
+    [
+     "president",
+     30.555,
+     31.117
+    ],
+    [
+     "says",
+     31.117,
+     31.398
+    ],
+    [
+     "there",
+     31.398,
+     31.734
+    ],
+    [
+     "will",
+     31.734,
+     32.015
+    ],
+    [
+     "be",
+     32.015,
+     32.184
+    ],
+    [
+     "no",
+     32.184,
+     32.352
+    ],
+    [
+     "surrender.",
+     32.352,
+     32.97
+    ]
+   ]
+  },
+  {
+   "a": 34.011,
+   "b": 43.36,
+   "t": "The New York Post ran hot: falling apart. The Daily Beast, hot too: Goon's propaganda. The Hill stayed calm.",
+   "w": [
+    [
+     "The",
+     34.011,
+     34.27
+    ],
+    [
+     "New",
+     34.27,
+     34.53
+    ],
+    [
+     "York",
+     34.53,
+     34.854
+    ],
+    [
+     "Post",
+     34.854,
+     35.178
+    ],
+    [
+     "ran",
+     35.178,
+     35.438
+    ],
+    [
+     "hot:",
+     35.438,
+     35.762
+    ],
+    [
+     "falling",
+     36.128,
+     36.673
+    ],
+    [
+     "apart.",
+     36.673,
+     37.149
+    ],
+    [
+     "The",
+     37.674,
+     37.949
+    ],
+    [
+     "Daily",
+     37.949,
+     38.361
+    ],
+    [
+     "Beast,",
+     38.361,
+     38.841
+    ],
+    [
+     "hot",
+     38.841,
+     39.116
+    ],
+    [
+     "too:",
+     39.116,
+     39.459
+    ],
+    [
+     "Goon's",
+     39.808,
+     40.34
+    ],
+    [
+     "propaganda.",
+     40.34,
+     41.252
+    ],
+    [
+     "The",
+     41.797,
+     42.081
+    ],
+    [
+     "Hill",
+     42.081,
+     42.436
+    ],
+    [
+     "stayed",
+     42.436,
+     42.934
+    ],
+    [
+     "calm.",
+     42.934,
+     43.36
+    ]
+   ]
+  },
+  {
+   "a": 44.587,
+   "b": 51.773,
+   "t": "Read only Fox News on Waltz, and you'd think Cuba's government is shaky. You'd miss the pushback in Congress.",
+   "w": [
+    [
+     "Read",
+     44.587,
+     44.898
+    ],
+    [
+     "only",
+     44.898,
+     45.21
+    ],
+    [
+     "Fox",
+     45.21,
+     45.459
+    ],
+    [
+     "News",
+     45.459,
+     45.77
+    ],
+    [
+     "on",
+     45.77,
+     45.957
+    ],
+    [
+     "Waltz,",
+     45.957,
+     46.393
+    ],
+    [
+     "and",
+     46.393,
+     46.642
+    ],
+    [
+     "you'd",
+     46.642,
+     47.015
+    ],
+    [
+     "think",
+     47.015,
+     47.389
+    ],
+    [
+     "Cuba's",
+     47.389,
+     47.825
+    ],
+    [
+     "government",
+     47.825,
+     48.509
+    ],
+    [
+     "is",
+     48.509,
+     48.696
+    ],
+    [
+     "shaky.",
+     48.696,
+     49.132
+    ],
+    [
+     "You'd",
+     49.576,
+     49.932
+    ],
+    [
+     "miss",
+     49.932,
+     50.229
+    ],
+    [
+     "the",
+     50.229,
+     50.467
+    ],
+    [
+     "pushback",
+     50.467,
+     51.001
+    ],
+    [
+     "in",
+     51.001,
+     51.179
+    ],
+    [
+     "Congress.",
+     51.179,
+     51.773
+    ]
+   ]
+  },
+  {
+   "a": 52.88,
+   "b": 56.48,
+   "t": "So again, we're about to go to another war. Who asked for this? Nobody.",
+   "w": [
+    [
+     "So",
+     52.88,
+     53.03
+    ],
+    [
+     "again,",
+     53.03,
+     53.38
+    ],
+    [
+     "we're",
+     53.38,
+     53.68
+    ],
+    [
+     "about",
+     53.68,
+     53.98
+    ],
+    [
+     "to",
+     53.98,
+     54.13
+    ],
+    [
+     "go",
+     54.13,
+     54.28
+    ],
+    [
+     "to",
+     54.28,
+     54.43
+    ],
+    [
+     "another",
+     54.43,
+     54.83
+    ],
+    [
+     "war.",
+     54.83,
+     55.08
+    ],
+    [
+     "Who",
+     55.08,
+     55.28
+    ],
+    [
+     "asked",
+     55.28,
+     55.58
+    ],
+    [
+     "for",
+     55.58,
+     55.78
+    ],
+    [
+     "this?",
+     55.78,
+     56.08
+    ],
+    [
+     "Nobody.",
+     56.08,
+     56.48
+    ]
+   ]
+  },
+  {
+   "a": 57.146,
+   "b": 63.51,
+   "t": "Twenty-one of thirty-nine carry Cassidy's zero effort point. Ten played something down.",
+   "w": [
+    [
+     "Twenty-one",
+     57.146,
+     57.868
+    ],
+    [
+     "of",
+     57.868,
+     58.064
+    ],
+    [
+     "thirty-nine",
+     58.064,
+     58.852
+    ],
+    [
+     "carry",
+     58.852,
+     59.245
+    ],
+    [
+     "Cassidy's",
+     59.245,
+     59.901
+    ],
+    [
+     "zero",
+     59.901,
+     60.23
+    ],
+    [
+     "effort",
+     60.23,
+     60.689
+    ],
+    [
+     "point.",
+     60.689,
+     61.148
+    ],
+    [
+     "Ten",
+     61.608,
+     61.89
+    ],
+    [
+     "played",
+     61.89,
+     62.383
+    ],
+    [
+     "something",
+     62.383,
+     63.087
+    ],
+    [
+     "down.",
+     63.087,
+     63.51
+    ]
+   ]
+  },
+  {
+   "a": 64.417,
+   "b": 73.097,
+   "t": "Trump says he does not want Cuba to have weapons. On Christmas Eve he told NBC: we don't know if they are making weapons or anything.",
+   "w": [
+    [
+     "Trump",
+     64.417,
+     64.776
+    ],
+    [
+     "says",
+     64.776,
+     65.075
+    ],
+    [
+     "he",
+     65.075,
+     65.254
+    ],
+    [
+     "does",
+     65.254,
+     65.553
+    ],
+    [
+     "not",
+     65.553,
+     65.792
+    ],
+    [
+     "want",
+     65.792,
+     66.091
+    ],
+    [
+     "Cuba",
+     66.091,
+     66.39
+    ],
+    [
+     "to",
+     66.39,
+     66.57
+    ],
+    [
+     "have",
+     66.57,
+     66.869
+    ],
+    [
+     "weapons.",
+     66.869,
+     67.407
+    ],
+    [
+     "On",
+     67.868,
+     68.071
+    ],
+    [
+     "Christmas",
+     68.071,
+     68.748
+    ],
+    [
+     "Eve",
+     68.748,
+     69.018
+    ],
+    [
+     "he",
+     69.018,
+     69.221
+    ],
+    [
+     "told",
+     69.221,
+     69.56
+    ],
+    [
+     "NBC:",
+     69.56,
+     69.898
+    ],
+    [
+     "we",
+     70.271,
+     70.428
+    ],
+    [
+     "don't",
+     70.428,
+     70.742
+    ],
+    [
+     "know",
+     70.742,
+     71.004
+    ],
+    [
+     "if",
+     71.004,
+     71.161
+    ],
+    [
+     "they",
+     71.161,
+     71.422
+    ],
+    [
+     "are",
+     71.422,
+     71.632
+    ],
+    [
+     "making",
+     71.632,
+     71.998
+    ],
+    [
+     "weapons",
+     71.998,
+     72.417
+    ],
+    [
+     "or",
+     72.417,
+     72.574
+    ],
+    [
+     "anything.",
+     72.574,
+     73.097
+    ]
+   ]
+  },
+  {
+   "a": 74.332,
+   "b": 76.339,
+   "t": "The ship is there. Cassidy:",
+   "w": [
+    [
+     "The",
+     74.332,
+     74.544
+    ],
+    [
+     "ship",
+     74.544,
+     74.81
+    ],
+    [
+     "is",
+     74.81,
+     74.969
+    ],
+    [
+     "there.",
+     74.969,
+     75.341
+    ],
+    [
+     "Cassidy:",
+     75.766,
+     76.339
+    ]
+   ]
+  }
+ ],
+ "captions_from": 4.627,
+ "faces": [
+  {
+   "name": "Bill Cassidy",
+   "src": "faces/cassidy.jpg"
+  },
+  {
+   "name": "Donald Trump",
+   "src": "faces/trump.jpg"
+  },
+  {
+   "name": "Miguel D\u00edaz-Canel",
+   "src": "faces/d\u00edaz-canel.jpg"
+  },
+  {
+   "name": "Mike Waltz",
+   "src": "faces/waltz.jpg"
+  }
+ ]
+}
