@@ -3452,13 +3452,29 @@
   {
    "id": "2026-12-26-known-gap-not-a-rule-the-tiktok-count",
    "title": "Known gap, not a rule: the TikTok count does not check that each video is about the exact claim",
-   "strength": "gap",
-   "enforcers": [],
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tiktok_gap/gap_gate.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tiktok_gap/test_tiktok_gap.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "plugins/litmus/skills/tiktok-left-out/SKILL.md",
+     "kind": "prose"
+    }
+   ],
    "applies_to": [
     "tiktok",
     "videos"
    ],
-   "note": "12-26 food stamp script: only No. 1 of 10 was about the order, and the line said 'on this'; gap_gate.py has no field for it"
+   "note": "CLOSED 12-26: every one of the ten is marked on the claim (with its words) or not (with what it is about); if any is not, the tally line and caption must say what the ten cover, and 'on this' is refused"
   },
   {
    "id": "2026-12-26-known-gap-not-a-rule-the-deep-dive",

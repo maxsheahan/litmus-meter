@@ -263,10 +263,11 @@ def cmd_read(a):
         text = f"DESCRIPTION: {r['desc']}\n\nSAID ({g['said_from']}): {g['said']}\n\nON SCREEN: {g['screen'] if g['screen'] is not None else 'NOT READ'}\n"
         open(os.path.join(a.dir, "texts", r["id"] + ".txt"), "w").write(text)
         r["read"] = {"said": g["said_from"], "screen": g["screen"] is not None}
-        r["hit"] = has_fact(text, forms); r.setdefault("says", None); r.setdefault("quote", "")
+        r["hit"] = has_fact(text, forms); r.setdefault("says", None); r.setdefault("quote", ""); r.setdefault("on_claim", None)
         print(f"{i:>3} {r['name']:<22} said: {g['said_from']:<15} screen: {'read' if g['screen'] is not None else 'NOT READ'}  hit: {r['hit'] or '-'}")
     save(a.dir, c)
-    print(f"Now read every file in {a.dir}/texts in full and set \"says\" (and \"quote\") for each row in count.json.")
+    print(f"Now read every file in {a.dir}/texts in full and set \"says\" (and \"quote\") for each row in count.json,\n"
+          "and \"on_claim\" for the first {TOP}: true (with \"claim_quote\") or false (with \"about\"). Then fill in \"claim\", and \"covers\" if any is false.")
 
 
 def tally(c):
@@ -277,15 +278,28 @@ def tally(c):
     return {"n": sum(t["says"] for t in tiles), "of": TOP, "tiles": tiles, "later": later and {"rank": later[0], "name": later[1]["name"]}}
 
 
+def on_claim(c):
+    """How many of the 10 are about the very thing the clip's claim is about, not only the wider story."""
+    return sum(r.get("on_claim") is True for r in c["rows"][:TOP])
+
+
+def claim_line(c):
+    n = on_claim(c)
+    return f"{n} of the {TOP} {'is' if n == 1 else 'are'} about {c['claim']}."
+
+
 def cmd_report(a):
     c = load(a.dir); t = tally(c); f = c["found_by"]
+    on = lambda i, r: "" if i > TOP else "yes" if r.get("on_claim") else "no: " + r.get("about", "not filled in")
     L = [f"# {c['topic']}: what the 10 most-viewed TikToks said (read {c['read_at']})", "",
          f"Posts from {c['from']} to {c['to']}. Found through TikTok's public topic pages ({', '.join(f['topic_pages'])}) and the recent posts of "
          f"{f['accounts_read']} accounts" + (", plus a TikTok search" if f["search_links"] else ". TikTok's own search was not used, so say \"the 10 most-viewed we found\"") + ".",
-         "", "| # | Account | Views | Says it | Their words |", "|---|---|---|---|---|"]
+         "", "| # | Account | Views | On the claim | Says it | Their words |", "|---|---|---|---|---|---|"]
     for i, r in enumerate(c["rows"][:READ_N], 1):
-        L.append(f"| {i} | {r['name']} ([{r['account']}](https://www.tiktok.com/@{r['account']}/video/{r['id']})) | {r['views']:,} | {'yes' if r.get('says') else 'no'} | {r.get('quote') or ''} |")
+        L.append(f"| {i} | {r['name']} ([{r['account']}](https://www.tiktok.com/@{r['account']}/video/{r['id']})) | {r['views']:,} | {on(i, r)} | {'yes' if r.get('says') else 'no'} | {r.get('quote') or ''} |")
     L += ["", f"Result: {t['n']} of {t['of']}." + (f" No. {t['later']['rank']}, {t['later']['name']}, did say it." if t["later"] else "")]
+    if c.get("claim"):
+        L.append(claim_line(c) + (f" The video says they cover {c['covers']}." if on_claim(c) < TOP and c.get("covers") else ""))
     for r in c.get("dropped", []):
         L.append(f"- Left out: {r['account']} {r['id']} ({r['views']:,} views): {r['why']}")
     open(os.path.join(a.dir, "COUNT.md"), "w").write("\n".join(L) + "\n"); print("\n".join(L))

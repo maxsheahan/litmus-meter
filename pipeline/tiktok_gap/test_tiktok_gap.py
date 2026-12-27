@@ -22,7 +22,7 @@ def run(tmp_path):
     g, c = json.load(open(os.path.join(EX, "gap.json"))), C.load(EX)
     (tmp_path / "texts").mkdir()
     for r in c["rows"]:
-        (tmp_path / "texts" / f"{r['id']}.txt").write_text("SAID (captions): claim your account today. " + (r["quote"] or ""))
+        (tmp_path / "texts" / f"{r['id']}.txt").write_text("SAID (captions): claim your account today. " + (r["quote"] or "") + " " + r.get("claim_quote", ""))
     return g, c, str(tmp_path)
 
 
@@ -75,6 +75,46 @@ def test_the_gate_refuses(run, change, says):
     g, c, base = copy.deepcopy(run[0]), copy.deepcopy(run[1]), run[2]
     change(g, c)
     assert any(says in x for x in G.errors(g, c, base)), G.errors(g, c, base)
+
+
+def wider(g, c):
+    """12-26, food stamps: nine of the ten were about the farm bill or food stamps in general, one about the order."""
+    c.update(claim="Trump's food stamp fraud order", covers="the farm bill and food stamps")
+    for r in c["rows"][1:10]:
+        r.pop("claim_quote"); r.update(on_claim=False, about="the farm bill signing")
+    g["scenes"][2]["line"] = "We read the ten most-viewed TikToks we found on the farm bill and food stamps. None did."
+    g["caption"]["text"] = g["caption"]["text"].replace("TikToks we found", "TikToks we found on the farm bill and food stamps")
+
+
+def test_ten_on_a_wider_story_pass_when_the_script_says_so(run):
+    g, c, base = run
+    wider(g, c)
+    assert G.errors(g, c, base) == []
+    assert "we found on the farm bill and food stamps, " in B.note(g, c) and "1 of the 10 is about Trump's food stamp fraud order." in B.note(g, c)
+
+
+@pytest.mark.parametrize("change, says", [
+    (lambda g, c: g["scenes"][2].update(line="We read the ten most-viewed TikToks we found on this. None told you that."), 'the tally says "on this"'),
+    (lambda g, c: g["scenes"][2].update(line="We read the ten most-viewed TikToks we found. None told you that."), "the tally line must say what the ten cover"),
+    (lambda g, c: g["scenes"][2].update(text="said it about this"), 'the tally says "about this"'),
+    (lambda g, c: g["caption"].update(text=g["caption"]["text"].replace(" on the farm bill and food stamps", "")), "the caption must say what the ten cover"),
+    (lambda g, c: c.pop("covers"), "only 1 of the 10 are on the claim"),
+    (lambda g, c: c.pop("claim"), '"claim" is empty'),
+    (lambda g, c: c["rows"][3].pop("on_claim"), '"on_claim" is not filled in'),
+    (lambda g, c: c["rows"][3].pop("about"), 'say what it is "about"'),
+    (lambda g, c: c["rows"][0].update(claim_quote="words it never said"), '"claim_quote" is not word for word'),
+    (lambda g, c: c["rows"][0].update(on_claim=False, about="the farm bill"), "none of the 10 is about the claim"),
+])
+def test_the_words_never_claim_more_than_the_ten_cover(run, change, says):
+    g, c, base = run
+    wider(g, c); change(g, c)
+    assert any(says in x for x in G.errors(g, c, base)), G.errors(g, c, base)
+
+
+def test_on_this_is_fine_when_all_ten_are(run):
+    g, c, base = run
+    g["scenes"][2]["line"] = "We read the ten most-viewed TikToks we found on this. None gave you the fifty-eight hundred."
+    assert G.errors(g, c, base) == []
 
 
 def test_a_fact_most_of_them_gave_is_not_left_out(run):

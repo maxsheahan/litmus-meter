@@ -23,7 +23,7 @@ Take a story that is on TikTok now and that Litmus has already checked: today's 
 - a known person **on camera** making a claim about it (that clip opens the video);
 - a fact that changes how the claim sounds, from a **primary source** (a government paper, a filing, a transcript), with the
   condition that makes it true;
-- at least 10 TikToks on it from the last 7 days;
+- at least 10 TikToks on it from the last 7 days, most of them about the claim itself and not only the wider story;
 - not a story we have posted twice already that day (Red Cross was our third in five hours).
 
 Analysis, not view chasing (Max 12-22). No story that passes: say so and stop. A thin one is worse than none.
@@ -50,6 +50,11 @@ my coputer").
 `tiktok_count.py read $R --fact "5,800;fifty-eight hundred;5.800"` saves what is said and what is on screen in the first 14.
 **Read every file in `$R/texts/` in full**, then fill in each row of count.json: `"says": true` with their words in `"quote"`,
 or `"says": false`. `hit` is only a word search: no hit does not mean no, and a hit you call no needs `"why_not"`.
+Then say what each of the first 10 is about. In count.json, `"claim"` names the exact thing the clip's claim is about ("Trump's
+food stamp fraud order"). Each row gets `"on_claim": true` with its own words in `"claim_quote"`, or `"on_claim": false` with
+`"about": "<what it is about>"`. If any is false, `"covers"` says what all ten cover ("the farm bill and food stamps"), and the
+tally line and the caption must use those words, never "on this". 12-26: a script said "on this" and one of its ten was about the order.
+None of the ten on the claim: pick another. Few of them: tell Max how many when you send the script.
 More than 3 of 10 gave the fact: it was not left out. Pick another. Then `tiktok_count.py report $R` writes COUNT.md.
 
 ## 4. Write gap.json
@@ -92,6 +97,7 @@ people's videos and words.
 |---|---|
 | a row not read, a "yes" without their words, a word hit called "no" without a reason | the count is the whole claim |
 | a popular untagged post left undecided | 12-23, No. 4 |
+| "on this", or a tally or caption that does not say what the ten cover, when some are only on the wider story | 12-26, food stamps: one of ten was about the order |
 | the fact missing from the first frame, or shown without its condition | 12-22 took 12 s to reach it and stopped at 133 views |
 | "nobody", "no one", "most feeds" | ten TikToks cannot show that |
 | a source that is TikTok or our own page; quoted words not in the source or the clip | |

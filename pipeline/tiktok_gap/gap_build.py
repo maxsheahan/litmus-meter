@@ -170,7 +170,9 @@ def note(g, c):
     import datetime as dt
     f = lambda s: dt.datetime.strptime(s, "%Y-%m-%d").strftime("%b. %-d").replace("May.", "May")
     t = C.tally(c)
-    s = f"The 10 most-viewed TikToks we found on {c['topic']}, {f(c['from'])} to {f(c['to'])}, {c['to'][:4]}, spoken and on screen."
+    s = f"The 10 most-viewed TikToks we found on {c['topic'] if C.on_claim(c) == C.TOP else c['covers']}, {f(c['from'])} to {f(c['to'])}, {c['to'][:4]}, spoken and on screen."
+    if C.on_claim(c) < C.TOP:
+        s += " " + C.claim_line(c)
     if t["later"]:
         s += f" No. {t['later']['rank']}, {t['later']['name'] if t['later']['name'] != 'Creator' else 'a creator'}, did say it" + (f": {g['later_said']}." if g.get("later_said") else ".")
     return s
@@ -254,7 +256,7 @@ def show_script(g, c):
     t = C.tally(c); out = [f"\"What TikTok left out\": {c['topic']}", "", f"Opens on {g['clip']['speaker']}: \"{g['clip']['said']}\"",
                            f"On screen from the first frame: {g['hook']['top']} / {g['hook']['big']} {g['hook']['side']} / {g['hook']['below']}".replace("\n", " "), ""]
     out += [f"Anchor: {s['line']}" for s in g["scenes"]]
-    out += ["", f"Count: {t['n']} of the 10 most-viewed we found said it." + (f" No. {t['later']['rank']} did ({t['later']['name']})." if t["later"] else ""), f"Source: {g['missing']['source']}, {g['missing']['url']}"]
+    out += ["", f"Count: {t['n']} of the 10 most-viewed we found said it." + (f" No. {t['later']['rank']} did ({t['later']['name']})." if t["later"] else ""), f"On the claim: {C.claim_line(c)}", f"Source: {g['missing']['source']}, {g['missing']['url']}"]
     return "\n".join(out)
 
 
