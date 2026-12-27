@@ -3366,7 +3366,7 @@
     "paper",
     "site"
    ],
-   "note": "12-25: merged 5:09 AM, paper froze 4:59; publishing it needs Max's word and his card was unanswered at 9:50 PM"
+   "note": "12-25: merged 5:09 AM, paper froze 4:59. Max approved that one at 8:54 AM on 12-26 and it went live with the 9:01 paper, a day late; no standing answer yet"
   },
   {
    "id": "2026-12-25-known-gap-not-a-rule-a-deep-dive",
@@ -3377,17 +3377,99 @@
     "deep-dive",
     "videos"
    ],
-   "note": "the face check refuses a named person with no photo; the 12-25 card was withdrawn unanswered"
+   "note": "the face check refuses a named person with no photo. 12-26: a passenger's own bio headshot was used and Max posted the video unchanged; that covers that one photo"
   },
   {
    "id": "2026-12-25-known-gap-not-a-rule-the-socials-report",
    "title": "Known gap, not a rule: the socials report misses a TikTok whose caption shares one word with the YouTube title",
-   "strength": "gap",
-   "enforcers": [],
+   "strength": "prose",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "ops/social-report/social_report.py",
+     "kind": "prose"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "ops/social-report/test_social_report.py",
+     "kind": "prose"
+    }
+   ],
    "applies_to": [
     "socials"
    ],
-   "note": "12-25: the Cuba clip (245 views) showed no clear match; TikTok's list cuts captions short"
+   "note": "CLOSED 12-26 by litmus-private PR 340: whole caption plus clip length. Not counted as a gate because its tests are not in CI"
+  },
+  {
+   "id": "2026-12-26-the-site-is-tested-on-android-not-only",
+   "title": "The site is tested on Android, not only on an iPhone size",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "litmus-client/src/gates/lightOnly.gate.test.ts",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "litmus-client/src/lib/device.test.ts",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "litmus-client/src/lib/keepIfSame.test.ts",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "site",
+    "deep-dive"
+   ],
+   "note": "the tests hold three of the 12-26 faults: Chrome's dark recolouring, the 1023px mobile boundary, the Deep Dive rebuilding itself. No check opens the site in an Android browser, so a new layout change is still looked at by hand"
+  },
+  {
+   "id": "2026-12-26-one-badly-written-save-line-never-hides-the",
+   "title": "One badly written SAVE line never hides the other saves",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "second-brain-v2",
+     "path": "Resources/operator/save-check.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "second-brain-v2",
+     "path": "Resources/operator/test_save_check.py",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "lessons",
+    "all"
+   ],
+   "note": "save-check.py reads '(branch x)' and marks a line it cannot read as CANNOT CHECK, so the check still fails; the test file is run by hand, the vault has no CI for it"
+  },
+  {
+   "id": "2026-12-26-known-gap-not-a-rule-the-tiktok-count",
+   "title": "Known gap, not a rule: the TikTok count does not check that each video is about the exact claim",
+   "strength": "gap",
+   "enforcers": [],
+   "applies_to": [
+    "tiktok",
+    "videos"
+   ],
+   "note": "12-26 food stamp script: only No. 1 of 10 was about the order, and the line said 'on this'; gap_gate.py has no field for it"
+  },
+  {
+   "id": "2026-12-26-known-gap-not-a-rule-the-deep-dive",
+   "title": "Known gap, not a rule: the Deep Dive can show a load error for under a minute after a deploy",
+   "strength": "gap",
+   "enforcers": [],
+   "applies_to": [
+    "site",
+    "deep-dive"
+   ],
+   "note": "12-26 after PR 337 went live; index.html reloads once per minute at most; cause not traced"
   }
  ]
 }
