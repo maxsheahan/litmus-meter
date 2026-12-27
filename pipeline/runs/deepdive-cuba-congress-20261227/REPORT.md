@@ -24,3 +24,8 @@ Scheduled task, LITMUS_SCHEDULED_HELD=1. No site entry, no cross-post. Held for 
 
 ## Notes for the next run
 - The shared folder adds a content-credentials stamp to every jpg and mp4 written there, so `videos_page.py verify` on that folder says the cover changed. The pictures are identical. Build and verify on local disk, then copy.
+
+## Upload
+- Full video, unlisted and held: https://youtube.com/shorts/YUvU-vsDrfc (5:30 AM PT, thumbnail set after processing). grade.py: A+ (60/60) on that exact file.
+- ALERT: cross-post keys missing for facebook (FB_PAGE_TOKEN, or FB_CROSSPOST=1 where the proxy holds the Page token); x (X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET). YUvU-vsDrfc is recorded and will NOT reach X or Facebook until Max adds them; TikTok is by hand.
+- Videos page: https://claude.ai/artifact/DrmSjWnGQ6dWv3ZBoWhYBt (playback there not tested from the cloud).
