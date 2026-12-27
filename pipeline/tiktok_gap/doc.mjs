@@ -14,7 +14,7 @@ const on = await p.evaluate((q) => {
     const t = w.currentNode.data; for (let i = 0; i < t.length; i++) { const c = n(t[i]); if (c === ' ' && all.endsWith(' ')) continue; all += c; at.push([w.currentNode, i]); } }
   const k = all.indexOf(n(q).trim()); if (k < 0) return null;
   const a = at[k], z = at[k + n(q).trim().length - 1], g = document.createRange(); g.setStart(...a); g.setEnd(z[0], z[1] + 1);
-  for (const e of document.querySelectorAll('*')) if (/fixed|sticky/.test(getComputedStyle(e).position)) e.style.visibility = 'hidden';
+  for (const e of document.querySelectorAll('*')) if (/fixed|sticky/.test(getComputedStyle(e).position)) { e.style.visibility = 'hidden'; e.style.setProperty('opacity', '0', 'important'); }
   scrollTo({ top: g.getBoundingClientRect().top + scrollY - 150, behavior: 'instant' }); window.quoted = g; return true;
 }, quote);
 if (!on) { console.error('doc: those words are not on the page: ' + url); await b.close(); process.exit(1); }

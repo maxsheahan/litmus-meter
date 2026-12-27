@@ -11,6 +11,7 @@ import tiktok_count as C  # noqa: E402
 
 TYPES = ("number", "tally", "card", "ask")
 OVERCLAIM = re.compile(r"\b(nobody|no one|no-one|every feed|most feeds|all of tiktok|entire feed)\b", re.I)
+ON_THIS = re.compile(r"\b(?:on|about|covering) this\b|\bfound (?:on|about) (?:that|it)\b", re.I)
 ONLY_IF = 3   # more than 3 of 10 giving the fact means TikTok did not leave it out
 
 
@@ -50,8 +51,41 @@ def count_errors(c, texts_dir):
     return e
 
 
+def claim_errors(g, c, texts_dir):
+    """12-26, food stamps: "the ten TikToks we found on this", and one of the ten was about the order. The words follow the count."""
+    e, off = [], []
+    if not str(c.get("claim", "")).strip():
+        e.append('count: "claim" is empty: name the exact thing the clip\'s claim is about ("Trump\'s food stamp fraud order")')
+    for i, r in enumerate(c["rows"][:C.TOP], 1):
+        w, p = f"count: No. {i} ({r['account']})", os.path.join(texts_dir, r["id"] + ".txt")
+        if not isinstance(r.get("on_claim"), bool):
+            e.append(f'{w}: "on_claim" is not filled in: is it about the claim itself, or only the wider story?')
+        elif not r["on_claim"]:
+            off.append(r)
+            if not str(r.get("about", "")).strip():
+                e.append(f'{w}: not on the claim, so say what it is "about"')
+        elif not norm(r.get("claim_quote", "")) or not os.path.exists(p) or norm(r["claim_quote"]) not in norm(open(p).read()):
+            e.append(f'{w}: "on_claim" is true, but its "claim_quote" is not word for word in its text')
+    if e or not off:
+        return e
+    if len(off) == C.TOP:
+        return ["count: none of the 10 is about the claim, so they cannot have left its fact out. Pick another fact or story."]
+    n, covers = C.on_claim(c), norm(c.get("covers", ""))
+    if not covers:
+        return [f'count: only {n} of the 10 are on the claim: put what all ten cover in "covers" ("the farm bill and food stamps")']
+    tallies = [s for s in g.get("scenes") or [] if s.get("type") == "tally"]
+    for where, t in [("the tally line", str(s.get("line", ""))) for s in tallies] + [("the caption", str((g.get("caption") or {}).get("text", "")))]:
+        if covers not in norm(t):
+            e.append(f'{where} must say what the ten cover ("{c["covers"]}"): only {n} of the 10 are on the claim')
+    for t in (f"{s.get('line', '')} {s.get('text', '')}" for s in tallies):
+        if ON_THIS.search(t):
+            e.append(f'the tally says "{ON_THIS.search(t).group(0)}", and only {n} of the 10 are on the claim')
+    return e
+
+
 def errors(g, c, base):
-    e = count_errors(c, os.path.join(base, "texts"))
+    texts = os.path.join(base, "texts")
+    e = count_errors(c, texts) + claim_errors(g, c, texts)
     clip, miss, sc = g.get("clip") or {}, g.get("missing") or {}, g.get("scenes") or []
     for k in ("fact", "condition", "source", "url", "quote"):
         if not str(miss.get(k, "")).strip():
