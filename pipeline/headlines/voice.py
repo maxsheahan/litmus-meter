@@ -12,17 +12,21 @@ same line is never re-billed (the outline Max approved 2026-12-16: "unchanged li
 --dry prints which lines would be billed and exits.
 Spoken intervals come from silencedetect (-35 dB, 0.2 s); each pause is matched to the nearest punctuation break in
 the text by its share of the speaking time (a word break when no punctuation is near), so a cue lands on its word.
+A line with a pause in it is also heard back (whisper-cli from setup.sh): the words heard on each side of a pause decide
+the split. 2026-12-27: the anchor paused inside a sentence and the captions ran up to 2.5 s ahead of the voice.
 """
-import array, hashlib, json, math, os, re, shutil, subprocess, sys, urllib.request
+import array, hashlib, json, math, os, re, shutil, subprocess, sys, tempfile, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "tools"))
 from story_vo import VOICE, TRIM  # noqa: E402  same anchor voice and trim as the Deep Dive video
+import align_words  # noqa: E402
 
 MODEL = "eleven_v4"
 SETTINGS = {"stability": 0.5, "similarity_boost": 0.8, "style": 0}
 CACHE = os.path.expanduser(os.environ.get("HEADLINES_VO_CACHE", "~/.cache/litmus-headlines-vo"))
 NOISE, MIN_PAUSE = "-35dB", 0.2
+HEARD_MIN = 0.35  # share of a line's words that must be heard ("litmusreport.com" for "litmus report dot com" is already 0.5 on the sign-off)
 
 
 def key(text):
@@ -80,6 +84,59 @@ def speech(wav):
         iv.append((t, a)); t = b
     iv.append((t, D))
     return [(round(a, 3), round(b, 3)) for a, b in iv if b - a > 0.05]
+
+
+def hear_words(wav, saved=None):
+    """[{"w", "t0", "t1"}] heard in the wav (whisper-cli). Kept in `saved`, so a cached take is heard once. Raises when
+    whisper is missing: captions nobody timed against the voice are not timed captions."""
+    if saved and os.path.exists(saved): return json.load(open(saved))
+    wh, model = os.environ.get("WHISPER"), os.environ.get("WHISPER_MODEL")
+    if not (wh and model and os.path.exists(wh) and os.path.exists(model)):
+        raise RuntimeError("voice: whisper missing: run `source ~/shorts-env/env.sh` (pipeline/setup.sh) so the captions can be timed to the voice")
+    with tempfile.TemporaryDirectory() as t:
+        w = os.path.join(t, "a.wav")
+        subprocess.run(["ffmpeg", "-v", "error", "-i", wav, "-ac", "1", "-ar", "16000", "-af", "apad=pad_dur=0.7", w], check=True)
+        subprocess.run([wh, "-m", model, "-f", w, "-ml", "1", "-sow", "-oj", "-of", os.path.join(t, "a")], capture_output=True, check=True)
+        rows = json.load(open(os.path.join(t, "a.json"), encoding="utf8", errors="replace"))["transcription"]
+    words = [{"w": r["text"].strip(), "t0": r["offsets"]["from"] / 1000, "t1": r["offsets"]["to"] / 1000} for r in rows if align_words.norm(r["text"])]
+    if saved: json.dump(words, open(saved, "w"))
+    return words
+
+
+def split_heard(text, iv, heard):
+    """split_text, decided by the words heard on each side of every pause. Returns (split, share of the line's words
+    heard). Where words next to a pause were misheard ("10" for "Ten"), the break goes to punctuation among them."""
+    words = text.split()
+    at = align_words.align(words, heard) if heard else []
+    share = sum(w["matched"] for w in at) / len(words)
+    if share < HEARD_MIN: return split_text(text, iv), share
+    known = [i for i, w in enumerate(at) if w["matched"]]
+    out, s = [], 0
+    for (a, b), (c, _) in zip(iv, iv[1:]):
+        # heard times are off by up to ~0.5 s beside a pause, so a word that close to it may belong to either side
+        lo = max([i for i in known if at[i]["t0"] < b - 0.25] + [s - 1])
+        hi = min([i for i in known if i > lo and at[i]["t0"] > c + 0.25] + [len(words)])
+        cand = [i for i in range(max(lo, s), hi) if i < len(words) - 1]
+        ends = [i for i in cand if re.search(r"[.?!:;,]['\u2019\"\u201d]?$", words[i])]
+        if not cand:  # no new word was heard before this pause: the words go on in the next stretch
+            continue
+        cut = min(ends or cand, key=lambda i: abs(at[i + 1]["t0"] - c))
+        out.append([a, b, " ".join(words[s:cut + 1])]); s = cut + 1
+    first = next(a for a, _ in iv if not out or a >= out[-1][1])
+    out.append([first, iv[-1][1], " ".join(words[s:])])
+    return out, share
+
+
+def timed(seg, wav, saved=None):
+    """The line's spoken intervals with their words. An anchor line that is not heard in its own take stops the run."""
+    iv = speech(wav)
+    if len(iv) == 1 or len(seg["text"].split()) == 1: return split_text(seg["text"], iv)
+    out, share = split_heard(seg["text"], iv, hear_words(wav, saved))
+    if share < HEARD_MIN:
+        said = f'voice: {seg["seg"]}: only {share:.0%} of the words were heard in the audio, so its captions cannot be timed to the voice'
+        if not seg.get("bite"): sys.exit(said + "; listen to the take, then re-voice or reword the line")
+        print(said + "; check this clip's captions against its sound by eye")
+    return out
 
 
 def split_text(text, iv):
@@ -158,7 +215,7 @@ def main():
         if s.get("bite"):  # a sound clip: footage.py cut its own audio; the anchor never reads it
             w = os.path.join(out, s["seg"] + ".wav")
             if not os.path.exists(w): sys.exit(f'voice: {s["seg"]} is a sound clip with no audio; run footage.py audio first')
-            s.update(cached=True, secs=round(dur(w), 3), iv=split_text(s["text"], speech(w)))
+            s.update(cached=True, secs=round(dur(w), 3), iv=timed(s, w))
             continue
         c = os.path.join(cache, key(texts[i]) + ".wav")
         s["cached"] = os.path.exists(c)
@@ -177,7 +234,7 @@ def main():
         if end: subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", c, "-af", f"atrim=0:{end:.2f},apad=whole_dur={dur(c)}", "-c:a", "pcm_s16le", w], check=True)
         else: shutil.copyfile(c, w)
         s["secs"] = round(dur(w), 3)
-        s["iv"] = split_text(s["text"], speech(w))
+        s["iv"] = timed(s, w, c[:-4] + ".words.json")
     json.dump({"segs": segs, "billed": billed}, open(os.path.join(out, "voice.json"), "w"), indent=1)
     print(json.dumps({"segs": len(segs), "cached": sum(s["cached"] for s in segs), "billed_chars": billed}))
 

@@ -3485,7 +3485,50 @@
     "site",
     "deep-dive"
    ],
-   "note": "12-26 after PR 337 went live; index.html reloads once per minute at most; cause not traced"
+   "note": "12-26 and 12-27: a data file not yet at the edge comes back as the home page; the page reloaded once after 1.5 s, then stayed on the error. Fix in a draft litmus-private pull request, waiting on Max's yes"
+  },
+  {
+   "id": "2026-12-27-captions-follow-the-words-heard-in-the-voice",
+   "title": "Captions follow the words heard in the voice, not the punctuation",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/voice.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/test_headlines.py",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "deep-dive",
+    "videos"
+   ],
+   "note": "voice.py hears each take with a pause in it and splits the line by the words on each side; it stops the run when whisper is missing or an anchor line is not heard in its take"
+  },
+  {
+   "id": "2026-12-27-known-gap-not-a-rule-the-sunday-letter",
+   "title": "Known gap, not a rule: the Sunday letter starts before the paper it needs",
+   "strength": "gap",
+   "enforcers": [],
+   "applies_to": [
+    "letter",
+    "weekly-letter"
+   ],
+   "note": "task starts 7:12 AM and gives up at 8:15; the paper goes live at 9:00. Moving it to 9:15 waits on Max (asked twice 12-27)"
+  },
+  {
+   "id": "2026-12-27-known-gap-not-a-rule-a-subscription-page",
+   "title": "Known gap, not a rule: a subscription page can come back holding another article's text",
+   "strength": "gap",
+   "enforcers": [],
+   "applies_to": [
+    "paper"
+   ],
+   "note": "12-27: a second Washington Post Cuba page held a Beirut strike text; the run excluded it by hand; mac-drop.mjs checks length and duplicates, not subject"
   }
  ]
 }
