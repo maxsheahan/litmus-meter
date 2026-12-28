@@ -173,6 +173,46 @@ class Voice(unittest.TestCase):
         out = voice.split_text("The full story is at litmus report dot com.", [(0, 2.2), (2.4, 3.2)])
         self.assertEqual(out[1][2], "dot com.")
 
+    # 2026-12-27: these are the pauses and heard word times of that day's real takes. The captions ran up to 2.5 s ahead of
+    # the voice because pauses were given to punctuation, and the anchor had paused inside a sentence.
+    def heard(self, text, starts):
+        return [{"w": w, "t0": t, "t1": t + 0.2} for w, t in zip(text.split(), starts)]
+
+    def test_a_pause_inside_a_sentence_is_heard(self):
+        text = "Lawmakers of both parties say a strike needs approval from Congress. Democrats promise a war powers vote. Cuba's president says there will be no surrender."
+        iv = [(17.901, 19.405), (19.667, 21.998), (22.418, 24.634), (25.235, 28.043)]
+        h = self.heard(text, [17.88, 18.59, 18.75, 19.12, 19.64, 19.88, 19.95, 20.4, 20.75, 21.32, 21.64, 22.4, 23.16, 23.75, 23.83, 24.15,
+                              24.58, 25.2, 25.61, 26.22, 26.49, 26.83, 27.1, 27.23, 27.36])
+        want = ["Lawmakers of both parties", "say a strike needs approval from Congress.", "Democrats promise a war powers vote.",
+                "Cuba's president says there will be no surrender."]
+        out, share = voice.split_heard(text, iv, h)
+        self.assertEqual([x[2] for x in out], want)
+        self.assertEqual(share, 1)
+
+    def test_a_misheard_number_still_splits_at_its_pause(self):
+        iv = [(0.0, 2.573), (3.001, 3.876), (4.305, 4.545), (5.008, 5.806)]
+        h = self.heard("10 of 39 played something down. Making weapons? Trump. We don't know.", [0.02, 0.54, 0.65, 1.13, 1.65, 2.36, 2.96, 3.5, 4.26, 4.96, 5.08, 5.5])
+        out, _ = voice.split_heard("Ten of 39 played something down. Making weapons? Trump: we don't know.", iv, h)
+        self.assertEqual([x[2] for x in out], ["Ten of 39 played something down.", "Making weapons?", "Trump:", "we don't know."])
+
+    def test_the_site_name_heard_as_one_word(self):
+        h = [{"w": "litmusreport.com.", "t0": 0.02, "t1": 1.8}] + self.heard("Follow for the facts.", [2.1, 2.5, 2.7, 2.9])
+        out, share = voice.split_heard("litmus report dot com. Follow for the facts.", [(0.0, 1.771), (2.116, 3.6)], h)
+        self.assertEqual([x[2] for x in out], ["litmus report dot com.", "Follow for the facts."])
+        self.assertGreaterEqual(share, voice.HEARD_MIN)
+
+    def test_a_take_that_does_not_say_its_line_stops_the_run(self):
+        from unittest import mock
+        with mock.patch.object(voice, "speech", return_value=[(0, 1), (2, 3)]), \
+             mock.patch.object(voice, "hear_words", return_value=self.heard("something else entirely", [0.1, 0.5, 2.1])):
+            with self.assertRaises(SystemExit):
+                voice.timed({"seg": "facts", "text": "Lawmakers of both parties want a vote."}, "x.wav")
+
+    def test_no_whisper_means_no_timed_captions(self):
+        from unittest import mock
+        with mock.patch.dict(os.environ, {"WHISPER": "", "WHISPER_MODEL": ""}), self.assertRaises(RuntimeError):
+            voice.hear_words("x.wav")
+
     def test_cache_key_is_the_text(self):
         self.assertEqual(voice.key("A line."), voice.key(" A line. "))
         self.assertNotEqual(voice.key("A line."), voice.key("A line!"))
