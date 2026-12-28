@@ -1,0 +1,156 @@
+{
+ "video_sha256": "07cb3736c134cd60b7bf86653b1d5ddfb1c0b57d7e84d07a99dfae5ea74e9247",
+ "rows": {
+  "1": {
+   "row": "Cold open",
+   "score": 2,
+   "evidence": "0:00 Trump on camera on Cuba, 0:04.9 the title card (the thumbnail) names Trump, 0:09.5 Just the facts; nothing before it"
+  },
+  "2": {
+   "row": "Spine",
+   "score": 2,
+   "evidence": "Asks 'Has Trump shown Cuba had weapons?' at 0:06; the closing card answers it: 'So far: photos. Not confirmed.'"
+  },
+  "3": {
+   "row": "Setup",
+   "score": 2,
+   "evidence": "'Read only RedState's first report, and you'd think Cuba's weapons program is gone'; the next three beats give what the others carry: the count, the Dec. 24 doubt, NBC could not verify the photos"
+  },
+  "4": {
+   "row": "The turn",
+   "score": 2,
+   "evidence": "The omitted fact is a quote, 'We don't know if they are making weapons or anything', on a card as the anchor says it"
+  },
+  "5": {
+   "row": "Hot-to-cold",
+   "score": 2,
+   "evidence": "Daily Beast 4.6, RedState 4.4, BBC 1.0 on one screen, spread 3.6; 'ran hot', 'hot too', 'stayed calm' said"
+  },
+  "6": {
+   "row": "The count",
+   "score": 2,
+   "evidence": "24 of 45 voiced and on a strip, 2 of 45 on the big chip; both printed on the page; the 2 of 45 sets up the answer"
+  },
+  "7": {
+   "row": "Quotes readable",
+   "score": 2,
+   "evidence": "plan.py dwell check passed for every quote, strip and echo after five re-timings"
+  },
+  "8": {
+   "row": "Intro",
+   "score": 2,
+   "evidence": "Theme leads the title by 1.3 s; thumb_open ok, thumbnail vs opening 2.22"
+  },
+  "9": {
+   "row": "Outro",
+   "score": 2,
+   "evidence": "Payoff in title type, the Dec. 24 quote under it, voiced sign-off over a moving end card"
+  },
+  "10": {
+   "row": "Density",
+   "score": 2,
+   "evidence": "checks.json: longest sparse screen 0.23 s"
+  },
+  "11": {
+   "row": "TikTok format",
+   "score": 2,
+   "evidence": "1080x1920, 51 timeline points inside the safe box, 86.8 s"
+  },
+  "12": {
+   "row": "Motion",
+   "score": 2,
+   "evidence": "checks.json: no blank frame; longest still stretch 1.83 s, under the 2.4 s target"
+  },
+  "13": {
+   "row": "Voice",
+   "score": 2,
+   "evidence": "Lines are sentences about who did what; Trump named in the title; two counts voiced, both move the story"
+  },
+  "14": {
+   "row": "Accuracy",
+   "score": 2,
+   "evidence": "check_production PASS against the page (45 reports, 20 outlets); the unread outlets are in the description"
+  },
+  "15": {
+   "row": "Fairness",
+   "score": 2,
+   "evidence": "Hot cards from the left and the right; Trump's claim and Cuba's denial both given; the count is of outlets, not a charge of motive; 'not confirmed' is the page's own finding"
+  },
+  "16": {
+   "row": "Ending line",
+   "score": 2,
+   "evidence": "Ends on 'So far, photos. Not confirmed.' and then only the sign-off"
+  },
+  "17": {
+   "row": "Audio",
+   "score": 2,
+   "evidence": "Bed untouched; -14.6 LUFS, peak -2.4; tail check passed"
+  },
+  "18": {
+   "row": "Thumbnail",
+   "score": 2,
+   "evidence": "Both cards word for word with heat; hook 'One story. 45 reports.'; punch_text ok"
+  },
+  "19": {
+   "row": "Humor / punch",
+   "score": 2,
+   "evidence": "A serious story: the contradiction is the punch. Right after Trump says he does not want Cuba to have weapons comes what else he said that day"
+  },
+  "20": {
+   "row": "Loop",
+   "score": 2,
+   "evidence": "cold_open: loops to the opener's first frame"
+  },
+  "21": {
+   "row": "Sharp captures",
+   "score": 2,
+   "evidence": "polish: crisp check clean; page captures at the kit's scale"
+  },
+  "22": {
+   "row": "Facts card",
+   "score": 2,
+   "evidence": "polish: facts card check clean; dark card, orange tab, four faces"
+  },
+  "23": {
+   "row": "No flashing",
+   "score": 2,
+   "evidence": "polish: flash check clean; dwell check passed"
+  },
+  "24": {
+   "row": "Beat after the hook",
+   "score": 2,
+   "evidence": "polish: hook gap check clean"
+  },
+  "25": {
+   "row": "Music once",
+   "score": 2,
+   "evidence": "polish: one theme onset; cold open puts the theme once after the clip"
+  },
+  "26": {
+   "row": "Faces and names",
+   "score": 2,
+   "evidence": "Trump, Diaz-Canel, Hegseth and Lee each have a photo and a name line"
+  },
+  "27": {
+   "row": "TikTok cover",
+   "score": 2,
+   "evidence": "tiktok_cover check ok; house layout, Dec. 24 frame, clears the 14-day variety gate"
+  },
+  "28": {
+   "row": "Footage earns its place",
+   "score": 2,
+   "evidence": "Jets under the strike line, Diaz-Canel under Cuba's denial, the Capitol under Congress, the photos Trump posted under 'photos', Dec. 24 video for his Dec. 24 words. A March podium shot under 'So what has Trump shown?' scored 1 on the first cut and was replaced"
+  },
+  "29": {
+   "row": "Open question",
+   "score": 2,
+   "evidence": "A stranger would ask it after an air strike; the late answer is his own 'we don't know', four days earlier"
+  },
+  "30": {
+   "row": "Alive",
+   "score": 2,
+   "evidence": "Judged from stills, transcript and timeline, not by ear: eight shots and moving strips, no still picture over 6 s outside the facts card, cuts on the theme's beat"
+  }
+ },
+ "checks": "work/checks.json"
+}

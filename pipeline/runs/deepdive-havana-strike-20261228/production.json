@@ -1,0 +1,496 @@
+{
+ "id": "deepdive-havana-strike-2026-12-28",
+ "date": "2026-12-28",
+ "played_down": {
+  "n": 24,
+  "of": 45
+ },
+ "title": {
+  "lines": [
+   "Has Trump",
+   "shown Cuba",
+   "had weapons?"
+  ]
+ },
+ "event": {
+  "terms": [
+   "Havana",
+   "strike"
+  ],
+  "why": "no evidence so far that Cuba intended an imminent attack"
+ },
+ "page": {
+  "html": "/tmp/dd/dd.html"
+ },
+ "graphics": {
+  "bst": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "The Daily Beast",
+    "heat": 4.6,
+    "headline": "Sleepless Trump, 80, Gives *Bonkers* Account of Bombing Cuba"
+   }
+  },
+  "red": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "RedState",
+    "heat": 4.4,
+    "headline": "Cuba's *Dictator* Tries to Downplay US Strike As Cuban Americans Celebrate"
+   }
+  },
+  "bbc": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "BBC News",
+    "heat": 1.0,
+    "headline": "Why has the US struck Cuba and what do we know so far?"
+   }
+  }
+ },
+ "beats": [
+  {
+   "id": "b0",
+   "line": "Has Trump shown Cuba had weapons?"
+  },
+  {
+   "id": "facts",
+   "who": 4,
+   "line": "Early Monday, US jets struck Havana. Donald Trump says that destroyed Cuba's drone and missile program. Cuba's president says one person was injured. ABC News reports no evidence so far that Cuba intended an imminent attack. Cuba denies having offensive weapons. Congress did not vote on the strike. Its top leaders were told ahead of time. So were Cuba's. Officials say no more strikes are planned.",
+   "show": [
+    {
+     "quote": "Donald Trump is the president. He announced the strike on Truth Social at 2:08 a.m. Eastern on Monday, Dec. 28.",
+     "in": "start",
+     "out": "start+10.577"
+    },
+    {
+     "quote": "Miguel Díaz-Canel is Cuba’s president. He said one person was injured and called the strike “limited but completely unjustified.”",
+     "in": "start",
+     "out": "start+10.577"
+    },
+    {
+     "quote": "Pete Hegseth is the defense secretary. He said F-35 jets struck a naval shipyard in Havana, targeting air and sea attack drones that “threatened the United States.”",
+     "in": "start",
+     "out": "start+10.577"
+    },
+    {
+     "quote": "Mike Lee is a Republican senator from Utah. He asked “why no AUMF or declaration of war was sought from Congress.” An AUMF is an authorization to use military force.",
+     "in": "start",
+     "out": "start+10.577"
+    },
+    {
+     "v": "jband",
+     "band": true,
+     "in": "start",
+     "out": "start+3.95"
+    },
+    {
+     "v": "jband3",
+     "band": true,
+     "in": "start+5.1",
+     "out": "start+10.577"
+    },
+    {
+     "v": "jet",
+     "in": "start+3.95",
+     "out": "start+5.1"
+    },
+    {
+     "quote": "At 2 a.m. Eastern on Monday, Dec. 28, US forces began a strike that hit four warehouse units in Havana, Cuba’s capital, US officials told CBS News.",
+     "in": "start+10.577",
+     "out": "start+19.6"
+    },
+    {
+     "quote": "US officials have so far provided no evidence that Cuba intended an imminent attack, ABC News reports. Cuba’s president denies having offensive weapons meant to attack US territory.",
+     "in": "start+10.577",
+     "out": "start+19.6"
+    },
+    {
+     "v": "dc_v",
+     "in": "start+17.03",
+     "out": "start+18.33"
+    },
+    {
+     "quote": "Congress did not vote on the strike. Its top leaders were notified ahead of it, and senior Cuban leaders were warned ahead of time, officials and other sources told ABC News.",
+     "in": "start+19.6",
+     "out": "end+0.3"
+    },
+    {
+     "quote": "The strike was limited and no more were planned, officials told CBS News. The US and Israel had launched strikes on Iran in February.",
+     "in": "start+19.6",
+     "out": "end+0.3"
+    },
+    {
+     "v": "capitol",
+     "in": "start+23.796",
+     "out": "start+25.118"
+    }
+   ]
+  },
+  {
+   "id": "cards",
+   "line": "The Daily Beast ran hot: Bonkers. RedState, hot too: Dictator. The BBC stayed calm.",
+   "show": [
+    {
+     "strip": "How hot it ran",
+     "in": "start",
+     "out": "end"
+    },
+    {
+     "g": "bst",
+     "in": "start",
+     "out": "end",
+     "hl": [
+      {
+       "p": "Bonkers",
+       "on": "bonkers",
+       "kind": "u"
+      }
+     ]
+    },
+    {
+     "g": "red",
+     "in": "redstate-0.3",
+     "out": "end",
+     "hl": [
+      {
+       "p": "Dictator",
+       "on": "dictator",
+       "kind": "u"
+      }
+     ]
+    },
+    {
+     "g": "bbc",
+     "in": "bbc-0.3",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "turn",
+   "line": "Read only RedState's first report, and you'd think Cuba's weapons program is gone.",
+   "show": [
+    {
+     "v": "jband2",
+     "band": true,
+     "in": "start",
+     "out": "end+0.3"
+    },
+    {
+     "strip": "From RedState’s first report alone, you’d think",
+     "in": "start",
+     "out": "end+0.3"
+    },
+    {
+     "quote": "The United States has destroyed Cuba’s offensive drone and missile program, and there are photos from inside the site.",
+     "in": "start",
+     "out": "end+0.3"
+    }
+   ]
+  },
+  {
+   "id": "v1",
+   "bite": "dec24",
+   "line": "And we'll see what happens with Cuba. We don't want them to have weapons."
+  },
+  {
+   "id": "count",
+   "line": "Only two of forty-five quote what else he said that day. Twenty-four played something down.",
+   "show": [
+    {
+     "stat": "2 of 45",
+     "label": "“We don’t know”",
+     "in": "start",
+     "out": "end+0.5"
+    },
+    {
+     "strip": "24 of 45 reports played something down",
+     "in": "played-0.9",
+     "out": "end+0.5"
+    }
+   ]
+  },
+  {
+   "id": "answer",
+   "line": "Trump said: we don't know if they are making weapons or anything. Four days later, photos. NBC News could not immediately verify them.",
+   "show": [
+    {
+     "strip": "Trump, on Dec. 24",
+     "in": "start",
+     "out": "four+0.2"
+    },
+    {
+     "quote": "We don’t know if they are making weapons or anything, but we’ll figure it out.",
+     "in": "start",
+     "out": "four+0.2"
+    },
+    {
+     "v": "orange",
+     "in": "four+0.2",
+     "out": "nbc-0.1"
+    },
+    {
+     "v": "white",
+     "in": "nbc-0.1",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "close",
+   "line": "So what has Trump shown? So far, photos. Not confirmed.",
+   "show": [
+    {
+     "v": "dec24b",
+     "in": "start",
+     "out": "end"
+    }
+   ]
+  }
+ ],
+ "loop": {
+  "question": "b0",
+  "answer": "answer",
+  "holds": [
+   "making weapons"
+  ],
+  "held_fact": "On Dec. 24 Trump said of Cuba: “We don’t know if they are making weapons or anything, but we’ll figure it out.”"
+ },
+ "footage": {
+  "jband": {
+   "clip": "/tmp/ft/f35.mp4",
+   "url": "https://www.dvidshub.net/video/1006234/f-35-b-lightning-ii-take-off-puerto-rico",
+   "source": "US Marine Corps",
+   "start": 5.5,
+   "secs": 6.0,
+   "label": "F-35 jet, April 2026",
+   "focus": 0.5,
+   "band": true,
+   "crop": [
+    3840,
+    960,
+    0,
+    600
+   ]
+  },
+  "jband3": {
+   "clip": "/tmp/ft/f35.mp4",
+   "url": "https://www.dvidshub.net/video/1006234/f-35-b-lightning-ii-take-off-puerto-rico",
+   "source": "US Marine Corps",
+   "start": 21.3,
+   "secs": 6.2,
+   "label": "F-35 jets, April 2026",
+   "focus": 0.5,
+   "band": true,
+   "crop": [
+    3840,
+    960,
+    0,
+    600
+   ]
+  },
+  "jband2": {
+   "clip": "/tmp/ft/f35.mp4",
+   "url": "https://www.dvidshub.net/video/1006234/f-35-b-lightning-ii-take-off-puerto-rico",
+   "source": "US Marine Corps",
+   "start": 5.5,
+   "secs": 6.5,
+   "label": "F-35 jets, April 2026",
+   "focus": 0.5,
+   "band": true,
+   "crop": [
+    3840,
+    960,
+    0,
+    600
+   ]
+  },
+  "dc_v": {
+   "clip": "/tmp/ft/dc.mp4",
+   "url": "https://x.com/agusantonetti/status/2134392677181313080",
+   "start": 9,
+   "secs": 4,
+   "crop": [
+    484,
+    860,
+    560,
+    10
+   ],
+   "label": "Miguel Díaz-Canel, Dec. 19",
+   "source": "Cuban state TV"
+  },
+  "jet": {
+   "clip": "/tmp/ft/f35.mp4",
+   "url": "https://www.dvidshub.net/video/1006234/f-35-b-lightning-ii-take-off-puerto-rico",
+   "source": "US Marine Corps",
+   "start": 10.6,
+   "secs": 3.0,
+   "label": "F-35 jet, April 2026",
+   "crop": [
+    1214,
+    2158,
+    1380,
+    0
+   ]
+  },
+  "capitol": {
+   "clip": "/tmp/ft/nbc-f_vert_brk_us_warships_cuba_261226.mp4",
+   "url": "https://www.nbcnews.com/world/cuba/us-warship-spotted-cuba-trump-weighs-military-action-rcna616469",
+   "start": 56.2,
+   "secs": 2,
+   "crop": [
+    336,
+    598,
+    372,
+    396
+   ],
+   "label": "The Capitol, Washington",
+   "source": "NBC News"
+  },
+  "dec24": {
+   "clip": "/tmp/ft/abcau-nk.mp4",
+   "url": "https://www.abc.net.au/news/2026-12-28/trump-launches-a-precision-strike-against-cuba/107541404",
+   "start": 145.1,
+   "secs": 3.85,
+   "crop": [
+    404,
+    720,
+    450,
+    0
+   ],
+   "label": "Donald Trump, Dec. 24",
+   "source": "ABC News (Australia)",
+   "caption": "And we'll see what happens with Cuba. We don't want them to have weapons."
+  },
+  "dec24b": {
+   "clip": "/tmp/ft/abcau-nk.mp4",
+   "url": "https://www.abc.net.au/news/2026-12-28/trump-launches-a-precision-strike-against-cuba/107541404",
+   "start": 149.1,
+   "secs": 4,
+   "crop": [
+    404,
+    720,
+    450,
+    0
+   ],
+   "label": "Donald Trump, Dec. 24",
+   "source": "ABC News (Australia)"
+  },
+  "orange": {
+   "clip": "/home/user/litmus-meter/pipeline/runs/deepdive-havana-strike-20261228/photo-orange.mp4",
+   "url": "https://www.nbcnews.com/world/cuba/live-blog/live-updates-us-launches-precision-strike-cuba-trump-rcna616709",
+   "start": 0,
+   "secs": 3.9,
+   "label": "Photo Trump posted",
+   "source": "Trump’s post, via NBC News"
+  },
+  "white": {
+   "clip": "/home/user/litmus-meter/pipeline/runs/deepdive-havana-strike-20261228/photo-white.mp4",
+   "url": "https://www.nbcnews.com/world/cuba/live-blog/live-updates-us-launches-precision-strike-cuba-trump-rcna616709",
+   "start": 0,
+   "secs": 3.9,
+   "label": "Photo Trump posted",
+   "source": "Trump’s post, via NBC News"
+  }
+ },
+ "closing": {
+  "beat": "close",
+  "payoff": {
+   "lines": [
+    "So far:",
+    "photos.",
+    "Not",
+    "confirmed."
+   ],
+   "hot": 3,
+   "in": "photos-0.1"
+  },
+  "echo": {
+   "text": "We don’t know if they are making weapons",
+   "cite": "Trump on Cuba, Dec. 24",
+   "in": "photos+0.05"
+  }
+ },
+ "signoff": {
+  "line": "litmus report dot com. Follow for the facts."
+ },
+ "tiktok_caption": {
+  "text": "Donald Trump on Cuba: \"I think I can do anything I want with it.\" On Dec. 24: \"We don't know if they are making weapons or anything.\" Four days later he struck Havana. 24 of 45 reports played something down. Full story: litmusreport.com",
+  "hashtags": [
+   "#Cuba",
+   "#Trump",
+   "#Havana",
+   "#News"
+  ]
+ },
+ "thumbnail": {
+  "cards": [
+   {
+    "outlet": "The Daily Beast",
+    "heat": 4.6,
+    "headline": "Sleepless Trump, 80, Gives *Bonkers* Account of Bombing Cuba"
+   },
+   {
+    "outlet": "RedState",
+    "heat": 4.4,
+    "headline": "Cuba's *Dictator* Tries to Downplay US Strike As Cuban Americans Celebrate"
+   }
+  ],
+  "hook": "One story. 45 reports.",
+  "punch": {
+   "kind": "hook",
+   "why": "the franchise line Max asked for (12-18): one story, many reports; 45 reports on the page"
+  },
+  "theme": "teal",
+  "faces": [
+   {
+    "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-havana-strike-20261228/donald-trump.jpg",
+    "name": "Donald Trump"
+   }
+  ]
+ },
+ "tiktok_cover": {
+  "tag": "Daily Deep Dive",
+  "layout": "house",
+  "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-havana-strike-20261228/trump-dec24.jpg",
+  "name": "Donald Trump",
+  "source": "Dec. 24",
+  "quote": "We don't know if they are making weapons",
+  "said": "We don't know if they are making weapons or anything, but we'll figure it out.",
+  "question": "Has Trump shown Cuba had weapons?"
+ },
+ "cold_open": {
+  "clip": "/home/user/litmus-meter/pipeline/runs/deepdive-havana-strike-20261228/co-oval.mp4",
+  "start": 1.45,
+  "secs": 4.85,
+  "label": "Trump on Cuba, March 16",
+  "source": "ABC News (Australia)",
+  "caption": "Whether I free it, take it, I think I can do anything I want with it."
+ },
+ "people": [
+  {
+   "name": "Donald Trump",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-havana-strike-20261228/donald-trump.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Miguel Díaz-Canel",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-havana-strike-20261228/Miguel-D-az-Canel.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Pete Hegseth",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-havana-strike-20261228/Pete-Hegseth.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Mike Lee",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-havana-strike-20261228/L000577.jpg",
+   "name_card": true
+  }
+ ]
+}

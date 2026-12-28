@@ -1,0 +1,248 @@
+{
+ "id": "deepdive-havana-strike-dd30-2026-12-28",
+ "date": "2026-12-28",
+ "played_down": {
+  "n": 24,
+  "of": 45
+ },
+ "title": {
+  "lines": [
+   "Did Trump",
+   "know Cuba had",
+   "weapons?"
+  ]
+ },
+ "event": {
+  "terms": [
+   "Cuba",
+   "strike"
+  ],
+  "why": "the strike"
+ },
+ "page": {
+  "html": "/tmp/dd/dd.html"
+ },
+ "graphics": {
+  "bst": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "The Daily Beast",
+    "heat": 4.6,
+    "headline": "Sleepless Trump, 80, Gives *Bonkers* Account of Bombing Cuba"
+   }
+  },
+  "red": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "RedState",
+    "heat": 4.4,
+    "headline": "Cuba's *Dictator* Tries to Downplay US Strike As Cuban Americans Celebrate"
+   }
+  },
+  "bbc": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "BBC News",
+    "heat": 1.0,
+    "headline": "Why has the US struck Cuba and what do we know so far?"
+   }
+  }
+ },
+ "beats": [
+  {
+   "id": "b0",
+   "line": "Did Trump know Cuba had weapons?"
+  },
+  {
+   "id": "b1",
+   "line": "Litmus read 45 reports: hot RedState, calm BBC. Donald Trump.",
+   "show": [
+    {
+     "stat": "45 reports",
+     "label": "read",
+     "in": "start",
+     "out": "hot-0.1"
+    },
+    {
+     "g": "red",
+     "in": "hot-0.1",
+     "out": "end",
+     "hl": [
+      {
+       "p": "Dictator",
+       "on": "redstate",
+       "kind": "u"
+      }
+     ]
+    },
+    {
+     "g": "bst",
+     "in": "redstate+0.4",
+     "out": "end"
+    },
+    {
+     "g": "bbc",
+     "in": "calm-0.1",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "v1",
+   "bite": "dec24",
+   "line": "We don't want them to have weapons."
+  },
+  {
+   "id": "b2",
+   "line": "Twenty-four of 45 played something down. Before the strike, Trump: we don't know.",
+   "show": [
+    {
+     "strip": "24 of 45 reports played something down",
+     "in": "start",
+     "out": "before-0.2"
+    },
+    {
+     "stat": "24 of 45",
+     "label": "played something down",
+     "in": "start",
+     "out": "before-0.2"
+    }
+   ]
+  }
+ ],
+ "footage": {
+  "dec24": {
+   "clip": "/tmp/ft/abcau-nk.mp4",
+   "url": "https://www.abc.net.au/news/2026-12-28/trump-launches-a-precision-strike-against-cuba/107541404",
+   "start": 146.7,
+   "secs": 2.0,
+   "crop": [
+    404,
+    720,
+    450,
+    0
+   ],
+   "label": "Donald Trump, Dec. 24",
+   "source": "ABC News (Australia)",
+   "caption": "We don't want them to have weapons."
+  }
+ },
+ "closing": {
+  "beat": "b2",
+  "payoff": {
+   "lines": [
+    "Trump,",
+    "Dec. 24: we",
+    "don’t know."
+   ],
+   "hot": 2,
+   "in": "before-0.2"
+  },
+  "echo": {
+   "text": "We don’t know if they are making weapons or anything",
+   "cite": "Trump on Cuba, Dec. 24",
+   "in": "before"
+  }
+ },
+ "tiktok_caption": {
+  "text": "Donald Trump in March: \"Cuba's next, by the way, but pretend I didn't say that.\" On Dec. 24: \"We don't know if they are making weapons or anything.\" Four days later he struck Havana. 24 of 45 reports played something down. Full story: litmusreport.com",
+  "hashtags": [
+   "#Cuba",
+   "#Trump",
+   "#Havana",
+   "#News"
+  ]
+ },
+ "thumbnail": {
+  "cards": [
+   {
+    "outlet": "The Daily Beast",
+    "heat": 4.6,
+    "headline": "Sleepless Trump, 80, Gives *Bonkers* Account of Bombing Cuba"
+   },
+   {
+    "outlet": "RedState",
+    "heat": 4.4,
+    "headline": "Cuba's *Dictator* Tries to Downplay US Strike As Cuban Americans Celebrate"
+   }
+  ],
+  "hook": "One story. 45 reports.",
+  "punch": {
+   "kind": "hook",
+   "why": "the franchise line Max asked for (12-18): one story, many reports; 45 reports on the page"
+  },
+  "theme": "teal",
+  "faces": [
+   {
+    "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-havana-strike-20261228/donald-trump.jpg",
+    "name": "Donald Trump"
+   }
+  ]
+ },
+ "tiktok_cover": {
+  "tag": "Daily Deep Dive",
+  "layout": "split",
+  "question": "Did Trump know?",
+  "sides": [
+   {
+    "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-havana-strike-20261228/cut30/fii-wide.jpg",
+    "face": {
+     "cx": 670,
+     "top": 110,
+     "chin": 420
+    },
+    "name": "Trump",
+    "quote": "Cuba's next",
+    "said": "And Cuba's next, by the way, but pretend I didn't say that."
+   },
+   {
+    "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-havana-strike-20261228/cut30/dc-wide.jpg",
+    "face": {
+     "cx": 510,
+     "top": 185,
+     "chin": 570
+    },
+    "name": "Díaz-Canel",
+    "quote": "completely unjustified",
+    "said": "limited but completely unjustified"
+   }
+  ]
+ },
+ "cold_open": {
+  "clip": "/home/user/litmus-meter/pipeline/runs/deepdive-havana-strike-20261228/cut30/co-next.mp4",
+  "start": 0.5,
+  "secs": 3.4,
+  "label": "Donald Trump, March 27",
+  "source": "Fox News; ABC News (Australia)",
+  "caption": "And Cuba's next, by the way, but pretend I didn't say that."
+ },
+ "people": [
+  {
+   "name": "Donald Trump",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-havana-strike-20261228/donald-trump.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Miguel Díaz-Canel",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-havana-strike-20261228/Miguel-D-az-Canel.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Pete Hegseth",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-havana-strike-20261228/Pete-Hegseth.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Mike Lee",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-havana-strike-20261228/L000577.jpg",
+   "name_card": true
+  }
+ ],
+ "format": "dd30",
+ "signoff": {
+  "line": "Was Donald Trump right to strike?"
+ }
+}

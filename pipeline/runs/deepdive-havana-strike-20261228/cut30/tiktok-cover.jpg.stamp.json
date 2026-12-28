@@ -1,0 +1,77 @@
+{
+ "spec": "litmus.tiktok-cover/1",
+ "layout": "split",
+ "ground": "ink-bw",
+ "size": [
+  1080,
+  1440
+ ],
+ "sizes": {
+  "face_h": 425,
+  "eye": 340,
+  "band_px": 100,
+  "name_px": 56,
+  "quote_px": 40
+ },
+ "boxes": {
+  "band": [
+   0,
+   760,
+   1080,
+   1082
+  ],
+  "name0": [
+   60,
+   1114,
+   265,
+   1156
+  ],
+  "quote0_0": [
+   60,
+   1185,
+   332,
+   1214
+  ],
+  "name1": [
+   666,
+   1101,
+   1020,
+   1156
+  ],
+  "quote1_0": [
+   787,
+   1185,
+   1020,
+   1223
+  ],
+  "quote1_1": [
+   795,
+   1231,
+   1020,
+   1271
+  ],
+  "tag": [
+   690,
+   48,
+   1010,
+   106
+  ]
+ },
+ "text": {
+  "sides": [
+   {
+    "name": "Trump",
+    "quote": "Cuba's next",
+    "said": "And Cuba's next, by the way, but pretend I didn't say that."
+   },
+   {
+    "name": "Díaz-Canel",
+    "quote": "completely unjustified",
+    "said": "limited but completely unjustified"
+   }
+  ],
+  "question": "Did Trump know?"
+ },
+ "tag": "Daily Deep Dive",
+ "dhash": "60938c8d1686269227960e9792979687968f133ccb64cfff1a933c83c0670818"
+}

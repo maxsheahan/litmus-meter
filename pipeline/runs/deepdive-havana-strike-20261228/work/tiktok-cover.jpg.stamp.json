@@ -1,0 +1,59 @@
+{
+ "spec": "litmus.tiktok-cover/1",
+ "layout": "number",
+ "ground": "orange",
+ "size": [
+  1080,
+  1440
+ ],
+ "sizes": {
+  "n_px": 520,
+  "line_px": 92,
+  "line_lines": 3
+ },
+ "boxes": {
+  "n": [
+   50,
+   271,
+   382,
+   654
+  ],
+  "of": [
+   412,
+   455,
+   852,
+   587
+  ],
+  "line": [
+   70,
+   770,
+   931,
+   1070
+  ],
+  "face0": [
+   295,
+   1230,
+   623,
+   1259
+  ],
+  "tag": [
+   690,
+   48,
+   1010,
+   106
+  ]
+ },
+ "text": {
+  "count": {
+   "n": 2,
+   "of": 45
+  },
+  "count_text": "2 of 45 reports quote that line",
+  "line": "reports quote Trump's “We don't know”",
+  "faces": [
+   "Donald Trump"
+  ]
+ },
+ "tag": "Daily Deep Dive",
+ "dhash": "c574c4746403d230924860adc1acd2604a96cb89f1a1b246c6c0a52085204ac0"
+}

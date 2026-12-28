@@ -1,0 +1,71 @@
+{
+ "mix": {
+  "out": "/home/user/litmus-meter/pipeline/runs/deepdive-havana-strike-20261228/work/final.mp4",
+  "secs": 81.97,
+  "lufs": -14.6,
+  "true_peak": -2.4,
+  "vo": [
+   {
+    "seg": "b0",
+    "at": 1.322,
+    "secs": 2.41
+   },
+   {
+    "seg": "facts",
+    "at": 4.927,
+    "secs": 27.85
+   },
+   {
+    "seg": "cards",
+    "at": 34.011,
+    "secs": 8.28
+   },
+   {
+    "seg": "turn",
+    "at": 43.265,
+    "secs": 5.14
+   },
+   {
+    "seg": "v1",
+    "at": 48.914,
+    "secs": 3.8
+   },
+   {
+    "seg": "count",
+    "at": 53.18,
+    "secs": 6.11
+   },
+   {
+    "seg": "answer",
+    "at": 60.451,
+    "secs": 9.6
+   },
+   {
+    "seg": "close",
+    "at": 71.027,
+    "secs": 4.75
+   },
+   {
+    "seg": "signoff",
+    "at": 76.976,
+    "secs": 3.44
+   }
+  ]
+ },
+ "frame_scan": {
+  "pieces_scanned": 1,
+  "pieces_reused": 16
+ },
+ "sparse_signoff_exempt": true,
+ "sparse_longest": 0.23,
+ "sparse_at": 73.8,
+ "fill_min": 0.005,
+ "format": "1080x1920",
+ "blank_frames": [],
+ "blank_count": 0,
+ "longest_frozen": 1.83,
+ "frozen_at": 77.2,
+ "thumb_vs_opening": 2.22,
+ "polish": [],
+ "fails": []
+}

@@ -1,0 +1,201 @@
+{
+ "hot_quote": {
+  "text": "And Cuba's next, by the way, but pretend I didn't say that.",
+  "speaker": "Donald Trump"
+ },
+ "segments": [
+  {
+   "kind": "footage",
+   "source": "cut30/co-next.mp4",
+   "url": "https://www.foxnews.com/politics/trump-touts-iran-talks-progress-success-venezuela-says-cuba-next",
+   "start": 0.5,
+   "end": 3.9,
+   "hot_quote": true,
+   "av_sync": "PASS",
+   "av_sync_note": "Two shots, one take of sound. Sound throughout: ABC News (Australia) from 82.0 s. Picture 0-1.4 s: the same ABC file, wide shot (av_sync: sound 81.50 s, picture 81.50 s -> PASS). Picture 1.4-3.4 s: Fox News close-up from 6.361 s of its clip, the same instant; Fox's own sound matches the ABC sound there at 0.4 to 0.5 ms, correlation 0.79 to 0.91 at five points. Before 6.2 s Fox's clip is a different moment (it fades to black between two), so it is not used. Joined file: av_sync: sound 0.50 s, picture 0.50 s -> PASS"
+  },
+  {
+   "kind": "narration",
+   "text": "Did Trump know Cuba had weapons?",
+   "vo": "cut30/vo/b0.wav",
+   "secs": 4.627,
+   "voiced_for_cut": true
+  },
+  {
+   "kind": "narration",
+   "text": "Litmus read 45 reports: hot RedState, calm BBC. Donald Trump.",
+   "vo": "cut30/vo/b1.wav",
+   "secs": 7.271,
+   "voiced_for_cut": true
+  },
+  {
+   "kind": "footage",
+   "source": "cut30/src/abcau.mp4",
+   "url": "https://www.abc.net.au/news/2026-12-28/trump-launches-a-precision-strike-against-cuba/107541404",
+   "start": 146.7,
+   "end": 149.344,
+   "av_sync": "PASS",
+   "av_sync_note": "the 2.0 s cut is shorter than the tool probe (it starts 2.0 s in) and returned FAIL with an empty picture sample; 2.6 s and 3.2 s uncropped cuts from the same start: sound 146.70, picture 146.70"
+  },
+  {
+   "kind": "narration",
+   "text": "Twenty-four of 45 played something down. Before the strike, Trump: we don't know.",
+   "vo": "cut30/vo/b2.wav",
+   "secs": 7.271,
+   "voiced_for_cut": true
+  },
+  {
+   "kind": "narration",
+   "text": "Was Donald Trump right to strike?",
+   "vo": "cut30/vo/signoff.wav",
+   "secs": 4.627,
+   "voiced_for_cut": true
+  }
+ ],
+ "beats": [
+  {
+   "id": "cold_open",
+   "kind": "on_camera",
+   "footage": true,
+   "quotes": [
+    "Donald Trump: And Cuba's next, by the way, but pretend I didn't say that."
+   ],
+   "speakers": [
+    "Donald Trump"
+   ]
+  },
+  {
+   "id": "title",
+   "text": "Did Trump know Cuba had weapons?",
+   "voiced": true
+  },
+  {
+   "id": "framing",
+   "line": "Litmus read 45 reports."
+  },
+  {
+   "id": "heat_cards",
+   "cards": [
+    {
+     "outlet": "RedState",
+     "lean": "right",
+     "heat": 4.4,
+     "headline": "Cuba's Dictator Tries to Downplay US Strike As Cuban Americans Celebrate"
+    },
+    {
+     "outlet": "The Daily Beast",
+     "lean": "left",
+     "heat": 4.6,
+     "headline": "Sleepless Trump, 80, Gives Bonkers Account of Bombing Cuba"
+    },
+    {
+     "outlet": "BBC News",
+     "lean": "center",
+     "heat": 1.0,
+     "headline": "Why has the US struck Cuba and what do we know so far?"
+    }
+   ]
+  },
+  {
+   "id": "left_out",
+   "text": "We don't know if they are making weapons or anything",
+   "source": "Donald Trump, Dec. 24, quoted by NBC News and The Daily Beast; the page finds it missing from the other reports"
+  },
+  {
+   "id": "reveal",
+   "text": "24 of 45 reports played something down"
+  },
+  {
+   "id": "payoff",
+   "text": "Trump, Dec. 24: we don't know.",
+   "style": "title",
+   "key_detail": "we don't know"
+  },
+  {
+   "id": "close",
+   "text": "Was Donald Trump right to strike? litmusreport.com"
+  }
+ ],
+ "anti_patterns": {
+  "D1": "built for 30 s on run.py from Trump's own on-camera words; no trim of the full video",
+  "D2": "title, body and question voiced fresh into cut30/vo; one bed; graded from stills and a transcript",
+  "D3": "rendered by pipeline/headlines/run.py, same cards and captions as the full video",
+  "D4": "the payoff answers the title in Trump's own words of Dec. 24 (Max named no key detail today)",
+  "D5": "framing says 45 reports, reveal says 24 of 45; no other count voiced or shown",
+  "D6": "\"Litmus read 45 reports\" comes before the first heat card",
+  "D7": "the anchor reads the title aloud",
+  "D8": "clips come from the news companies' own players, whole files downloaded once; the opener joins two cameras on the same words",
+  "D9": "the eight template beats, in order",
+  "D10": "not text posts: Trump speaks on camera at 0:00, so no setup line",
+  "D11": "3.4 s cold open + 26.44 s body = 29.84 s, under the 30 s cap",
+  "D12": "the anchor says Donald Trump's full name before his Dec. 24 clip and in the closing question",
+  "D13": "TikTok cover from tiktok_cover.py render (1080x1440, Daily Deep Dive tag)"
+ },
+ "production": {
+  "music_beds": 1,
+  "captions": true,
+  "lower_half": "filled",
+  "renderer": "pipeline/headlines/run.py"
+ },
+ "count": {
+  "text": "24 of 45 reports played something down"
+ },
+ "question": "Was Donald Trump right to strike?",
+ "seconds": 29.84,
+ "music": {
+  "crossfade_s": 0.3
+ },
+ "caption": "Donald Trump in March: \"Cuba's next, by the way, but pretend I didn't say that.\" On Dec. 24: \"We don't know if they are making weapons or anything.\" Four days later he struck Havana. 24 of 45 reports played something down. Full story: litmusreport.com Was Donald Trump right to strike?\n#Cuba #Trump #Havana #News\nVideo: Fox News and ABC News (Australia), March 27; ABC News (Australia), Dec. 24.",
+ "grade": {
+  "letter": "A+",
+  "items": {
+   "hot_quote_at_0": true,
+   "real_footage": true,
+   "length": true,
+   "one_clash": true,
+   "whole_lines": true,
+   "count_from_page": true,
+   "question_end": true,
+   "names": true,
+   "concrete": true,
+   "av_sync": true,
+   "fair": true
+  }
+ },
+ "grade_notes": {
+  "one_clash": "Trump: we don't want them to have weapons. Trump, the same day: we don't know if they are making weapons",
+  "whole_lines": "all three are whole sentences",
+  "fair": "hot cards from the right and the left and a calm one; the question is left open, and the president is heard in his own voice twice"
+ },
+ "render_grade": {
+  "letter": "A+",
+  "stills": [
+   "cut30/stills/t00.03.jpg",
+   "cut30/stills/t01.00.jpg",
+   "cut30/stills/t01.50.jpg",
+   "cut30/stills/t02.40.jpg",
+   "cut30/stills/t03.20.jpg",
+   "cut30/stills/t03.60.jpg",
+   "cut30/stills/t05.00.jpg",
+   "cut30/stills/t07.00.jpg",
+   "cut30/stills/t08.20.jpg",
+   "cut30/stills/t09.50.jpg",
+   "cut30/stills/t11.00.jpg",
+   "cut30/stills/t13.00.jpg",
+   "cut30/stills/t15.40.jpg",
+   "cut30/stills/t16.20.jpg",
+   "cut30/stills/t17.40.jpg",
+   "cut30/stills/t18.80.jpg",
+   "cut30/stills/t20.00.jpg",
+   "cut30/stills/t21.50.jpg",
+   "cut30/stills/t23.00.jpg",
+   "cut30/stills/t25.50.jpg",
+   "cut30/stills/t26.10.jpg",
+   "cut30/stills/t27.50.jpg",
+   "cut30/stills/t29.60.jpg"
+  ],
+  "transcript": "cut30/transcript.txt",
+  "abrupt_starts": [],
+  "basis": "21 stills looked at, whisper transcript read, level steps at every cut point measured by dd30_gate; nobody listened to it"
+ }
+}
