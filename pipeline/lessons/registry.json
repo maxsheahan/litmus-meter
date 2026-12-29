@@ -3578,12 +3578,23 @@
   {
    "id": "2026-12-28-known-gap-not-a-rule-a-report-s",
    "title": "Known gap, not a rule: a report's closing lines can be labeled \"How it opens\"",
-   "strength": "gap",
-   "enforcers": [],
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "litmus-server/src/lib/paragraphs.test.ts",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "litmus-client/src/components/story/storyComponents.test.tsx",
+     "kind": "test"
+    }
+   ],
    "applies_to": [
     "paper"
    ],
-   "note": "fix written and tested 12-28; changes the live site, so it waits on Max"
+   "note": "CLOSED 12-29 by litmus-private PR 354 (Max: yes, with the next paper): the label shows only over a report's real opening"
   },
   {
    "id": "2026-12-28-the-split-cover-s-two-names-never-print",
