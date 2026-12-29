@@ -2,7 +2,7 @@
 
 - Full video: `final.mp4`, 88.0 s, A+ 60/60 (`grade.json`, self-scored from stills, transcripts and measured checks, not by ear).
 - 30-second cut: `cut30/cut-1080.mp4`, 29.1 s, opened by Donald Trump ("We may go all the way"), dd30_gate PASS on paper and rendered.
-- YouTube: not uploaded. The page came after 9:15 AM Pacific and the 9:30 upload limit had passed; an upload needs Max's yes.
+- YouTube: KlSrT7prApA, https://youtube.com/shorts/KlSrT7prApA, unlisted and held. Uploaded once, after the 9:30 AM Pacific limit, because Max chose "Upload it unlisted" at 10:35 AM. Public, the site entry and cross-posts wait for his word.
 - Page: checked again after its headline changed to "We may go all the way" (`page.sha256`).
 
 What went wrong and was fixed
