@@ -257,7 +257,7 @@ Both videos are watchable by 06:00 Pacific (the 6 AM clock above); a late page m
    frozen near 5 AM, so the video goes on right after it. If the paper is not live yet, finish Step C, then `send_later` yourself for 09:06 Pacific
    (`Deep Dive video <date>: site step for <video id>`). When it fires: in litmus-private, `node scripts/live-snapshot.mjs /tmp/live.json --today`; not
    today's paper yet, `send_later` 10 minutes, until 12:00, then ALERT. Live: follow litmus-private `scripts/inhouse/prompts/video-embed-task.md` steps 2 to 5 (find it on the
-   channel, one PR, squash-merge green, `scripts/quick-patch.sh`), putting `$R/thumb-540.jpg` over the thumbnail it fetched. Read back the story page, `/today`
+   channel, one PR, squash-merge green, `scripts/quick-patch.sh`), with `--thumb $R/thumb.jpg --video $R/final.mp4` (it refuses to run without them), and look at the card picture before the PR opens. Read back the story page, `/today`
    and `/watch` on the live site before saying it is on. `quick-patch.sh` says the live site changed: run it again once. Fails twice: ALERT with the step.
 ## Step C: the 30-second cut (required, same task, after step 5)
 
