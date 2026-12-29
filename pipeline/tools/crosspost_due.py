@@ -17,7 +17,8 @@ Each result (url or error) goes into the ledger.
 LOUD, never silent (Max 2026-12-13): missing keys for a waiting video, a waiting video with no run folder, and any post
 error each print an ALERT line and make the exit status 1. Videos uploaded more than --days ago are not considered.
 
-Usage: crosspost_due.py <ledger.json> [--days 2] [--dry-run]
+Usage: crosspost_due.py <ledger.json> [--days 2] [--ids ID,ID] [--dry-run]
+  --ids limits the run to those videos (the Deep Dive run posts its own upload and nothing else, 2026-12-29).
 Prints one JSON line: {"posted": [...], "skipped": [...], "errors": [...], "alerts": [...]}.
 Env: as crosspost_pending.py (YouTube), crosspost_facebook.py (FB_PAGE_TOKEN or the proxy) and crosspost_x.py (X_*).
 """
@@ -146,8 +147,13 @@ def main(argv):
         i = args.index("--days")
         days = int(args[i + 1])
         del args[i:i + 2]
+    only = None
+    if "--ids" in args:
+        i = args.index("--ids")
+        only = set(filter(None, args[i + 1].split(",")))
+        del args[i:i + 2]
     if len(args) != 1:
-        sys.exit("usage: crosspost_due.py <ledger.json> [--days 2] [--dry-run]")
+        sys.exit("usage: crosspost_due.py <ledger.json> [--days 2] [--ids ID,ID] [--dry-run]")
     ledger_path = args[0]
     ledger = json.load(open(ledger_path)) if os.path.exists(ledger_path) else {}
 
@@ -155,6 +161,8 @@ def main(argv):
     if pend.returncode != 0:
         sys.exit(f"crosspost_due: crosspost_pending.py failed: {pend.stderr.strip()[-300:]}")
     pending = recent(json.loads(pend.stdout)["pending"], days)
+    if only is not None:
+        pending = [p for p in pending if p["video_id"] in only]
 
     runs_by_id = {}
     if pending:

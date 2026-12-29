@@ -76,6 +76,44 @@ class ScheduledHeld(unittest.TestCase):
         self.assertIsNone(scheduled_problem({}))
         self.assertTrue(scheduled_problem({"LITMUS_SCHEDULED_HELD": "1"}))
         self.assertIsNone(scheduled_problem({"LITMUS_SCHEDULED_HELD": "1", "LITMUS_UPLOAD_HOLD": "1"}))
+        self.assertTrue(scheduled_problem({"LITMUS_SCHEDULED_HELD": "1", "LITMUS_UPLOAD_PRIVACY": "unlisted"}))
+        self.assertIsNone(scheduled_problem({"LITMUS_SCHEDULED_HELD": "1", "LITMUS_UPLOAD_PRIVACY": "public"}))
+
+
+class StraightToPublic(unittest.TestCase):
+    """Max 2026-12-29: the Deep Dive video goes public as soon as it is up, "unless you see alarm bells"."""
+    def setUp(self):
+        import hashlib, os, tempfile
+        self.page = os.path.join(tempfile.mkdtemp(), "2026-12-30.json")
+        with open(self.page, "w") as f: f.write("{}")
+        self.pkg = dict(GOOD, title="Daily Deep Dive: a story", rubric="deep-dive", story="s", seconds=80, alarms=[],
+                        page={"file": self.page, "sha256": hashlib.sha256(b"{}").hexdigest()})
+
+    def bad(self, env=None, **over):
+        from upload_youtube import public_problems
+        return public_problems({**self.pkg, **over}, env or {})
+
+    def test_clean_deep_dive_goes_public(self):
+        self.assertEqual(self.bad(), [])
+
+    def test_each_alarm_bell_holds_it(self):
+        self.assertTrue(self.bad(rubric="headlines"))
+        self.assertTrue(self.bad(title="Kennedy vs. Lutnick"))
+        self.assertTrue(self.bad(story=""))
+        self.assertTrue(self.bad(supersedes="aaaaaaaaaaa"))
+        self.assertTrue(self.bad(alarms=None))
+        self.assertIn("alarm: a private person's photo", self.bad(alarms=["a private person's photo"]))
+        self.assertTrue(self.bad(page=None))
+        self.assertTrue(self.bad(env={"LITMUS_UPLOAD_HOLD": "1"}))
+
+    def test_page_changed_after_the_build_holds_it(self):
+        with open(self.page, "w") as f: f.write('{"new": 1}')
+        self.assertTrue(any("page changed" in b for b in self.bad()))
+
+    def test_unknown_privacy_still_refused(self):
+        from upload_youtube import upload_privacy
+        self.assertEqual(upload_privacy({"LITMUS_UPLOAD_PRIVACY": "public"}), "public")
+        with self.assertRaises(SystemExit): upload_privacy({"LITMUS_UPLOAD_PRIVACY": "everyone"})
 
 
 if __name__ == "__main__":

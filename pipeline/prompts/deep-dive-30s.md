@@ -78,7 +78,7 @@ Forbidden); Spanish needs whisper `ggml-base.bin` (small.en is English only). Tr
    NAME · SOURCE line, the speaker's words, the question; a Deep Dive cut adds `"tag": "Daily Deep Dive"`, Max 12-21). cover.json carries `said` (the full sentence; quote must be word for word). It must look nothing like the full video's cover (number layout, drawn by render.mjs): `dd30_gate.py --rendered` runs `tiktok_cover.py pair` (Max 12-22). One-shot, layouts and anti-patterns: `pipeline/examples/tiktok-cover.md`.
    `dd30_gate.py --rendered` runs `tiktok_cover.py check` and fails a 9:16, hand-made or off-spec cover.
 
-## Steps (in the same scheduled run, after Step B; built HELD like the full video, nothing posts)
+## Steps (in the same scheduled run, after Step B; nothing posts this cut, Max puts it on TikTok)
 1. **Find the footage first.** From the cards page's people and the story, find the on-camera moment (official
    sites first: house.gov, senate.gov, whitehouse.gov, DVIDS; then the outlets' own players). Download the WHOLE
    source (picture and sound from 0), never `--download-sections`.

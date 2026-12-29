@@ -1,17 +1,22 @@
 #!/usr/bin/env python3
-"""Upload one Short to the LITMUS channel through the YouTube Data API v3, PRIVATE or UNLISTED, never public.
+"""Upload one Short to the LITMUS channel through the YouTube Data API v3: private, unlisted, or (the Deep Dive only) public.
 
 Max, 2026-12-04: the first few weeks go up "as drafts or private so i can approve and tune". The API has no Studio
 draft, so the default is privacyStatus=private.
 Max, 2026-12-09 (answer "B. Switch short to public at 6pm pacific"): the scheduled daily Shorts upload UNLISTED so the
 morning paper's story page can play them, and publish_due.py makes them public at 6 PM Pacific the same day. A run
-asks for that with LITMUS_UPLOAD_PRIVACY=unlisted. Any other value, "public" included, is refused: this script never
-makes a video public.
+asks for that with LITMUS_UPLOAD_PRIVACY=unlisted.
+Max, 2026-12-29: "it goes public on YouTube as soon as it's up. We're a news site. We don't wait ... as automated as
+possible, unless you see alarm bells." So LITMUS_UPLOAD_PRIVACY=public works for the Daily Deep Dive only, and only when
+public_problems() finds no alarm bell. Uploading as public needs just the upload scope the cloud token has; changing a
+video that is already up needs a wider one. Every other format still refuses public.
 
 Usage: upload_youtube.py [--preflight] <video.mp4> <package.json> [thumbnail.jpg|png]
 --preflight [--before-grade]: run every check the upload would make (thumbnail gate, title, description line 1, tags), print
   {"preflight": "ok"} and stop. Run it when the cut is shown to Max, so his yes is never met by a refusal.
-Env LITMUS_UPLOAD_PRIVACY: "private" (default) or "unlisted".
+Env LITMUS_UPLOAD_PRIVACY: "private" (default), "unlisted", or "public" (Daily Deep Dive only). A public package also carries
+  "page": {"file": <the cards page JSON on litmus-private main>, "sha256": <its hash when the build started>} and
+  "alarms": [<every doubt the run has, one line each>] ([] = looked, and there are none).
 Env LITMUS_UPLOAD_HOLD=1: add the tag litmus-hold. publish_due.py never makes a held video public unless a run names
   its id in --ids (2026-12-13: the hand-approved Kiss the Ring countdown, uploaded unlisted, went public by itself
   with the day's sweep; "An upload meant to be unlisted must not go public by itself"). Use it for every upload that
@@ -36,7 +41,7 @@ the Studio Shorts grid).
 """
 import json, os, sys, urllib.error, urllib.parse, urllib.request
 
-ALLOWED_PRIVACY = ("private", "unlisted")  # never "public"; see docstring
+ALLOWED_PRIVACY = ("private", "unlisted", "public")  # public: public_problems() must be empty; see docstring
 MAX_SHORT_SECONDS = 180
 AUTO_TAG = "litmus-auto"
 HOLD_TAG = "litmus-hold"  # publish_due.py skips it unless its id is named in --ids
@@ -51,7 +56,7 @@ def upload_privacy(env=None):
     env = os.environ if env is None else env
     value = (env.get("LITMUS_UPLOAD_PRIVACY") or "private").strip().lower()
     if value not in ALLOWED_PRIVACY:
-        die(f"LITMUS_UPLOAD_PRIVACY={value!r} refused: only private or unlisted (going public is publish_due.py at 6 PM PT)")
+        die(f"LITMUS_UPLOAD_PRIVACY={value!r} refused: only private, unlisted, or public (Daily Deep Dive)")
     return value
 
 
@@ -85,11 +90,42 @@ def is_hold(env=None):
 
 def scheduled_problem(env=None):
     """Max 2026-12-19 (card: "Yes, build early, held"): the 6:30 AM Deep Dive task builds before Max approves the page, under
-    LITMUS_SCHEDULED_HELD=1. Such a build may only go up held (LITMUS_UPLOAD_HOLD=1); returns the refusal text, else None."""
+    LITMUS_SCHEDULED_HELD=1. Such a build goes up public (Max 2026-12-29; public_problems() decides) or held
+    (LITMUS_UPLOAD_HOLD=1), never plain unlisted; returns the refusal text, else None."""
     env = os.environ if env is None else env
     if (env.get("LITMUS_SCHEDULED_HELD") or "").strip() != "1": return None
-    if not is_hold(env): return "LITMUS_SCHEDULED_HELD=1 (built before Max approved the page) needs LITMUS_UPLOAD_HOLD=1: a pre-approval build only goes up held"
+    if not is_hold(env) and upload_privacy(env) != "public":
+        return "LITMUS_SCHEDULED_HELD=1 (built before Max approved the page): upload public, or held with LITMUS_UPLOAD_HOLD=1"
     return None
+
+
+def public_problems(pkg, env=None):
+    """The alarm bells (Max 2026-12-29): why this upload may NOT go straight to public. Empty = it may. The grade, the page
+    match, the thumbnail, the title and the duplicate check are package_problems(), which runs first for every upload."""
+    import hashlib
+    bad = []
+    if str(pkg.get("rubric", "")).strip().lower() != DEEP_DIVE or not str(pkg.get("title", "")).startswith("Daily Deep Dive: "):
+        bad.append('only the Daily Deep Dive goes straight to public ("rubric": "deep-dive", title "Daily Deep Dive: ...")')
+    if is_hold(env):
+        bad.append("LITMUS_UPLOAD_HOLD=1 says hold: a held video never uploads public")
+    if not pkg.get("story"):
+        bad.append('no "story": it could not go on its page')
+    if pkg.get("supersedes"):
+        bad.append("it replaces a video that is already up: that needs Max")
+    alarms = pkg.get("alarms")
+    if not isinstance(alarms, list):
+        bad.append('no "alarms" list: write every doubt, or [] when there are none')
+    else:
+        bad += [f"alarm: {a}" for a in alarms]
+    page = pkg.get("page") if isinstance(pkg.get("page"), dict) else {}
+    try:
+        with open(page.get("file") or "", "rb") as f:
+            now = hashlib.sha256(f.read()).hexdigest()
+        if now != page.get("sha256"):
+            bad.append("the Deep Dive page changed after the video was built: rebuild from the new page")
+    except OSError:
+        bad.append('no Deep Dive page to check against ("page": {"file", "sha256"})')
+    return bad
 
 
 def site_entry(pkg, vid, published):
@@ -178,7 +214,7 @@ def package_problems(pkg, thumb=None, env=None, video=None, check_rubric=True, p
         # Max 2026-12-17: a clip already up is not rebuilt and posted again (CBS), and a hand-approved cut is staged on the
         # day's LITMUS videos page, in its series' layout, before it uploads (videos_page.py).
         from videos_page import upload_problems
-        bad += upload_problems(pkg, video, is_hold(env))
+        bad += upload_problems(pkg, video, is_hold(env) or upload_privacy(env) == "public")
         # Max 2026-12-18: the title and the first line of the description are the speaker's own punchline, never a summary
         # ("Biden ate your homework"). punchline_gate.mjs, the same check as the thumbnail; ads are exempt like their rubric.
         if pkg.get("rubric") != "ad":
@@ -203,6 +239,8 @@ def main():
     if before and "--preflight" not in sys.argv:
         die("--before-grade only works with --preflight")
     bad = package_problems(pkg, thumb, video=video, check_rubric=not before, pkg_dir=os.path.dirname(os.path.abspath(pkg_f)))
+    if upload_privacy() == "public":
+        bad += ["HOLD, not public: " + b for b in public_problems(pkg)]
     if bad:
         die("; ".join(bad))
     if before:
@@ -242,7 +280,7 @@ def main():
         die(f"upload failed: HTTP {e.code} {e.read()[:300]!r}")
     vid, privacy = res["id"], res.get("status", {}).get("privacyStatus")
     if privacy != privacy_wanted:
-        die(f"video {vid} came back {privacy!r}, not {privacy_wanted}: check it in Studio now")
+        die(f"video {vid} came back {privacy!r}, not {privacy_wanted}: it IS uploaded, so never upload it again; tell Max to set it in Studio")
     tstate = None
     if thumb:
         tstate = set_thumb(vid, thumb, tok)
