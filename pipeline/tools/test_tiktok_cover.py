@@ -201,6 +201,15 @@ def test_three_layouts_render_on_spec_and_do_not_repeat(tmp_path):
     assert any("last two" in x for x in tc.check(outs["quote"], recent_layouts=["number", "quote", "house"]))
 
 
+def test_split_names_never_run_into_each_other():
+    # 2026-12-28: "Donald Trump" and "Miguel Diaz-Canel" printed over each other and the cover passed.
+    apart = {"name0": [60, 1000, 300, 1050], "name1": [700, 1000, 1020, 1050]}
+    over = {"name0": [60, 1000, 620, 1050], "name1": [560, 1000, 1020, 1050]}
+    assert tc.name_overlap(apart) == []
+    assert any("last names" in x for x in tc.name_overlap(over))
+    assert any("last names" in x for x in tc.alt_check({"layout": "split", "boxes": over}))
+
+
 def test_ledger_records_newest_first(tmp_path):
     led = str(tmp_path / "l.json")
     a, b = fake_cover(tmp_path / "a.jpg"), fake_cover(tmp_path / "b.jpg", layout="split")

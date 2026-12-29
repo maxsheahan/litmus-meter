@@ -1,3 +1,7 @@
+import os
+import shutil
+import subprocess
+import tempfile
 import unittest
 import numpy as np
 import av_sync as av
@@ -23,6 +27,27 @@ class Sync(unittest.TestCase):
 
     def test_wrong_start_fails(self):
         self.assertTrue(any("not at ss" in p for p in av.verdict(602.0, 602.0, 600.0)))
+
+    def test_a_two_second_clip_is_probed_from_its_start(self):
+        # 2026-12-28: the 2.0 s Dec. 24 bite had nothing left at the old fixed 2.0 s probe
+        self.assertEqual(av.probe_window(2.0), (0.0, 2.0))
+        self.assertEqual(av.probe_window(10.0), (2.0, 4.0))
+        self.assertEqual(av.probe_window(4.5), (2.0, 2.5))
+        with self.assertRaises(SystemExit):
+            av.probe_window(0.5)
+
+    @unittest.skipUnless(shutil.which("ffmpeg"), "ffmpeg not installed")
+    def test_short_clip_end_to_end(self):
+        with tempfile.TemporaryDirectory() as d:
+            src, good, bad = (os.path.join(d, n) for n in ("src.mkv", "good.mkv", "bad.mkv"))
+            ff = ["ffmpeg", "-v", "error", "-y"]
+            subprocess.run(ff + ["-f", "lavfi", "-i", "testsrc2=s=320x180:r=30:d=20", "-f", "lavfi", "-i",
+                                 "anoisesrc=d=20:r=16000:seed=7", "-c:v", "ffv1", "-c:a", "pcm_s16le", src], check=True)
+            for out, vs in ((good, 8), (bad, 7)):
+                subprocess.run(ff + ["-ss", str(vs), "-t", "2", "-i", src, "-ss", "8", "-t", "2", "-i", src, "-map", "0:v",
+                                     "-map", "1:a", "-c:v", "ffv1", "-c:a", "pcm_s16le", out], check=True)
+            self.assertEqual(av.verdict(*av.offsets(good, src, src, 8.0), 8.0), [])
+            self.assertTrue(any("apart" in p for p in av.verdict(*av.offsets(bad, src, src, 8.0), 8.0)))
 
 
 if __name__ == "__main__":

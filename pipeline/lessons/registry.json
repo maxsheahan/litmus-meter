@@ -3479,13 +3479,19 @@
   {
    "id": "2026-12-26-known-gap-not-a-rule-the-deep-dive",
    "title": "Known gap, not a rule: the Deep Dive can show a load error for under a minute after a deploy",
-   "strength": "gap",
-   "enforcers": [],
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "litmus-client/src/lib/assetReload.test.ts",
+     "kind": "test"
+    }
+   ],
    "applies_to": [
     "site",
     "deep-dive"
    ],
-   "note": "12-26 and 12-27: a data file not yet at the edge comes back as the home page; the page reloaded once after 1.5 s, then stayed on the error. Fix in a draft litmus-private pull request, waiting on Max's yes"
+   "note": "CLOSED 12-28 by litmus-private PR 345 (Max: yes, with the next paper): up to four reloads before the error; live from the 12-29 paper"
   },
   {
    "id": "2026-12-27-captions-follow-the-words-heard-in-the-voice",
@@ -3529,6 +3535,156 @@
     "paper"
    ],
    "note": "12-27: a second Washington Post Cuba page held a Beirut strike text; the run excluded it by hand; mac-drop.mjs checks length and duplicates, not subject"
+  },
+  {
+   "id": "2026-12-28-a-replaced-ruling-comes-out-of-every-instruction",
+   "title": "A replaced ruling comes out of every instruction a run reads",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/method-rules-test.mjs",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "paper",
+    "scoring"
+   ],
+   "note": "fails if the 12-08 carry rule returns to README, METHOD, METHOD-framing or the task prompts; litmus-private PR 350"
+  },
+  {
+   "id": "2026-12-28-a-played-down-line-never-says-here-for",
+   "title": "A played down line never says \"here\" for the report it is about",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/checkread.mjs",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/checkread-test.mjs",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "paper",
+    "scoring"
+   ],
+   "note": "refuses \"here\" in think/know outside quotation marks; litmus-private PR 350"
+  },
+  {
+   "id": "2026-12-28-known-gap-not-a-rule-a-report-s",
+   "title": "Known gap, not a rule: a report's closing lines can be labeled \"How it opens\"",
+   "strength": "gap",
+   "enforcers": [],
+   "applies_to": [
+    "paper"
+   ],
+   "note": "fix written and tested 12-28; changes the live site, so it waits on Max"
+  },
+  {
+   "id": "2026-12-28-the-split-cover-s-two-names-never-print",
+   "title": "The split cover's two names never print over each other",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/tiktok_cover.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_tiktok_cover.py",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "deep-dive",
+    "videos"
+   ],
+   "note": "names need 30 px between them; use last names"
+  },
+  {
+   "id": "2026-12-28-a-short-clip-is-checked-for-sync-from",
+   "title": "A short clip is checked for sync from its own start",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/av_sync.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_av_sync.py",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "shorts",
+    "deep-dive",
+    "videos"
+   ],
+   "note": "clips under 4 s are probed from their start"
+  },
+  {
+   "id": "2026-12-28-an-opener-is-looked-at-frame-by-frame",
+   "title": "An opener is looked at frame by frame before it is used",
+   "strength": "prose",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/prompts/deep-dive-video.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "deep-dive",
+    "videos"
+   ],
+   "note": "av_sync cannot see a fade between two moments on a file joined by hand"
+  },
+  {
+   "id": "2026-12-28-look-at-the-account-before-asking-max-to",
+   "title": "Look at the account before asking Max to post by hand",
+   "strength": "process",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/prompts/deep-dive-video.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "deep-dive",
+    "videos",
+    "threads"
+   ],
+   "note": "a post is asked for only when the profile does not show it already"
+  },
+  {
+   "id": "2026-12-28-a-job-github-refuses-to-start-is-reported",
+   "title": "A job GitHub refuses to start is reported by the first run that meets it",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/lessons/preflight.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/lessons/test_lessons.py",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "all"
+   ],
+   "note": "preflight prints an ALERT when the newest site job was never started"
   }
  ]
 }

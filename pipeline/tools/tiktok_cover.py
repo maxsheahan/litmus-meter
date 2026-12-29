@@ -60,6 +60,7 @@ NAME_Y, NAME_PX = 950, 44
 QUOTE_Y, QUOTE_BOTTOM, QUOTE_MIN, QUOTE_MAX, QUOTE_LINES, QUOTE_LH = 1015, 1290, 64, 96, 3, 1.08
 QUESTION_GAP, QUESTION_BOTTOM, QUESTION_PX, QUESTION_LINES, QUESTION_LH = 28, 1410, 42, 2, 1.18
 LAYOUTS = ("house", "split", "quote", "number")
+NAME_GAP = 30  # px of clear space between the split cover's two names
 TAG_X, TAG_Y, TAG_PX, TAG_H, TAGS = 70, 48, 34, 58, ("Daily Deep Dive", "What TikTok left out")
 INK, ORANGE, WHITE, CREAM = (11, 12, 16), (255, 138, 31), (255, 255, 255), (241, 237, 228)
 FONT_DIRS = ["/usr/share/fonts/opentype/inter"]
@@ -620,6 +621,14 @@ def render_alt(d, base, out, fonts=None):
     return []
 
 
+def name_overlap(boxes):
+    """The split cover's two names must not print over each other (2026-12-28: two long full names overprinted and passed)."""
+    a, b = boxes.get("name0"), boxes.get("name1")
+    if a and b and b[0] - a[2] < NAME_GAP and a[1] < b[3] and b[1] < a[3]:
+        return ["split: the two names run into each other: use last names"]
+    return []
+
+
 def alt_check(st):
     e, lay, T, S = [], st.get("layout"), st.get("text") or {}, st.get("sizes") or {}
     if st.get("tag") and (st["tag"] not in TAGS or not (st.get("boxes") or {}).get("tag")):
@@ -630,6 +639,7 @@ def alt_check(st):
         if b[0] < ALT_X0 or b[2] > ALT_X1 or b[1] < 0 or b[3] > ALT_BOTTOM:
             e.append(f"{k} box {b} is outside x {ALT_X0}-{ALT_X1}, y 0-{ALT_BOTTOM}")
     if lay == "split":
+        e += name_overlap(st.get("boxes") or {})
         if not SPLIT_FACE_MIN <= S.get("face_h", 0) <= SPLIT_FACE_MAX or S.get("eye") != SPLIT_EYE:
             e.append(f"split faces must share one head size {SPLIT_FACE_MIN}-{SPLIT_FACE_MAX} px on the eye line y {SPLIT_EYE}")
         for i, x in enumerate(T.get("sides") or []):
