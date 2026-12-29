@@ -1,0 +1,517 @@
+{
+ "id": "deepdive-cuba-warpowers-2026-12-29",
+ "date": "2026-12-29",
+ "played_down": {
+  "n": 26,
+  "of": 84
+ },
+ "title": {
+  "lines": [
+   "Did Trump see",
+   "an attack from",
+   "Cuba coming?"
+  ]
+ },
+ "event": {
+  "terms": [
+   "Havana",
+   "war powers"
+  ],
+  "why": "did not seek authorization from Congress"
+ },
+ "page": {
+  "html": "/tmp/dd/dd.html"
+ },
+ "graphics": {
+  "tnr": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "The New Republic",
+    "heat": 4.1,
+    "headline": "Trump *Blew Up* His Cuba *Excuse* Before He Even Struck"
+   }
+  },
+  "blz": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "The Blaze",
+    "heat": 3.5,
+    "headline": "'Trump war machine': Democrats *rage* over Cuba strike, vow to rein in president"
+   }
+  },
+  "hil": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "The Hill",
+    "heat": 1.0,
+    "headline": "Trump on Cuba: ‘We may go all the way’"
+   }
+  }
+ },
+ "beats": [
+  {
+   "id": "b0",
+   "line": "Did Trump see an attack from Cuba coming?"
+  },
+  {
+   "id": "facts",
+   "who": 5,
+   "line": "Monday, US jets struck Havana. Donald Trump says: we're not finished. Hakeem Jeffries says the House will advance a war powers resolution. Chuck Schumer says the Senate will too. Republican Mike Lee asks why no declaration of war was sought. Marco Rubio calls Cuba's drones simply intolerable. On December 24, Trump said he did not know if Cuba was making weapons. The administration did not seek authorization from Congress. Democrats take over both chambers on January 3.",
+   "show": [
+    {
+     "quote": "Donald Trump is the president. On Monday he said of talks with Cuba’s leaders, “If it doesn’t happen to our satisfaction, we’re not finished,” and “we may go all the way.”",
+     "in": "start",
+     "out": "start+9.3"
+    },
+    {
+     "quote": "Hakeem Jeffries leads House Democrats and is in line to be speaker. He says the House will advance a war powers resolution next week to bar hostilities against Cuba.",
+     "in": "start",
+     "out": "start+9.3"
+    },
+    {
+     "quote": "Chuck Schumer leads Senate Democrats, who take over the Senate next. He says they will “immediately” file a war powers resolution on Cuba.",
+     "in": "start",
+     "out": "start+9.3"
+    },
+    {
+     "v": "jband",
+     "in": "start",
+     "out": "start+3.4",
+     "band": true
+    },
+    {
+     "v": "jet",
+     "in": "start+3.4",
+     "out": "start+4.6"
+    },
+    {
+     "quote": "Mike Lee is a Republican senator from Utah. He asked “why no AUMF or declaration of war was sought from Congress.” An AUMF is an authorization to use military force.",
+     "in": "start+9.3",
+     "out": "start+17.4"
+    },
+    {
+     "quote": "Marco Rubio is the secretary of state. He said Cuba’s “sophisticated offensive drone capabilities” 90 miles from US shores were “simply intolerable.”",
+     "in": "start+9.3",
+     "out": "start+17.4"
+    },
+    {
+     "v": "jband3",
+     "in": "start+9.3",
+     "out": "start+12.6",
+     "band": true
+    },
+    {
+     "v": "rubio",
+     "in": "start+13.2",
+     "out": "start+14.5"
+    },
+    {
+     "quote": "At about 2 a.m. Eastern on Monday, Dec. 28, US jets struck a naval shipyard in Havana, Cuba’s capital. Trump said they dropped 32 bombs. Cuba said one person was injured.",
+     "in": "start+17.4",
+     "out": "start+26.0"
+    },
+    {
+     "quote": "On Dec. 24 Trump said he did not know if Cuba was making weapons. Some current and former US officials told the Journal there is little evidence it had the capabilities he described.",
+     "in": "start+17.4",
+     "out": "start+26.0"
+    },
+    {
+     "v": "rubble",
+     "in": "start+21.2",
+     "out": "start+22.5"
+    },
+    {
+     "quote": "The administration did not seek authorization from Congress. The State Department said Rubio tried to reach congressional leaders shortly before the strike.",
+     "in": "start+26.0",
+     "out": "end+0.3"
+    },
+    {
+     "quote": "Democrats take control of both chambers of Congress on Jan. 3. They plan a war powers resolution next week to bar military hostilities against Cuba.",
+     "in": "start+26.0",
+     "out": "end+0.3"
+    },
+    {
+     "v": "doors",
+     "in": "start+29.2",
+     "out": "start+30.4"
+    }
+   ]
+  },
+  {
+   "id": "cards",
+   "line": "The New Republic ran hot: Blew Up. The Blaze, hot too: rage. The Hill stayed calm.",
+   "show": [
+    {
+     "strip": "How hot it ran",
+     "in": "start",
+     "out": "end"
+    },
+    {
+     "g": "tnr",
+     "in": "start",
+     "out": "end",
+     "hl": [
+      {
+       "p": "Blew Up",
+       "on": "blew",
+       "kind": "u"
+      }
+     ]
+    },
+    {
+     "g": "blz",
+     "in": "blaze-0.3",
+     "out": "end",
+     "hl": [
+      {
+       "p": "rage",
+       "on": "rage",
+       "kind": "u"
+      }
+     ]
+    },
+    {
+     "g": "hil",
+     "in": "hill-0.3",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "turn",
+   "line": "Read only Fox News's news conference report, and you'd miss one word from Trump.",
+   "show": [
+    {
+     "v": "jband2",
+     "in": "start",
+     "out": "end+0.3",
+     "band": true
+    },
+    {
+     "strip": "From Fox News’s news conference report alone, you’d think",
+     "in": "start",
+     "out": "end+0.3"
+    },
+    {
+     "quote": "The military gave a “flawless performance” against a Cuba whose drones, Trump says, could reach American shores in “a matter of minutes.”",
+     "in": "start",
+     "out": "end+0.3"
+    }
+   ]
+  },
+  {
+   "id": "v1",
+   "bite": "no",
+   "line": "Did we find a statement somewhere along the line they will be attacking? No."
+  },
+  {
+   "id": "answer",
+   "line": "The US had found no statement that Cuba would attack. But, Trump said, something would have happened at some point.",
+   "show": [
+    {
+     "quote": "At a news conference later that morning, Trump said the US had found no statement that Cuba would attack. He said “something would have happened at some point.”",
+     "in": "start",
+     "out": "end+0.3"
+    },
+    {
+     "v": "press",
+     "in": "start+3.4",
+     "out": "start+4.7"
+    }
+   ]
+  },
+  {
+   "id": "count",
+   "line": "Only twenty-three of eighty-four reports carry that no. Twenty-six of eighty-four played something down.",
+   "show": [
+    {
+     "stat": "23 of 84",
+     "label": "carry Trump’s “No”",
+     "in": "start",
+     "out": "end"
+    },
+    {
+     "strip": "26 of 84 reports played something down",
+     "in": "twenty-six-0.2",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "close",
+   "line": "Next week, Hakeem Jeffries plans a war powers resolution. Donald Trump saw no statement of an attack. And he's not finished.",
+   "show": [
+    {
+     "v": "jeff2",
+     "in": "start",
+     "out": "donald-0.2"
+    }
+   ]
+  }
+ ],
+ "loop": {
+  "question": "b0",
+  "answer": "answer",
+  "holds": [
+   "found no statement"
+  ],
+  "held_fact": "At a news conference later that morning, Trump said the US had found no statement that Cuba would attack. He said “something would have happened at some point.”"
+ },
+ "footage": {
+  "jband": {
+   "clip": "/tmp/ft/f35.mp4",
+   "url": "https://www.dvidshub.net/video/1006234/f-35-b-lightning-ii-take-off-puerto-rico",
+   "source": "US Marine Corps",
+   "start": 5.5,
+   "secs": 6.0,
+   "label": "F-35 jet, April 2026",
+   "focus": 0.5,
+   "band": true,
+   "crop": [
+    3840,
+    960,
+    0,
+    600
+   ]
+  },
+  "jband3": {
+   "clip": "/tmp/ft/f35.mp4",
+   "url": "https://www.dvidshub.net/video/1006234/f-35-b-lightning-ii-take-off-puerto-rico",
+   "source": "US Marine Corps",
+   "start": 21.3,
+   "secs": 6.2,
+   "label": "F-35 jets, April 2026",
+   "focus": 0.5,
+   "band": true,
+   "crop": [
+    3840,
+    960,
+    0,
+    600
+   ]
+  },
+  "jband2": {
+   "clip": "/tmp/ft/f35.mp4",
+   "url": "https://www.dvidshub.net/video/1006234/f-35-b-lightning-ii-take-off-puerto-rico",
+   "source": "US Marine Corps",
+   "start": 5.5,
+   "secs": 6.8,
+   "label": "F-35 jet, April 2026",
+   "focus": 0.5,
+   "band": true,
+   "crop": [
+    3840,
+    960,
+    0,
+    600
+   ]
+  },
+  "jet": {
+   "clip": "/tmp/ft/f35.mp4",
+   "url": "https://www.dvidshub.net/video/1006234/f-35-b-lightning-ii-take-off-puerto-rico",
+   "source": "US Marine Corps",
+   "start": 10.6,
+   "secs": 3.0,
+   "label": "F-35 jet, April 2026",
+   "crop": [
+    1214,
+    2158,
+    1380,
+    0
+   ]
+  },
+  "jeff2": {
+   "clip": "/tmp/ft/x-2137631723227857311.mp4",
+   "url": "https://x.com/RepJeffries/status/2137631723227857311",
+   "source": "Hakeem Jeffries on X",
+   "start": 19.2,
+   "secs": 6,
+   "label": "Hakeem Jeffries, Dec. 28",
+   "crop": [
+    606,
+    1080,
+    565,
+    0
+   ]
+  },
+  "rubio": {
+   "clip": "/tmp/ft/cbs-way.mp4",
+   "url": "https://www.cbsnews.com/video/trump-says-cuba-will-be-free-and-us-may-go-all-the-way-after-limited-strike-on-island/",
+   "source": "CBS News",
+   "start": 60.0,
+   "secs": 3,
+   "label": "Marco Rubio, Dec. 28",
+   "crop": [
+    446,
+    794,
+    480,
+    0
+   ]
+  },
+  "rubble": {
+   "clip": "/tmp/ft/cbs-a.mp4",
+   "url": "https://www.cbsnews.com/live-updates/cuba-trump-us-military-strikes-havana/",
+   "source": "CBS News",
+   "start": 74.0,
+   "secs": 2.0,
+   "label": "Havana, Dec. 28",
+   "crop": [
+    446,
+    794,
+    1000,
+    0
+   ]
+  },
+  "doors": {
+   "clip": "/tmp/ft/nbc-nn_ggu_politcal_fallou.mp4",
+   "url": "https://www.nbcnews.com/politics/donald-trump",
+   "source": "NBC News",
+   "start": 18.6,
+   "secs": 2.2,
+   "label": "Chuck Schumer",
+   "crop": [
+    504,
+    896,
+    740,
+    0
+   ]
+  },
+  "press": {
+   "clip": "/tmp/ft/cbs-a.mp4",
+   "url": "https://www.cbsnews.com/live-updates/cuba-trump-us-military-strikes-havana/",
+   "source": "CBS News",
+   "start": 143.2,
+   "secs": 2.0,
+   "label": "Mar-a-Lago, Dec. 28",
+   "crop": [
+    446,
+    794,
+    560,
+    0
+   ]
+  },
+  "no": {
+   "clip": "/tmp/ft/cbs-a.mp4",
+   "url": "https://www.cbsnews.com/live-updates/cuba-trump-us-military-strikes-havana/",
+   "source": "CBS News",
+   "start": 152.6,
+   "secs": 4.12,
+   "label": "Donald Trump, Dec. 28",
+   "crop": [
+    446,
+    794,
+    690,
+    0
+   ],
+   "caption": "Did we find a statement somewhere along the line they will be attacking? No."
+  }
+ },
+ "closing": {
+  "beat": "close",
+  "payoff": {
+   "lines": [
+    "No statement",
+    "of an attack.",
+    "“We’re not",
+    "finished.”"
+   ],
+   "hot": 3,
+   "in": "donald-0.2"
+  },
+  "echo": {
+   "text": "something would have happened at some point",
+   "cite": "Trump on Cuba, Dec. 28",
+   "in": "donald+0.2"
+  }
+ },
+ "signoff": {
+  "line": "litmus report dot com. Follow for the facts."
+ },
+ "tiktok_caption": {
+  "text": "Donald Trump on Cuba: \"We may go all the way.\" Asked about the threat: \"Did we find a statement somewhere along the line they will be attacking? No.\" 26 of 84 reports played something down. Hakeem Jeffries plans a war powers resolution next week. Full story: litmusreport.com",
+  "hashtags": [
+   "#Cuba",
+   "#Trump",
+   "#Jeffries",
+   "#News"
+  ]
+ },
+ "thumbnail": {
+  "cards": [
+   {
+    "outlet": "The New Republic",
+    "heat": 4.1,
+    "headline": "Trump *Blew Up* His Cuba *Excuse* Before He Even Struck"
+   },
+   {
+    "outlet": "The Blaze",
+    "heat": 3.5,
+    "headline": "'Trump war machine': Democrats *rage* over Cuba strike, vow to rein in president"
+   }
+  ],
+  "hook": "One story. 84 reports.",
+  "punch": {
+   "kind": "hook",
+   "why": "the franchise line Max asked for (12-18): one story, many reports; 84 reports on the page"
+  },
+  "theme": "orange",
+  "faces": [
+   {
+    "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-warpowers-20261229/donald-trump.jpg",
+    "name": "Donald Trump"
+   },
+   {
+    "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-warpowers-20261229/J000294.jpg",
+    "name": "Hakeem Jeffries"
+   }
+  ]
+ },
+ "cold_open": {
+  "clip": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-warpowers-20261229/co-way.mp4",
+  "start": 0.5,
+  "secs": 4.75,
+  "label": "Trump on Cuba, Dec. 28",
+  "source": "CBS News",
+  "caption": "Well, we may go all the way, you know? We may go all the way."
+ },
+ "people": [
+  {
+   "name": "Donald Trump",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-warpowers-20261229/donald-trump.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Hakeem Jeffries",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-warpowers-20261229/J000294.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Chuck Schumer",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-warpowers-20261229/S000148.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Mike Lee",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-warpowers-20261229/L000577.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Marco Rubio",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-warpowers-20261229/R000595.jpg",
+   "name_card": true
+  }
+ ],
+ "tiktok_cover": {
+  "tag": "Daily Deep Dive",
+  "layout": "house",
+  "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-warpowers-20261229/trump-dec28.jpg",
+  "name": "Donald Trump",
+  "source": "Dec. 28",
+  "quote": "We may go all the way",
+  "said": "Well, we may go all the way, you know? We may go all the way.",
+  "question": "Did Trump see an attack from Cuba coming?"
+ }
+}
