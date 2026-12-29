@@ -1,0 +1,396 @@
+{
+ "total": 24.457,
+ "beats_total": 37,
+ "bt": 0.661,
+ "b0": 0.465,
+ "stack": [
+  270,
+  1310
+ ],
+ "x0": 60,
+ "w": 800,
+ "opening": {
+  "end": 4.627,
+  "thumb_t": 4.327,
+  "hook_in": 2.692,
+  "hook_text": "One story. 84 reports."
+ },
+ "segs": {
+  "b0": {
+   "start": 0.0,
+   "vs": 1.322,
+   "end": 4.627,
+   "secs": 2.742,
+   "beats_at": 0
+  },
+  "b1": {
+   "start": 4.627,
+   "vs": 4.927,
+   "end": 10.576,
+   "secs": 4.878,
+   "beats_at": 7
+  },
+  "v1": {
+   "start": 10.576,
+   "vs": 10.576,
+   "end": 13.881,
+   "secs": 2.62,
+   "beats_at": 16
+  },
+  "b2": {
+   "start": 13.881,
+   "vs": 14.181,
+   "end": 19.83,
+   "secs": 5.003,
+   "beats_at": 21
+  },
+  "signoff": {
+   "start": 19.83,
+   "vs": 20.13,
+   "end": 24.457,
+   "secs": 2.248,
+   "beats_at": 30
+  }
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "start": 4.627,
+   "end": 10.576,
+   "items": [
+    {
+     "tin": 4.627,
+     "tout": 7.441,
+     "fx": "up",
+     "center": false,
+     "kind": "stat",
+     "html": "84 reports",
+     "label": "read"
+    },
+    {
+     "tin": 7.441,
+     "tout": 10.576,
+     "fx": "up",
+     "center": false,
+     "kind": "img",
+     "name": "blz",
+     "src": "blz.png",
+     "w": 800,
+     "h": 328.0,
+     "crop": 0.0,
+     "hls": [
+      {
+       "kind": "u",
+       "x": 36.4,
+       "y": 188.1,
+       "w": 83.1,
+       "h": 44.2,
+       "t": 7.866
+      }
+     ],
+     "minfont": 33.8,
+     "src_w": 1600
+    },
+    {
+     "tin": 8.266,
+     "tout": 10.576,
+     "fx": "up",
+     "center": false,
+     "kind": "img",
+     "name": "tnr",
+     "src": "tnr.png",
+     "w": 800,
+     "h": 290.0,
+     "crop": 0.0,
+     "hls": [],
+     "minfont": 33.8,
+     "src_w": 1600
+    },
+    {
+     "tin": 8.635,
+     "tout": 10.576,
+     "fx": "up",
+     "center": false,
+     "kind": "img",
+     "name": "hil",
+     "src": "hil.png",
+     "w": 800,
+     "h": 268.5,
+     "crop": 0.0,
+     "hls": [],
+     "minfont": 33.8,
+     "src_w": 1600
+    }
+   ]
+  },
+  {
+   "id": "v1",
+   "start": 10.576,
+   "end": 13.881,
+   "items": [
+    {
+     "kind": "clip",
+     "name": "free",
+     "dir": "footage/01-free",
+     "tin": 10.576,
+     "tout": 13.881,
+     "from": 0.0,
+     "n": 101,
+     "label": "Donald Trump, Dec. 28",
+     "source": "CBS News",
+     "bite": true,
+     "fx": "none",
+     "center": false
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "start": 13.881,
+   "end": 19.83,
+   "items": [
+    {
+     "tin": 13.881,
+     "tout": 17.306,
+     "fx": "none",
+     "center": false,
+     "kind": "strip",
+     "html": "26 of 84 reports played something down"
+    },
+    {
+     "tin": 13.881,
+     "tout": 17.306,
+     "fx": "none",
+     "center": false,
+     "kind": "stat",
+     "html": "26 of 84",
+     "label": "played something down"
+    }
+   ]
+  }
+ ],
+ "facts_required": false,
+ "length_waiver": null,
+ "polish_required": true,
+ "payoff": {
+  "lines": [
+   "The House",
+   "moves",
+   "next week."
+  ],
+  "hot": 3,
+  "tin": 17.356,
+  "tout": 19.83
+ },
+ "echo": {
+  "html": "we\u2019re not finished",
+  "cite": "Trump on Cuba, Dec. 28",
+  "tin": 18.056,
+  "tout": 19.83
+ },
+ "signoff": {
+  "start": 19.83,
+  "tag": 20.13,
+  "url": 22.478,
+  "dot": 22.778,
+  "lead_end": 22.378
+ },
+ "captions": [
+  {
+   "a": 4.927,
+   "b": 9.805,
+   "t": "Litmus read 84 reports: hot Blaze, calm Hill.",
+   "w": [
+    [
+     "Litmus",
+     4.927,
+     5.578
+    ],
+    [
+     "read",
+     5.578,
+     6.042
+    ],
+    [
+     "84",
+     6.042,
+     6.321
+    ],
+    [
+     "reports:",
+     6.321,
+     7.158
+    ],
+    [
+     "hot",
+     7.541,
+     7.866
+    ],
+    [
+     "Blaze,",
+     7.866,
+     8.436
+    ],
+    [
+     "calm",
+     8.735,
+     9.221
+    ],
+    [
+     "Hill.",
+     9.221,
+     9.805
+    ]
+   ]
+  },
+  {
+   "a": 10.576,
+   "b": 13.196,
+   "t": "But we are prepared to go. Cuba will be free.",
+   "w": [
+    [
+     "But",
+     10.576,
+     10.804
+    ],
+    [
+     "we",
+     10.804,
+     10.975
+    ],
+    [
+     "are",
+     10.975,
+     11.203
+    ],
+    [
+     "prepared",
+     11.203,
+     11.715
+    ],
+    [
+     "to",
+     11.715,
+     11.886
+    ],
+    [
+     "go.",
+     11.886,
+     12.114
+    ],
+    [
+     "Cuba",
+     12.114,
+     12.399
+    ],
+    [
+     "will",
+     12.399,
+     12.683
+    ],
+    [
+     "be",
+     12.683,
+     12.854
+    ],
+    [
+     "free.",
+     12.854,
+     13.196
+    ]
+   ]
+  },
+  {
+   "a": 14.181,
+   "b": 17.093,
+   "t": "Twenty-six of 84 played something down.",
+   "w": [
+    [
+     "Twenty-six",
+     14.181,
+     14.982
+    ],
+    [
+     "of",
+     14.982,
+     15.2
+    ],
+    [
+     "84",
+     15.2,
+     15.419
+    ],
+    [
+     "played",
+     15.419,
+     15.928
+    ],
+    [
+     "something",
+     15.928,
+     16.656
+    ],
+    [
+     "down.",
+     16.656,
+     17.093
+    ]
+   ]
+  },
+  {
+   "a": 20.13,
+   "b": 22.378,
+   "t": "Should Congress stop Donald Trump?",
+   "w": [
+    [
+     "Should",
+     20.13,
+     20.58
+    ],
+    [
+     "Congress",
+     20.58,
+     21.158
+    ],
+    [
+     "stop",
+     21.158,
+     21.479
+    ],
+    [
+     "Donald",
+     21.479,
+     21.928
+    ],
+    [
+     "Trump?",
+     21.928,
+     22.378
+    ]
+   ]
+  }
+ ],
+ "captions_from": 4.627,
+ "faces": [
+  {
+   "name": "Donald Trump",
+   "src": "faces/trump.jpg"
+  },
+  {
+   "name": "Hakeem Jeffries",
+   "src": "faces/jeffries.jpg"
+  },
+  {
+   "name": "Chuck Schumer",
+   "src": "faces/schumer.jpg"
+  },
+  {
+   "name": "Mike Lee",
+   "src": "faces/lee.jpg"
+  },
+  {
+   "name": "Marco Rubio",
+   "src": "faces/rubio.jpg"
+  }
+ ]
+}

@@ -8,8 +8,8 @@
  "title": {
   "lines": [
    "Can Congress",
-   "stop Trump",
-   "on Cuba?"
+   "stop Donald",
+   "Trump on Cuba?"
   ]
  },
  "event": {
@@ -54,11 +54,11 @@
  "beats": [
   {
    "id": "b0",
-   "line": "Can Congress stop Trump on Cuba?"
+   "line": "Can Congress stop Donald Trump on Cuba?"
   },
   {
    "id": "b1",
-   "line": "Litmus read 84 reports: hot Blaze, calm Hill. Donald Trump.",
+   "line": "Litmus read 84 reports: hot Blaze, calm Hill.",
    "show": [
     {
      "stat": "84 reports",
@@ -92,34 +92,34 @@
   },
   {
    "id": "v1",
-   "bite": "way",
-   "line": "We may go all the way."
+   "bite": "free",
+   "line": "But we are prepared to go. Cuba will be free."
   },
   {
    "id": "b2",
-   "line": "Twenty-six of 84 played something down. Next week, Hakeem Jeffries brings a war powers resolution.",
+   "line": "Twenty-six of 84 played something down. Jeffries moves next week.",
    "show": [
     {
      "strip": "26 of 84 reports played something down",
      "in": "start",
-     "out": "next-0.2"
+     "out": "jeffries-0.2"
     },
     {
      "stat": "26 of 84",
      "label": "played something down",
      "in": "start",
-     "out": "next-0.2"
+     "out": "jeffries-0.2"
     }
    ]
   }
  ],
  "footage": {
-  "way": {
+  "free": {
    "clip": "/tmp/ft/cbs-way.mp4",
    "url": "https://www.cbsnews.com/video/trump-says-cuba-will-be-free-and-us-may-go-all-the-way-after-limited-strike-on-island/",
    "source": "CBS News",
-   "start": 153.2,
-   "secs": 2.0,
+   "start": 162.62,
+   "secs": 2.62,
    "label": "Donald Trump, Dec. 28",
    "crop": [
     446,
@@ -127,7 +127,7 @@
     690,
     0
    ],
-   "caption": "We may go all the way."
+   "caption": "But we are prepared to go. Cuba will be free."
   }
  },
  "closing": {
@@ -139,19 +139,19 @@
     "next week."
    ],
    "hot": 3,
-   "in": "next-0.2"
+   "in": "jeffries-0.2"
   },
   "echo": {
-   "text": "If it doesn’t happen to our satisfaction, we’re not finished",
+   "text": "we’re not finished",
    "cite": "Trump on Cuba, Dec. 28",
-   "in": "next"
+   "in": "jeffries+0.5"
   }
  },
  "signoff": {
   "line": "Should Congress stop Donald Trump?"
  },
  "tiktok_caption": {
-  "text": "Donald Trump on Cuba: \"Did we find a statement somewhere along the line they will be attacking? No.\" Then: \"We may go all the way.\" Hakeem Jeffries plans a war powers resolution next week. 26 of 84 reports played something down. Full story: litmusreport.com",
+  "text": "Donald Trump: \"We may go all the way.\" And: \"Cuba will be free.\" Hakeem Jeffries plans a war powers resolution next week. 26 of 84 reports played something down. Full story: litmusreport.com",
   "hashtags": [
    "#Cuba",
    "#Trump",
@@ -190,12 +190,12 @@
   ]
  },
  "cold_open": {
-  "clip": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-warpowers-20261229/cut30/co-no.mp4",
+  "clip": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-warpowers-20261229/co-way.mp4",
   "start": 0.5,
-  "secs": 4.1,
+  "secs": 4.65,
   "label": "Trump on Cuba, Dec. 28",
   "source": "CBS News",
-  "caption": "Did we find a statement somewhere along the line they will be attacking? No."
+  "caption": "Well, we may go all the way, you know? We may go​​​ all the way."
  },
  "people": [
   {

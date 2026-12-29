@@ -1,0 +1,51 @@
+{
+ "mix": {
+  "out": "/tmp/w2/final.mp4",
+  "secs": 24.47,
+  "lufs": -15.0,
+  "true_peak": -2.4,
+  "vo": [
+   {
+    "seg": "b0",
+    "at": 1.322,
+    "secs": 2.74
+   },
+   {
+    "seg": "b1",
+    "at": 4.927,
+    "secs": 4.88
+   },
+   {
+    "seg": "v1",
+    "at": 10.576,
+    "secs": 2.62
+   },
+   {
+    "seg": "b2",
+    "at": 14.181,
+    "secs": 5.0
+   },
+   {
+    "seg": "signoff",
+    "at": 20.13,
+    "secs": 2.25
+   }
+  ]
+ },
+ "frame_scan": {
+  "pieces_scanned": 2,
+  "pieces_reused": 3
+ },
+ "sparse_signoff_exempt": true,
+ "sparse_longest": 0.8,
+ "sparse_at": 17.33,
+ "fill_min": 0.005,
+ "format": "1080x1920",
+ "blank_frames": [],
+ "blank_count": 0,
+ "longest_frozen": 1.47,
+ "frozen_at": 18.33,
+ "thumb_vs_opening": 2.23,
+ "polish": [],
+ "fails": []
+}

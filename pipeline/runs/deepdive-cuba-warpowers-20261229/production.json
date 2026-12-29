@@ -59,22 +59,32 @@
   {
    "id": "facts",
    "who": 5,
-   "line": "Monday, US jets struck Havana. Donald Trump says: we're not finished. Hakeem Jeffries says the House will advance a war powers resolution. Chuck Schumer says the Senate will too. Republican Mike Lee asks why no declaration of war was sought. Marco Rubio calls Cuba's drones simply intolerable. On December 24, Trump said he did not know if Cuba was making weapons. The administration did not seek authorization from Congress. Democrats take over both chambers on January 3.",
+   "line": "Monday, US jets struck Havana. Donald Trump says: we're not finished. Hakeem Jeffries plans a war powers resolution in the House, Chuck Schumer in the Senate. Republican Mike Lee asks: why no declaration of war? Marco Rubio calls Cuba's drones simply intolerable. On December 24, Trump did not know if Cuba was making weapons. The administration did not seek authorization from Congress. Democrats take over both chambers January 3.",
    "show": [
     {
      "quote": "Donald Trump is the president. On Monday he said of talks with Cuba’s leaders, “If it doesn’t happen to our satisfaction, we’re not finished,” and “we may go all the way.”",
      "in": "start",
-     "out": "start+9.3"
+     "out": "marco-2.6"
     },
     {
      "quote": "Hakeem Jeffries leads House Democrats and is in line to be speaker. He says the House will advance a war powers resolution next week to bar hostilities against Cuba.",
      "in": "start",
-     "out": "start+9.3"
+     "out": "marco-2.6"
     },
     {
      "quote": "Chuck Schumer leads Senate Democrats, who take over the Senate next. He says they will “immediately” file a war powers resolution on Cuba.",
      "in": "start",
-     "out": "start+9.3"
+     "out": "marco-2.6"
+    },
+    {
+     "quote": "Mike Lee is a Republican senator from Utah. He asked “why no AUMF or declaration of war was sought from Congress.” An AUMF is an authorization to use military force.",
+     "in": "start",
+     "out": "marco-2.6"
+    },
+    {
+     "quote": "Marco Rubio is the secretary of state. He said Cuba’s “sophisticated offensive drone capabilities” 90 miles from US shores were “simply intolerable.”",
+     "in": "start",
+     "out": "marco-2.6"
     },
     {
      "v": "jband",
@@ -85,64 +95,64 @@
     {
      "v": "jet",
      "in": "start+3.4",
-     "out": "start+4.6"
-    },
-    {
-     "quote": "Mike Lee is a Republican senator from Utah. He asked “why no AUMF or declaration of war was sought from Congress.” An AUMF is an authorization to use military force.",
-     "in": "start+9.3",
-     "out": "start+17.4"
-    },
-    {
-     "quote": "Marco Rubio is the secretary of state. He said Cuba’s “sophisticated offensive drone capabilities” 90 miles from US shores were “simply intolerable.”",
-     "in": "start+9.3",
-     "out": "start+17.4"
+     "out": "start+4.7"
     },
     {
      "v": "jband3",
-     "in": "start+9.3",
-     "out": "start+12.6",
+     "in": "start+4.7",
+     "out": "start+9.7",
      "band": true
     },
     {
+     "v": "jeff",
+     "in": "hakeem-0.1",
+     "out": "hakeem+1.2"
+    },
+    {
+     "v": "doors",
+     "in": "chuck-0.1",
+     "out": "chuck+1.2"
+    },
+    {
      "v": "rubio",
-     "in": "start+13.2",
-     "out": "start+14.5"
+     "in": "marco+1.1",
+     "out": "marco+2.4"
     },
     {
      "quote": "At about 2 a.m. Eastern on Monday, Dec. 28, US jets struck a naval shipyard in Havana, Cuba’s capital. Trump said they dropped 32 bombs. Cuba said one person was injured.",
-     "in": "start+17.4",
-     "out": "start+26.0"
+     "in": "marco-2.6",
+     "out": "marco+9.05"
     },
     {
      "quote": "On Dec. 24 Trump said he did not know if Cuba was making weapons. Some current and former US officials told the Journal there is little evidence it had the capabilities he described.",
-     "in": "start+17.4",
-     "out": "start+26.0"
-    },
-    {
-     "v": "rubble",
-     "in": "start+21.2",
-     "out": "start+22.5"
+     "in": "marco-2.6",
+     "out": "marco+9.05"
     },
     {
      "quote": "The administration did not seek authorization from Congress. The State Department said Rubio tried to reach congressional leaders shortly before the strike.",
-     "in": "start+26.0",
+     "in": "marco+9.05",
      "out": "end+0.3"
     },
     {
      "quote": "Democrats take control of both chambers of Congress on Jan. 3. They plan a war powers resolution next week to bar military hostilities against Cuba.",
-     "in": "start+26.0",
+     "in": "marco+9.05",
      "out": "end+0.3"
     },
     {
-     "v": "doors",
-     "in": "start+29.2",
-     "out": "start+30.4"
+     "v": "drone",
+     "in": "marco+7.75",
+     "out": "marco+9.05"
+    },
+    {
+     "v": "jeff3",
+     "in": "democrats-0.1",
+     "out": "democrats+1.2"
     }
    ]
   },
   {
    "id": "cards",
-   "line": "The New Republic ran hot: Blew Up. The Blaze, hot too: rage. The Hill stayed calm.",
+   "line": "Hot: The New Republic, Blew Up. The Blaze: rage. Calm: The Hill.",
    "show": [
     {
      "strip": "How hot it ran",
@@ -182,7 +192,7 @@
   },
   {
    "id": "turn",
-   "line": "Read only Fox News's news conference report, and you'd miss one word from Trump.",
+   "line": "Read only Fox News's headline, and you'd miss how Trump explained it.",
    "show": [
     {
      "v": "jband2",
@@ -191,12 +201,12 @@
      "band": true
     },
     {
-     "strip": "From Fox News’s news conference report alone, you’d think",
+     "strip": "From Fox News’s headline alone, you’d think",
      "in": "start",
      "out": "end+0.3"
     },
     {
-     "quote": "The military gave a “flawless performance” against a Cuba whose drones, Trump says, could reach American shores in “a matter of minutes.”",
+     "quote": "The operation went perfectly, and Cuba has been warned.",
      "in": "start",
      "out": "end+0.3"
     }
@@ -204,37 +214,43 @@
   },
   {
    "id": "v1",
-   "bite": "no",
-   "line": "Did we find a statement somewhere along the line they will be attacking? No."
+   "bite": "threat",
+   "line": "It was a direct threat to our homeland."
   },
   {
    "id": "answer",
-   "line": "The US had found no statement that Cuba would attack. But, Trump said, something would have happened at some point.",
+   "line": "Trump said the US had found no statement that Cuba would attack. But, he said, something would have happened at some point.",
    "show": [
     {
-     "quote": "At a news conference later that morning, Trump said the US had found no statement that Cuba would attack. He said “something would have happened at some point.”",
+     "quote": "At a news conference later that morning, Trump said the US had found no statement that Cuba would attack.",
      "in": "start",
-     "out": "end+0.3"
+     "out": "start+5.8"
     },
     {
-     "v": "press",
-     "in": "start+3.4",
-     "out": "start+4.7"
+     "quote": "He said “something would have happened at some point.”",
+     "in": "start+5.8",
+     "out": "end+0.3"
     }
    ]
   },
   {
    "id": "count",
-   "line": "Only twenty-three of eighty-four reports carry that no. Twenty-six of eighty-four played something down.",
+   "line": "Only twenty-three of eighty-four reports carry that. Twenty-six played something down.",
    "show": [
     {
      "stat": "23 of 84",
-     "label": "carry Trump’s “No”",
+     "label": "No plan to attack found",
      "in": "start",
-     "out": "end"
+     "out": "twenty-six-0.2"
     },
     {
      "strip": "26 of 84 reports played something down",
+     "in": "twenty-six-0.2",
+     "out": "end"
+    },
+    {
+     "stat": "26 of 84",
+     "label": "played something down",
      "in": "twenty-six-0.2",
      "out": "end"
     }
@@ -242,12 +258,17 @@
   },
   {
    "id": "close",
-   "line": "Next week, Hakeem Jeffries plans a war powers resolution. Donald Trump saw no statement of an attack. And he's not finished.",
+   "line": "Next week, Hakeem Jeffries acts in the House. Donald Trump calls Cuba a direct threat. But no plan to attack found.",
    "show": [
     {
      "v": "jeff2",
      "in": "start",
-     "out": "donald-0.2"
+     "out": "donald-0.15"
+    },
+    {
+     "v": "press",
+     "in": "donald-0.15",
+     "out": "donald+1.9"
     }
    ]
   }
@@ -323,6 +344,34 @@
     0
    ]
   },
+  "jeff": {
+   "clip": "/tmp/ft/x-2137631723227857311.mp4",
+   "url": "https://x.com/RepJeffries/status/2137631723227857311",
+   "source": "Hakeem Jeffries on X",
+   "start": 25.5,
+   "secs": 3,
+   "label": "Hakeem Jeffries, Dec. 28",
+   "crop": [
+    606,
+    1080,
+    565,
+    0
+   ]
+  },
+  "jeff3": {
+   "clip": "/tmp/ft/x-2137631723227857311.mp4",
+   "url": "https://x.com/RepJeffries/status/2137631723227857311",
+   "source": "Hakeem Jeffries on X",
+   "start": 28.5,
+   "secs": 2.5,
+   "label": "Hakeem Jeffries, Dec. 28",
+   "crop": [
+    606,
+    1080,
+    565,
+    0
+   ]
+  },
   "jeff2": {
    "clip": "/tmp/ft/x-2137631723227857311.mp4",
    "url": "https://x.com/RepJeffries/status/2137631723227857311",
@@ -351,17 +400,17 @@
     0
    ]
   },
-  "rubble": {
+  "drone": {
    "clip": "/tmp/ft/cbs-a.mp4",
    "url": "https://www.cbsnews.com/live-updates/cuba-trump-us-military-strikes-havana/",
    "source": "CBS News",
-   "start": 74.0,
-   "secs": 2.0,
-   "label": "Havana, Dec. 28",
+   "start": 82.0,
+   "secs": 1.8,
+   "label": "White House photo of a drone",
    "crop": [
     446,
     794,
-    1000,
+    850,
     0
    ]
   },
@@ -369,8 +418,8 @@
    "clip": "/tmp/ft/nbc-nn_ggu_politcal_fallou.mp4",
    "url": "https://www.nbcnews.com/politics/donald-trump",
    "source": "NBC News",
-   "start": 18.6,
-   "secs": 2.2,
+   "start": 19.4,
+   "secs": 1.6,
    "label": "Chuck Schumer",
    "crop": [
     504,
@@ -384,7 +433,7 @@
    "url": "https://www.cbsnews.com/live-updates/cuba-trump-us-military-strikes-havana/",
    "source": "CBS News",
    "start": 143.2,
-   "secs": 2.0,
+   "secs": 2.4,
    "label": "Mar-a-Lago, Dec. 28",
    "crop": [
     446,
@@ -393,45 +442,45 @@
     0
    ]
   },
-  "no": {
-   "clip": "/tmp/ft/cbs-a.mp4",
-   "url": "https://www.cbsnews.com/live-updates/cuba-trump-us-military-strikes-havana/",
-   "source": "CBS News",
-   "start": 152.6,
-   "secs": 4.12,
+  "threat": {
+   "clip": "/tmp/ft/nbc-nbc_spec_trump_cuba_st.mp4",
+   "url": "https://www.nbcnews.com/politics/donald-trump",
+   "source": "NBC News",
+   "start": 308.22,
+   "secs": 2.42,
    "label": "Donald Trump, Dec. 28",
    "crop": [
-    446,
-    794,
-    690,
+    478,
+    850,
+    722,
     0
    ],
-   "caption": "Did we find a statement somewhere along the line they will be attacking? No."
+   "caption": "It was a direct threat to our homeland."
   }
  },
  "closing": {
   "beat": "close",
   "payoff": {
    "lines": [
-    "No statement",
-    "of an attack.",
-    "“We’re not",
-    "finished.”"
+    "“A direct",
+    "threat.”",
+    "No plan to",
+    "attack found."
    ],
    "hot": 3,
-   "in": "donald-0.2"
+   "in": "donald+1.9"
   },
   "echo": {
    "text": "something would have happened at some point",
    "cite": "Trump on Cuba, Dec. 28",
-   "in": "donald+0.2"
+   "in": "donald+2.7"
   }
  },
  "signoff": {
   "line": "litmus report dot com. Follow for the facts."
  },
  "tiktok_caption": {
-  "text": "Donald Trump on Cuba: \"We may go all the way.\" Asked about the threat: \"Did we find a statement somewhere along the line they will be attacking? No.\" 26 of 84 reports played something down. Hakeem Jeffries plans a war powers resolution next week. Full story: litmusreport.com",
+  "text": "Donald Trump on Cuba: \"We may go all the way.\" He called the weapons there \"a direct threat to our homeland.\" He also said the US had found no statement that Cuba would attack. 26 of 84 reports played something down. Hakeem Jeffries plans a war powers resolution next week. Full story: litmusreport.com",
   "hashtags": [
    "#Cuba",
    "#Trump",
@@ -457,7 +506,7 @@
    "kind": "hook",
    "why": "the franchise line Max asked for (12-18): one story, many reports; 84 reports on the page"
   },
-  "theme": "orange",
+  "theme": "blue",
   "faces": [
    {
     "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-warpowers-20261229/donald-trump.jpg",
@@ -472,10 +521,10 @@
  "cold_open": {
   "clip": "/home/user/litmus-meter/pipeline/runs/deepdive-cuba-warpowers-20261229/co-way.mp4",
   "start": 0.5,
-  "secs": 4.75,
+  "secs": 4.65,
   "label": "Trump on Cuba, Dec. 28",
   "source": "CBS News",
-  "caption": "Well, we may go all the way, you know? We may go all the way."
+  "caption": "Well, we may go all the way, you know? We may go​​​ all the way."
  },
  "people": [
   {

@@ -1,0 +1,77 @@
+{
+ "spec": "litmus.tiktok-cover/1",
+ "layout": "split",
+ "ground": "ink-bw",
+ "size": [
+  1080,
+  1440
+ ],
+ "sizes": {
+  "face_h": 570,
+  "eye": 340,
+  "band_px": 76,
+  "name_px": 56,
+  "quote_px": 40
+ },
+ "boxes": {
+  "band": [
+   0,
+   760,
+   1080,
+   1082
+  ],
+  "name0": [
+   60,
+   1114,
+   265,
+   1156
+  ],
+  "quote0_0": [
+   60,
+   1183,
+   447,
+   1214
+  ],
+  "name1": [
+   763,
+   1113,
+   1020,
+   1156
+  ],
+  "quote1_0": [
+   696,
+   1183,
+   1020,
+   1223
+  ],
+  "quote1_1": [
+   813,
+   1231,
+   1020,
+   1262
+  ],
+  "tag": [
+   690,
+   48,
+   1010,
+   106
+  ]
+ },
+ "text": {
+  "sides": [
+   {
+    "name": "Trump",
+    "quote": "we're not finished",
+    "said": "If it doesn't happen to our satisfaction, we're not finished"
+   },
+   {
+    "name": "Jeffries",
+    "quote": "prohibit military hostilities",
+    "said": "Next week, House Democrats will advance a War Powers Resolution to prohibit military hostilities against Cuba"
+   }
+  ],
+  "question": "Can Congress stop it?"
+ },
+ "tag": "Daily Deep Dive",
+ "dhash": "c612260f0e050a28324252638a339b169b151f3acc0affff1b031703c023021c"
+}

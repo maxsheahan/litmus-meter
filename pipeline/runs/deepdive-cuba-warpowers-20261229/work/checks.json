@@ -1,0 +1,70 @@
+{
+ "mix": {
+  "out": "/tmp/w1/final.mp4",
+  "secs": 83.3,
+  "lufs": -14.6,
+  "true_peak": -2.5,
+  "vo": [
+   {
+    "seg": "b0",
+    "at": 1.322,
+    "secs": 2.45
+   },
+   {
+    "seg": "facts",
+    "at": 4.927,
+    "secs": 31.92
+   },
+   {
+    "seg": "cards",
+    "at": 37.977,
+    "secs": 6.69
+   },
+   {
+    "seg": "turn",
+    "at": 45.909,
+    "secs": 4.38
+   },
+   {
+    "seg": "v1",
+    "at": 50.897,
+    "secs": 2.42
+   },
+   {
+    "seg": "answer",
+    "at": 53.841,
+    "secs": 7.29
+   },
+   {
+    "seg": "count",
+    "at": 62.434,
+    "secs": 5.8
+   },
+   {
+    "seg": "close",
+    "at": 69.044,
+    "secs": 8.41
+   },
+   {
+    "seg": "signoff",
+    "at": 78.298,
+    "secs": 3.44
+   }
+  ]
+ },
+ "frame_scan": {
+  "pieces_scanned": 7,
+  "pieces_reused": 10
+ },
+ "sparse_longest": 1.0,
+ "sparse_at": 74.33,
+ "fill_min": 0.032,
+ "format": "1080x1920",
+ "blank_frames": [],
+ "blank_count": 0,
+ "longest_frozen": 2.4,
+ "frozen_at": 75.57,
+ "thumb_vs_opening": 1.79,
+ "polish": [],
+ "fails": []
+}

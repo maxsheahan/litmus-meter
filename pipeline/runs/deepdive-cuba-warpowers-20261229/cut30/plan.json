@@ -1,0 +1,199 @@
+{
+ "hot_quote": {
+  "text": "Well, we may go all the way, you know? We may go all the way.",
+  "speaker": "Donald Trump"
+ },
+ "segments": [
+  {
+   "kind": "footage",
+   "source": "cut30/co-way.mp4",
+   "url": "https://www.cbsnews.com/video/trump-says-cuba-will-be-free-and-us-may-go-all-the-way-after-limited-strike-on-island/",
+   "start": 0.5,
+   "end": 5.15,
+   "hot_quote": true,
+   "av_sync": "PASS",
+   "av_sync_note": "one continuous shot, source 150.70 to 155.35"
+  },
+  {
+   "kind": "narration",
+   "text": "Can Congress stop Donald Trump on Cuba?",
+   "vo": "cut30/vo/b0.wav",
+   "secs": 4.627,
+   "voiced_for_cut": true
+  },
+  {
+   "kind": "narration",
+   "text": "Litmus read 84 reports: hot Blaze, calm Hill.",
+   "vo": "cut30/vo/b1.wav",
+   "secs": 5.949,
+   "voiced_for_cut": true
+  },
+  {
+   "kind": "footage",
+   "source": "cut30/src/cbs-way.mp4",
+   "url": "https://www.cbsnews.com/video/trump-says-cuba-will-be-free-and-us-may-go-all-the-way-after-limited-strike-on-island/",
+   "start": 162.62,
+   "end": 165.925,
+   "av_sync": "PASS",
+   "av_sync_note": "2.6 s uncropped cut from the same start"
+  },
+  {
+   "kind": "narration",
+   "text": "Twenty-six of 84 played something down. Jeffries moves next week.",
+   "vo": "cut30/vo/b2.wav",
+   "secs": 5.949,
+   "voiced_for_cut": true
+  },
+  {
+   "kind": "narration",
+   "text": "Should Congress stop Donald Trump?",
+   "vo": "cut30/vo/signoff.wav",
+   "secs": 4.627,
+   "voiced_for_cut": true
+  }
+ ],
+ "beats": [
+  {
+   "id": "cold_open",
+   "kind": "on_camera",
+   "footage": true,
+   "quotes": [
+    "Donald Trump: Well, we may go all the way, you know? We may go all the way."
+   ],
+   "speakers": [
+    "Donald Trump"
+   ]
+  },
+  {
+   "id": "title",
+   "text": "Can Congress stop Donald Trump on Cuba?",
+   "voiced": true
+  },
+  {
+   "id": "framing",
+   "line": "Litmus read 84 reports."
+  },
+  {
+   "id": "heat_cards",
+   "cards": [
+    {
+     "outlet": "The Blaze",
+     "lean": "right",
+     "heat": 3.5,
+     "headline": "'Trump war machine': Democrats rage over Cuba strike, vow to rein in president"
+    },
+    {
+     "outlet": "The New Republic",
+     "lean": "left",
+     "heat": 4.1,
+     "headline": "Trump Blew Up His Cuba Excuse Before He Even Struck"
+    },
+    {
+     "outlet": "The Hill",
+     "lean": "center",
+     "heat": 1.0,
+     "headline": "Trump on Cuba: ‘We may go all the way’"
+    }
+   ]
+  },
+  {
+   "id": "left_out",
+   "text": "But we are prepared to go. Cuba will be free.",
+   "source": "Donald Trump on camera, Dec. 28, CBS News"
+  },
+  {
+   "id": "reveal",
+   "text": "26 of 84 reports played something down"
+  },
+  {
+   "id": "payoff",
+   "text": "The House moves next week.",
+   "style": "title",
+   "key_detail": "next week"
+  },
+  {
+   "id": "close",
+   "text": "Should Congress stop Donald Trump? litmusreport.com"
+  }
+ ],
+ "anti_patterns": {
+  "D1": "built for 30 s on run.py from Trump's own on-camera words; no trim of the full video",
+  "D2": "title, body and question voiced fresh into cut30/vo; one bed; graded from stills and a transcript",
+  "D3": "rendered by pipeline/headlines/run.py, same cards and captions as the full video",
+  "D4": "the payoff answers the title with what Congress does next",
+  "D5": "framing says 84 reports, reveal says 26 of 84; no other count voiced or shown",
+  "D6": "\"Litmus read 84 reports\" comes before the first heat card",
+  "D7": "the anchor reads the title aloud",
+  "D8": "clips come from CBS News's own player, whole files downloaded once",
+  "D9": "the eight template beats, in order",
+  "D10": "not text posts: Trump speaks on camera at 0:00, so no setup line",
+  "D11": "4.65 s cold open + 24.46 s body = 29.11 s, under the 30 s cap",
+  "D12": "the anchor says Donald Trump's full name in the title and in the closing question",
+  "D13": "TikTok cover from tiktok_cover.py render (1080x1440, Daily Deep Dive tag)"
+ },
+ "production": {
+  "music_beds": 1,
+  "captions": true,
+  "lower_half": "filled",
+  "renderer": "pipeline/headlines/run.py"
+ },
+ "count": {
+  "text": "26 of 84 reports played something down"
+ },
+ "question": "Should Congress stop Donald Trump?",
+ "seconds": 29.11,
+ "music": {
+  "crossfade_s": 0.3
+ },
+ "caption": "Donald Trump: \"We may go all the way.\" And: \"Cuba will be free.\" Hakeem Jeffries plans a war powers resolution next week. 26 of 84 reports played something down. Full story: litmusreport.com Should Congress stop Donald Trump?\n#Cuba #Trump #Jeffries #News\nVideo: CBS News, Dec. 28.",
+ "grade": {
+  "letter": "A+",
+  "items": {
+   "hot_quote_at_0": true,
+   "real_footage": true,
+   "length": true,
+   "one_clash": true,
+   "whole_lines": true,
+   "count_from_page": true,
+   "question_end": true,
+   "names": true,
+   "concrete": true,
+   "av_sync": true,
+   "fair": true
+  }
+ },
+ "grade_notes": {
+  "one_clash": "Trump, on camera: we may go all the way. The House moves next week to stop him",
+  "whole_lines": "both are whole sentences",
+  "fair": "hot cards from the right and the left and a calm one; the question is left open"
+ },
+ "render_grade": {
+  "letter": "A+",
+  "stills": [
+   "cut30/stills/t0.03.jpg",
+   "cut30/stills/t1.jpg",
+   "cut30/stills/t10.jpg",
+   "cut30/stills/t12.jpg",
+   "cut30/stills/t14.jpg",
+   "cut30/stills/t15.5.jpg",
+   "cut30/stills/t17.jpg",
+   "cut30/stills/t18.5.jpg",
+   "cut30/stills/t2.jpg",
+   "cut30/stills/t20.jpg",
+   "cut30/stills/t21.5.jpg",
+   "cut30/stills/t23.jpg",
+   "cut30/stills/t24.jpg",
+   "cut30/stills/t25.5.jpg",
+   "cut30/stills/t27.jpg",
+   "cut30/stills/t28.8.jpg",
+   "cut30/stills/t3.jpg",
+   "cut30/stills/t4.4.jpg",
+   "cut30/stills/t5.5.jpg",
+   "cut30/stills/t7.jpg",
+   "cut30/stills/t8.5.jpg"
+  ],
+  "transcript": "cut30/transcript.txt",
+  "abrupt_starts": [],
+  "basis": "21 stills looked at, whisper transcript read, level steps at every cut point measured by dd30_gate; nobody listened to it"
+ }
+}

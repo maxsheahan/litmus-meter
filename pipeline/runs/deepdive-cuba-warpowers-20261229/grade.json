@@ -1,0 +1,156 @@
+{
+ "video_sha256": "ccf3d55d736a1c562638ea8e094209fdc5d23350ebb66e82dd65642061d1d9e6",
+ "rows": {
+  "1": {
+   "row": "Cold open",
+   "score": 2,
+   "evidence": "0:00 Trump on camera, 'we may go all the way', 4.65 s; the title card (the thumbnail) names Trump and Cuba; then Just the facts"
+  },
+  "2": {
+   "row": "Spine",
+   "score": 2,
+   "evidence": "Asks 'Did Trump see an attack from Cuba coming?' at 0:05; the closing card answers: 'A direct threat.' No plan to attack found"
+  },
+  "3": {
+   "row": "Setup",
+   "score": 2,
+   "evidence": "'Read only Fox News' headline, and you'd miss how Trump explained it'; the next beats give his words, the missing statement and the count"
+  },
+  "4": {
+   "row": "The turn",
+   "score": 2,
+   "evidence": "Trump's own 'It was a direct threat to our homeland' on camera, then the card: the US had found no statement that Cuba would attack"
+  },
+  "5": {
+   "row": "Hot-to-cold",
+   "score": 2,
+   "evidence": "New Republic 4.1, Blaze 3.5, Hill 1.0 on one screen, spread 3.1, the hot words said"
+  },
+  "6": {
+   "row": "The count",
+   "score": 2,
+   "evidence": "23 of 84 (no plan to attack found) and 26 of 84 (played something down), both voiced, both printed on the page"
+  },
+  "7": {
+   "row": "Quotes readable",
+   "score": 2,
+   "evidence": "plan.py dwell check passed for every quote, strip and echo; fact screens split 2 and 2 so the type is larger"
+  },
+  "8": {
+   "row": "Intro",
+   "score": 2,
+   "evidence": "Theme leads the title; thumb_open ok on the final file"
+  },
+  "9": {
+   "row": "Outro",
+   "score": 2,
+   "evidence": "Payoff in title type, Trump's 'something would have happened at some point' under it, voiced sign-off over a moving end card"
+  },
+  "10": {
+   "row": "Density",
+   "score": 2,
+   "evidence": "checks.json: longest sparse screen 1.0 s"
+  },
+  "11": {
+   "row": "TikTok format",
+   "score": 2,
+   "evidence": "1080x1920, render PASS: 56 timeline points inside the safe box; 88.0 s, under 90"
+  },
+  "12": {
+   "row": "Motion",
+   "score": 2,
+   "evidence": "checks.json: longest still stretch 2.4 s, exactly at the 2.4 s target, no blank frame"
+  },
+  "13": {
+   "row": "Voice",
+   "score": 2,
+   "evidence": "Lines are sentences about who did what; Trump, Jeffries, Schumer, Lee and Rubio named; two counts voiced. Whisper transcript of the final file matches the script"
+  },
+  "14": {
+   "row": "Accuracy",
+   "score": 2,
+   "evidence": "check_production PASS against the page with the new headline (84 reports, 32 outlets); the seven unread outlets are in the description"
+  },
+  "15": {
+   "row": "Fairness",
+   "score": 2,
+   "evidence": "Hot cards from the left (New Republic) and the right (Blaze); Trump's reason is given in his own voice before what was not found; Republican Lee's question beside the Democrats'"
+  },
+  "16": {
+   "row": "Ending line",
+   "score": 2,
+   "evidence": "Ends on 'no plan to attack found' and then only the sign-off"
+  },
+  "17": {
+   "row": "Audio",
+   "score": 2,
+   "evidence": "-14.7 LUFS, peak -2.5; bed untouched; mix checks pass; av_sync PASS on every sound clip"
+  },
+  "18": {
+   "row": "Thumbnail",
+   "score": 2,
+   "evidence": "Both cards word for word with heat; hook 'One story. 84 reports.'; punch_text ok"
+  },
+  "19": {
+   "row": "Humor / punch",
+   "score": 2,
+   "evidence": "A serious story: the contradiction is the punch, 'a direct threat' beside 'no plan to attack found'"
+  },
+  "20": {
+   "row": "Loop",
+   "score": 2,
+   "evidence": "cold_open: loops to the opener's first frame"
+  },
+  "21": {
+   "row": "Sharp captures",
+   "score": 2,
+   "evidence": "polish: crisp check clean"
+  },
+  "22": {
+   "row": "Facts card",
+   "score": 2,
+   "evidence": "polish: facts card check clean; dark card, orange tab, five faces"
+  },
+  "23": {
+   "row": "No flashing",
+   "score": 2,
+   "evidence": "polish: flash check clean; dwell check passed. A black 0.7 s at the end of the CBS bite was found by eye and removed by using NBC's unbroken shot"
+  },
+  "24": {
+   "row": "Beat after the hook",
+   "score": 2,
+   "evidence": "polish: hook gap check clean"
+  },
+  "25": {
+   "row": "Music once",
+   "score": 2,
+   "evidence": "polish: one theme onset"
+  },
+  "26": {
+   "row": "Faces and names",
+   "score": 2,
+   "evidence": "Trump, Jeffries, Schumer, Lee and Rubio each have a photo and a name line; Jeffries and Rubio also on camera as they are named"
+  },
+  "27": {
+   "row": "TikTok cover",
+   "score": 2,
+   "evidence": "tiktok_cover check ok and pair ok; house layout, 'We may go all the way', clears the 14-day variety gate"
+  },
+  "28": {
+   "row": "Footage earns its place",
+   "score": 2,
+   "evidence": "F-35 under the strike line, Jeffries and Rubio as named, a White House drone photo under 'making weapons', Trump at the podium for his own words. A rubble shot under the weapons line did not match and was replaced"
+  },
+  "29": {
+   "row": "Open question",
+   "score": 2,
+   "evidence": "A stranger would ask it after an air strike; the answer comes after 55% and is Trump's own"
+  },
+  "30": {
+   "row": "Alive",
+   "score": 2,
+   "evidence": "Judged from stills, transcript and timeline, not by ear: nine shots and moving strips, no still over 2.4 s, cuts on the theme's beat"
+  }
+ },
+ "checks": "work/checks.json"
+}

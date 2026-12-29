@@ -1,0 +1,1358 @@
+{
+ "total": 83.286,
+ "beats_total": 126,
+ "bt": 0.661,
+ "b0": 0.465,
+ "stack": [
+  270,
+  1310
+ ],
+ "x0": 60,
+ "w": 800,
+ "opening": {
+  "end": 4.627,
+  "thumb_t": 4.327,
+  "hook_in": 2.692,
+  "hook_text": "One story. 84 reports."
+ },
+ "segs": {
+  "b0": {
+   "start": 0.0,
+   "vs": 1.322,
+   "end": 4.627,
+   "secs": 2.454,
+   "beats_at": 0
+  },
+  "facts": {
+   "start": 4.627,
+   "vs": 4.927,
+   "end": 37.677,
+   "secs": 31.92,
+   "beats_at": 7
+  },
+  "cards": {
+   "start": 37.677,
+   "vs": 37.977,
+   "end": 45.609,
+   "secs": 6.691,
+   "beats_at": 57
+  },
+  "turn": {
+   "start": 45.609,
+   "vs": 45.909,
+   "end": 50.897,
+   "secs": 4.378,
+   "beats_at": 69
+  },
+  "v1": {
+   "start": 50.897,
+   "vs": 50.897,
+   "end": 53.541,
+   "secs": 2.42,
+   "beats_at": 77
+  },
+  "answer": {
+   "start": 53.541,
+   "vs": 53.841,
+   "end": 62.134,
+   "secs": 7.285,
+   "beats_at": 81
+  },
+  "count": {
+   "start": 62.134,
+   "vs": 62.434,
+   "end": 68.744,
+   "secs": 5.798,
+   "beats_at": 94
+  },
+  "close": {
+   "start": 68.744,
+   "vs": 69.044,
+   "end": 77.998,
+   "secs": 8.413,
+   "beats_at": 104
+  },
+  "signoff": {
+   "start": 77.998,
+   "vs": 78.298,
+   "end": 83.286,
+   "secs": 3.444,
+   "beats_at": 118
+  }
+ },
+ "beats": [
+  {
+   "id": "facts",
+   "start": 4.627,
+   "end": 37.677,
+   "items": [
+    {
+     "tin": 4.627,
+     "tout": 18.043,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "Donald Trump is the president. On Monday he said of talks with Cuba\u2019s leaders, \u201cIf it doesn\u2019t happen to our satisfaction, we\u2019re not finished,\u201d and \u201cwe may go all the way.\u201d",
+     "cite": ""
+    },
+    {
+     "tin": 4.627,
+     "tout": 18.043,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "Hakeem Jeffries leads House Democrats and is in line to be speaker. He says the House will advance a war powers resolution next week to bar hostilities against Cuba.",
+     "cite": ""
+    },
+    {
+     "tin": 4.627,
+     "tout": 18.043,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "Chuck Schumer leads Senate Democrats, who take over the Senate next. He says they will \u201cimmediately\u201d file a war powers resolution on Cuba.",
+     "cite": ""
+    },
+    {
+     "tin": 4.627,
+     "tout": 18.043,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "Mike Lee is a Republican senator from Utah. He asked \u201cwhy no AUMF or declaration of war was sought from Congress.\u201d An AUMF is an authorization to use military force.",
+     "cite": ""
+    },
+    {
+     "tin": 4.627,
+     "tout": 18.043,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "Marco Rubio is the secretary of state. He said Cuba\u2019s \u201csophisticated offensive drone capabilities\u201d 90 miles from US shores were \u201csimply intolerable.\u201d",
+     "cite": ""
+    },
+    {
+     "kind": "band",
+     "name": "jband",
+     "dir": "footage/01-jband",
+     "tin": 4.627,
+     "tout": 7.736,
+     "from": 0.0,
+     "n": 95,
+     "label": "F-35 jet, April 2026",
+     "source": "US Marine Corps",
+     "bite": false,
+     "fx": "none",
+     "center": false
+    },
+    {
+     "kind": "clip",
+     "name": "jet",
+     "dir": "footage/02-jet",
+     "tin": 7.736,
+     "tout": 9.058,
+     "from": 0.0,
+     "n": 41,
+     "label": "F-35 jet, April 2026",
+     "source": "US Marine Corps",
+     "bite": false,
+     "fx": "none",
+     "center": false
+    },
+    {
+     "kind": "band",
+     "name": "jband3",
+     "dir": "footage/03-jband3",
+     "tin": 9.058,
+     "tout": 14.346,
+     "from": 0.0,
+     "n": 160,
+     "label": "F-35 jets, April 2026",
+     "source": "US Marine Corps",
+     "bite": false,
+     "fx": "none",
+     "center": false
+    },
+    {
+     "kind": "clip",
+     "name": "jeff",
+     "dir": "footage/04-jeff",
+     "tin": 11.041,
+     "tout": 12.363,
+     "from": 0.0,
+     "n": 41,
+     "label": "Hakeem Jeffries, Dec. 28",
+     "source": "Hakeem Jeffries on X",
+     "bite": false,
+     "fx": "none",
+     "center": false
+    },
+    {
+     "kind": "clip",
+     "name": "doors",
+     "dir": "footage/05-doors",
+     "tin": 14.346,
+     "tout": 15.668,
+     "from": 0.0,
+     "n": 41,
+     "label": "Chuck Schumer",
+     "source": "NBC News",
+     "bite": false,
+     "fx": "none",
+     "center": false
+    },
+    {
+     "kind": "clip",
+     "name": "rubio",
+     "dir": "footage/06-rubio",
+     "tin": 21.617,
+     "tout": 22.939,
+     "from": 0.0,
+     "n": 41,
+     "label": "Marco Rubio, Dec. 28",
+     "source": "CBS News",
+     "bite": false,
+     "fx": "none",
+     "center": false
+    },
+    {
+     "tin": 18.043,
+     "tout": 29.693,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "At about 2 a.m. Eastern on Monday, Dec. 28, US jets struck a naval shipyard in Havana, Cuba\u2019s capital. Trump said they dropped 32 bombs. Cuba said one person was injured.",
+     "cite": ""
+    },
+    {
+     "tin": 18.043,
+     "tout": 29.693,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "On Dec. 24 Trump said he did not know if Cuba was making weapons. Some current and former US officials told the Journal there is little evidence it had the capabilities he described.",
+     "cite": ""
+    },
+    {
+     "tin": 29.693,
+     "tout": 37.977,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "The administration did not seek authorization from Congress. The State Department said Rubio tried to reach congressional leaders shortly before the strike.",
+     "cite": ""
+    },
+    {
+     "tin": 29.693,
+     "tout": 37.977,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "Democrats take control of both chambers of Congress on Jan. 3. They plan a war powers resolution next week to bar military hostilities against Cuba.",
+     "cite": ""
+    },
+    {
+     "kind": "clip",
+     "name": "drone",
+     "dir": "footage/07-drone",
+     "tin": 28.227,
+     "tout": 29.549,
+     "from": 0.0,
+     "n": 41,
+     "label": "White House photo of a drone",
+     "source": "CBS News",
+     "bite": false,
+     "fx": "none",
+     "center": false
+    },
+    {
+     "kind": "clip",
+     "name": "jeff3",
+     "dir": "footage/08-jeff3",
+     "tin": 32.854,
+     "tout": 34.176,
+     "from": 0.0,
+     "n": 41,
+     "label": "Hakeem Jeffries, Dec. 28",
+     "source": "Hakeem Jeffries on X",
+     "bite": false,
+     "fx": "none",
+     "center": false
+    }
+   ],
+   "who": 5
+  },
+  {
+   "id": "cards",
+   "start": 37.677,
+   "end": 45.609,
+   "items": [
+    {
+     "tin": 37.677,
+     "tout": 45.609,
+     "fx": "up",
+     "center": false,
+     "kind": "strip",
+     "html": "How hot it ran"
+    },
+    {
+     "tin": 37.677,
+     "tout": 45.609,
+     "fx": "up",
+     "center": false,
+     "kind": "img",
+     "name": "tnr",
+     "src": "tnr.png",
+     "w": 800,
+     "h": 290.0,
+     "crop": 0.0,
+     "hls": [
+      {
+       "kind": "u",
+       "x": 184.4,
+       "y": 150.1,
+       "w": 168.8,
+       "h": 44.2,
+       "t": 40.072
+      }
+     ],
+     "minfont": 33.8,
+     "src_w": 1600
+    },
+    {
+     "tin": 41.088,
+     "tout": 45.609,
+     "fx": "up",
+     "center": false,
+     "kind": "img",
+     "name": "blz",
+     "src": "blz.png",
+     "w": 800,
+     "h": 328.0,
+     "crop": 0.0,
+     "hls": [
+      {
+       "kind": "u",
+       "x": 36.4,
+       "y": 188.1,
+       "w": 83.1,
+       "h": 44.2,
+       "t": 42.073
+      }
+     ],
+     "minfont": 33.8,
+     "src_w": 1600
+    },
+    {
+     "tin": 43.977,
+     "tout": 45.609,
+     "fx": "up",
+     "center": false,
+     "kind": "img",
+     "name": "hil",
+     "src": "hil.png",
+     "w": 800,
+     "h": 268.5,
+     "crop": 0.0,
+     "hls": [],
+     "minfont": 33.8,
+     "src_w": 1600
+    }
+   ]
+  },
+  {
+   "id": "turn",
+   "start": 45.609,
+   "end": 50.897,
+   "items": [
+    {
+     "kind": "band",
+     "name": "jband2",
+     "dir": "footage/09-jband2",
+     "tin": 45.609,
+     "tout": 51.362,
+     "from": 0.0,
+     "n": 174,
+     "label": "F-35 jet, April 2026",
+     "source": "US Marine Corps",
+     "bite": false,
+     "fx": "none",
+     "center": false
+    },
+    {
+     "tin": 45.609,
+     "tout": 51.197,
+     "fx": "up",
+     "center": false,
+     "kind": "strip",
+     "html": "From Fox News\u2019s headline alone, you\u2019d think"
+    },
+    {
+     "tin": 45.609,
+     "tout": 51.197,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "The operation went perfectly, and Cuba has been warned.",
+     "cite": ""
+    }
+   ]
+  },
+  {
+   "id": "v1",
+   "start": 50.897,
+   "end": 53.541,
+   "items": [
+    {
+     "kind": "clip",
+     "name": "threat",
+     "dir": "footage/10-threat",
+     "tin": 50.897,
+     "tout": 53.541,
+     "from": 0.0,
+     "n": 81,
+     "label": "Donald Trump, Dec. 28",
+     "source": "NBC News",
+     "bite": true,
+     "fx": "none",
+     "center": false
+    }
+   ]
+  },
+  {
+   "id": "answer",
+   "start": 53.541,
+   "end": 62.134,
+   "items": [
+    {
+     "tin": 53.541,
+     "tout": 59.341,
+     "fx": "none",
+     "center": false,
+     "kind": "quote",
+     "html": "At a news conference later that morning, Trump said the US had found no statement that Cuba would attack.",
+     "cite": ""
+    },
+    {
+     "tin": 59.341,
+     "tout": 62.434,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "He said \u201csomething would have happened at some point.\u201d",
+     "cite": ""
+    }
+   ]
+  },
+  {
+   "id": "count",
+   "start": 62.134,
+   "end": 68.744,
+   "items": [
+    {
+     "tin": 62.134,
+     "tout": 65.901,
+     "fx": "up",
+     "center": false,
+     "kind": "stat",
+     "html": "23 of 84",
+     "label": "No plan to attack found"
+    },
+    {
+     "tin": 65.901,
+     "tout": 68.744,
+     "fx": "up",
+     "center": false,
+     "kind": "strip",
+     "html": "26 of 84 reports played something down"
+    },
+    {
+     "tin": 65.901,
+     "tout": 68.744,
+     "fx": "up",
+     "center": false,
+     "kind": "stat",
+     "html": "26 of 84",
+     "label": "played something down"
+    }
+   ]
+  },
+  {
+   "id": "close",
+   "start": 68.744,
+   "end": 77.998,
+   "items": [
+    {
+     "kind": "clip",
+     "name": "jeff2",
+     "dir": "footage/11-jeff2",
+     "tin": 68.744,
+     "tout": 72.514,
+     "from": 0.0,
+     "n": 115,
+     "label": "Hakeem Jeffries, Dec. 28",
+     "source": "Hakeem Jeffries on X",
+     "bite": false,
+     "fx": "none",
+     "center": false
+    },
+    {
+     "kind": "clip",
+     "name": "press",
+     "dir": "footage/12-press",
+     "tin": 72.514,
+     "tout": 74.335,
+     "from": 0.0,
+     "n": 56,
+     "label": "Mar-a-Lago, Dec. 28",
+     "source": "CBS News",
+     "bite": false,
+     "fx": "none",
+     "center": false
+    }
+   ]
+  }
+ ],
+ "facts_required": true,
+ "length_waiver": null,
+ "polish_required": true,
+ "payoff": {
+  "lines": [
+   "\u201cA direct",
+   "threat.\u201d",
+   "No plan to",
+   "attack found."
+  ],
+  "hot": 3,
+  "tin": 74.335,
+  "tout": 77.998
+ },
+ "echo": {
+  "html": "something would have happened at some point",
+  "cite": "Trump on Cuba, Dec. 28",
+  "tin": 75.135,
+  "tout": 77.998
+ },
+ "signoff": {
+  "start": 77.998,
+  "tag": 81.014,
+  "url": 78.248,
+  "dot": 79.338,
+  "follow": 80.336,
+  "facts": 81.311
+ },
+ "captions": [
+  {
+   "a": 4.927,
+   "b": 36.847,
+   "t": "Monday, US jets struck Havana. Donald Trump says: we're not finished. Hakeem Jeffries plans a war powers resolution in the House, Chuck Schumer in the Senate. Republican Mike Lee asks: why no declaration of war? Marco Rubio calls Cuba's drones simply intolerable. On December 24, Trump did not know if Cuba was making weapons. The administration did not seek authorization from Congress. Democrats take over both chambers January 3.",
+   "w": [
+    [
+     "Monday,",
+     4.927,
+     5.584
+    ],
+    [
+     "US",
+     5.584,
+     5.831
+    ],
+    [
+     "jets",
+     5.831,
+     6.242
+    ],
+    [
+     "struck",
+     6.242,
+     6.817
+    ],
+    [
+     "Havana.",
+     6.817,
+     7.474
+    ],
+    [
+     "Donald",
+     8.024,
+     8.41
+    ],
+    [
+     "Trump",
+     8.41,
+     8.741
+    ],
+    [
+     "says:",
+     8.741,
+     9.072
+    ],
+    [
+     "we're",
+     9.291,
+     9.609
+    ],
+    [
+     "not",
+     9.609,
+     9.821
+    ],
+    [
+     "finished.",
+     9.821,
+     10.35
+    ],
+    [
+     "Hakeem",
+     10.888,
+     11.294
+    ],
+    [
+     "Jeffries",
+     11.294,
+     11.817
+    ],
+    [
+     "plans",
+     11.817,
+     12.165
+    ],
+    [
+     "a",
+     12.165,
+     12.281
+    ],
+    [
+     "war",
+     12.281,
+     12.513
+    ],
+    [
+     "powers",
+     12.513,
+     12.919
+    ],
+    [
+     "resolution",
+     12.919,
+     13.558
+    ],
+    [
+     "in",
+     13.558,
+     13.732
+    ],
+    [
+     "the",
+     13.732,
+     13.964
+    ],
+    [
+     "House,",
+     13.964,
+     14.37
+    ],
+    [
+     "Chuck",
+     14.617,
+     14.891
+    ],
+    [
+     "Schumer",
+     14.891,
+     15.255
+    ],
+    [
+     "in",
+     15.255,
+     15.392
+    ],
+    [
+     "the",
+     15.392,
+     15.574
+    ],
+    [
+     "Senate.",
+     15.574,
+     15.939
+    ],
+    [
+     "Republican",
+     16.42,
+     17.127
+    ],
+    [
+     "Mike",
+     17.127,
+     17.448
+    ],
+    [
+     "Lee",
+     17.448,
+     17.705
+    ],
+    [
+     "asks:",
+     17.705,
+     18.09
+    ],
+    [
+     "why",
+     18.322,
+     18.596
+    ],
+    [
+     "no",
+     18.596,
+     18.802
+    ],
+    [
+     "declaration",
+     18.802,
+     19.625
+    ],
+    [
+     "of",
+     19.625,
+     19.83
+    ],
+    [
+     "war?",
+     19.83,
+     20.173
+    ],
+    [
+     "Marco",
+     20.643,
+     21.089
+    ],
+    [
+     "Rubio",
+     21.089,
+     21.535
+    ],
+    [
+     "calls",
+     21.535,
+     21.981
+    ],
+    [
+     "Cuba's",
+     21.981,
+     22.502
+    ],
+    [
+     "drones",
+     22.502,
+     23.022
+    ],
+    [
+     "simply",
+     23.022,
+     23.543
+    ],
+    [
+     "intolerable.",
+     23.543,
+     24.509
+    ],
+    [
+     "On",
+     25.039,
+     25.267
+    ],
+    [
+     "December",
+     25.267,
+     25.952
+    ],
+    [
+     "24,",
+     25.952,
+     26.256
+    ],
+    [
+     "Trump",
+     26.544,
+     26.889
+    ],
+    [
+     "did",
+     26.889,
+     27.12
+    ],
+    [
+     "not",
+     27.12,
+     27.35
+    ],
+    [
+     "know",
+     27.35,
+     27.638
+    ],
+    [
+     "if",
+     27.638,
+     27.811
+    ],
+    [
+     "Cuba",
+     27.811,
+     28.099
+    ],
+    [
+     "was",
+     28.099,
+     28.329
+    ],
+    [
+     "making",
+     28.329,
+     28.732
+    ],
+    [
+     "weapons.",
+     28.732,
+     29.25
+    ],
+    [
+     "The",
+     29.599,
+     29.813
+    ],
+    [
+     "administration",
+     29.813,
+     30.618
+    ],
+    [
+     "did",
+     30.618,
+     30.832
+    ],
+    [
+     "not",
+     30.832,
+     31.046
+    ],
+    [
+     "seek",
+     31.046,
+     31.314
+    ],
+    [
+     "authorization",
+     31.314,
+     32.065
+    ],
+    [
+     "from",
+     32.065,
+     32.333
+    ],
+    [
+     "Congress.",
+     32.333,
+     32.869
+    ],
+    [
+     "Democrats",
+     33.272,
+     34.066
+    ],
+    [
+     "take",
+     34.066,
+     34.464
+    ],
+    [
+     "over",
+     34.464,
+     34.861
+    ],
+    [
+     "both",
+     34.861,
+     35.258
+    ],
+    [
+     "chambers",
+     35.258,
+     35.973
+    ],
+    [
+     "January",
+     35.973,
+     36.609
+    ],
+    [
+     "3.",
+     36.609,
+     36.847
+    ]
+   ]
+  },
+  {
+   "a": 37.977,
+   "b": 44.668,
+   "t": "Hot: The New Republic, Blew Up. The Blaze: rage. Calm: The Hill.",
+   "w": [
+    [
+     "Hot:",
+     37.977,
+     38.396
+    ],
+    [
+     "The",
+     38.842,
+     39.115
+    ],
+    [
+     "New",
+     39.115,
+     39.389
+    ],
+    [
+     "Republic,",
+     39.389,
+     40.072
+    ],
+    [
+     "Blew",
+     40.072,
+     40.414
+    ],
+    [
+     "Up.",
+     40.414,
+     40.687
+    ],
+    [
+     "The",
+     41.113,
+     41.388
+    ],
+    [
+     "Blaze:",
+     41.388,
+     41.869
+    ],
+    [
+     "rage.",
+     42.073,
+     42.842
+    ],
+    [
+     "Calm:",
+     43.213,
+     43.775
+    ],
+    [
+     "The",
+     44.016,
+     44.277
+    ],
+    [
+     "Hill.",
+     44.277,
+     44.668
+    ]
+   ]
+  },
+  {
+   "a": 45.909,
+   "b": 50.287,
+   "t": "Read only Fox News's headline, and you'd miss how Trump explained it.",
+   "w": [
+    [
+     "Read",
+     45.909,
+     46.222
+    ],
+    [
+     "only",
+     46.222,
+     46.534
+    ],
+    [
+     "Fox",
+     46.534,
+     46.785
+    ],
+    [
+     "News's",
+     46.785,
+     47.222
+    ],
+    [
+     "headline,",
+     47.222,
+     47.848
+    ],
+    [
+     "and",
+     47.848,
+     48.098
+    ],
+    [
+     "you'd",
+     48.098,
+     48.473
+    ],
+    [
+     "miss",
+     48.473,
+     48.786
+    ],
+    [
+     "how",
+     48.786,
+     49.036
+    ],
+    [
+     "Trump",
+     49.036,
+     49.411
+    ],
+    [
+     "explained",
+     49.411,
+     50.037
+    ],
+    [
+     "it.",
+     50.037,
+     50.287
+    ]
+   ]
+  },
+  {
+   "a": 50.897,
+   "b": 53.317,
+   "t": "It was a direct threat to our homeland.",
+   "w": [
+    [
+     "It",
+     50.897,
+     51.078
+    ],
+    [
+     "was",
+     51.078,
+     51.32
+    ],
+    [
+     "a",
+     51.32,
+     51.441
+    ],
+    [
+     "direct",
+     51.441,
+     51.865
+    ],
+    [
+     "threat",
+     51.865,
+     52.288
+    ],
+    [
+     "to",
+     52.288,
+     52.47
+    ],
+    [
+     "our",
+     52.47,
+     52.712
+    ],
+    [
+     "homeland.",
+     52.712,
+     53.317
+    ]
+   ]
+  },
+  {
+   "a": 53.841,
+   "b": 61.126,
+   "t": "Trump said the US had found no statement that Cuba would attack. But, he said, something would have happened at some point.",
+   "w": [
+    [
+     "Trump",
+     53.841,
+     54.184
+    ],
+    [
+     "said",
+     54.184,
+     54.47
+    ],
+    [
+     "the",
+     54.47,
+     54.699
+    ],
+    [
+     "US",
+     54.699,
+     54.871
+    ],
+    [
+     "had",
+     54.871,
+     55.099
+    ],
+    [
+     "found",
+     55.099,
+     55.443
+    ],
+    [
+     "no",
+     55.443,
+     55.614
+    ],
+    [
+     "statement",
+     55.614,
+     56.186
+    ],
+    [
+     "that",
+     56.186,
+     56.472
+    ],
+    [
+     "Cuba",
+     56.472,
+     56.758
+    ],
+    [
+     "would",
+     56.758,
+     57.101
+    ],
+    [
+     "attack.",
+     57.101,
+     57.559
+    ],
+    [
+     "But,",
+     57.889,
+     58.216
+    ],
+    [
+     "he",
+     58.216,
+     58.412
+    ],
+    [
+     "said,",
+     58.412,
+     58.805
+    ],
+    [
+     "something",
+     59.051,
+     59.512
+    ],
+    [
+     "would",
+     59.512,
+     59.789
+    ],
+    [
+     "have",
+     59.789,
+     60.019
+    ],
+    [
+     "happened",
+     60.019,
+     60.434
+    ],
+    [
+     "at",
+     60.434,
+     60.573
+    ],
+    [
+     "some",
+     60.573,
+     60.803
+    ],
+    [
+     "point.",
+     60.803,
+     61.126
+    ]
+   ]
+  },
+  {
+   "a": 62.434,
+   "b": 68.232,
+   "t": "Only twenty-three of eighty-four reports carry that. Twenty-six played something down.",
+   "w": [
+    [
+     "Only",
+     62.434,
+     62.741
+    ],
+    [
+     "twenty-three",
+     62.741,
+     63.539
+    ],
+    [
+     "of",
+     63.539,
+     63.724
+    ],
+    [
+     "eighty-four",
+     63.724,
+     64.461
+    ],
+    [
+     "reports",
+     64.461,
+     64.952
+    ],
+    [
+     "carry",
+     64.952,
+     65.321
+    ],
+    [
+     "that.",
+     65.321,
+     65.689
+    ],
+    [
+     "Twenty-six",
+     66.101,
+     66.79
+    ],
+    [
+     "played",
+     66.79,
+     67.229
+    ],
+    [
+     "something",
+     67.229,
+     67.856
+    ],
+    [
+     "down.",
+     67.856,
+     68.232
+    ]
+   ]
+  },
+  {
+   "a": 69.044,
+   "b": 74.464,
+   "t": "Next week, Hakeem Jeffries acts in the House. Donald Trump calls Cuba a direct",
+   "w": [
+    [
+     "Next",
+     69.044,
+     69.365
+    ],
+    [
+     "week,",
+     69.365,
+     69.751
+    ],
+    [
+     "Hakeem",
+     69.751,
+     70.201
+    ],
+    [
+     "Jeffries",
+     70.201,
+     70.779
+    ],
+    [
+     "acts",
+     70.779,
+     71.1
+    ],
+    [
+     "in",
+     71.1,
+     71.293
+    ],
+    [
+     "the",
+     71.293,
+     71.55
+    ],
+    [
+     "House.",
+     71.55,
+     72.0
+    ],
+    [
+     "Donald",
+     72.435,
+     72.865
+    ],
+    [
+     "Trump",
+     72.865,
+     73.234
+    ],
+    [
+     "calls",
+     73.234,
+     73.603
+    ],
+    [
+     "Cuba",
+     73.603,
+     73.911
+    ],
+    [
+     "a",
+     73.911,
+     74.034
+    ],
+    [
+     "direct",
+     74.034,
+     74.464
+    ]
+   ]
+  }
+ ],
+ "captions_from": 4.627,
+ "faces": [
+  {
+   "name": "Donald Trump",
+   "src": "faces/trump.jpg"
+  },
+  {
+   "name": "Hakeem Jeffries",
+   "src": "faces/jeffries.jpg"
+  },
+  {
+   "name": "Chuck Schumer",
+   "src": "faces/schumer.jpg"
+  },
+  {
+   "name": "Mike Lee",
+   "src": "faces/lee.jpg"
+  },
+  {
+   "name": "Marco Rubio",
+   "src": "faces/rubio.jpg"
+  }
+ ]
+}
