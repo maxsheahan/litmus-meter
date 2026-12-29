@@ -18,9 +18,10 @@ class UploadPrivacy(unittest.TestCase):
     def test_unlisted_allowed(self):
         self.assertEqual(upload_privacy({"LITMUS_UPLOAD_PRIVACY": " Unlisted "}), "unlisted")
 
-    def test_public_refused(self):
-        with self.assertRaises(SystemExit):
-            upload_privacy({"LITMUS_UPLOAD_PRIVACY": "public"})
+    def test_public_only_for_a_clean_deep_dive(self):
+        # Max 2026-12-29 reversed "never public" for the Daily Deep Dive only; every other package is still refused.
+        from upload_youtube import public_problems
+        self.assertTrue(public_problems({"title": "Kennedy vs. Lutnick", "rubric": "headlines", "story": "s", "alarms": []}, {}))
 
 
 class DueIds(unittest.TestCase):
