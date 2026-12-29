@@ -1,10 +1,31 @@
 import json, os, sys, unittest, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import lesson_check, lesson_ids, prompt_lint
+import lesson_check, lesson_ids, preflight, prompt_lint
 
 REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
 REG = json.load(open(os.path.join(HERE, 'registry.json')))
+
+
+class RefusedJobs(unittest.TestCase):
+    MSG = 'The job was not started because of a setting on the account.'
+
+    def fake(self, conclusion, message):
+        def get(path):
+            if 'annotations' in path:
+                return [{'message': message}]
+            if path.endswith('/jobs'):
+                return {'jobs': [{'id': 7}]}
+            return {'workflow_runs': [{'id': 1, 'conclusion': conclusion, 'created_at': '2026-01-01T00:00:00Z'}]}
+        return get
+
+    def test_a_job_never_started_is_reported(self):
+        self.assertIn('last refused', preflight.refused_jobs(self.fake('failure', self.MSG)))
+
+    def test_ordinary_failure_and_success_are_quiet(self):
+        self.assertIsNone(preflight.refused_jobs(self.fake('failure', 'Process completed with exit code 1.')))
+        self.assertIsNone(preflight.refused_jobs(self.fake('success', self.MSG)))
+        self.assertIsNone(preflight.refused_jobs(lambda p: {'workflow_runs': []}))
 
 
 class Registry(unittest.TestCase):

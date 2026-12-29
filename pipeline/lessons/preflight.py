@@ -17,6 +17,7 @@ sys.path.insert(0, HERE)
 import lesson_ids
 
 VAULT = 'maxsheahan/second-brain-v2'
+SITE = 'maxsheahan/litmus-private'
 
 
 def vault_file(path):
@@ -25,6 +26,28 @@ def vault_file(path):
     if r.returncode != 0:
         raise RuntimeError(f'gh api {path}: {r.stderr.strip()[:160]}')
     return base64.b64decode(r.stdout).decode('utf-8', 'replace')
+
+
+def gh_json(path):
+    r = subprocess.run(['gh', 'api', path], capture_output=True, text=True, timeout=60)
+    if r.returncode != 0:
+        raise RuntimeError(f'gh api {path}: {r.stderr.strip()[:160]}')
+    return json.loads(r.stdout)
+
+
+def refused_jobs(get=gh_json):
+    """GitHub's own words when the newest finished site job was never started by GitHub, else None.
+
+    The site publishes through those jobs, so a run that meets this says so at once."""
+    runs = get(f'repos/{SITE}/actions/runs?status=completed&per_page=1').get('workflow_runs') or []
+    if not runs or runs[0].get('conclusion') != 'failure':
+        return None
+    for job in get(f"repos/{SITE}/actions/runs/{runs[0]['id']}/jobs").get('jobs') or []:
+        for note in get(f"repos/{SITE}/check-runs/{job['id']}/annotations"):
+            m = note.get('message') or ''
+            if 'was not started' in m:
+                return f"last refused {runs[0].get('created_at')}: {m[:140]}"
+    return None
 
 
 def main(argv=None):
@@ -46,6 +69,13 @@ def main(argv=None):
     print(f"  ({sum(r['strength']=='gate' for r in mine)} more are enforced by a script or test)")
     if a.offline:
         return 0
+    try:
+        refused = refused_jobs()
+        if refused:
+            print(f'ALERT GitHub is not starting the site jobs, so nothing can publish ({refused}). '
+                  'Tell Max now, with the settings link, and begin your final message with this line.')
+    except Exception as e:  # noqa
+        print(f'NOTE GitHub job state not checked ({str(e)[:120]})')
     try:
         idx = vault_file('Tasks/relay-startup-index.md').split('\n')
         print('VAULT newest lesson lines (Tasks/relay-startup-index.md):')

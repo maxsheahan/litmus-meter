@@ -20,6 +20,7 @@ import numpy as np
 TOL_S = 0.1     # one 30 fps frame is 0.033 s; lips read as off past ~0.1 s
 SEARCH_S = 20   # how far either side of ss to look
 FPS = 10
+MIN_CLIP_S = 1.0
 
 
 def audio(path, ss, t, sr=8000):
@@ -48,7 +49,23 @@ def best_frame_lag(src, probe, fps=FPS):
     return int(np.argmin(errs)) / fps
 
 
-def offsets(clip, src_v, src_a, ss, at=2.0, probe_s=4.0):
+def duration(path):
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
+                         capture_output=True, text=True).stdout.strip()
+    return float(out)
+
+
+def probe_window(dur):
+    """Where to probe a clip, and for how long: 2 s in for 4 s, or the whole clip when it is too short for that
+    (2026-12-28: a 2.0 s clip had nothing left 2.0 s in, so a good cut read as FAIL)."""
+    if dur < MIN_CLIP_S:
+        raise SystemExit(f"FAIL av_sync: the clip is {dur:.2f} s, too short to compare (needs {MIN_CLIP_S} s): "
+                         "check a longer cut from the same start")
+    return (2.0, min(4.0, dur - 2.0)) if dur >= 4.0 else (0.0, dur)
+
+
+def offsets(clip, src_v, src_a, ss):
+    at, probe_s = probe_window(duration(clip))
     lo = max(ss - SEARCH_S, 0)
     a = best_audio_lag(audio(src_a, lo, 2 * SEARCH_S + probe_s + at), audio(clip, at, probe_s), 8000) + lo - at
     v = best_frame_lag(frames(src_v, lo, 2 * SEARCH_S + probe_s + at), frames(clip, at, probe_s)) + lo - at
