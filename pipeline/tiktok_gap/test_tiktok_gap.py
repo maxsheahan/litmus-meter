@@ -42,12 +42,35 @@ def test_merge_ranks_dedupes_and_asks_about_untagged_popular_posts():
     day = 1797900000
     row = lambda i, acc, v, d, via: {"id": vid(day, i), "account": acc, "views": v, "desc": d, "via": via}
     rows = [row(1, "nbcnews", 500, "Trump Accounts explained", "account"), row(1, "nbcnews", 510, "Trump Accounts explained", "topic page"),
-            row(2, "someone", 900, "kindergarten financial literacy", "topic page"), row(3, "cnn", 800, "the weather", "account"),
+            row(2, "someone", 900, "kindergarten financial literacy", "topic page"), row(3, "cnn", 800, "the weather this weekend", "account"),
             row(4, "someone2", 600, "claim it #trumpaccounts", "topic page"), {**row(5, "x", 9999, "trump account", "topic page"), "id": vid(day - 9 * 86400)}]
     top, check = C.merge(rows, C.accounts(), day - 86400, day + 86400, ["trump account"])
     assert [(r["name"], r["views"]) for r in top] == [("Creator", 600), ("NBC News", 510)]
     assert [r["account"] for r in check] == ["someone"]            # the 12-23 miss: No. 4 had no word of the story in its description
     assert top[1]["via"] == ["account", "topic page"]
+
+
+def test_a_popular_post_that_names_nothing_is_asked_about():
+    day = 1797900000                                   # 12-29: Aaron Parnas, "12/28", 2.1 million views, dropped in silence
+    row = lambda i, acc, v, d, via="account": {"id": vid(day, i), "account": acc, "views": v, "desc": d, "via": via}
+    rows = [row(1, "nbcnews", 500, "Trump Accounts explained"), row(2, "aaronparnas1", 900, "12/28 #news @x"), row(3, "cnn", 800, "the weather this weekend"),
+            {**row(1, "nbcnews", 400, "Trump Accounts explained"), "via": ["account", "topic page"]}]   # as an earlier find saved it
+    top, check = C.merge(rows, C.accounts(), day - 86400, day + 86400, ["trump account"])
+    assert [r["account"] for r in check] == ["aaronparnas1"] and [(r["views"], r["via"]) for r in top] == [(500, ["account", "topic page"])]
+
+
+def test_a_late_big_word_is_said():
+    l = {"start": 4.0, "words": [["It", 4.0, 4.1], ["grows", 4.2, 4.5], ["fifty-eight", 7.0, 7.5]], "scene": {"big_at": "fifty"}}
+    assert B.hole(l) == 3.0 and B.hole({**l, "scene": {}}) == 0
+
+
+def test_the_caption_may_quote_the_missing_fact(run):
+    g, c, base = run
+    t = g["caption"]["text"]
+    g["caption"]["text"] = t + ' "' + " ".join(g["missing"]["quote"].split()[:5]) + '"'
+    assert G.errors(g, c, base) == []
+    g["caption"]["text"] = t + ' "words from nowhere at all"'
+    assert any("missing.quote" in x for x in G.errors(g, c, base))
 
 
 def test_the_fact_is_found_as_a_whole_number():
