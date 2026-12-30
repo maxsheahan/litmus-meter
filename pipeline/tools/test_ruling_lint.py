@@ -25,6 +25,12 @@ class T(unittest.TestCase):
         phrases = [b["phrase"] for b in load_rulings([GLOBAL])]
         self.assertIn("litmustimes.com", phrases)
 
+    def test_a_quote_max_turned_down_is_refused_in_every_video(self):
+        # 12-29: the quote he called opaque in the morning came back in that evening's video.
+        said = {"beats": [{"line": "“Did we find a statement, somewhere along the line?”"}, {"line": "Did we find a statement somewhere? No."}]}
+        self.assertEqual(len(lint(load_rulings([GLOBAL]), (("p.json", w, t) for w, t in strings(said)))), 2)
+        self.assertEqual(lint(load_rulings([GLOBAL]), [("p.json", "x", "We may go all the way.")]), [])
+
     def test_cli_exit_codes(self):
         with tempfile.TemporaryDirectory() as d:
             r, good, bad = (os.path.join(d, n) for n in ("rulings.json", "good.json", "bad.json"))

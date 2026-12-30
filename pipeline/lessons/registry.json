@@ -3280,7 +3280,7 @@
    "applies_to": [
     "paper"
    ],
-   "note": "FIRECRAWL_API_KEY was missing in the paper's environment on 12-19, 12-20 and 12-24; the project's own environment has it. Only Max can add it"
+   "note": "FIRECRAWL_API_KEY was missing in the paper's environment on 12-19, 12-20, 12-24 and 12-29; the project's own environment has it. Only Max can add it"
   },
   {
    "id": "2026-12-25-when-reports-disagree-about-what-a-speaker-meant",
@@ -3696,6 +3696,217 @@
     "all"
    ],
    "note": "preflight prints an ALERT when the newest site job was never started"
+  },
+  {
+   "id": "2026-12-29-ask-max-before-refreshing-a-page-he-is",
+   "title": "Ask Max before refreshing a page he is uploading on or working in",
+   "strength": "process",
+   "enforcers": [],
+   "applies_to": [
+    "all"
+   ],
+   "note": "written by another session for all projects; say what the page shows and what a reload would lose, then wait for a yes"
+  },
+  {
+   "id": "2026-12-29-a-lead-quote-is-short-and-clear-to",
+   "title": "A lead quote is short and clear to someone who sees only that quote",
+   "strength": "prose",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "plugins/litmus/skills/deep-dive/SKILL.md",
+     "kind": "prose"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/prompts/deep-dive-video.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "deep-dive",
+    "paper",
+    "videos",
+    "shorts"
+   ],
+   "note": "headline, opening clip, cover, caption line 1; no script can judge whether a quote is clear, read it alone"
+  },
+  {
+   "id": "2026-12-29-a-quote-max-turned-down-stays-out-of",
+   "title": "A quote Max turned down stays out of every later video",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tiktok_gap/rejected_quotes.txt",
+     "kind": "prose"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/ruling_lint.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_ruling_lint.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/check_production.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tiktok_gap/gap_gate.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tiktok_gap/test_tiktok_gap.py",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "deep-dive",
+    "videos",
+    "shorts",
+    "tiktok"
+   ],
+   "note": "put a refused quote in rejected_quotes.txt the minute he refuses it; site pages are not checked"
+  },
+  {
+   "id": "2026-12-29-the-deep-dive-video-goes-public-by-itself",
+   "title": "The Deep Dive video goes public by itself unless an alarm bell rings",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/upload_youtube.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_upload_preflight.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/prompts/deep-dive-video.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "deep-dive",
+    "videos",
+    "uploads"
+   ],
+   "note": "public_problems(); every other format still cannot go public; first real run 12-30"
+  },
+  {
+   "id": "2026-12-29-what-tiktok-left-out-runs-every-night-and",
+   "title": "\"What TikTok left out\" runs every night and holds one finished video",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tiktok_gap/gap_gate.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tiktok_gap/test_tiktok_gap.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/tiktok_cover.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_tiktok_cover_gap.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/prompts/tiktok-left-out.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "shorts",
+    "tiktok"
+   ],
+   "note": "held, never posted; 6 of 10 on the claim, no repeat in 14 days, no cream cover, popular posts that name nothing are counted"
+  },
+  {
+   "id": "2026-12-29-a-clip-never-goes-black-under-the-speaker",
+   "title": "A clip never goes black under the speaker's words",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/cold_open.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/footage.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/test_lively.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/prompts/deep-dive-video.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "deep-dive",
+    "videos",
+    "shorts"
+   ],
+   "note": "0.2 s of black stops the build, to the end of the clip's beat; dark_ok says why when the scene is black"
+  },
+  {
+   "id": "2026-12-29-the-site-s-video-card-uses-our-own",
+   "title": "The site's video card uses our own cover and the file's real length",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/embed-deep-dive-video.mjs",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/embed-deep-dive-video-test.mjs",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "site",
+    "deep-dive",
+    "videos"
+   ],
+   "note": "--apply refuses to run without thumb.jpg and final.mp4; opening a PR only when it is complete is by hand"
+  },
+  {
+   "id": "2026-12-29-known-gap-not-a-rule-playlists-and-related",
+   "title": "Known gap, not a rule: playlists and related videos are still set by hand",
+   "strength": "gap",
+   "enforcers": [],
+   "applies_to": [
+    "deep-dive",
+    "videos",
+    "uploads"
+   ],
+   "note": "the cloud sign-in cannot edit playlists; related videos only in YouTube Studio"
   }
  ]
 }
