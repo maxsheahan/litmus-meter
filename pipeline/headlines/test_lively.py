@@ -174,3 +174,36 @@ def test_the_next_word_is_never_let_in():
     assert kind == "mirrored" and np.abs(tail).max() < .06
     assert cold_open.room_tail(x[:k], k, 48000)[1] == "mirrored"      # the file ends at the cut
     assert cold_open.room_tail(_tone(.2, 3), k, 48000) == (None, "none")
+
+
+def _clip(path, black):
+    """2 s of moving picture; black = (from, to) seconds where it is black, or None."""
+    import subprocess
+    hole = f",drawbox=color=black:t=fill:enable='between(t,{black[0]},{black[1]})'" if black else ""
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc2=s=360x640:r=30:d=2", "-vf", "format=yuv420p" + hole, str(path)], check=True)
+    return str(path)
+
+
+def test_a_clip_that_goes_black_is_caught(tmp_path):
+    """12-29: 0.7 s of black under the speaker's words passed every check."""
+    whole, holed = _clip(tmp_path / "a.mp4", None), _clip(tmp_path / "b.mp4", (0.8, 1.5))
+    assert cold_open.dark_spells("-i", whole) == []
+    spells = cold_open.dark_spells("-i", holed)
+    assert len(spells) == 1 and abs(spells[0][0] - 0.8) < 0.1 and abs(spells[0][1] - 0.7) < 0.1
+    assert "black" in cold_open.dark_problems("x", spells)[0]
+    assert cold_open.dark_problems("x", spells, "a blackout is the story") == []
+
+
+def test_footage_frames_refuse_black_past_the_clips_own_secs(tmp_path):
+    import json
+    import pytest
+    (tmp_path / "footage").mkdir()
+    item = {"kind": "clip", "name": "threat", "dir": "footage/threat", "from": 0.0, "n": 54}  # on screen 1.8 s
+    (tmp_path / "timeline.json").write_text(json.dumps({"beats": [{"items": [item]}]}))
+    meta = {"path": _clip(tmp_path / "b.mp4", (1.2, 1.9)), "w": 360, "h": 640, "secs": 2.0, "start": 0, "photo": False}
+    put = lambda **k: (tmp_path / "footage" / "meta.json").write_text(json.dumps({"threat": {**meta, **k}}))
+    put()
+    with pytest.raises(ValueError, match="threat: the picture is black"):
+        footage.frames(str(tmp_path))
+    put(dark_ok="the lights went out")
+    assert footage.frames(str(tmp_path)) == 1

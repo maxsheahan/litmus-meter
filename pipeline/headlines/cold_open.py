@@ -99,6 +99,23 @@ def hear(path, secs=None):
         return subprocess.run([wh, "-m", model, "-f", wav, "-nt"], capture_output=True, text=True, check=True).stdout.strip()
 
 
+DARK_SECS = 0.2  # a picture gone black this long is seen as a hole
+
+
+def dark_spells(*inp):
+    """[(start, seconds)] where the picture is black. inp = ffmpeg's input arguments. 12-29: a network's shot cut to black for 0.7 s
+    under the speaker's words, every check passed, and it was found by eye. Only true black counts: night footage has grain and lights."""
+    log = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", *inp, "-an", "-vf", f"scale=180:-2,blackdetect=d={DARK_SECS}:pic_th=0.98:pix_th=0.04", "-f", "null", "-"],
+                         capture_output=True, text=True, check=True).stderr
+    return [(float(a), float(d)) for a, d in re.findall(r"black_start:\s*([\d.]+).*?black_duration:\s*([\d.]+)", log)]
+
+
+def dark_problems(name, spells, ok=None):
+    """[errors] unless the clip's "dark_ok" says why the scene really is black."""
+    if str(ok or "").strip(): return []
+    return [f'{name}: the picture is black for {d:.1f} s from {a:.1f} s into it; use an unbroken shot of the same words (or "dark_ok": "<why the scene is really black>")' for a, d in spells]
+
+
 def _get(src, dest):
     if src.startswith("http"):
         subprocess.run(["curl", "-sSfL", "--max-time", "60", "-o", dest, src], check=True)
@@ -285,6 +302,8 @@ def main():
         json.dump(res, open(os.path.join(work, "cold_open.json"), "w"), indent=1)
         cut = cut_off_problems(spec.get("caption") or spec.get("quote") or "", res["heard"])
         if cut: sys.exit("cold_open: " + "; ".join(cut) + f' (heard: "{res["heard"]}")')
+        dark = dark_problems("the clip", dark_spells("-ss", str(spec.get("start", 0)), "-t", str(spec.get("secs") or 4.0), "-i", os.path.join(work, "cold_open_tmp", "clip.src")), spec.get("dark_ok"))
+        if dark: sys.exit("cold_open: " + "; ".join(dark))
     print(json.dumps(res))
     bed = sys.argv[sys.argv.index("--bed") + 1] if "--bed" in sys.argv else None
     if res["mode"] != "none" and bed:

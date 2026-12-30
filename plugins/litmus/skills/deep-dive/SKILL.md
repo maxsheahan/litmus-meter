@@ -55,6 +55,7 @@ fails on a report read late that was there to gather, and on any report read twi
 Floor: 20 outlets. Fewer only with two or more discovery passes recorded and `coverage.underFloor` saying why.
 
 **Video thumbnail and cover text (Max 2026-12-18):** the Deep Dive video's card line is a punchline, never a summary: a speaker's own memorable line from the story, word for word, or a flagged hook; `pipeline/tools/punchline_gate.mjs` (run by `thumb_card.mjs`) refuses "X tells Y", "making the...", "how..." and anything not in the transcript. Record the best quotable lines while you read (`quotes` in your notes) so the video step has them.
+**A lead quote is clear on its own (Max 2026-12-29, 10:02 AM PT, on "Did we find a statement somewhere along the line they will be attacking? No": "Economy of language…that's super opaque").** The quote in the page headline, the video's opening clip, a cover or a caption's first line is short and makes sense to someone who has seen nothing else. He picked "We may go all the way" instead. Read the quote alone, without the sentence around it; if it needs explaining, use another. The unclear one may still sit lower on the page as evidence. A quote he turns down goes into `pipeline/tiktok_gap/rejected_quotes.txt` that same minute; every video check then refuses it.
 
 ## 3. Write the data file (`components/deepdive/data/<date>.json`)
 Model on the one-shots. Same section ids, in order: what, belief, iyor, how, verbs, missed, build, heat, whole.

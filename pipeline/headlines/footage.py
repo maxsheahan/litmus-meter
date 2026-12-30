@@ -20,7 +20,7 @@ more lively?"). The cold open stays cold_open.py's; this file brings footage bac
 
 Usage: python3 footage.py audio  <production.json> <work>   (run.py step 4, before voice.py: fetch, cut each sound clip, hear it)
        python3 footage.py frames <work>                     (run.py step 6, after plan.py: the pictures, 30 a second)
-Exit 1 names the clip and why. A sound clip whose line is not heard whole fails (Max 12-22: never cut a speaker off).
+Exit 1 names the clip and why. A picture that goes black for 0.2 s fails (12-29), unless its block says "dark_ok": "<why>". A sound clip whose line is not heard whole fails (Max 12-22: never cut a speaker off).
 """
 import json, os, re, shutil, subprocess, sys
 
@@ -125,7 +125,7 @@ def fetch(prod, work, prod_dir="."):
         band = all(it.get("band") for b in prod["beats"] for it in b.get("show", []) if it.get("v") == name) and not any(b.get("bite") == name for b in prod["beats"])
         if h < (240 if band else MIN_SRC_H): raise ValueError(f"footage {name} is {w}x{h}: too small to look sharp (needs {MIN_SRC_H} lines)")
         if float(s.get("start", 0)) + float(s.get("secs") or 0) > secs + 0.05: raise ValueError(f"footage {name}: the clip ends at {secs:.1f} s, before start + secs")
-        meta[name] = {"path": os.path.abspath(path), "w": w, "h": h, "secs": secs, **{k: s.get(k) for k in ("start", "label", "source", "focus", "trim_bottom", "crop")}, "photo": is_photo(s)}
+        meta[name] = {"path": os.path.abspath(path), "w": w, "h": h, "secs": secs, **{k: s.get(k) for k in ("start", "label", "source", "focus", "trim_bottom", "crop", "dark_ok")}, "photo": is_photo(s)}
     json.dump(meta, open(os.path.join(d, "meta.json"), "w"), indent=1)
     return meta
 
@@ -178,6 +178,9 @@ def frames(work):
         if len(jobs) % 2 == 0: jobs[-1][2].wait(); jobs[-2][2].wait()  # two at a time
     for it, out, p in jobs:
         if p.wait() or len(os.listdir(out)) != it["n"]: raise ValueError(f"footage {it['name']}: {len(os.listdir(out))} of {it['n']} pictures cut")
+        # what the viewer sees, to the end of its beat: a sound clip's picture runs on past its own "secs"
+        dark = [] if meta[it["name"]].get("photo") else cold_open.dark_problems(f"footage {it['name']}", cold_open.dark_spells("-framerate", str(FPS), "-i", os.path.join(out, "%04d.jpg")), meta[it["name"]].get("dark_ok"))
+        if dark: raise ValueError("; ".join(dark))
     return len(items)
 
 
