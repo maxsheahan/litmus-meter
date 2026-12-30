@@ -59,6 +59,21 @@ def test_a_popular_post_that_names_nothing_is_asked_about():
     assert [r["account"] for r in check] == ["aaronparnas1"] and [(r["views"], r["via"]) for r in top] == [(500, ["account", "topic page"])]
 
 
+def test_a_quote_max_turned_down_is_refused(run):
+    g, c, base = run
+    g["scenes"][0]["doc"] = {"card": True, "quote": "Did we find a statement, somewhere along the line they will be attacking? No."}
+    assert any("turned this quote down" in x for x in G.errors(g, c, base))
+
+
+def test_a_post_that_names_nothing_is_settled_by_its_captions(monkeypatch):
+    def fake(cmd, timeout=90):
+        if "/1" in cmd[-1]:
+            open(cmd[cmd.index("-o") + 1].replace("%(ext)s", "eng-US.vtt"), "w").write("WEBVTT\n\n00:00 --> 00:01\nthe offensive weapons in Cuba\n")
+    monkeypatch.setattr(C, "run", fake)
+    r = {"account": "x", "id": "1"}
+    assert C.heard(r, ["offensive weapons"]) is True and C.heard(r, ["farm bill"]) is False and C.heard({**r, "id": "2"}, ["farm bill"]) is None
+
+
 def test_a_late_big_word_is_said():
     l = {"start": 4.0, "words": [["It", 4.0, 4.1], ["grows", 4.2, 4.5], ["fifty-eight", 7.0, 7.5]], "scene": {"big_at": "fifty"}}
     assert B.hole(l) == 3.0 and B.hole({**l, "scene": {}}) == 0
