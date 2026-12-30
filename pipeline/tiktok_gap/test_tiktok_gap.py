@@ -133,6 +133,38 @@ def test_no_render_before_max_has_seen_the_script(run, monkeypatch, tmp_path):
         B.main()
 
 
+def nightly(g):
+    g.pop("script_ok", None); g.update(held=True, date="2026-12-30", slug="some-story")
+
+
+def test_a_nightly_video_needs_most_of_the_ten_on_the_claim(run, monkeypatch, tmp_path):
+    monkeypatch.setenv("LITMUS_GAP_DONE", str(tmp_path / "none"))
+    g, c, base = run
+    nightly(g)
+    assert G.errors(g, c, base) == []
+    wider(g, c)
+    assert any("only 1 of the 10 are about the claim itself" in x for x in G.errors(g, c, base))
+    g["script_ok"] = "yes, Max 5:10 PM"        # a thin count he has read and approved still builds
+    assert G.errors(g, c, base) == []
+
+
+@pytest.mark.parametrize("date, slug, change, says", [
+    ("2026-12-23", "trump-accounts", {}, "the same story as"),
+    ("2026-12-23", "trump-accounts", {"topic": "Another name for it"}, "the same claim as"),
+    ("2026-12-01", "trump-accounts", {}, None),
+    ("2026-12-30", "other", {"topic": "x", "claim": "y"}, "tonight already has a video"),
+    ("2026-12-30", "some-story", {}, None),   # tonight's own folder, built again
+])
+def test_a_nightly_video_never_repeats_a_story(run, monkeypatch, tmp_path, date, slug, change, says):
+    g, c, base = run
+    nightly(g)
+    d = tmp_path / "done" / f"{date}-{slug}"; d.mkdir(parents=True)
+    json.dump({**g, "date": date, "missing": {}}, open(d / "gap.json", "w")); C.save(str(d), {**c, **change}); (d / "cut-1080.mp4").write_bytes(b"x")
+    monkeypatch.setenv("LITMUS_GAP_DONE", str(tmp_path / "done"))
+    bad = G.errors(g, c, base)
+    assert any(says in x for x in bad) if says else bad == []
+
+
 def test_clip_words_take_their_times_from_what_is_heard():
     heard = [("It'll", 0.0, .2), ("be", .24, .3), ("worth", .36, .5), ("hundreds", .56, 1.0), ("a", 1.02, 1.3), ("thousands", 1.38, 1.7), ("older.", 3.06, 3.4)]
     w = B.place("It'll be worth hundreds of thousands older.", heard, 3.5)

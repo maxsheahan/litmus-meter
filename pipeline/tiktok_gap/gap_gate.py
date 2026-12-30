@@ -3,7 +3,7 @@
 
   gap_gate.py <gap.json>     exit 0 = pass, 1 = the problems, one per line
 """
-import json, os, re, sys
+import datetime as dt, glob, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -12,6 +12,9 @@ import tiktok_count as C  # noqa: E402
 TYPES = ("number", "tally", "card", "ask")
 OVERCLAIM = re.compile(r"\b(nobody|no one|no-one|every feed|most feeds|all of tiktok|entire feed)\b", re.I)
 ON_THIS = re.compile(r"\b(?:on|about|covering) this\b|\bfound (?:on|about) (?:that|it)\b", re.I)
+MOST = 6      # a nightly video has no one to weigh a thin count, so most of the ten must be about the claim itself
+REPEAT_DAYS = 14
+DONE = "/mnt/project-files/tiktok-gap"   # finished videos, one folder each: <date>-<slug>/ with cut-1080.mp4, gap.json, count.json
 ONLY_IF = 3   # more than 3 of 10 giving the fact means TikTok did not leave it out
 
 
@@ -83,9 +86,43 @@ def claim_errors(g, c, texts_dir):
     return e
 
 
+def finished(root=None):
+    """[(folder name, gap, count)] of the videos already made."""
+    out = []
+    for d in sorted(glob.glob(os.path.join(root or os.environ.get("LITMUS_GAP_DONE") or DONE, "*"))):
+        if all(os.path.exists(os.path.join(d, f)) for f in ("cut-1080.mp4", "gap.json", "count.json")):
+            out.append((os.path.basename(d), json.load(open(os.path.join(d, "gap.json"))), C.load(d)))
+    return out
+
+
+def nightly_errors(g, c, done):
+    """The scheduled run (Max 12-29) builds with no one reading the script first, so a thin or repeated story is refused here."""
+    e, n = [], C.on_claim(c)
+    if n < MOST:
+        e.append(f"nightly: only {n} of the 10 are about the claim itself; at least {MOST} must be. Pick another story, or make no video tonight.")
+    try:
+        day = dt.date.fromisoformat(str(g.get("date", "")))
+    except ValueError:
+        return e + ['nightly: "date" must be today, YYYY-MM-DD']
+    for name, og, oc in done:
+        try:
+            age = (day - dt.date.fromisoformat(str(og.get("date", "")))).days
+        except ValueError:
+            continue
+        same = [k for k, a, b in (("story", c.get("topic"), oc.get("topic")), ("claim", c.get("claim"), oc.get("claim")),
+                                  ("source quote", (g.get("missing") or {}).get("quote"), (og.get("missing") or {}).get("quote"))) if a and b and norm(a) == norm(b)]
+        if 0 < age <= REPEAT_DAYS and same:
+            e.append(f"nightly: the same {same[0]} as {name}. Pick another story.")
+        elif age == 0 and name != f"{day}-{g.get('slug', '')}":
+            e.append(f"nightly: tonight already has a video, {name}")
+    return e
+
+
 def errors(g, c, base):
     texts = os.path.join(base, "texts")
     e = count_errors(c, texts) + claim_errors(g, c, texts)
+    if g.get("held") is True and not str(g.get("script_ok", "")).strip():
+        e += nightly_errors(g, c, finished())
     clip, miss, sc = g.get("clip") or {}, g.get("missing") or {}, g.get("scenes") or []
     for k in ("fact", "condition", "source", "url", "quote"):
         if not str(miss.get(k, "")).strip():
