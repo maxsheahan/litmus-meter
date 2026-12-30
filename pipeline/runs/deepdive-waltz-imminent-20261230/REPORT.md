@@ -16,4 +16,4 @@ Published
 - Videos page: https://claude.ai/artifact/56iruHVp1FnXNLpYwFWjrz
 - X and Facebook: not posted, no keys in this environment:
   ALERT: cross-post keys missing for facebook (FB_PAGE_TOKEN, or FB_CROSSPOST=1 where the proxy holds the Page token); x (X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET). ISgoHRUpZ3g is recorded and will NOT reach X or Facebook until Max adds them; TikTok is by hand.
-- Site entry: waits for the 9:00 AM paper.
+- Site entry: litmus-private PR 362, live about 9:10 AM Pacific, read back on the story page, Today and Watch, phone and desktop.
