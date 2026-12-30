@@ -7,7 +7,8 @@ description: Build a "What TikTok left out" video (what the 10 most-viewed TikTo
 
 Max 2026-12-23: "I like the what did TikTok cover video." 2026-12-26, on the Trump Accounts one: "I liked our latest video
 where it's like, what does your feed not cover ... Can we get a workflow to build those, add it to our current plugin suite."
-He posts it by hand, with TikTok's AI label ON. Nothing here uploads, posts or schedules.
+He posts it by hand, with TikTok's AI label ON. Nothing here uploads or posts. The nightly run (Max 2026-12-29) follows this skill plus
+`pipeline/prompts/tiktok-left-out.md`, which says what changes when no one reads the script first.
 
 Claude picks the story, reads the ten texts and writes one file, `gap.json`. Scripts in `pipeline/tiktok_gap/` do the rest
 and stop the run when something is wrong. Fix `gap.json`, never a check.
@@ -82,7 +83,7 @@ python3 pipeline/tiktok_gap/gap_build.py script $R/gap.json          # send him 
 python3 pipeline/tiktok_gap/gap_build.py run $R/gap.json --out $R/out --stills    # look at every still
 python3 pipeline/tiktok_gap/gap_build.py run $R/gap.json --out $R/out
 ```
-Put his words in `"script_ok"`; the render refuses without it. (`"held": true` is only for a run Max himself scheduled.)
+Put his words in `"script_ok"`; the render refuses without it. (`"held": true` is only for the nightly run.)
 Then watch it: look at `out/stills`, and check `numbers_heard` and `listen_for` in checks.json against the script, and listen there. On 12-23 "the free thousand" came out
 sounding like "three thousand", and only a listen caught it.
 
@@ -100,6 +101,7 @@ people's videos and words.
 | "on this", or a tally or caption that does not say what the ten cover, when some are only on the wider story | 12-26, food stamps: one of ten was about the order |
 | the fact missing from the first frame, or shown without its condition | 12-22 took 12 s to reach it and stopped at 133 views |
 | "nobody", "no one", "most feeds" | ten TikToks cannot show that |
+| nightly only: fewer than 6 of the ten on the claim, a story made in the last 14 days, a second video the same night | no one reads the script before it renders |
 | a source that is TikTok or our own page; quoted words not in the source or the clip | |
 | over 35 s, text outside TikTok's safe area, a picture still for 4 s, loudness off, script not heard in the file | |
 | a cover without the missing fact | Max 12-23 |
