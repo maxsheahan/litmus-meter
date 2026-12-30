@@ -178,6 +178,12 @@ def note(g, c):
     return s
 
 
+def hole(l):
+    """Seconds a scene stands without its big words, which land on the spoken word "big_at" (stage.html cue)."""
+    b = str(l["scene"].get("big_at") or "").lower()
+    return next((w[1] for w in l["words"] if b and w[0].lower().startswith(b)), l["start"]) - l["start"]
+
+
 def timeline(g, c, base, work):
     k = g["clip"]; src = fetch(k["file"], base, os.path.join(work, "source.mp4")); s0, n = float(k["start"]), float(k["secs"])
     shutil.rmtree(os.path.join(work, "clip"), ignore_errors=True); os.makedirs(os.path.join(work, "clip"))
@@ -203,6 +209,9 @@ def timeline(g, c, base, work):
     tl = {"lines": lines, "total": round(lines[-1]["end"] + 2.4, 2), "fonts": [[f[0], "file://" + os.path.abspath(os.path.join(FONTS, f[1])), *f[2:]] for f in fonts]}
     json.dump(tl, open(os.path.join(work, "timeline.json"), "w"), ensure_ascii=False)
     print(f"timeline: {tl['total']} s")
+    for i, l in enumerate(lines):
+        if (gap := hole(l)) > 1.5:
+            print(f"LOOK: scene {i}'s headline is empty for {gap:.1f} s, which no still shows: put big_at on an earlier word, or leave it out")
     if tl["total"] > LONGEST:
         die(f"{tl['total']} s is over {LONGEST:.0f} s: cut words")
     return tl

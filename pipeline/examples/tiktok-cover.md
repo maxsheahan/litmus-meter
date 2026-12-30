@@ -49,7 +49,7 @@ Daily Deep Dive covers (tagged) are exempt: Max fixed them as house + tag.
 ## "What TikTok left out" covers (Max 12-23: "The cover doesn't say what TikTok left out. Is that okay?" No.)
 `"tag": "What TikTok left out"`, layout `quote`, and `"missing": {"lead", "fact", "note"}`: who says so, the left-out fact,
 its condition ("White House math:" / "$5,800 by 18" / "if your family adds nothing"). The tag alone, or on another layout, is
-refused. The whole recipe: `plugins/litmus/skills/tiktok-left-out/SKILL.md`.
+refused. `"ground"` is `ink` (default), `orange` or `teal`, never cream (Max 12-22); `check --ledger` refuses the ground of the series' last two covers. The whole recipe: `plugins/litmus/skills/tiktok-left-out/SKILL.md`.
 
 ## Deep Dive covers
 Both Deep Dive covers carry `"tag": "Daily Deep Dive"` (an orange pill; on the alt layouts it sits top right). The two

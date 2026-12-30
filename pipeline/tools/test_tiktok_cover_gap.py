@@ -46,6 +46,20 @@ class GapCover(unittest.TestCase):
             json.dump(st, f)
         self.assertTrue(any("left out" in x for x in tc.check(out)))
 
+    def test_grounds_take_turns_and_cream_is_out(self):
+        self.assertTrue(any("never cream" in x for x in tc.errors_in({**COVER, "ground": "cream"})))
+        out = self.render({**COVER, "ground": "teal"})
+        self.assertEqual(tc.check(out), [])
+        led = out + ".ledger.json"
+        for i, g in enumerate(("teal", "ink", "orange")):
+            tc.record(self.render({**COVER, "ground": g}), g, f"2026-12-{20 + i}", led)
+        self.assertEqual(tc.gap_grounds(led), ["orange", "ink"])
+        with open(out + ".stamp.json") as f:
+            st = json.load(f)
+        with open(out + ".stamp.json", "w") as f:
+            json.dump({**st, "ground": "cream"}, f)
+        self.assertTrue(any("cream background is out" in x for x in tc.check(out)))
+
     def test_plain_quote_cover_still_renders(self):
         out = self.render({k: v for k, v in COVER.items() if k not in ("missing", "tag")})
         self.assertEqual(tc.check(out), [])

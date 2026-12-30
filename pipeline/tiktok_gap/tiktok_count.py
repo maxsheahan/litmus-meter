@@ -48,6 +48,11 @@ def posted(vid):
     return int(vid) >> 32
 
 
+def wordless(desc):
+    """A description that names nothing, so --terms can never find it (12-29: Aaron Parnas writes only "12/28")."""
+    return len(re.findall(r"[^\W\d_]{3,}", re.sub(r"[#@]\S+", " ", desc))) < 3
+
+
 def merge(rows, accts, since, until, terms):
     """Rows {id, account, views, desc, via} from every list -> (on topic, ranked; popular posts to check by hand)."""
     seen = {}
@@ -55,7 +60,7 @@ def merge(rows, accts, since, until, terms):
         if not since <= posted(r["id"]) < until or r.get("views") is None:
             continue
         old = seen.setdefault(r["id"], dict(r, via=[]))
-        old["via"] = sorted(set(old["via"]) | {r["via"]})
+        old["via"] = sorted(set(old["via"]) | set([r["via"]] if isinstance(r["via"], str) else r["via"]))
         old["views"] = max(old["views"], r["views"])
         if len(r.get("desc") or "") > len(old.get("desc") or ""):
             old["desc"] = r["desc"]
@@ -66,7 +71,7 @@ def merge(rows, accts, since, until, terms):
         r["posted"] = dt.datetime.fromtimestamp(posted(r["id"]), PT).strftime("%Y-%m-%d %H:%M")
         if on_topic(r.get("desc") or "", terms):
             out.append(r)
-        elif any(v != "account" for v in r["via"]):
+        elif any(v != "account" for v in r["via"]) or wordless(r.get("desc") or ""):
             check.append(r)
     floor = out[TOP - 1]["views"] if len(out) >= TOP else 0
     return out, [r for r in check if r["views"] >= floor]
@@ -139,14 +144,18 @@ def cmd_find(a):
         have = {r["id"] for _, rs in lists for r in rs}
         urls = {u: v for u, v in urls.items() if lo <= posted(u.rsplit("/", 1)[1]) < hi}
         vids = list(ex.map(lambda kv: one_video(*kv), urls.items()))
-    rows = [r for _, rs in lists for r in rs] + vids
+    # TikTok's lists change between two reads minutes apart (12-29: two posts gone), so a second find keeps the first one's
+    old = load(a.dir) if os.path.exists(os.path.join(a.dir, "count.json")) else {}
+    keys = ("id", "account", "views", "desc", "via")
+    earlier = [{k: r[k] for k in keys} for r in old.get("rows", []) + old.get("check", []) if all(k in r for k in keys)]
+    rows = [r for _, rs in lists for r in rs] + vids + earlier
     top, check = merge(rows, accts, lo, hi, terms)
     failed = [r for r in vids if r["views"] is None and r["id"] not in have]
     c = {"topic": a.topic, "from": start.strftime("%Y-%m-%d"), "to": now.strftime("%Y-%m-%d") if not a.until else a.until,
          "read_at": now.strftime("%Y-%m-%d %H:%M PT"), "terms": terms,
          "found_by": {"topic_pages": {s: len(v["links"]) for s, v in pages.items()}, "accounts_read": sum(1 for _, r in lists if r),
                       "accounts_empty": [h for h, r in lists if not r], "search_links": bool(a.links), "unreadable": len(failed)},
-         "rows": top[:READ_N + 6], "check": check[:15]}
+         "rows": top[:READ_N + 6], "check": check[:40]}
     save(a.dir, c)
     show(c)
     if not any(len(v["links"]) for v in pages.values()):
@@ -162,7 +171,7 @@ def show(c):
     for i, r in enumerate(c["rows"], 1):
         print(f"{i:>3} {r['views']:>10,}  {r['name'][:22]:<22} @{r['account'][:22]:<22} {r['posted'][5:]}  {r['id']}  {(r['desc'] or '')[:70]!r}")
     if c["check"]:
-        print("CHECK BY HAND (popular, on a topic page, but no term in the description):")
+        print("CHECK BY HAND (popular, but no term in the description: on a topic page, or a description that names nothing):")
         for r in c["check"]:
             print(f"    {r['views']:>10,}  @{r['account'][:22]:<22} {r['id']}  {(r['desc'] or '')[:90]!r}")
 
@@ -293,7 +302,7 @@ def cmd_report(a):
     on = lambda i, r: "" if i > TOP else "yes" if r.get("on_claim") else "no: " + r.get("about", "not filled in")
     L = [f"# {c['topic']}: what the 10 most-viewed TikToks said (read {c['read_at']})", "",
          f"Posts from {c['from']} to {c['to']}. Found through TikTok's public topic pages ({', '.join(f['topic_pages'])}) and the recent posts of "
-         f"{f['accounts_read']} accounts" + (", plus a TikTok search" if f["search_links"] else ". TikTok's own search was not used, so say \"the 10 most-viewed we found\"") + ".",
+         f"{f['accounts_read']} accounts" + (", plus links added by hand" if f["search_links"] else ". TikTok's own search was not used, so say \"the 10 most-viewed we found\"") + ".",
          "", "| # | Account | Views | On the claim | Says it | Their words |", "|---|---|---|---|---|---|"]
     for i, r in enumerate(c["rows"][:READ_N], 1):
         L.append(f"| {i} | {r['name']} ([{r['account']}](https://www.tiktok.com/@{r['account']}/video/{r['id']})) | {r['views']:,} | {on(i, r)} | {'yes' if r.get('says') else 'no'} | {r.get('quote') or ''} |")

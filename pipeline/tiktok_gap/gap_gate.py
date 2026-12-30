@@ -174,8 +174,9 @@ def errors(g, c, base):
     if clip.get("speaker", "?") not in text:
         e.append("caption: names the speaker in full")
     quotes = [x for x in re.findall(r"[\u201c\"]([^\u201d\"]+)[\u201d\"]", text) if len(x.split()) >= 3]
-    if not quotes or any(norm(x) not in norm(clip.get("said", "")) for x in quotes):
-        e.append("caption: needs the speaker's own words (3 or more), word for word from clip.said")
+    said = [x for x in quotes if norm(x) in norm(clip.get("said", ""))]
+    if not said or any(norm(x) not in norm(miss.get("quote", "")) for x in quotes if x not in said):
+        e.append("caption: needs the speaker's own words (3 or more) from clip.said; any other quotation must be word for word from missing.quote")
     if OVERCLAIM.search(text):
         e.append("caption: claims more than ten TikToks can show")
     cv = g.get("cover") or {}

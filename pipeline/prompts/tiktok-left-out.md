@@ -10,7 +10,7 @@ Max, 2026-12-29: "We need top TikTok format we've done a couple times added to n
 
 Follow the skill start to finish, with these differences:
 1. **Setup first, in the background**, while you pick the story. Set `R` to `pipeline/runs/tiktok-gap-<slug>-<yyyymmdd>`.
-2. **At most three stories, and stop by 6:00 PM.** Look at `ls /mnt/project-files/tiktok-gap/` first: a story made in the last 14
+2. **At most three stories, and stop by 6:00 PM (a run that starts later: 1 hour 45 minutes after it starts).** Look at `ls /mnt/project-files/tiktok-gap/` first: a story made in the last 14
    days is refused. Run `find` on a story before you research its fact: under 10 TikToks, or under 6 of the ten on the claim itself, drops it in
    a minute. A thin story is worse than no video.
 3. **No OK on the script.** In gap.json put `"held": true`, `"date": "<today, YYYY-MM-DD>"` and `"slug": "<slug>"`, and leave
@@ -23,7 +23,7 @@ Follow the skill start to finish, with these differences:
    `/mnt/project-files/tiktok-gap/<date>-<slug>/`. Then
    `python3 pipeline/tools/videos_page.py stage --id tiktok-gap-<slug>-<yyyymmdd> --title "What TikTok left out: <story>" --video $R/out/cut-1080.mp4 --cover $R/out/tiktok-cover.jpg --caption-file $R/out/caption.txt --run-dir $R/out --series "What TikTok left out"`,
    `build --out /mnt/project-files/tiktok-gap/<date>-<slug>/videos-page`, `verify` the same folder, and
-   `python3 pipeline/tools/tiktok_cover.py check $R/out/tiktok-cover.jpg --ledger` (another layout if it refuses), then `record $R/out/tiktok-cover.jpg --id tiktok-gap-<slug>-<yyyymmdd> --day <date>`. Attach the mp4 and the cover to your message in the thread, with the caption
+   `python3 pipeline/tools/tiktok_cover.py check $R/out/tiktok-cover.jpg --ledger` (it names the `"ground"` to use when it refuses), then `record $R/out/tiktok-cover.jpg --id tiktok-gap-<slug>-<yyyymmdd> --day <date>`. Attach the mp4 and the cover to your message in the thread, with the caption
    in it, and ask the coordinator to publish the `videos-page` folder with the downloads capability declared.
 6. **Record it.** One PR from `claude/tiktok-left-out-<yyyymmdd>` with only the two files in `pipeline/ledger/` that changed (body: the
    `Vault-read:` line from `python scripts/vault_receipt.py print`, and the accepted list it updates). The PR sweep merges it. Never commit `R`: this repository is public.

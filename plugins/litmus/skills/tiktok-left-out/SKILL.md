@@ -49,6 +49,7 @@ my coputer").
 
 ## 3. Read all of them (about 4 minutes, then you)
 `tiktok_count.py read $R --fact "5,800;fifty-eight hundred;5.800"` saves what is said and what is on screen in the first 14.
+Give the command 10 minutes: a 10-minute broadcast alone takes about 4. Cut short, run it again and it carries on.
 **Read every file in `$R/texts/` in full**, then fill in each row of count.json: `"says": true` with their words in `"quote"`,
 or `"says": false`. `hit` is only a word search: no hit does not mean no, and a hit you call no needs `"why_not"`.
 Then say what each of the first 10 is about. In count.json, `"claim"` names the exact thing the clip's claim is about ("Trump's
@@ -67,12 +68,12 @@ Copy `pipeline/tiktok_gap/examples/2026-12-23-trump-accounts/gap.json`, the vide
 - `scenes`, in order: `number` (the fact, its source shown), others as needed, one `tally`, then `ask`.
   - `number`: `label`, `before`, `big`, `after`, `note`, `source`, `color: "teal"` for the other side of the comparison,
     `doc` (`quote` plus `pdf` or `url`: the source's page with those words marked; or `card: true` for the words alone when the
-    page cannot be photographed), `big_at` / `mark_at` (the first letters of the spoken word they land on).
+    page cannot be photographed), `big_at` / `mark_at` (the first letters of the spoken word they land on; `big_at` only on one of the first words, or the headline stands empty until then; the build prints LOOK).
   - `tally`: `text` only. The tiles, the count and the small print come from count.json. Small creators show as "Creator".
   - `card`: `label`, `top`, `big`, `body`, `source`: who it applies to.
   - `ask`: "Did your feed tell you that?"
 - Each scene's `line` is what the anchor reads, 78 words at most in all. `say` maps a word to how it is said.
-- `caption`, `cover` (`pipeline/examples/tiktok-cover.md`; the photo is a frame of the clip).
+- `caption`, `cover` (`pipeline/examples/tiktok-cover.md`; the photo is a frame of the clip; `"ground"`: `ink`, `orange` or `teal`, never cream).
 
 Fair: never call the speaker wrong for a different time span or claim than the one they made. If a later row gave the fact, the
 small print says so by itself; add its figure in `later_said`.
