@@ -9,22 +9,23 @@ Flow (docs.x.com/x-api/media/quickstart/media-upload-chunked, read 2026-12-10): 
 POST /2/media/upload/{id}/append (multipart, 4 MB segments), POST /2/media/upload/{id}/finalize, GET /2/media/upload
 ?command=STATUS until processing succeeds, then POST /2/tweets with media.media_ids. X bills pay-per-use per post.
 
-Auth: OAuth 1.0a user context (does not expire, so it can live in the cloud environment): X_API_KEY, X_API_SECRET,
-X_ACCESS_TOKEN, X_ACCESS_SECRET from the @litmusnewshq developer app. Values are never printed.
-With any of them missing, or with --dry-run, it checks the words and the file and prints what it would post.
+Auth: X_USER_TOKEN, a 2-hour OAuth 2.0 user token for @litmusnewshq. Apps made since 2026-12-01 have no OAuth 1.0a keys, and X's
+refresh tokens change on every use, so this script never signs in itself: litmus-private .github/workflows/x-post.yml does, and
+runs it there. From a Claude session start it with x_dispatch.py (crosspost_due.py does). The value is never printed.
+With it missing, or with --dry-run, it checks the words and the file and prints what it would post.
 
 Usage: crosspost_x.py <final.mp4> <caption.txt> [--dry-run] [--link URL]
   --link: no upload; the post is the words with the URL (the YouTube video) on the line above the site link. For
   videos over Max's 2:20 X cap or not committed (long form over 50 MB). Max 2026-12-13: "Cross post always".
 Prints one JSON line: {"platform": "x", "post_id", "url"} (or {"platform": "x", "dry_run": true, ...}). Stdlib only.
 """
-import base64, hashlib, hmac, json, os, sys, time, urllib.error, urllib.parse, urllib.request, uuid
+import json, os, sys, time, urllib.error, urllib.parse, urllib.request, uuid
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from social_text import check, x_length  # noqa: E402  (Max 2026-12-05: never post a video without words)
 
 API = "https://api.x.com/2/"
-KEYS = ("X_API_KEY", "X_API_SECRET", "X_ACCESS_TOKEN", "X_ACCESS_SECRET")
+KEYS = ("X_USER_TOKEN",)
 CHUNK = 4 * 1024 * 1024
 HANDLE = "litmusnewshq"
 
@@ -33,26 +34,10 @@ def die(msg):
     sys.exit(f"crosspost_x: {msg}")
 
 
-def pct(s):
-    return urllib.parse.quote(str(s), safe="~-._")
-
-
-def oauth_header(method, url, query, creds, nonce=None, timestamp=None):
-    """OAuth 1.0a HMAC-SHA1 header. `query` holds URL query params only (JSON and multipart bodies are not signed)."""
-    ck, cs, tk, ts = creds
-    oauth = {"oauth_consumer_key": ck, "oauth_nonce": nonce or uuid.uuid4().hex, "oauth_signature_method": "HMAC-SHA1",
-             "oauth_timestamp": str(timestamp or int(time.time())), "oauth_token": tk, "oauth_version": "1.0"}
-    params = sorted((pct(k), pct(v)) for k, v in list(oauth.items()) + list(query.items()))
-    base = "&".join([method.upper(), pct(url), pct("&".join(f"{k}={v}" for k, v in params))])
-    key = f"{pct(cs)}&{pct(ts)}".encode()
-    oauth["oauth_signature"] = base64.b64encode(hmac.new(key, base.encode(), hashlib.sha1).digest()).decode()
-    return "OAuth " + ", ".join(f'{pct(k)}="{pct(v)}"' for k, v in sorted(oauth.items()))
-
-
-def call(method, path, creds, query=None, json_body=None, multipart=None):
+def call(method, path, token, query=None, json_body=None, multipart=None):
     url = API + path
     query = query or {}
-    headers = {"Authorization": oauth_header(method, url, query, creds)}
+    headers = {"Authorization": "Bearer " + token}
     body = None
     if json_body is not None:
         body, headers["Content-Type"] = json.dumps(json_body).encode(), "application/json"
@@ -107,7 +92,7 @@ def main(argv):
         print(json.dumps({"platform": "x", "dry_run": True, "bytes": size, "text_lines": len((text if link else caption).splitlines()),
                           "link": bool(link), "missing_env": missing}))
         return
-    creds = tuple(os.environ[k] for k in KEYS)
+    creds = os.environ["X_USER_TOKEN"]
     if link:
         post = call("POST", "tweets", creds, json_body={"text": text})
         pid = (post.get("data") or {}).get("id") or die(f"no post id in response: {post}")

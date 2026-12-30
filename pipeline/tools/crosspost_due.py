@@ -20,7 +20,7 @@ error each print an ALERT line and make the exit status 1. Videos uploaded more 
 Usage: crosspost_due.py <ledger.json> [--days 2] [--ids ID,ID] [--dry-run]
   --ids limits the run to those videos (the Deep Dive run posts its own upload and nothing else, 2026-12-29).
 Prints one JSON line: {"posted": [...], "skipped": [...], "errors": [...], "alerts": [...]}.
-Env: as crosspost_pending.py (YouTube), crosspost_facebook.py (FB_PAGE_TOKEN or the proxy) and crosspost_x.py (X_*).
+Env: as crosspost_pending.py (YouTube), crosspost_facebook.py (FB_PAGE_TOKEN or the proxy); X needs only gh (x_dispatch.py).
 """
 import datetime, json, os, subprocess, sys, tempfile
 
@@ -55,14 +55,10 @@ def facebook_ready(env):
     return bool(env.get("FB_PAGE_TOKEN") or env.get("FB_CROSSPOST") == "1")
 
 
-def x_ready(env):
-    return all(env.get(k) for k in ("X_API_KEY", "X_API_SECRET", "X_ACCESS_TOKEN", "X_ACCESS_SECRET"))
-
-
 def plan(pending, runs_by_id, env):
     """What to post: [(video_id, platform, run)] and what to skip with a reason."""
     todo, skipped = [], []
-    ready = {"facebook": facebook_ready(env), "x": x_ready(env)}
+    ready = {"facebook": facebook_ready(env), "x": True}  # X's keys live in GitHub; x_dispatch.py answers "not set up" (exit 3) without them
     for p in pending:
         run_info = runs_by_id.get(p["video_id"])
         for platform in p["missing"]:
@@ -126,6 +122,9 @@ def platform_cmd(platform, vid, info, files, seconds):
     route = routes(info.get("kind", "short"), seconds, bool(files["video"]))[platform]
     yt = f"https://youtu.be/{vid}"
     video = files["video"] or files["caption"]  # link posts upload nothing; the positional path is unused
+    if platform == "x":  # posted from litmus-private's x-post.yml, which holds the sign-in
+        cmd = [sys.executable, os.path.join(HERE, "x_dispatch.py"), vid, info["branch"], info["folder"]]
+        return route, cmd + (["--link"] if route == "link" or info.get("video") != "final.mp4" else [])
     script = os.path.join(HERE, f"crosspost_{platform}.py")
     cmd = [sys.executable, script, video, files["caption"]]
     if platform == "facebook":
@@ -134,8 +133,6 @@ def platform_cmd(platform, vid, info, files, seconds):
             cmd += ["--file-url", raw_url(info["branch"], info["folder"], info["video"])]
         elif route == "link":
             cmd += ["--link", yt]
-    elif route == "link":
-        cmd += ["--link", yt]
     return route, cmd
 
 
@@ -186,11 +183,12 @@ def main(argv):
                 seconds = seconds_of(files["video"])
             route, cmd = platform_cmd(platform, vid, info, files, seconds)
             if dry:
-                if platform != "x":
-                    skipped.append({"video_id": vid, "platform": platform, "why": f"dry run (route {route})"})
-                    continue
-                cmd.append("--dry-run")
+                skipped.append({"video_id": vid, "platform": platform, "why": f"dry run (route {route})"})
+                continue
             r = run(cmd)
+            if platform == "x" and r.returncode == 3:
+                skipped.append({"video_id": vid, "platform": platform, "why": "not set up (no credentials)"})
+                continue
             if r.returncode == 0:
                 result = json.loads(r.stdout.strip().splitlines()[-1])
                 posted.append({"video_id": vid, "route": route, **result})
