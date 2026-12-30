@@ -1,0 +1,204 @@
+{
+ "hot_quote": {
+  "text": "So yes or no, was the threat imminent?",
+  "speaker": "Kristen Welker"
+ },
+ "segments": [
+  {
+   "kind": "footage",
+   "source": "cut30/co-ask.mp4",
+   "url": "https://www.nbcnews.com/politics/trump-administration/mike-waltz-declines-say-cuba-posed-imminent-threat-us-rcna616970",
+   "start": 1.5,
+   "end": 5.5,
+   "hot_quote": true,
+   "av_sync": "PASS",
+   "av_sync_note": "one continuous moment, NBC source 394.00 to 398.00; both halves of the split screen cut from the same frames and stacked over a dark ground; tested uncropped"
+  },
+  {
+   "kind": "narration",
+   "text": "Did Cuba pose an imminent threat, Waltz?",
+   "vo": "cut30/vo/b0.wav",
+   "secs": 4.627,
+   "voiced_for_cut": true
+  },
+  {
+   "kind": "narration",
+   "text": "Kristen Welker asked. Litmus read 59 reports: hot Jezebel, calm NewsNation.",
+   "vo": "cut30/vo/b1.wav",
+   "secs": 8.593,
+   "voiced_for_cut": true
+  },
+  {
+   "kind": "footage",
+   "source": "cut30/src/nbca.mp4",
+   "url": "https://www.nbcnews.com/politics/trump-administration/mike-waltz-declines-say-cuba-posed-imminent-threat-us-rcna616970",
+   "start": 417.83,
+   "end": 419.81,
+   "av_sync": "PASS",
+   "av_sync_note": "2.6 s uncropped cut from the same start"
+  },
+  {
+   "kind": "narration",
+   "text": "Ten of 59 played something down. Mike Waltz never said yes.",
+   "vo": "cut30/vo/b2.wav",
+   "secs": 5.949,
+   "voiced_for_cut": true
+  },
+  {
+   "kind": "narration",
+   "text": "Was Donald Trump right to hit Cuba?",
+   "vo": "cut30/vo/signoff.wav",
+   "secs": 4.627,
+   "voiced_for_cut": true
+  }
+ ],
+ "beats": [
+  {
+   "id": "cold_open",
+   "kind": "on_camera",
+   "footage": true,
+   "quotes": [
+    "Kristen Welker: So yes or no, was the threat imminent?"
+   ],
+   "speakers": [
+    "Kristen Welker",
+    "Mike Waltz"
+   ]
+  },
+  {
+   "id": "title",
+   "text": "Did Cuba pose an imminent threat, Waltz?",
+   "voiced": true
+  },
+  {
+   "id": "framing",
+   "line": "Litmus read 59 reports."
+  },
+  {
+   "id": "heat_cards",
+   "cards": [
+    {
+     "outlet": "Jezebel",
+     "lean": "left",
+     "heat": 5.0,
+     "headline": "It Sure Looks like We Bombed Cuba over $100 Hobbyist Drones"
+    },
+    {
+     "outlet": "The Daily Wire",
+     "lean": "right",
+     "heat": 3.5,
+     "headline": "Mike Waltz Goes Scorched Earth On Cuba’s Defenders At UN"
+    },
+    {
+     "outlet": "NewsNation",
+     "lean": "center",
+     "heat": 1.0,
+     "headline": "Do the alleged Cuban drones pose a true security threat to US?"
+    }
+   ]
+  },
+  {
+   "id": "left_out",
+   "text": "The threat was building.",
+   "source": "Mike Waltz on camera, Dec. 29, NBC News"
+  },
+  {
+   "id": "reveal",
+   "text": "10 of 59 reports played something down"
+  },
+  {
+   "id": "payoff",
+   "text": "He said “building.” Not yes.",
+   "style": "title",
+   "key_detail": "building"
+  },
+  {
+   "id": "close",
+   "text": "Was Donald Trump right to hit Cuba? litmusreport.com"
+  }
+ ],
+ "anti_patterns": {
+  "D1": "built for 30 s on run.py from Welker's own on-camera question and Waltz's silence; no trim of the full video",
+  "D2": "title, body and question voiced fresh into cut30/vo; one bed; graded from stills and a transcript",
+  "D3": "rendered by pipeline/headlines/run.py, same cards and captions as the full video",
+  "D4": "the payoff answers the title with Waltz's own word, building, and says it was not a yes",
+  "D5": "framing says 59 reports, reveal says 10 of 59; no other count voiced or shown",
+  "D6": "\"Litmus read 59 reports\" comes before the first heat card",
+  "D7": "the anchor reads the title aloud",
+  "D8": "both clips come from one whole NBC News interview file, downloaded once",
+  "D9": "the eight template beats, in order",
+  "D10": "not text posts: Kristen Welker asks on camera at 0:00, so no setup line",
+  "D11": "4.0 s cold open + 25.78 s body = 29.78 s, under the 30 s cap",
+  "D12": "the anchor says Mike Waltz, Kristen Welker and Donald Trump in full",
+  "D13": "TikTok cover from tiktok_cover.py render (1080x1440, Daily Deep Dive tag)"
+ },
+ "production": {
+  "music_beds": 1,
+  "captions": true,
+  "lower_half": "filled",
+  "renderer": "pipeline/headlines/run.py"
+ },
+ "count": {
+  "text": "10 of 59 reports played something down"
+ },
+ "question": "Was Donald Trump right to hit Cuba?",
+ "seconds": 29.78,
+ "music": {
+  "crossfade_s": 0.3
+ },
+ "caption": "Kristen Welker to Mike Waltz: \"So yes or no, was the threat imminent?\" Waltz: \"The threat was building.\" 10 of 59 reports played something down. Full story: litmusreport.com Was Donald Trump right to hit Cuba?\n#Cuba #Trump #MikeWaltz #News\nVideo: NBC News, Dec. 29.",
+ "grade": {
+  "letter": "A+",
+  "items": {
+   "hot_quote_at_0": true,
+   "real_footage": true,
+   "length": true,
+   "one_clash": true,
+   "whole_lines": true,
+   "count_from_page": true,
+   "question_end": true,
+   "names": true,
+   "concrete": true,
+   "av_sync": true,
+   "fair": true
+  }
+ },
+ "grade_notes": {
+  "one_clash": "Kristen Welker asks yes or no; Mike Waltz stares, then says only that the threat was building",
+  "whole_lines": "both are whole sentences",
+  "fair": "hot cards from the left and the right and a calm one; Waltz answers in his own words; the closing question is left open"
+ },
+ "render_grade": {
+  "letter": "A+",
+  "stills": [
+   "cut30/stills/t0.03.jpg",
+   "cut30/stills/t1.jpg",
+   "cut30/stills/t10.jpg",
+   "cut30/stills/t11.5.jpg",
+   "cut30/stills/t13.jpg",
+   "cut30/stills/t14.5.jpg",
+   "cut30/stills/t16.jpg",
+   "cut30/stills/t17.2.jpg",
+   "cut30/stills/t18.jpg",
+   "cut30/stills/t19.jpg",
+   "cut30/stills/t2.jpg",
+   "cut30/stills/t20.5.jpg",
+   "cut30/stills/t22.jpg",
+   "cut30/stills/t23.2.jpg",
+   "cut30/stills/t24.2.jpg",
+   "cut30/stills/t25.5.jpg",
+   "cut30/stills/t27.jpg",
+   "cut30/stills/t28.5.jpg",
+   "cut30/stills/t29.6.jpg",
+   "cut30/stills/t3.9.jpg",
+   "cut30/stills/t3.jpg",
+   "cut30/stills/t4.4.jpg",
+   "cut30/stills/t5.5.jpg",
+   "cut30/stills/t7.jpg",
+   "cut30/stills/t8.5.jpg"
+  ],
+  "transcript": "cut30/transcript.txt",
+  "abrupt_starts": [],
+  "basis": "stills looked at, whisper transcript read, level steps at every cut point measured by dd30_gate; nobody listened to it"
+ }
+}

@@ -1,0 +1,227 @@
+{
+ "id": "deepdive-waltz-imminent-dd30-2026-12-30",
+ "date": "2026-12-30",
+ "played_down": {
+  "n": 10,
+  "of": 59
+ },
+ "title": {
+  "lines": [
+   "Did Cuba pose",
+   "an imminent",
+   "threat, Waltz?"
+  ]
+ },
+ "event": {
+  "terms": [
+   "Havana",
+   "strikes"
+  ],
+  "why": "no statement that Cuba would attack"
+ },
+ "page": {
+  "html": "/tmp/dd/dd.html"
+ },
+ "graphics": {
+  "jez": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "Jezebel",
+    "heat": 5.0,
+    "headline": "It Sure Looks like We Bombed Cuba over *$100 Hobbyist* Drones"
+   }
+  },
+  "dw": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "The Daily Wire",
+    "heat": 3.5,
+    "headline": "Mike Waltz Goes *Scorched Earth* On Cuba’s Defenders At UN"
+   }
+  },
+  "nn": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "NewsNation",
+    "heat": 1.0,
+    "headline": "Do the alleged Cuban drones pose a true security threat to US?"
+   }
+  }
+ },
+ "beats": [
+  {
+   "id": "b0",
+   "line": "Did Cuba pose an imminent threat, Waltz?"
+  },
+  {
+   "id": "b1",
+   "line": "Kristen Welker asked. Litmus read 59 reports: hot Jezebel, calm NewsNation.",
+   "show": [
+    {
+     "stat": "59 reports",
+     "label": "read",
+     "in": "start",
+     "out": "hot-0.1"
+    },
+    {
+     "g": "jez",
+     "in": "hot-0.1",
+     "out": "end",
+     "hl": [
+      {
+       "p": "$100 Hobbyist",
+       "on": "jezebel",
+       "kind": "u"
+      }
+     ]
+    },
+    {
+     "g": "dw",
+     "in": "jezebel+0.3",
+     "out": "end"
+    },
+    {
+     "g": "nn",
+     "in": "calm-0.1",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "v1",
+   "bite": "build",
+   "line": "The threat was building."
+  },
+  {
+   "id": "b2",
+   "line": "Ten of 59 played something down. Mike Waltz never said yes.",
+   "show": [
+    {
+     "strip": "10 of 59 reports played something down",
+     "in": "start",
+     "out": "mike-0.2"
+    },
+    {
+     "stat": "10 of 59",
+     "label": "played something down",
+     "in": "start",
+     "out": "mike-0.2"
+    }
+   ]
+  }
+ ],
+ "footage": {
+  "build": {
+   "clip": "/tmp/ft/astack.mp4",
+   "url": "https://www.nbcnews.com/politics/trump-administration/mike-waltz-declines-say-cuba-posed-imminent-threat-us-rcna616970",
+   "source": "NBC News",
+   "start": 0.93,
+   "secs": 1.65,
+   "label": "Mike Waltz, Dec. 29",
+   "caption": "The threat was building."
+  }
+ },
+ "closing": {
+  "beat": "b2",
+  "payoff": {
+   "lines": [
+    "He said",
+    "“building.”",
+    "Not yes."
+   ],
+   "hot": 2,
+   "in": "mike-0.2"
+  },
+  "echo": {
+   "text": "the threat was building",
+   "cite": "Waltz on NBC, Dec. 29",
+   "in": "mike+0.1"
+  }
+ },
+ "signoff": {
+  "line": "Was Donald Trump right to hit Cuba?"
+ },
+ "tiktok_caption": {
+  "text": "Kristen Welker to Mike Waltz: \"So yes or no, was the threat imminent?\" Waltz: \"The threat was building.\" 10 of 59 reports played something down. Full story: litmusreport.com",
+  "hashtags": [
+   "#Cuba",
+   "#Trump",
+   "#MikeWaltz",
+   "#News"
+  ]
+ },
+ "thumbnail": {
+  "cards": [
+   {
+    "outlet": "Jezebel",
+    "heat": 5.0,
+    "headline": "It Sure Looks like We Bombed Cuba over *$100 Hobbyist* Drones"
+   },
+   {
+    "outlet": "The Daily Wire",
+    "heat": 3.5,
+    "headline": "Mike Waltz Goes *Scorched Earth* On Cuba’s Defenders At UN"
+   }
+  ],
+  "hook": "One story. 59 reports.",
+  "punch": {
+   "kind": "hook",
+   "why": "the franchise line Max asked for (12-18): one story, many reports; 59 reports on the page"
+  },
+  "theme": "teal",
+  "faces": [
+   {
+    "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-waltz-imminent-20261230/W000823.jpg",
+    "name": "Mike Waltz"
+   },
+   {
+    "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-waltz-imminent-20261230/donald-trump.jpg",
+    "name": "Donald Trump"
+   }
+  ]
+ },
+ "cold_open": {
+  "clip": "/tmp/ft/qstack.mp4",
+  "start": 1.5,
+  "secs": 4.0,
+  "label": "Welker asks Waltz, Dec. 29",
+  "source": "NBC News",
+  "caption": "So yes or no, was the threat imminent?"
+ },
+ "people": [
+  {
+   "name": "Mike Waltz",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-waltz-imminent-20261230/W000823.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Donald Trump",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-waltz-imminent-20261230/donald-trump.jpg",
+   "name_card": true
+  },
+  {
+   "name": "António Guterres",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-waltz-imminent-20261230/Ant-nio-Guterres.jpg",
+   "name_card": true
+  }
+ ],
+ "format": "dd30",
+ "tiktok_cover": {
+  "tag": "Daily Deep Dive",
+  "layout": "quote",
+  "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-waltz-imminent-20261230/cut30/welker.jpg",
+  "face": {
+   "cx": 429,
+   "top": 300,
+   "chin": 644
+  },
+  "name": "Kristen Welker",
+  "role": "NBC, to Mike Waltz",
+  "quote": "yes or no, was the threat imminent?",
+  "said": "So yes or no, was the threat imminent?",
+  "ground": "teal"
+ }
+}

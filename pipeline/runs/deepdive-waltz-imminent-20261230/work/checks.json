@@ -1,0 +1,76 @@
+{
+ "mix": {
+  "out": "/home/user/litmus-meter/pipeline/runs/deepdive-waltz-imminent-20261230/work/final.mp4",
+  "secs": 86.6,
+  "lufs": -14.5,
+  "true_peak": -2.4,
+  "vo": [
+   {
+    "seg": "b0",
+    "at": 1.322,
+    "secs": 2.94
+   },
+   {
+    "seg": "facts",
+    "at": 5.588,
+    "secs": 30.56
+   },
+   {
+    "seg": "cards",
+    "at": 37.316,
+    "secs": 7.93
+   },
+   {
+    "seg": "turn",
+    "at": 46.57,
+    "secs": 5.84
+   },
+   {
+    "seg": "v1",
+    "at": 53.541,
+    "secs": 3.2
+   },
+   {
+    "seg": "count",
+    "at": 57.146,
+    "secs": 7.25
+   },
+   {
+    "seg": "answer",
+    "at": 65.739,
+    "secs": 4.76
+   },
+   {
+    "seg": "v2",
+    "at": 71.388,
+    "secs": 1.65
+   },
+   {
+    "seg": "close",
+    "at": 73.671,
+    "secs": 7.13
+   },
+   {
+    "seg": "signoff",
+    "at": 81.603,
+    "secs": 3.49
+   }
+  ]
+ },
+ "frame_scan": {
+  "pieces_scanned": 6,
+  "pieces_reused": 12
+ },
+ "sparse_signoff_exempt": true,
+ "sparse_longest": 0.57,
+ "sparse_at": 78.23,
+ "fill_min": 0.005,
+ "format": "1080x1920",
+ "blank_frames": [],
+ "blank_count": 0,
+ "longest_frozen": 2.13,
+ "frozen_at": 79.17,
+ "thumb_vs_opening": 2.18,
+ "polish": [],
+ "fails": []
+}

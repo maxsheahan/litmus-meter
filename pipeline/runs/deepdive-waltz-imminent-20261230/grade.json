@@ -1,0 +1,156 @@
+{
+ "video_sha256": "9fd0a777d518470880096182c1aeb8a5bf9b0d7b37053cd5ec5f6370b31dbdfe",
+ "rows": {
+  "1": {
+   "row": "Cold open",
+   "score": 2,
+   "evidence": "0:00 Mike Waltz on camera, 'he was damn right to give that order', 3.0 s; the title card is the thumbnail and names Trump and Cuba; Just the facts follows"
+  },
+  "2": {
+   "row": "Spine",
+   "score": 2,
+   "evidence": "Asks 'Was a threat imminent?' at 0:04; the close answers: 'Damn right.' Didn't say 'imminent.'"
+  },
+  "3": {
+   "row": "Setup",
+   "score": 2,
+   "evidence": "'Read only Breitbart's report on Palmer Luckey, and you'd miss what Waltz was asked on NBC', then the question itself on camera"
+  },
+  "4": {
+   "row": "The turn",
+   "score": 2,
+   "evidence": "Kristen Welker's yes-or-no question on camera, then the count that says who reported Trump found no sign of an attack"
+  },
+  "5": {
+   "row": "Hot-to-cold",
+   "score": 2,
+   "evidence": "Jezebel 5.0, Daily Wire 3.5, NewsNation 1.0 on one screen, spread 4.0; hot and calm both said"
+  },
+  "6": {
+   "row": "The count",
+   "score": 2,
+   "evidence": "9 of 59 (no sign of an attack) and 10 of 59 (played something down), both voiced, both printed on the page"
+  },
+  "7": {
+   "row": "Quotes readable",
+   "score": 2,
+   "evidence": "plan.py dwell check passed for every quote, strip and echo"
+  },
+  "8": {
+   "row": "Intro",
+   "score": 2,
+   "evidence": "Theme leads the title; thumb_open ok on the final file"
+  },
+  "9": {
+   "row": "Outro",
+   "score": 2,
+   "evidence": "Payoff in title type, 'was damn right to give that order' under it, voiced sign-off over a moving end card"
+  },
+  "10": {
+   "row": "Density",
+   "score": 2,
+   "evidence": "checks.json: longest sparse screen 0.57 s"
+  },
+  "11": {
+   "row": "TikTok format",
+   "score": 2,
+   "evidence": "1080x1920, render PASS with every timeline point in the safe box; 89.6 s, under 90"
+  },
+  "12": {
+   "row": "Motion",
+   "score": 2,
+   "evidence": "checks.json: longest still stretch 2.13 s, target 2.4 s, no blank frame"
+  },
+  "13": {
+   "row": "Voice",
+   "score": 2,
+   "evidence": "Sentences about who did what; Waltz, Guterres, Trump and Luckey named. The three card lines are short labels, each with its outlet and hot words. Whisper transcript matches the script"
+  },
+  "14": {
+   "row": "Accuracy",
+   "score": 2,
+   "evidence": "check_production PASS against the page (59 reports, 26 outlets); the nine unread outlets are in the description"
+  },
+  "15": {
+   "row": "Fairness",
+   "score": 2,
+   "evidence": "Hot cards from the left (Jezebel) and the right (Daily Wire); Luckey's view that the drones could reach the US sits beside the experts who disagree; Waltz answers in his own voice. In that answer he did not say yes: checked in the interview transcript"
+  },
+  "16": {
+   "row": "Ending line",
+   "score": 2,
+   "evidence": "Ends on 'he would not say yes' and then only the sign-off"
+  },
+  "17": {
+   "row": "Audio",
+   "score": 2,
+   "evidence": "-14.5 LUFS, peak -2.4; bed untouched; mix checks pass; av_sync PASS on the sound clips"
+  },
+  "18": {
+   "row": "Thumbnail",
+   "score": 2,
+   "evidence": "Both cards word for word with heat; hook 'One story. 59 reports.'; punch_text ok"
+  },
+  "19": {
+   "row": "Humor / punch",
+   "score": 2,
+   "evidence": "A serious story: the contradiction is the punch, 'damn right' beside no yes on 'imminent'"
+  },
+  "20": {
+   "row": "Loop",
+   "score": 2,
+   "evidence": "cold_open: loops to the opener's first frame"
+  },
+  "21": {
+   "row": "Sharp captures",
+   "score": 2,
+   "evidence": "polish: crisp check clean"
+  },
+  "22": {
+   "row": "Facts card",
+   "score": 2,
+   "evidence": "polish: facts card check clean; dark card, orange tab, faces"
+  },
+  "23": {
+   "row": "No flashing",
+   "score": 2,
+   "evidence": "polish: flash check clean; dwell check passed"
+  },
+  "24": {
+   "row": "Beat after the hook",
+   "score": 2,
+   "evidence": "polish: hook gap check clean"
+  },
+  "25": {
+   "row": "Music once",
+   "score": 2,
+   "evidence": "polish: one theme onset"
+  },
+  "26": {
+   "row": "Faces and names",
+   "score": 2,
+   "evidence": "Waltz, Trump, Guterres and Luckey each have a photo or clip with a name line; Welker is on camera with her name. Luckey's face was missing in the first render and was added"
+  },
+  "27": {
+   "row": "TikTok cover",
+   "score": 2,
+   "evidence": "tiktok_cover check ok; house layout, 'He was damn right to give that order'; pair check ok; clears the 14-day variety gate"
+  },
+  "28": {
+   "row": "Footage earns its place",
+   "score": 2,
+   "evidence": "F-35 under the strike line, Guterres as he is named, the drone photo Trump posted under 'easily reach the US', Waltz with his poster, then Welker's question and his answer"
+  },
+  "29": {
+   "row": "Open question",
+   "score": 2,
+   "evidence": "A stranger would ask it after an air strike; the answer comes after 55% and is Waltz's own words"
+  },
+  "30": {
+   "row": "Alive",
+   "score": 2,
+   "evidence": "Judged from stills, transcript and timeline, not by ear: ten shots and moving strips, no still over 2.4 s, cuts on the theme's beat"
+  }
+ },
+ "checks": "work/checks.json"
+}

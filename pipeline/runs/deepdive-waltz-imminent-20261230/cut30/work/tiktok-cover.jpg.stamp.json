@@ -1,0 +1,83 @@
+{
+ "spec": "litmus.tiktok-cover/1",
+ "layout": "split",
+ "ground": "ink-bw",
+ "size": [
+  1080,
+  1440
+ ],
+ "sizes": {
+  "face_h": 300,
+  "eye": 340,
+  "band_px": 96,
+  "name_px": 56,
+  "quote_px": 40
+ },
+ "boxes": {
+  "band": [
+   0,
+   760,
+   1080,
+   1082
+  ],
+  "name0": [
+   60,
+   1114,
+   298,
+   1155
+  ],
+  "quote0_0": [
+   60,
+   1185,
+   356,
+   1214
+  ],
+  "quote0_1": [
+   60,
+   1231,
+   281,
+   1262
+  ],
+  "name1": [
+   819,
+   1114,
+   1020,
+   1155
+  ],
+  "quote1_0": [
+   712,
+   1185,
+   1020,
+   1214
+  ],
+  "quote1_1": [
+   845,
+   1231,
+   1020,
+   1271
+  ],
+  "tag": [
+   690,
+   48,
+   1010,
+   106
+  ]
+ },
+ "text": {
+  "sides": [
+   {
+    "name": "Welker",
+    "quote": "was the threat imminent?",
+    "said": "So yes or no, was the threat imminent?"
+   },
+   {
+    "name": "Waltz",
+    "quote": "The threat was building",
+    "said": "The threat was building."
+   }
+  ],
+  "question": "Yes or no, Waltz?"
+ },
+ "tag": "Daily Deep Dive",
+ "dhash": "2081208162b2498e4daccce4cc868c868e800a64cb64ffbf5a473d433833800c"
+}

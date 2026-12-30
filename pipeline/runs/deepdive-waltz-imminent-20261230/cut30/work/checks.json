@@ -1,0 +1,51 @@
+{
+ "mix": {
+  "out": "/home/user/litmus-meter/pipeline/runs/deepdive-waltz-imminent-20261230/cut30/work/final.mp4",
+  "secs": 25.77,
+  "lufs": -15.0,
+  "true_peak": -2.5,
+  "vo": [
+   {
+    "seg": "b0",
+    "at": 1.322,
+    "secs": 2.64
+   },
+   {
+    "seg": "b1",
+    "at": 4.927,
+    "secs": 7.19
+   },
+   {
+    "seg": "v1",
+    "at": 13.22,
+    "secs": 1.65
+   },
+   {
+    "seg": "b2",
+    "at": 15.503,
+    "secs": 5.0
+   },
+   {
+    "seg": "signoff",
+    "at": 21.452,
+    "secs": 2.22
+   }
+  ]
+ },
+ "frame_scan": {
+  "pieces_scanned": 1,
+  "pieces_reused": 5
+ },
+ "sparse_signoff_exempt": true,
+ "sparse_longest": 0.37,
+ "sparse_at": 18.4,
+ "fill_min": 0.005,
+ "format": "1080x1920",
+ "blank_frames": [],
+ "blank_count": 0,
+ "longest_frozen": 1.83,
+ "frozen_at": 19.3,
+ "thumb_vs_opening": 2.29,
+ "polish": [],
+ "fails": []
+}
