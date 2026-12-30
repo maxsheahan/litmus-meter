@@ -9,7 +9,7 @@ record over git (find_runs.py) and posts once the video is Public.
   python3 crosspost_record.py <run-dir> [--id <video_id>] [--video final.mp4] [--kind short|long]
 
 The id comes from --id or <run-dir>/upload.json. The words come from package.json social_text (social_text.py rules).
-Exit 0: recorded, and X and Facebook keys are present here.
+Exit 0: recorded, and the Facebook key is present here (X's keys live in GitHub: x_dispatch.py says when they are missing).
 Exit 2: recorded, but keys are missing: the printed ALERT line goes in REPORT.md and the run's final message
         (never a silent skip). The video waits in the watcher's ledger until the keys exist.
 Exit 1: not recorded (no id, no words, bad words).
@@ -48,9 +48,6 @@ def keys_missing(env):
     missing = []
     if not (env.get("FB_PAGE_TOKEN") or env.get("FB_CROSSPOST") == "1"):
         missing.append("facebook (FB_PAGE_TOKEN, or FB_CROSSPOST=1 where the proxy holds the Page token)")
-    xk = [k for k in ("X_API_KEY", "X_API_SECRET", "X_ACCESS_TOKEN", "X_ACCESS_SECRET") if not env.get(k)]
-    if xk:
-        missing.append("x (" + ", ".join(xk) + ")")
     return missing
 
 
@@ -88,8 +85,8 @@ def main(argv):
     if os.path.exists(vpath) and not has_video:
         print(f"NOTE: {a.video} is 50 MB or more and is not committed; X and Facebook get a link post", file=sys.stderr)
     if missing:
-        print(f"ALERT: cross-post keys missing for {'; '.join(missing)}. {vid} is recorded and will NOT reach X or "
-              f"Facebook until Max adds them; TikTok is by hand.", file=sys.stderr)
+        print(f"ALERT: cross-post keys missing for {'; '.join(missing)}. {vid} is recorded and will NOT reach "
+              f"Facebook until Max adds it; TikTok is by hand.", file=sys.stderr)
         sys.exit(2)
 
 
