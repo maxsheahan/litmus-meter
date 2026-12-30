@@ -23,7 +23,7 @@ fixed layouts, picked per story; `check --recent` refuses a layout used by eithe
   house   (default) one face, NAME · SOURCE, the words, the question            one speaker, any story
   split   two faces in black and white filling their halves, same head size and eye line, a slanted orange band
           with the question, each name and a verbatim fragment of their words  two sides (Trump vs Díaz-Canel)
-  quote   cream page, the words huge in black, the face in a small orange-ringed circle, name and role
+  quote   ink, orange or teal page ("ground"), the words huge, the face in a small orange-ringed circle, name and role
                                                                                  one sharp line
   number  orange page, a huge "N of M" from the page, the finding in 2-3 lines, 1-2 small faces
                                                                                  a striking count
@@ -283,11 +283,18 @@ def ledger_layouts(path=None):
     return [c["layout"] for c in sorted(json.load(open(path)).get("covers", []), key=lambda c: c["day"], reverse=True)]
 
 
+def gap_grounds(path=None):
+    """Grounds of the last two "What TikTok left out" covers recorded: the next one takes the third."""
+    path = path or LEDGER
+    C = json.load(open(path)).get("covers", []) if os.path.isfile(path) else []
+    return [c.get("ground") for c in sorted(C, key=lambda c: c["day"], reverse=True) if c.get("tag") == GAP_TAG][:2]
+
+
 def record(cover, cid, day, path=None):
     path = path or LEDGER
     st = json.load(open(cover + ".stamp.json"))
     data = json.load(open(path)) if os.path.isfile(path) else {"covers": []}
-    data["covers"] = [c for c in data["covers"] if c["id"] != cid] + [{"id": cid, "day": day, "layout": st.get("layout", "house")}]
+    data["covers"] = [c for c in data["covers"] if c["id"] != cid] + [{"id": cid, "day": day, "layout": st.get("layout", "house"), "ground": st.get("ground"), "tag": st.get("tag")}]
     json.dump(data, open(path, "w"), indent=1)
     open(path, "a").write("\n")
 
@@ -332,6 +339,8 @@ def check(path, stamp_path=None, recent=(), recent_layouts=()):
         e.append(f"layout {lay} is one of the last two posted covers' layouts {list(recent_layouts)[:2]} (pipeline/ledger/tiktok-covers.json): pick another ({', '.join(x for x in LAYOUTS if x not in list(recent_layouts)[:2])})")
     if st.get("tag") == GAP_TAG and lay != "quote":
         e.append(f'a "{GAP_TAG}" cover must show the fact that was left out (quote layout)')
+    if lay == "quote" and st.get("ground") not in QUOTE_GROUNDS:
+        e.append("a cream background is out (Max 12-22): re-render")
     if lay != "house":
         return e + alt_check(st)
     if "layout" in st:  # stamps from before the layouts (12-21 morning) carry no "said"
@@ -367,7 +376,14 @@ NUMBER_N_PX, NUMBER_LINE_MAX, NUMBER_LINE_MIN = 520, 92, 72
 # quote layout with "missing" (Max 12-23: "The cover doesn't say what TikTok left out"): a full-width series tag, the words
 # smaller, and the left-out fact in an ink panel between the words and the face
 GAP_TAG, MISSING_TAG_PX, MISSING_WORDS_Y, MISSING_PANEL, MISSING_PX, MISSING_FACT_PX = "What TikTok left out", 72, 186, (70, 666, 1010, 1000), 56, 124
-GROUND = {"house": "ink", "split": "ink-bw", "quote": "cream", "number": "orange"}
+GROUND = {"house": "ink", "split": "ink-bw", "quote": "ink", "number": "orange"}
+# The quote layout's grounds (Max 12-22: never a cream background). "What TikTok left out" is always this layout, so its
+# covers take turns on the three: page, words, role, tag, tag words, ring, panel, panel words, panel fact.
+TEAL = (24, 88, 95)
+QUOTE_GROUNDS = {
+    "ink": (INK, WHITE, (170, 170, 170), ORANGE, INK, ORANGE, ORANGE, INK, INK),
+    "orange": (ORANGE, INK, INK, INK, ORANGE, INK, INK, WHITE, ORANGE),
+    "teal": (TEAL, WHITE, (205, 220, 222), ORANGE, INK, ORANGE, INK, WHITE, ORANGE)}
 
 
 def alt_errors(d):
@@ -391,6 +407,8 @@ def alt_errors(d):
             if not str(d.get(k) or "").strip():
                 e.append(f"{k} missing")
         e += verbatim_errors(d.get("quote", ""), d.get("said"))
+        if d.get("ground", "ink") not in QUOTE_GROUNDS:
+            e.append(f"ground must be one of {', '.join(QUOTE_GROUNDS)} (Max 12-22: never cream)")
         m = d.get("missing")
         if d.get("tag") == GAP_TAG and not m:
             e.append(f'a "{GAP_TAG}" cover must show the fact that was left out: missing {{lead, fact, note}}')
@@ -507,14 +525,16 @@ def render_alt(d, base, out, fonts=None):
         sizes = {"face_h": fh, "eye": SPLIT_EYE, "band_px": px, "name_px": SPLIT_NAME_PX, "quote_px": SPLIT_Q_PX}
         text = {"sides": [{"name": x["name"], "quote": x["quote"], "said": x.get("said")} for x in d["sides"]], "question": d["question"]}
     elif lay == "quote":
-        im = Image.new("RGB", (W, H), CREAM)
+        ground = d.get("ground", "ink")
+        page, wordc, rolec, tagc, tagw, ring, panelc, panelw, factc = QUOTE_GROUNDS[ground]
+        im = Image.new("RGB", (W, H), page)
         dr = ImageDraw.Draw(im)
         miss = d.get("missing")
         words, chosen, wy, wbottom = d["quote"].strip(), None, 300, 1000
         if miss:
             words, wy, wbottom = f"\u201c{words}\u201d", MISSING_WORDS_Y, MISSING_PANEL[1] - 20
         else:
-            dr.text((50, 20), "\u201c", font=font("ExtraBold", 360, fonts), fill=ORANGE)
+            dr.text((50, 20), "\u201c", font=font("ExtraBold", 360, fonts), fill=ring)
         for px in range(QUOTE_WORDS_MAX, QUOTE_WORDS_MIN - 1, -4):
             f = font("ExtraBold", px, fonts)
             lines = wrap(dr, words, f, 940)
@@ -526,32 +546,32 @@ def render_alt(d, base, out, fonts=None):
         px, lines = chosen
         f = font("ExtraBold", px, fonts)
         for j, l in enumerate(lines):
-            dr.text((70, wy + j * round(px * 1.01)), l, font=f, fill=INK)
+            dr.text((70, wy + j * round(px * 1.01)), l, font=f, fill=wordc)
         boxes["words"] = [70, wy, 70 + max(round(dr.textlength(l, font=f)) for l in lines), wy + len(lines) * round(px * 1.01)]
         if miss:
             x0, y0, x1, y1 = MISSING_PANEL
-            dr.rounded_rectangle([x0, y0, x1, y1], 18, fill=INK)
+            dr.rounded_rectangle([x0, y0, x1, y1], 18, fill=panelc)
             boxes["missing"] = [x0, y0, x1, y1]
-            for k, y, mpx, w_, col in (("lead", y0 + 26, MISSING_PX, "Bold", WHITE), ("fact", y0 + 84, MISSING_FACT_PX, "ExtraBold", ORANGE),
-                                       ("note", y0 + 246, MISSING_PX, "Bold", WHITE)):
+            for k, y, mpx, w_, col in (("lead", y0 + 26, MISSING_PX, "Bold", panelw), ("fact", y0 + 84, MISSING_FACT_PX, "ExtraBold", factc),
+                                       ("note", y0 + 246, MISSING_PX, "Bold", panelw)):
                 mf = font(w_, mpx, fonts)
                 if dr.textlength(miss[k].strip(), font=mf) > x1 - x0 - 72:
                     return [f"missing {k} '{miss[k]}' is wider than {x1 - x0 - 72} px at {mpx} px: shorten it"]
                 dr.text((x0 + 36, y), miss[k].strip(), font=mf, fill=col)
         c, m = _circle(srcs[0], faces[0], QUOTE_FACE, 230)
         im.paste(c, (70, 1030), m)
-        dr.ellipse([66, 1026, 70 + QUOTE_FACE + 4, 1030 + QUOTE_FACE + 4], outline=ORANGE, width=8)
+        dr.ellipse([66, 1026, 70 + QUOTE_FACE + 4, 1030 + QUOTE_FACE + 4], outline=ring, width=8)
         parts = d["name"].strip().upper().split(" ", 1)
         nf = font("ExtraBold", 56, fonts)
         for j, nm in enumerate(parts):
             if dr.textlength(nm, font=nf) > 560:
                 return [f"quote: name part '{nm}' is wider than 560 px at 56 px"]
-            dr.text((470, 1110 + j * 62), nm, font=nf, fill=INK)
+            dr.text((470, 1110 + j * 62), nm, font=nf, fill=wordc)
             boxes[f"name{j}"] = _box(dr, (470, 1110 + j * 62), nm, nf)
         rf = font("SemiBold", 34, fonts)
         if dr.textlength(d["role"], font=rf) > 560:
             return ["quote: role line is wider than 560 px at 34 px: shorten it"]
-        dr.text((470, 1250), d["role"], font=rf, fill=(90, 90, 90))
+        dr.text((470, 1250), d["role"], font=rf, fill=rolec)
         boxes["role"] = _box(dr, (470, 1250), d["role"], rf)
         sizes = {"words_px": px, "words_lines": len(lines), "face": QUOTE_FACE}
         text = {"name": d["name"], "role": d["role"], "quote": d["quote"], "said": d.get("said"), "missing": miss}
@@ -607,15 +627,15 @@ def render_alt(d, base, out, fonts=None):
         x0 = X1 - tw - 36
         if d.get("missing"):
             tf = font("ExtraBold", MISSING_TAG_PX, fonts)
-            dr.rounded_rectangle([X0, TAG_Y, X1, TAG_Y + 110], radius=14, fill=ORANGE)
-            dr.text((W / 2, TAG_Y + 55), tt, font=tf, fill=INK, anchor="mm")
+            dr.rounded_rectangle([X0, TAG_Y, X1, TAG_Y + 110], radius=14, fill=tagc)
+            dr.text((W / 2, TAG_Y + 55), tt, font=tf, fill=tagw, anchor="mm")
             boxes["tag"] = [X0, TAG_Y, X1, TAG_Y + 110]
         else:
-            dr.rounded_rectangle([x0, TAG_Y, X1, TAG_Y + TAG_H], radius=10, fill=ORANGE if lay != "number" else INK)
-            dr.text((x0 + 18, TAG_Y + 9), tt, font=tf, fill=INK if lay != "number" else ORANGE)
+            dr.rounded_rectangle([x0, TAG_Y, X1, TAG_Y + TAG_H], radius=10, fill=tagc if lay == "quote" else ORANGE if lay != "number" else INK)
+            dr.text((x0 + 18, TAG_Y + 9), tt, font=tf, fill=tagw if lay == "quote" else INK if lay != "number" else ORANGE)
             boxes["tag"] = [x0, TAG_Y, X1, TAG_Y + TAG_H]
     im.save(out, quality=92)
-    stamp = {"spec": SPEC, "layout": lay, "ground": GROUND[lay], "size": [W, H], "sizes": sizes, "boxes": boxes,
+    stamp = {"spec": SPEC, "layout": lay, "ground": ground if lay == "quote" else GROUND[lay], "size": [W, H], "sizes": sizes, "boxes": boxes,
              "text": text, "tag": d.get("tag") or None, "dhash": dhash(Image.open(out))}
     json.dump(stamp, open(out + ".stamp.json", "w"), indent=1, ensure_ascii=False)
     return []
@@ -747,7 +767,12 @@ def main(argv=None):
             errs = errs + ['set the missing parts in production.json "tiktok_cover": {"photo", "name", "source", "quote", "question"}, then re-run from step 7']
         errs = errs or check(a.out)
     else:
-        errs = check(a.cover, a.stamp, a.recent, ledger_layouts() if a.ledger else ())
+        st = json.load(open(a.stamp or a.cover + ".stamp.json")) if a.ledger and os.path.isfile(a.stamp or a.cover + ".stamp.json") else {}
+        gap = st.get("tag") == GAP_TAG
+        errs = check(a.cover, a.stamp, a.recent, ledger_layouts() if a.ledger and not gap else ())
+        if gap and st.get("ground") in gap_grounds():
+            left = [g for g in QUOTE_GROUNDS if g not in gap_grounds()]
+            errs.append(f"the last two of this series were {gap_grounds()}: set \"ground\" to {' or '.join(left)}")
     print("OFF-SPEC: " + " | ".join(errs) if errs else "ok: 1080x1440 cover on spec")
     return 1 if errs else 0
 
