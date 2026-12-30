@@ -36,6 +36,8 @@ python3 pipeline/tiktok_gap/tiktok_count.py find $R --topic "Trump Accounts" --t
 ```
 `--terms` are words a post on this story has in its description, Spanish too. `--slugs` are 3 to 6 TikTok topic pages
 (tiktok.com/discover/<slug>); one with 0 videos does not exist, so try another. Then:
+- A popular post whose description names nothing ("12/28") is settled by its captions: `*` in the list means they say one of `--terms`, so give
+  `--terms` the words people say as well as write.
 - Read "CHECK BY HAND": popular posts whose description never names the story. `keep $R <id>` the ones that are about it
   (12-23: No. 4 was one), `"why_out"` in count.json for the rest.
 - Read the ranked list. `keep $R --drop <id> --why "<reason>"` anything that only shares a word with the story.

@@ -110,6 +110,15 @@ def topic_pages(slugs):
     return pages
 
 
+def heard(r, terms):
+    """For a post whose description names nothing: True or False by TikTok's own captions, None when it has none."""
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        run(YT + ["--skip-download", "--write-subs", "--sub-langs", "all", "-o", os.path.join(d, "v.%(ext)s"), f"https://www.tiktok.com/@{r['account']}/video/{r['id']}"], 60)
+        t = " ".join(vtt_text(p) for p in sorted(glob.glob(os.path.join(d, "*.vtt"))))
+    return on_topic(t, terms) if t else None
+
+
 def one_video(url, via):
     m = re.search(r"@([^/]+)/video/(\d+)", url)
     r = run(YT + ["--skip-download", "--print", "%(view_count)s\t%(description)j", url], 45)
@@ -150,12 +159,16 @@ def cmd_find(a):
     earlier = [{k: r[k] for k in keys} for r in old.get("rows", []) + old.get("check", []) if all(k in r for k in keys)]
     rows = [r for _, rs in lists for r in rs] + vids + earlier
     top, check = merge(rows, accts, lo, hi, terms)
+    mute = [r for r in check if wordless(r.get("desc") or "")]
+    with cf.ThreadPoolExecutor(8) as ex:
+        said = dict(zip((r["id"] for r in mute), ex.map(lambda r: heard(r, terms), mute)))
+    check = [dict(r, heard=said.get(r["id"])) for r in check if said.get(r["id"]) is not False]
     failed = [r for r in vids if r["views"] is None and r["id"] not in have]
     c = {"topic": a.topic, "from": start.strftime("%Y-%m-%d"), "to": now.strftime("%Y-%m-%d") if not a.until else a.until,
          "read_at": now.strftime("%Y-%m-%d %H:%M PT"), "terms": terms,
          "found_by": {"topic_pages": {s: len(v["links"]) for s, v in pages.items()}, "accounts_read": sum(1 for _, r in lists if r),
                       "accounts_empty": [h for h, r in lists if not r], "search_links": bool(a.links), "unreadable": len(failed)},
-         "rows": top[:READ_N + 6], "check": check[:40]}
+         "rows": top[:READ_N + 6], "check": check[:40], "captions_off_topic": [i for i, h in said.items() if h is False]}
     save(a.dir, c)
     show(c)
     if not any(len(v["links"]) for v in pages.values()):
@@ -171,9 +184,13 @@ def show(c):
     for i, r in enumerate(c["rows"], 1):
         print(f"{i:>3} {r['views']:>10,}  {r['name'][:22]:<22} @{r['account'][:22]:<22} {r['posted'][5:]}  {r['id']}  {(r['desc'] or '')[:70]!r}")
     if c["check"]:
-        print("CHECK BY HAND (popular, but no term in the description: on a topic page, or a description that names nothing):")
+        print("CHECK BY HAND (popular, but no term in the description: on a topic page, or a description that names nothing; * = the captions say a term):")
         for r in c["check"]:
-            print(f"    {r['views']:>10,}  @{r['account'][:22]:<22} {r['id']}  {(r['desc'] or '')[:90]!r}")
+            print(f"  {'*' if r.get('heard') else ' '} {r['views']:>10,}  @{r['account'][:22]:<22} {r['id']}  {(r['desc'] or '')[:90]!r}")
+
+
+    if c.get("captions_off_topic"):
+        print(f"Left out, their descriptions name nothing and their captions have none of --terms: {len(c['captions_off_topic'])} popular posts")
 
 
 def cmd_keep(a):

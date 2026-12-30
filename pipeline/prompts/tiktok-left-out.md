@@ -17,6 +17,9 @@ Follow the skill start to finish, with these differences:
    `script_ok` out. Never write words Max did not say into `script_ok`. The gate is stricter on a held video: at least 6 of the ten on the
    claim, no story, claim or source quote used in the last 14 days, one video a night. Since he has not read the script, open the primary source yourself and read
    the lines around the quote before the render: it must mean what the script says it means.
+   Every quote on screen, in the caption and on the cover must make sense to someone who sees only that quote: who, about what, in short plain
+   words. Max, 12-29, on a half-sentence quote: "Economy of language...that's super opaque." An unclear one is cut, not explained. A quote he turns down goes
+   into `pipeline/tiktok_gap/rejected_quotes.txt`, which the gate reads.
 4. Run `--stills`, look at every still, then render, look again, and check `numbers_heard` and `listen_for` in checks.json. A gate that refuses twice
    on the same story: drop the story, never the gate.
 5. **Hand it over.** Copy `out/`, gap.json, count.json and COUNT.md (not `videos/` or `texts/`) to

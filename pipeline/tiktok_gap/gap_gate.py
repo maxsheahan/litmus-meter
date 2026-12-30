@@ -95,6 +95,18 @@ def finished(root=None):
     return out
 
 
+def rejected():
+    """Quotes Max has turned down (rejected_quotes.txt), so no video shows, reads or captions one again."""
+    return [l.split("|")[0].strip() for l in open(os.path.join(HERE, "rejected_quotes.txt"), encoding="utf-8") if l.strip() and not l.startswith("#")]
+
+
+def words_shown(g):
+    """Every word of gap.json that reaches the video, the caption or the cover."""
+    def walk(v):
+        return " ".join(map(walk, v.values() if isinstance(v, dict) else v)) if isinstance(v, (dict, list)) else str(v)
+    return norm(walk({k: g.get(k) or "" for k in ("clip", "missing", "hook", "scenes", "caption", "cover")}))
+
+
 def nightly_errors(g, c, done):
     """The scheduled run (Max 12-29) builds with no one reading the script first, so a thin or repeated story is refused here."""
     e, n = [], C.on_claim(c)
@@ -123,6 +135,8 @@ def errors(g, c, base):
     e = count_errors(c, texts) + claim_errors(g, c, texts)
     if g.get("held") is True and not str(g.get("script_ok", "")).strip():
         e += nightly_errors(g, c, finished())
+    shown = re.sub(r"[^a-z0-9 ]", "", words_shown(g))
+    e += [f'Max turned this quote down: "{q}". Use another, or cut the scene.' for q in rejected() if re.sub(r"[^a-z0-9 ]", "", norm(q)) in shown]
     clip, miss, sc = g.get("clip") or {}, g.get("missing") or {}, g.get("scenes") or []
     for k in ("fact", "condition", "source", "url", "quote"):
         if not str(miss.get(k, "")).strip():
