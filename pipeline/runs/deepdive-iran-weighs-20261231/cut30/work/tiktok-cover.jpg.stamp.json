@@ -1,0 +1,83 @@
+{
+ "spec": "litmus.tiktok-cover/1",
+ "layout": "split",
+ "ground": "ink-bw",
+ "size": [
+  1080,
+  1440
+ ],
+ "sizes": {
+  "face_h": 565,
+  "eye": 340,
+  "band_px": 92,
+  "name_px": 56,
+  "quote_px": 40
+ },
+ "boxes": {
+  "band": [
+   0,
+   760,
+   1080,
+   1082
+  ],
+  "name0": [
+   60,
+   1113,
+   495,
+   1156
+  ],
+  "quote0_0": [
+   60,
+   1183,
+   499,
+   1214
+  ],
+  "quote0_1": [
+   60,
+   1233,
+   162,
+   1270
+  ],
+  "name1": [
+   584,
+   1113,
+   1020,
+   1156
+  ],
+  "quote1_0": [
+   688,
+   1183,
+   1020,
+   1214
+  ],
+  "quote1_1": [
+   875,
+   1231,
+   1020,
+   1270
+  ],
+  "tag": [
+   690,
+   48,
+   1010,
+   106
+  ]
+ },
+ "text": {
+  "sides": [
+   {
+    "name": "Trump Dec. 22",
+    "quote": "There's no immediate plan",
+    "said": "There's no immediate plan."
+   },
+   {
+    "name": "Trump Dec. 28",
+    "quote": "Iran is in its final period",
+    "said": "And Iran is in its final period."
+   }
+  ],
+  "question": "Strike Iran again?"
+ },
+ "tag": "Daily Deep Dive",
+ "dhash": "6d8d699319931d8f65aba59306134691369166acb224ffff3515631168e3810c"
+}

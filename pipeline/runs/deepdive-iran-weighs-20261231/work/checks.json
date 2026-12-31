@@ -1,0 +1,71 @@
+{
+ "mix": {
+  "out": "/home/user/litmus-meter/pipeline/runs/deepdive-iran-weighs-20261231/work/final.mp4",
+  "secs": 86.6,
+  "lufs": -14.6,
+  "true_peak": -2.5,
+  "vo": [
+   {
+    "seg": "b0",
+    "at": 1.322,
+    "secs": 3.41
+   },
+   {
+    "seg": "facts",
+    "at": 5.588,
+    "secs": 31.52
+   },
+   {
+    "seg": "cards",
+    "at": 37.977,
+    "secs": 8.31
+   },
+   {
+    "seg": "turn",
+    "at": 47.231,
+    "secs": 6.79
+   },
+   {
+    "seg": "v1",
+    "at": 54.863,
+    "secs": 3.4
+   },
+   {
+    "seg": "answer",
+    "at": 59.129,
+    "secs": 10.58
+   },
+   {
+    "seg": "count",
+    "at": 71.027,
+    "secs": 2.78
+   },
+   {
+    "seg": "close",
+    "at": 74.993,
+    "secs": 5.22
+   },
+   {
+    "seg": "signoff",
+    "at": 81.603,
+    "secs": 3.49
+   }
+  ]
+ },
+ "frame_scan": {
+  "pieces_scanned": 4,
+  "pieces_reused": 14
+ },
+ "sparse_signoff_exempt": true,
+ "sparse_longest": 0.13,
+ "sparse_at": 1.97,
+ "fill_min": 0.005,
+ "format": "1080x1920",
+ "blank_frames": [],
+ "blank_count": 0,
+ "longest_frozen": 1.87,
+ "frozen_at": 3.37,
+ "thumb_vs_opening": 2.22,
+ "polish": [],
+ "fails": []
+}

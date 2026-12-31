@@ -1,0 +1,1369 @@
+{
+ "total": 86.591,
+ "beats_total": 131,
+ "bt": 0.661,
+ "b0": 0.465,
+ "stack": [
+  270,
+  1310
+ ],
+ "x0": 60,
+ "w": 800,
+ "opening": {
+  "end": 5.288,
+  "thumb_t": 4.988,
+  "hook_in": 2.692,
+  "hook_text": "One story. 13 reports."
+ },
+ "segs": {
+  "b0": {
+   "start": 0.0,
+   "vs": 1.322,
+   "end": 5.288,
+   "secs": 3.415,
+   "beats_at": 0
+  },
+  "facts": {
+   "start": 5.288,
+   "vs": 5.588,
+   "end": 37.677,
+   "secs": 31.522,
+   "beats_at": 8
+  },
+  "cards": {
+   "start": 37.677,
+   "vs": 37.977,
+   "end": 46.931,
+   "secs": 8.313,
+   "beats_at": 57
+  },
+  "turn": {
+   "start": 46.931,
+   "vs": 47.231,
+   "end": 54.863,
+   "secs": 6.793,
+   "beats_at": 71
+  },
+  "v1": {
+   "start": 54.863,
+   "vs": 54.863,
+   "end": 58.829,
+   "secs": 3.4,
+   "beats_at": 83
+  },
+  "answer": {
+   "start": 58.829,
+   "vs": 59.129,
+   "end": 70.727,
+   "secs": 10.585,
+   "beats_at": 89
+  },
+  "count": {
+   "start": 70.727,
+   "vs": 71.027,
+   "end": 74.693,
+   "secs": 2.78,
+   "beats_at": 107
+  },
+  "close": {
+   "start": 74.693,
+   "vs": 74.993,
+   "end": 81.303,
+   "secs": 5.224,
+   "beats_at": 113
+  },
+  "signoff": {
+   "start": 81.303,
+   "vs": 81.603,
+   "end": 86.591,
+   "secs": 3.487,
+   "beats_at": 123
+  }
+ },
+ "beats": [
+  {
+   "id": "facts",
+   "start": 5.288,
+   "end": 37.677,
+   "items": [
+    {
+     "tin": 5.288,
+     "tout": 17.369,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "Donald Trump is the president. He said on Dec. 22 that he would decide on Iran if it did not \u201cvirtually surrender,\u201d and that there was \u201cno immediate plan.\u201d",
+     "cite": ""
+    },
+    {
+     "tin": 5.288,
+     "tout": 17.369,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "JD Vance is the vice president. He co-wrote a letter this month urging Iran to resume talks. After the midterm elections he wrote, \u201cThe reason we lost is the war.\u201d",
+     "cite": ""
+    },
+    {
+     "tin": 5.288,
+     "tout": 17.369,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "Scott Bessent is the Treasury secretary and leads the effort to isolate Iran\u2019s economy. He is among those asking if new strikes would raise energy prices.",
+     "cite": ""
+    },
+    {
+     "kind": "clip",
+     "name": "lincoln",
+     "dir": "footage/01-lincoln",
+     "tin": 11.702,
+     "tout": 13.024,
+     "from": 0.0,
+     "n": 41,
+     "label": "US carrier, March 2026",
+     "source": "US Navy",
+     "bite": false,
+     "fx": "none",
+     "center": false
+    },
+    {
+     "tin": 17.369,
+     "tout": 28.205,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "Abbas Araghchi is Iran\u2019s foreign minister. He said on Dec. 31 that Iran was \u201cready for war\u201d and that it was serious about a diplomatic end to the war.",
+     "cite": ""
+    },
+    {
+     "tin": 17.369,
+     "tout": 28.205,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "On Dec. 22 Trump said there was \u201cno immediate plan\u201d to strike Iran. On Dec. 30 senior officials met at his Mar-a-Lago home to discuss what a return to major combat might look like.",
+     "cite": ""
+    },
+    {
+     "kind": "clip",
+     "name": "doha",
+     "dir": "footage/02-doha",
+     "tin": 21.617,
+     "tout": 22.939,
+     "from": 0.0,
+     "n": 41,
+     "label": "Abbas Araghchi, Dec. 5",
+     "source": "Al Jazeera",
+     "bite": false,
+     "fx": "none",
+     "center": false
+    },
+    {
+     "tin": 28.205,
+     "tout": 37.977,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "Two U.S. officials said on Dec. 30 that Trump was weighing a return to major combat against Iran within days. No decision had been made, a U.S. official said.",
+     "cite": ""
+    },
+    {
+     "tin": 28.205,
+     "tout": 37.977,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "A U.S. official told Axios that the aim of new strikes would be to \u201ctry and get the Iranians back to the negotiating table.\u201d",
+     "cite": ""
+    },
+    {
+     "tin": 28.205,
+     "tout": 37.977,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "Brent crude, the main world oil price, rose more than 6 percent on Thursday, Dec. 31, to around $90 a barrel, on reports that Trump was considering new strikes.",
+     "cite": ""
+    },
+    {
+     "kind": "clip",
+     "name": "podium",
+     "dir": "footage/03-podium",
+     "tin": 34.176,
+     "tout": 35.498,
+     "from": 0.0,
+     "n": 41,
+     "label": "Mar-a-Lago, Dec. 28",
+     "source": "CBS News",
+     "bite": false,
+     "fx": "none",
+     "center": false
+    }
+   ],
+   "who": 4
+  },
+  {
+   "id": "cards",
+   "start": 37.677,
+   "end": 46.931,
+   "items": [
+    {
+     "tin": 37.677,
+     "tout": 46.931,
+     "fx": "up",
+     "center": false,
+     "kind": "strip",
+     "html": "How hot it ran"
+    },
+    {
+     "tin": 37.677,
+     "tout": 46.931,
+     "fx": "up",
+     "center": false,
+     "kind": "img",
+     "name": "beast",
+     "src": "beast.png",
+     "w": 800,
+     "h": 290.0,
+     "crop": 0.0,
+     "hls": [
+      {
+       "kind": "u",
+       "x": 184.4,
+       "y": 150.1,
+       "w": 124.7,
+       "h": 44.2,
+       "t": 40.052
+      },
+      {
+       "kind": "u",
+       "x": 233.8,
+       "y": 209.7,
+       "w": 98.7,
+       "h": 44.2,
+       "t": 40.937
+      }
+     ],
+     "minfont": 33.8,
+     "src_w": 1600
+    },
+    {
+     "tin": 41.841,
+     "tout": 46.931,
+     "fx": "up",
+     "center": false,
+     "kind": "img",
+     "name": "bb",
+     "src": "bb.png",
+     "w": 800,
+     "h": 328.0,
+     "crop": 0.0,
+     "hls": [],
+     "minfont": 33.8,
+     "src_w": 1600
+    },
+    {
+     "tin": 44.205,
+     "tout": 46.931,
+     "fx": "up",
+     "center": false,
+     "kind": "img",
+     "name": "fox",
+     "src": "fox.png",
+     "w": 800,
+     "h": 328.0,
+     "crop": 0.0,
+     "hls": [],
+     "minfont": 33.8,
+     "src_w": 1600
+    }
+   ]
+  },
+  {
+   "id": "turn",
+   "start": 46.931,
+   "end": 54.863,
+   "items": [
+    {
+     "tin": 46.931,
+     "tout": 51.268,
+     "fx": "up",
+     "center": false,
+     "kind": "strip",
+     "html": "From Breitbart\u2019s report alone, you\u2019d think"
+    },
+    {
+     "tin": 46.931,
+     "tout": 51.268,
+     "fx": "up",
+     "center": false,
+     "kind": "quote",
+     "html": "try and get the Iranians back to the negotiating table",
+     "cite": ""
+    },
+    {
+     "kind": "clip",
+     "name": "launch",
+     "dir": "footage/04-launch",
+     "tin": 51.362,
+     "tout": 54.863,
+     "from": 0.0,
+     "n": 107,
+     "label": "Tomahawk launch, March 2026",
+     "source": "US Navy",
+     "bite": false,
+     "fx": "none",
+     "center": false
+    }
+   ]
+  },
+  {
+   "id": "v1",
+   "start": 54.863,
+   "end": 58.829,
+   "items": [
+    {
+     "kind": "clip",
+     "name": "final",
+     "dir": "footage/05-final",
+     "tin": 54.863,
+     "tout": 58.829,
+     "from": 0.0,
+     "n": 120,
+     "label": "Donald Trump, Dec. 28",
+     "source": "CBS News",
+     "bite": true,
+     "fx": "none",
+     "center": false
+    }
+   ]
+  },
+  {
+   "id": "answer",
+   "start": 58.829,
+   "end": 70.727,
+   "items": [
+    {
+     "tin": 58.829,
+     "tout": 68.456,
+     "fx": "none",
+     "center": false,
+     "kind": "quote",
+     "html": "Trump\u2019s advisers are divided. Some officials say there is no reason to believe more bombing would bring Iran to talks or stop its attacks on ships near the Strait of Hormuz.",
+     "cite": ""
+    },
+    {
+     "kind": "clip",
+     "name": "smoke",
+     "dir": "footage/06-smoke",
+     "tin": 63.26,
+     "tout": 63.921,
+     "from": 0.0,
+     "n": 21,
+     "label": "Missile launch, Feb. 28",
+     "source": "US Central Command",
+     "bite": false,
+     "fx": "none",
+     "center": false
+    },
+    {
+     "tin": 68.456,
+     "tout": 70.727,
+     "fx": "up",
+     "center": false,
+     "kind": "stat",
+     "html": "0 of 13",
+     "label": "reports give both"
+    }
+   ]
+  },
+  {
+   "id": "count",
+   "start": 70.727,
+   "end": 74.693,
+   "items": [
+    {
+     "tin": 70.727,
+     "tout": 74.693,
+     "fx": "up",
+     "center": false,
+     "kind": "strip",
+     "html": "5 of 13 reports played something down"
+    },
+    {
+     "tin": 70.727,
+     "tout": 74.693,
+     "fx": "up",
+     "center": false,
+     "kind": "stat",
+     "html": "5 of 13",
+     "label": "played something down"
+    }
+   ]
+  },
+  {
+   "id": "close",
+   "start": 74.693,
+   "end": 81.303,
+   "items": [
+    {
+     "kind": "clip",
+     "name": "jets",
+     "dir": "footage/07-jets",
+     "tin": 74.693,
+     "tout": 77.802,
+     "from": 0.0,
+     "n": 95,
+     "label": "US carrier, Feb. 28",
+     "source": "US Central Command",
+     "bite": false,
+     "fx": "none",
+     "center": false
+    }
+   ]
+  }
+ ],
+ "facts_required": true,
+ "length_waiver": null,
+ "polish_required": true,
+ "payoff": {
+  "lines": [
+   "The aim: talks.",
+   "No report",
+   "says how."
+  ],
+  "hot": 2,
+  "tin": 79.857,
+  "tout": 81.303
+ },
+ "echo": {
+  "html": "No report we read explains how new strikes would bring Iran to talks.",
+  "cite": "Litmus Deep Dive, Dec. 31",
+  "tin": 76.665,
+  "tout": 81.303
+ },
+ "signoff": {
+  "start": 81.303,
+  "tag": 84.376,
+  "url": 81.553,
+  "dot": 82.656,
+  "follow": 83.711,
+  "facts": 84.667
+ },
+ "captions": [
+  {
+   "a": 5.588,
+   "b": 37.11,
+   "t": "Last week, President Trump said there was no immediate plan. Vice President Vance says the war cost them the midterms. Scott Bessent leads the push to isolate Iran's economy. Iran's foreign minister, Abbas Araghchi, says Iran is ready for war, and serious about ending it. On Wednesday, officials met at Trump's home, Mar-a-Lago. He was weighing major combat within days. Nothing was decided. One US official says the aim is to get Iran back to the negotiating table.",
+   "w": [
+    [
+     "Last",
+     5.588,
+     5.929
+    ],
+    [
+     "week,",
+     5.929,
+     6.338
+    ],
+    [
+     "President",
+     6.553,
+     7.115
+    ],
+    [
+     "Trump",
+     7.115,
+     7.452
+    ],
+    [
+     "said",
+     7.452,
+     7.733
+    ],
+    [
+     "there",
+     7.733,
+     8.07
+    ],
+    [
+     "was",
+     8.07,
+     8.295
+    ],
+    [
+     "no",
+     8.295,
+     8.463
+    ],
+    [
+     "immediate",
+     8.463,
+     9.025
+    ],
+    [
+     "plan.",
+     9.025,
+     9.362
+    ],
+    [
+     "Vice",
+     9.8,
+     10.083
+    ],
+    [
+     "President",
+     10.083,
+     10.649
+    ],
+    [
+     "Vance",
+     10.649,
+     10.989
+    ],
+    [
+     "says",
+     10.989,
+     11.272
+    ],
+    [
+     "the",
+     11.272,
+     11.499
+    ],
+    [
+     "war",
+     11.499,
+     11.725
+    ],
+    [
+     "cost",
+     11.725,
+     12.008
+    ],
+    [
+     "them",
+     12.008,
+     12.291
+    ],
+    [
+     "the",
+     12.291,
+     12.518
+    ],
+    [
+     "midterms.",
+     12.518,
+     13.084
+    ],
+    [
+     "Scott",
+     13.503,
+     13.872
+    ],
+    [
+     "Bessent",
+     13.872,
+     14.364
+    ],
+    [
+     "leads",
+     14.364,
+     14.732
+    ],
+    [
+     "the",
+     14.732,
+     14.978
+    ],
+    [
+     "push",
+     14.978,
+     15.285
+    ],
+    [
+     "to",
+     15.285,
+     15.47
+    ],
+    [
+     "isolate",
+     15.47,
+     15.962
+    ],
+    [
+     "Iran's",
+     15.962,
+     16.392
+    ],
+    [
+     "economy.",
+     16.392,
+     16.945
+    ],
+    [
+     "Iran's",
+     17.502,
+     17.969
+    ],
+    [
+     "foreign",
+     17.969,
+     18.502
+    ],
+    [
+     "minister,",
+     18.502,
+     19.169
+    ],
+    [
+     "Abbas",
+     19.169,
+     19.569
+    ],
+    [
+     "Araghchi,",
+     19.569,
+     20.236
+    ],
+    [
+     "says",
+     20.236,
+     20.569
+    ],
+    [
+     "Iran",
+     20.569,
+     20.903
+    ],
+    [
+     "is",
+     20.903,
+     21.103
+    ],
+    [
+     "ready",
+     21.103,
+     21.503
+    ],
+    [
+     "for",
+     21.503,
+     21.77
+    ],
+    [
+     "war,",
+     21.77,
+     22.103
+    ],
+    [
+     "and",
+     22.103,
+     22.37
+    ],
+    [
+     "serious",
+     22.37,
+     22.903
+    ],
+    [
+     "about",
+     22.903,
+     23.303
+    ],
+    [
+     "ending",
+     23.303,
+     23.77
+    ],
+    [
+     "it.",
+     23.77,
+     24.037
+    ],
+    [
+     "On",
+     24.583,
+     24.751
+    ],
+    [
+     "Wednesday,",
+     24.751,
+     25.367
+    ],
+    [
+     "officials",
+     25.585,
+     26.131
+    ],
+    [
+     "met",
+     26.131,
+     26.349
+    ],
+    [
+     "at",
+     26.349,
+     26.512
+    ],
+    [
+     "Trump's",
+     26.512,
+     26.949
+    ],
+    [
+     "home,",
+     26.949,
+     27.276
+    ],
+    [
+     "Mar-a-Lago.",
+     27.276,
+     27.931
+    ],
+    [
+     "He",
+     28.289,
+     28.467
+    ],
+    [
+     "was",
+     28.467,
+     28.705
+    ],
+    [
+     "weighing",
+     28.705,
+     29.239
+    ],
+    [
+     "major",
+     29.239,
+     29.596
+    ],
+    [
+     "combat",
+     29.596,
+     30.012
+    ],
+    [
+     "within",
+     30.012,
+     30.428
+    ],
+    [
+     "days.",
+     30.428,
+     30.784
+    ],
+    [
+     "Nothing",
+     31.08,
+     31.52
+    ],
+    [
+     "was",
+     31.52,
+     31.741
+    ],
+    [
+     "decided.",
+     31.741,
+     32.236
+    ],
+    [
+     "One",
+     32.612,
+     32.852
+    ],
+    [
+     "US",
+     32.852,
+     33.032
+    ],
+    [
+     "official",
+     33.032,
+     33.572
+    ],
+    [
+     "says",
+     33.572,
+     33.871
+    ],
+    [
+     "the",
+     33.871,
+     34.111
+    ],
+    [
+     "aim",
+     34.111,
+     34.351
+    ],
+    [
+     "is",
+     34.351,
+     34.531
+    ],
+    [
+     "to",
+     34.531,
+     34.711
+    ],
+    [
+     "get",
+     34.711,
+     34.951
+    ],
+    [
+     "Iran",
+     34.951,
+     35.251
+    ],
+    [
+     "back",
+     35.251,
+     35.551
+    ],
+    [
+     "to",
+     35.551,
+     35.731
+    ],
+    [
+     "the",
+     35.731,
+     35.971
+    ],
+    [
+     "negotiating",
+     35.971,
+     36.69
+    ],
+    [
+     "table.",
+     36.69,
+     37.11
+    ]
+   ]
+  },
+  {
+   "a": 37.977,
+   "b": 46.29,
+   "t": "Hot: The Daily Beast, goons and plots. Warm: Raw Story. Calm: Fox News.",
+   "w": [
+    [
+     "Hot:",
+     37.977,
+     38.392
+    ],
+    [
+     "The",
+     38.822,
+     39.06
+    ],
+    [
+     "Daily",
+     39.06,
+     39.416
+    ],
+    [
+     "Beast,",
+     39.416,
+     39.832
+    ],
+    [
+     "goons",
+     40.052,
+     40.583
+    ],
+    [
+     "and",
+     40.583,
+     40.937
+    ],
+    [
+     "plots.",
+     40.937,
+     41.556
+    ],
+    [
+     "Warm:",
+     42.041,
+     42.671
+    ],
+    [
+     "Raw",
+     43.004,
+     43.337
+    ],
+    [
+     "Story.",
+     43.337,
+     43.921
+    ],
+    [
+     "Calm:",
+     44.405,
+     44.999
+    ],
+    [
+     "Fox",
+     45.347,
+     45.724
+    ],
+    [
+     "News.",
+     45.724,
+     46.29
+    ]
+   ]
+  },
+  {
+   "a": 47.231,
+   "b": 54.024,
+   "t": "Read only Breitbart's report on Israel's high alert, and you'd miss the doubts inside Trump's own team.",
+   "w": [
+    [
+     "Read",
+     47.231,
+     47.547
+    ],
+    [
+     "only",
+     47.547,
+     47.863
+    ],
+    [
+     "Breitbart's",
+     47.863,
+     48.621
+    ],
+    [
+     "report",
+     48.621,
+     49.063
+    ],
+    [
+     "on",
+     49.063,
+     49.252
+    ],
+    [
+     "Israel's",
+     49.252,
+     49.821
+    ],
+    [
+     "high",
+     49.821,
+     50.137
+    ],
+    [
+     "alert,",
+     50.137,
+     50.579
+    ],
+    [
+     "and",
+     50.845,
+     51.094
+    ],
+    [
+     "you'd",
+     51.094,
+     51.468
+    ],
+    [
+     "miss",
+     51.468,
+     51.78
+    ],
+    [
+     "the",
+     51.78,
+     52.029
+    ],
+    [
+     "doubts",
+     52.029,
+     52.466
+    ],
+    [
+     "inside",
+     52.466,
+     52.902
+    ],
+    [
+     "Trump's",
+     52.902,
+     53.401
+    ],
+    [
+     "own",
+     53.401,
+     53.65
+    ],
+    [
+     "team.",
+     53.65,
+     54.024
+    ]
+   ]
+  },
+  {
+   "a": 54.863,
+   "b": 58.263,
+   "t": "And Iran is in its final period.",
+   "w": [
+    [
+     "And",
+     54.863,
+     55.275
+    ],
+    [
+     "Iran",
+     55.275,
+     55.79
+    ],
+    [
+     "is",
+     55.79,
+     56.099
+    ],
+    [
+     "in",
+     56.099,
+     56.408
+    ],
+    [
+     "its",
+     56.408,
+     56.821
+    ],
+    [
+     "final",
+     56.821,
+     57.439
+    ],
+    [
+     "period.",
+     57.439,
+     58.263
+    ]
+   ]
+  },
+  {
+   "a": 59.129,
+   "b": 69.714,
+   "t": "But some of Trump's own officials say there is no reason to believe more bombing would bring Iran to talks. And not one of the reports we read gives both the aim and that doubt.",
+   "w": [
+    [
+     "But",
+     59.129,
+     59.347
+    ],
+    [
+     "some",
+     59.347,
+     59.62
+    ],
+    [
+     "of",
+     59.62,
+     59.784
+    ],
+    [
+     "Trump's",
+     59.784,
+     60.22
+    ],
+    [
+     "own",
+     60.22,
+     60.439
+    ],
+    [
+     "officials",
+     60.439,
+     60.984
+    ],
+    [
+     "say",
+     60.984,
+     61.202
+    ],
+    [
+     "there",
+     61.202,
+     61.53
+    ],
+    [
+     "is",
+     61.53,
+     61.694
+    ],
+    [
+     "no",
+     61.694,
+     61.857
+    ],
+    [
+     "reason",
+     61.857,
+     62.239
+    ],
+    [
+     "to",
+     62.239,
+     62.403
+    ],
+    [
+     "believe",
+     62.403,
+     62.839
+    ],
+    [
+     "more",
+     62.839,
+     63.112
+    ],
+    [
+     "bombing",
+     63.112,
+     63.549
+    ],
+    [
+     "would",
+     63.549,
+     63.876
+    ],
+    [
+     "bring",
+     63.876,
+     64.204
+    ],
+    [
+     "Iran",
+     64.204,
+     64.476
+    ],
+    [
+     "to",
+     64.476,
+     64.64
+    ],
+    [
+     "talks.",
+     64.64,
+     65.022
+    ],
+    [
+     "And",
+     65.471,
+     65.713
+    ],
+    [
+     "not",
+     65.713,
+     65.956
+    ],
+    [
+     "one",
+     65.956,
+     66.198
+    ],
+    [
+     "of",
+     66.198,
+     66.38
+    ],
+    [
+     "the",
+     66.38,
+     66.623
+    ],
+    [
+     "reports",
+     66.623,
+     67.108
+    ],
+    [
+     "we",
+     67.108,
+     67.289
+    ],
+    [
+     "read",
+     67.289,
+     67.593
+    ],
+    [
+     "gives",
+     67.593,
+     67.956
+    ],
+    [
+     "both",
+     67.956,
+     68.259
+    ],
+    [
+     "the",
+     68.259,
+     68.502
+    ],
+    [
+     "aim",
+     68.502,
+     68.744
+    ],
+    [
+     "and",
+     68.744,
+     68.987
+    ],
+    [
+     "that",
+     68.987,
+     69.29
+    ],
+    [
+     "doubt.",
+     69.29,
+     69.714
+    ]
+   ]
+  },
+  {
+   "a": 71.027,
+   "b": 73.807,
+   "t": "Five of thirteen played something down.",
+   "w": [
+    [
+     "Five",
+     71.027,
+     71.374
+    ],
+    [
+     "of",
+     71.374,
+     71.583
+    ],
+    [
+     "thirteen",
+     71.583,
+     72.209
+    ],
+    [
+     "played",
+     72.209,
+     72.695
+    ],
+    [
+     "something",
+     72.695,
+     73.39
+    ],
+    [
+     "down.",
+     73.39,
+     73.807
+    ]
+   ]
+  },
+  {
+   "a": 74.993,
+   "b": 79.857,
+   "t": "So the strikes are meant to restart talks. No report we read explains",
+   "w": [
+    [
+     "So",
+     74.993,
+     75.172
+    ],
+    [
+     "the",
+     75.172,
+     75.411
+    ],
+    [
+     "strikes",
+     75.411,
+     75.888
+    ],
+    [
+     "are",
+     75.888,
+     76.127
+    ],
+    [
+     "meant",
+     76.127,
+     76.485
+    ],
+    [
+     "to",
+     76.485,
+     76.665
+    ],
+    [
+     "restart",
+     76.665,
+     77.142
+    ],
+    [
+     "talks.",
+     77.142,
+     77.56
+    ],
+    [
+     "No",
+     77.913,
+     78.129
+    ],
+    [
+     "report",
+     78.129,
+     78.633
+    ],
+    [
+     "we",
+     78.633,
+     78.849
+    ],
+    [
+     "read",
+     78.849,
+     79.209
+    ],
+    [
+     "explains",
+     79.209,
+     79.857
+    ]
+   ]
+  }
+ ],
+ "captions_from": 5.288,
+ "faces": [
+  {
+   "name": "Donald Trump",
+   "src": "faces/trump.jpg"
+  },
+  {
+   "name": "JD Vance",
+   "src": "faces/vance.jpg"
+  },
+  {
+   "name": "Scott Bessent",
+   "src": "faces/bessent.jpg"
+  },
+  {
+   "name": "Abbas Araghchi",
+   "src": "faces/araghchi.jpg"
+  }
+ ]
+}

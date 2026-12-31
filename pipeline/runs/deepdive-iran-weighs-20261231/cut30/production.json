@@ -1,0 +1,222 @@
+{
+ "id": "deepdive-iran-weighs-dd30-2026-12-31",
+ "date": "2026-12-31",
+ "played_down": {
+  "n": 5,
+  "of": 13
+ },
+ "title": {
+  "lines": [
+   "Is Trump about",
+   "to strike Iran",
+   "again?"
+  ]
+ },
+ "event": {
+  "terms": [
+   "Iran",
+   "Mar-a-Lago"
+  ],
+  "why": "get Iran back to the negotiating table"
+ },
+ "page": {
+  "html": "/tmp/dd/dd-filled.html"
+ },
+ "graphics": {
+  "beast": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "The Daily Beast",
+    "heat": 3.5,
+    "headline": "Trump *Goons* in Conflict as President *Plots* His Next War Move"
+   }
+  },
+  "bb": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "Raw Story",
+    "heat": 2.1,
+    "headline": "Trump 'trapped himself' in 'self-made crisis' as insiders split over risky gamble"
+   }
+  },
+  "fox": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "Fox News",
+    "heat": 1.0,
+    "headline": "Trump convenes national security meeting at Mar-a-Lago to weigh Iran move"
+   }
+  }
+ },
+ "beats": [
+  {
+   "id": "b0",
+   "line": "Is Trump about to strike Iran again?"
+  },
+  {
+   "id": "b1",
+   "line": "Litmus read 13 reports: hot Daily Beast, calm Fox News.",
+   "show": [
+    {
+     "stat": "13 reports",
+     "label": "read",
+     "in": "start",
+     "out": "hot-0.1"
+    },
+    {
+     "g": "beast",
+     "in": "hot-0.1",
+     "out": "end",
+     "hl": [
+      {
+       "p": "Goons",
+       "on": "beast",
+       "kind": "u"
+      },
+      {
+       "p": "Plots",
+       "on": "beast",
+       "kind": "u"
+      }
+     ]
+    },
+    {
+     "g": "bb",
+     "in": "beast+0.4",
+     "out": "end"
+    },
+    {
+     "g": "fox",
+     "in": "calm-0.1",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "v1",
+   "bite": "noplan",
+   "line": "There's no immediate plan. I'm not looking for anything immediate."
+  },
+  {
+   "id": "b2",
+   "line": "Five of 13 played something down. Trump's own team is split.",
+   "show": [
+    {
+     "strip": "5 of 13 reports played something down",
+     "in": "start",
+     "out": "trump's-0.2"
+    },
+    {
+     "stat": "5 of 13",
+     "label": "played something down",
+     "in": "start",
+     "out": "trump's-0.2"
+    }
+   ]
+  }
+ ],
+ "footage": {
+  "noplan": {
+   "clip": "/home/user/litmus-meter/pipeline/runs/deepdive-iran-weighs-20261231/cut30/noplan-clean.mp4",
+   "url": "https://www.nbcnews.com/video/shorts/trump-and-eisenkot-discuss-iran-at-mar-a-lago-meeting-275770437965",
+   "source": "NBC News",
+   "start": 0.0,
+   "secs": 3.3,
+   "label": "Donald Trump, Dec. 22",
+   "crop": [
+    1080,
+    1920,
+    0,
+    0
+   ],
+   "caption": "There's no immediate plan. I'm not looking for anything immediate."
+  }
+ },
+ "closing": {
+  "beat": "b2",
+  "payoff": {
+   "lines": [
+    "Not decided.",
+    "His own team",
+    "is split."
+   ],
+   "hot": 2,
+   "in": "trump's-0.2"
+  },
+  "echo": {
+   "text": "Trump’s advisers are divided.",
+   "cite": "Litmus Deep Dive, Dec. 31",
+   "in": "trump's+0.1"
+  }
+ },
+ "signoff": {
+  "line": "Should Donald Trump strike Iran again?"
+ },
+ "tiktok_caption": {
+  "text": "Donald Trump, Dec. 28: \"Iran is in its final period.\" Six days earlier: \"There's no immediate plan.\" 5 of 13 reports played something down. Full story: litmusreport.com",
+  "hashtags": [
+   "#Iran",
+   "#Trump",
+   "#News"
+  ]
+ },
+ "thumbnail": {
+  "cards": [
+   {
+    "outlet": "The Daily Beast",
+    "heat": 3.5,
+    "headline": "Trump *Goons* in Conflict as President *Plots* His Next War Move"
+   },
+   {
+    "outlet": "Fox News",
+    "heat": 1.0,
+    "headline": "Trump convenes national security meeting at Mar-a-Lago to weigh Iran move"
+   }
+  ],
+  "hook": "One story. 13 reports.",
+  "punch": {
+   "kind": "hook",
+   "why": "the franchise line Max asked for (12-18): one story, many reports; 13 reports on the page"
+  },
+  "theme": "teal",
+  "faces": [
+   {
+    "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-iran-weighs-20261231/donald-trump.jpg",
+    "name": "Donald Trump"
+   },
+   {
+    "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-iran-weighs-20261231/Abbas-Araghchi.jpg",
+    "name": "Abbas Araghchi"
+   }
+  ]
+ },
+ "cold_open": {
+  "clip": "/home/user/litmus-meter/pipeline/runs/deepdive-iran-weighs-20261231/cut30/co-final.mp4",
+  "start": 0,
+  "secs": 3.45,
+  "label": "Donald Trump, Dec. 28",
+  "source": "CBS News",
+  "caption": "And Iran is in its final period."
+ },
+ "people": [
+  {
+   "name": "Donald Trump",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-iran-weighs-20261231/donald-trump.jpg",
+   "name_card": true
+  }
+ ],
+ "format": "dd30",
+ "tiktok_cover": {
+  "tag": "Daily Deep Dive",
+  "layout": "quote",
+  "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-iran-weighs-20261231/cut30/trump-dec28.jpg",
+  "name": "Donald Trump",
+  "role": "on Iran, Dec. 28",
+  "quote": "Iran is in its final period",
+  "said": "And Iran is in its final period.",
+  "ground": "ink"
+ }
+}

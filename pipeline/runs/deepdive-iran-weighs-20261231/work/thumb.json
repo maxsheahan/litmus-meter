@@ -1,0 +1,36 @@
+{
+ "layout": "headlines",
+ "theme": "teal",
+ "lines": [
+  "Trump may hit",
+  "Iran again.",
+  "Would it work?"
+ ],
+ "cards": [
+  {
+   "outlet": "The Daily Beast",
+   "heat": 3.5,
+   "headline": "Trump *Goons* in Conflict as President *Plots* His Next War Move"
+  },
+  {
+   "outlet": "Fox News",
+   "heat": 1,
+   "headline": "Trump convenes national security meeting at Mar-a-Lago to weigh Iran move"
+  }
+ ],
+ "hook": "One story. 13 reports.",
+ "faces": [
+  {
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-iran-weighs-20261231/donald-trump.jpg",
+   "name": "Donald Trump"
+  },
+  {
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-iran-weighs-20261231/Abbas-Araghchi.jpg",
+   "name": "Abbas Araghchi"
+  }
+ ],
+ "punch": {
+  "kind": "hook",
+  "why": "the franchise line Max asked for (12-18): one story, many reports; 13 reports on the page"
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "mix": {
+  "out": "/home/user/litmus-meter/pipeline/runs/deepdive-iran-weighs-20261231/cut30/work/final.mp4",
+  "secs": 25.77,
+  "lufs": -14.8,
+  "true_peak": -2.4,
+  "vo": [
+   {
+    "seg": "b0",
+    "at": 1.322,
+    "secs": 2.55
+   },
+   {
+    "seg": "b1",
+    "at": 4.927,
+    "secs": 5.26
+   },
+   {
+    "seg": "v1",
+    "at": 11.237,
+    "secs": 3.3
+   },
+   {
+    "seg": "b2",
+    "at": 15.503,
+    "secs": 4.87
+   },
+   {
+    "seg": "signoff",
+    "at": 21.452,
+    "secs": 2.57
+   }
+  ]
+ },
+ "frame_scan": {
+  "pieces_scanned": 2,
+  "pieces_reused": 4
+ },
+ "sparse_signoff_exempt": true,
+ "sparse_longest": 0.4,
+ "sparse_at": 18.37,
+ "fill_min": 0.005,
+ "format": "1080x1920",
+ "blank_frames": [],
+ "blank_count": 0,
+ "longest_frozen": 2.03,
+ "frozen_at": 19.1,
+ "thumb_vs_opening": 2.15,
+ "polish": [],
+ "fails": []
+}

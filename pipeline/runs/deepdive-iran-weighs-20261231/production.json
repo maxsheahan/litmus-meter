@@ -1,0 +1,444 @@
+{
+ "id": "deepdive-iran-weighs-2026-12-31",
+ "date": "2026-12-31",
+ "played_down": {
+  "n": 5,
+  "of": 13
+ },
+ "title": {
+  "lines": [
+   "Trump may hit",
+   "Iran again.",
+   "Would it work?"
+  ]
+ },
+ "event": {
+  "terms": [
+   "Iran",
+   "Mar-a-Lago"
+  ],
+  "why": "get Iran back to the negotiating table"
+ },
+ "page": {
+  "html": "/tmp/dd/dd-filled.html"
+ },
+ "graphics": {
+  "beast": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "The Daily Beast",
+    "heat": 3.5,
+    "headline": "Trump *Goons* in Conflict as President *Plots* His Next War Move"
+   }
+  },
+  "bb": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "Raw Story",
+    "heat": 2.1,
+    "headline": "Trump 'trapped himself' in 'self-made crisis' as insiders split over risky gamble"
+   }
+  },
+  "fox": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "Fox News",
+    "heat": 1.0,
+    "headline": "Trump convenes national security meeting at Mar-a-Lago to weigh Iran move"
+   }
+  }
+ },
+ "beats": [
+  {
+   "id": "b0",
+   "line": "Trump may hit Iran again. Would it work?"
+  },
+  {
+   "id": "facts",
+   "who": 4,
+   "line": "Last week, President Trump said there was no immediate plan. Vice President Vance says the war cost them the midterms. Scott Bessent leads the push to isolate Iran's economy. Iran's foreign minister, Abbas Araghchi, says Iran is ready for war, and serious about ending it. On Wednesday, officials met at Trump's home, Mar-a-Lago. He was weighing major combat within days. Nothing was decided. One US official says the aim is to get Iran back to the negotiating table.",
+   "show": [
+    {
+     "quote": "Donald Trump is the president. He said on Dec. 22 that he would decide on Iran if it did not “virtually surrender,” and that there was “no immediate plan.”",
+     "in": "start",
+     "out": "foreign-0.6"
+    },
+    {
+     "quote": "JD Vance is the vice president. He co-wrote a letter this month urging Iran to resume talks. After the midterm elections he wrote, “The reason we lost is the war.”",
+     "in": "start",
+     "out": "foreign-0.6"
+    },
+    {
+     "quote": "Scott Bessent is the Treasury secretary and leads the effort to isolate Iran’s economy. He is among those asking if new strikes would raise energy prices.",
+     "in": "start",
+     "out": "foreign-0.6"
+    },
+    {
+     "v": "lincoln",
+     "in": "war-0.1",
+     "out": "war+1.3"
+    },
+    {
+     "quote": "Abbas Araghchi is Iran’s foreign minister. He said on Dec. 31 that Iran was “ready for war” and that it was serious about a diplomatic end to the war.",
+     "in": "foreign-0.6",
+     "out": "weighing-0.5"
+    },
+    {
+     "quote": "On Dec. 22 Trump said there was “no immediate plan” to strike Iran. On Dec. 30 senior officials met at his Mar-a-Lago home to discuss what a return to major combat might look like.",
+     "in": "foreign-0.6",
+     "out": "weighing-0.5"
+    },
+    {
+     "v": "doha",
+     "in": "serious-0.6",
+     "out": "serious+0.6"
+    },
+    {
+     "quote": "Two U.S. officials said on Dec. 30 that Trump was weighing a return to major combat against Iran within days. No decision had been made, a U.S. official said.",
+     "in": "weighing-0.5",
+     "out": "end+0.3"
+    },
+    {
+     "quote": "A U.S. official told Axios that the aim of new strikes would be to “try and get the Iranians back to the negotiating table.”",
+     "in": "weighing-0.5",
+     "out": "end+0.3"
+    },
+    {
+     "quote": "Brent crude, the main world oil price, rose more than 6 percent on Thursday, Dec. 31, to around $90 a barrel, on reports that Trump was considering new strikes.",
+     "in": "weighing-0.5",
+     "out": "end+0.3"
+    },
+    {
+     "v": "podium",
+     "in": "aim-0.1",
+     "out": "aim+1.1"
+    }
+   ]
+  },
+  {
+   "id": "cards",
+   "line": "Hot: The Daily Beast, goons and plots. Warm: Raw Story. Calm: Fox News.",
+   "show": [
+    {
+     "strip": "How hot it ran",
+     "in": "start",
+     "out": "end"
+    },
+    {
+     "g": "beast",
+     "in": "start",
+     "out": "end",
+     "hl": [
+      {
+       "p": "Goons",
+       "on": "goons",
+       "kind": "u"
+      },
+      {
+       "p": "Plots",
+       "on": "plots",
+       "kind": "u"
+      }
+     ]
+    },
+    {
+     "g": "bb",
+     "in": "warm-0.2",
+     "out": "end"
+    },
+    {
+     "g": "fox",
+     "in": "calm-0.2",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "turn",
+   "line": "Read only Breitbart's report on Israel's high alert, and you'd miss the doubts inside Trump's own team.",
+   "show": [
+    {
+     "strip": "From Breitbart’s report alone, you’d think",
+     "in": "start",
+     "out": "miss-0.2"
+    },
+    {
+     "quote": "try and get the Iranians back to the negotiating table",
+     "in": "start",
+     "out": "miss-0.2"
+    },
+    {
+     "v": "launch",
+     "in": "miss-0.2",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "v1",
+   "bite": "final",
+   "line": "And Iran is in its final period."
+  },
+  {
+   "id": "answer",
+   "line": "But some of Trump's own officials say there is no reason to believe more bombing would bring Iran to talks. And not one of the reports we read gives both the aim and that doubt.",
+   "show": [
+    {
+     "quote": "Trump’s advisers are divided. Some officials say there is no reason to believe more bombing would bring Iran to talks or stop its attacks on ships near the Strait of Hormuz.",
+     "in": "start",
+     "out": "both+0.5"
+    },
+    {
+     "v": "smoke",
+     "in": "bombing-0.1",
+     "out": "bombing+0.8"
+    },
+    {
+     "stat": "0 of 13",
+     "label": "reports give both",
+     "in": "both+0.5",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "count",
+   "line": "Five of thirteen played something down.",
+   "show": [
+    {
+     "strip": "5 of 13 reports played something down",
+     "in": "start",
+     "out": "end"
+    },
+    {
+     "stat": "5 of 13",
+     "label": "played something down",
+     "in": "start",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "close",
+   "line": "So the strikes are meant to restart talks. No report we read explains how.",
+   "show": [
+    {
+     "v": "jets",
+     "in": "start",
+     "out": "no-0.15"
+    }
+   ]
+  }
+ ],
+ "loop": {
+  "question": "b0",
+  "answer": "answer",
+  "holds": [
+   "no reason to believe"
+  ],
+  "held_fact": "Trump’s advisers are divided. Some officials say there is no reason to believe more bombing would bring Iran to talks or stop its attacks on ships near the Strait of Hormuz."
+ },
+ "footage": {
+  "doha": {
+   "clip": "/tmp/ft/aj-doha.mp4",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/5/iran-cant-hit-us-soil-but-it-can-bomb-us-bases-araghchi-at-doha-forum",
+   "source": "Al Jazeera",
+   "start": 24.0,
+   "secs": 2.0,
+   "label": "Abbas Araghchi, Dec. 5",
+   "crop": [
+    456,
+    810,
+    62,
+    0
+   ]
+  },
+  "podium": {
+   "clip": "/tmp/ft/presser28.mp4",
+   "url": "https://www.cbsnews.com/video/trump-rubio-and-other-speak-after-us-strikes-on-cuba-special-report/",
+   "source": "CBS News",
+   "start": 613.7,
+   "secs": 2.0,
+   "label": "Mar-a-Lago, Dec. 28",
+   "crop": [
+    458,
+    814,
+    720,
+    0
+   ]
+  },
+  "lincoln": {
+   "clip": "/tmp/ft/lincoln.mp4",
+   "url": "https://www.dvidshub.net/video/1000075",
+   "source": "US Navy",
+   "start": 2,
+   "secs": 2,
+   "label": "US carrier, March 2026",
+   "crop": [
+    608,
+    1080,
+    60,
+    0
+   ]
+  },
+  "smoke": {
+   "clip": "/tmp/ft/epic1.mp4",
+   "url": "https://www.dvidshub.net/video/997733/us-forces-launch-operation-epic-fury",
+   "source": "US Central Command",
+   "start": 13.0,
+   "secs": 2,
+   "label": "Missile launch, Feb. 28",
+   "crop": [
+    608,
+    1080,
+    700,
+    0
+   ]
+  },
+  "launch": {
+   "clip": "/tmp/ft/tlam.mp4",
+   "url": "https://www.dvidshub.net/video/997765",
+   "source": "US Navy",
+   "start": 30,
+   "secs": 4,
+   "label": "Tomahawk launch, March 2026",
+   "crop": [
+    810,
+    1440,
+    420,
+    0
+   ]
+  },
+  "final": {
+   "clip": "/tmp/ft/presser28.mp4",
+   "url": "https://www.cbsnews.com/video/trump-rubio-and-other-speak-after-us-strikes-on-cuba-special-report/",
+   "source": "CBS News",
+   "start": 626.95,
+   "secs": 3.45,
+   "label": "Donald Trump, Dec. 28",
+   "crop": [
+    458,
+    814,
+    720,
+    0
+   ],
+   "caption": "And Iran is in its final period."
+  },
+  "jets": {
+   "clip": "/tmp/ft/epic1.mp4",
+   "url": "https://www.dvidshub.net/video/997733/us-forces-launch-operation-epic-fury",
+   "source": "US Central Command",
+   "start": 0.4,
+   "secs": 4,
+   "label": "US carrier, Feb. 28",
+   "crop": [
+    608,
+    1080,
+    600,
+    0
+   ]
+  }
+ },
+ "closing": {
+  "beat": "close",
+  "payoff": {
+   "lines": [
+    "The aim: talks.",
+    "No report",
+    "says how."
+   ],
+   "hot": 2,
+   "in": "how"
+  },
+  "echo": {
+   "text": "No report we read explains how new strikes would bring Iran to talks.",
+   "cite": "Litmus Deep Dive, Dec. 31",
+   "in": "restart"
+  }
+ },
+ "signoff": {
+  "line": "litmus report dot com. Follow for the facts."
+ },
+ "tiktok_caption": {
+  "text": "Trump on Iran, Dec. 22: \"There's no immediate plan.\" Eight days later he was weighing major strikes. A U.S. official says the aim is talks. Some of Trump's own officials see no reason to believe it would work. 0 of 13 reports give both the aim and the doubt. Full story: litmusreport.com",
+  "hashtags": [
+   "#Trump",
+   "#Iran",
+   "#Araghchi",
+   "#News"
+  ]
+ },
+ "thumbnail": {
+  "cards": [
+   {
+    "outlet": "The Daily Beast",
+    "heat": 3.5,
+    "headline": "Trump *Goons* in Conflict as President *Plots* His Next War Move"
+   },
+   {
+    "outlet": "Fox News",
+    "heat": 1.0,
+    "headline": "Trump convenes national security meeting at Mar-a-Lago to weigh Iran move"
+   }
+  ],
+  "hook": "One story. 13 reports.",
+  "punch": {
+   "kind": "hook",
+   "why": "the franchise line Max asked for (12-18): one story, many reports; 13 reports on the page"
+  },
+  "theme": "teal",
+  "faces": [
+   {
+    "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-iran-weighs-20261231/donald-trump.jpg",
+    "name": "Donald Trump"
+   },
+   {
+    "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-iran-weighs-20261231/Abbas-Araghchi.jpg",
+    "name": "Abbas Araghchi"
+   }
+  ]
+ },
+ "cold_open": {
+  "clip": "/home/user/litmus-meter/pipeline/runs/deepdive-iran-weighs-20261231/co-noplan.mp4",
+  "start": 0,
+  "secs": 3.3,
+  "label": "Donald Trump, Dec. 22",
+  "source": "NBC News",
+  "caption": "There's no immediate plan. I'm not looking for anything immediate."
+ },
+ "people": [
+  {
+   "name": "Donald Trump",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-iran-weighs-20261231/donald-trump.jpg",
+   "name_card": true
+  },
+  {
+   "name": "JD Vance",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-iran-weighs-20261231/jd-vance.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Scott Bessent",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-iran-weighs-20261231/Scott-Bessent.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Abbas Araghchi",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-iran-weighs-20261231/Abbas-Araghchi.jpg",
+   "name_card": true
+  }
+ ],
+ "tiktok_cover": {
+  "tag": "Daily Deep Dive",
+  "layout": "house",
+  "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-iran-weighs-20261231/trump-dec22-wide.jpg",
+  "name": "Donald Trump",
+  "source": "Dec. 22, on Iran",
+  "quote": "There's no immediate plan",
+  "said": "There's no immediate plan. I'm not looking for anything immediate.",
+  "question": "Would new strikes on Iran work?"
+ }
+}

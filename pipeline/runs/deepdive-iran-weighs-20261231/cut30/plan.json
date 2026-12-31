@@ -1,0 +1,202 @@
+{
+ "hot_quote": {
+  "text": "And Iran is in its final period.",
+  "speaker": "Donald Trump"
+ },
+ "segments": [
+  {
+   "kind": "footage",
+   "source": "cut30/co-final.mp4",
+   "url": "https://www.cbsnews.com/video/trump-rubio-and-other-speak-after-us-strikes-on-cuba-special-report/",
+   "start": 0,
+   "end": 3.45,
+   "hot_quote": true,
+   "av_sync": "PASS",
+   "av_sync_note": "one continuous moment, CBS source 626.95 to 630.40; 4 s uncropped cut from the same start against the whole file"
+  },
+  {
+   "kind": "narration",
+   "text": "Is Trump about to strike Iran again?",
+   "vo": "cut30/vo/b0.wav",
+   "secs": 4.627,
+   "voiced_for_cut": true
+  },
+  {
+   "kind": "narration",
+   "text": "Litmus read 13 reports: hot Daily Beast, calm Fox News.",
+   "vo": "cut30/vo/b1.wav",
+   "secs": 6.61,
+   "voiced_for_cut": true
+  },
+  {
+   "kind": "footage",
+   "source": "cut30/noplan-clean.mp4",
+   "url": "https://www.nbcnews.com/video/shorts/trump-and-eisenkot-discuss-iran-at-mar-a-lago-meeting-275770437965",
+   "start": 0,
+   "end": 3.3,
+   "av_sync": "PASS",
+   "av_sync_note": "one continuous moment, NBC source 23.42 to 26.72, last frame held 0.6 s so the source's own white flash is not shown; 3.6 s uncropped cut from the same start"
+  },
+  {
+   "kind": "narration",
+   "text": "Five of 13 played something down. Trump's own team is split.",
+   "vo": "cut30/vo/b2.wav",
+   "secs": 5.949,
+   "voiced_for_cut": true
+  },
+  {
+   "kind": "narration",
+   "text": "Should Donald Trump strike Iran again?",
+   "vo": "cut30/vo/signoff.wav",
+   "secs": 4.627,
+   "voiced_for_cut": true
+  }
+ ],
+ "beats": [
+  {
+   "id": "cold_open",
+   "kind": "on_camera",
+   "footage": true,
+   "quotes": [
+    "Donald Trump: And Iran is in its final period."
+   ],
+   "speakers": [
+    "Donald Trump"
+   ]
+  },
+  {
+   "id": "title",
+   "text": "Is Trump about to strike Iran again?",
+   "voiced": true
+  },
+  {
+   "id": "framing",
+   "line": "Litmus read 13 reports."
+  },
+  {
+   "id": "heat_cards",
+   "cards": [
+    {
+     "outlet": "The Daily Beast",
+     "lean": "left",
+     "heat": 3.5,
+     "headline": "Trump Goons in Conflict as President Plots His Next War Move"
+    },
+    {
+     "outlet": "Raw Story",
+     "lean": "left",
+     "heat": 2.1,
+     "headline": "Trump 'trapped himself' in 'self-made crisis' as insiders split over risky gamble"
+    },
+    {
+     "outlet": "Fox News",
+     "lean": "right",
+     "heat": 1.0,
+     "headline": "Trump convenes national security meeting at Mar-a-Lago to weigh Iran move"
+    }
+   ]
+  },
+  {
+   "id": "left_out",
+   "text": "There's no immediate plan. I'm not looking for anything immediate.",
+   "source": "Donald Trump on camera, Dec. 22, NBC News"
+  },
+  {
+   "id": "reveal",
+   "text": "5 of 13 reports played something down"
+  },
+  {
+   "id": "payoff",
+   "text": "Not decided. His own team is split.",
+   "style": "title",
+   "key_detail": "split"
+  },
+  {
+   "id": "close",
+   "text": "Should Donald Trump strike Iran again? litmusreport.com"
+  }
+ ],
+ "anti_patterns": {
+  "D1": "built for 30 s on run.py from Donald Trump's own two statements, Dec. 28 and Dec. 22; no trim of the full video",
+  "D2": "title, body and question voiced fresh into cut30/vo; one bed; graded from stills and a transcript",
+  "D3": "rendered by pipeline/headlines/run.py, same cards and captions as the full video",
+  "D4": "the payoff answers the title: no decision, and Trump's own advisers are split",
+  "D5": "framing says 13 reports, reveal says 5 of 13; no other count voiced or shown",
+  "D6": "\"Litmus read 13 reports\" comes before the first heat card",
+  "D7": "the anchor reads the title aloud",
+  "D8": "each clip comes from one whole news file, downloaded once",
+  "D9": "the eight template beats, in order",
+  "D10": "not text posts: Donald Trump speaks on camera at 0:00, so no setup line",
+  "D11": "3.45 s cold open + 25.78 s body = 29.23 s, under the 30 s cap",
+  "D12": "the anchor says Donald Trump in full",
+  "D13": "TikTok cover from tiktok_cover.py render (1080x1440, Daily Deep Dive tag)"
+ },
+ "production": {
+  "music_beds": 1,
+  "captions": true,
+  "lower_half": "filled",
+  "renderer": "pipeline/headlines/run.py"
+ },
+ "count": {
+  "text": "5 of 13 reports played something down"
+ },
+ "question": "Should Donald Trump strike Iran again?",
+ "seconds": 29.23,
+ "music": {
+  "crossfade_s": 0.3
+ },
+ "caption": "Donald Trump, Dec. 28: \"Iran is in its final period.\" Six days earlier: \"There's no immediate plan.\" 5 of 13 reports played something down. Full story: litmusreport.com Should Donald Trump strike Iran again?\n#Iran #Trump #News\nVideo: CBS News, Dec. 28; NBC News, Dec. 22.",
+ "grade": {
+  "letter": "A+",
+  "items": {
+   "hot_quote_at_0": true,
+   "real_footage": true,
+   "length": true,
+   "one_clash": true,
+   "whole_lines": true,
+   "count_from_page": true,
+   "question_end": true,
+   "names": true,
+   "concrete": true,
+   "av_sync": true,
+   "fair": true
+  }
+ },
+ "grade_notes": {
+  "one_clash": "Donald Trump on Dec. 28, Iran is in its final period; six days earlier, there's no immediate plan",
+  "whole_lines": "both are whole sentences",
+  "fair": "a hot card, a warm one and a calm one; Trump in his own words both times; no decision had been made is said on screen; the closing question is left open"
+ },
+ "render_grade": {
+  "letter": "A+",
+  "stills": [
+   "cut30/stills/t0.03.jpg",
+   "cut30/stills/t1.jpg",
+   "cut30/stills/t11.jpg",
+   "cut30/stills/t12.5.jpg",
+   "cut30/stills/t14.jpg",
+   "cut30/stills/t15.jpg",
+   "cut30/stills/t16.5.jpg",
+   "cut30/stills/t18.jpg",
+   "cut30/stills/t19.jpg",
+   "cut30/stills/t2.jpg",
+   "cut30/stills/t20.5.jpg",
+   "cut30/stills/t22.jpg",
+   "cut30/stills/t23.5.jpg",
+   "cut30/stills/t25.jpg",
+   "cut30/stills/t27.jpg",
+   "cut30/stills/t28.5.jpg",
+   "cut30/stills/t29.1.jpg",
+   "cut30/stills/t3.4.jpg",
+   "cut30/stills/t3.8.jpg",
+   "cut30/stills/t3.jpg",
+   "cut30/stills/t5.jpg",
+   "cut30/stills/t6.5.jpg",
+   "cut30/stills/t8.jpg",
+   "cut30/stills/t9.5.jpg"
+  ],
+  "transcript": "cut30/transcript.txt",
+  "abrupt_starts": [],
+  "basis": "stills looked at, whisper transcript read, level steps at every cut point measured by dd30_gate; nobody listened to it"
+ }
+}
