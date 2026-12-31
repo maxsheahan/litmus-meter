@@ -11,7 +11,7 @@ registry was last updated (those have NO enforcer yet: apply them by hand).
 Exit 3 and an ALERT line when the vault cannot be read: the task must stop and report, never go on
 from memory. `--offline` is for tests only.
 """
-import argparse, base64, json, os, subprocess, sys, time
+import argparse, base64, calendar, json, os, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import lesson_ids
@@ -35,12 +35,21 @@ def gh_json(path):
     return json.loads(r.stdout)
 
 
-def refused_jobs(get=gh_json):
+REFUSED_HOURS = 12  # site jobs start every few hours, so an older refusal is history
+
+
+def refused_jobs(get=gh_json, now=None):
     """GitHub's own words when the newest finished site job was never started by GitHub, else None.
 
-    The site publishes through those jobs, so a run that meets this says so at once."""
-    runs = get(f'repos/{SITE}/actions/runs?status=completed&per_page=1').get('workflow_runs') or []
+    The site publishes through those jobs, so a run that meets this says so at once. 12-30: two runs printed a refusal of 12-29
+    after a day of good jobs, because GitHub's one-row filtered list came back old. So the plain list is read, sorted here, and a
+    refusal older than REFUSED_HOURS is not today's news."""
+    runs = [r for r in get(f'repos/{SITE}/actions/runs?per_page=30').get('workflow_runs') or [] if r.get('status', 'completed') == 'completed']
+    runs.sort(key=lambda r: r.get('created_at') or '', reverse=True)
     if not runs or runs[0].get('conclusion') != 'failure':
+        return None
+    age = (now or time.time()) - calendar.timegm(time.strptime(runs[0]['created_at'], '%Y-%m-%dT%H:%M:%SZ'))
+    if age > REFUSED_HOURS * 3600:
         return None
     for job in get(f"repos/{SITE}/actions/runs/{runs[0]['id']}/jobs").get('jobs') or []:
         for note in get(f"repos/{SITE}/check-runs/{job['id']}/annotations"):

@@ -3907,6 +3907,194 @@
     "uploads"
    ],
    "note": "the cloud sign-in cannot edit playlists; related videos only in YouTube Studio"
+  },
+  {
+   "id": "2026-12-30-only-new-videos-go-to-x-and-facebook",
+   "title": "Only new videos go to X and Facebook; the older ones stay off",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/crosspost_due.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_cloud_only.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/prompts/deep-dive-video.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "deep-dive",
+    "videos",
+    "uploads",
+    "shorts"
+   ],
+   "note": "nothing published before 12-30 is ever posted late; a post made by hand in Chrome is not checked"
+  },
+  {
+   "id": "2026-12-30-a-name-label-or-caption-never-covers-a",
+   "title": "A name label or caption never covers a speaker's face",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/cold_open.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/footage.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/test_lively.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/prompts/deep-dive-video.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "deep-dive",
+    "videos",
+    "shorts"
+   ],
+   "note": "a face hidden by a quarter in two sampled pictures stops the build; profiles are not seen, so still look"
+  },
+  {
+   "id": "2026-12-30-a-report-with-a-day-and-no-time",
+   "title": "A report with a day and no time is never called earlier",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "litmus-client/src/components/deepdive/deepDiveSkill.ts",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "litmus-client/src/gates/deepDiveSkill.gate.test.ts",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "plugins/litmus/skills/deep-dive/SKILL.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "paper",
+    "deep-dive"
+   ],
+   "note": "beforeNoteProblems(): cutoff.before may not say before, earlier or prior of a report dated by day only on the same day"
+  },
+  {
+   "id": "2026-12-30-every-big-outlet-is-read-or-named-missing",
+   "title": "Every big outlet is read or named missing, with a reason",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "litmus-client/src/components/deepdive/deepDiveSkill.ts",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "litmus-client/src/gates/deepDiveSkill.gate.test.ts",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "plugins/litmus/skills/deep-dive/SKILL.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "paper",
+    "deep-dive"
+   ],
+   "note": "twelve outlets, from the 12-31 page; the record is checked, the page itself does not print the list (Max 12-18)"
+  },
+  {
+   "id": "2026-12-30-no-run-says-the-deep-dive-video-waits",
+   "title": "No run says the Deep Dive video waits for his OK",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "scripts/check-deepdive-cards.mjs",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "scripts/check-deepdive-cards-test.mjs",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/paper-task-test.mjs",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "paper",
+    "deep-dive",
+    "videos"
+   ],
+   "note": "the replaced wording fails paper-task-test; the paper reports what the video task wrote in the daily"
+  },
+  {
+   "id": "2026-12-30-an-old-refusal-is-not-printed-as-today",
+   "title": "An old refusal is not printed as today's alert",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/lessons/preflight.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/lessons/test_lessons.py",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "all"
+   ],
+   "note": "the plain run list, sorted here; a refusal over 12 hours old is history"
+  },
+  {
+   "id": "2026-12-30-open-the-account-s-own-page-before-asking",
+   "title": "Open the account's own page before asking Max for keys",
+   "strength": "process",
+   "enforcers": [],
+   "applies_to": [
+    "threads",
+    "uploads",
+    "videos"
+   ],
+   "note": "read which kind of key the service gives this app, and whether the app exists, before naming a step"
+  },
+  {
+   "id": "2026-12-30-a-gap-a-daily-report-repeats-comes-with",
+   "title": "A gap a daily report repeats comes with its fix",
+   "strength": "process",
+   "enforcers": [],
+   "applies_to": [
+    "threads",
+    "all"
+   ],
+   "note": "say why it is missing and what would close it the first time, not only \"not read\""
   }
  ]
 }

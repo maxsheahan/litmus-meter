@@ -35,10 +35,15 @@ def run(cmd, **kw):
     return subprocess.run(cmd, capture_output=True, text=True, **kw)
 
 
+# Max, 2026-12-30: "cross-post all my videos" (10:19 AM PT), then, asked about 13 older public ones, "None, just new ones" (10:35 AM).
+# Nothing published before that day is ever posted late, whatever --days or --ids say.
+NEW_FROM = datetime.datetime(2026, 12, 30, 8, tzinfo=datetime.timezone.utc)  # midnight Pacific
+
+
 def recent(pending, days, now=None):
-    """Only videos uploaded within the last `days` days (publishedAt, UTC)."""
+    """Only videos uploaded within the last `days` days (publishedAt, UTC), and never one from before NEW_FROM."""
     now = now or datetime.datetime.now(datetime.timezone.utc)
-    cut = now - datetime.timedelta(days=days)
+    cut = max(now - datetime.timedelta(days=days), NEW_FROM)
     out = []
     for p in pending:
         try:

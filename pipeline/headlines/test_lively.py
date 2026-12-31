@@ -207,3 +207,47 @@ def test_footage_frames_refuse_black_past_the_clips_own_secs(tmp_path):
         footage.frames(str(tmp_path))
     put(dark_ok="the lights went out")
     assert footage.frames(str(tmp_path)) == 1
+
+
+FACE = os.path.join(HERE, "..", "tiktok_gap", "examples", "2026-12-23-trump-accounts", "trump-frame.jpg")  # face box x 215-484, y 228-497 of 720x1280
+
+
+def _face_clip(path, down):
+    """1 s of 1080x1920 with that face pushed `down` pixels: about 400 px wide, its top at y 342 + down."""
+    import subprocess
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-t", "1", "-i", FACE, "-vf", f"scale=1080:1920,pad=1080:{1920 + down}:0:{down}:gray,crop=1080:1920:0:0,fps=30,format=yuv420p", str(path)], check=True)
+    return str(path)
+
+
+def _put_footage(tmp_path, clip, **k):
+    import json
+    (tmp_path / "footage").mkdir(exist_ok=True)
+    (tmp_path / "timeline.json").write_text(json.dumps({"beats": [{"items": [{"kind": "clip", "name": "ask", "dir": "footage/ask", "from": 0.0, "n": 30}]}]}))
+    (tmp_path / "footage" / "meta.json").write_text(json.dumps({"ask": {"path": clip, "w": 1080, "h": 1920, "secs": 1.0, "start": 0, "photo": False, **k}}))
+
+
+def test_a_label_over_a_face_is_caught(tmp_path):
+    """12-30: the name label and caption covered Mike Waltz's face in two clips and every check passed."""
+    import pytest
+    _put_footage(tmp_path, _face_clip(tmp_path / "high.mp4", 0))
+    assert footage.frames(str(tmp_path)) == 1
+    low = _face_clip(tmp_path / "low.mp4", 650)  # the face runs y 990-1400, the label sits at 1140
+    _put_footage(tmp_path, low)
+    with pytest.raises(ValueError, match="ask: the name label or caption covers a face"):
+        footage.frames(str(tmp_path))
+    _put_footage(tmp_path, low, face_ok="a poster on the wall")
+    assert footage.frames(str(tmp_path)) == 1
+
+
+def test_the_cold_opens_own_boxes_count(tmp_path):
+    line = "Colleagues, he was damn right to give that order."
+    assert cold_open.cold_boxes(line) == [(60, 1280, 860, 1430), (60, 1078, 860, 1250)]  # two caption lines above the name
+    assert len(cold_open.cold_boxes("")) == 1
+    for down, bad in ((0, 0), (600, 1)):
+        pics = cold_open.bare_pictures(_face_clip(tmp_path / f"{down}.mp4", down), 0, 1.0, str(tmp_path))
+        assert len(cold_open.face_problems("the clip", pics, cold_open.cold_boxes(line))) == bad
+
+
+def test_one_stray_find_does_not_stop_a_video():
+    face = (300, 1000, 400, 400)
+    assert cold_open.covered([face], [cold_open.LABEL_BOX]) and not cold_open.covered([(300, 700, 400, 480)], [cold_open.LABEL_BOX])
