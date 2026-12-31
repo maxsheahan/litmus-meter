@@ -177,9 +177,16 @@ class EveryVideo(unittest.TestCase):
 
     def test_old_uploads_are_not_considered(self):
         import datetime as dt
-        now = dt.datetime(2026, 12, 13, 17, tzinfo=dt.timezone.utc)
-        pend = [{"video_id": "a", "published": "2026-12-13T16:36:00Z"}, {"video_id": "b", "published": "2026-12-04T01:00:00Z"}]
+        now = dt.datetime(2027, 1, 13, 17, tzinfo=dt.timezone.utc)
+        pend = [{"video_id": "a", "published": "2027-01-13T16:36:00Z"}, {"video_id": "b", "published": "2027-01-04T01:00:00Z"}]
         self.assertEqual([p["video_id"] for p in crosspost_due.recent(pend, 2, now)], ["a"])
+
+    def test_older_videos_stay_off_x_and_facebook(self):
+        """Max 2026-12-30: "None, just new ones"."""
+        import datetime as dt
+        now = dt.datetime(2026, 12, 31, 6, tzinfo=dt.timezone.utc)
+        pend = [{"video_id": "waltz", "published": "2026-12-30T13:26:00Z"}, {"video_id": "warship", "published": "2026-12-26T13:30:00Z"}]
+        self.assertEqual([p["video_id"] for p in crosspost_due.recent(pend, 400, now)], ["waltz"])
 
     def test_commands_per_route(self):
         files = {"video": "/t/final-720.mp4", "caption": "/t/caption.txt"}

@@ -10,21 +10,29 @@ REG = json.load(open(os.path.join(HERE, 'registry.json')))
 class RefusedJobs(unittest.TestCase):
     MSG = 'The job was not started because of a setting on the account.'
 
-    def fake(self, conclusion, message):
+    def fake(self, conclusion, message, *more):
         def get(path):
             if 'annotations' in path:
                 return [{'message': message}]
             if path.endswith('/jobs'):
                 return {'jobs': [{'id': 7}]}
-            return {'workflow_runs': [{'id': 1, 'conclusion': conclusion, 'created_at': '2026-01-01T00:00:00Z'}]}
+            return {'workflow_runs': [{'id': 1, 'conclusion': conclusion, 'created_at': '2026-01-01T00:00:00Z'}] + list(more)}
         return get
 
+    NOW = 1767225600 + 3600  # an hour after that run
+
     def test_a_job_never_started_is_reported(self):
-        self.assertIn('last refused', preflight.refused_jobs(self.fake('failure', self.MSG)))
+        self.assertIn('last refused', preflight.refused_jobs(self.fake('failure', self.MSG), self.NOW))
+
+    def test_an_old_refusal_is_not_todays_news(self):
+        """12-30: a refusal of 12-29 was printed as an ALERT after a day of good jobs."""
+        good = {'id': 2, 'conclusion': 'success', 'created_at': '2026-01-01T00:30:00Z'}
+        self.assertIsNone(preflight.refused_jobs(self.fake('failure', self.MSG, good), self.NOW))
+        self.assertIsNone(preflight.refused_jobs(self.fake('failure', self.MSG), self.NOW + 24 * 3600))
 
     def test_ordinary_failure_and_success_are_quiet(self):
-        self.assertIsNone(preflight.refused_jobs(self.fake('failure', 'Process completed with exit code 1.')))
-        self.assertIsNone(preflight.refused_jobs(self.fake('success', self.MSG)))
+        self.assertIsNone(preflight.refused_jobs(self.fake('failure', 'Process completed with exit code 1.'), self.NOW))
+        self.assertIsNone(preflight.refused_jobs(self.fake('success', self.MSG), self.NOW))
         self.assertIsNone(preflight.refused_jobs(lambda p: {'workflow_runs': []}))
 
 

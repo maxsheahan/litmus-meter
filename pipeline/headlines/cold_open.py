@@ -116,6 +116,62 @@ def dark_problems(name, spells, ok=None):
     return [f'{name}: the picture is black for {d:.1f} s from {a:.1f} s into it; use an unbroken shot of the same words (or "dark_ok": "<why the scene is really black>")' for a, d in spells]
 
 
+# A name label or caption never sits on the speaker's face (12-30: in the first render of the Waltz video both did, in two clips; no
+# check looked, and it was found by eye). Faces are looked for in the bare pictures, before anything is drawn on them.
+FACE_MIN = 200          # px, on the 1080x1920 frame: smaller finds are mostly hands, medals and faces far back in a crowd
+FACE_COVERED = 0.25     # of the face box's height under one box (the published videos of 12-24 and 12-26 to 12-30, both cuts, reach 0.16 in one picture)
+LABEL_BOX = (60, 1140, 860, 1256)     # stage.html .clip .l3
+CAPTION_BOX = (60, 1330, 860, 1490)   # stage.html #cap
+
+
+def cold_boxes(caption):
+    """The boxes _caption and _lower_third draw on the cold open."""
+    boxes = [(SAFE[0], 1280, SAFE[2], 1430)]
+    n = len(caption_lines(caption))
+    return boxes + ([(SAFE[0], 1210 - 66 * n, SAFE[2], 1250)] if n else [])
+
+
+def find_faces(path):
+    """[(x, y, w, h)] of the frontal faces in one picture. Needs OpenCV (setup.sh): an unchecked clip is not a passed clip."""
+    try: import cv2
+    except ImportError: raise RuntimeError("OpenCV missing: run `bash pipeline/setup.sh` so the faces can be checked")
+    g = cv2.imread(path, cv2.IMREAD_GRAYSCALE)
+    if g is None: raise RuntimeError(f"cannot read {path}")
+    det = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
+    k = 0.4
+    g = cv2.resize(g, None, fx=k, fy=k, interpolation=cv2.INTER_AREA)
+    found = [tuple(int(v / k) for v in f) for f in det.detectMultiScale(g, 1.05, 6, minSize=(int(FACE_MIN * k),) * 2)]
+    return [f for f in found if not any(_collar(f, o) for o in found)]
+
+
+def _collar(f, o):
+    """A smaller find on or just under a bigger face is its collar and tie knot, which the detector also takes for a face."""
+    return f[2] < 0.8 * o[2] and min(f[0] + f[2], o[0] + o[2]) - max(f[0], o[0]) > 0.5 * f[2] and o[1] < f[1] < o[1] + 1.3 * o[3]
+
+
+def covered(faces, boxes):
+    """True when one box hides FACE_COVERED of a face's height across at least half its width."""
+    for x, y, w, h in faces:
+        for x0, y0, x1, y1 in boxes:
+            if min(x + w, x1) - max(x, x0) >= w / 2 and min(y + h, y1) - max(y, y0) >= FACE_COVERED * h: return True
+    return False
+
+
+def face_problems(name, pictures, boxes, ok=None):
+    """[errors] when a face is covered in two of the sampled pictures and in a third of them. "face_ok" says why it is fine."""
+    if str(ok or "").strip(): return []
+    hit = sum(covered(find_faces(p), boxes) for p in pictures)
+    if hit < min(2, len(pictures)) or hit * 3 < len(pictures): return []
+    return [f'{name}: the name label or caption covers a face in {hit} of {len(pictures)} pictures looked at; recrop so every face ends above y {min(b[1] for b in boxes)} (or "face_ok": "<why it is not a speaker\'s face>")']
+
+
+def bare_pictures(src, start, secs, tmp):
+    """The cold open's pictures as FIT draws them, with no label or caption: about three a second."""
+    d = os.path.join(tmp, "faces"); shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(start), "-t", f"{secs:.2f}", "-i", src, "-filter_complex", FIT + ",fps=3[v]", "-map", "[v]", "-q:v", "3", os.path.join(d, "%03d.jpg")], check=True)
+    return sorted(glob.glob(os.path.join(d, "*.jpg")))
+
+
 def _get(src, dest):
     if src.startswith("http"):
         subprocess.run(["curl", "-sSfL", "--max-time", "60", "-o", dest, src], check=True)
@@ -130,15 +186,19 @@ def _lower_third(label, source):
             f"drawtext=text='{_txt(source)}'{ff}:fontcolor=0xF07F2A:fontsize=34:x={SAFE[0]+24}:y=1376")
 
 
+def caption_lines(text, width=26):
+    lines, cur = [], ""
+    for w in str(text or "").split():
+        if cur and len(cur) + 1 + len(w) > width: lines.append(cur); cur = w
+        else: cur = f"{cur} {w}".strip()
+    return lines + ([cur] if cur else [])
+
+
 def _caption(text, width=26):
     """The speaker's own words on the clip (Max 12-19: "caption her words only"), in lines of about 26 characters, in a dark
     box above the lower third. Empty text draws nothing. Returns a filter prefix ending in a comma, or ""."""
-    if not text: return ""
-    lines, cur = [], ""
-    for w in text.split():
-        if cur and len(cur) + 1 + len(w) > width: lines.append(cur); cur = w
-        else: cur = f"{cur} {w}".strip()
-    if cur: lines.append(cur)
+    lines = caption_lines(text, width)
+    if not lines: return ""
     f = _font(); ff = f":fontfile={f}" if f else ""
     lh, top = 66, 1260 - 30 - 66 * len(lines) - 20
     out = f"drawbox=x={SAFE[0]}:y={top}:w={SAFE[2]-SAFE[0]}:h={66 * len(lines) + 40}:color=black@0.72:t=fill,"
@@ -304,6 +364,9 @@ def main():
         if cut: sys.exit("cold_open: " + "; ".join(cut) + f' (heard: "{res["heard"]}")')
         dark = dark_problems("the clip", dark_spells("-ss", str(spec.get("start", 0)), "-t", str(spec.get("secs") or 4.0), "-i", os.path.join(work, "cold_open_tmp", "clip.src")), spec.get("dark_ok"))
         if dark: sys.exit("cold_open: " + "; ".join(dark))
+        tmp = os.path.join(work, "cold_open_tmp")
+        hid = face_problems("the clip", bare_pictures(os.path.join(tmp, "clip.src"), spec.get("start", 0), float(spec.get("secs") or 4.0), tmp), cold_boxes(spec.get("caption")), spec.get("face_ok"))
+        if hid: sys.exit("cold_open: " + "; ".join(hid))
     print(json.dumps(res))
     bed = sys.argv[sys.argv.index("--bed") + 1] if "--bed" in sys.argv else None
     if res["mode"] != "none" and bed:

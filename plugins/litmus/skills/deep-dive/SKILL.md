@@ -14,7 +14,7 @@ so a miss stops the build:
 - `litmus-client/src/components/deepdive/deepDiveSkill.ts` `skillProblems` / `skillStoryProblems` (this skill's [S] rows),
   run by `src/gates/deepDiveSkill.gate.test.ts` (every test run, CI) and the page-label gate in `build-daily-site.sh`
 - `scripts/inhouse/deep-dive-layout-check.mjs <url>` (375/768/1440 px, light and dark)
-- litmus-meter `pipeline/headlines/check_production.py` refuses a video of a page with no recorded approval
+- litmus-meter `pipeline/headlines/check_production.py` refuses a video built by hand from a page with no recorded approval (the scheduled video needs none, Max 2026-12-29)
 
 Every page dated 2026-12-18 or later must pass them. Never weaken a check to get a page out: fix the page, or hold the
 paper with the ALERT line (scripts/inhouse/README.md) and say why. The plain template never ships; there is no override.
@@ -76,6 +76,8 @@ Model on the one-shots. Same section ids, in order: what, belief, iyor, how, ver
   line that holds its numbers, or an `omit` with a reason). Grade with `facts-rubric.md`; `facts_block.py --grade <data.json>` prints the table.
 - Fact map by hand from each report's full text, `snip` verbatim under 30 words; counts only as `{{tokens}}`.
 - Cutoff from the primary source (the post, the vote, the filing), not from the first outlet.
+- A report dated by day only, on the cutoff's own day, is never called "before" it (12-30: the page said so of four reports, some of which quoted the remarks). `cutoff.before` says what is known: "dated Monday, with no time of day". The skill gate refuses the rest.
+- ABC, BBC, CBS, CNN, Fox, NPR, NBC, Politico, The Guardian and the big three are each read or named in `coverage.missing` with a reason (12-30: the record left out The Guardian and the BBC). The skill gate checks it.
 - Cards: 3+ reports with scores, headline word for word, hottest to calmest (spread 1.5+).
 - The played-down block (litmus-private PR 220): `playedDown` {k} names one report the story's reader marked played
   down (written after the cutoff), and the page carries `<div class="pd" id="played-down">` with
@@ -99,7 +101,7 @@ Model on the one-shots. Same section ids, in order: what, belief, iyor, how, ver
 
 ## 5. Approval, then video
 When Max says yes, write `approval` {by: "Max", at, words: his words verbatim} into the data file (PR, merge when green).
-The headlines video refuses to build without it. When outlets are added after his yes, tell the video thread to re-pull.
+A video built by hand refuses to start without it; the scheduled Deep Dive video builds and publishes by itself (Max 2026-12-29). When outlets are added after his yes, tell the video thread to re-pull.
 
 ## Punctuation in the video (Max 2026-12-17)
 For future Deep Dive videos every narrated line carries accurate punctuation (periods, question marks). `script_lint.py` (litmus-meter `pipeline/tools`, the gate that must PASS before voicing) fails a line that does not end in . ? or !, or that opens like a question and ends in a period, via `punct.line_problems`.
