@@ -1,0 +1,232 @@
+{
+ "id": "deepdive-canada-cars-dd30-2027-01-01",
+ "date": "2027-01-01",
+ "played_down": {
+  "n": 6,
+  "of": 12
+ },
+ "title": {
+  "lines": [
+   "Trump's Canada",
+   "tariff: cut,",
+   "or raise?"
+  ]
+ },
+ "event": {
+  "terms": [
+   "Canada tariff"
+  ],
+  "why": "up from 25"
+ },
+ "page": {
+  "html": "/tmp/dd/dd.html"
+ },
+ "graphics": {
+  "beast": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "The Daily Beast",
+    "heat": 3.5,
+    "headline": "Trump Orders *Revenge* on World Leader Who Called Him ‘*Unhinged*’"
+   }
+  },
+  "nbc": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "NBC News",
+    "heat": 2.5,
+    "headline": "Trump to *slap* 35% tariff on Canadian cars and auto parts"
+   }
+  },
+  "fox": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "Fox Business",
+    "heat": 1.2,
+    "headline": "Trump hikes tariffs on Canadian cars and auto parts to 35%, and Carney hits back"
+   }
+  }
+ },
+ "beats": [
+  {
+   "id": "b0",
+   "line": "Trump's Canada tariff: cut, or raise?"
+  },
+  {
+   "id": "b1",
+   "line": "Litmus read 12 reports: hot Daily Beast, calm Fox Business.",
+   "show": [
+    {
+     "stat": "12 reports",
+     "label": "read",
+     "in": "start",
+     "out": "hot-0.1"
+    },
+    {
+     "g": "beast",
+     "in": "hot-0.1",
+     "out": "end",
+     "hl": [
+      {
+       "p": "Revenge",
+       "on": "beast",
+       "kind": "u"
+      },
+      {
+       "p": "Unhinged",
+       "on": "beast",
+       "kind": "u"
+      }
+     ]
+    },
+    {
+     "g": "nbc",
+     "in": "beast+0.4",
+     "out": "end"
+    },
+    {
+     "g": "fox",
+     "in": "calm-0.1",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "v1",
+   "bite": "deal",
+   "line": "We'll probably make a deal with Canada."
+  },
+  {
+   "id": "b2",
+   "line": "Six of 12 played something down. It's a raise: up from 25.",
+   "show": [
+    {
+     "strip": "6 of 12 reports played something down",
+     "in": "start",
+     "out": "it's-0.1"
+    },
+    {
+     "stat": "6 of 12",
+     "label": "played something down",
+     "in": "start",
+     "out": "it's-0.1"
+    }
+   ]
+  }
+ ],
+ "footage": {
+  "deal": {
+   "clip": "/tmp/ft/rr47.mp4",
+   "url": "https://x.com/RapidResponse47/status/2138821796891652111",
+   "source": "White House, on X",
+   "start": 13.85,
+   "secs": 3.0,
+   "label": "Donald Trump, Dec. 31",
+   "crop": [
+    760,
+    711,
+    260,
+    0
+   ],
+   "caption": "We'll probably make a deal with Canada."
+  }
+ },
+ "closing": {
+  "beat": "b2",
+  "payoff": {
+   "lines": [
+    "It's a raise:",
+    "35%, up",
+    "from 25%."
+   ],
+   "hot": 2,
+   "in": "it's-0.1"
+  },
+  "echo": {
+   "text": "Less than threatened, more than before",
+   "cite": "Litmus Deep Dive, Jan. 1",
+   "in": "raise"
+  }
+ },
+ "signoff": {
+  "line": "Should Mark Carney make a deal with Donald Trump?"
+ },
+ "tiktok_caption": {
+  "text": "Mark Carney, Dec. 15: \"We're not going to sign a bad deal.\" Donald Trump, Dec. 31, after raising the tariff on Canadian cars to 35% from 25%: \"We'll probably make a deal with Canada.\" 6 of 12 reports played something down. Full story: litmusreport.com",
+  "hashtags": [
+   "#Carney",
+   "#Trump",
+   "#Canada",
+   "#News"
+  ]
+ },
+ "thumbnail": {
+  "cards": [
+   {
+    "outlet": "The Daily Beast",
+    "heat": 3.5,
+    "headline": "Trump Orders *Revenge* on World Leader Who Called Him ‘*Unhinged*’"
+   },
+   {
+    "outlet": "The Hill",
+    "heat": 1.5,
+    "headline": "White House *lowers* Canadian auto tariffs, backing off 50 percent threat"
+   }
+  ],
+  "hook": "One story. 12 reports.",
+  "punch": {
+   "kind": "hook",
+   "why": "the franchise line Max asked for (12-18): one story, many reports; 12 reports on the page"
+  },
+  "theme": "blue",
+  "faces": [
+   {
+    "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-canada-cars-20270101/cut30/../donald-trump.jpg",
+    "name": "Donald Trump"
+   },
+   {
+    "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-canada-cars-20270101/cut30/../Mark-Carney.jpg",
+    "name": "Mark Carney"
+   }
+  ]
+ },
+ "cold_open": {
+  "clip": "/home/user/litmus-meter/pipeline/runs/deepdive-canada-cars-20270101/cut30/co-baddeal.mp4",
+  "start": 0,
+  "secs": 3.0,
+  "label": "Mark Carney, Dec. 15",
+  "source": "CBC News",
+  "caption": "Look, we're not going to sign a bad deal."
+ },
+ "people": [
+  {
+   "name": "Donald Trump",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-canada-cars-20270101/cut30/../donald-trump.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Mark Carney",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-canada-cars-20270101/cut30/../Mark-Carney.jpg",
+   "name_card": true
+  }
+ ],
+ "format": "dd30",
+ "tiktok_cover": {
+  "tag": "Daily Deep Dive",
+  "layout": "house",
+  "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-canada-cars-20270101/cut30/carney-dec15.jpg",
+  "name": "Mark Carney",
+  "source": "Dec. 15, at the G20",
+  "quote": "We're not going to sign a bad deal",
+  "said": "Look, we're not going to sign a bad deal to avoid a worse outcome for the American auto industry.",
+  "question": "Should Canada make a deal with Trump?",
+  "face": {
+   "cx": 560,
+   "top": 161,
+   "chin": 660
+  }
+ }
+}

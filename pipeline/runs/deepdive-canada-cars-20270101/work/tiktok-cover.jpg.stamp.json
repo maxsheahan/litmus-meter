@@ -1,0 +1,77 @@
+{
+ "spec": "litmus.tiktok-cover/1",
+ "layout": "split",
+ "ground": "ink-bw",
+ "size": [
+  1080,
+  1440
+ ],
+ "sizes": {
+  "face_h": 530,
+  "eye": 340,
+  "band_px": 84,
+  "name_px": 56,
+  "quote_px": 40
+ },
+ "boxes": {
+  "band": [
+   0,
+   760,
+   1080,
+   1082
+  ],
+  "name0": [
+   60,
+   1114,
+   265,
+   1156
+  ],
+  "quote0_0": [
+   60,
+   1185,
+   473,
+   1223
+  ],
+  "quote0_1": [
+   60,
+   1231,
+   445,
+   1262
+  ],
+  "name1": [
+   781,
+   1113,
+   1020,
+   1156
+  ],
+  "quote1_0": [
+   620,
+   1183,
+   1020,
+   1223
+  ],
+  "tag": [
+   690,
+   48,
+   1010,
+   106
+  ]
+ },
+ "text": {
+  "sides": [
+   {
+    "name": "Trump",
+    "quote": "We'll probably make a deal with Canada",
+    "said": "We'll probably make a deal with Canada."
+   },
+   {
+    "name": "Carney",
+    "quote": "entirely unjustified",
+    "said": "These tariff actions are entirely unjustified and directly violate U.S. obligations under the Canada–United States–Mexico Agreement (CUSMA)."
+   }
+  ],
+  "question": "Tariff: cut or raise?"
+ },
+ "tag": "Daily Deep Dive",
+ "dhash": "99890d882c8d2e833e0a1922130742930e9b1c5ce254ffff19231b03165c8801"
+}

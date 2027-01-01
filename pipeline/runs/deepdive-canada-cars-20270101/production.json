@@ -1,0 +1,475 @@
+{
+ "id": "deepdive-canada-cars-2027-01-01",
+ "date": "2027-01-01",
+ "played_down": {
+  "n": 6,
+  "of": 12
+ },
+ "title": {
+  "lines": [
+   "Trump's Canada",
+   "tariff: a cut",
+   "or a raise?"
+  ]
+ },
+ "event": {
+  "terms": [
+   "tariff on Canadian cars"
+  ],
+  "why": "Canada will act"
+ },
+ "page": {
+  "html": "/tmp/dd/dd.html"
+ },
+ "graphics": {
+  "beast": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "The Daily Beast",
+    "heat": 3.5,
+    "headline": "Trump Orders *Revenge* on World Leader Who Called Him ‘*Unhinged*’"
+   }
+  },
+  "nbc": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "NBC News",
+    "heat": 2.5,
+    "headline": "Trump to *slap* 35% tariff on Canadian cars and auto parts"
+   }
+  },
+  "fox": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "Fox Business",
+    "heat": 1.2,
+    "headline": "Trump hikes tariffs on Canadian cars and auto parts to 35%, and Carney hits back"
+   }
+  },
+  "hill": {
+   "section": "belief",
+   "width": 340,
+   "card": {
+    "outlet": "The Hill",
+    "heat": 1.5,
+    "headline": "White House *lowers* Canadian auto tariffs, backing off 50 percent threat"
+   }
+  }
+ },
+ "beats": [
+  {
+   "id": "b0",
+   "line": "Trump's Canada tariff: a cut or a raise?"
+  },
+  {
+   "id": "facts",
+   "who": 3,
+   "line": "President Trump threatened a fifty percent tariff on Canadian cars. On New Year's Eve, he set thirty-five. Prime Minister Mark Carney calls that unjustified, and says Canada will act. Ontario's premier, Doug Ford, wants to match it. The threat came in August. The new rate waits on a Commerce Department notice. For some cars, it covers only the value not made in America. And Canada has its own tariffs on American goods.",
+   "show": [
+    {
+     "quote": "Donald Trump is the president. In August he threatened a 50% tariff on Canadian cars and parts, and on Dec. 31 he signed a proclamation setting 35%.",
+     "in": "start",
+     "out": "wants-0.1"
+    },
+    {
+     "quote": "Mark Carney is Canada’s prime minister. He said on Dec. 31 that the new tariffs were unjustified and that Canada would act if they are implemented.",
+     "in": "start",
+     "out": "wants-0.1"
+    },
+    {
+     "quote": "Doug Ford is the premier of Ontario, home to Canadian auto plants. He called on Canada to raise its tariffs on U.S. vehicles to 35%.",
+     "in": "start",
+     "out": "wants-0.1"
+    },
+    {
+     "v": "carney",
+     "in": "prime-0.4",
+     "out": "calls+0.7"
+    },
+    {
+     "quote": "In August he had threatened a 50% rate, due at the start of 2027.",
+     "in": "wants-0.1",
+     "out": "cars#1-0.1"
+    },
+    {
+     "quote": "The new rate takes effect within one week of a Commerce Department notice in the Federal Register. No notice had appeared as of Thursday evening.",
+     "in": "wants-0.1",
+     "out": "cars#1-0.1"
+    },
+    {
+     "quote": "For cars and parts that qualify under the U.S.-Mexico-Canada Agreement, the tariff applies only to the value not made in the United States.",
+     "in": "cars#1-0.1",
+     "out": "end+0.3"
+    },
+    {
+     "quote": "Canada put its own tariffs on American products in September, after 50% U.S. tariffs on more than $20 billion of Canadian goods.",
+     "in": "cars#1-0.1",
+     "out": "end+0.3"
+    },
+    {
+     "v": "bridge",
+     "in": "value-0.1",
+     "out": "value+1.05"
+    }
+   ]
+  },
+  {
+   "id": "cards",
+   "line": "Hot, The Daily Beast: revenge. Warm, NBC: slap. Calm, Fox Business.",
+   "show": [
+    {
+     "strip": "How hot it ran",
+     "in": "start",
+     "out": "end"
+    },
+    {
+     "g": "beast",
+     "in": "start",
+     "out": "end",
+     "hl": [
+      {
+       "p": "Revenge",
+       "on": "revenge",
+       "kind": "u"
+      },
+      {
+       "p": "Unhinged",
+       "on": "revenge+0.3",
+       "kind": "u"
+      }
+     ]
+    },
+    {
+     "g": "nbc",
+     "in": "warm-0.2",
+     "out": "end",
+     "hl": [
+      {
+       "p": "slap",
+       "on": "slap",
+       "kind": "u"
+      }
+     ]
+    },
+    {
+     "g": "fox",
+     "in": "calm-0.2",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "turn",
+   "line": "Read only The Hill's headline, and you'd think the tariff on Canadian cars is coming down.",
+   "show": [
+    {
+     "strip": "From The Hill’s headline alone, you’d think",
+     "in": "start",
+     "out": "canadian-0.2"
+    },
+    {
+     "g": "hill",
+     "in": "start",
+     "out": "canadian-0.2",
+     "hl": [
+      {
+       "p": "lowers",
+       "on": "headline",
+       "kind": "u"
+      }
+     ]
+    },
+    {
+     "v": "line",
+     "in": "canadian-0.2",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "answer",
+   "line": "It isn't. The tariff in force now is 25 percent. So thirty-five is less than he threatened, and still a raise. Nine of twelve reports warn of harm to the auto industry.",
+   "show": [
+    {
+     "quote": "Trump signed a proclamation on Thursday, Dec. 31, raising the tariff on Canadian cars and auto parts to 35% from 25%.",
+     "in": "start",
+     "out": "nine-0.3"
+    },
+    {
+     "v": "worker",
+     "in": "less-0.1",
+     "out": "raise-0.2"
+    },
+    {
+     "stat": "9 of 12",
+     "label": "Warnings of harm",
+     "in": "nine-0.3",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "count",
+   "line": "Six of twelve played something down. Then, after he signed, Trump told reporters this.",
+   "show": [
+    {
+     "strip": "6 of 12 reports played something down",
+     "in": "start",
+     "out": "then-0.2"
+    },
+    {
+     "stat": "6 of 12",
+     "label": "played something down",
+     "in": "start",
+     "out": "then-0.2"
+    },
+    {
+     "v": "potus",
+     "in": "then-0.2",
+     "out": "end"
+    }
+   ]
+  },
+  {
+   "id": "v1",
+   "bite": "deal",
+   "line": "We'll probably make a deal with Canada."
+  },
+  {
+   "id": "close",
+   "line": "Less than threatened, more than before. And there's no start date yet.",
+   "show": [
+    {
+     "v": "flags",
+     "in": "start",
+     "out": "before-0.05"
+    }
+   ]
+  }
+ ],
+ "loop": {
+  "question": "b0",
+  "answer": "answer",
+  "holds": [
+   "25"
+  ],
+  "held_fact": "Trump signed a proclamation on Thursday, Dec. 31, raising the tariff on Canadian cars and auto parts to 35% from 25%."
+ },
+ "footage": {
+  "carney": {
+   "clip": "/tmp/ft/carney.mp4",
+   "url": "https://www.cbc.ca/player/play/video/9.7462178",
+   "source": "CBC News",
+   "start": 9.9,
+   "secs": 2.8,
+   "label": "Mark Carney, Dec. 15",
+   "crop": [
+    1080,
+    1920,
+    0,
+    0
+   ]
+  },
+  "bridge": {
+   "clip": "/tmp/ft/wpvi.mp4",
+   "url": "https://abc7ny.com/story/trump-raises-tariffs-canadian-cars-auto-parts-35/20217220",
+   "source": "ABC News",
+   "start": 13.3,
+   "secs": 2.4,
+   "label": "Detroit-Windsor border, file",
+   "crop": [
+    615,
+    575,
+    480,
+    0
+   ]
+  },
+  "line": {
+   "clip": "/tmp/ft/gl35.mp4",
+   "url": "https://globalnews.ca/video/12211647/trump-slaps-35-tariff-on-canadian-autos-adds-new-copper-duties",
+   "source": "Global News",
+   "start": 53.0,
+   "secs": 2.5,
+   "label": "Auto plant, file video",
+   "crop": [
+    405,
+    720,
+    150,
+    0
+   ]
+  },
+  "worker": {
+   "clip": "/tmp/ft/gl35.mp4",
+   "url": "https://globalnews.ca/video/12211647/trump-slaps-35-tariff-on-canadian-autos-adds-new-copper-duties",
+   "source": "Global News",
+   "start": 56.0,
+   "secs": 3.0,
+   "label": "Auto plant, file video",
+   "crop": [
+    405,
+    720,
+    380,
+    0
+   ]
+  },
+  "potus": {
+   "clip": "/tmp/ft/wpvi.mp4",
+   "url": "https://abc7ny.com/story/trump-raises-tariffs-canadian-cars-auto-parts-35/20217220",
+   "source": "ABC News",
+   "start": 5.1,
+   "secs": 4.5,
+   "label": "Donald Trump, file",
+   "crop": [
+    615,
+    575,
+    282,
+    0
+   ]
+  },
+  "deal": {
+   "clip": "/tmp/ft/rr47.mp4",
+   "url": "https://x.com/RapidResponse47/status/2138821796891652111",
+   "source": "White House, on X",
+   "start": 13.85,
+   "secs": 3.0,
+   "label": "Donald Trump, Dec. 31",
+   "crop": [
+    760,
+    711,
+    260,
+    0
+   ],
+   "caption": "We'll probably make a deal with Canada."
+  },
+  "flags": {
+   "clip": "/tmp/ft/gl35.mp4",
+   "url": "https://globalnews.ca/video/12211647/trump-slaps-35-tariff-on-canadian-autos-adds-new-copper-duties",
+   "source": "Global News",
+   "start": 140.3,
+   "secs": 2.0,
+   "label": "File video",
+   "crop": [
+    405,
+    720,
+    190,
+    0
+   ]
+  }
+ },
+ "closing": {
+  "beat": "close",
+  "payoff": {
+   "lines": [
+    "Less than 50%.",
+    "Still more",
+    "than 25%."
+   ],
+   "hot": 2,
+   "in": "before"
+  },
+  "echo": {
+   "text": "No notice had appeared as of Thursday evening.",
+   "cite": "Litmus Deep Dive, Jan. 1",
+   "in": "before"
+  }
+ },
+ "signoff": {
+  "line": "litmus report dot com. Follow for the facts."
+ },
+ "tiktok_caption": {
+  "text": "Trump on Canada, hours after raising its car tariff: \"We'll probably make a deal with Canada.\" He threatened 50%. He set 35%. It was 25%. 9 of 12 reports pass on a warning it will hurt the auto industry. 6 of 12 played something down. Full story: litmusreport.com",
+  "hashtags": [
+   "#Trump",
+   "#Canada",
+   "#Carney",
+   "#Tariffs"
+  ]
+ },
+ "thumbnail": {
+  "cards": [
+   {
+    "outlet": "The Daily Beast",
+    "heat": 3.5,
+    "headline": "Trump Orders *Revenge* on World Leader Who Called Him ‘*Unhinged*’"
+   },
+   {
+    "outlet": "The Hill",
+    "heat": 1.5,
+    "headline": "White House *lowers* Canadian auto tariffs, backing off 50 percent threat"
+   }
+  ],
+  "hook": "One story. 12 reports.",
+  "punch": {
+   "kind": "hook",
+   "why": "the franchise line Max asked for (12-18): one story, many reports; 12 reports on the page"
+  },
+  "theme": "blue",
+  "faces": [
+   {
+    "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-canada-cars-20270101/donald-trump.jpg",
+    "name": "Donald Trump"
+   },
+   {
+    "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-canada-cars-20270101/Mark-Carney.jpg",
+    "name": "Mark Carney"
+   }
+  ]
+ },
+ "cold_open": {
+  "clip": "/home/user/litmus-meter/pipeline/runs/deepdive-canada-cars-20270101/co-deal.mp4",
+  "start": 0,
+  "secs": 3.0,
+  "label": "Donald Trump, Dec. 31",
+  "source": "White House, on X",
+  "caption": "We'll probably make a deal with Canada."
+ },
+ "people": [
+  {
+   "name": "Donald Trump",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-canada-cars-20270101/donald-trump.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Mark Carney",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-canada-cars-20270101/Mark-Carney.jpg",
+   "name_card": true
+  },
+  {
+   "name": "Doug Ford",
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-canada-cars-20270101/Doug-Ford.jpg",
+   "name_card": true
+  }
+ ],
+ "tiktok_cover": {
+  "tag": "Daily Deep Dive",
+  "layout": "split",
+  "question": "Tariff: cut or raise?",
+  "sides": [
+   {
+    "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-canada-cars-20270101/trump-nye.jpg",
+    "name": "Trump",
+    "quote": "We'll probably make a deal with Canada",
+    "said": "We'll probably make a deal with Canada.",
+    "face": {
+     "cx": 455,
+     "top": 58,
+     "chin": 360
+    }
+   },
+   {
+    "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-canada-cars-20270101/carney-g20.jpg",
+    "name": "Carney",
+    "quote": "entirely unjustified",
+    "said": "These tariff actions are entirely unjustified and directly violate U.S. obligations under the Canada–United States–Mexico Agreement (CUSMA).",
+    "face": {
+     "cx": 515,
+     "top": 161,
+     "chin": 660
+    }
+   }
+  ]
+ }
+}

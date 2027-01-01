@@ -1,0 +1,203 @@
+{
+ "hot_quote": {
+  "text": "Look, we're not going to sign a bad deal.",
+  "speaker": "Mark Carney"
+ },
+ "segments": [
+  {
+   "kind": "footage",
+   "source": "cut30/co-baddeal.mp4",
+   "url": "https://www.cbc.ca/player/play/video/9.7462178",
+   "start": 0,
+   "end": 3.0,
+   "hot_quote": true,
+   "av_sync": "PASS",
+   "av_sync_note": "one continuous moment, CBC source 17.3 to 20.3; 3.4 s uncropped cut from the same start against the whole file"
+  },
+  {
+   "kind": "narration",
+   "text": "Trump's Canada tariff: cut, or raise?",
+   "vo": "cut30/vo/b0.wav",
+   "secs": 5.288,
+   "voiced_for_cut": true
+  },
+  {
+   "kind": "narration",
+   "text": "Litmus read 12 reports: hot Daily Beast, calm Fox Business.",
+   "vo": "cut30/vo/b1.wav",
+   "secs": 5.949,
+   "voiced_for_cut": true
+  },
+  {
+   "kind": "footage",
+   "source": "co-deal.mp4",
+   "url": "https://x.com/RapidResponse47/status/2138821796891652111",
+   "start": 0,
+   "end": 3.0,
+   "av_sync": "PASS",
+   "av_sync_note": "one continuous moment, source 13.85 to 16.85; 3.4 s uncropped cut from the same start"
+  },
+  {
+   "kind": "narration",
+   "text": "Six of 12 played something down. It's a raise: up from 25.",
+   "vo": "cut30/vo/b2.wav",
+   "secs": 6.61,
+   "voiced_for_cut": true
+  },
+  {
+   "kind": "narration",
+   "text": "Should Mark Carney make a deal with Donald Trump?",
+   "vo": "cut30/vo/signoff.wav",
+   "secs": 5.288,
+   "voiced_for_cut": true
+  }
+ ],
+ "beats": [
+  {
+   "id": "cold_open",
+   "kind": "on_camera",
+   "footage": true,
+   "quotes": [
+    "Mark Carney: Look, we're not going to sign a bad deal."
+   ],
+   "speakers": [
+    "Mark Carney"
+   ]
+  },
+  {
+   "id": "title",
+   "text": "Trump's Canada tariff: cut, or raise?",
+   "voiced": true
+  },
+  {
+   "id": "framing",
+   "line": "Litmus read 12 reports."
+  },
+  {
+   "id": "heat_cards",
+   "cards": [
+    {
+     "outlet": "The Daily Beast",
+     "lean": "left",
+     "heat": 3.5,
+     "headline": "Trump Orders Revenge on World Leader Who Called Him 'Unhinged'"
+    },
+    {
+     "outlet": "NBC News",
+     "lean": "center",
+     "heat": 2.5,
+     "headline": "Trump to slap 35% tariff on Canadian cars and auto parts"
+    },
+    {
+     "outlet": "Fox Business",
+     "lean": "right",
+     "heat": 1.2,
+     "headline": "Trump hikes tariffs on Canadian cars and auto parts to 35%, and Carney hits back"
+    }
+   ]
+  },
+  {
+   "id": "left_out",
+   "text": "We'll probably make a deal with Canada.",
+   "source": "Donald Trump on camera, Dec. 31, White House on X"
+  },
+  {
+   "id": "reveal",
+   "text": "6 of 12 reports played something down"
+  },
+  {
+   "id": "payoff",
+   "text": "It's a raise: 35%, up from 25%.",
+   "style": "title",
+   "key_detail": "25%"
+  },
+  {
+   "id": "close",
+   "text": "Should Mark Carney make a deal with Donald Trump? litmusreport.com"
+  }
+ ],
+ "anti_patterns": {
+  "D1": "built for 30 s on run.py from Mark Carney's own line of Dec. 15 and Donald Trump's of Dec. 31; no trim of the full video",
+  "D2": "title, body and question voiced fresh into cut30/vo; one bed; graded from stills and a transcript",
+  "D3": "rendered by pipeline/headlines/run.py, same cards and captions as the full video",
+  "D4": "the payoff answers the title: a raise, 35% up from 25%",
+  "D5": "framing says 12 reports, reveal says 6 of 12; no other count voiced or shown",
+  "D6": "\"Litmus read 12 reports\" comes before the first heat card",
+  "D7": "the anchor reads the title aloud",
+  "D8": "each clip comes from one whole news file, downloaded once",
+  "D9": "the eight template beats, in order",
+  "D10": "not text posts: Mark Carney speaks on camera at 0:00, so no setup line",
+  "D11": "3.0 s cold open + 26.44 s body = 29.44 s, under the 30 s cap",
+  "D12": "the anchor says Mark Carney and Donald Trump in full",
+  "D13": "TikTok cover from tiktok_cover.py render (1080x1440, Daily Deep Dive tag)"
+ },
+ "production": {
+  "music_beds": 1,
+  "captions": true,
+  "lower_half": "filled",
+  "renderer": "pipeline/headlines/run.py"
+ },
+ "count": {
+  "text": "6 of 12 reports played something down"
+ },
+ "question": "Should Mark Carney make a deal with Donald Trump?",
+ "seconds": 29.44,
+ "music": {
+  "crossfade_s": 0.3
+ },
+ "caption": "Mark Carney, Dec. 15: \"We're not going to sign a bad deal.\" Donald Trump, Dec. 31, after raising the tariff on Canadian cars to 35% from 25%: \"We'll probably make a deal with Canada.\" 6 of 12 reports played something down. Full story: litmusreport.com Should Mark Carney make a deal with Donald Trump?\n#Carney #Trump #Canada #News\nVideo: CBC News, Dec. 15; White House on X, Dec. 31.",
+ "grade": {
+  "letter": "A+",
+  "items": {
+   "hot_quote_at_0": true,
+   "real_footage": true,
+   "length": true,
+   "one_clash": true,
+   "whole_lines": true,
+   "count_from_page": true,
+   "question_end": true,
+   "names": true,
+   "concrete": true,
+   "av_sync": true,
+   "fair": true
+  }
+ },
+ "grade_notes": {
+  "one_clash": "Mark Carney will not sign a bad deal; Donald Trump, two weeks later and hours after raising the tariff, says they will probably make one",
+  "whole_lines": "Carney's is a whole sentence; Trump's goes on to say they have taken advantage, cut at the breath, same meaning",
+  "fair": "each leader in their own words; a hot card, a warm one and a calm one; the closing question is left open"
+ },
+ "render_grade": {
+  "letter": "A+",
+  "stills": [
+   "cut30/stills/t0.03.jpg",
+   "cut30/stills/t1.jpg",
+   "cut30/stills/t11.jpg",
+   "cut30/stills/t12.5.jpg",
+   "cut30/stills/t14.jpg",
+   "cut30/stills/t15.jpg",
+   "cut30/stills/t16.jpg",
+   "cut30/stills/t17.2.jpg",
+   "cut30/stills/t17.8.jpg",
+   "cut30/stills/t19.jpg",
+   "cut30/stills/t2.9.jpg",
+   "cut30/stills/t2.jpg",
+   "cut30/stills/t20.3.jpg",
+   "cut30/stills/t21.jpg",
+   "cut30/stills/t22.5.jpg",
+   "cut30/stills/t24.3.jpg",
+   "cut30/stills/t26.jpg",
+   "cut30/stills/t28.jpg",
+   "cut30/stills/t29.2.jpg",
+   "cut30/stills/t3.1.jpg",
+   "cut30/stills/t3.8.jpg",
+   "cut30/stills/t5.jpg",
+   "cut30/stills/t6.5.jpg",
+   "cut30/stills/t8.jpg",
+   "cut30/stills/t9.5.jpg"
+  ],
+  "transcript": "cut30/transcript.txt",
+  "abrupt_starts": [],
+  "basis": "stills looked at, whisper transcript read, level steps at every cut point measured by dd30_gate; nobody listened to it"
+ }
+}

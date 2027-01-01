@@ -1,0 +1,36 @@
+{
+ "layout": "headlines",
+ "theme": "blue",
+ "lines": [
+  "Trump's Canada",
+  "tariff: a cut",
+  "or a raise?"
+ ],
+ "cards": [
+  {
+   "outlet": "The Daily Beast",
+   "heat": 3.5,
+   "headline": "Trump Orders *Revenge* on World Leader Who Called Him ‘*Unhinged*’"
+  },
+  {
+   "outlet": "The Hill",
+   "heat": 1.5,
+   "headline": "White House *lowers* Canadian auto tariffs, backing off 50 percent threat"
+  }
+ ],
+ "hook": "One story. 12 reports.",
+ "faces": [
+  {
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-canada-cars-20270101/donald-trump.jpg",
+   "name": "Donald Trump"
+  },
+  {
+   "photo": "/home/user/litmus-meter/pipeline/runs/deepdive-canada-cars-20270101/Mark-Carney.jpg",
+   "name": "Mark Carney"
+  }
+ ],
+ "punch": {
+  "kind": "hook",
+  "why": "the franchise line Max asked for (12-18): one story, many reports; 12 reports on the page"
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "mix": {
+  "out": "/home/user/litmus-meter/pipeline/runs/deepdive-canada-cars-20270101/work/final.mp4",
+  "secs": 85.27,
+  "lufs": -14.4,
+  "true_peak": -2.5,
+  "vo": [
+   {
+    "seg": "b0",
+    "at": 1.322,
+    "secs": 3.46
+   },
+   {
+    "seg": "facts",
+    "at": 5.588,
+    "secs": 27.83
+   },
+   {
+    "seg": "cards",
+    "at": 34.672,
+    "secs": 8.27
+   },
+   {
+    "seg": "turn",
+    "at": 43.926,
+    "secs": 5.23
+   },
+   {
+    "seg": "answer",
+    "at": 50.536,
+    "secs": 12.88
+   },
+   {
+    "seg": "count",
+    "at": 64.417,
+    "secs": 6.18
+   },
+   {
+    "seg": "v1",
+    "at": 71.388,
+    "secs": 3.0
+   },
+   {
+    "seg": "close",
+    "at": 74.993,
+    "secs": 4.49
+   },
+   {
+    "seg": "signoff",
+    "at": 80.281,
+    "secs": 3.48
+   }
+  ]
+ },
+ "frame_scan": {
+  "pieces_scanned": 5,
+  "pieces_reused": 13
+ },
+ "sparse_longest": 0.6,
+ "sparse_at": 84.63,
+ "fill_min": 0.012,
+ "format": "1080x1920",
+ "blank_frames": [],
+ "blank_count": 0,
+ "longest_frozen": 2.1,
+ "frozen_at": 77.87,
+ "thumb_vs_opening": 1.76,
+ "polish": [],
+ "fails": []
+}
