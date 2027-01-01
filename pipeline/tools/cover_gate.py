@@ -152,6 +152,8 @@ def main(argv=None):
         fp["look"] = a.look
     if a.cmd == "check":
         bad = problems(fp, prior, a.day, a.id)
+        if a.stamp and not a.look:  # staging reads the stamp beside the cover, never --stamp: say now what it will say (12-31: this said ok, then two covers were refused)
+            bad += [b for b in problems(fingerprint(a.cover), prior, a.day, a.id) if b not in bad]
         print("TOO SIMILAR: " + " | ".join(bad) if bad else f"ok ({fp['look']})"); return 1 if bad else 0
     data = json.load(open(reg)) if os.path.isfile(reg) else {"version": 1, "entries": []}
     data["covers"] = [c for c in data.get("covers", []) if c.get("id") != a.id] + [dict(fp, id=a.id, day=a.day)]

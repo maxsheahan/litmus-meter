@@ -296,10 +296,11 @@ def main():
             tstate = f"{tstate}; NOT re-set after processing (processing {proc}): run set_thumbnail.py {vid} once it finishes"
     try:  # the ledger entry is what the duplicate refusal and the videos page read; commit pipeline/ledger/videos.json with the run
         import videos_page
-        led = videos_page.load()
-        videos_page.record_upload(led, videos_page.sha256(video), vid, key=pkg.get("clip_key") or videos_page.slug(title), title=title,
-                                  supersedes=pkg.get("supersedes"))
-        videos_page.save(led)
+        with videos_page.locked():
+            led = videos_page.load()
+            videos_page.record_upload(led, videos_page.sha256(video), vid, key=pkg.get("clip_key") or videos_page.slug(title), title=title,
+                                      supersedes=pkg.get("supersedes"))
+            videos_page.save(led)
     except OSError as e:
         print(f"ALERT: upload ledger not written ({e}): add this video to pipeline/ledger/videos.json by hand", file=sys.stderr)
     old_copies = mark_old_copies(vid)
@@ -314,10 +315,11 @@ def mark_old_copies(vid):
     here is an ALERT, never an exit."""
     try:
         import mark_old, videos_page
-        led = videos_page.load()
-        out = mark_old.mark_replaced(led, vid)
-        if out:
-            videos_page.save(led)
+        with videos_page.locked():
+            led = videos_page.load()
+            out = mark_old.mark_replaced(led, vid)
+            if out:
+                videos_page.save(led)
     except (Exception, SystemExit) as e:  # access_token() exits when Google refuses it
         out = {"error": f"NOT MARKED: {type(e).__name__}: {e}"}
     for old, state in out.items():

@@ -251,3 +251,44 @@ def test_the_cold_opens_own_boxes_count(tmp_path):
 def test_one_stray_find_does_not_stop_a_video():
     face = (300, 1000, 400, 400)
     assert cold_open.covered([face], [cold_open.LABEL_BOX]) and not cold_open.covered([(300, 700, 400, 480)], [cold_open.LABEL_BOX])
+
+
+def _flash_clip(path, peak, hold=0.0):
+    """2 s of moving picture that fades to white and back, `peak` seconds in, over 0.3 s; hold = the last picture held that long."""
+    import subprocess
+    a = f"(1-min(1,abs(T-{peak})/0.15))"
+    vf = f"format=yuv420p,geq=lum='lum(X,Y)*(1-{a})+235*{a}':cb='(cb(X,Y)-128)*(1-{a})+128':cr='(cr(X,Y)-128)*(1-{a})+128'" + (f",tpad=stop_mode=clone:stop_duration={hold}" if hold else "")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc2=s=180x320:r=30:d=2", "-vf", vf, str(path)], check=True)
+    return str(path)
+
+
+def test_a_flash_to_white_is_caught(tmp_path):
+    """12-31: NBC's clip flashed white after Donald Trump's last word and the cut showed it for 0.6 s; every check passed."""
+    assert cold_open.flash_spells("-i", _clip(tmp_path / "a.mp4", None)) == []
+    spells = cold_open.flash_spells("-i", _flash_clip(tmp_path / "b.mp4", 1.2))
+    assert len(spells) == 1 and abs(spells[0][0] - 1.1) < 0.1
+    assert "washes out to white" in cold_open.flash_problems("x", spells)[0]
+    assert cold_open.flash_problems("x", spells, "the bomb's own flash") == []
+
+
+def test_wash_rules_on_measured_numbers():
+    talk = [(30, 200)] * 60
+    run = lambda tail: cold_open.wash_spells(*zip(*(talk + tail)))
+    assert run([(90, 205)] * 10)                                   # stopped on a grey, half-washed picture and held it
+    assert not run([(90 + i % 3, 205 - i % 2) for i in range(20)])  # a hard cut to a hazy scene moves on and never reaches white
+    assert not run([(200, 235)] * 2 + talk)                        # a press camera's flash
+    assert run([(90, 205), (160, 225), (230, 235), (160, 225), (90, 205)] + talk)
+
+
+def test_footage_frames_refuse_a_flash(tmp_path):
+    import json
+    import pytest
+    (tmp_path / "footage").mkdir()
+    (tmp_path / "timeline.json").write_text(json.dumps({"beats": [{"items": [{"kind": "clip", "name": "noplan", "dir": "footage/noplan", "from": 0.0, "n": 60}]}]}))
+    meta = {"path": _flash_clip(tmp_path / "b.mp4", 1.8), "w": 180, "h": 320, "secs": 2.0, "start": 0, "photo": False}
+    put = lambda **k: (tmp_path / "footage" / "meta.json").write_text(json.dumps({"noplan": {**meta, **k}}))
+    put()
+    with pytest.raises(ValueError, match="noplan: the picture washes out"):
+        footage.frames(str(tmp_path))
+    put(flash_ok="lightning")
+    assert footage.frames(str(tmp_path)) == 1

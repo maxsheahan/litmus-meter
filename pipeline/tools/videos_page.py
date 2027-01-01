@@ -25,7 +25,7 @@ from it. Layout fingerprint = template + schema + analysis method + the sorted `
 (paths and values dropped) + the spec's mode names, so a different template or a flag that is not in the posted
 cuts is a difference. It cannot see a difference that neither the spec nor the flags record.
 """
-import argparse, datetime, hashlib, html, json, os, re, shutil, sys
+import argparse, contextlib, datetime, fcntl, hashlib, html, json, os, re, shutil, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -59,6 +59,34 @@ def sha256(path):
         for chunk in iter(lambda: f.read(1 << 20), b""):
             h.update(chunk)
     return h.hexdigest()
+
+
+def same_picture(path, digest, source=None):
+    """The file is the one that was staged: byte for byte, or, for a JPEG, once the metadata is left out. The project's shared folder
+    writes its own metadata block into every image saved there (12-31: the cover it changed that way read as NOT DELIVERED)."""
+    return sha256(path) == digest or bool(source and os.path.isfile(source) and jpeg_core(path) and jpeg_core(path) == jpeg_core(source))
+
+
+def jpeg_core(path):
+    """A JPEG without its APP1-APP15 and comment blocks (the picture itself), or None for any other file."""
+    d = open(path, "rb").read()
+    if d[:2] != b"\xff\xd8": return None
+    out, i = d[:2], 2
+    while i + 4 <= len(d) and d[i] == 0xFF and d[i + 1] != 0xDA:
+        n = 2 + int.from_bytes(d[i + 2:i + 4], "big")
+        if not (0xE1 <= d[i + 1] <= 0xEF or d[i + 1] == 0xFE): out += d[i:i + n]
+        i += n
+    return out + d[i:]
+
+
+@contextlib.contextmanager
+def locked(path=None):
+    """One writer at a time: load, change and save inside it (12-31: two `stage` commands at once lost one cut's entry)."""
+    path = os.path.abspath(path or ledger_path())
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(os.path.join(tempfile.gettempdir(), "litmus-ledger-" + hashlib.sha256(path.encode()).hexdigest()[:12] + ".lock"), "w") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        yield
 
 
 def slug(text):
@@ -360,7 +388,7 @@ def verify(led, day, out, only=None):
         if not ent.get("mirror"):
             bad.append(f"{i}: run folder not mirrored to the shared folder")
         cf = m["files"].get("cover")
-        if ent.get("cover_sha") and cf and os.path.isfile(os.path.join(out, cf)) and sha256(os.path.join(out, cf)) != ent["cover_sha"]:
+        if ent.get("cover_sha") and cf and os.path.isfile(os.path.join(out, cf)) and not same_picture(os.path.join(out, cf), ent["cover_sha"], (ent.get("files") or {}).get("cover")):
             bad.append(f"{i}: the cover on the page is not the cover that passed the variety gate")
         bad += [f"{i}: {b}" for b in cover_problems(ent, led, before=ent.get("ready_at"))]
     return bad
@@ -404,6 +432,11 @@ def main(argv=None):
     un = sub.add_parser("unseen"); un.add_argument("--minutes", type=int, default=10)
     r = sub.add_parser("record"); r.add_argument("--id", required=True); r.add_argument("--youtube-id", required=True)
     a = ap.parse_args(argv)
+    with locked() if a.cmd in ("stage", "shown", "record") else contextlib.nullcontext():
+        return run(a)
+
+
+def run(a):
     led = load()
     if a.cmd == "stage":
         spec = json.load(open(a.spec)) if a.spec else {}

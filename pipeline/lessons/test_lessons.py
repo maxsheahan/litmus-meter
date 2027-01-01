@@ -79,7 +79,8 @@ class Prompts(unittest.TestCase):
         self.assertTrue(any('litmus-live' in x for x in prompt_lint.lint(t)))
 
     def test_retired_window_and_golive_time_fail(self):
-        for bad in ('the no-deploy-near-:20 rule stands', 'the paper must be live by 06:15 PT'):
+        for bad in ('the no-deploy-near-:20 rule stands', 'the paper must be live by 06:15 PT',
+                    "no Deep Dive video is made public without Max's OK", '"held unlisted for Max\'s OK" is the expected state'):
             self.assertTrue(prompt_lint.lint(self.GOOD + '\n' + bad), bad)
 
     def test_retired_mentioned_as_retired_ok(self):
