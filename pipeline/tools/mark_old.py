@@ -92,9 +92,10 @@ def main(argv=None):
     ap.add_argument("--replaced-by", required=True)
     a = ap.parse_args(argv)
     import videos_page
-    led = videos_page.load()
-    out = mark_replaced(led, a.replaced_by, only=a.old_id)
-    videos_page.save(led)
+    with videos_page.locked():
+        led = videos_page.load()
+        out = mark_replaced(led, a.replaced_by, only=a.old_id)
+        videos_page.save(led)
     print(json.dumps(out))
     return 1 if any(v.startswith("NOT MARKED") for v in out.values()) else 0
 

@@ -116,6 +116,48 @@ def dark_problems(name, spells, ok=None):
     return [f'{name}: the picture is black for {d:.1f} s from {a:.1f} s into it; use an unbroken shot of the same words (or "dark_ok": "<why the scene is really black>")' for a, d in spells]
 
 
+# 12-31: NBC's clip flashes white right after the speaker's last word. The cut showed it for 0.6 s, every check passed, and it was found
+# by eye. A wash lifts the darkest tenth of the picture AND flattens it. A hard cut to a hazy scene does both too (measured on a Navy
+# missile launch), so a wash also has to reach white, or be the last picture, which is held to the end of the beat.
+WASH_LIFT = 40       # of 255: how far the darkest tenth rises over the clip's usual level
+WASH_FLAT = 0.8      # the light-to-dark range shrinks below this share of the usual one
+WASH_WHITE = 0.35    # ... and below this share at its whitest
+WASH_FRAMES = 3      # a press camera's flash lasts one or two pictures
+
+
+def flash_spells(*inp):
+    """[(start, seconds)] where the picture washes out to white, or stops on a washed-out picture. inp = ffmpeg's input arguments."""
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-nostats", *inp, "-an", "-vf", "fps=30,scale=180:-2,format=yuv420p,signalstats,metadata=print:file=-", "-f", "null", "-"],
+                         capture_output=True, text=True, check=True).stdout
+    low, high = ([float(v) for v in re.findall(rf"signalstats\.{k}=([\d.]+)", raw)] for k in ("YLOW", "YHIGH"))
+    return wash_spells(low, high)
+
+
+def wash_spells(low, high, fps=30):
+    """low, high = the 10th and 90th percentile of brightness in each picture."""
+    if not low: return []
+    mid = lambda a: sorted(a)[len(a) // 2]
+    rng = [h - l for l, h in zip(low, high)]
+    base, usual = mid(low), mid(rng)
+    washed = [l - base >= WASH_LIFT and r <= WASH_FLAT * usual for l, r in zip(low, rng)]
+    out, i, n = [], 0, len(washed)
+    while i < n:
+        j = i
+        while j < n and washed[j]: j += 1
+        if j > i:
+            white = j - i >= WASH_FRAMES and min(rng[i:j]) <= WASH_WHITE * usual
+            held = j == n and (j - i <= WASH_FRAMES or len(set(zip(low[-3:], high[-3:]))) == 1)
+            if white or held: out.append((i / fps, (j - i) / fps))
+        i = max(j, i + 1)
+    return out
+
+
+def flash_problems(name, spells, ok=None):
+    """[errors] unless the clip's "flash_ok" says why the picture really goes white."""
+    if str(ok or "").strip(): return []
+    return [f'{name}: the picture washes out to white for {d:.1f} s from {a:.1f} s into it; end the clip before the flash, or hold its last clean picture (or "flash_ok": "<why it is really white>")' for a, d in spells]
+
+
 # A name label or caption never sits on the speaker's face (12-30: in the first render of the Waltz video both did, in two clips; no
 # check looked, and it was found by eye). Faces are looked for in the bare pictures, before anything is drawn on them.
 FACE_MIN = 200          # px, on the 1080x1920 frame: smaller finds are mostly hands, medals and faces far back in a crowd
@@ -364,6 +406,8 @@ def main():
         if cut: sys.exit("cold_open: " + "; ".join(cut) + f' (heard: "{res["heard"]}")')
         dark = dark_problems("the clip", dark_spells("-ss", str(spec.get("start", 0)), "-t", str(spec.get("secs") or 4.0), "-i", os.path.join(work, "cold_open_tmp", "clip.src")), spec.get("dark_ok"))
         if dark: sys.exit("cold_open: " + "; ".join(dark))
+        flash = flash_problems("the clip", flash_spells("-ss", str(spec.get("start", 0)), "-t", str(spec.get("secs") or 4.0), "-i", os.path.join(work, "cold_open_tmp", "clip.src")), spec.get("flash_ok"))
+        if flash: sys.exit("cold_open: " + "; ".join(flash))
         tmp = os.path.join(work, "cold_open_tmp")
         hid = face_problems("the clip", bare_pictures(os.path.join(tmp, "clip.src"), spec.get("start", 0), float(spec.get("secs") or 4.0), tmp), cold_boxes(spec.get("caption")), spec.get("face_ok"))
         if hid: sys.exit("cold_open: " + "; ".join(hid))

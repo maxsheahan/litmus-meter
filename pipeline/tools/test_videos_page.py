@@ -107,6 +107,38 @@ class Delivery(Base):
         for needle in ("<video controls", "Download video", "Download cover", "Copy caption", "cap a"):
             self.assertIn(needle, page)
 
+    def test_the_shared_folders_own_metadata_is_not_another_cover(self):
+        """12-31: the project folder writes a metadata block into every image saved there, and the page read as NOT DELIVERED."""
+        seg = lambda m, body: bytes([0xFF, m]) + (len(body) + 2).to_bytes(2, "big") + body
+        jpeg = lambda extra, pixels: b"\xff\xd8" + seg(0xE0, b"JFIF") + extra + seg(0xDB, b"q" * 64) + seg(0xDA, b"h") + pixels
+        e = self.entry("a"); cover = e["files"]["cover"]
+        open(cover, "wb").write(jpeg(b"", b"picture")); e["cover_sha"] = vp.sha256(cover)
+        vp.stage(self.led, e); out = os.path.join(self.d, "out"); vp.build(self.led, "2026-12-17", out)
+        page = os.path.join(out, "a-cover.jpg")
+        open(page, "wb").write(jpeg(seg(0xEB, b"JP" * 50), b"picture"))
+        self.assertEqual(vp.verify(self.led, "2026-12-17", out), [])
+        open(page, "wb").write(jpeg(b"", b"another"))
+        self.assertTrue(any("not the cover that passed" in b for b in vp.verify(self.led, "2026-12-17", out)))
+
+    def test_two_writers_at_once_keep_both_entries(self):
+        """12-31: two `stage` commands at once lost one cut's entry."""
+        import subprocess, sys
+        code = ("import sys,time,videos_page as v\n"
+                "with v.locked():\n led=v.load(); time.sleep(0.4); led['entries'].append({'id':sys.argv[1]}); v.save(led)")
+        ps = [subprocess.Popen([sys.executable, "-c", code, i], cwd=os.path.dirname(os.path.abspath(vp.__file__))) for i in ("a", "b", "c")]
+        self.assertEqual([p.wait() for p in ps], [0, 0, 0])
+        self.assertEqual(sorted(e["id"] for e in vp.load()["entries"]), ["a", "b", "c"])
+
+    def test_every_command_that_writes_takes_the_lock(self):
+        """The commands themselves, not only the helper."""
+        import contextlib
+        vp.save({"version": 1, "entries": [dict(self.entry("a"), status="staged")]})
+        taken = []
+        real, vp.locked = vp.locked, lambda *a: taken.append(1) or contextlib.nullcontext()
+        try: vp.main(["shown", "--id", "a"]); vp.main(["record", "--id", "a", "--youtube-id", "yt"]); vp.main(["unseen"])
+        finally: vp.locked = real
+        self.assertEqual(len(taken), 2)
+
     def test_a_plain_download_link_is_not_delivered(self):
         """12-24: the built page's links did nothing inside the artifact and it showed Max the word 'staged'."""
         vp.stage(self.led, self.entry("a")); out = os.path.join(self.d, "out"); vp.build(self.led, "2026-12-17", out)

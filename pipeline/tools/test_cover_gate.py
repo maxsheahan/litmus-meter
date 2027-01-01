@@ -132,6 +132,16 @@ class Stage(Base):
         open(os.path.join(out, "a-cover.jpg"), "wb").write(b"swapped")
         self.assertTrue(any("not the cover that passed" in x for x in vp.verify(self.led, "2026-12-17", out)))
 
+    def test_check_says_what_staging_will_say(self):
+        """12-31: `check --stamp` said ok for two covers that staging then refused, because staging reads the stamp beside the cover."""
+        fp = lambda look: {"dhash": "0" * 64, "hist": [1.0] + [0.0] * 63, "look": look}
+        seen = []
+        cg_fp, cg.fingerprint = cg.fingerprint, lambda path, stamp=None: seen.append(stamp) or dict(fp("quote|ink|plain" if stamp else "headlines|teal|plain"), dhash="f" * 64)
+        reg = os.path.join(self.d, "reg.json"); json.dump({"covers": [dict(fp("headlines|teal|plain"), id="old", day="2026-12-30")]}, open(reg, "w"))
+        try: code = cg.main(["check", "--cover", "c.jpg", "--day", "2026-12-31", "--registry", reg, "--stamp", "c.jpg.stamp.json"])
+        finally: cg.fingerprint = cg_fp
+        self.assertEqual((code, seen), (1, ["c.jpg.stamp.json", None]))
+
 
 if __name__ == "__main__":
     unittest.main()

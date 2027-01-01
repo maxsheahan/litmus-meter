@@ -4095,6 +4095,202 @@
     "all"
    ],
    "note": "say why it is missing and what would close it the first time, not only \"not read\""
+  },
+  {
+   "id": "2026-12-31-a-clip-never-flashes-to-white",
+   "title": "A clip never flashes to white",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/cold_open.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/footage.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/test_lively.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/prompts/deep-dive-video.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "deep-dive",
+    "videos",
+    "shorts"
+   ],
+   "note": "a wash must reach white or be the held last picture; launch smoke can trip it, then flash_ok says why"
+  },
+  {
+   "id": "2026-12-31-two-videos-staged-at-once-both-stay-on",
+   "title": "Two videos staged at once both stay on the record",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/videos_page.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_videos_page.py",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "deep-dive",
+    "videos",
+    "uploads",
+    "shorts",
+    "tiktok"
+   ],
+   "note": "stage, shown, record, upload and mark_old take one lock around load and save"
+  },
+  {
+   "id": "2026-12-31-the-same-page-gets-the-same-answer-wherever",
+   "title": "The same page gets the same answer wherever it is saved",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/videos_page.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_videos_page.py",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "deep-dive",
+    "videos",
+    "tiktok"
+   ],
+   "note": "JPEG covers are compared without their metadata blocks when the bytes differ"
+  },
+  {
+   "id": "2026-12-31-the-early-cover-check-says-what-staging-will",
+   "title": "The early cover check says what staging will say",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/cover_gate.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_cover_gate.py",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "deep-dive",
+    "videos",
+    "tiktok",
+    "shorts"
+   ],
+   "note": "check --stamp also judges the look staging reads beside the cover"
+  },
+  {
+   "id": "2026-12-31-the-page-names-the-model-that-did-the",
+   "title": "The page names the model that did the reading",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/from-inhouse.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/test-from-inhouse-lean.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/paper-task-test.mjs",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "paper",
+    "scoring"
+   ],
+   "note": "READER_MODEL names it; unset, the page names no version"
+  },
+  {
+   "id": "2026-12-31-a-check-that-fails-every-day-is-fixed",
+   "title": "A check that fails every day is fixed the first day, not passed over",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/deep-dive-layout-check.mjs",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/deep-dive-layout-check-test.mjs",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "all"
+   ],
+   "note": "the layout check is fixed and tested; the general rule is by hand: fix a wrong check the first time it fails"
+  },
+  {
+   "id": "2026-12-31-a-missing-key-goes-in-the-message-max",
+   "title": "A missing key goes in the message Max reads, with where to put it",
+   "strength": "prose",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/prompts/paper-task.md",
+     "kind": "prose"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/paper-task-test.mjs",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "paper"
+   ],
+   "note": "the test keeps the instruction in place; nothing checks the sent message"
+  },
+  {
+   "id": "2026-12-31-a-replaced-ruling-comes-out-of-the-scheduled",
+   "title": "A replaced ruling comes out of the scheduled tasks' own prompts too",
+   "strength": "gap",
+   "enforcers": [],
+   "applies_to": [
+    "all"
+   ],
+   "note": "two stored task prompts still carry the old wait; prompt_lint refuses the phrases but a session may not edit a task without Max's word"
+  },
+  {
+   "id": "2026-12-31-a-video-is-called-by-its-series-name",
+   "title": "A video is called by its series name",
+   "strength": "process",
+   "enforcers": [],
+   "applies_to": [
+    "threads",
+    "videos",
+    "tiktok"
+   ],
+   "note": "series name first, then the story"
   }
  ]
 }
