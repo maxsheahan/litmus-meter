@@ -19,4 +19,4 @@ Published
 - Videos page: https://claude.ai/artifact/KQPRC5G3Z4MyKmRt6R21NM
 - X: not posted. ALERT: x keys missing; 1 public video(s) waiting: lmckuUWl0KM (litmus-private needs the secrets X_CLIENT_ID, X_CLIENT_SECRET, X_REFRESH_TOKEN)
 - Facebook: ALERT: cross-post keys missing for facebook (FB_PAGE_TOKEN, or FB_CROSSPOST=1 where the proxy holds the Page token). lmckuUWl0KM is recorded and will NOT reach Facebook until Max adds it; TikTok is by hand.
-- Site entry: waits for the 9:00 paper.
+- Site entry: litmus-private PR 375, live about 9:10 AM Pacific, read back on the front page (today's story) and Watch, phone and desktop.
