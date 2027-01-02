@@ -37,7 +37,10 @@ run started. So nothing that can happen before the page lands may wait for it:
    after the other's grade.
 3. **The page goes up BEFORE the YouTube upload.** The moment a video passes run.py's checks and has a grade (an A+ or not, Step B 1b), stage it (`$X/videos_page.py stage`, then
    `build` and `verify`), publish that folder as a private artifact page and post the link in the thread, naming both videos; add
-   the second one to the same page when it passes. Page by 05:45. Never wait on YouTube for it (12-23: both files were ready at
+   the second one to the same page when it passes. **The page holds THREE videos (Max 2027-01-01 9:38 AM: "We do three videos every day. Two deep cuts
+   and a what Tim tok left out. We discussed this"):** `build` adds last night's "What TikTok left out" by itself and prints the day it was made, because he
+   must never take one for that day's (1:30 PM: "That TikTok daily is from yesterday I think"). When both of yours are on, `verify --three` must pass;
+   with no such video last night, `--missing "<why>"`, and say so to him. Name all three, by series name, in the message. Page by 05:45. Never wait on YouTube for it (12-23: both files were ready at
    8:08 AM, the run went on to the upload, and Max had to ask where they were). In an artifact a plain download link does nothing:
    `build` wires the buttons to the downloads capability and `verify` fails a page without them (12-24), so publish the folder
    as built with the downloads capability declared, and say so when you ask the coordinator to publish. Keep the grade line. No artifact tool: attach the mp4
@@ -204,6 +207,7 @@ report. List every quote with its source in the final message.
    **No clip goes black under someone's words (12-29: a network's shot was black for 0.7 s and every check passed).** cold_open.py and footage.py fail on 0.2 s of black, to the end of the clip's beat, which runs on past its `secs`. Use an unbroken feed of the same words. `"dark_ok": "<why>"` only when the scene itself is black.
    **No label or caption sits on a speaker's face (12-30: both covered Mike Waltz in two clips and every check passed).** cold_open.py and footage.py look for faces in the bare pictures and stop the build. In a body clip every face ends above y 1140; in a split screen that means both. `"face_ok": "<why>"` only when it is not a speaker's face. The check sees faces turned to the camera, not profiles: still look.
    **A clip never flashes to white (12-31: NBC's clip flashed right after Donald Trump's last word, and the cut held it for 0.6 s).** cold_open.py and footage.py stop the build. End the clip before the flash, or hold its last clean picture. `"flash_ok": "<why>"` only when the scene really goes white, such as smoke from a launch.
+   **A clip stays on one shot (2027-01-01: one ran on past its `secs` into the next shot, under the wrong name, and every check passed).** footage.py stops the build where the picture cuts. End the clip's time on screen first, or start it elsewhere. `"cut_ok": "<why>"` only when both shots show what the label says. It does not see WHO is in the picture, a clear face of a private person, or the cold open: look at the first, middle and last picture of every folder in `work/assets/footage`.
    **Never cut a speaker off (Max 12-22: "we do that a lot").** A clip carries `caption` = the speaker's WHOLE line, and the clip ends after its last word, on a pause (find the word ends in whisper or a spectrogram, never guess). cold_open.py hears the clip (whisper) and fails step 8.5 when any word of the line, above all the last, is not heard. A still never stands in for an existing clip: the viewer hears the speaker.
 
 ## Step B: build, upload (same task, after step A)
@@ -211,7 +215,7 @@ report. List every quote with its source in the final message.
 Both videos are watchable by 06:00 Pacific (the 6 AM clock above); a late page makes them late, and they still publish the same day, the moment they pass (Max 2026-12-29).
 
 0. Setup (`bash pipeline/setup.sh && source ~/shorts-env/env.sh && export LITMUS_SCHEDULED_HELD=1`; Max 2026-12-19, "Yes, build early, held": this task builds before he approves the page, so check_production skips its page-approval line and upload_youtube.py takes only a public upload with no alarm bell, or a held one; a thread building by hand never sets it): `X=$PWD/pipeline/tools; MUSIC=$PWD/pipeline/music; R=pipeline/runs/deepdive-<slug short>-<yyyymmdd>; mkdir -p $R`; `F` from env.sh.
-1. Build: `python3 pipeline/headlines/run.py $R/production.json --work $R/work --review $R/review --fonts $F` (ElevenLabs is a network secret here: leave ELEVENLABS_API_KEY unset).
+1. Build (one run at a time in a work folder; a second is refused): `python3 pipeline/headlines/run.py $R/production.json --work $R/work --review $R/review --fonts $F` (ElevenLabs is a network secret here: leave ELEVENLABS_API_KEY unset).
    It checks the file and the page, captures, voices, plans, renders and mixes; every gate stops it, including the footage and lively checks and all seven polish gates
    (`pipeline/headlines/polish.py`). On a failure fix production.json, never the tools, and re-run from that step with `--from N`, at most twice,
    then ALERT with the step. LOOK at the stills in `$R/work/stills`.

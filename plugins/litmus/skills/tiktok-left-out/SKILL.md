@@ -108,6 +108,8 @@ people's videos and words.
 | a source that is TikTok or our own page; quoted words not in the source or the clip | |
 | over 35 s, text outside TikTok's safe area, a picture still for 4 s, loudness off, script not heard in the file | |
 | a cover without the missing fact | Max 12-23 |
+| a cover too close to one of the last 14 days, already at `--stills` | 2027-01-01: refused only after the render |
+| the speaker's opening words not clear in the finished file, music included | 2027-01-01: 7 of 10 words heard, and it had passed |
 
 ## How the series has done (public counts, read 2026-12-26)
 Red Cross, posted 12-22: 133 views. Opened on a building; the fact came at 12 s. Trump Accounts, posted 12-23: 890 views, 30

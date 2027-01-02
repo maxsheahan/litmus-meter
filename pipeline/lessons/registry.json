@@ -4278,7 +4278,7 @@
    "applies_to": [
     "all"
    ],
-   "note": "two stored task prompts still carry the old wait; prompt_lint refuses the phrases but a session may not edit a task without Max's word"
+   "note": "one stored task prompt still carries the old wait (the watchdog's; the paper's was replaced 2027-01-01); prompt_lint refuses the phrases but a session may not edit a task without Max's word"
   },
   {
    "id": "2026-12-31-a-video-is-called-by-its-series-name",
@@ -4291,6 +4291,235 @@
     "tiktok"
    ],
    "note": "series name first, then the story"
+  },
+  {
+   "id": "2027-01-01-three-videos-every-day-on-one-page",
+   "title": "Three videos every day, on one page",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/videos_page.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_videos_page_three.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/prompts/deep-dive-video.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "deep-dive",
+    "videos",
+    "tiktok",
+    "shorts",
+    "threads"
+   ],
+   "note": "verify --three fails a page short of the full Deep Dive, the 30-second cut or What TikTok left out; --missing gives the reason and must be told to Max"
+  },
+  {
+   "id": "2027-01-01-a-video-from-the-evening-before-says-so",
+   "title": "A video from the evening before says so",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/videos_page.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tools/test_videos_page_three.py",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "deep-dive",
+    "videos",
+    "tiktok",
+    "threads"
+   ],
+   "note": "the page prints the day it was made; a message in the chat is by hand"
+  },
+  {
+   "id": "2027-01-01-a-clip-stays-on-one-shot",
+   "title": "A clip stays on one shot",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/footage.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/test_lively.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/prompts/deep-dive-video.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "deep-dive",
+    "videos",
+    "shorts"
+   ],
+   "note": "does not see who is in the picture, a private person's face, or the cold open: look at the frames"
+  },
+  {
+   "id": "2027-01-01-one-render-at-a-time-in-a-work",
+   "title": "One render at a time in a work folder",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/run.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/headlines/test_lively.py",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "deep-dive",
+    "videos",
+    "shorts"
+   ],
+   "note": "run.py only"
+  },
+  {
+   "id": "2027-01-01-the-speaker-s-opening-words-are-clear-in",
+   "title": "The speaker's opening words are clear in the finished file",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tiktok_gap/gap_build.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tiktok_gap/test_tiktok_gap.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/prompts/tiktok-left-out.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "tiktok",
+    "videos"
+   ],
+   "note": "at least 85% of the words, by speech-to-text, music included; What TikTok left out only"
+  },
+  {
+   "id": "2027-01-01-the-cover-is-compared-before-the-render-not",
+   "title": "The cover is compared before the render, not after",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tiktok_gap/gap_build.py",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/tiktok_gap/test_tiktok_gap.py",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-meter",
+     "path": "pipeline/prompts/tiktok-left-out.md",
+     "kind": "prose"
+    }
+   ],
+   "applies_to": [
+    "tiktok",
+    "videos"
+   ],
+   "note": "--stills asks what staging asks"
+  },
+  {
+   "id": "2027-01-01-a-silent-mac-is-reported-with-what-fixes",
+   "title": "A silent Mac is reported with what fixes it",
+   "strength": "gate",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/mac-ask.mjs",
+     "kind": "gate"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/mac-ask-test.mjs",
+     "kind": "test"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/paper-task-test.mjs",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "paper"
+   ],
+   "note": "the script prints the fix; nothing checks that the run sends it on"
+  },
+  {
+   "id": "2027-01-01-a-follow-up-to-an-earlier-deep-dive",
+   "title": "A follow-up to an earlier Deep Dive gets its own address",
+   "strength": "prose",
+   "enforcers": [
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/prompts/paper-task.md",
+     "kind": "prose"
+    },
+    {
+     "repo": "litmus-private",
+     "path": "scripts/inhouse/paper-task-test.mjs",
+     "kind": "test"
+    }
+   ],
+   "applies_to": [
+    "paper",
+    "deep-dive"
+   ],
+   "note": "the older page's own check caught it on 2027-01-01; the instruction now avoids it"
+  },
+  {
+   "id": "2027-01-01-a-report-of-something-broken-says-what-still",
+   "title": "A report of something broken says what still works",
+   "strength": "process",
+   "enforcers": [],
+   "applies_to": [
+    "all"
+   ],
+   "note": "name what is lost, what still works and since when, checked, in the first message"
+  },
+  {
+   "id": "2027-01-01-played-down-calls-on-reports-that-lead-with",
+   "title": "Played-down calls on reports that lead with the facts",
+   "strength": "gap",
+   "enforcers": [],
+   "applies_to": [
+    "accuracy",
+    "paper",
+    "scoring"
+   ],
+   "note": "three missed calls in two days; a pattern to watch, not a rule, and no scoring change without Max"
   }
  ]
 }

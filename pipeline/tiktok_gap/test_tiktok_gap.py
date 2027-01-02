@@ -220,3 +220,29 @@ def test_every_account_line_is_well_formed():
 
 def test_numbers_do_not_count_as_words_not_heard():
     assert B.plain_words("grows to about fifty-eight hundred by eighteen.") == B.plain_words("grows to about $5,800 by 18.") == ["grows", "to", "about", "by"]
+
+
+def test_an_opener_nobody_can_hear_is_refused(monkeypatch):
+    """2027-01-01: "heard 92%" passed a video whose first words, the speaker's, came out as other words. Heard texts are the real ones."""
+    said = "They're really misbehaving. Nothing, nothing imminent, but Iran is misbehaving."
+    tape = lambda *texts: monkeypatch.setattr(B, "hear", lambda *a, t=iter(texts): [(w, 0, 0) for w in next(t).split()])
+    tape("I don't like misbehaving Mr. President Nothing imminent but Iran is misbehaving", "[BLANK_AUDIO]", "A day later, American forces struck.")
+    assert B.opener_heard(said, "x.mp4", 5.8)[0] < B.OPENER_HEARD
+    tape("we don't want dominion, we don't want domination, we don't even look to interfere", "We don't want dominion, we don't want domination. We're not even looking to interfere.")
+    assert B.opener_heard("We don't want dominion. We don't want domination. We're not even looking to interfere.", "x.mp4", 5)[0] == 1
+
+
+def test_the_cover_is_compared_before_the_render(monkeypatch, tmp_path):
+    """2027-01-01: the finished video's cover was refused at staging, after the render."""
+    import json
+    import cover_gate
+    from PIL import Image
+    jpg = tmp_path / "c.jpg"; Image.effect_noise((1080, 1440), 90).convert("RGB").save(jpg)
+    monkeypatch.setenv("LITMUS_VIDEOS_LEDGER", str(tmp_path / "videos.json"))
+    g = {"date": "2027-01-01", "slug": "iran"}
+    assert B.cover_look(g, str(jpg)) == []
+    old = dict(cover_gate.fingerprint(str(jpg)), id="tiktok-gap-cuba-20261229", day="2026-12-29")
+    json.dump({"entries": [], "covers": [old]}, open(tmp_path / "videos.json", "w"))
+    assert "tiktok-gap-cuba-20261229" in B.cover_look(g, str(jpg))[0]
+    json.dump({"entries": [], "covers": [dict(old, id="tiktok-gap-iran-20270101")]}, open(tmp_path / "videos.json", "w"))
+    assert B.cover_look(g, str(jpg)) == []   # its own earlier try

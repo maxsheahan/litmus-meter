@@ -18,7 +18,7 @@ Usage: python3 run.py <production.json> --work <dir> --review <dir> [--fonts <fo
   9  review.py             the review page with the exact thumbnail that uploads
 Uploading is not a step: it waits for Max's word, and the thumbnail uploads from <work>/thumb.jpg (a local path).
 """
-import json, os, shutil, subprocess, sys, time
+import fcntl, json, os, shutil, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -48,12 +48,23 @@ def step(n, label, cmd, start):
     print(f"   {label}: ok ({time.time() - t:.0f} s)", flush=True)
 
 
+def only_run(work):
+    """Hold the work folder (2027-01-01: two renders in one folder at once broke each other). Freed when this run ends, however it ends."""
+    f = open(os.path.join(work, ".run.lock"), "w")
+    try:
+        fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        sys.exit(f"run: another run is using {work}; stop it or let it finish first")
+    return f
+
+
 def main():
     if len(sys.argv) < 2 or "--work" not in sys.argv or "--review" not in sys.argv:
         print(__doc__); sys.exit(2)
     prod_p = os.path.abspath(sys.argv[1]); work = os.path.abspath(arg("--work")); review = os.path.abspath(arg("--review"))
     fonts = os.path.abspath(arg("--fonts", FONTS)); start = float(arg("--from", 1))
     os.makedirs(work, exist_ok=True)
+    held = only_run(work)  # noqa: F841
     prod = json.load(open(prod_p))
     py, node = sys.executable, "node"
     page = os.path.join(work, "page.html")

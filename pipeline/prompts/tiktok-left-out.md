@@ -20,7 +20,10 @@ Follow the skill start to finish, with these differences:
    Every quote on screen, in the caption and on the cover must make sense to someone who sees only that quote: who, about what, in short plain
    words. Max, 12-29, on a half-sentence quote: "Economy of language...that's super opaque." An unclear one is cut, not explained. A quote he turns down goes
    into `pipeline/tiktok_gap/rejected_quotes.txt`, which the gate reads.
-4. Run `--stills`, look at every still, then render, look again, and check `numbers_heard` and `listen_for` in checks.json. A gate that refuses twice
+4. Run `--stills`, look at every still, then render, look again, and check `numbers_heard` and `listen_for` in checks.json. `--stills` also refuses a
+   cover staging would refuse: change it then, not after the render (2027-01-01). The render fails when the speaker's own opening words cannot be made out in the
+   finished file (`opener_heard`; 2027-01-01: the video was handed over with "listen to the first 6 seconds"): find a cleaner recording of the same words, or start the
+   clip on the clear part and cut `said` and the quote to match. Never hand Max a doubt a second recording could settle. A gate that refuses twice
    on the same story: drop the story, never the gate.
 5. **Hand it over.** Copy `out/`, gap.json, count.json and COUNT.md (not `videos/` or `texts/`) to
    `/mnt/project-files/tiktok-gap/<date>-<slug>/`. Then
