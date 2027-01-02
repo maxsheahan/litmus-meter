@@ -15,6 +15,8 @@ its series (2026-12-17: Cantor shipped without the stacked question layout the A
                         different-looking cover); verify re-checks every cover on the page
   videos_page.py build  --day YYYY-MM-DD --out DIR      copies files and writes DIR/index.html + manifest.json
   videos_page.py verify --day YYYY-MM-DD --out DIR [--id ID]   the delivery gate: exit 0 prints DELIVERED <path>
+                        --three: the morning page. Also fails unless the full Deep Dive, its 30-second cut and "What TikTok left out" are
+                        all on it, or --missing "<why>" says which is not and why (Max 2027-01-01: "We do three videos every day")
   videos_page.py check  --video V --package P.json      what upload_youtube.py asks before sending a byte
   videos_page.py shown  --id ID                         run right after the page link goes to Max
   videos_page.py unseen [--minutes 10]                  exit 1 listing cuts ready but not yet shown
@@ -25,7 +27,7 @@ from it. Layout fingerprint = template + schema + analysis method + the sorted `
 (paths and values dropped) + the spec's mode names, so a different template or a flag that is not in the posted
 cuts is a difference. It cannot see a difference that neither the spec nor the flags record.
 """
-import argparse, contextlib, datetime, fcntl, hashlib, html, json, os, re, shutil, sys, tempfile
+import argparse, contextlib, datetime, fcntl, glob, hashlib, html, json, os, re, shutil, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -320,6 +322,43 @@ JS = ("function cp(id,b){var t=document.getElementById(id);t.select();t.setSelec
 PUBLISH_NOTE = "publish it as an artifact with the downloads capability declared, or the download buttons cannot save"
 
 
+# Max 2027-01-01 9:38 AM PT: "We do three videos every day. Two deep cuts and a what Tim tok left out." That morning's page held two.
+GAP = "What TikTok left out"
+THREE = ("the full Deep Dive", "the 30-second cut", GAP)
+
+
+def kind(e):
+    """Which of the day's three videos an entry is, or None."""
+    i = str(e.get("id", ""))
+    if e.get("series") == GAP or i.startswith("tiktok-gap-"): return GAP
+    if re.search(r"(^|-)(dd30|cut30|30s)(-|$)", i): return THREE[1]
+    return THREE[0] if i.startswith("deepdive-") else None
+
+
+def page_file(e, part):
+    """A staged file: where it was staged, or (another thread staged it, its disk is gone) in that night's own page in the shared folder."""
+    src = (e.get("files") or {}).get(part)
+    if src and os.path.isfile(src): return src
+    if not (src and e.get("mirror")): return None
+    root = os.path.dirname(os.path.dirname(os.path.dirname(e["mirror"].rstrip("/"))))
+    hits = glob.glob(os.path.join(root, "tiktok-gap", "*", "videos-page", f"{slug(e['id'])}-{part}.*"))
+    return hits[0] if hits else None
+
+
+def night_before(led, day):
+    """Last night's "What TikTok left out", for a morning page whose own evening has not come yet."""
+    if any(kind(e) == GAP and e.get("day") == day for e in led["entries"]): return []
+    eve = (datetime.date.fromisoformat(day) - datetime.timedelta(days=1)).isoformat()
+    got = [e for e in led["entries"] if kind(e) == GAP and e.get("day") == eve and e.get("status") in ("staged", "uploaded")]
+    return [e for e in got[-1:] if page_file(e, "video") and page_file(e, "cover")]
+
+
+def three_missing(led, man):
+    by_id = {e["id"]: e for e in led["entries"]}
+    have = {kind(by_id.get(m["id"], m)) for m in man}
+    return [t for t in THREE if t not in have]
+
+
 def dl_button(name, label):
     return f'<button type="button" data-f="{name}" onclick="dl(this.dataset.f,this)">{label}</button>'
 
@@ -328,12 +367,12 @@ def build(led, day, out):
     ents = [e for e in led["entries"] if e.get("day") == day and e.get("status") in ("staged", "uploaded") and not e.get("unstaged")]
     os.makedirs(out, exist_ok=True)
     man, cards = [], []
-    for e in sorted(ents, key=lambda e: e.get("ready_at", "")):
+    for e in sorted(ents, key=lambda e: e.get("ready_at", "")) + night_before(led, day):
         n = slug(e["id"])
         row = {"id": e["id"], "title": e.get("title"), "files": {}}
         for p, ext in (("video", ".mp4"), ("cover", ".jpg")):
-            src = (e.get("files") or {}).get(p)
-            if src and os.path.isfile(src):
+            src = page_file(e, p)
+            if src:
                 name = f"{n}-{p}{os.path.splitext(src)[1] or ext}"
                 if os.path.abspath(src) != os.path.abspath(os.path.join(out, name)):
                     shutil.copyfile(src, os.path.join(out, name))
@@ -342,6 +381,8 @@ def build(led, day, out):
         man.append(row)
         f, t = row["files"], html.escape(e.get("title") or e["id"])
         link = f'<p><a href="{html.escape(e["url"])}">YouTube</a></p>' if e.get("url") else ""
+        if e.get("day") != day:  # Max 2027-01-01 1:30 PM, on one shown as that day's: "That TikTok daily is from yesterday I think"
+            link += f'<p><b>Made {datetime.date.fromisoformat(e["day"]):%A, %B %-d}, the evening before</b></p>'
         g = f'<p><b>{html.escape(e["grade"])}</b></p>' if e.get("grade") else ""
         cards.append(f'<div class="c" id="{n}"><h2>{t}</h2>{link}{g}'
                      f'<video controls playsinline preload="metadata" poster="{f.get("cover", "")}" src="{f.get("video", "")}"></video>'
@@ -368,8 +409,9 @@ def verify(led, day, out, only=None):
             and not e.get("unstaged") and (not only or e["id"] == only)]
     if only and not want:
         return [f"{only} is not staged for {day}"]
+    carried = [] if only else [e["id"] for e in night_before(led, day)]  # its own thread checked its cover and files that evening
     bad = []
-    for i in want:
+    for i in want + carried:
         m = man.get(i)
         if not m:
             bad.append(f"{i} is not on the page")
@@ -384,6 +426,7 @@ def verify(led, day, out, only=None):
             bad.append(f"{i}: no player on the page")
         if not m.get("caption") or f'id="cap-{slug(i)}"' not in page:
             bad.append(f"{i}: caption missing")
+        if i in carried: continue
         ent = next((e for e in led["entries"] if e["id"] == i), {})
         if not ent.get("mirror"):
             bad.append(f"{i}: run folder not mirrored to the shared folder")
@@ -426,7 +469,7 @@ def main(argv=None):
     for a in ("series", "key", "spec", "render-flags", "layout-approval", "supersedes", "day", "funnel-waiver"):
         s.add_argument("--" + a)
     b = sub.add_parser("build"); b.add_argument("--day", default=today_pt()); b.add_argument("--out", required=True)
-    v = sub.add_parser("verify"); v.add_argument("--day", default=today_pt()); v.add_argument("--out", required=True); v.add_argument("--id")
+    v = sub.add_parser("verify"); v.add_argument("--day", default=today_pt()); v.add_argument("--out", required=True); v.add_argument("--id"); v.add_argument("--three", action="store_true"); v.add_argument("--missing")
     c = sub.add_parser("check"); c.add_argument("--video", required=True); c.add_argument("--package", required=True); c.add_argument("--hold", action="store_true")
     sh = sub.add_parser("shown"); sh.add_argument("--id", required=True)
     un = sub.add_parser("unseen"); un.add_argument("--minutes", type=int, default=10)
@@ -466,6 +509,11 @@ def run(a):
         n = len(build(led, a.day, a.out)); print(f"built {n} cut(s) at {a.out}: {PUBLISH_NOTE}"); return 0
     if a.cmd == "verify":
         bad = verify(led, a.day, a.out, a.id)
+        mf = os.path.join(a.out, "manifest.json")
+        gone = three_missing(led, json.load(open(mf))["entries"]) if a.three and os.path.isfile(mf) else []
+        if gone and not (a.missing or "").strip():
+            bad.append(f"not all three of the day's videos are here: {', '.join(gone)} missing (add it, or --missing \"<why>\" and tell Max)")
+        elif gone: print(f"TELL MAX: {', '.join(gone)} not on the page: {a.missing}")
         print("NOT DELIVERED: " + "; ".join(bad) if bad else f"DELIVERED {os.path.join(a.out, 'index.html')}")
         return 1 if bad else 0
     if a.cmd == "check":

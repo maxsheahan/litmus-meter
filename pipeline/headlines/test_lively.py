@@ -292,3 +292,39 @@ def test_footage_frames_refuse_a_flash(tmp_path):
         footage.frames(str(tmp_path))
     put(flash_ok="lightning")
     assert footage.frames(str(tmp_path)) == 1
+
+
+def _two_shots(path, at):
+    """2 s: one picture, then another from `at` seconds on."""
+    import subprocess
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"testsrc2=s=180x320:r=30:d={at}", "-f", "lavfi", "-i", f"smptebars=s=180x320:r=30:d={2 - at}",
+                    "-filter_complex", "[0][1]concat=n=2,format=yuv420p", str(path)], check=True)
+    return str(path)
+
+
+def test_footage_frames_refuse_a_clip_that_runs_into_another_shot(tmp_path):
+    """2027-01-01: three clips ran on into the next shot, one under the wrong name; every check passed."""
+    import json
+    import pytest
+    (tmp_path / "footage").mkdir()
+    (tmp_path / "timeline.json").write_text(json.dumps({"beats": [{"items": [{"kind": "clip", "name": "carney", "dir": "footage/carney", "from": 0.0, "n": 60}]}]}))
+    put = lambda src, **k: (tmp_path / "footage" / "meta.json").write_text(json.dumps({"carney": {"path": src, "w": 180, "h": 320, "secs": 2.0, "start": 0, "photo": False, **k}}))
+    two = _two_shots(tmp_path / "two.mp4", 1.8)
+    put(two)
+    with pytest.raises(ValueError, match="carney: the picture cuts to another shot 1.8 s"):
+        footage.frames(str(tmp_path))
+    put(two, cut_ok="both shots are the same plant")
+    assert footage.frames(str(tmp_path)) == 1
+    put(_clip(tmp_path / "one.mp4", None))
+    assert footage.frames(str(tmp_path)) == 1
+
+
+def test_one_run_at_a_time_in_a_work_folder(tmp_path):
+    """2027-01-01: two renders of one work folder at once broke each other."""
+    import pytest
+    import run
+    held = run.only_run(str(tmp_path))
+    with pytest.raises(SystemExit, match="another run is using"):
+        run.only_run(str(tmp_path))
+    held.close()
+    run.only_run(str(tmp_path)).close()

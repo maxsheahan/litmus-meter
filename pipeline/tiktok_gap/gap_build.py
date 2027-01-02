@@ -243,6 +243,28 @@ def plain_words(t):
     return [w for w in (bare(x) for x in re.sub(r"[-\u2013\u2014]", " ", t).split()) if w.isalpha() and w not in NUMBER]
 
 
+OPENER_HEARD = .85
+
+
+def opener_heard(said, cut, secs):
+    """The share of the speaker's opening words heard in the finished file, music included, and what was heard. The piece is heard alone, because
+    speech-to-text can skip an opener inside a long file; three lengths, because a hard cut can blank a short one. The best one counts."""
+    want, best = plain_words(said), (0.0, "")
+    for more in (.3, 0, .8):
+        got = [w[0] for w in hear(cut, 0.0001, secs + more)]
+        n = sum(b.size for b in difflib.SequenceMatcher(None, want, plain_words(" ".join(got)), autojunk=False).get_matching_blocks())
+        best = max(best, (n / max(1, len(want)), " ".join(got)), key=lambda x: x[0])
+        if best[0] >= OPENER_HEARD: break
+    return best
+
+
+def cover_look(g, jpg):
+    """What videos_page.py stage will say about this cover against the last 14 days, said before the render (2027-01-01: it was refused after it)."""
+    import cover_gate, videos_page as vp
+    day = g.get("date") or vp.today_pt(); own = f"tiktok-gap-{g.get('slug', '')}-{day.replace('-', '')}"
+    return cover_gate.problems(cover_gate.fingerprint(jpg), vp.prior_covers(vp.load(), None, own), day, own)
+
+
 def checks(tl, cut, m):
     """What is measured on the finished file."""
     e, d = [], float(sh(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", cut]).stdout)
@@ -258,7 +280,10 @@ def checks(tl, cut, m):
     heard = 1 - len(miss) / max(1, len(want))
     print(f"heard {heard:.0%} of the script's words; numbers heard: {' '.join(nums)}" + (f"; listen for: {' '.join(miss)}" if miss else ""))
     if heard < .85: e.append("the finished file does not say the script")
-    return e, {"seconds": round(d, 2), **m, "heard": round(heard, 2), "numbers_heard": nums, "listen_for": miss}
+    op = tl["lines"][0]; share, got = opener_heard(" ".join(w[0] for w in op["words"]), cut, op["end"])
+    if share < OPENER_HEARD:
+        e.append(f"the speaker's opening words are not clear in the finished file ({share:.0%} heard: {got!r}): use a cleaner recording of the same words, or start the clip on the part that is clear")
+    return e, {"seconds": round(d, 2), **m, "heard": round(heard, 2), "opener_heard": round(share, 2), "numbers_heard": nums, "listen_for": miss}
 
 
 def show_script(g, c):
@@ -290,6 +315,9 @@ def main():
     cover = os.path.join(work, "cover.json"); cv = dict(g["cover"]); cv["photo"] = os.path.abspath(os.path.join(base, cv["photo"])) if cv.get("photo") else die("cover.photo is needed")
     json.dump(cv, open(cover, "w"), ensure_ascii=False); jpg = os.path.join(out, "tiktok-cover.jpg"); tool = os.path.join(PIPE, "tools", "tiktok_cover.py")
     sh([sys.executable, tool, "render", cover, jpg]); sh([sys.executable, tool, "check", jpg]); said("cover")
+    near = cover_look(g, jpg)
+    if near:
+        die("staging will refuse this cover, so change the photo, the words or the ground now:\n  " + "\n  ".join(near))
     open(os.path.join(out, "caption.txt"), "w").write(g["caption"]["text"].strip() + "\n" + " ".join(g["caption"]["hashtags"]) + "\n")
     open(os.path.join(out, "SCRIPT.md"), "w").write(show_script(g, c) + "\n")
     if a.stills:

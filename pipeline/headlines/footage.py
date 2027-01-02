@@ -22,6 +22,7 @@ Usage: python3 footage.py audio  <production.json> <work>   (run.py step 4, befo
        python3 footage.py frames <work>                     (run.py step 6, after plan.py: the pictures, 30 a second)
 Exit 1 names the clip and why. A picture that goes black for 0.2 s fails (12-29), unless its block says "dark_ok": "<why>".
 A clip that flashes to white fails (12-31), unless its block says "flash_ok": "<why>".
+A clip that cuts to another shot fails (2027-01-01), unless its block says "cut_ok": "<why>".
 A name label or caption over a face fails (12-30), unless its block says "face_ok": "<why>". A sound clip whose line is not heard whole fails (Max 12-22: never cut a speaker off).
 """
 import json, os, re, shutil, subprocess, sys
@@ -127,7 +128,7 @@ def fetch(prod, work, prod_dir="."):
         band = all(it.get("band") for b in prod["beats"] for it in b.get("show", []) if it.get("v") == name) and not any(b.get("bite") == name for b in prod["beats"])
         if h < (240 if band else MIN_SRC_H): raise ValueError(f"footage {name} is {w}x{h}: too small to look sharp (needs {MIN_SRC_H} lines)")
         if float(s.get("start", 0)) + float(s.get("secs") or 0) > secs + 0.05: raise ValueError(f"footage {name}: the clip ends at {secs:.1f} s, before start + secs")
-        meta[name] = {"path": os.path.abspath(path), "w": w, "h": h, "secs": secs, **{k: s.get(k) for k in ("start", "label", "source", "focus", "trim_bottom", "crop", "dark_ok", "flash_ok", "face_ok")}, "photo": is_photo(s)}
+        meta[name] = {"path": os.path.abspath(path), "w": w, "h": h, "secs": secs, **{k: s.get(k) for k in ("start", "label", "source", "focus", "trim_bottom", "crop", "dark_ok", "flash_ok", "face_ok", "cut_ok")}, "photo": is_photo(s)}
     json.dump(meta, open(os.path.join(d, "meta.json"), "w"), indent=1)
     return meta
 
@@ -166,6 +167,25 @@ def vf(m, secs, band=False):
             f"[b]scale={w}:{h}:force_original_aspect_ratio=increase:flags=lanczos,crop={w}:{h}:(iw-{w})*{fx}:(ih-{h})*0.3[fg];[bg][fg]overlay=0:{y},tpad=stop_mode=clone:stop_duration={secs:.2f}")
 
 
+# A clip stays on one shot (2027-01-01: three clips ran on past their "secs" into the network's next shot, one of them under the wrong name,
+# and every check passed). Measured on the 64 full-screen clips of eight videos, 12-24 to 01-01: 3 score over 0.44, and all three
+# really change shot; the next highest is 0.27, a jet rolling past. A scene allowed to go black or white jumps too, so its reason covers this.
+SHOT_CUT = 0.35
+
+
+def shot_changes(pictures):
+    """[seconds] where the clip cuts to another shot. pictures = ffmpeg's pattern for the cut pictures."""
+    w, h, y = FG
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-nostats", "-framerate", str(FPS), "-i", pictures, "-vf",
+                          f"crop={w}:{h}:0:{y},scale=270:-2,select='gt(scene,{SHOT_CUT})',metadata=print:file=-", "-f", "null", "-"], capture_output=True, text=True, check=True).stdout
+    return [float(t) for t in re.findall(r"pts_time:([\d.]+)", raw)]
+
+
+def shot_problems(name, at, ok=None):
+    if str(ok or "").strip(): return []
+    return [f'{name}: the picture cuts to another shot {t:.1f} s into it; end its time on screen before that, or start it elsewhere (or "cut_ok": "<why both shots are meant, with the same people as the label>")' for t in at[:1]]
+
+
 def frames(work):
     """The pictures for every clip on the timeline: assets/footage/<item>/0001.jpg ..., as many as it is on screen."""
     tl = json.load(open(os.path.join(work, "timeline.json"))); mp = os.path.join(work, "footage", "meta.json")
@@ -185,6 +205,8 @@ def frames(work):
         if dark: raise ValueError("; ".join(dark))
         flash = [] if meta[it["name"]].get("photo") else cold_open.flash_problems(f"footage {it['name']}", cold_open.flash_spells("-framerate", str(FPS), "-i", os.path.join(out, "%04d.jpg")), meta[it["name"]].get("flash_ok"))
         if flash: raise ValueError("; ".join(flash))
+        cut = [] if meta[it["name"]].get("photo") or it["kind"] != "clip" else shot_problems(f"footage {it['name']}", shot_changes(os.path.join(out, "%04d.jpg")), next((meta[it["name"]][k] for k in ("cut_ok", "dark_ok", "flash_ok") if meta[it["name"]].get(k)), None))
+        if cut: raise ValueError("; ".join(cut))
         if it["kind"] == "clip":  # a strip across the top carries no label
             pics = [os.path.join(out, f"{i:04d}.jpg") for i in range(1, it["n"] + 1, 10)]
             hid = cold_open.face_problems(f"footage {it['name']}", pics, [cold_open.LABEL_BOX, cold_open.CAPTION_BOX], meta[it["name"]].get("face_ok"))
